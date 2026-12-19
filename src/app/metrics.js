@@ -61,7 +61,7 @@
     else if (t.matches('.man-row a')) event('manual-open', 'Manual opened');
     else if (t.hasAttribute('data-off-save')) event('manual-save', 'Manual saved offline');
     else if (t.hasAttribute('data-off-open')) event('manual-open-offline', 'Saved manual opened');
-    else if (t.hasAttribute('data-eq')) event('decode-codes', 'Decode: opened unit error codes');
+    else if (t.hasAttribute('data-unit-eq')) event('decode-codes', 'Decode: opened unit error codes');
     else if (t.id === 'dec-charge') event('decode-charging', 'Decode: opened charging tool');
     else if (t.id === 'rep-submit' || t.id === 'rep-share') event('read-error-report', 'Read-error report sent');
   }, true);

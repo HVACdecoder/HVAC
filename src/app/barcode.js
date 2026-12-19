@@ -10,8 +10,9 @@
 (function () {
   'use strict';
   const IN_WORKER = typeof document === 'undefined' && typeof importScripts === 'function';
+  const IN_NODE = typeof document === 'undefined' && !IN_WORKER;   // tests: require('app/barcode.js') -> {classify, fit}
   const BASE = IN_WORKER ? new URL('.', self.location.href).href
-    : new URL('.', (document.currentScript && document.currentScript.src) || location.href).href;
+    : IN_NODE ? '' : new URL('.', (document.currentScript && document.currentScript.src) || location.href).href;
   const ZX_JS = 'barcode/zxing-reader.js', ZX_WASM = 'barcode/zxing_reader.wasm';
   // Plate formats. zxing names; 'Code39' covers standard and full-ASCII (extended).
   const FORMATS = ['Code128', 'Code39', 'ITF', 'DataMatrix', 'QRCode', 'PDF417'];
@@ -74,7 +75,8 @@
     // a single value, maybe with a prefix (1D codes): SN / S/N / SER / S, MN / M/N / MOD / M, P/N / PN
     const v = tidy(t).replace(/\s+/g, ' ');
     const p = /^(S\/N|SN|SER|S|M\/N|MN|MOD|M|P\/N|PN)([\s:#.\-]*)([A-Z0-9][A-Z0-9\-]*)$/.exec(v);
-    if (p && looks(p[3])) {
+    // a bare one-letter prefix is taken off only before a digit ("S1602393269", not "MSZ-GL12NA")
+    if (p && looks(p[3]) && !(p[1].length === 1 && !p[2] && !/^\d/.test(p[3]))) {
       const kk = keyKind(p[1]), rest = p[3], whole = v.replace(/\s+/g, '');
       o[kk] = rest;
       // a bare one-letter prefix may be part of the number itself (Rheem "M..." serials, "S..." models): keep both
@@ -90,13 +92,45 @@
 
   // Which decoder rules (app/decoder.js + decoders.json) a value fits. hint = {lib, brand?}
   function fit(value, hint) {
-    const D = !IN_WORKER && self.HVACDecoder, lib = hint && hint.lib, out = { serial: [], model: [] };
+    const D = (hint && hint.decoder) || (typeof self !== 'undefined' && self.HVACDecoder), lib = hint && hint.lib, out = { serial: [], model: [] };
     if (!D || !lib || !lib.brands || !value) return out;
     const v = D.clean(value);
     for (const b of lib.brands) {
       if (hint.brand && b.id !== hint.brand) continue;
       if ((b.serial || []).some(r => { try { return D.applySerial(r, v); } catch (e) { return false; } })) out.serial.push(b.id);
       if ((b.model || []).some(r => { try { return D.applyModel(r, v); } catch (e) { return false; } })) out.model.push(b.id);
+    }
+    return out;
+  }
+
+  /* toReads(results, {lib, brand?, decoder?}) -> [{kind:'serial'|'model'|'any', value, weight, why, format}]
+     The merge policy for the Decode tab, as reads it can push into its vote (addRead(kind, value, weight, 'barcode')):
+       fits a serial/model rule of the plate's brand ......... 6 (+2 when the code also labels it, e.g. "S:" / SERIAL=)
+       fits a rule of another brand only ..................... 3 (+2 labeled)
+       labeled by the code but fits no rule ................... 3
+       unlabeled, fits no rule .......... kind 'any', weight 1: use only to correct an OCR read it is close to */
+  function toReads(results, hint) {
+    hint = hint || {};
+    const out = [], seen = new Set();
+    const push = (kind, value, weight, why, r) => {
+      const v = String(value || '').toUpperCase().replace(/[\s\-\/.]+/g, '');
+      if (!v || v.length < 5 || !/\d/.test(v) || seen.has(kind + v)) return;
+      seen.add(kind + v); out.push({ kind, value: v, weight, why, format: r.format, text: r.text, box: r.box });
+    };
+    for (const r of results || []) {
+      const c = r.parsed || classify(r.text, r.format);
+      for (const kind of ['serial', 'model']) {
+        const labeled = c[kind];
+        const vals = labeled ? (c.ambiguous ? c.candidates : [labeled]) : (c.kind === 'unknown' || c.kind === 'part' ? c.candidates : []);
+        let any = false;
+        for (const v of vals) {
+          const own = fit(v, hint)[kind].length > 0;
+          const other = !own && hint.brand ? fit(v, { ...hint, brand: null })[kind].length > 0 : false;
+          if (own || other) { push(kind, v, (own ? 6 : 3) + (labeled ? 2 : 0), (own ? 'fits ' : 'fits other-brand ') + kind + ' rule' + (labeled ? ', labeled' : ''), r); any = true; break; }
+        }
+        if (!any && labeled && !c.ambiguous) push(kind, labeled, 3, 'labeled ' + kind + ', no rule fits', r);
+      }
+      if (!c.model && !c.serial && c.kind === 'unknown' && !out.some(o => o.text === r.text)) for (const v of c.candidates) push('any', v, 1, 'unlabeled, no rule fits', r);
     }
     return out;
   }
@@ -148,14 +182,19 @@
       // upright bars: tiles about 1000 x 1700 source px, x enlarged 1.25, y squashed to half
       for (const t of grid(W, H, 1000, 1700, 0.3)) ps.push({ name: `lin${t.i}${t.j}`, group: 'lin', crop: t.crop, scale: tsx, sy: tsy, angle: 0, reader: { formats: lin, tryRotate: false, minLineCount: 1 } });
     }
+    if (lin.length) {
+      // photo turned 90° (bars horizontal): same tiles transposed
+      for (const t of grid(W, H, 1700, 1000, 0.3)) ps.push({ name: `linT${t.i}${t.j}`, group: 'linT', crop: t.crop, scale: tsy, sy: tsx, angle: 0, reader: { formats: lin, tryRotate: true, minLineCount: 1 } });
+    }
     if (mat.length && hi > lo * 1.2) ps.push({ name: 'whole-hi', crop: full, scale: hi, angle: 0, reader: { formats: mat } });
     if (lin.length) {
       // tilted a few degrees (one row must cross every bar of a long, short code)
       const ts = Math.min(1, (o.tiltSide || 2000) / M);
-      for (const a of o.angles || [7, -7]) ps.push({ name: 'tilt' + (a > 0 ? '+' : '') + a, crop: full, scale: ts, angle: a, reader: { formats: lin, tryRotate: false } });
-      // photo turned 90° (bars horizontal): same tiles transposed
-      for (const t of grid(W, H, 1700, 1000, 0.3)) ps.push({ name: `linT${t.i}${t.j}`, group: 'linT', crop: t.crop, scale: tsy, sy: tsx, angle: 0, reader: { formats: lin, tryRotate: true, minLineCount: 1 } });
+      const tf = lin.concat(fm.includes('PDF417') ? ['PDF417'] : []);  // PDF417 rows are as touchy about tilt
+      for (const a of o.angles || [7, -7]) ps.push({ name: 'tilt' + (a > 0 ? '+' : '') + a, crop: full, scale: ts, angle: a, reader: { formats: tf, tryRotate: false } });
     }
+    // small 2D codes (PDF417 rows are only 3 modules tall): full-resolution tiles
+    if (mat.length && hi < 0.9) for (const t of grid(W, H, 1700, 2300, 0.2)) ps.push({ name: `mat${t.i}${t.j}`, group: 'mat', crop: t.crop, scale: 1, angle: 0, reader: { formats: mat } });
     return ps;
   }
 
@@ -194,6 +233,8 @@
   function plausible(r) {
     const f = r.format;
     if (/^ITF/.test(f) && r.text.length < 6) return false;
+    // rating-plate codes hold printable text; a PDF417 read with stray control codes is a misread
+    if (/^PDF417/.test(f) && /[\x00-\x09\x0b\x0c\x0e-\x1c\x7f`]/.test(r.text)) return false;
     if (r.lineCount != null && r.lineCount < 2 && !/^Code128/.test(f) && /^(ITF|Code39)/.test(f)) return false;
     return true;
   }
@@ -205,7 +246,18 @@
     const lin = /^(Code39|Code128|ITF)/.test(r.format);
     if (lin && found.some(f => base(f.format) === base(r.format) && f.text.length > r.text.length && f.text.includes(r.text))) return false;
     if (lin) for (let i = found.length - 1; i >= 0; i--) if (base(found[i].format) === base(r.format) && r.text.length > found[i].text.length && r.text.includes(found[i].text)) found.splice(i, 1);
+    // two different texts from the same spot and format: one is a misread; keep the one that makes more sense
+    const ov = found.findIndex(f => base(f.format) === base(r.format) && iou(f.box, r.box) > 0.3);
+    if (ov >= 0) { if (rank(r.text) <= rank(found[ov].text)) return false; found.splice(ov, 1); }
     found.push({ key, ...r }); return true;
+  }
+  function iou(a, b) {
+    const x = Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)), y = Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+    const i = x * y, u = a.w * a.h + b.w * b.h - i; return u > 0 ? i / u : 0;
+  }
+  function rank(t) {
+    const k = classify(t).kind, odd = (String(t).match(/[^A-Za-z0-9 :=;,.\/\-#&?_\n\r\u001d]/g) || []).length;
+    return ({ 'model+serial': 5, model: 4, serial: 4, url: 3, part: 3, unknown: 2, other: 0 }[k] || 0) - odd * 0.2;
   }
   // enough: two codes (plates carry one or two), or one 2D code that holds both numbers
   function enough(found, o) {
@@ -215,13 +267,18 @@
 
   async function wasmScan(bmp, o, t0, found, stats, isAborted) {
     const zx = await zxReady();
-    const W = bmp.width, H = bmp.height, budget = o.budgetMs == null ? 1500 : o.budgetMs;
+    const W = bmp.width, H = bmp.height, budget0 = o.budgetMs == null ? 1500 : o.budgetMs;
     const ropts = { formats: o.formats || FORMATS, tryHarder: true, tryRotate: true, tryInvert: !!o.tryInvert, tryDownscale: true, maxNumberOfSymbols: 4, textMode: 'HRI', ...(o.reader || {}) };
     let rate = null; // ms per megapixel, measured
     for (const p of o.passes || planPasses(W, H, o)) {
       if (isAborted()) { stats.aborted = true; break; }
-      if (p.group === 'linT' && found.some(f => /^(Code39|Code128|ITF)/.test(f.format))) { stats.skipped.push(p.name); continue; }
+      // bars upright (box wider than tall) or turned (taller than wide): skip the tiles made for the other way
+      const lins = found.filter(f => /^(Code39|Code128|ITF)/.test(f.format));
+      if (p.group === 'lin' && lins.length && lins.every(f => f.box.h > f.box.w)) { stats.skipped.push(p.name); continue; }
+      if (p.group === 'linT' && lins.some(f => f.box.w >= f.box.h)) { stats.skipped.push(p.name); continue; }
       const el = now() - t0;
+      // once something is read, don't spend the whole budget hunting for a second code
+      const budget = found.length ? Math.min(budget0, o.budgetAfterHitMs == null ? budget0 * 0.6 : o.budgetAfterHitMs) : budget0;
       const mp = p.crop.w * p.crop.h * p.scale * (p.sy || p.scale) / 1e6 * (p.angle ? 1.25 : 1);
       if (stats.passes.length && (el + (rate ? rate * mp : 0) > budget)) { stats.skipped.push(p.name); continue; }
       const ts = now();
@@ -239,6 +296,8 @@
       if (enough(found, o)) break;
     }
   }
+
+  if (IN_NODE) { if (typeof module !== 'undefined') module.exports = { classify, fit, toReads, planPasses }; return; }
 
   // ------------------------------------------------------------------ worker side ----------------------------------------
   if (IN_WORKER) {
@@ -354,6 +413,7 @@
      opts.hint       {lib: decoders.json object, brand?: id} -> every result gets .fits {serial:[ids], model:[ids]}
      opts.signal     AbortSignal: stop after the current pass
      opts.stopAfter  stop once this many different codes are found (default 2)
+     opts.budgetAfterHitMs  budget once one code is found (default 0.6 x budgetMs)
      opts.formats    zxing format names (default the six plate formats)
      opts.tryInvert  also read light-on-dark codes (slower; default false)
      opts.stats      an object that receives {engine, ms, passes:[{name, ms, mp, found}], skipped:[...]} */
@@ -416,5 +476,5 @@
     }
   }
 
-  self.HVACBarcode = { ready, scan, classify, fit, FORMATS, _planPasses: planPasses };
+  self.HVACBarcode = { ready, scan, classify, fit, toReads, FORMATS, _planPasses: planPasses };
 })();

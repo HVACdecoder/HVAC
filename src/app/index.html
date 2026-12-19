@@ -31,6 +31,7 @@ button{cursor:pointer}
 a{color:var(--blue2)}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.man-brand{display:flex;align-items:center;gap:.6rem;margin:.8rem 0 .4rem;font-weight:600}.man-brand select{flex:1;min-width:0;font:inherit;font-weight:500;padding:.55rem .6rem;border-radius:10px;border:1.5px solid var(--line,#999);background:var(--card,transparent);color:inherit}
 </style>
 </head>
 <body>
@@ -306,13 +307,25 @@ window.manualByUrl=u=>{const m=M&&M.find(x=>x.u===u);if(m)return{...m,kl:KL[m.k]
  for(const e of Object.values(eqById))for(const x of e.manuals||[])if(x.url===u)return{u,ti:x.title,k:'service',kl:'Literature',bn:e._b.name,s:e.name};return null};
 // literature link on code pages, with the same "Save offline" button as the Manuals tab
 const litLink=m=>{const o={u:m.url,ti:m.title};const btn=window.OfflineDocs?OfflineDocs.button(o):'';return btn?`<div class="man-row"><a href="${esc(m.url)}" rel="noopener">${esc(m.title)}</a>${btn}</div>`:`<a href="${esc(m.url)}" rel="noopener">${esc(m.title)}</a>`};
-function findManuals(text,kind){
+// One brand chip per manufacturer group; each manual's own brand names still show in the results.
+const MFAM={carrier:'Carrier / Bryant / Payne',icp:'ICP (Heil, Tempstar, Comfortmaker, Day & Night, KeepRite, Arcoaire)',goodman:'Goodman / Amana / Daikin (ducted)',daikin:'Daikin (ductless & VRV)',york:'York / Luxaire / Coleman',lennox:'Lennox',allied:'Armstrong / Ducane / AirEase / Concord',nordyne:'Nortek (Frigidaire, Maytag, Gibson, Westinghouse, Intertherm)',trane:'Trane / American Standard',rheem:'Rheem / Ruud / Richmond',bosch:'Bosch / Buderus',aosmith:'A.O. Smith / State / Lochinvar / American / Reliance','bradford-white':'Bradford White','mitsubishi-electric':'Mitsubishi Electric',fujitsu:'Fujitsu',lg:'LG',samsung:'Samsung',gree:'Gree',midea:'Midea / MRCOOL',panasonic:'Panasonic',senville:'Senville',rinnai:'Rinnai',navien:'Navien',noritz:'Noritz',takagi:'Takagi',copeland:'Copeland','universal-boards':'Universal replacement boards'};
+const famName=b=>MFAM[b]||b;
+// Individual brand names on a manual: "Carrier / Bryant / Payne" -> Carrier, Bryant, Payne;
+// "Nortek (Frigidaire, Gibson, Maytag)" -> Nortek, Frigidaire, Gibson, Maytag; qualifiers like "(Emerson)" are dropped.
+const NAMEFIX={'A. O. Smith':'A.O. Smith','Armstrong Air (Aire-Flo)':'Armstrong Air','Bosch (heat pumps & furnaces)':'Bosch','Bosch AquaStar':'Bosch','Copeland (Emerson)':'Copeland','MRCOOL':'MrCool','Universal replacement boards':'Universal boards'};
+const brandNames=m=>{if(m._names)return m._names;const out=[];
+ for(let part of (m.bn||famName(m.b)).split('/')){part=part.trim();if(!part)continue;
+  const pm=part.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+  if(pm&&pm[2].includes(',')){out.push(pm[1].trim());for(const x of pm[2].split(','))out.push(x.trim())}
+  else out.push(NAMEFIX[part]||(pm?pm[1].trim():part))}
+ return m._names=[...new Set(out.map(x=>NAMEFIX[x]||x).filter(Boolean))]};
+function findManuals(text,kind,brand){
  const mine=(window.OfflineDocs?OfflineDocs.mine():[]).map(m=>({b:'',bn:'My PDF',s:'Added by me',p:m.p||[],t:'',k:m.k,ti:m.ti,d:'',u:m.u}));
  const M2=mine.concat(M);
  const c=cleanM(text), toks=text.toLowerCase().split(/\s+/).filter(Boolean);
- if(!c)return M2.filter(m=>!kind||m.k===kind);
+ if(!c)return M2.filter(m=>(!kind||m.k===kind)&&(!brand||brandNames(m).includes(brand)));
  const out=[];
- for(const m of M2){if(kind&&m.k!==kind)continue;let sc=0;
+ for(const m of M2){if(kind&&m.k!==kind)continue;if(brand&&!brandNames(m).includes(brand))continue;let sc=0;
   for(const p of m.p){if(c.startsWith(p))sc=Math.max(sc,50+p.length);else if(c.length>=3&&p.startsWith(c))sc=Math.max(sc,30)}
   if(!sc){const hay=(m.bn+' '+m.b+' '+m.s+' '+m.ti+' '+m.d).toLowerCase();if(toks.every(t=>hay.includes(t)||cleanM(hay).includes(cleanM(t))))sc=10}
   if(sc)out.push([sc,m])}
@@ -367,13 +380,14 @@ function render(){
   if(window.OfflineDocs&&!text)h.push(OfflineDocs.savedSection());
   if(!M){h.push('<p class="empty">Loading manual library…</p>')}
   else{
-   const found=findManuals(text,st.mk), byB={};
-   if(!text){
-    const cnt={};for(const m of M)cnt[m.bn||m.b]=(cnt[m.bn||m.b]||0)+1;
-    h.push(`<p class="meta">${M.length.toLocaleString()} documents. Start typing a model number, e.g. 4TWL9036, 59TN6, ML180, MSZ-GL.</p><div class="chips">${Object.entries(cnt).sort().map(([n,c])=>`<button class="chip" data-mq="${esc(n)}">${esc(n)} · ${c}</button>`).join('')}</div>`);
+   const found=(text||st.mb)?findManuals(text,st.mk,st.mb):[], byB={};
+   const cnt=window._manBrandCnt||(window._manBrandCnt=(()=>{const c={};for(const m of M)for(const n of brandNames(m))c[n]=(c[n]||0)+1;return c})());
+   h.push(`<label class="man-brand">Brand <select id="man-brand"><option value="">All brands</option>${Object.keys(cnt).sort((a,b)=>a.localeCompare(b)).map(b=>`<option value="${esc(b)}"${b===st.mb?' selected':''}>${esc(b)} (${cnt[b].toLocaleString()})</option>`).join('')}</select></label>`);
+   if(!text&&!st.mb){
+    h.push(`<p class="meta">${M.length.toLocaleString()} documents. Type a model number above (e.g. 4TWL9036, 59TN6, ML180, MSZ-GL), or pick a brand.</p>`);
    } else if(!found.length) h.push('<p class="empty">No manuals match. Try fewer characters of the model number (the series part, like 4TWL or GMVC96).</p>');
    else {
-    for(const m of found.slice(0,300)){(byB[(m.bn||m.b)+' '+m.s]??=[]).push(m)}
+    for(const m of found.slice(0,300)){(byB[(m.bn||famName(m.b))+' '+m.s]??=[]).push(m)}
     h.push(`<p class="meta">${found.length} document${found.length===1?'':'s'}${found.length>300?' (showing 300)':''}</p>`);
     for(const [g,ms] of Object.entries(byB))h.push(`<h3>${esc(g)}</h3><div class="links">${ms.map(manLink).join('')}</div>`);
    }
@@ -444,6 +458,7 @@ function treeUndo(){if(st.path.length>1){st.path.pop();return true}const f=(st.s
 let brandListY=0;
 function backFromEq(){const f=st.eqFrom;st.eq=null;st.eqFrom=null;if(f){st.rec=f.rec;q.value=f.q;st.brand=f.brand}render()}
 function backFromBrand(){st.brand=null;st.eq=null;render();requestAnimationFrame(()=>scrollTo(0,brandListY))}
+view.addEventListener('change',ev=>{if(ev.target.id==='man-brand'){st.mb=ev.target.value||null;render()}});
 view.addEventListener('click',ev=>{const el=ev.target.closest('button');if(!el)return;const d=el.dataset;
  if(d.rec){st.rec=d.rec;render()}
  else if(d.brand){brandListY=scrollY;st.brand=d.brand;render();scrollTo(0,0)}

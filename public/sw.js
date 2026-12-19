@@ -13,11 +13,11 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "674f74c79e6d";
+const VERSION = "9a0ccf1f7f0f";
 const PRECACHE = [
-  ["./", "6aed5240bc05492b", 42917],
+  ["./", "303c3cddf513b9a9", 45570],
   ["./apple-touch-icon.png", "7d9284e95a9f41e3", 5375],
-  ["./barcode.js", "cd2272e869709cad", 24626],
+  ["./barcode.js", "dc90c40035d6af4b", 29180],
   ["./barcode/LICENSE-zxing-cpp.txt", "ff2caf147ba5d1ec", 11696],
   ["./barcode/LICENSE-zxing-wasm.txt", "8eec0f8ef302d4df", 1249],
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
@@ -37,7 +37,7 @@ const PRECACHE = [
   ["./icon.svg", "7567dcd7c48b5d32", 405],
   ["./manifest.webmanifest", "f2ed7c711c31dcbb", 1371],
   ["./manuals.json", "60c41a2706d63950", 8093168],
-  ["./metrics.js", "dce89618fd717fe9", 5501],
+  ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
   ["./ocr/eng-traineddata.js", "12c77fc6690dea2d", 3937274],
   ["./ocr/tesseract-core-lstm.wasm.js", "eef5f8b2f8e20e15", 3896484],
@@ -61,7 +61,7 @@ const PRECACHE = [
   ["./tools/recalls.js", "6fa74bc94f9a3db8", 8745],
   ["./tools/recalls.json", "dffce75d304abdfe", 163883],
   ["./tools/warranty.json", "8476e82a639d9d4b", 21090],
-  ["./unitinfo.js", "8a6351d4ebdf5584", 5377]
+  ["./unitinfo.js", "278e8abac07503ec", 5391]
 ];
 // @@BUILD-END@@
 

@@ -93,10 +93,12 @@ def plate(symbols, size=(3024, 4032), model='GSX140361KD', serial='1602393269', 
             d.text((px + fs, y), t, fill=25, font=ff); y += int(fs * 1.6)
         else:
             y += int(fs * 1.6)
+    boxes = []
     for (sym, slot) in symbols:
         sy = slots[min(slot, len(slots) - 1)]
         sx = px + fs + (rnd.randint(0, max(0, pw // 3)) if sym.width < pw // 2 else 0)
-        img.paste(sym, (sx, sy))
+        img.paste(sym, (sx, sy)); boxes.append([sx, sy, sym.width, sym.height])
+    img.boxes = boxes
     return img
 
 
@@ -194,7 +196,7 @@ def main():
     for pi, pair in enumerate(pairs):
         for cname, mpx, c in pconds:
             parts = [(render_symbol(fmt, txt, module_for(fmt, mpx)), slot) for slot, (fmt, txt) in enumerate(pair)]
-            a = to_np(plate(parts))
+            pim = plate(parts); a = to_np(pim)
             if c.get('rot90'): a = np.ascontiguousarray(np.rot90(a))
             if 'rot' in c: a = rotate(a, c['rot'])
             if 'persp' in c: a = perspective(a, c['persp'])
@@ -203,7 +205,9 @@ def main():
             a = noise(a, 5)
             name = f'plate_{pi:02d}_{cname}'
             f = save(out, name, a, c.get('q', 88))
-            man.append({'file': f, 'set': 'plate', 'cond': cname, 'fmt': '+'.join(p[0] for p in pair), 'expect': [p[1] for p in pair]})
+            e = {'file': f, 'set': 'plate', 'cond': cname, 'fmt': '+'.join(p[0] for p in pair), 'expect': [p[1] for p in pair]}
+            if not any(k in c for k in ('rot', 'rot90', 'persp')): e['boxes'] = pim.boxes  # symbol boxes incl. quiet zone, photo px
+            man.append(e)
     # C. negatives: plates with text only (false positives?)
     for k in range(2 if quick else 4):
         a = to_np(plate([], model=['GSX140361KD', '24ACC636A003', 'RU199IN', 'MSZ-GL12NA'][k], serial=['1602393269', '23252K4CCF', '0512E12345', '4000123T'][k]))

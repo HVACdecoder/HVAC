@@ -81,7 +81,7 @@
         const top = (e.codes || []).slice(0, 6).map(c => `<li><b>${esc(c.code)}</b> ${esc(c.title || c.meaning || '')}</li>`).join('');
         h.push(`<div class="dec-card"><b>${esc(b.name)}: ${esc(e.name)}</b><br><span class="meta">${esc(e.codeDisplay || '')}</span>
           <ul class="tm-codes">${top}</ul>
-          <button class="go" data-eq="${esc(b.id)}|${esc(e.id)}">All ${(e.codes || []).length} codes</button></div>`);
+          <button class="go" data-unit-eq="${esc(b.id)}|${esc(e.id)}">All ${(e.codes || []).length} codes</button></div>`);
       }
       if (sets.length > 1) h.push('<p class="meta">More than one board fits this model number. Check the label inside the door to tell which one this unit has.</p>');
     }
@@ -98,8 +98,8 @@
   }
 
   document.addEventListener('click', ev => {
-    const b = ev.target.closest('[data-eq]'); if (!b) return;
-    const [brand, eq] = b.dataset.eq.split('|');
+    const b = ev.target.closest("[data-unit-eq]"); if (!b) return;
+    const [brand, eq] = b.dataset.unitEq.split('|');
     if (window.openEq) window.openEq(brand, eq);
   });
 

@@ -3,11 +3,12 @@
 
     python3 scripts/build_site.py                              # barcode.js + barcode/ are copied into dist/site
     python3 scripts/barcode_synth.py /tmp/bc_test              # ~240 test images + manifest.json (once)
-    python3 site/test_barcode.py /tmp/bc_test [--engine wasm|auto|both] [--budget 1500] [--unlimited] [--only plate] [--json out.json]
+    python3 site/test_barcode.py /tmp/bc_test [--engine wasm|auto|mock|both|wasm,mock] [--budget 1500] [--unlimited] [--only plate] [--json out.json]
 
 Serves dist/site with site/serve_local.mjs, opens a blank page on that origin that loads barcode.js, and scans every
 image (fetched as a Blob, so JPEG decoding is part of the time, as in the app). --engine wasm hides BarcodeDetector
-(forces the WASM path); auto uses BarcodeDetector when the browser has it. Prints a table per set/condition.
+(forces the WASM path); auto uses BarcodeDetector when the browser has it; mock installs a stand-in
+BarcodeDetector (zxing, one read of the whole image) to exercise the native path and its WASM fallback. Prints a table per set/condition.
 """
 import argparse, collections, json, os, subprocess, sys, time
 from playwright.sync_api import sync_playwright
@@ -15,12 +16,33 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8793
 BASE = f'http://localhost:{PORT}/'
+# A stand-in BarcodeDetector (single read of the whole image with zxing) to exercise the native code path,
+# its box mapping and its WASM fallback: headless Linux Chrome has no BarcodeDetector.
+MOCK = r'''
+window.BarcodeDetector = class {
+  static async getSupportedFormats() { return ['code_128','code_39','itf','data_matrix','qr_code','pdf417','ean_13']; }
+  constructor(o) { this.f = o && o.formats; }
+  async detect(src) {
+    if (!window.__zx) window.__zx = (async () => {
+      if (!window.ZXingWASM) await new Promise((r, j) => { const s = document.createElement('script'); s.src = 'barcode/zxing-reader.js'; s.onload = r; s.onerror = j; document.head.appendChild(s); });
+      const b = await (await fetch('barcode/zxing_reader.wasm')).arrayBuffer();
+      await ZXingWASM.prepareZXingModule({ overrides: { wasmBinary: b }, fireImmediately: true }); return ZXingWASM; })();
+    const zx = await window.__zx, w = src.width, h = src.height, c = new OffscreenCanvas(w, h), g = c.getContext('2d'); g.drawImage(src, 0, 0);
+    const rs = await zx.readBarcodes(g.getImageData(0, 0, w, h), { formats: ['Code128','Code39','ITF','DataMatrix','QRCode','PDF417'], tryHarder: true });
+    const map = { Code128:'code_128', Code39:'code_39', Code39Ext:'code_39', Code39Std:'code_39', ITF:'itf', DataMatrix:'data_matrix', QRCode:'qr_code', PDF417:'pdf417' };
+    return rs.filter(r => r.isValid).map(r => { const p = r.position, pts = [p.topLeft, p.topRight, p.bottomRight, p.bottomLeft], xs = pts.map(q => q.x), ys = pts.map(q => q.y);
+      return { rawValue: r.text, format: map[r.format] || 'unknown', cornerPoints: pts, boundingBox: { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) } }; });
+  }
+};
+'''
 PAGE = '<!doctype html><meta charset="utf-8"><title>barcode test</title><script src="barcode.js"></script>'
 
 
 def run_engine(pw, args, man, engine):
     browser = pw.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
     ctx = browser.new_context()
+    if engine == 'mock':
+        ctx.add_init_script(MOCK)
     if engine == 'wasm':
         ctx.add_init_script('try{delete window.BarcodeDetector}catch(e){}; window.BarcodeDetector=undefined; delete window.BarcodeDetector;')
     page = ctx.new_page()
@@ -50,7 +72,14 @@ def run_engine(pw, args, man, engine):
         got = [x['text'] for x in r['res']]
         hit = [e for e in m['expect'] if e in got]
         extra = [g for g in got if g not in m['expect']]
-        rows.append({**m, 'engine': engine, 'ms': r['ms'], 'dec': r['dec'], 'hit': len(hit), 'n': len(m['expect']), 'extra': extra, 'res': r['res'], 'stats': r['stats']})
+        badbox = []
+        for e, bx in zip(m['expect'], m.get('boxes') or []):
+            for x in r['res']:
+                if x['text'] == e:
+                    cx, cy = x['box']['x'] + x['box']['w'] / 2, x['box']['y'] + x['box']['h'] / 2
+                    if not (bx[0] - 20 <= cx <= bx[0] + bx[2] + 20 and bx[1] - 20 <= cy <= bx[1] + bx[3] + 20): badbox.append((e, x['box'], bx))
+        if badbox: print('  BOX MISMATCH', m['file'], badbox, flush=True)
+        rows.append({**m, 'engine': engine, 'ms': r['ms'], 'dec': r['dec'], 'hit': len(hit), 'n': len(m['expect']), 'extra': extra, 'badbox': len(badbox), 'boxed': len([1 for e, _ in zip(m['expect'], m.get('boxes') or []) if e in got]), 'res': r['res'], 'stats': r['stats']})
         if args.verbose or (len(hit) < len(m['expect'])) or extra:
             print(f"  {m['file']:40s} {len(hit)}/{len(m['expect'])} {r['ms']:6.0f}ms  got={got} extra={extra} passes={[p['name'] for p in r['stats'].get('passes', [])]}", flush=True)
     browser.close()
@@ -77,6 +106,7 @@ def table(rows):
     for r in rows:
         for f, e in zip(r['fmt'].split('+'), r['expect']):
             k = (r['engine'], r['set'], f); fmt[k][0] += 1; fmt[k][1] += e in [x['text'] for x in r['res']]
+    print(f"\nbox check (untransformed plates): {sum(r['boxed'] for r in rows) - sum(r['badbox'] for r in rows)}/{sum(r['boxed'] for r in rows)} found codes have their box centre inside the pasted symbol")
     print('\nper format:')
     for (eng, st, f), (n, h) in sorted(fmt.items()):
         print(f'  {eng:6s} {st:6s} {f:11s} {h}/{n}')
@@ -96,7 +126,7 @@ def main():
     rows = []
     try:
         with sync_playwright() as pw:
-            for eng in (['wasm', 'auto'] if args.engine == 'both' else [args.engine]):
+            for eng in (['wasm', 'auto'] if args.engine == 'both' else args.engine.split(',')):
                 rows += run_engine(pw, args, man, eng)
     finally:
         srv.terminate()
