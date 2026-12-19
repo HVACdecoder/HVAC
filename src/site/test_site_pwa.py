@@ -105,12 +105,13 @@ def run(site):
         page.click('nav button[data-v=tools]')
         page.wait_for_timeout(400)
         tv = page.text_content('#view') or ''
-        check('offline: Tools list (incl. Install & offline)', 'Install & offline' in tv and 'About' in tv)
-        page.click('button[data-tool=install]')
-        page.wait_for_timeout(500)
+        check('offline: Tools list (install/about moved to the About tab)', 'PT chart' in tv and 'Install & offline' not in tv)
+        page.click('nav button[data-v=about]')
+        page.wait_for_timeout(600)
         iv = page.text_content('#view') or ''
-        check('Install & offline tool shows ready + version', 'Ready — works with no signal' in iv and version in iv, iv[:160].strip())
-        page.click('button[data-back=tool]')
+        check('About tab: install & offline section shows ready + version', 'Ready — works with no signal' in iv and version in iv, iv[:160].strip())
+        page.click('nav button[data-v=tools]')
+        page.wait_for_timeout(400)
         rows = page.query_selector_all('button[data-tool]')
         ids = [r.get_attribute('data-tool') for r in rows]
         opened = 0

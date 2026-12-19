@@ -34,7 +34,7 @@
 <h3>Updates</h3>
 <p>New codes, formats and manual links arrive with site updates. When one is ready the app shows “Update available — Reload”.</p>
 <h3>Open-source software</h3>
-<p>Text recognition: Tesseract.js and the Tesseract English model (Apache License 2.0). PDF viewer: PDF.js by Mozilla (Apache License 2.0).</p>
+<p>Text recognition: Tesseract.js and the Tesseract English model (Apache License 2.0). PDF viewer: PDF.js by Mozilla (Apache License 2.0). HEIC photo conversion: heic-to / libheif (LGPL-3.0).</p>
 <p class="meta" id="ab-built"></p></div>`;
     // counts from the loaded libraries
     Promise.all([

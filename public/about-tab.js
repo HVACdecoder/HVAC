@@ -1,0 +1,90 @@
+/* About tab: a note from the developer, photo-sharing and other settings, install & offline, and help.
+   Photo-sharing settings live in localStorage ('share.enabled', default off; 'share.wifiOnly', default on).
+   decode-ui.js reads the same keys and, when present, window.HVACShare provides { status(), sendNow(), refresh() }. */
+(function () {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch (e) {} };
+
+  const NOTE = `I'm an HVAC service technician, and I built HVAC Tools because I wanted one place for error codes,
+model and serial decoding, manuals and field calculators that still works in an attic or crawlspace with no signal.
+It's free, and I have no plans to put ads in it or charge for it — it's meant to be a useful tool for techs.`;
+  const ASK = `If you can, please turn on photo sharing below. Every rating plate you confirm helps the scanner read more
+brands and tougher photos correctly — for you and everyone else using it.`;
+
+  function css() {
+    if (document.getElementById('abt-css')) return;
+    const st = document.createElement('style'); st.id = 'abt-css';
+    st.textContent = `.abt h3{margin:24px 0 8px}.abt .note{font-size:1.02rem;line-height:1.5}
+.abt .card{border:1.5px solid var(--edge,#888);border-radius:14px;padding:14px 14px 10px;margin:12px 0}
+.abt .tg{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line,#ddd)}
+.abt .tg:first-of-type{border-top:0}.abt .tg input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#1546b8}
+.abt .tg b{display:block}.abt .seg{display:inline-flex;border:1.5px solid var(--edge,#888);border-radius:10px;overflow:hidden}
+.abt .seg button{border:0;padding:8px 14px;background:transparent;color:inherit;font:inherit}.abt .seg button[aria-pressed=true]{background:#1546b8;color:#fff}
+.abt .wait{margin:6px 0 4px}`;
+    document.head.appendChild(st);
+  }
+
+  function shareCard() {
+    if (!window.HVACShare) return `<div class="card" id="abt-share"><p class="meta">Photo sharing is coming in the next update.
+Once it's here, you'll be able to turn it on right here.</p></div>`;
+    const on = get('share.enabled', false), wifi = get('share.wifiOnly', true);
+    const S = window.HVACShare, s = S && S.status ? S.status() : null;
+    const waiting = s && s.waiting ? `<p class="wait">${s.waiting} photo${s.waiting === 1 ? '' : 's'} waiting (about ${(s.bytes / 1048576).toFixed(1)} MB)
+      <button class="chip" id="abt-send">Send now</button></p>` : '';
+    return `<div class="card" id="abt-share">
+<label class="tg"><input type="checkbox" id="abt-share-on"${on ? ' checked' : ''}><span><b>Share plate photos to improve scanning</b>
+<span class="meta">After you confirm a model and serial, the app sends a crop of just the rating plate and the confirmed numbers.
+No location or photo details, no name or account — only an anonymous ID for this phone. Off unless you turn it on.</span></span></label>
+<label class="tg"><input type="checkbox" id="abt-wifi"${wifi ? ' checked' : ''}${on ? '' : ' disabled'}><span><b>Wi-Fi only</b>
+<span class="meta">Photos wait on this phone until it's on Wi-Fi. iPhones don't tell websites which network they're on, so with this on,
+iPhone photos wait until you tap Send now. Each photo is roughly 200–500 KB.</span></span></label>
+${waiting}</div>`;
+  }
+
+  window.renderAbout = function (view) {
+    css();
+    const theme = (() => { try { return localStorage.getItem('hvac-theme') || 'auto'; } catch (e) { return 'auto'; } })();
+    view.innerHTML = `<div class="abt"><h2>About</h2>
+<p class="note">${esc(NOTE)}</p>
+<p class="note"><b>${esc(ASK)}</b></p>
+<h3>Help improve scanning</h3>${shareCard()}
+<h3>Settings</h3>
+<div class="card"><div class="tg" style="align-items:center"><span style="flex:1"><b>Appearance</b></span>
+<span class="seg" role="group" aria-label="Appearance">${['auto', 'light', 'dark'].map(t => `<button data-abt-theme="${t}" aria-pressed="${t === theme}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</span></div>
+<div class="tg"><span><b>Number colors</b><span class="meta">Change the colors used for each part of a model or serial number from Decode → Colors.</span></span></div></div>
+<h3>Install &amp; offline</h3><div id="abt-install"></div>
+<h3>What the app does</h3><div id="abt-help"></div></div>`;
+    const T = window.HVACTools || [], ctx = { esc, store: window.HVACStore || { get: (k, d) => d, set() {} } };
+    for (const [id, host] of [['install', 'abt-install'], ['about', 'abt-help']]) {
+      const t = T.find(x => x.id === id), el = document.getElementById(host);
+      if (t && el) { try { t.render(el, ctx); } catch (e) { el.innerHTML = '<p class="meta">Couldn’t show this section.</p>'; } }
+    }
+  };
+
+  document.addEventListener('change', e => {
+    const id = e.target.id;
+    if (id === 'abt-share-on') {
+      set('share.enabled', e.target.checked);
+      const w = document.getElementById('abt-wifi'); if (w) w.disabled = !e.target.checked;
+      window.HVACMetrics && window.HVACMetrics.event(e.target.checked ? 'share-on' : 'share-off', e.target.checked ? 'Photo sharing turned on' : 'Photo sharing turned off');
+      window.HVACShare && window.HVACShare.refresh && window.HVACShare.refresh();
+    } else if (id === 'abt-wifi') {
+      set('share.wifiOnly', e.target.checked);
+      window.HVACShare && window.HVACShare.refresh && window.HVACShare.refresh();
+    }
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-abt-theme],#abt-send');
+    if (!b) return;
+    if (b.id === 'abt-send') {
+      b.disabled = true; b.textContent = 'Sending…';
+      Promise.resolve(window.HVACShare && window.HVACShare.sendNow && window.HVACShare.sendNow()).finally(() => {
+        const c = document.getElementById('abt-share'); if (c) c.outerHTML = shareCard();
+      });
+      return;
+    }
+    if (window.setTheme) window.setTheme(b.dataset.abtTheme);
+    document.querySelectorAll('[data-abt-theme]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  });
+})();

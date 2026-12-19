@@ -32,6 +32,7 @@ a{color:var(--blue2)}
 .wrap{max-width:900px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .man-brand{display:flex;align-items:center;gap:.6rem;margin:.8rem 0 .4rem;font-weight:600}.man-brand select{flex:1;min-width:0;font:inherit;font-weight:500;padding:.55rem .6rem;border-radius:10px;border:1.5px solid var(--line,#999);background:var(--card,transparent);color:inherit}
+#stats{display:none}
 </style>
 </head>
 <body>
@@ -62,6 +63,7 @@ nav button[aria-selected=true]{opacity:1;border-color:var(--red)}
    <button role="tab" data-v="codes" aria-selected="false">Codes</button>
    <button role="tab" data-v="manuals" aria-selected="false">Manuals</button>
    <button role="tab" data-v="tools" aria-selected="false">Tools</button>
+   <button role="tab" data-v="about" aria-selected="false">About</button>
   </nav>
  </div>
 </header>
@@ -278,12 +280,13 @@ let favs=store.get('hvac-favs',[]);
 const themeBtn=$('#theme'),THEMES=['auto','light','dark'],TL={auto:'Auto',light:'Light',dark:'Dark'};
 const applyTheme=t=>{if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;themeBtn.textContent=TL[t];themeBtn.setAttribute('aria-label','Theme: '+TL[t]+'. Tap to change.');store.set('hvac-theme-v',t);try{localStorage.setItem('hvac-theme',t)}catch(e){}};
 applyTheme(store.get('hvac-theme-v','auto'));
+window.setTheme=applyTheme;window.HVACStore=store;
 themeBtn.onclick=()=>{const c=store.get('hvac-theme-v','auto');applyTheme(THEMES[(THEMES.indexOf(c)+1)%3])};
 const setTab=t=>{if(t!==st.tab&&typeof tabQ!=='undefined'){tabQ[st.tab]=q.value;q.value=tabQ[t]||''}st.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===t));if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);render()};
 // each tab keeps its own search text, so a Troubleshoot search doesn't follow you to Codes
 const tabQ={};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{st.eq=st.rec=st.tree=null;st.eqFrom=null;st.path=[];setTab(b.dataset.v)});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['codes','decode','manuals','tools'].includes(h)&&h!==st.tab)setTab(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['codes','decode','manuals','tools','about'].includes(h)&&h!==st.tab)setTab(h)});
 
 function index(){
  recs=[];eqById={};brandById={};
@@ -344,9 +347,10 @@ const chips=(items,cur,attr,cls)=>`<div class="chips${cls?' '+cls:''}">${items.m
 const typesPresent=()=>Object.keys(TYPES).filter(t=>D.brands.some(b=>(b.equipment||[]).some(e=>e.type===t)));
 
 function render(){
- q.hidden=st.tab==='decode'||st.tab==='tools'||(st.tab==='troubleshoot'&&!!st.tree);
+ q.hidden=st.tab==='decode'||st.tab==='tools'||st.tab==='about'||(st.tab==='troubleshoot'&&!!st.tree);
  if(st.tab==='decode')return window.renderDecode&&window.renderDecode(view);
  if(st.tab==='tools')return renderTools();
+ if(st.tab==='about'){if(window.renderAbout)window.renderAbout(view);return}
  const h=[], text=q.value.trim();
  if(st.tab==='codes'){
   if(st.rec){const r=recs.find(x=>x.key===st.rec);if(r)return renderCode(r)}
@@ -400,7 +404,7 @@ function render(){
  view.innerHTML=h.join('');
 }
 function renderTools(){
- const T=(window.HVACTools||[]).slice().sort((a,b)=>(a.order||99)-(b.order||99));
+ const T=(window.HVACTools||[]).filter(x=>x.id!=='about'&&x.id!=='install').sort((a,b)=>(a.order||99)-(b.order||99));
  const t=st.tool&&T.find(x=>x.id===st.tool);
  if(t){view.innerHTML=`<button class="back" data-back="tool">← All tools</button><h2>${esc(t.title)}</h2><div id="tool-host"></div>`;
   const host=document.getElementById('tool-host');
@@ -493,7 +497,7 @@ window.openTool=id=>{st.tool=id;setTab('tools');scrollTo(0,0)};
 window.openBrand=id=>{if(!brandById[id])return false;st.brand=id;st.eq=null;st.rec=null;q.value='';setTab('codes');scrollTo(0,0);return true};window.hasBrand=id=>!!brandById[id];window.openEq=(b,e)=>{if(!brandById[b])return false;st.brand=b;st.eq=e;st.rec=null;q.value='';setTab('codes');scrollTo(0,0);return true};
 let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{st.rec=null;render()},120)});
 
-const h0=location.hash.slice(1);if(h0==='codes')history.replaceState(null,'','#decode');if(['decode','manuals','tools'].includes(h0)){st.tab=h0;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===h0))}
+const h0=location.hash.slice(1);if(h0==='codes')history.replaceState(null,'','#decode');if(['decode','manuals','tools','about'].includes(h0)){st.tab=h0;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===h0))}
 view.innerHTML='<p class="empty">Loading…</p>';
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;D.brands=D.brands||[];D.trees=D.trees||[];window.HVAC_DATA=D;index();
  const ne=D.brands.reduce((s,b)=>s+b.equipment.length,0);
@@ -517,5 +521,6 @@ window.HVAC_REPORT=window.HVAC_REPORT||{url:'https://script.google.com/macros/s/
 <script src="unitinfo.js"></script>
 <script src="metrics.js"></script>
 <script src="pwa.js"></script>
+<script src="about-tab.js"></script>
 </body>
 </html>
