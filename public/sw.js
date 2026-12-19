@@ -13,16 +13,18 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "8461858bd8f4";
+const VERSION = "10e0b96a8a86";
 const PRECACHE = [
-  ["./", "affc455ccb063659", 42768],
+  ["./", "4c5d961f85cb755b", 42817],
   ["./apple-touch-icon.png", "7d9284e95a9f41e3", 5375],
   ["./data.json", "2ef1fd2be7123a07", 702070],
-  ["./decode-ui.js", "8154651e628c18f9", 144412],
+  ["./decode-ui.js", "cacb4bd6682ecadf", 146451],
   ["./decoder.js", "1e22dba5807e18ae", 7949],
   ["./decoders.json", "72d84eef163e2aaa", 175231],
   ["./fonts/OFL-Archivo.txt", "c3c8402eec0e31dc", 4503],
   ["./fonts/archivo.woff2", "e3a28eade21a900c", 90104],
+  ["./heic/LICENSE-heic-to.txt", "dbd7222d8026e5d6", 8177],
+  ["./heic/heic-to.js", "99e4d1226915db5a", 3228942],
   ["./icon-192.png", "f4f81ce804bcc7c4", 8371],
   ["./icon-512.png", "bcf7bd0652f8be70", 24428],
   ["./icon-maskable-192.png", "bbaabb3742deeaa0", 5013],

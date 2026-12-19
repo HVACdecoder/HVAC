@@ -1022,6 +1022,42 @@ function dateAgrees(pd, ser) {
 //      four sizes — stopping a number as soon as two of those close reads agree;
 //   4. the subcooling target and a second date read (only when needed) finish in the background ("Checking details…")
 //      and can update only the date and the charging info, never the model or serial.
+// HEIC / HEIF photos (iPhone and many Android cameras): browsers other than Safari can't open them, so they're
+// converted to JPEG on the phone first. The converter (heic/heic-to.js, ~3 MB) loads only the first time it's needed.
+async function isHeicFile(file) {
+  if (/hei[cf]/i.test((file.type || '') + ' ' + (file.name || ''))) return true;
+  try {
+    const b = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+    const tag = String.fromCharCode(...b.slice(4, 12));
+    return /^ftyp(heic|heix|heim|heis|hevc|hevx|mif1|msf1|avci)/.test(tag);
+  } catch (e) { return false; }
+}
+let heicLib = null;
+function loadHeic() {
+  return heicLib || (heicLib = new Promise((res, rej) => {
+    if (window.HeicTo) return res(window.HeicTo);
+    const sc = document.createElement('script'); sc.src = 'heic/heic-to.js';
+    sc.onload = () => window.HeicTo ? res(window.HeicTo) : rej(new Error('heic'));
+    sc.onerror = () => { heicLib = null; rej(new Error('heic')); };
+    document.head.appendChild(sc);
+  }));
+}
+async function photoFile(file) {
+  if (!file || !(await isHeicFile(file))) return file;
+  try { const bmp = await createImageBitmap(file); bmp.close && bmp.close(); return file; } catch (e) {}  // Safari opens HEIC itself
+  ds.status = 'Converting HEIC photo…'; draw();
+  try {
+    const HeicTo = await loadHeic();
+    const jpg = await HeicTo({ blob: file, type: 'image/jpeg', quality: 0.97 });
+    ds.status = '';
+    return new File([jpg], (file.name || 'photo').replace(/\.(heic|heif)$/i, '') + '.jpg', { type: 'image/jpeg', lastModified: file.lastModified || Date.now() });
+  } catch (e) {
+    ds.status = navigator.onLine === false && !heicLib
+      ? 'This HEIC photo needs the converter, which hasn’t been saved for offline use yet. Open the app once with signal, or take a new photo.'
+      : 'Couldn’t convert that HEIC photo. Take a new photo, or set the camera to save JPEG (“Most Compatible” on iPhone).';
+    heicLib = null; draw(); return null;
+  }
+}
 async function scan(file, opts = {}) {
   cancelScan();                                   // a new photo or a rotation replaces any scan still running
   const my = scanId, live = () => { if (my !== scanId) throw STALE; };
@@ -1952,7 +1988,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'dec-brand') { ds.brand = e.target.value; ds.brandSrc = 'picked'; draw(); }
-  if ((e.target.id === 'dec-file' || e.target.id === 'dec-file2') && e.target.files[0]) { ds.rot = 0; scan(e.target.files[0]); e.target.value = ''; }
+  if ((e.target.id === 'dec-file' || e.target.id === 'dec-file2') && e.target.files[0]) { const f0 = e.target.files[0]; e.target.value = ''; ds.rot = 0; photoFile(f0).then(f => { if (f) scan(f); }); }
 });
 document.addEventListener('click', e => {
   // tap a table row or a colored part of the number: outline the matching characters / rows
