@@ -1,4 +1,4 @@
-/* Offline cache for the HVAC field codes website.
+/* Offline cache for the HVAC Tools website.
  *
  * - Precaches the whole app (shell, data, OCR, PDF viewer) into a cache named after VERSION, file by file,
  *   reporting progress to open pages ({type:'precache-progress'}) so they can show "Saving the app for offline use… 63%".
@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "10e0b96a8a86";
+const VERSION = "c6114a1d886b";
 const PRECACHE = [
-  ["./", "4c5d961f85cb755b", 42817],
+  ["./", "1b372f02e6e1fc83", 42805],
   ["./apple-touch-icon.png", "7d9284e95a9f41e3", 5375],
   ["./data.json", "2ef1fd2be7123a07", 702070],
   ["./decode-ui.js", "cacb4bd6682ecadf", 146451],
@@ -30,7 +30,7 @@ const PRECACHE = [
   ["./icon-maskable-192.png", "bbaabb3742deeaa0", 5013],
   ["./icon-maskable-512.png", "77d143de44717e4d", 14219],
   ["./icon.svg", "7567dcd7c48b5d32", 405],
-  ["./manifest.webmanifest", "160e5259135db525", 1377],
+  ["./manifest.webmanifest", "f2ed7c711c31dcbb", 1371],
   ["./manuals.json", "60c41a2706d63950", 8093168],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
   ["./ocr/eng-traineddata.js", "12c77fc6690dea2d", 3937274],

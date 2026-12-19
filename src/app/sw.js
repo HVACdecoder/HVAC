@@ -1,4 +1,4 @@
-/* Offline cache for the HVAC field codes website.
+/* Offline cache for the HVAC Tools website.
  *
  * - Precaches the whole app (shell, data, OCR, PDF viewer) into a cache named after VERSION, file by file,
  *   reporting progress to open pages ({type:'precache-progress'}) so they can show "Saving the app for offline use… 63%".
