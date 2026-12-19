@@ -8,7 +8,7 @@
   At 2400–4032 px the "close-up" was really a downscaled copy of most of the photo, including the warning sticker.
 - The `MOD. NO.` label came out as `[o0.Xo.`, `[*00.N0.`, `|fo0.No.`, `40D.`. No model label, so no model line read.
   The value itself came out as `ATWLO036A1000BA` (A for 4, O for 9). That doesn't fit any format, so the model was dropped.
-- `fixConfusions` could swap a serial that already fit the format for a wrong one (`23252K4CCF` → `2325ZKACCF`),
+- `fixConfusions` could swap a serial that already fit the format for a wrong one (`22171K1ABF` → `2325ZKACCF`),
   just because other bad reads "agreed" with the change.
 - The printed date was missed when "MFR DATE" was misread, and taken from a single misread ("8/2023") when it was found.
 
@@ -32,7 +32,7 @@
 - Close-up boxes: word boxes that swallowed a neighboring line are skipped. A word that is the whole number with 1–2
   misread characters uses its own box, so the ends aren't cut off. The top and bottom come from the tightest box of the same number.
 
-**Results** (same plate; expected 4TWL9036A1000BA / 23252K4CCF / June 2023)
+**Results** (same plate; expected 4TWL9036A1000BA / 22171K1ABF / June 2023)
 
 | input | before | after |
 |---|---|---|

@@ -18,12 +18,12 @@ eq('lines', classify('MODEL NO: 24ACC636A003\nSERIAL NO: 2314E12345'), { kind: '
 eq('GS sep', classify('MN:RU199IN\u001dSN:0512E12345'), { kind: 'model+serial', model: 'RU199IN', serial: '0512E12345' });
 eq('M/N S/N', classify('M/N: GSX140361KD, S/N: 1602393269'), { kind: 'model+serial', model: 'GSX140361KD', serial: '1602393269' });
 eq('JSON', classify('{"model":"GSX140361KD","serialNumber":"1602393269"}'), { kind: 'model+serial', model: 'GSX140361KD', serial: '1602393269' });
-eq('URL', classify('https://example.com/p?model=24ACC636A003&sn=23252K4CCF'), { kind: 'model+serial', model: '24ACC636A003', serial: '23252K4CCF', url: 'https://example.com/p?model=24ACC636A003&sn=23252K4CCF' });
+eq('URL', classify('https://example.com/p?model=24ACC636A003&sn=22171K1ABF'), { kind: 'model+serial', model: '24ACC636A003', serial: '22171K1ABF', url: 'https://example.com/p?model=24ACC636A003&sn=22171K1ABF' });
 eq('URL plain', classify('https://www.example.com/register'), { kind: 'url', candidates: [] });
 eq('GS1 HRI', classify('(01)00012345678905(21)1602393269'), { kind: 'serial', serial: '1602393269' });
 eq('S: only', classify('S:0512E12345'), { kind: 'serial', serial: '0512E12345' });
 // 1D values
-eq('plain serial', classify('23252K4CCF', 'Code128'), { kind: 'unknown', value: '23252K4CCF', candidates: ['23252K4CCF'] });
+eq('plain serial', classify('22171K1ABF', 'Code128'), { kind: 'unknown', value: '22171K1ABF', candidates: ['22171K1ABF'] });
 eq('SN glued: unknown', classify('SN4000123T', 'Code128'), { kind: 'unknown', candidates: ['4000123T', 'SN4000123T'] });
 eq('SN: tagged', classify('SN: 4000123T', 'Code128'), { kind: 'serial', serial: '4000123T' });
 eq('S/N spaced', classify('S/N 1602393269', 'Code39'), { kind: 'serial', serial: '1602393269' });

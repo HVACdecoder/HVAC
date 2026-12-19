@@ -147,11 +147,11 @@ def save(out, name, a, q=None):
 
 # fmt, text, what the reader must return
 SYMS = [
-    ('code128', '23252K4CCF'), ('code128', '1602393269'), ('code128', '0512E12345'), ('code128', 'GSX140361KD'),
+    ('code128', '22171K1ABF'), ('code128', '1602393269'), ('code128', '0512E12345'), ('code128', 'GSX140361KD'),
     ('code128', '24ACC636A003'), ('code128', 'SN4000123T'), ('code39', 'RU199iN'), ('code39', 'MSZ-GL12NA'),
-    ('code39', '23252K4CCF'), ('itf', '1602393269'), ('itf', '0512312345'),
+    ('code39', '22171K1ABF'), ('itf', '1602393269'), ('itf', '0512312345'),
     ('datamatrix', 'M:GSX140361KD S:1602393269'), ('datamatrix', '4000123T'),
-    ('qr', 'MODEL=MSZ-GL12NA;SERIAL=4000123T'), ('qr', 'https://example.com/p?model=24ACC636A003&sn=23252K4CCF'),
+    ('qr', 'MODEL=MSZ-GL12NA;SERIAL=4000123T'), ('qr', 'https://example.com/p?model=24ACC636A003&sn=22171K1ABF'),
     ('pdf417', 'M:RU199iN S:0512E12345'), ('pdf417', 'S:0512E12345'),
 ]
 
@@ -210,7 +210,7 @@ def main():
             man.append(e)
     # C. negatives: plates with text only (false positives?)
     for k in range(2 if quick else 4):
-        a = to_np(plate([], model=['GSX140361KD', '24ACC636A003', 'RU199IN', 'MSZ-GL12NA'][k], serial=['1602393269', '23252K4CCF', '0512E12345', '4000123T'][k]))
+        a = to_np(plate([], model=['GSX140361KD', '24ACC636A003', 'RU199IN', 'MSZ-GL12NA'][k], serial=['1602393269', '22171K1ABF', '0512E12345', '4000123T'][k]))
         if k % 2: a = rotate(a, 5)
         a = noise(a, 5)
         f = save(out, f'neg_{k}', a, 85)

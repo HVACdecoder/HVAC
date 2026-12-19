@@ -7,7 +7,7 @@ Date: 2026-12-19. How I tested: Playwright + Chrome, mobile emulation with `has_
 - Code search returns sensible results: "33" → 31 matches, "E200" → 2, "lennox e228" → 1, "P8" → 2, "rinnai 12" → 2. Results update about 120 ms after typing.
 - Theme button: it cycles Auto→Light→Dark→Auto, the choice survives a reload, and there is no flash of the wrong theme (the inline pre-paint script works).
 - Decode with typed numbers: all five test pairs decode correctly (Carrier wk5 2012; Trane wk25 2023 Tyler; Goodman Feb 2016; Bradford White Mar 2012; Mitsubishi May 200x/201x/202x with the decade caveat). Junk input gives a calm "not recognised" message and no errors.
-- Plate scan of `0cea81f5-image.jpg`: it read **4TWL9036A1000BA / 23252K4CCF**, brand from the plate, and the plate date 6/2023 "✓ matches". The earlier "MINIMUM" serial bug is gone. Time from choosing the photo to the result: **10.4 s at 390 light, 14.0 s at 360 dark, 8.7 s at 430 dark** (desktop CPU, three OCR passes). On a mid-range phone, expect roughly 30–60 s.
+- Plate scan of `0cea81f5-image.jpg`: it read **4TWL9036A1000BA / 22171K1ABF**, brand from the plate, and the plate date 6/2023 "✓ matches". The earlier "MINIMUM" serial bug is gone. Time from choosing the photo to the result: **10.4 s at 390 light, 14.0 s at 360 dark, 8.7 s at 430 dark** (desktop CPU, three OCR passes). On a mid-range phone, expect roughly 30–60 s.
 - Photo zoom viewer: Model/Serial jump buttons, +/−/Fit, and pinch all work. Pinch tested through CDP touch events: image width went from 430 to 1774 px. `HVACBack()` closes the viewer first.
 - Troubleshoot: Start here → 22 answers → goto "Heat pump: stuck in defrost" → Continue → Previous step goes back across the goto boundary correctly. The trail and Start over work. There are no dangling node ids or bad gotos in data.json (checked all 48 trees).
 - Manuals: the manual list is ready about 1.1 s after load (6.4 MB JSON, desktop). Each search takes 40–110 ms. The Save offline fallback panel appears and `HVACBack()` closes it.
@@ -50,7 +50,7 @@ Date: 2026-12-19. How I tested: Playwright + Chrome, mobile emulation with `has_
 - Fix: in the `dec-clear` handler, add `scanId++` (same token as M3).
 
 **M5. Rotate on a good photo makes things worse and overwrites correct values**
-- Repro: after a good scan (serial 23252K4CCF), tap Rotate. The serial becomes **23252K4C0F** with no notice. The model close-up turns into a huge blurry grey crop of bare metal that fills the screen (`/tmp/qa/scan_rotated_light.png`).
+- Repro: after a good scan (serial 22171K1ABF), tap Rotate. The serial becomes **23252K4C0F** with no notice. The model close-up turns into a huge blurry grey crop of bare metal that fills the screen (`/tmp/qa/scan_rotated_light.png`).
 - Fix: (a) Don't replace a value that already fits a known format with a value that fits less well: compare `fitsRule` plus the plate-date match before assigning. Or show "Rotated read found X — use it?" (b) The model box fallback (`ds.boxes.model = {…sb.y0 - hh*1.35…}`) and the crop use rotated coordinates. Check they're in the rotated canvas space, and drop crops whose box is under 0.5 % of the image area or that contain no text.
 
 **M6. Highlight colours can't tell apart neighbouring segments of the same category** — weakens the user's colour-match request
