@@ -59,6 +59,26 @@
           ]
         },
         {
+          "id": "rinnai-ultra-2digit",
+          "label": "Rinnai Ultra Series condensing, 2010s (RUC80i, RUC98i, RU98e, RUR98i...)",
+          "type": "Tankless gas water heater",
+          "re": "^(?<series>RUC|RUR|RU)(?<size>80|90|98)(?<loc>[IE])(?<fuel>[NP])?",
+          "decode": {
+            "series": {"label": "Series", "map": {"RUC": "Ultra Series condensing (RUC, indoor model)", "RU": "Ultra Series condensing", "RUR": "Ultra Series condensing with built-in recirculation pump"}},
+            "size": {"label": "Size", "map": {"80": "152,000 BTU/h max, 8.0 GPM", "90": "180,000 BTU/h max, 9.0 GPM", "98": "199,000 BTU/h max, 9.8 GPM"}},
+            "loc": {"label": "Installation", "map": {"I": "Indoor (i = internal)", "E": "Outdoor (e = external)"}},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}}
+          },
+          "confidence": "high",
+          "source": "Rinnai RUC80i/RUC90i/RUC98i/RU80e/RU90e/RU98e Installation and Operation Manual 100000367(03) 9/2014 (specifications table: 152,000 / 180,000 / 199,000 BTU/h max, 8.0 / 9.0 / 9.8 GPM); Rinnai KBP Series manual 100000379 (RUR98i / RUR98e)",
+          "notes": "Two-digit number = maximum flow in tenths of GPM (98 = 9.8 GPM). The internal REU-KB... code on the same plate is decoded by the REU rule.",
+          "tests": [
+            {"in": "RUC98iN", "fields": {"Series": "Ultra Series condensing (RUC, indoor model)", "Size": "199,000 BTU/h max, 9.8 GPM", "Installation": "Indoor (i = internal)", "Fuel": "Natural gas"}},
+            {"in": "RU80eP", "fields": {"Size": "152,000 BTU/h max, 8.0 GPM", "Installation": "Outdoor (e = external)", "Fuel": "Propane (LP)"}},
+            {"in": "RUR98i", "fields": {"Series": "Ultra Series condensing with built-in recirculation pump"}}
+          ]
+        },
+        {
           "id": "rinnai-value-v",
           "label": "Rinnai Value Series (V53 / V65 / V75 / V94)",
           "type": "Tankless gas water heater (Value Series)",
@@ -82,14 +102,16 @@
           "id": "rinnai-reu-internal",
           "label": "Rinnai internal REU- model code (rating plate)",
           "type": "Tankless gas water heater",
-          "re": "^REU(?<code>N3237|N2934|N2530|N2024|VC2837|VC2737|VC2528|VC2025|AM1620)(?<loc>FF|W)",
+          "re": "^REU(?<code>N3237|N2934|N2530|N2024|KBD3237|KBD2934|KBD2530|KBP3237|KB3237|KB2934|KB2530|VC2837|VC2737|VC2528|VC2025|AM1620)(?<loc>FF|W)",
           "decode": {
-            "code": {"label": "Sold as", "map": {"N3237": "RU199 (condensing), 199,000 BTU/h", "N2934": "RU180 (condensing), 180,000 BTU/h", "N2530": "RU160 (condensing), 160,000 BTU/h", "N2024": "RU130 (condensing), 130,000 BTU/h", "VC2837": "V94, 199,000 BTU/h", "VC2737": "V94X, 192,000 BTU/h", "VC2528": "V75, 180,000 BTU/h", "VC2025": "V65, 150,000 BTU/h", "AM1620": "V53De, 120,000 BTU/h"}},
+            "code": {"label": "Sold as", "map": {"N3237": "RU199 (condensing), 199,000 BTU/h", "N2934": "RU180 (condensing), 180,000 BTU/h", "N2530": "RU160 (condensing), 160,000 BTU/h", "N2024": "RU130 (condensing), 130,000 BTU/h", "VC2837": "V94, 199,000 BTU/h", "VC2737": "V94X, 192,000 BTU/h", "VC2528": "V75, 180,000 BTU/h", "VC2025": "V65, 150,000 BTU/h", "AM1620": "V53De, 120,000 BTU/h", "KBD3237": "RUC98i (Ultra condensing, indoor), 199,000 BTU/h", "KBD2934": "RUC90i (Ultra condensing, indoor), 180,000 BTU/h", "KBD2530": "RUC80i (Ultra condensing, indoor), 152,000 BTU/h", "KB3237": "RU98e (Ultra condensing, outdoor), 199,000 BTU/h", "KB2934": "RU90e (Ultra condensing, outdoor), 180,000 BTU/h", "KB2530": "RU80e (Ultra condensing, outdoor), 152,000 BTU/h", "KBP3237": "RUR98i / RUR98e (Ultra condensing with recirculation pump)"}},
             "loc": {"label": "Installation", "map": {"FF": "Indoor (FF)", "W": "Outdoor (W)"}}
           },
           "confidence": "high",
-          "source": "Rinnai manuals 100000467 (N series) and 100000258 (Value Series); V53De installation manual",
+          "source": "Rinnai manuals 100000467 (N series) and 100000258 (Value Series); V53De installation manual; Rinnai RUC80i/RUC90i/RUC98i/RU80e/RU90e/RU98e Installation and Operation Manual 100000367(03) 9/2014 (RUC98i = REU-KBD3237FFUD-US, RU98e = REU-KB3237WD-US, max inputs 152,000 / 180,000 / 199,000 BTU/h); Rinnai KBP Series manual 100000379 (RUR98i = REU-KBP3237FFUD-US, RUR98e = REU-KBP3237WD-US)",
           "tests": [
+            {"in": "REU-KBD2934FFUD-US", "fields": {"Sold as": "RUC90i (Ultra condensing, indoor), 180,000 BTU/h", "Installation": "Indoor (FF)"}},
+            {"in": "REU-KB2530WD-US", "fields": {"Sold as": "RU80e (Ultra condensing, outdoor), 152,000 BTU/h", "Installation": "Outdoor (W)"}},
             {"in": "REU-N3237FF-US", "fields": {"Sold as": "RU199 (condensing), 199,000 BTU/h", "Installation": "Indoor (FF)"}},
             {"in": "REU-VC2528W-US", "fields": {"Sold as": "V75, 180,000 BTU/h", "Installation": "Outdoor (W)"}},
             {"in": "REU-AM1620WD-US", "fields": {"Sold as": "V53De, 120,000 BTU/h"}}

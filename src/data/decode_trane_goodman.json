@@ -692,22 +692,26 @@
     },
     {
      "id": "trane-coil",
-     "label": "Trane / American Standard evaporator coil (4TXC, 4TXF, 4CXC...)",
+     "label": "Trane / American Standard / Ameristar evaporator coil (4TXC, 4PXC, 4MXC, 5AXA...)",
      "type": "Indoor evaporator coil",
-     "re": "^(?<ref>[24])(?<series>[TC])X(?<feat>[CAF])(?<width>[ABCDH])(?<cap>0\\d{2})[A-Z](?<eff>[CS])(?<meter>\\d)(?<circ>[HC])(?<flow>[AUHC])",
+     "re": "^(?<ref>[245])(?<series>[TCPMA])X(?<feat>[CAF])(?<width>[ABCDH])(?<dir>[0UD])(?<cap>\\d{2})(?<major>[A-Z])(?<eff>[CSZ])(?<meter>[36])(?<circ>[HC])(?<flow>[AUDRHC])",
      "decode": {
       "ref": {
        "label": "Refrigerant",
        "map": {
         "2": "R-22",
-        "4": "R-410A"
+        "4": "R-410A",
+        "5": "R-454B"
        }
       },
       "series": {
        "label": "Series",
        "map": {
         "T": "Premium (heat pump / convertible)",
-        "C": "Standard (cooling only)"
+        "C": "Standard (cooling only)",
+        "P": "Premium high-efficiency dedicated-position coil",
+        "A": "Premium high-efficiency dedicated-position coil",
+        "M": "Value multi-poise"
        }
       },
       "feat": {
@@ -730,13 +734,22 @@
       },
       "cap": {
        "label": "Coil capacity",
-       "kind": "tons"
+       "map": {
+        "18": "1.5 ton (18,000 BTU/h)",
+        "24": "2 ton (24,000 BTU/h)",
+        "30": "2.5 ton (30,000 BTU/h)",
+        "36": "3 ton (36,000 BTU/h)",
+        "42": "3.5 ton (42,000 BTU/h)",
+        "48": "4 ton (48,000 BTU/h)",
+        "60": "5 ton (60,000 BTU/h)"
+       }
       },
       "meter": {
        "label": "Metering",
        "map": {
         "3": "TXV, non-bleed",
-        "*": "Metering code (see product data)"
+        "*": "Metering code (see product data)",
+        "6": "FCCV (fixed orifice)"
        }
       },
       "circ": {
@@ -749,15 +762,33 @@
       "flow": {
        "label": "Airflow",
        "map": {
-        "A": "Upflow only",
+        "A": "Upflow",
         "U": "Upflow / downflow",
         "H": "Horizontal only",
-        "C": "Convertible (up, down, left, right)"
+        "C": "Convertible (up, down, left, right)",
+        "D": "Downflow",
+        "R": "Horizontal left/right"
+       }
+      },
+      "dir": {
+       "label": "Airflow direction",
+       "map": {
+        "0": "Multi-directional",
+        "U": "Upflow / downflow, convertible to horizontal left",
+        "D": "Downflow, convertible to horizontal right"
+       }
+      },
+      "eff": {
+       "label": "Efficiency",
+       "map": {
+        "C": "Standard",
+        "S": "High efficiency",
+        "Z": "High efficiency, TXV modulates to 50%"
        }
       }
      },
      "confidence": "medium",
-     "source": "Trane XR16 product data (heat pump/cooling coil key, example 4TXCB036AC3HCAA); Trane product catalog 22-8301-37 TOC-8",
+     "source": "Trane product data COR-PSD007B-EN (11/2025, uncased R-454B coils) model number nomenclature: digit 1 refrigerant (4 = R-410A, 5 = R-454B), 2 family, 3 X = DX coil, 4 coil type, 5 cabinet width, 6 airflow direction, 7-8 nominal capacity in 1000s BTU/h OR a model distinguisher, 9 major design, 10 efficiency, 11 refrigerant control, 12 circuitry, 13 airflow configuration, 14 minor design, 15 service digit; Trane 22-1961-1C-EN (4PXFH flat coils, 3 = TXV, 6 = FCCV); Trane XR16 product data (4TXCB036AC3HCAA); Trane coil catalog 22-8301-36 (4PXCBU36BS3HAC, 4PXCBD36BS3HDA, 4TXCB004DS3HCC)",
      "tests": [
       {
        "in": "4TXCB036AC3HCAA",
@@ -767,6 +798,140 @@
         "Coil capacity": "3 ton (36,000 BTU/h)",
         "Metering": "TXV, non-bleed",
         "Airflow": "Convertible (up, down, left, right)"
+       }
+      },
+      {
+       "in": "4PXCBU30BS3HAAA",
+       "fields": {
+        "Refrigerant": "R-410A",
+        "Coil type": "Cased A-coil",
+        "Width": "17.5 in",
+        "Airflow direction": "Upflow / downflow, convertible to horizontal left",
+        "Coil capacity": "2.5 ton (30,000 BTU/h)",
+        "Efficiency": "High efficiency",
+        "Metering": "TXV, non-bleed",
+        "Circuitry": "Heat pump",
+        "Airflow": "Upflow"
+       }
+      },
+      {
+       "in": "5AXAC009AS3HAA",
+       "fields": {
+        "Refrigerant": "R-454B",
+        "Coil type": "Uncased A-coil",
+        "Width": "21 in"
+       }
+      }
+     ],
+     "notes": "Digits 7-8 are a size in thousands of BTU/h only on some coils; others (e.g. 4TXCB004..., 5AXAA001...) use a distinguisher number, which is not decoded - see the coil's product data for its tonnage range."
+    },
+    {
+     "id": "ameristar-furnace",
+     "label": "Ameristar gas furnace (M80 / M95 and A80 / A95 series, Trane-built)",
+     "type": "Gas furnace",
+     "re": "^(?<brand>[MA])(?<afue>80|95)(?<stages>[12])(?<blower>[PXV])(?<input>0[2-9]\\d|1[0-4]\\d)(?<width>[A-D])(?<orient>[UDM])(?:(?<cool2>24|30|36|42|48|60)|(?<cool1>[2-6])(?<nox>[STL]))",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "M": "Ameristar (older M-prefix models)",
+        "A": "Ameristar"
+       }
+      },
+      "afue": {
+       "label": "Efficiency family",
+       "map": {
+        "80": "80% AFUE, non-condensing",
+        "95": "95%+ AFUE, condensing"
+       }
+      },
+      "stages": {
+       "label": "Gas valve stages",
+       "map": {
+        "1": "Single stage",
+        "2": "Two stage"
+       }
+      },
+      "blower": {
+       "label": "Blower motor",
+       "map": {
+        "P": "PSC",
+        "X": "Constant torque (ECM)",
+        "V": "Variable speed"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14.5 in",
+        "B": "17.5 in",
+        "C": "21 in",
+        "D": "24.5 in"
+       }
+      },
+      "orient": {
+       "label": "Orientation",
+       "map": {
+        "U": "Upflow / horizontal",
+        "D": "Downflow / horizontal",
+        "M": "Multi-poise"
+       }
+      },
+      "cool2": {
+       "label": "Cooling airflow",
+       "kind": "tons"
+      },
+      "cool1": {
+       "label": "Cooling airflow",
+       "kind": "number",
+       "unit": "tons (nominal)"
+      },
+      "nox": {
+       "label": "Type / NOx",
+       "map": {
+        "S": "Standard",
+        "T": "NOx-rated version (T)",
+        "L": "NOx-rated version (L)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Ameristar Residential Catalog (January 2022) furnace nomenclature: brand, 80/95 family, gas valve stages, blower P/X/V, input x1000, width A-D, orientation U/D/M, nominal cooling airflow, type S/T/L, then design letters (example A801X040AM2SAA); Ameristar M951P installer's guide 18-CD35D1-6-EN (Ingersoll Rand, 2014) model list M951P040BU24AA, M951P060BU36AA ... M951P120DU60AA, M951P110DD60AA, 15th digit = service code",
+     "notes": "Older M-prefix plates give cooling airflow as two digits in thousands of BTU/h (24-60) and have no type letter; A-prefix models (2020s) use one digit in tons followed by S/T/L. Built by Trane (Trane serial format).",
+     "tests": [
+      {
+       "in": "M951P080BU42AB",
+       "fields": {
+        "Efficiency family": "95%+ AFUE, condensing",
+        "Gas valve stages": "Single stage",
+        "Blower motor": "PSC",
+        "Heating input": "80,000 BTU/h",
+        "Cabinet width": "17.5 in",
+        "Orientation": "Upflow / horizontal",
+        "Cooling airflow": "3.5 ton (42,000 BTU/h)"
+       }
+      },
+      {
+       "in": "M952V100CD48AA",
+       "fields": {
+        "Gas valve stages": "Two stage",
+        "Blower motor": "Variable speed",
+        "Orientation": "Downflow / horizontal",
+        "Cooling airflow": "4 ton (48,000 BTU/h)"
+       }
+      },
+      {
+       "in": "A801X060BM4SCA",
+       "fields": {
+        "Efficiency family": "80% AFUE, non-condensing",
+        "Blower motor": "Constant torque (ECM)",
+        "Orientation": "Multi-poise",
+        "Cooling airflow": "4 tons (nominal)",
+        "Type / NOx": "Standard"
        }
       }
      ]

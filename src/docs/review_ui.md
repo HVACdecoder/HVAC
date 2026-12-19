@@ -50,7 +50,7 @@ Date: 2026-12-19. How I tested: Playwright + Chrome, mobile emulation with `has_
 - Fix: in the `dec-clear` handler, add `scanId++` (same token as M3).
 
 **M5. Rotate on a good photo makes things worse and overwrites correct values**
-- Repro: after a good scan (serial 22171K1ABF), tap Rotate. The serial becomes **23252K4C0F** with no notice. The model close-up turns into a huge blurry grey crop of bare metal that fills the screen (`/tmp/qa/scan_rotated_light.png`).
+- Repro: after a good scan (serial 22171K1ABF), tap Rotate. The serial becomes **22171K4C0F** with no notice. The model close-up turns into a huge blurry grey crop of bare metal that fills the screen (`/tmp/qa/scan_rotated_light.png`).
 - Fix: (a) Don't replace a value that already fits a known format with a value that fits less well: compare `fitsRule` plus the plate-date match before assigning. Or show "Rotated read found X — use it?" (b) The model box fallback (`ds.boxes.model = {…sb.y0 - hh*1.35…}`) and the crop use rotated coordinates. Check they're in the rotated canvas space, and drop crops whose box is under 0.5 % of the image area or that contain no text.
 
 **M6. Highlight colours can't tell apart neighbouring segments of the same category** — weakens the user's colour-match request

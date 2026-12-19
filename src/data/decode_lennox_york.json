@@ -688,9 +688,9 @@
     },
     {
      "id": "lennox-coil-c",
-     "label": "Lennox indoor coil (C33, CX35, CH33, CK40...)",
+     "label": "Lennox indoor coil (C33, CX34, CX35, CH33, CK40...)",
      "type": "Evaporator coil",
-     "re": "^(?<type>CH|CR|C)(?<ref>[XK])?(?<series>\\d{2})(?<cfg>[CHDU])?(?<meter>T)?(?<cap>1824|3036|5060|18|24|25|30|31|36|42|48|49|60)(?<width>[A-D])",
+     "re": "^(?<type>CH|CR|C)(?<ref>[XK])?(?<series>\\d{2})(?<cfg>[CHDU])?(?<meter>T)?(?<cap>1824|3036|4448|5060|18|19|24|25|30|31|36|38|42|43|48|49|60|62)(?<width>[A-D])(?:(?<valve>6)(?<cased>F))?",
      "decode": {
       "type": {
        "label": "Coil type",
@@ -733,7 +733,12 @@
         "48": "4 tons (3.5/4 on CX35)",
         "49": "4 tons",
         "5060": "4/5 tons",
-        "60": "5 tons"
+        "60": "5 tons",
+        "19": "1.5 tons",
+        "38": "3 tons",
+        "43": "3.5 tons",
+        "4448": "3.5/4 tons",
+        "62": "5 tons"
        }
       },
       "width": {
@@ -744,10 +749,22 @@
         "C": "21 in.",
         "D": "24-1/2 in."
        }
+      },
+      "valve": {
+       "label": "Metering",
+       "map": {
+        "6": "Factory-installed check/expansion valve (TXV)"
+       }
+      },
+      "cased": {
+       "label": "Casing",
+       "map": {
+        "F": "Cased"
+       }
       }
      },
      "confidence": "high",
-     "source": "Lennox CX35 indoor coil product specifications (model number identification) and Lennox Model Number Identification (Current Product) Form 210965, March 2025 - https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf",
+     "source": "Lennox CX35 indoor coil product specifications (model number identification) and Lennox Model Number Identification (Current Product) Form 210965, March 2025 - https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf; Lennox CX35 product specifications Bulletin No. 210879 (Nov 2018): key C-X-35-36A-6F-1 (6 = factory-installed check/expansion valve, F = cased, -1 = minor revision) and CX34-to-CX35 cross-reference listing CX34 sizes 18/24, 19, 25, 30, 31, 36, 38, 42, 43, 44/48, 49, 50/60, 60, 62 with nominal tons (62C / 62D = 5 tons)",
      "tests": [
       {
        "in": "CX35-36A-6F-1",
@@ -764,6 +781,29 @@
         "Refrigerant": "R-454B",
         "Configuration": "Cased",
         "Cooling capacity": "3 tons"
+       }
+      },
+      {
+       "in": "CX34-43B-6F-1",
+       "fields": {
+        "Series": "34",
+        "Cooling capacity": "3.5 tons",
+        "Cabinet width (matches furnace letter)": "17-1/2 in.",
+        "Metering": "Factory-installed check/expansion valve (TXV)",
+        "Casing": "Cased"
+       }
+      },
+      {
+       "in": "CX34-62D-6F-2",
+       "fields": {
+        "Cooling capacity": "5 tons",
+        "Cabinet width (matches furnace letter)": "24-1/2 in."
+       }
+      },
+      {
+       "in": "CX34-44/48C-6F",
+       "fields": {
+        "Cooling capacity": "3.5/4 tons"
        }
       }
      ]

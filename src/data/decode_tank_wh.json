@@ -167,7 +167,7 @@
     {
      "id": "state-month-letter-yy",
      "label": "State / Reliance / A. O. Smith - month letter + 2-digit year (before about 2008)",
-     "re": "^(?<month>[A-HJ-M])(?<year>\\d{2})(?:[A-Z]\\d{6}|\\d{7,8})$",
+     "re": "^(?<month>[A-HJ-M])(?<year>\\d{2})(?:[A-Z]\\d{6,7}|\\d{7,8})$",
      "from": 1965,
      "to": 2009,
      "decode": {
@@ -193,7 +193,7 @@
      },
      "confidence": "medium",
      "source": "CPSC recall 2005 (A. O. Smith / State / Reliance / Apollo): table of serial prefixes by month, e.g. MA04/AA04/A04 = Jan 2004, J04 = Sep 2004, G05 = Jul 2005; Energy Trust of Oregon 'Serial Number Decoder - Water Heater' (insider.energytrust.org CPF_Serial_Water_Heater.pdf) (C05... = March 2005, letter I not used); The Inspector's Journal water heater serial decoder (2006); cross-checked against building-center.org",
-     "notes": "Month letters A-M with I skipped (A=Jan ... J=Sep ... M=Dec); the 2005 CPSC table confirms J = September. One chart (InterNACHI) reads J as October - that conflicts with the recall table.",
+     "notes": "Month letters A-M with I skipped (A=Jan ... J=Sep ... M=Dec); the 2005 CPSC table confirms J = September. One chart (InterNACHI) reads J as October - that conflicts with the recall table. Some State plates (2000s) carry 7 digits after the letter (11 characters in all); the date fields are read the same way, confirmed against a real State plate's printed build date.",
      "tests": [
       {
        "in": "M07A009387",
@@ -215,6 +215,13 @@
         2001
        ],
        "month": 2
+      },
+      {
+       "in": "F03B0012345",
+       "years": [
+        2003
+       ],
+       "month": 6
       }
      ]
     },
@@ -1343,6 +1350,90 @@
        }
       }
      ]
+    },
+    {
+     "id": "bw-legacy-dash-prefix",
+     "label": "Bradford White pre-2015 style (M-I-, M-1-/M-2-XR, M-4-, PDX2- prefixes)",
+     "type": "Gas tank water heater",
+     "re": "^(?<series>PDX2|MI|M4|M[123]XR)(?<gal>[2-9]\\d|100)(?<var>[3-5])?(?<ht>[TSL])?(?<warr>10|6)F?(?<gas>BN|CX)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "MI": "M-I atmospheric vent (Energy Saver)",
+        "M4": "M-4 atmospheric vent, high efficiency",
+        "M1XR": "M-1-XR atmospheric vent",
+        "M2XR": "M-2-XR atmospheric vent",
+        "M3XR": "M-3-XR atmospheric vent",
+        "PDX2": "PDX2 power direct vent"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal (nominal)"
+      },
+      "var": {
+       "label": "Variant digit (not decoded)"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short",
+        "L": "Lowboy"
+       }
+      },
+      "warr": {
+       "label": "Warranty",
+       "kind": "number",
+       "unit": "years"
+      },
+      "gas": {
+       "label": "Gas type",
+       "map": {
+        "BN": "Natural gas",
+        "CX": "Propane (LP)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Bradford White Energy Saver gas spec sheet form 101-B-0108-A (2008): M-I-30T6FBN ... M-I-5036FBN, M-I-504S6FBN; 'to order a propane heater change suffix BN to CX'; 'for 10 year models change 6 to 10'; Bradford White commercial direct vent sheet 705-B-HIDV-1106-A (same BN -> CX propane rule); T / S / L height letters as on current Bradford White sheets; PDX2 = Bradford White power direct vent line name (PDX2-50T6FBN listed by distributors as 48 gal / 60,000 BTU/h power direct vent)",
+     "notes": "Older plates print dashes (M-I-5036FBN, PDX2-50T6FBN). A digit right after the gallons (303, 404, 504, 503) is a design/input variant the sheets do not explain. No height letter on some models (M-I-5036FBN). The F is not explained in the literature and is not decoded.",
+     "tests": [
+      {
+       "in": "M-I-404T6FBN",
+       "fields": {
+        "Series": "M-I atmospheric vent (Energy Saver)",
+        "Capacity": "40 gal (nominal)",
+        "Height": "Tall",
+        "Warranty": "6 years",
+        "Gas type": "Natural gas"
+       }
+      },
+      {
+       "in": "M-I-4036FCX",
+       "fields": {
+        "Capacity": "40 gal (nominal)",
+        "Gas type": "Propane (LP)"
+       }
+      },
+      {
+       "in": "PDX2-40T6FBN",
+       "fields": {
+        "Series": "PDX2 power direct vent",
+        "Capacity": "40 gal (nominal)",
+        "Height": "Tall"
+       }
+      },
+      {
+       "in": "M-2-XR504T10FBN",
+       "fields": {
+        "Series": "M-2-XR atmospheric vent",
+        "Warranty": "10 years"
+       }
+      }
+     ]
     }
    ]
   },
@@ -1404,8 +1495,8 @@
     },
     {
      "id": "rheem-prefix-mmyy",
-     "label": "Rheem / Ruud - letter prefix (R, RH, RHLN, RHNG ...) + month + year",
-     "re": "^(?<prefix>R[A-Z]{0,3})(?<month>0[1-9]|1[0-2])(?<year>\\d{2})(?:[A-Z]\\d{5,6}|\\d{6})$",
+     "label": "Rheem / Ruud / GE (Rheem-made) - letter prefix (R, RH, RHLN, RULN, GELN ...) + month + year",
+     "re": "^(?<prefix>R[A-Z]{0,3}|GE[A-Z]{0,2})(?<month>0[1-9]|1[0-2])(?<year>\\d{2})(?:[A-Z]\\d{5,6}|\\d{6})$",
      "from": 1975,
      "to": 2030,
      "decode": {
@@ -1418,8 +1509,8 @@
       }
      },
      "confidence": "medium",
-     "source": "building-center.org Rheem water heater page (R0804B10488, RHLN0106534307, RHNG0804P000036) + the month-year order in Rheem 'How to Locate and Read your Rheem Water Heating Serial Numbers' (rheem.com): 10 characters = MM YY + plant letter + 5-digit sequence, example 12 09 D 01234",
-     "notes": "Skip the letter prefix; the next four digits are month then year.",
+     "source": "building-center.org Rheem water heater page (R0804B10488, RHLN0106534307, RHNG0804P000036) + the month-year order in Rheem 'How to Locate and Read your Rheem Water Heating Serial Numbers' (rheem.com): 10 characters = MM YY + plant letter + 5-digit sequence, example 12 09 D 01234; GE-branded tank heaters: GE gas water heater Use & Care manual Pub. No. 49-50103 (AP13204-4, 01/05) states they are manufactured under GE trademark license by Rheem Manufacturing Company, Montgomery AL, so the Rheem serial layout applies; GE prefix form (GELN + MMYY + plant letter + 5 digits) seen on a real GE plate whose printed MFG DATE matched the decode",
+     "notes": "Skip the letter prefix; the next four digits are month then year. GE-branded heaters built by Rheem (mostly 2000s to early 2010s) use the same layout after a GE.. prefix.",
      "tests": [
       {
        "in": "RHLN0106534307",
@@ -1441,6 +1532,20 @@
         2004
        ],
        "month": 8
+      },
+      {
+       "in": "GELN0609Z12345",
+       "years": [
+        2009
+       ],
+       "month": 6
+      },
+      {
+       "in": "RULN1007400123",
+       "years": [
+        2007
+       ],
+       "month": 10
       }
      ]
     },
@@ -1710,6 +1815,197 @@
        "fields": {
         "Gas type": "Propane",
         "Vent": "Direct vent"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ge-gas-tank",
+     "label": "GE-branded gas tank water heater (GG / GP + gallons + height + warranty)",
+     "type": "Gas tank water heater",
+     "re": "^G(?<fuel>[GP])(?<gal>[2-9]\\d)(?<ht>[TS])(?<warr>06|08|09|10|12)(?<rev>[A-Z]{2,3})",
+     "decode": {
+      "fuel": {
+       "label": "Fuel",
+       "map": {
+        "G": "Natural gas"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal (nominal)"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short"
+       }
+      },
+      "warr": {
+       "label": "Warranty",
+       "kind": "number",
+       "unit": "years (tank)"
+      },
+      "rev": {
+       "label": "Design / revision letters (not decoded)"
+      }
+     },
+     "confidence": "medium",
+     "source": "GE specification sheet GG30T06AVJ00 (natural gas factory set, 29/30 gal, tall, 6-year limited tank warranty); GE quick reference GG30S08BXR (short-model table; '08' = 8-year warranty, change 08 to 10 or 12 for 10/12-year); GE Use & Care Pub. No. 49-50103 (Rheem-made under GE license)",
+     "notes": "Second letter G = natural gas per the GE spec sheet; GP models are listed by GE as gas heaters but no GE document seen spells out P, so it is left undecoded (likely propane - check the plate). Built by Rheem for GE; serials follow the Rheem month-year layout.",
+     "tests": [
+      {
+       "in": "GG40T06AVG00",
+       "fields": {
+        "Fuel": "Natural gas",
+        "Capacity": "40 gal (nominal)",
+        "Height": "Tall",
+        "Warranty": "6 years (tank)"
+       }
+      },
+      {
+       "in": "GG30S08BXR",
+       "fields": {
+        "Height": "Short",
+        "Warranty": "8 years (tank)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "rheem-electric-legacy-8x",
+     "label": "Rheem / Ruud electric tank, legacy 81/82/83 series (e.g. 82V52-2, 82MV52-2, 82SV40-2)",
+     "type": "Electric tank water heater",
+     "re": "^(?<series>8[123])(?<ht>SVB|SV|MVR|MV|VH|VR|V)(?<gal>120|20|30|40|52|66|80)(?<elem>[12])?$",
+     "decode": {
+      "ht": {
+       "label": "Height",
+       "map": {
+        "V": "Tall",
+        "VH": "Tall (VH version)",
+        "VR": "Tall (VR version)",
+        "MV": "Medium",
+        "MVR": "Medium (VR version)",
+        "SV": "Short",
+        "SVB": "Short, with insulation blanket"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "map": {
+        "20": "20 gal",
+        "30": "30 gal",
+        "40": "40 gal (38 gal on short SV models)",
+        "52": "50 gal (47 gal on short SV models)",
+        "66": "65 gal",
+        "80": "80 gal",
+        "120": "120 gal"
+       }
+      },
+      "elem": {
+       "label": "Elements",
+       "map": {
+        "2": "Two elements (standard 4500 W upper and lower, 240 V)",
+        "1": "Single element (special order)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Rheem Fury residential electric specification sheet, WP Form No. 101-5 Rev. 36 (05/12): model list 82V30-2 ... 82V120-2, 82MV30-2, 82MV52-2, 82SV20-2 ... 82SVB40-2 with tank heights; '-2' = standard double element, substitute '-1' for single element (special order, 6000 W max); Rheem Middle East Fury electric data sheet groups the same models as Tall / Medium / Short",
+     "notes": "The 81/82/83 prefix (product tier) is not explained in the literature and is not decoded. The size digits are a nominal code: 52 = 50 gal, 66 = 65 gal.",
+     "tests": [
+      {
+       "in": "82MV30-2",
+       "fields": {
+        "Height": "Medium",
+        "Capacity": "30 gal",
+        "Elements": "Two elements (standard 4500 W upper and lower, 240 V)"
+       }
+      },
+      {
+       "in": "82V66-1",
+       "fields": {
+        "Height": "Tall",
+        "Capacity": "65 gal",
+        "Elements": "Single element (special order)"
+       }
+      },
+      {
+       "in": "82SVB40-2",
+       "fields": {
+        "Height": "Short, with insulation blanket"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ruud-pacemaker-dv",
+     "label": "Ruud Pacemaker direct vent gas (PH2DV40F / PH2DV50F)",
+     "type": "Gas tank water heater, direct vent",
+     "re": "^PH2DV(?<gal>40|50)(?<gas>P)?F",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal (nominal)"
+      },
+      "gas": {
+       "label": "Gas type",
+       "map": {
+        "P": "Propane (LP)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Ruud product page 'Pacemaker Direct Vent (vertical option)' (ruud.com): PH2DV40F-VX and PH2DV50F-VX, 40 and 50 gal tall, outside combustion air through a coaxial vent, needs no electrical power; Ruud Pacemaker gas spec sheet Form 101R-6 Rev. 11 (07/08): add a 'P' before the F suffix for LP",
+     "notes": "Direct vent (sealed combustion, no fan) - not a power vent. No P = natural gas (per the Pacemaker ordering note).",
+     "tests": [
+      {
+       "in": "PH2DV40F",
+       "fields": {
+        "Capacity": "40 gal (nominal)"
+       }
+      },
+      {
+       "in": "PH2DV50PF",
+       "fields": {
+        "Gas type": "Propane (LP)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ruud-pacemaker-ph2r",
+     "label": "Ruud Pacemaker atmospheric gas (PH2R40-40F style: gallons - input)",
+     "type": "Gas tank water heater",
+     "re": "^PH2R(?<gal>[2-9]\\d)(?<inp>[2-5]\\d)(?<gas>P)?F",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal (nominal)"
+      },
+      "inp": {
+       "label": "Input (natural gas)",
+       "kind": "kbtu"
+      },
+      "gas": {
+       "label": "Gas type",
+       "map": {
+        "P": "Propane (LP)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Ruud Pacemaker gas water heater spec sheet Form 101R-6 Rev. 11 (07/08): PH2R40-40F = 40 gal / 40,000 BTU/h nat, PH2R50-40F = 50 gal / 40,000; LP example PH2R40-40PF",
+     "tests": [
+      {
+       "in": "PH2R50-40F",
+       "fields": {
+        "Capacity": "50 gal (nominal)",
+        "Input (natural gas)": "40,000 BTU/h"
        }
       }
      ]

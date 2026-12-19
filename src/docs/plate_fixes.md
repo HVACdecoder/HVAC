@@ -8,7 +8,7 @@
   At 2400–4032 px the "close-up" was really a downscaled copy of most of the photo, including the warning sticker.
 - The `MOD. NO.` label came out as `[o0.Xo.`, `[*00.N0.`, `|fo0.No.`, `40D.`. No model label, so no model line read.
   The value itself came out as `ATWLO036A1000BA` (A for 4, O for 9). That doesn't fit any format, so the model was dropped.
-- `fixConfusions` could swap a serial that already fit the format for a wrong one (`22171K1ABF` → `2325ZKACCF`),
+- `fixConfusions` could swap a serial that already fit the format for a wrong one (`22171K1ABF` → `2217IK1ABF`),
   just because other bad reads "agreed" with the change.
 - The printed date was missed when "MFR DATE" was misread, and taken from a single misread ("8/2023") when it was found.
 
@@ -37,9 +37,9 @@
 | input | before | after |
 |---|---|---|
 | 1659 px (original) | ✓ ✓ ✓ | ✓ ✓ ✓ |
-| 2400 px | model none, serial 2325ZKACCF, no date | ✓ ✓ ✓ |
+| 2400 px | model none, serial 2217IK1ABF, no date | ✓ ✓ ✓ |
 | 3024 px | model none | ✓ ✓ ✓ |
-| 4032 px | serial 23252KAC0R | ✓ ✓ ✓ |
+| 4032 px | serial 22171K1A8R | ✓ ✓ ✓ |
 | 1800 / 2800 / 3500 px | – | ✓ ✓ ✓ |
 | 3024 px, blurred, JPEG q70 | – | ✓ ✓ ✓ |
 | 3024 px rotated 90°, then Rotate | – | ✓ ✓ ✓ |
@@ -175,7 +175,7 @@ subcooling fixes above.
   2. Model line, serial line and date area, read from the whole-photo labels. When a label is missing, the lines
      above and below the other label are read instead. Two of these run at once when the second reader is loaded.
   3. Plate close-up. This only runs when a number still has no read that fits a known format, or when the vote is
-     split. "Split" means near-miss reads (`K4CCF` vs `KACCF` / `KA4CCF`) number at least half the reads of the
+     split. "Split" means near-miss reads (`K1ABF` vs `KIABF` / `KI1ABF`) number at least half the reads of the
      winner.
   4. Close reads, only for numbers not yet settled. A number stops once two close reads agree on a value that fits
      its format (and the printed date). Model and serial run at the same time.
@@ -191,13 +191,13 @@ subcooling fixes above.
 **Accuracy fixes needed so fewer reads give the same answers**
 - Close reads were all weighted 0.3. The reader's overall confidence comes back 0 for clean single-line reads, so
   weighting now uses the average letter confidence.
-- An extra character (`23252KA4CCF`): if the read fits no format but does with one character left out, the character
+- An extra character (`22171KI1ABF`): if the read fits no format but does with one character left out, the character
   the reader was least sure of is dropped.
 - Close reads blank the margin above and below the line with the plate's background, and the box's top and bottom
   are first fitted to the line's ink (`tightenBox`).
 - Single-line reads box each word over the whole strip's height. Those words used to be dropped. Now their top and
   bottom are taken from the label's line, so the close-up and close reads get the full number. Before, they could be
-  cut from a truncated whole-photo word (`23252K4C`).
+  cut from a truncated whole-photo word (`22171K1A`).
 - `valueBox`: a word two or more characters shorter than the value is lined up character by character instead of
   using its own (cut-off) box.
 - A label box twice the usual height (it swallowed the next line) is read as two half-lines. A close-read spot
