@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HVAC Tools</title>
 <meta name="claude:search" content="An HVAC field reference app for technicians: look up furnace, AC, heat pump, ductless and water heater error codes by brand, model or code, decode model and serial numbers from a rating-plate photo, use field calculators, and open manufacturer manuals. Big search bar on a blue band, code cards with causes and checks, works on a phone. Like a fault-code lookup or service handbook.">
-<meta name="theme-color" content="#1546b8">
+<meta name="theme-color" content="#073F2C">
 <script>try{const t=localStorage.getItem('hvac-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -19,9 +19,9 @@
 /* Theme colors. Plain values only (no light-dark()), so older Android WebViews get the right colors too:
    light by default, dark when the phone is in dark mode (unless the user picked Light), or when the user picked Dark.
    --edge is the border for inputs, selects, chips and other controls: at least 3:1 against the page and card in both themes. */
-:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5b606b;--line:#e3e5ea;--edge:#858b97;--card:#f4f5f8;--blue:#1546b8;--blue2:#1546b8;--red:#d7262e;--red2:#c01f27;--amber:#9a5b00;--warn-bg:#ffe9c2;--alert-bg:#fdecec}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0f12;--ink:#eef0f4;--mute:#a3a9b6;--line:#262a33;--edge:#6c7280;--card:#171a20;--blue2:#6f9bff;--red2:#ff6b70;--amber:#ffb547;--warn-bg:#4a3410;--alert-bg:#3a1416}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e0f12;--ink:#eef0f4;--mute:#a3a9b6;--line:#262a33;--edge:#6c7280;--card:#171a20;--blue2:#6f9bff;--red2:#ff6b70;--amber:#ffb547;--warn-bg:#4a3410;--alert-bg:#3a1416}
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5b606b;--line:#e3e5ea;--edge:#858b97;--card:#f4f5f8;--blue:#073F2C;--blue2:#073F2C;--red:#d7262e;--red2:#c01f27;--amber:#9a5b00;--warn-bg:#ffe9c2;--alert-bg:#fdecec}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0f12;--ink:#eef0f4;--mute:#a3a9b6;--line:#262a33;--edge:#6c7280;--card:#171a20;--blue2:#5cc99a;--red2:#ff6b70;--amber:#ffb547;--warn-bg:#4a3410;--alert-bg:#3a1416}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0f12;--ink:#eef0f4;--mute:#a3a9b6;--line:#262a33;--edge:#6c7280;--card:#171a20;--blue2:#5cc99a;--red2:#ff6b70;--amber:#ffb547;--warn-bg:#4a3410;--alert-bg:#3a1416}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-stretch:112%;line-height:1.05;margin:0}
@@ -156,6 +156,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 .dec-form input.dec-unsure{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
 .dec-unsure-note{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:var(--warn-bg);border-inline-start:4px solid var(--amber);font-size:14px;font-weight:400;color:var(--ink)}
 .dec-unsure-note .dec-guess{min-height:44px;font-weight:700;letter-spacing:.04em;margin:2px 4px}
+.dec-share-card{border:2px solid var(--blue2);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--card)}
+.dec-share-card p{margin:6px 0 10px}.dec-share-note{margin:8px 0}
 .dec-crop{display:block;width:100%;padding:0;border:2px solid var(--edge);border-radius:10px;overflow:hidden;background:#000;margin-top:6px;text-align:start}
 .dec-crop-in{display:block;overflow-x:auto;overscroll-behavior-x:contain}
 .dec-crop img{display:block;height:auto;max-width:none;margin-inline:auto}
@@ -261,7 +263,7 @@ details summary.meta{padding:12px 0;cursor:pointer}
 #tool-host input[type=checkbox]{width:28px;height:28px}
 </style>
 <footer class="wrap">
- <p>For qualified HVAC technicians. Code meanings vary by board revision — always confirm against the label on the unit and the manufacturer's current literature. Never bypass a safety control. Not affiliated with or endorsed by any manufacturer; brand names belong to their owners. Plate scanning runs on your phone; photos are not uploaded. The site counts anonymous usage (screens and actions, no numbers or photos). Saved manuals are downloaded from the manufacturer by you and stay on this phone. Text recognition by Tesseract.js (Apache 2.0). PDF.js (Apache 2.0). HEIC conversion by heic-to / libheif (LGPL-3.0). Archivo font (SIL OFL).</p>
+ <p>For qualified HVAC technicians. Code meanings vary by board revision — always confirm against the label on the unit and the manufacturer's current literature. Never bypass a safety control. Not affiliated with or endorsed by any manufacturer; brand names belong to their owners. Plate scanning runs on your phone; photos are not uploaded unless you turn on plate-photo sharing (off by default), which sends only a crop of the rating plate and the model/serial you confirmed to the developer’s Google Drive. The site counts anonymous usage (screens and actions, no numbers or photos). Saved manuals are downloaded from the manufacturer by you and stay on this phone. Text recognition by Tesseract.js (Apache 2.0). PDF.js (Apache 2.0). HEIC conversion by heic-to / libheif (LGPL-3.0). Archivo font (SIL OFL).</p>
  <p id="built"></p>
 </footer>
 
@@ -510,6 +512,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{D=d;D.brands=D.brands||[];D.trees=
 <script>window.HVAC_VERSION=window.HVAC_VERSION||'1.2.0';
 /* in-app read-error reports: set url (and key) to turn on "Submit report"; empty url = share/copy only */
 window.HVAC_REPORT=window.HVAC_REPORT||{url:'https://script.google.com/macros/s/AKfycbzLaYaAAFhUsZz4u2E1ZgnQZwQSWB8YHk8a5Q_oscxBLzYyXCkBdw-ZNjVDy1PnVMZS/exec',key:'EDPch4R332AzpIEC4ZvMUbHQ'};</script>
+<script src="barcode.js"></script>
 <script src="decode-ui.js"></script>
 <script src="offline.js"></script>
 <script src="pdfview.js"></script>

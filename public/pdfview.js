@@ -49,7 +49,7 @@
   var CSS = [
     '.pv-root{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;',
     '  background:var(--card,#f4f5f8);color:var(--ink,#111);font:15px/1.4 system-ui,sans-serif;',
-    '  --pv-line:var(--line,#d6d9e0);--pv-blue:var(--blue2,var(--blue,#1546b8));--pv-red:var(--red,#d7262e);',
+    '  --pv-line:var(--line,#d6d9e0);--pv-blue:var(--blue2,var(--blue,#073F2C));--pv-red:var(--red,#d7262e);',
     '  --pv-bar:var(--bg,#fff);-webkit-tap-highlight-color:transparent}',
     '@media (prefers-color-scheme:dark){.pv-root:not([data-light]){background:var(--card,#171a20);color:var(--ink,#eef0f4)}}',
     '.pv-bar{display:flex;align-items:center;gap:4px;padding:4px 6px;background:var(--pv-bar);',

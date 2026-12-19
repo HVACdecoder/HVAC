@@ -13,11 +13,11 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "b4b9136f77a8";
+const VERSION = "81634bbf08a8";
 const PRECACHE = [
-  ["./", "a873c1c4ee8828f9", 46406],
-  ["./about-tab.js", "a82dabd790944dbb", 6350],
-  ["./apple-touch-icon.png", "7d9284e95a9f41e3", 5375],
+  ["./", "c16c127c5fe89a86", 46798],
+  ["./about-tab.js", "d92b7e77fabc4ba0", 6350],
+  ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./data.json", "2ef1fd2be7123a07", 702070],
   ["./decode-ui.js", "cacb4bd6682ecadf", 146451],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
@@ -26,12 +26,12 @@ const PRECACHE = [
   ["./fonts/archivo.woff2", "e3a28eade21a900c", 90104],
   ["./heic/LICENSE-heic-to.txt", "dbd7222d8026e5d6", 8177],
   ["./heic/heic-to.js", "99e4d1226915db5a", 3228942],
-  ["./icon-192.png", "f4f81ce804bcc7c4", 8371],
-  ["./icon-512.png", "bcf7bd0652f8be70", 24428],
-  ["./icon-maskable-192.png", "bbaabb3742deeaa0", 5013],
-  ["./icon-maskable-512.png", "77d143de44717e4d", 14219],
-  ["./icon.svg", "7567dcd7c48b5d32", 405],
-  ["./manifest.webmanifest", "f2ed7c711c31dcbb", 1371],
+  ["./icon-192.png", "73d75423962b71eb", 8553],
+  ["./icon-512.png", "7f6b4eb360fac7c8", 24751],
+  ["./icon-maskable-192.png", "1a434d06acd7ca56", 5435],
+  ["./icon-maskable-512.png", "ebc0bc76e2679541", 15440],
+  ["./icon.svg", "375c8c57a94a35f4", 405],
+  ["./manifest.webmanifest", "2c56bbc25bdac9c5", 1371],
   ["./manuals.json", "60c41a2706d63950", 8093168],
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
@@ -46,10 +46,10 @@ const PRECACHE = [
   ["./pdfjs/LICENSE-pdfjs.txt", "0d542e0c8804e39a", 10174],
   ["./pdfjs/pdf.min.mjs", "44ec6f011027ee77", 398237],
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],
-  ["./pdfview.js", "77f255bcafa88561", 29881],
+  ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
   ["./pwa.js", "b6edaff629aa9f54", 18768],
   ["./testmodes.json", "1957d746583d14db", 111676],
-  ["./tools/about.js", "8e21d82003f25853", 5673],
+  ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/pt-data.json", "5bf00616a3be2a8a", 42090],
   ["./tools/pt.js", "ea1e69ff724ce1cf", 36261],

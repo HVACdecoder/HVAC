@@ -18,9 +18,9 @@ brands and tougher photos correctly — for you and everyone else using it.`;
     st.textContent = `.abt h3{margin:24px 0 8px}.abt .note{font-size:1.02rem;line-height:1.5}
 .abt .card{border:1.5px solid var(--edge,#888);border-radius:14px;padding:14px 14px 10px;margin:12px 0}
 .abt .tg{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--line,#ddd)}
-.abt .tg:first-of-type{border-top:0}.abt .tg input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#1546b8}
+.abt .tg:first-of-type{border-top:0}.abt .tg input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#073F2C}
 .abt .tg b{display:block}.abt .seg{display:inline-flex;border:1.5px solid var(--edge,#888);border-radius:10px;overflow:hidden}
-.abt .seg button{border:0;padding:8px 14px;background:transparent;color:inherit;font:inherit}.abt .seg button[aria-pressed=true]{background:#1546b8;color:#fff}
+.abt .seg button{border:0;padding:8px 14px;background:transparent;color:inherit;font:inherit}.abt .seg button[aria-pressed=true]{background:#073F2C;color:#fff}
 .abt .wait{margin:6px 0 4px}`;
     document.head.appendChild(st);
   }
