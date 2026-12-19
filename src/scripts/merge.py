@@ -86,6 +86,8 @@ for path in sorted(glob.glob(os.path.join(ROOT, "data", "decode_*.json"))):
         for a in b.get("aliases", []) or []:
             if a not in t["aliases"] and a != t["name"]: t["aliases"].append(a)
         if b.get("link") and not t.get("link"): t["link"] = b["link"]
+        for rb in b.get("related", []) or []:  # sister brands whose serial rules get a model-match boost
+            if rb not in t.setdefault("related", []): t["related"].append(rb)
         cat = "water" if re.search(r"tank_wh|tankless", path) else "hvac"
         if b.get("notes") and not t.get("notes"): t["notes"] = b["notes"]
         for k in ("serial", "model"):

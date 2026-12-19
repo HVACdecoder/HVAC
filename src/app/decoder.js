@@ -118,10 +118,13 @@
       if (model) for (const r of b.model || []) { const x = applyModel(r, model); if (x) models.push({ brand: b, ...x }); }
       if (serial) for (const r of b.serial || []) { const x = applySerial(r, serial); if (x) serials.push({ brand: b, ...x, date: dateText(x) }); }
     }
-    // A model match tells us the brand: boost serial rules from the same brand.
+    // A model match tells us the brand: boost serial rules from the same brand
+    // (slightly less for a sister brand listed in the brand's "related", e.g. Daikin <-> Goodman/Amana).
     const modelBrands = new Set(models.map(m => m.brand.id)), modelCats = new Set(models.map(m => m.rule.cat));
+    const relBrands = new Set(models.flatMap(m => m.brand.related || []));
     for (const s of serials) {
       if (modelBrands.has(s.brand.id)) s.score += 5;
+      else if (relBrands.has(s.brand.id)) s.score += 4;
       if (modelCats.size === 1 && modelCats.has(s.rule.cat)) s.score += 3;
     }
     serials.sort((a, b) => b.score - a.score);

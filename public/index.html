@@ -151,6 +151,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 .dec-refine{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
 .dec-spin{width:14px;height:14px;flex:none;border:2px solid var(--blue2);border-right-color:transparent;border-radius:50%;animation:decspin .8s linear infinite}
 @keyframes decspin{to{transform:rotate(360deg)}}
+.dec-form input.dec-unsure{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber)}
+.dec-unsure-note{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:var(--warn-bg);border-inline-start:4px solid var(--amber);font-size:14px;font-weight:400;color:var(--ink)}
+.dec-unsure-note .dec-guess{min-height:44px;font-weight:700;letter-spacing:.04em;margin:2px 4px}
 .dec-crop{display:block;width:100%;padding:0;border:2px solid var(--edge);border-radius:10px;overflow:hidden;background:#000;margin-top:6px;text-align:start}
 .dec-crop-in{display:block;overflow-x:auto;overscroll-behavior-x:contain}
 .dec-crop img{display:block;height:auto;max-width:none;margin-inline:auto}

@@ -571,9 +571,9 @@
     },
     {
      "id": "rheem-furnace-2023",
-     "label": "Rheem / Ruud gas furnace, current nomenclature (R801T, R801V, R802V, R921T, R951V, R962V, R97MV…)",
+     "label": "Rheem / Ruud / WeatherKing gas furnace, current nomenclature (R801T, R801V, R802V, R921T, R951V, R962V, R97MV…)",
      "type": "Gas furnace",
-     "re": "^(?<brand>[RU])(?<afue>80|9[0-8])(?<stg>[12M])(?<motor>[TVPS])(?<input>\\d{3})(?<air>[2-5])(?<major>[A-Z])(?<width>14|17|21|24)(?<pos>UH|DZ|DH|M4)(?<nox>[SNUL])(?<ctrl>[NCG])",
+     "re": "^(?<brand>[RUW])(?<afue>80|9[0-8])(?<stg>[12M])(?<motor>[TVPS])(?<input>\\d{3})(?<air>[2-5])(?<major>[A-Z])(?<width>14|17|21|24)(?<pos>UH|DZ|DH|M4)(?<nox>[SNUL])(?<ctrl>[NCG])",
      "decode": {
       "afue": {
        "label": "Efficiency",
@@ -646,7 +646,7 @@
       }
      },
      "confidence": "high",
-     "source": "Rheem SEER2-era furnace specification sheets (R801T, R801V, R802V, R921T, R951V, R962V, R97MV Model Number Identification pages)",
+     "source": "Rheem SEER2-era furnace specification sheets (R801T, R801V, R802V, R921T, R951V, R962V, R97MV Model Number Identification pages); WeatherKing W921T specification sheet G66-672 Rev. 1 (10/22), same nomenclature with W = WeatherKing",
      "tests": [
       {
        "in": "R951V0403A17M4SCAP",
@@ -678,6 +678,16 @@
        "in": "R801T0703A17UHUNAP",
        "fields": {
         "NOx": "Ultra-low NOx"
+       }
+      },
+      {
+       "in": "W921T0403A17M4SNAS",
+       "fields": {
+        "Efficiency": "92 % AFUE",
+        "Heating input": "40,000 BTU/h",
+        "Max AC size (blower)": "up to 3 ton",
+        "Configuration": "Multi-position (4-way)",
+        "Controls": "Non-communicating"
        }
       }
      ]
@@ -882,15 +892,16 @@
     },
     {
      "id": "rheem-furnace-rg-pre2010",
-     "label": "Rheem / Ruud gas furnace, pre-2010 nomenclature (RGRM, RGRL, RGPJ, RGFD, RGLR, UGPN…)",
+     "label": "Rheem / Ruud / WeatherKing gas furnace, pre-2010 nomenclature (RGRM, RGRL, RGPJ, RGDJ, RGLH, UGPN, WGDJ…)",
      "type": "Gas furnace",
-     "re": "^(?<brand>[RU])G(?<series>[A-Z]{2})(?<input>\\d{2})(?<nox>[EN])[A-Z]{3}",
+     "re": "^(?<brand>[RUW])G(?<series>[A-Z]{2})(?<input>\\d{2})(?<nox>[EN])[A-Z]{3}",
      "decode": {
       "brand": {
        "label": "Brand",
        "map": {
         "R": "Rheem",
-        "U": "Ruud"
+        "U": "Ruud",
+        "W": "WeatherKing (Rheem)"
        }
       },
       "series": {
@@ -916,8 +927,8 @@
       }
      },
      "confidence": "medium",
-     "source": "Rheem Classic Series (RGRM) specification sheet model list with input ratings (manualmachine.com copy of Rheem literature)",
-     "notes": "Input codes taken from the RGRM table; other series may use other codes (left blank if not in the table).",
+     "source": "Rheem Classic Series (RGRM) specification sheet model list with input ratings (manualmachine.com copy of Rheem literature); Rheem installation instructions 92-23531-70-01 (RGDG/RGDJ/RGPH/RGPJ/RGVH/RGVJ/RGLH/RGLJ, size codes 04-15 = 45,000-150,000 Btu/h); WeatherKing W921T specification sheet G66-672 Rev. 1 (10/22): first letter W = WeatherKing brand, WeatherKing trademarks owned by Rheem",
+     "notes": "Input codes taken from the RGRM table; other series may use other codes (left blank if not in the table). W = WeatherKing, Rheem's builder brand: same model letters after the brand letter (WGDJ = RGDJ). Sources: Rheem 92-23531-70-01, WeatherKing W921T spec sheet.",
      "tests": [
       {
        "in": "RGRM-07EYBGS",
@@ -931,6 +942,27 @@
        "fields": {
         "Heating input": "120,000 BTU/h",
         "NOx": "Low NOx"
+       }
+      },
+      {
+       "in": "WGDJ-07EAUER",
+       "fields": {
+        "Brand": "WeatherKing (Rheem)",
+        "Heating input": "75,000 BTU/h",
+        "NOx": "Standard"
+       }
+      },
+      {
+       "in": "WGLH-07EAUER",
+       "fields": {
+        "Brand": "WeatherKing (Rheem)",
+        "Series letters": "LH"
+       }
+      },
+      {
+       "in": "RGDJ-07EAUER",
+       "fields": {
+        "Brand": "Rheem"
        }
       }
      ]
@@ -1278,6 +1310,13 @@
         1995
        ],
        "month": 10
+      },
+      {
+       "in": "G6R001202390",
+       "years": [
+        2000
+       ],
+       "month": 12
       }
      ]
     },
@@ -1460,7 +1499,7 @@
      "id": "nordyne-furnace-g6r",
      "label": "Nordyne family residential gas furnace, G6R/G5R series (G6RC, FG6RA, FG6RK, KG6RL…)",
      "type": "Gas furnace",
-     "re": "^(?<pre>[A-Z]?)G(?<ds>[5-7])R(?<cfg>[ACDKL])(?<input>\\d{3})(?<nox>[CN])(?<cfm>\\d{2})(?<cab>[ABC])",
+     "re": "^(?<pre>[A-Z]?)G(?<ds>[5-7])R(?<cfg>[ACDKL])(?<input>\\d{3})(?<nox>[CN])(?<cfm>\\d{2})(?<cab>[ABC])?",
      "decode": {
       "pre": {
        "label": "Brand/channel prefix"
@@ -1501,7 +1540,7 @@
       }
      },
      "confidence": "high",
-     "source": "Nordyne/Nortek technical specifications (Rheem literature archive files.rheem.com/LiteratureArchive: 813b G6RC, a974a FG6RA, 814b FG6RK, a062c FT4BD, 606c FS4BF, a827a JS3BC, a288c FS4BI, a992b Q4SD; KG7S tech spec; 708120b M2RC/M2RL install manual)",
+     "source": "Nordyne/Nortek technical specifications (Rheem literature archive files.rheem.com/LiteratureArchive: 813b G6RC, a974a FG6RA, 814b FG6RK, a062c FT4BD, 606c FS4BF, a827a JS3BC, a288c FS4BI, a992b Q4SD; KG7S tech spec; 708120b M2RC/M2RL install manual); Nordyne G6RA service manual (G6 series 80+ upflow/horizontal, 12/97: model code = input, C = U.S./Canada or N = NOx, 2-digit nominal CFM at 0.5 in. WC); Nordyne G6RC/G6RD/G6RL installation instructions 707931 (9/99) list models in the G6RC060C-12 form, without a cabinet letter",
      "tests": [
       {
        "in": "G6RC 120C-20C",
@@ -1526,8 +1565,24 @@
         "Configuration": "80% downflow",
         "Cabinet width": "19.75 in"
        }
+      },
+      {
+       "in": "G6RA060C-12",
+       "fields": {
+        "Configuration": "80% upflow / horizontal",
+        "Heating input": "60,000 BTU/h",
+        "Market / NOx": "U.S. / Canada",
+        "Nominal airflow": "1200 CFM"
+       }
+      },
+      {
+       "in": "G6RC060C-12",
+       "fields": {
+        "Configuration": "Condensing upflow / horizontal (90%+)"
+       }
       }
-     ]
+     ],
+     "notes": "Late-1990s models end after the airflow code (e.g. G6RA060C-12); the cabinet-width letter was added later (FG6RA-045C-08A). Sources: Nordyne G6RA service manual (12/97), install manual 707931 (9/99), FG6RA spec sheet 974A-0305."
     },
     {
      "id": "nordyne-furnace-g7",

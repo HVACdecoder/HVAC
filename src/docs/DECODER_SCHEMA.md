@@ -14,6 +14,7 @@ The test runs every `tests` entry and fails loudly if a rule doesn't produce the
       "name": "Carrier",
       "aliases": ["Bryant", "Payne"],          // other names on the plate — used for OCR brand spotting
       "link": "https://www.building-center.org/...",   // the user's go-to reference page for this brand, if you can find its URL (optional)
+      "related": ["goodman"],                  // optional: sister brand ids; when the MODEL matches this brand, their serial rules get a slightly smaller boost (e.g. Daikin <-> Goodman/Amana)
       "serial": [
         {
           "id": "carrier-wwyy-1991",

@@ -72,18 +72,24 @@
     },
     {
      "id": "mitsubishi-thailand-t",
-     "label": "Mitsubishi Electric, 7 digits ending in T (Thailand-built)",
-     "re": "^(?<year>\\d)\\d{6}T$",
+     "label": "Mitsubishi Electric, 7 digits (often followed by T; Thailand-built)",
+     "re": "^(?<year>\\d)\\d{6}(?<plant>T)?$",
      "from": 2000,
      "to": 2026,
      "decode": {
       "year": {
        "kind": "y"
+      },
+      "plant": {
+       "label": "Factory",
+       "map": {
+        "T": "Thailand"
+       }
       }
      },
      "confidence": "low",
-     "source": "building-center.org Mitsubishi page (style ending in T); inspectorsjournal.com forum thread 16609 (same reading of first digit)",
-     "notes": "First digit = last digit of the build year; no month is coded. The trailing T is reported to mean built in Thailand.",
+     "source": "building-center.org Mitsubishi page (style 8001637 T: 7 digits plus T, first digit = year); intrysys.com Mitsubishi serial page (same 8001637T reading of the first digit); inspectorsjournal.com forum thread 16609",
+     "notes": "First digit = last digit of the build year; no month is coded. The T is often printed apart from the digits (or missed by OCR), so 7 digits alone are accepted too — only trust this when the model is a Mitsubishi. Sources: building-center.org and intrysys.com (both secondary), so low confidence.",
      "tests": [
       {
        "in": "8001637 T",
@@ -99,6 +105,68 @@
         2013,
         2023
        ]
+      },
+      {
+       "in": "5000827",
+       "years": [
+        2005,
+        2015,
+        2025
+       ]
+      },
+      {
+       "in": "2023839",
+       "years": [
+        2002,
+        2012,
+        2022
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mitsubishi-long-ym",
+     "label": "Mitsubishi Electric long serial (year digit + month code + letter + 7 digits + extra characters, newer units)",
+     "re": "^(?<year>\\d)(?<month>[1-9XYZ])(?<unit>[A-Z])(?<seq>\\d{7})(?<suffix>[A-Z0-9]{2,6})$",
+     "from": 2018,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "y"
+      },
+      "month": {
+       "map": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "X": 10,
+        "Y": 11,
+        "Z": 12
+       }
+      },
+      "unit": {
+       "label": "Unit code"
+      },
+      "suffix": {
+       "label": "Trailing code (meaning not documented)"
+      }
+     },
+     "confidence": "low",
+     "source": "Year-digit and month-code meaning from Mitsubishi Electric installation manuals (e.g. PUHZ-SHW80/112/140 installation manual section 12 'Serial number': year = last digit of western-calendar year, months 1-9 then X/Y/Z). The longer length is from a real MXZ-4D30NL plate (5ZC1004965PQ64); no published description of the longer format was found.",
+     "notes": "UNCONFIRMED layout: only the first two characters are read, using Mitsubishi's documented year-digit + month-code scheme (source: Mitsubishi PUHZ-SHW installation manual, 'Serial number'). The remaining characters are not documented, and the year is only the last digit (decade from the model generation/refrigerant).",
+     "tests": [
+      {
+       "in": "5ZC1004965PQ64",
+       "years": [
+        2025
+       ],
+       "month": 12
       }
      ]
     }
@@ -352,6 +420,36 @@
         2016
        ],
        "month": 2
+      }
+     ]
+    },
+    {
+     "id": "daikin-letter-6digit-nodate",
+     "label": "Daikin-built unit: 1 letter + 6-digit sequence (no date in the serial; read MFG DATE on the plate)",
+     "re": "^(?<prefix>[A-Z])(?<seq>\\d{6})$",
+     "decode": {
+      "prefix": {
+       "label": "Serial prefix letter"
+      },
+      "seq": {
+       "label": "Sequence number"
+      }
+     },
+     "confidence": "low",
+     "source": "building-center.org Daikin HVAC age (style with a letter + 6 digits, e.g. A000129, date read from the separate MFG. DATE on the plate); seen on a Daikin-built Amana S-Series side-discharge inverter outdoor unit (ASXS6S3610AA, installation manual 3P731493-2 is a Daikin Industries document number).",
+     "notes": "This serial style carries no build date: use the separate manufacture date printed on the rating plate. Only the brand is recognised. Source: building-center.org Daikin page (letter + 6-digit style with printed MFG. DATE); single secondary source, so low confidence.",
+     "tests": [
+      {
+       "in": "E001888",
+       "fields": {
+        "Serial prefix letter": "E"
+       }
+      },
+      {
+       "in": "A000129",
+       "fields": {
+        "Sequence number": "000129"
+       }
       }
      ]
     }
@@ -645,15 +743,17 @@
     },
     {
      "id": "daikin-unitary-outdoor-2023",
-     "label": "Daikin unitary split outdoor unit, 2023+ nomenclature (DX/DZ, incl. Fit)",
+     "label": "Daikin unitary split outdoor unit, 2023+ nomenclature (DX/DZ R-410A, DC/DH R-32, incl. Daikin Fit)",
      "type": "AC or heat pump outdoor unit",
-     "re": "^D(?<type>[XZ])(?<eff>[03-9])(?<comp>[STV])(?<feat>[QECS])(?<region>[ANS])(?<cap>\\d{2})(?<elec>[134])",
+     "re": "^D(?<type>[XZCH])(?<eff>[03-9])(?<comp>[STV])(?<feat>[QECS])(?<region>[ANS])(?<cap>\\d{2})(?<elec>[134])",
      "decode": {
       "type": {
        "label": "Type",
        "map": {
         "X": "Air conditioner (R-410A)",
-        "Z": "Heat pump (R-410A)"
+        "Z": "Heat pump (R-410A)",
+        "C": "Air conditioner (R-32)",
+        "H": "Heat pump (R-32)"
        }
       },
       "eff": {
@@ -708,7 +808,7 @@
       }
      },
      "confidence": "high",
-     "source": "Daikin Comfort '2023 Unitary Product Nomenclature' sheet (NOM-PF-2023, 04/22)",
+     "source": "Daikin Comfort '2023 Unitary Product Nomenclature' sheet (NOM-PF-2023, 04/22); Daikin Fit DH6VS R-32 specification sheet SS-DH6VS-R32 (07/25): D = Daikin, H = heat pump, then SEER2 digit, V = variable speed, S = side discharge communicating, A = all regions, tonnage, 1 = 208-230/1/60; DC6VSS3610A* listed as a 3-ton R-32 variable-speed split condenser (hvacinformed.com product listing)",
      "tests": [
       {
        "in": "DX7TCA3610AA",
@@ -719,8 +819,40 @@
         "Capacity": "3 ton (36,000 BTU/h)",
         "Electrical": "208/230V 1-phase"
        }
+      },
+      {
+       "in": "DH7VSA4810AA",
+       "fields": {
+        "Type": "Heat pump (R-32)",
+        "Compressor": "Variable-speed",
+        "Feature": "Side-discharge communicating",
+        "Sales region": "All regions",
+        "Capacity": "4 ton (48,000 BTU/h)"
+       }
+      },
+      {
+       "in": "DH6VSA3610AA",
+       "fields": {
+        "Type": "Heat pump (R-32)",
+        "Capacity": "3 ton (36,000 BTU/h)"
+       }
+      },
+      {
+       "in": "DC6VSS3610AA",
+       "fields": {
+        "Type": "Air conditioner (R-32)",
+        "Sales region": "Southeast & North"
+       }
+      },
+      {
+       "in": "DX6VSS3610AA",
+       "fields": {
+        "Type": "Air conditioner (R-410A)",
+        "Feature": "Side-discharge communicating"
+       }
       }
-     ]
+     ],
+     "notes": "R-32 units (2025+) use C = condenser/AC and H = heat pump in position 2 (DH from Daikin spec sheet SS-DH6VS-R32; DC from a DC6VSS product listing, so the AC letter is medium confidence). Daikin Fit R-410A models are DX6VSS / DZ6VSA."
     },
     {
      "id": "daikin-air-handler-2023",
@@ -799,6 +931,9 @@
       }
      ]
     }
+   ],
+   "related": [
+    "goodman"
    ]
   },
   {

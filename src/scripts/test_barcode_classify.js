@@ -24,18 +24,33 @@ eq('GS1 HRI', classify('(01)00012345678905(21)1602393269'), { kind: 'serial', se
 eq('S: only', classify('S:0512E12345'), { kind: 'serial', serial: '0512E12345' });
 // 1D values
 eq('plain serial', classify('23252K4CCF', 'Code128'), { kind: 'unknown', value: '23252K4CCF', candidates: ['23252K4CCF'] });
-eq('SN prefix', classify('SN4000123T', 'Code128'), { kind: 'serial', serial: '4000123T', candidates: ['4000123T'] });
+eq('SN glued: unknown', classify('SN4000123T', 'Code128'), { kind: 'unknown', candidates: ['4000123T', 'SN4000123T'] });
+eq('SN: tagged', classify('SN: 4000123T', 'Code128'), { kind: 'serial', serial: '4000123T' });
 eq('S/N spaced', classify('S/N 1602393269', 'Code39'), { kind: 'serial', serial: '1602393269' });
-eq('S prefix ambiguous', classify('S1602393269', 'Code128'), { kind: 'serial', serial: '1602393269', ambiguous: true, candidates: ['1602393269', 'S1602393269'] });
-eq('M prefix ambiguous', classify('M321612345'), { kind: 'model', model: '321612345', ambiguous: true, candidates: ['321612345', 'M321612345'] });
-eq('MN prefix', classify('MNGSX140361KD'), { kind: 'model', model: 'GSX140361KD' });
+eq('S glued: unknown', classify('S1602393269', 'Code128'), { kind: 'unknown', candidates: ['S1602393269', '1602393269'] });
+eq('M glued: unknown', classify('M321612345'), { kind: 'unknown' });
+eq('S space: not a tag', classify('S 1602393269'), { kind: 'unknown' });
+eq('MN glued', classify('MNGSX140361KD'), { kind: 'unknown', candidates: ['GSX140361KD', 'MNGSX140361KD'] });
+eq('MN tagged', classify('MN GSX140361KD'), { kind: 'model', model: 'GSX140361KD' });
 eq('P/N', classify('P/N 1172413'), { kind: 'part', part: '1172413' });
 eq('no strip if short', classify('SN1234'), { kind: 'unknown', value: 'SN1234' });
+eq('lot code stays unknown', classify('LOT2309A17', 'Code128'), { kind: 'unknown' });
+eq('rule names untagged serial', classify('1602393269', 'Code128', { lib, decoder: D }), { kind: 'serial', serial: '1602393269' });
+eq('rule names untagged model', classify('GSX140361KD', 'Code128', { lib, decoder: D }), { kind: 'model', model: 'GSX140361KD' });
+eq('glued SN + rule', classify('SN1602393269', 'Code128', { lib, decoder: D }), { kind: 'serial', serial: '1602393269' });
+eq('nonsense stays unknown with rules', classify('ZZ99QQ77', 'Code39', { lib, decoder: D }), { kind: 'unknown' });
 eq('no strip letters only', classify('SNOWMAN'), { kind: 'other' });
 eq('lowercase ext', classify('RU199iN', 'Code39'), { kind: 'unknown', value: 'RU199IN' });
 eq('dash model', classify('MSZ-GL12NA', 'Code39'), { kind: 'unknown', value: 'MSZ-GL12NA' });
 eq('UPC-ish', classify('012345678905', 'Code128'), { kind: 'unknown' });
 eq('words', classify('HELLO WORLD'), { kind: 'other' });
+// ISO 15434 envelope (Trane-style DataMatrix), as zxing's HRI text shows it and with raw control codes
+eq('ISO15434 HRI', classify('[)>\u241E06\u241DP4TTR4036L1000AA\u241DS21101ABCDF\u241D\u241E\u2404', 'DataMatrix'), { kind: 'model+serial', model: '4TTR4036L1000AA', serial: '21101ABCDF' });
+eq('ISO15434 raw', classify('[)>\u001e06\u001dP4TTR4036L1000AA\u001dS21101ABCDF\u001e\u0004', 'DataMatrix'), { kind: 'model+serial', model: '4TTR4036L1000AA', serial: '21101ABCDF' });
+// untagged side-by-side values (Mitsubishi-style QR): unknown without rules, named by rules
+eq('padded pair no rules', classify('MSZ-GL09NA-U1         4001234T ', 'QRCode'), { kind: 'unknown', candidates: ['MSZ-GL09NA-U1', '4001234T'] });
+eq('padded pair rules', classify('MSZ-GL09NA-U1         4001234T ', 'QRCode', { lib, decoder: D }), { kind: 'model+serial', model: 'MSZ-GL09NA-U1', serial: '4001234T' });
+eq('board part number', classify('340069-101 REV. B', 'DataMatrix', { lib, decoder: D }), { kind: 'other' });
 // rule fit (decoders.json via decoder.js)
 const f1 = fit('GSX140361KD', { lib, decoder: D });
 eq('fit goodman model', { ok: f1.model.length > 0 }, { ok: true });

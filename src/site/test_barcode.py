@@ -3,12 +3,13 @@
 
     python3 scripts/build_site.py                              # barcode.js + barcode/ are copied into dist/site
     python3 scripts/barcode_synth.py /tmp/bc_test              # ~240 test images + manifest.json (once)
-    python3 site/test_barcode.py /tmp/bc_test [--engine wasm|auto|mock|both|wasm,mock] [--budget 1500] [--unlimited] [--only plate] [--json out.json]
+    python3 site/test_barcode.py /tmp/bc_test [--engine wasm|auto|mock|main|both|wasm,mock] [--budget 1500] [--unlimited] [--only plate] [--json out.json]
 
 Serves dist/site with site/serve_local.mjs, opens a blank page on that origin that loads barcode.js, and scans every
 image (fetched as a Blob, so JPEG decoding is part of the time, as in the app). --engine wasm hides BarcodeDetector
 (forces the WASM path); auto uses BarcodeDetector when the browser has it; mock installs a stand-in
-BarcodeDetector (zxing, one read of the whole image) to exercise the native path and its WASM fallback. Prints a table per set/condition.
+BarcodeDetector (zxing, one read of the whole image) to exercise the native path and its WASM fallback;
+main hides OffscreenCanvas too (no worker: the WASM path runs on the page, as on Safari < 16.4). Prints a table per set/condition.
 """
 import argparse, collections, json, os, subprocess, sys, time
 from playwright.sync_api import sync_playwright
@@ -43,6 +44,8 @@ def run_engine(pw, args, man, engine):
     ctx = browser.new_context()
     if engine == 'mock':
         ctx.add_init_script(MOCK)
+    if engine == 'main':   # old Safari: no OffscreenCanvas -> no worker, WASM runs on the page between passes
+        ctx.add_init_script('delete window.BarcodeDetector; delete window.OffscreenCanvas;')
     if engine == 'wasm':
         ctx.add_init_script('try{delete window.BarcodeDetector}catch(e){}; window.BarcodeDetector=undefined; delete window.BarcodeDetector;')
     page = ctx.new_page()
@@ -55,7 +58,7 @@ def run_engine(pw, args, man, engine):
     page.goto(BASE + '__bctest.html')
     native = page.evaluate("'BarcodeDetector' in window ? BarcodeDetector.getSupportedFormats().then(f=>f.join(',')) : 'none'")
     t = time.time()
-    info = page.evaluate("HVACBarcode.ready(%s).then(r=>r)" % ('{engine:"wasm"}' if engine == 'wasm' else '{}'))
+    info = page.evaluate("HVACBarcode.ready(%s).then(r=>r)" % ('{engine:"wasm"}' if engine in ('wasm', 'main') else '{}'))
     print(f'[{engine}] BarcodeDetector: {native}; ready -> {info} ({(time.time()-t)*1000:.0f} ms incl. page)', flush=True)
     rows = []
     budget = 1e9 if args.unlimited else args.budget
@@ -66,7 +69,7 @@ def run_engine(pw, args, man, engine):
             const bmp = await createImageBitmap(b); const tDec = performance.now() - t0; bmp.close();
             const stats = {};
             const t1 = performance.now();
-            const res = await HVACBarcode.scan(b, {budgetMs: budget, stats, engine: engine === 'wasm' ? 'wasm' : 'auto'});
+            const res = await HVACBarcode.scan(b, {budgetMs: budget, stats, engine: (engine === 'wasm' || engine === 'main') ? 'wasm' : 'auto'});
             return {ms: performance.now() - t1, dec: tDec, res: res.map(x => ({text: x.text, format: x.format, kind: x.kind, parsed: x.parsed, box: x.box, pass: x.pass})), stats};
         }""", [m['file'], budget, engine])
         got = [x['text'] for x in r['res']]

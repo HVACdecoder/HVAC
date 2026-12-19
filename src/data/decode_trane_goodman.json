@@ -1258,9 +1258,9 @@
     },
     {
      "id": "goodman-split-seer2",
-     "label": "Goodman / Amana split AC or heat pump, SEER2 nomenclature (GSXN3, GSXN4, GSXH5, GSXC7, GSXV9, GSZB...)",
+     "label": "Goodman / Amana split AC or heat pump, SEER2 nomenclature (GSXN3, GSXN4, GSXH5, GSXC7, GSXV9, GSZB, Amana ASXS6/ASZS6 side discharge...)",
      "type": "Split AC or heat pump outdoor unit",
-     "re": "^(?<brand>[GA])S(?<type>[XZ])(?<tier>[NBMHCV])(?<seer2>\\d)(?<region>[0NSA])(?<cap>\\d{2})(?<volt>[134])",
+     "re": "^(?<brand>[GA])S(?<type>[XZ])(?<tier>[NBMHCVS])(?<seer2>\\d)(?<region>[0NSA])(?<cap>\\d{2})(?<volt>[134])",
      "decode": {
       "brand": {
        "label": "Brand",
@@ -1285,7 +1285,8 @@
         "M": "Multi-family",
         "H": "Enhanced",
         "C": "Premium",
-        "V": "Ultimate"
+        "V": "Ultimate",
+        "S": "Side discharge inverter (Amana S-Series, R-410A)"
        }
       },
       "seer2": {
@@ -1342,7 +1343,7 @@
       }
      },
      "confidence": "high",
-     "source": "Goodman GSXN4 specification sheet (GSXN402410); Goodman/Daikin 2023 nomenclature guide (nom-pf-2023_nomenclature-g); Goodman master spec sheet",
+     "source": "Goodman GSXN4 specification sheet (GSXN402410); Goodman/Daikin 2023 nomenclature guide (nom-pf-2023_nomenclature-g); Goodman master spec sheet; Daikin Comfort sales bulletin A-NP-SP-2533 (07/18/2023, Amana S-series E heat pump ASZS6-E: A = Amana, S = split system R-410A, X/Z = condenser/heat pump, S = side discharge, SEER2 band digit, tonnage, 1 = 208/230-1-60, E = enhanced capacity); Amana ASXS6/ASZS6 installation manual 3P731493-2; Goodman repair parts list RP-A4367 (ASXS6S / ASXS60 side discharge condensers)",
      "tests": [
       {
        "in": "GSXN403610",
@@ -1375,8 +1376,33 @@
        "fields": {
         "Feature tier": "Premium"
        }
+      },
+      {
+       "in": "ASXS6S3610AA",
+       "fields": {
+        "Brand": "Amana",
+        "Unit type": "Split air conditioner",
+        "Feature tier": "Side discharge inverter (Amana S-Series, R-410A)",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)",
+        "Power supply": "208/230 V 1-phase 60 Hz"
+       }
+      },
+      {
+       "in": "ASZS60361E",
+       "fields": {
+        "Unit type": "Split heat pump",
+        "Sales region": "All regions",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)"
+       }
+      },
+      {
+       "in": "ASXS601810AB",
+       "fields": {
+        "Cooling capacity": "1.5 ton (18,000 BTU/h nominal)"
+       }
       }
-     ]
+     ],
+     "notes": "Amana S-Series side-discharge inverter units (ASXS6S, ASXS60, ASZS6, ASZS60…E) use S in the tier position (sales bulletin A-NP-SP-2533). These are Daikin-built and may carry a Daikin-style serial (letter + 6 digits) with a separate manufacture date."
     },
     {
      "id": "goodman-split-r32",
@@ -2476,6 +2502,9 @@
       }
      ]
     }
+   ],
+   "related": [
+    "daikin"
    ]
   }
  ]
