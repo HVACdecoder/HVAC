@@ -150,6 +150,10 @@ for m in lib:
 for m in lib:
     if m["d"].upper().startswith("RS6200006") or "RS6200006" in m["u"].upper():
         m["p"] = sorted(set(m["p"]) | {"GSX13", "GSX14", "GSX16", "GSZ13", "GSZ14", "GSZ16", "ASX13", "ASX14", "ASX16", "ASZ13", "ASZ14", "ASZ16"})
+# Kind fixes: a file named as a service manual is a service manual; a "service" entry titled only as an installation manual is an install manual
+for m in lib:
+    if m["k"] in ("install", "owner", "product_data") and re.search(r"SERVICE[_ -]?MANUAL", m["u"], re.I): m["k"] = "service"
+    elif m["k"] == "service" and re.search(r"installation (manual|instructions)", m["ti"], re.I) and not re.search(r"service", m["ti"], re.I): m["k"] = "install"
 # Gap-audit fixes: add model prefixes to documents already in the library (data/manuals_gaps_*.json "tags")
 _base = lambda u: u.split("?")[0]
 _byu = {}

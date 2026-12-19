@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "af6b81ad7496";
+const VERSION = "e9c80e8e0a4e";
 const PRECACHE = [
   ["./", "c16c127c5fe89a86", 46798],
   ["./about-tab.js", "d92b7e77fabc4ba0", 6350],
@@ -32,7 +32,7 @@ const PRECACHE = [
   ["./icon-maskable-512.png", "ebc0bc76e2679541", 15440],
   ["./icon.svg", "375c8c57a94a35f4", 405],
   ["./manifest.webmanifest", "2c56bbc25bdac9c5", 1371],
-  ["./manuals.json", "5c5ef0648b497c33", 8280531],
+  ["./manuals.json", "faeb0134fb73387c", 8280988],
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
   ["./ocr/eng-traineddata.js", "12c77fc6690dea2d", 3937274],

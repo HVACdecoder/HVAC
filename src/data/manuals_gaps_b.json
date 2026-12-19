@@ -480,6 +480,27 @@
    "url": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_HEATPUMPS_7SHP15V_R454B_PARTSLISTpdf"
   },
   {
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "26S/26T/27S/27T (R-454B)",
+   "prefixes": [
+    "26SCA",
+    "26SPA",
+    "26TPA",
+    "27SCA",
+    "27SPA",
+    "27TPA",
+    "GA5SAN",
+    "GH5SAN"
+   ],
+   "type": "heat_pump",
+   "kind": "service",
+   "title": "Residential air conditioners and heat pumps using Puron Advance (R-454B) \u2014 Application Guideline and Service Manual (includes troubleshooting charts; GA/GH builder models)",
+   "doc": "ACHPR454-01SM",
+   "date": "2025-11",
+   "url": "https://www.shareddocs.com/hvac/docs/1009/Public/09/ACHPR454-01SM.pdf"
+  },
+  {
    "brand": "york",
    "brandName": "York",
    "series": "CTM",
@@ -1016,6 +1037,137 @@
    "url": "https://www.yorknow.com/pub/media/documentation/rl18_installguide.pdf"
   }
  ],
- "tags": [],
- "na": []
+ "tags": [
+  {
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/SM01-11.pdf",
+   "add_prefixes": [
+    "124ANS",
+    "214DNA"
+   ],
+   "why": "Bryant generic R-22/Puron split-system Application Guideline & Service Manual (09/2019, model nomenclature covers all Bryant 1xx AC / 2xx HP single-stage Puron units); 124ANS and 214DNA are covered but untagged."
+  },
+  {
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/ACHPVSR454-02SM.pdf",
+   "add_prefixes": [
+    "27VPA"
+   ],
+   "why": "Document body covers 27VPA (27VPA9) variable-speed R-454B heat pump in addition to 26VNA/27VNA."
+  }
+ ],
+ "na": [
+  {
+   "b": "carrier",
+   "family": "Carrier/Bryant/Payne gas furnaces (58*/59*, 3xx Bryant, 8xx/9xx Bryant/Carrier Legacy-Performance-Infinity, PG8*/PG9* Payne) \u2014 current SI-era models (~2008+)",
+   "kind": "service",
+   "why": "No separate service manual published; the \"Installation, Start-up, Operating, Service and Maintenance Instructions\" (SI/II/IM doc already in library as kind install) contains the Service & Maintenance procedures and Troubleshooting Guide. Probed shareddocs for <series>-0xT troubleshooting guides across all 16 folders for 60+ series: none exist beyond those already listed."
+  },
+  {
+   "b": "carrier",
+   "family": "Carrier/Bryant/Payne gas furnaces \u2014 current SI-era models (~2008+)",
+   "kind": "parts",
+   "why": "Parts content is the \"Parts Replacement Information Guide\" (Casing/Electrical/Blower/Gas Control groups) printed at the end of each SI/II/IM install document already in the library; standalone PI/PG- parts sheets were only published for older models (already in library). Part numbers are via Carrier Replacement Components (dealer/distributor login)."
+  },
+  {
+   "b": "carrier",
+   "family": "Carrier/Bryant/Payne gas furnaces",
+   "kind": "service_facts",
+   "why": "Carrier does not publish a \"Service Facts\" type; nearest equivalent (Troubleshooting Guide / Service Guide SG-) exists only for older models, already in library."
+  },
+  {
+   "b": "carrier",
+   "family": "Carrier/Bryant/Payne split AC/HP, fan coils, coils, packaged, ductless",
+   "kind": "service_facts",
+   "why": "Brand does not publish a Service Facts type; unit-level service info is in the family-wide Application Guideline & Service Manuals (24-25-xSM, SM01-xx, ACHPR454, ACHPVSR454, SM-FANCOIL, SM10-xx) already in library."
+  },
+  {
+   "b": "carrier",
+   "family": "Carrier/Bryant/Payne split AC/HP and packaged units",
+   "kind": "parts",
+   "why": "No public parts lists for condensing units/heat pumps/packaged; replacement parts only via Carrier Replacement Components (RCD) dealer portal. Not publicly hosted."
+  },
+  {
+   "b": "carrier",
+   "family": "Payne split AC/HP (PA13, PA14, PA16, PH13, PH14, PH15, PH16)",
+   "kind": "service",
+   "why": "No Payne-branded Application Guideline & Service Manual found on shareddocs (searches returned only IM-/owner docs). Carrier 24-25-xSM is technically equivalent but is Carrier-branded and not tagged here."
+  },
+  {
+   "b": "icp",
+   "family": "ICP gas furnaces (N80/N92/N95/N96, F/G80, F/G96, F/G97, R/Q series, *9MP*) \u2014 current SI-era models",
+   "kind": "service",
+   "why": "Service & Maintenance procedures and Troubleshooting Guide are inside the \"Installation, Start-up, Operating and Service and Maintenance Instructions\" (SI) already in library as kind install; no separate service manual published."
+  },
+  {
+   "b": "icp",
+   "family": "ICP gas furnaces \u2014 current SI-era models",
+   "kind": "parts",
+   "why": "Parts content is the \"Parts Replacement Information Guide\" section inside each SI (verified N96MSN, F/G96VTN, F/G80CTL, N95ESN, N80ESU). Standalone ICP \"Parts Lists\" were only published for pre-~2013 models (already in library)."
+  },
+  {
+   "b": "icp",
+   "family": "ICP split AC/HP and fan coils released after ~2013 (N4A5S/N4H5S/R4A5S/C4A6S/\u2026, R-454B)",
+   "kind": "parts",
+   "why": "ICP stopped publishing public \"Technical Support & Parts Lists\" around 2012\u20132013; later parts data is distributor/dealer-only. Not publicly hosted."
+  },
+  {
+   "b": "icp",
+   "family": "all ICP families (Heil, Tempstar, Comfortmaker, Day & Night, KeepRite, Arcoaire, Airquest)",
+   "kind": "service_facts",
+   "why": "ICP does not publish a Service Facts type; service content is in SI documents and the shared SM-FC/SM10/split-system service manuals."
+  },
+  {
+   "b": "lennox",
+   "family": "all Lennox residential families",
+   "kind": "parts",
+   "why": "Lennox repair-parts lists are only available through LennoxPROs Repair Part Finder (dealer login); Lennox user manuals only say to contact a dealer. Not publicly hosted."
+  },
+  {
+   "b": "lennox",
+   "family": "all Lennox residential families",
+   "kind": "service_facts",
+   "why": "Lennox \"Unit Information\" (Service Literature) is the service-facts equivalent and is filed in the library as kind service; no separate document type exists."
+  },
+  {
+   "b": "lennox",
+   "family": "Legacy/discontinued Lennox (XC/XP13-25, 13/14ACX, 13/14HPX, G51MP, G61MPV, G71MPP, SLP98V, EL296V, CBX32MV, XC/XP21, HP26/HS29 etc.)",
+   "kind": "service",
+   "why": "Unit Information for these models is no longer hosted on lennox.com (only on third-party sites such as ManualsLib/manualmachine, which are not allowed). lennox.com/lib/legacy-res hosts only IOMs (all already in library)."
+  },
+  {
+   "b": "allied",
+   "family": "Allied Air (Armstrong Air, AirEase, Ducane, Concord, Allied) \u2014 most AC/HP/air handler/coil/packaged families",
+   "kind": "parts",
+   "why": "Allied posts parts lists only for a few R-454B products (7AH1RE, 7SHP15V added); other replacement parts are via Allied dealer portal (AlliedConnect). Not publicly hosted."
+  },
+  {
+   "b": "allied",
+   "family": "Allied Air \u2014 all families",
+   "kind": "service_facts",
+   "why": "Allied does not publish a Service Facts type; Allied \"Service Manual\"/\"Service Literature\" PDFs are filed as kind service."
+  },
+  {
+   "b": "allied",
+   "family": "Allied Air older families (pre-2016: 4SCU13/14/16LB/LE except 4SCU17LE, 4AC13L/4AC14, 13ACD, A95/95G1 upflow, A80/80G1 upflow, BCE3/BCE5 etc.)",
+   "kind": "service",
+   "why": "Probed SERVICEMANUAL variants of every scene7 document name for all brand prefixes (RESI/FLAGSHIP/VALUE/AIREASE); only those added exist. The brands' literature API (armstrongair.com /api/vtl/literature-search) lists service manuals for only one model. Older Unit Information was hosted on lennox.com but is no longer findable there."
+  },
+  {
+   "b": "york",
+   "family": "York/Luxaire/Coleman residential (furnaces, AC, HP, air handlers, coils, packaged)",
+   "kind": "service",
+   "why": "Johnson Controls does not publicly publish residential service manuals: docs.johnsoncontrols.com (Fluid Topics) has only 6 \"Service Guide\" docs, all applied/commercial; yorknow.com documentsearch returns only Technical Guide, Installation Guide, Repair Guide, Brochure, User Guide."
+  },
+  {
+   "b": "york",
+   "family": "York/Luxaire/Coleman residential",
+   "kind": "service_facts",
+   "why": "Brand does not publish a Service Facts type."
+  },
+  {
+   "b": "york",
+   "family": "York/Luxaire/Coleman discontinued residential families (e.g. TG8S/TG9S, TM8T/TM9T/TM8X, YC/YH 2D/2E older, P*4 / P*3 packaged, Guardian/Fraser-Johnston/Champion lines)",
+   "kind": "parts",
+   "why": "yorknow.com only lists Repair Guides for currently sold SKUs; docs.johnsoncontrols.com Part List docs (245) are applied/commercial only. Not publicly hosted."
+  }
+ ]
 }
