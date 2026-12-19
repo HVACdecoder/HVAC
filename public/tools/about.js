@@ -28,7 +28,7 @@
 <h3>Safety</h3>
 <p>For qualified HVAC technicians. Code meanings change between board revisions: confirm against the label on the unit and current manufacturer literature. Never bypass or jumper out a safety control to keep equipment running. Isolate power and gas before handling parts.</p>
 <h3>Privacy</h3>
-<p>Everything runs on this phone. Photos are read on the phone and never uploaded. The app only goes online when you open a manufacturer link or save a manual, and then it talks only to that manufacturer's site. No accounts, tracking or ads.</p>
+<p>Everything runs on this phone. Photos are read on the phone and never uploaded. Apart from those usage counts, the app only goes online to check for updates, open a manufacturer link or save a manual. No accounts or ads. The site counts anonymous usage (which screens and actions are used, roughly where and on what kind of device) with GoatCounter, without cookies; model and serial numbers, photos and anything you type are never sent.</p>
 <h3>Where the data comes from</h3>
 <p>Error codes, model and serial formats were compiled from manufacturer service literature and checked against independent sources; descriptions are written in our own words. Recall information comes from US CPSC notices. Manuals are links to the manufacturers' own websites and are not included in the app. Brand names belong to their owners; this app is not affiliated with or endorsed by any manufacturer.</p>
 <h3>Updates</h3>
