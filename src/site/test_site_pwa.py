@@ -80,7 +80,7 @@ def run(site):
         check('manifest link uses credentials', page.evaluate("document.querySelector('link[rel=manifest]').crossOrigin") == 'use-credentials')
         check('apple-touch-icon present', page.evaluate("!!document.querySelector('link[rel=apple-touch-icon]')"))
         man = page.evaluate("fetch('manifest.webmanifest').then(r=>r.json())")
-        check('manifest: start_url/scope "./", standalone, maskable icon', man['start_url'] == './' and man['scope'] == './' and man['display'] == 'standalone' and any(i.get('purpose') == 'maskable' for i in man['icons']))
+        check('manifest: start_url/scope "./", standalone, maskable icon', man['start_url'] in ('./', './#decode') and man['scope'] == './' and man['display'] == 'standalone' and any(i.get('purpose') == 'maskable' for i in man['icons']))
 
         # ---- 2. offline reload ----
         ctx.set_offline(True)
@@ -88,7 +88,7 @@ def run(site):
         page.wait_for_function("document.getElementById('stats') && /codes ·/.test(document.getElementById('stats').textContent)", timeout=15000)
         check('offline: app shell + code library load', True, page.text_content('#stats'))
         check('offline strip shown', 'Offline — everything except opening manufacturer links still works' in (page.text_content('#pwa-net') or ''))
-        page.fill('#q', '33')
+        page.click('nav button[data-v=codes]'); page.fill('#q', '33')
         page.wait_for_timeout(400)
         check('offline: Codes search shows results', page.evaluate("document.getElementById('view').textContent.length") > 200)
         page.fill('#q', '')
