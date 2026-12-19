@@ -57,8 +57,8 @@ nav button[aria-selected=true]{opacity:1;border-color:var(--red)}
   <p id="stats">Loading code library…</p>
   <input id="q" type="search" placeholder="Code, brand or model" autocomplete="off" enterkeyhint="search" aria-label="Search codes">
   <nav role="tablist">
-   <button role="tab" data-v="codes" aria-selected="false">Codes</button>
    <button role="tab" data-v="decode" aria-selected="true">Decode</button>
+   <button role="tab" data-v="codes" aria-selected="false">Codes</button>
    <button role="tab" data-v="manuals" aria-selected="false">Manuals</button>
    <button role="tab" data-v="tools" aria-selected="false">Tools</button>
   </nav>
@@ -475,7 +475,7 @@ window.openTool=id=>{st.tool=id;setTab('tools');scrollTo(0,0)};
 window.openBrand=id=>{if(!brandById[id])return false;st.brand=id;st.eq=null;st.rec=null;q.value='';setTab('codes');scrollTo(0,0);return true};window.hasBrand=id=>!!brandById[id];window.openEq=(b,e)=>{if(!brandById[b])return false;st.brand=b;st.eq=e;st.rec=null;q.value='';setTab('codes');scrollTo(0,0);return true};
 let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{st.rec=null;render()},120)});
 
-const h0=location.hash.slice(1);if(['codes','decode','manuals','tools'].includes(h0)){st.tab=h0;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===h0))}
+const h0=location.hash.slice(1);if(h0==='codes')history.replaceState(null,'','#decode');if(['decode','manuals','tools'].includes(h0)){st.tab=h0;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===h0))}
 view.innerHTML='<p class="empty">Loading…</p>';
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;D.brands=D.brands||[];D.trees=D.trees||[];window.HVAC_DATA=D;index();
  const ne=D.brands.reduce((s,b)=>s+b.equipment.length,0);
