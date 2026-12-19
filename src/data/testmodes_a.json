@@ -1,0 +1,1333 @@
+{
+ "match": [
+  {
+   "equipmentId": "carrier-2stage-hp-infinity",
+   "prefixes": [
+    "25HNB6",
+    "25HNB9"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HNB6-9-6SI.pdf"
+  },
+  {
+   "equipmentId": "carrier-vs-r454b",
+   "prefixes": [
+    "26VNA",
+    "27VNA",
+    "27VPA"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/ACHPVSR454-02SM.pdf"
+  },
+  {
+   "equipmentId": "carrier-furnace-1stage-2digit",
+   "prefixes": [
+    "58SC0A",
+    "58SC1A",
+    "58SB0A",
+    "58SB1A",
+    "59SC5B",
+    "915SB"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/58SC0A-05SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/00/58SB0A-05SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/04/59SC5B-05SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0B/II915SB-05.pdf (58SB0A, 59SC5B and Bryant 915SB (incl. II915SB-05) use the same amber-LED 2-digit status code + TEST/TWIN component test scheme, not the 3-digit Major.Minor display)"
+  },
+  {
+   "equipmentId": "carrier-furnace-2speed-legacy",
+   "prefixes": [
+    "58TMA",
+    "58TUA"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/58T-2SM.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/05/58TUA-6SI.pdf"
+  },
+  {
+   "equipmentId": "carrier-furnace-2stage-vs-modelplug",
+   "prefixes": [
+    "59TN6B",
+    "59TN6A",
+    "58TN0A",
+    "58TN1A"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/59TN6B-01SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/03/59TN6A-15SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/05/58TN0A-02SI.pdf (same SW1-1 last-7 recall and SW1-6 component test)"
+  },
+  {
+   "equipmentId": "carrier-furnace-major-minor",
+   "prefixes": [
+    "58TN0B",
+    "58TN1B",
+    "59TN6C",
+    "926TC",
+    "58SC0B",
+    "58SC1B",
+    "59MN7C",
+    "59TP6C",
+    "59SC6A"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/58TN0B-03SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0E/59TN6C-04SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/08/II926TC-01.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0C/58SC0B-01SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/05/59MN7C-03SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0F/59TP6C-02SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0A/59SC6A-01SI.pdf (all show FLt (last 7) and Ct menus with Major.Minor codes)"
+  },
+  {
+   "equipmentId": "lennox-xp21-a175",
+   "prefixes": [
+    "XP21"
+   ],
+   "source": "https://completeheating.ca/images/pdf/LennoxXP21.pdf (Lennox XP21 installation & service procedure, dealer-hosted copy)"
+  },
+  {
+   "equipmentId": "lennox-demand-defrost-a108",
+   "prefixes": [
+    "ML14KP1"
+   ],
+   "source": "https://www.lennox.com/dA/9c3bd892f5/100108_2605a.pdf ; https://www.lennox.com/dA/32cfd147e5/508396-02.pdf"
+  },
+  {
+   "equipmentId": "lennox-ahc-7seg",
+   "prefixes": [
+    "CBA38MV",
+    "CBK48MVT"
+   ],
+   "source": "https://www.lennox.com/dA/c634162810/508662-01.pdf ; https://www.lennox.com/dA/fafb9a8060/507725-02.pdf ; https://www.lennox.com/dA/3231e08a02/100113.pdf"
+  },
+  {
+   "equipmentId": "x2-lennox-ahc-missing",
+   "prefixes": [
+    "CBA38MV",
+    "CBK48MVT"
+   ],
+   "source": "https://www.lennox.com/dA/c634162810/508662-01.pdf"
+  },
+  {
+   "equipmentId": "lennox-furnace-surelight-2led",
+   "prefixes": [
+    "G51MP"
+   ],
+   "source": "https://www.lennox.com/dA/8ab3c06805/0222a.pdf"
+  },
+  {
+   "equipmentId": "lennox-furnace-surelight-xy",
+   "prefixes": [
+    "G61MPV"
+   ],
+   "source": "https://www.lennox.com/dA/8ab3c06805/0222a.pdf"
+  },
+  {
+   "equipmentId": "lennox-furnace-1to9-flash",
+   "prefixes": [
+    "ML180DF045P",
+    "ML180DF070P",
+    "ML180DF090P",
+    "ML180DF110P",
+    "ML193UH045P",
+    "ML193UH070P",
+    "ML193UH090P",
+    "ML193UH110P",
+    "ML193UH045XP",
+    "ML193UH070XP",
+    "ML193UH090XP",
+    "ML193UH110XP"
+   ],
+   "source": "https://www.lennox.com/dA/a932583118/507326d.pdf ; https://www.lennox.com/dA/491eea6b1d/Lennox_ML193UH_IOM.pdf (P = older PSC-motor build; letter follows the input size)"
+  },
+  {
+   "equipmentId": "lennox-furnace-1to13-flash",
+   "prefixes": [
+    "ML180UH045E",
+    "ML180UH070E",
+    "ML180UH090E",
+    "ML180UH110E",
+    "ML180UH135E",
+    "ML180DF045E",
+    "ML180DF070E",
+    "ML180DF090E",
+    "ML180DF110E",
+    "EL195UH040NE",
+    "EL195UH060NE",
+    "EL195UH080NE",
+    "EL195UH100NE",
+    "ML193UH045XE",
+    "ML193UH070XE",
+    "ML193UH090XE",
+    "ML193UH110XE"
+   ],
+   "source": "https://www.lennox.com/dA/b94334c4e1/1120.pdf ; https://www.lennox.com/dA/b936aec2a5/1121.pdf ; https://www.lennox.com/dA/95e4116490/1801.pdf ; https://www.lennox.com/dA/cf90a38895/1905.pdf (E/NE/XE builds; K (R-454B) versions of ML180 use a 7-segment control instead - see K entries)"
+  },
+  {
+   "equipmentId": "lennox-furnace-7seg-2stage",
+   "prefixes": [
+    "EL280DF",
+    "EL296UH045XE",
+    "EL296UH070XE",
+    "EL296UH090XE",
+    "EL296UH110XE",
+    "EL296UH135XE",
+    "EL296DF045XE",
+    "EL296DF070XE",
+    "EL296DF090XE",
+    "EL296DF110XE",
+    "EL296DF135XE",
+    "ML180UH045E36AK",
+    "ML180UH070E36AK",
+    "ML180UH070E36BK",
+    "ML180UH090E48BK",
+    "ML180UH090E60CK",
+    "ML180UH110E60CK",
+    "ML180UH135E60DK",
+    "ML180DF045E36AK",
+    "ML180DF070E36AK",
+    "ML180DF070E36BK",
+    "ML180DF090E48BK",
+    "ML180DF110E60CK"
+   ],
+   "source": "https://www.lennox.com/dA/f5b14c53b8/1902.pdf ; https://www.lennox.com/dA/c39fdebb9d/1246k.pdf ; https://www.lennox.com/dA/65a4ebdb88/100161.pdf ; https://www.lennox.com/dA/26efc7adc5/508543-01c.pdf (ML180 K models listed by full model number because the K is the last character)"
+  },
+  {
+   "equipmentId": "lennox-furnace-7seg-vs",
+   "prefixes": [
+    "SL280UH",
+    "SL280DF",
+    "EL296UH045XV",
+    "EL296UH070XV",
+    "EL296UH090XV",
+    "EL296UH110XV",
+    "EL296UH135XV",
+    "EL296DF045XV",
+    "EL296DF070XV",
+    "EL296DF090XV",
+    "EL296DF110XV",
+    "EL296DF135XV"
+   ],
+   "source": "https://www.lennox.com/dA/c566e9660b/1117.pdf ; https://www.lennox.com/dA/ff3b953800/1125.pdf ; https://www.lennox.com/dA/9b5cd3998b/508561-01c.pdf"
+  },
+  {
+   "equipmentId": "lennox-furnace-a2l-k",
+   "prefixes": [
+    "ML180UH045E36AK",
+    "ML180UH070E36AK",
+    "ML180UH070E36BK",
+    "ML180UH090E48BK",
+    "ML180UH090E60CK",
+    "ML180UH110E60CK",
+    "ML180UH135E60DK",
+    "ML180DF045E36AK",
+    "ML180DF070E36AK",
+    "ML180DF070E36BK",
+    "ML180DF090E48BK",
+    "ML180DF110E60CK",
+    "SL280UH060NV36AK",
+    "SL280UH080NV48BK",
+    "SL280UH080NV60CK",
+    "SL280UH100NV60CK"
+   ],
+   "source": "https://www.lennox.com/dA/65a4ebdb88/100161.pdf ; https://www.lennox.com/dA/26efc7adc5/508543-01c.pdf ; https://www.lennox.com/dA/9b5cd3998b/508561-01c.pdf"
+  },
+  {
+   "equipmentId": "x1-york-yzt-2stage-hp-7seg",
+   "prefixes": [
+    "YZT",
+    "HC19B",
+    "HL19B"
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/yzt_installguide.pdf"
+  },
+  {
+   "equipmentId": "x1-york-demand-defrost-led",
+   "prefixes": [
+    "YH4",
+    "XH4",
+    "RH4",
+    "YH5",
+    "XH5"
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/yh4_installguide.pdf ; https://www.yorknow.com/pub/media/documentation/yh5_installguide.pdf"
+  },
+  {
+   "equipmentId": "x1-york-hmh7-inverter",
+   "prefixes": [
+    "HMH7"
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/hmh7_installguide.pdf"
+  },
+  {
+   "equipmentId": "x1-york-yzv-variable-capacity",
+   "prefixes": [
+    "YZV",
+    "HC20",
+    "HL20"
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/yzv_installguide.pdf"
+  },
+  {
+   "equipmentId": "x1-york-y82v-z8vt-7seg-furnace",
+   "prefixes": [
+    "Y82V",
+    "Z8VT"
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/y82v_installguide.pdf"
+  },
+  {
+   "equipmentId": "york-furnace-1stage-ecm",
+   "prefixes": [
+    "TM8E",
+    "TMLE"
+   ],
+   "source": "data.json models (no manufacturer manual retrieved)"
+  },
+  {
+   "equipmentId": "york-furnace-2stage-vs",
+   "prefixes": [
+    "TM9V"
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/tm9v_installguide.pdf"
+  },
+  {
+   "equipmentId": "x1-icp-vs-ac-hp-aoc",
+   "prefixes": [
+    "CVA9",
+    "HVA9",
+    "TVA9",
+    "CVH8",
+    "HVH8",
+    "TVH8"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/02/42108560002.pdf ; https://www.shareddocs.com/hvac/docs/1011/Public/0D/42801570003.pdf ; https://www.shareddocs.com/hvac/docs/1011/Public/0A/42101590003.pdf"
+  },
+  {
+   "equipmentId": "x1-icp-furnace-9mve-2stage-vs",
+   "prefixes": [
+    "F9MVE",
+    "G9MVE"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/05/44004480104.pdf"
+  },
+  {
+   "equipmentId": "icp-furnace-1stage-plus-codes",
+   "prefixes": [
+    "N9MSE",
+    "F9MXE",
+    "G9MXE"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/04/44004440207.pdf ; https://www.shareddocs.com/hvac/docs/1011/Public/02/44004431112.pdf"
+  },
+  {
+   "equipmentId": "icp-furnace-vs-2digit",
+   "prefixes": [
+    "N96VSN"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0D/44001520000.pdf (Series B N96VSN (N96VSN2-03SI) uses Major.Minor codes; minor series letter is at the end of the model and cannot be told apart by prefix)"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "carrier-2stage-hp-infinity"
+   ],
+   "prefixes": [
+    "25HNB6",
+    "25HNB9"
+   ],
+   "name": "Forced defrost",
+   "purpose": "Starts a defrost cycle on demand to clear the coil or check defrost operation.",
+   "steps": [
+    "Non-communicating (24 V thermostat): short the 2-pin FORCED DEFROST header on the outdoor control for 5 seconds, then release.",
+    "Infinity (communicating) system: start forced defrost from the Infinity User Interface instead; the pins are not used for this.",
+    "If coil is at/below 32°F and outdoor air is below 50°F a full defrost runs; otherwise only a 30-second abbreviated defrost runs."
+   ],
+   "exit": "Defrost ends on its own (coil temperature or time).",
+   "warnings": [
+    "Outdoor control box has 230 V present; use an insulated jumper."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HNB6-9-6SI.pdf (Forced Defrost section)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-2stage-hp-infinity"
+   ],
+   "prefixes": [
+    "25HNB6",
+    "25HNB9"
+   ],
+   "name": "Compressor delay bypass",
+   "purpose": "Skips the 5-minute compressor start delay so the unit starts right away for testing.",
+   "steps": [
+    "With a call for cooling or heating present, momentarily short the FORCED DEFROST pins and release."
+   ],
+   "exit": "One-time; normal delays apply on the next cycle.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HNB6-9-6SI.pdf (Time Delays)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-2stage-hp-infinity"
+   ],
+   "prefixes": [
+    "25HNB6",
+    "25HNB9"
+   ],
+   "name": "Outdoor fan delay toggle (defrost)",
+   "purpose": "Turns the 20-second outdoor fan delay after defrost on or off (non-communicating systems).",
+   "steps": [
+    "Unit in standby (amber STATUS LED solid).",
+    "Short the FORCED DEFROST pins for more than 15 seconds until the LED starts flashing.",
+    "Read the code: status 4 = fan delay defeat active (no delay), status 3 = not active (20 s delay).",
+    "Remove the short; repeat if it landed on the wrong setting."
+   ],
+   "exit": "Setting is saved through power loss until toggled again.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HNB6-9-6SI.pdf (Defrost - ODF fan delay defeat)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-vs-r454b"
+   ],
+   "prefixes": [
+    "27VNA"
+   ],
+   "name": "Forced defrost",
+   "purpose": "Forces a defrost event from the PCM header.",
+   "steps": [
+    "Unit must be running in heating (compressor on) and not already defrosting.",
+    "Short the Forced Defrost header pins (right edge of PCM, between two connectors) for 5 seconds.",
+    "Compressor changes speed, then the reversing valve shifts into defrost."
+   ],
+   "exit": "Runs at least 30 s; ends on its own (may stop at 30 s if well above freezing).",
+   "warnings": [
+    "High voltage and VFD in the control box; wait for capacitors to discharge before touching the drive."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/ACHPVSR454-02SM.pdf (Multi-Function Forced Defrost Input (J3))"
+  },
+  {
+   "equipmentIds": [
+    "carrier-vs-r454b"
+   ],
+   "prefixes": [
+    "26VNA",
+    "27VNA"
+   ],
+   "name": "Compressor protect delay override",
+   "purpose": "Lets the equipment start immediately instead of waiting out the compressor protect delay.",
+   "steps": [
+    "Equipment not running (compressor off) with a demand present.",
+    "Short the Forced Defrost header pins for 1 second.",
+    "Display scrolls OVERRIDE until the compressor starts."
+   ],
+   "exit": "Automatic once the compressor starts; it still waits for pressure equalization if needed.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/ACHPVSR454-02SM.pdf (Compressor Protect Delay Override)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-vs-r454b"
+   ],
+   "prefixes": [
+    "26VNA",
+    "27VNA"
+   ],
+   "name": "Diagnostic code recall",
+   "purpose": "Shows the most recent highest-priority diagnostic code (with expansion digits) from the last 240 run hours.",
+   "steps": [
+    "Turn power to the outdoor unit OFF.",
+    "Put a clip wire across the Forced Defrost header pins.",
+    "Turn power back ON.",
+    "Matrix display scrolls RECALL then the stored code; only RECALL means no code in the last 240 h.",
+    "Unit will not run while in recall."
+   ],
+   "exit": "Remove the short (or automatically 15 minutes after power-up); normal operation resumes.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/ACHPVSR454-02SM.pdf (Diagnostic Code Recall)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-vs-r454b"
+   ],
+   "prefixes": [
+    "26VNA",
+    "27VNA"
+   ],
+   "name": "Charging / service modes (CCC, HCC, PUMP, EVAC)",
+   "purpose": "Runs fixed check-charge modes showing subcooling, or pump-down / EXV-open evacuation helpers.",
+   "steps": [
+    "Set the Refrigerant Charging Modes switch (Switch 1) to HIGH; display scrolls CCC, HCC, EVAC, PUMP.",
+    "Flip the switch to LOW while the mode you want is showing to select it (scroll times out after 60 s).",
+    "CCC: cooling check charge, subcooling scrolls on the display (OAT 60-105°F, IAT 65-80°F only).",
+    "HCC: heating check charge for use with the heating check chart (OAT -8 to 75°F); do not adjust charge from it.",
+    "PUMP: runs cooling for pump-down; close liquid valve, then vapor valve when it reports complete. EVAC: opens the EXV for recovery/evacuation."
+   ],
+   "exit": "Move the switch LOW to HIGH to return to normal operation, then back to LOW after the 60 s scroll times out.",
+   "warnings": [
+    "Compressor protections stay active in pump-down; remove power before servicing."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/ACHPVSR454-02SM.pdf (Refrigerant Charging Modes - Switch 1; Pump Down & Evacuation)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-1stage-2digit"
+   ],
+   "prefixes": [
+    "58SC0A",
+    "58SC1A",
+    "58SB0A",
+    "58SB1A",
+    "59SC5B",
+    "915SB"
+   ],
+   "name": "Last code + component test (TEST/TWIN)",
+   "purpose": "Replays the previous status code, then runs inducer, igniter and blower speeds (no gas) to check components.",
+   "steps": [
+    "No thermostat call and all blower-off delays finished.",
+    "Remove blower door; disconnect the thermostat R wire at the control.",
+    "Hold the blower door switch closed.",
+    "Jumper COM-24V to the TEST/TWIN terminal for about 2 s until the LED goes out, then remove the jumper (longer than 2 s and the test is ignored).",
+    "LED shows the previous code 4 times (11 = none), then inducer runs, igniter heats ~15 s, blower runs HEAT then COOL speed ~10 s each, inducer stops."
+   ],
+   "exit": "Ends automatically; reconnect R, release door switch, replace door.",
+   "warnings": [
+    "Line voltage is live with the blower door off and the door switch held in; keep hands clear of terminals and moving parts.",
+    "Gas valve and humidifier are not energized during the test."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/58SC0A-05SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0B/II915SB-05.pdf (Start-up: Component Self-Test)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-1stage-2digit"
+   ],
+   "prefixes": [
+    "58SC0A",
+    "58SC1A"
+   ],
+   "name": "Status code recall (draft safeguard wire)",
+   "purpose": "Shows the stored status code without running the full component test.",
+   "steps": [
+    "No thermostat call; leave 115 V on and blower door in place.",
+    "Remove outer door and note the current LED.",
+    "Briefly pull the insulated wire off the draft safeguard switch until the LED goes out, then reconnect it.",
+    "LED flashes the stored code."
+   ],
+   "exit": "Returns to normal after the code; stored codes clear after 72 h.",
+   "warnings": [
+    "Do not leave the wire off more than 4 s or the control logs a limit code 33 and starts the blower."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/58SC0A-05SI.pdf (Troubleshooting - retrieve status code)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-2speed-legacy"
+   ],
+   "prefixes": [
+    "58TMA",
+    "58TUA"
+   ],
+   "name": "Status code recall (last 5)",
+   "purpose": "Steps through up to 5 stored codes (kept up to 48 h).",
+   "steps": [
+    "Do not remove power or blower door first (power loss erases memory).",
+    "No thermostat call and delays finished.",
+    "Remove one red main-limit wire for 1-4 s until the LED goes out, then reconnect.",
+    "Record the code shown; repeat the disconnect/reconnect for each next code until 11 (no more codes)."
+   ],
+   "exit": "Returns to standby after the last code or 2 minutes.",
+   "warnings": [
+    "Leaving the limit wire off longer makes the control react as an over-temperature and run the blower."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/58T-2SM.pdf (Status code recall)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-2speed-legacy"
+   ],
+   "prefixes": [
+    "58TMA",
+    "58TUA"
+   ],
+   "name": "Component test (TWIN/TEST)",
+   "purpose": "Runs inducer (low/high), igniter and each blower speed without gas.",
+   "steps": [
+    "No thermostat inputs; all post-purge and blower-off delays done.",
+    "Short the TWIN/TEST terminal to COM for about 1-4 s.",
+    "Sequence: inducer low ~7 s, high ~7 s; igniter 15 s; blower low-heat, high-heat, high-cool for ~7-15 s each."
+   ],
+   "exit": "Ends automatically.",
+   "warnings": [
+    "Gas valve and humidifier stay off."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/58TUA-6SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0E/58T-2SM.pdf (Component test)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-2stage-vs-modelplug"
+   ],
+   "prefixes": [
+    "59TN6B",
+    "59TN6A",
+    "58TN0A",
+    "58TN1A"
+   ],
+   "name": "Fault code recall (last 7, SW1-1)",
+   "purpose": "Flashes up to the last 7 status codes in order; memory survives power loss.",
+   "steps": [
+    "No thermostat call; blower-off delays done.",
+    "Leave 115 V on, note current LED, remove blower door.",
+    "Turn setup switch SW1-1 ON.",
+    "Hold the blower door switch closed.",
+    "LED flashes up to 7 codes; the 8th is code 11.",
+    "Turn SW1-1 OFF."
+   ],
+   "exit": "Steady amber LED = normal; release door switch and refit door.",
+   "warnings": [
+    "Line voltage is live with the blower door off and the door switch held in; keep hands clear of terminals and moving parts.",
+    "Codes cannot be recalled by pulling the limit wire on these boards."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/59TN6B-01SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/05/58TN0A-02SI.pdf (Retrieving Stored Fault Codes)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-2stage-vs-modelplug"
+   ],
+   "prefixes": [
+    "59TN6B",
+    "59TN6A",
+    "58TN0A",
+    "58TN1A"
+   ],
+   "name": "Component test (SW1-6)",
+   "purpose": "Runs inducer, igniter and blower in sequence to verify components (no gas).",
+   "steps": [
+    "Remove blower door.",
+    "Remove the wire from the R terminal.",
+    "Turn setup switch SW1-6 ON.",
+    "Hold the blower door switch closed.",
+    "Inducer high ~10 s, igniter 15 s, blower mid airflow 15 s, inducer low 10 s; then code 11, 25 or 41 flashes (see label)."
+   ],
+   "exit": "Turn SW1-6 OFF (toggle OFF/ON to repeat), reconnect R, release switch, refit door.",
+   "warnings": [
+    "Line voltage is live with the blower door off and the door switch held in; keep hands clear of terminals and moving parts."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/59TN6B-01SI.pdf (Component Self-Test)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-major-minor"
+   ],
+   "prefixes": [
+    "58TN0B",
+    "58TN1B",
+    "59TN6C",
+    "926TC",
+    "58SC0B",
+    "58SC1B",
+    "59MN7C",
+    "59TP6C",
+    "59SC6A"
+   ],
+   "name": "Fault history (FLt, last 7)",
+   "purpose": "Shows the last 7 Major.Minor fault codes on the 3-digit display.",
+   "steps": [
+    "No thermostat call; blower-off delays done; leave 115 V on.",
+    "Remove outer door (and inner blower door on 80% models).",
+    "Hold the door switch in with one hand.",
+    "Press MENU/SELECT until FLt shows, then NEXT/OPTION to step through faults (non = none)."
+   ],
+   "exit": "To clear, scroll to Clr and press MENU/SELECT; faults also expire 72 h after the last one. Release door switch, refit doors.",
+   "warnings": [
+    "Do not tape the door switch; hold it only while using the buttons."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/59TN6C-04SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0E/58TN0B-03SI.pdf (Retrieving Stored Fault Codes; Main Menu)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-major-minor"
+   ],
+   "prefixes": [
+    "58TN0B",
+    "58TN1B",
+    "59TN6C",
+    "926TC",
+    "58SC0B",
+    "58SC1B",
+    "59MN7C",
+    "59TP6C",
+    "59SC6A"
+   ],
+   "name": "Component test (Ct)",
+   "purpose": "Runs inducer, igniter and blower from the menu to verify components (no gas).",
+   "steps": [
+    "Remove the thermostat wire on R so there are no W/Y/G demands.",
+    "Hold the blower door switch in to power the board; display must show idL.",
+    "Press MENU/SELECT to Ct and select it; display shows tSt.",
+    "PUr: inducer high 10 s (stays on); HSi: igniter 15 s; Fn: blower 50% 10 s; End: inducer low 10 s."
+   ],
+   "exit": "Returns to iDl; any thermostat input or fault aborts and shows End. Err = could not start (check inputs/faults). Reconnect R and refit door.",
+   "warnings": [
+    "Line voltage is live with the blower door off and the door switch held in; keep hands clear of terminals and moving parts."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/58TN0B-03SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0E/59TN6C-04SI.pdf (Component Self-Test, Test Sequence table)"
+  },
+  {
+   "equipmentIds": [
+    "x1-icp-vs-ac-hp-aoc"
+   ],
+   "prefixes": [
+    "CVA9",
+    "HVA9",
+    "TVA9",
+    "CVH8",
+    "HVH8",
+    "TVH8"
+   ],
+   "name": "Status code recall",
+   "purpose": "Shows the most recent highest-priority status code on the amber LED.",
+   "steps": [
+    "Turn the outdoor unit power OFF.",
+    "Clip-wire the force defrost connector (J2).",
+    "Turn power ON; amber LED flashes the stored code.",
+    "Unit will not heat or cool while shorted."
+   ],
+   "exit": "Power down, remove the short, restore power.",
+   "warnings": [
+    "Make sure power is off before placing or removing the clip."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0D/42801570003.pdf ; https://www.shareddocs.com/hvac/docs/1011/Public/0A/42101590003.pdf ; https://www.shareddocs.com/hvac/docs/1011/Public/02/42108560002.pdf (Status Code Recall Mode)"
+  },
+  {
+   "equipmentIds": [
+    "x1-icp-vs-ac-hp-aoc"
+   ],
+   "prefixes": [
+    "CVA9",
+    "HVA9",
+    "TVA9",
+    "CVH8",
+    "HVH8",
+    "TVH8"
+   ],
+   "name": "Time Guard bypass",
+   "purpose": "Skips the 3.5-minute compressor time delay.",
+   "steps": [
+    "With a call present, momentarily short and release the Forced Defrost pins."
+   ],
+   "exit": "One-time. The 150-second pressure-equalizer (PEV) delay on heat pumps cannot be bypassed.",
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0D/42801570003.pdf ; https://www.shareddocs.com/hvac/docs/1011/Public/0A/42101590003.pdf (Time Delays)"
+  },
+  {
+   "equipmentIds": [
+    "x1-icp-furnace-9mve-2stage-vs"
+   ],
+   "prefixes": [
+    "F9MVE",
+    "G9MVE"
+   ],
+   "name": "Fault code recall (last 7, SW1-1)",
+   "purpose": "Flashes up to the last 7 status codes; memory survives power loss.",
+   "steps": [
+    "No thermostat call; blower-off delays done; leave 115 V on.",
+    "Note LED, remove blower door.",
+    "Turn SW1-1 ON and hold the door switch closed.",
+    "Up to 7 codes flash; the 8th is a heartbeat.",
+    "Turn SW1-1 OFF."
+   ],
+   "exit": "Heartbeat amber LED = normal; release door switch, refit door.",
+   "warnings": [
+    "Line voltage is live with the blower door off and the door switch held in; keep hands clear of terminals and moving parts."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/05/44004480104.pdf (Retrieving Stored Fault Codes)"
+  },
+  {
+   "equipmentIds": [
+    "x1-icp-furnace-9mve-2stage-vs"
+   ],
+   "prefixes": [
+    "F9MVE",
+    "G9MVE"
+   ],
+   "name": "Component test (SW1-6)",
+   "purpose": "Runs inducer, igniter and blower in sequence (no gas).",
+   "steps": [
+    "Remove blower door and the wire on R.",
+    "Turn SW1-6 ON and hold the door switch closed.",
+    "Inducer high, igniter 15 s, blower 15 s, inducer low 10 s; then heartbeat or 2+5 flashes (see label)."
+   ],
+   "exit": "Turn SW1-6 OFF (OFF/ON to repeat), reconnect R, refit door.",
+   "warnings": [
+    "Line voltage is live with the blower door off and the door switch held in; keep hands clear of terminals and moving parts."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/05/44004480104.pdf (Component Self-Test)"
+  },
+  {
+   "equipmentIds": [
+    "icp-furnace-1stage-plus-codes"
+   ],
+   "prefixes": [
+    "N9MSE",
+    "F9MXE",
+    "G9MXE"
+   ],
+   "name": "Last code + component test (TEST/TWIN)",
+   "purpose": "Replays the last stored code, then runs inducer, igniter and blower speeds (no gas).",
+   "steps": [
+    "No thermostat call; delays done.",
+    "Remove blower door; disconnect R at the control; hold the door switch closed.",
+    "Jumper C to TEST/TWIN for about 2 s until the LED goes off, then remove (over 2 s gives code 10 and no test).",
+    "Previous code shows 4 times, inducer starts, igniter on ~15 s after 7 s, blower HEAT 10 s, COOL 10 s, inducer off."
+   ],
+   "exit": "Ends automatically; reconnect R, release switch, refit door.",
+   "warnings": [
+    "Line voltage is live with the blower door off and the door switch held in; keep hands clear of terminals and moving parts."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/04/44004440207.pdf ; https://www.shareddocs.com/hvac/docs/1011/Public/02/44004431112.pdf (Component Self-Test)"
+  },
+  {
+   "equipmentIds": [
+    "icp-furnace-1stage-plus-codes"
+   ],
+   "prefixes": [
+    "N9MSE",
+    "F9MXE",
+    "G9MXE"
+   ],
+   "name": "Last fault recall (limit wire)",
+   "purpose": "Shows the most recent stored fault code, followed by a component test.",
+   "steps": [
+    "No thermostat call; leave 115 V on; read the LED through the blower door.",
+    "Remove the upper main/control door.",
+    "Briefly (2-3 s) disconnect and reconnect one main-limit wire.",
+    "LED flashes the last code, then the component test runs."
+   ],
+   "exit": "Ends automatically; refit door.",
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/04/44004440207.pdf ; https://www.shareddocs.com/hvac/docs/1011/Public/02/44004431112.pdf (Retrieving Stored Fault Codes)"
+  },
+  {
+   "equipmentIds": [
+    "icp-furnace-vs-2digit"
+   ],
+   "prefixes": [
+    "N96VSN"
+   ],
+   "name": "Fault code recall (last 7, SW1-1)",
+   "purpose": "Flashes up to the last 7 status codes.",
+   "steps": [
+    "No thermostat call; blower-off delays done; remove blower door.",
+    "Turn SW1-1 ON and hold the door switch closed.",
+    "Up to 7 codes flash; the 8th is code 11.",
+    "Turn SW1-1 OFF."
+   ],
+   "exit": "Heartbeat amber LED = normal; refit door.",
+   "warnings": [
+    "Line voltage is live with the blower door off and the door switch held in; keep hands clear of terminals and moving parts."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0D/44001520000.pdf (Retrieving Stored Status Codes)"
+  },
+  {
+   "equipmentIds": [
+    "icp-furnace-vs-2digit"
+   ],
+   "prefixes": [
+    "N96VSN"
+   ],
+   "name": "Component test (SW1-6)",
+   "purpose": "Runs inducer, igniter and blower to verify components (no gas).",
+   "steps": [
+    "Remove blower door; turn thermostat off or remove R lead.",
+    "Reset power, then turn SW1-6 ON and hold the door switch closed.",
+    "Inducer runs whole test; igniter and blower 15 s each; inducer low 10 s."
+   ],
+   "exit": "Turn SW1-6 OFF (OFF/ON to repeat), reconnect R, refit door.",
+   "warnings": [
+    "Line voltage is live with the blower door off and the door switch held in; keep hands clear of terminals and moving parts."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0D/44001520000.pdf (Component Self-Test)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-xp21-a175"
+   ],
+   "prefixes": [
+    "XP21"
+   ],
+   "name": "Field test pins (E33): lockout reset / forced defrost",
+   "purpose": "Clears short-cycle and 5-strike lockouts and cycles the unit into or out of defrost.",
+   "steps": [
+    "Y1 must be energized and 24 V on the A175 control.",
+    "Jumper the FIELD TEST pins 1-2 s: clears short-cycle and 5-strike lockouts only.",
+    "Jumper more than 2 s (but under 5 s): clears lockouts and, in heating, starts defrost if no sensor faults; if already in defrost it ends defrost (heat mode, 34-min timer).",
+    "Remove the jumper for at least 1 s between tests."
+   ],
+   "exit": "Defrost ends on time/temperature; jumper left on over 5 s is ignored (returns to heat, uncalibrated, 34-min timer).",
+   "warnings": [
+    "Cannot force defrost above 65°F ambient or with an ambient/coil sensor fault."
+   ],
+   "source": "https://completeheating.ca/images/pdf/LennoxXP21.pdf (Multi-Function Test Pins (E33), Figure 20)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-demand-defrost-a108"
+   ],
+   "prefixes": [
+    "ML14KP1"
+   ],
+   "name": "Test pins (P1)",
+   "purpose": "Clears short-cycle and 5-strike lockouts and cycles the unit in and out of defrost.",
+   "steps": [
+    "Place a jumper on the TEST pins (P1) of the demand defrost control.",
+    "Use to override the 5-minute anti-short-cycle delay (LEDs alternating slow flash) or clear a lockout, or to put the unit in defrost to clear the coil."
+   ],
+   "exit": "Remove the jumper; put the test jumper back on the desired timing pins afterward.",
+   "warnings": [
+    "The 30-second compressor delay (DELAY pins) is not active while TEST pins are jumpered."
+   ],
+   "source": "https://www.lennox.com/dA/9c3bd892f5/100108_2605a.pdf ; https://www.lennox.com/dA/32cfd147e5/508396-02.pdf (Test Pins (P1) Function)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-ahc-7seg",
+    "x2-lennox-ahc-missing"
+   ],
+   "prefixes": [
+    "CBA38MV",
+    "CBK48MVT"
+   ],
+   "name": "Error code recall (last 10)",
+   "purpose": "Lists up to 10 stored error codes on the AHC display.",
+   "steps": [
+    "Control must be idle (no demand).",
+    "Press and hold the button until a solid E appears, then release.",
+    "Display steps through stored codes; E000 = none."
+   ],
+   "exit": "Hold until three horizontal bars appear, release to exit (codes kept). To clear: keep holding while bars show until solid c, release; then hold 1 s while c blinks (shows 0000).",
+   "source": "https://www.lennox.com/dA/c634162810/508662-01.pdf ; https://www.lennox.com/dA/3231e08a02/100113.pdf (AHC Error Code Recall Mode)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-ahc-7seg",
+    "x2-lennox-ahc-missing"
+   ],
+   "prefixes": [
+    "CBA38MV",
+    "CBK48MVT"
+   ],
+   "name": "Indoor blower test",
+   "purpose": "Runs the indoor blower 10 s at 70% of maximum airflow for the configured size.",
+   "steps": [
+    "Control idle (decimal point blinking).",
+    "Press and hold the button until the solid menu symbol appears, then release; the display blinks.",
+    "Press and hold again until A (Indoor Blower Test) is shown, then release."
+   ],
+   "exit": "Exits automatically after the 10-second run.",
+   "source": "https://www.lennox.com/dA/c634162810/508662-01.pdf ; https://www.lennox.com/dA/3231e08a02/100113.pdf (AHC Configuration, Test and Error Recall table)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-furnace-surelight-xy"
+   ],
+   "prefixes": [
+    "G61MPV"
+   ],
+   "name": "Error code review (last 10, R to 1)",
+   "purpose": "Flashes the last ten stored X+Y codes on SureLight boards 100869/100870.",
+   "steps": [
+    "Short R (2) to terminal (1); STATUS LED goes solid within 1/2 s.",
+    "Keep holding about 5 s until the LED goes off.",
+    "Remove the short within 10 s of the LED turning off.",
+    "LED flashes the last ten codes."
+   ],
+   "exit": "LED returns to normal flash after the last code. To clear instead: hold the short more than 10 s after the LED goes off until it lights, then remove.",
+   "warnings": [
+    "Only boards 100869/100870; older 2-LED SureLight boards do not have this."
+   ],
+   "source": "https://www.lennox.com/dA/8ab3c06805/0222a.pdf (Error Code Storage / Review, boards 100869 & 100870)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-furnace-1to9-flash"
+   ],
+   "prefixes": [
+    "ML180DF045P",
+    "ML180DF070P",
+    "ML180DF090P",
+    "ML180DF110P",
+    "ML193UH045P",
+    "ML193UH070P",
+    "ML193UH090P",
+    "ML193UH110P",
+    "ML193UH045XP",
+    "ML193UH070XP",
+    "ML193UH090XP",
+    "ML193UH110XP"
+   ],
+   "name": "Fault code recall (last 5)",
+   "purpose": "Flashes the last 5 fault codes, newest first, 2 s apart.",
+   "steps": [
+    "Press the diagnostic push button less than 5 s and release.",
+    "LED flashes the stored codes."
+   ],
+   "exit": "Ends after the last code. Hold the button more than 5 s to clear history.",
+   "source": "https://www.lennox.com/dA/a932583118/507326d.pdf ; https://www.lennox.com/dA/491eea6b1d/Lennox_ML193UH_IOM.pdf (Integrated Control Diagnostic Codes note)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-furnace-1to13-flash"
+   ],
+   "prefixes": [
+    "ML180UH045E",
+    "ML180UH070E",
+    "ML180UH090E",
+    "ML180UH110E",
+    "ML180UH135E",
+    "ML180DF045E",
+    "ML180DF070E",
+    "ML180DF090E",
+    "ML180DF110E",
+    "EL195UH040NE",
+    "EL195UH060NE",
+    "EL195UH080NE",
+    "EL195UH100NE",
+    "ML193UH045XE",
+    "ML193UH070XE",
+    "ML193UH090XE",
+    "ML193UH110XE"
+   ],
+   "name": "Error code recall (last 10)",
+   "purpose": "Flashes the last 10 error codes, newest first; kept through power loss.",
+   "steps": [
+    "Press and release the recall button on the control.",
+    "Most recent code flashes first, LED off 3 s, then the next."
+   ],
+   "exit": "Ends after the last code. Press and hold more than 5 s to clear.",
+   "source": "https://www.lennox.com/dA/b94334c4e1/1120.pdf ; https://www.lennox.com/dA/95e4116490/1801.pdf ; https://www.lennox.com/dA/cf90a38895/1905.pdf (Diagnostic codes note 3)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-furnace-7seg-2stage",
+    "lennox-furnace-7seg-vs",
+    "lennox-furnace-a2l-k"
+   ],
+   "prefixes": [
+    "EL280DF",
+    "EL296UH045XE",
+    "EL296UH070XE",
+    "EL296UH090XE",
+    "EL296UH110XE",
+    "EL296UH135XE",
+    "EL296DF045XE",
+    "EL296DF070XE",
+    "EL296DF090XE",
+    "EL296DF110XE",
+    "EL296DF135XE",
+    "ML180UH045E36AK",
+    "ML180UH070E36AK",
+    "ML180UH070E36BK",
+    "ML180UH090E48BK",
+    "ML180UH090E60CK",
+    "ML180UH110E60CK",
+    "ML180UH135E60DK",
+    "ML180DF045E36AK",
+    "ML180DF070E36AK",
+    "ML180DF070E36BK",
+    "ML180DF090E48BK",
+    "ML180DF110E60CK",
+    "SL280UH",
+    "SL280DF",
+    "EL296UH045XV",
+    "EL296UH070XV",
+    "EL296UH090XV",
+    "EL296UH110XV",
+    "EL296UH135XV",
+    "EL296DF045XV",
+    "EL296DF070XV",
+    "EL296DF090XV",
+    "EL296DF110XV",
+    "EL296DF135XV",
+    "SL280UH060NV36AK",
+    "SL280UH080NV48BK",
+    "SL280UH080NV60CK",
+    "SL280UH100NV60CK"
+   ],
+   "name": "Error code recall (E, last 10)",
+   "purpose": "Shows the 10 most recent error codes on the 7-segment display.",
+   "steps": [
+    "Press and hold the diagnostic button; a new menu item shows every 5 s.",
+    "Release when a solid E is shown.",
+    "Display steps through the stored codes."
+   ],
+   "exit": "Hold until three bars (≡) show to exit. To clear: select c from the recall menu and press again while c flashes.",
+   "source": "https://www.lennox.com/dA/f5b14c53b8/1902.pdf ; https://www.lennox.com/dA/c39fdebb9d/1246k.pdf ; https://www.lennox.com/dA/c566e9660b/1117.pdf ; https://www.lennox.com/dA/65a4ebdb88/100161.pdf (Integrated Control Diagnostic Modes; Error Code Recall Mode)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-furnace-7seg-2stage",
+    "lennox-furnace-7seg-vs",
+    "lennox-furnace-a2l-k"
+   ],
+   "prefixes": [
+    "EL280DF",
+    "EL296UH045XE",
+    "EL296UH070XE",
+    "EL296UH090XE",
+    "EL296UH110XE",
+    "EL296UH135XE",
+    "EL296DF045XE",
+    "EL296DF070XE",
+    "EL296DF090XE",
+    "EL296DF110XE",
+    "EL296DF135XE",
+    "ML180UH045E36AK",
+    "ML180UH070E36AK",
+    "ML180UH070E36BK",
+    "ML180UH090E48BK",
+    "ML180UH090E60CK",
+    "ML180UH110E60CK",
+    "ML180UH135E60DK",
+    "ML180DF045E36AK",
+    "ML180DF070E36AK",
+    "ML180DF070E36BK",
+    "ML180DF090E48BK",
+    "ML180DF110E60CK",
+    "SL280UH",
+    "SL280DF",
+    "EL296UH045XV",
+    "EL296UH070XV",
+    "EL296UH090XV",
+    "EL296UH110XV",
+    "EL296UH135XV",
+    "EL296DF045XV",
+    "EL296DF070XV",
+    "EL296DF090XV",
+    "EL296DF110XV",
+    "EL296DF135XV",
+    "SL280UH060NV36AK",
+    "SL280UH080NV48BK",
+    "SL280UH080NV60CK",
+    "SL280UH100NV60CK"
+   ],
+   "name": "Flame signal display (F)",
+   "purpose": "Shows flame current in microamps.",
+   "steps": [
+    "During burner operation, press and hold the diagnostic button.",
+    "Release when a solid F is shown; display reads flame current (uA)."
+   ],
+   "exit": "Exits on power reset, holding the button until ≡ shows, or after 10 minutes.",
+   "source": "https://www.lennox.com/dA/f5b14c53b8/1902.pdf ; https://www.lennox.com/dA/c566e9660b/1117.pdf (Flame Signal)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-furnace-a2l-k"
+   ],
+   "prefixes": [
+    "ML180UH045E36AK",
+    "ML180UH070E36AK",
+    "ML180UH070E36BK",
+    "ML180UH090E48BK",
+    "ML180UH090E60CK",
+    "ML180UH110E60CK",
+    "ML180UH135E60DK",
+    "ML180DF045E36AK",
+    "ML180DF070E36AK",
+    "ML180DF070E36BK",
+    "ML180DF090E48BK",
+    "ML180DF110E60CK",
+    "SL280UH060NV36AK",
+    "SL280UH080NV48BK",
+    "SL280UH080NV60CK",
+    "SL280UH100NV60CK"
+   ],
+   "name": "Low GWP (A2L) mitigation test",
+   "purpose": "Simulates a refrigerant leak to confirm the blower starts and compressor/burners shut off; also resets after a leak or fault.",
+   "steps": [
+    "After power-up, wait for the 5-minute purge to finish.",
+    "Cooling check: call for cooling, press LGWP TEST button; leak code shows, blower runs, outdoor unit stops.",
+    "Press LGWP TEST again to end the simulated leak.",
+    "Heating check: call for heat, press the button; blower runs, burners and compressor stop; press again to end."
+   ],
+   "exit": "Press the button again; code E164 (test) also clears automatically after about 1 minute. Long press resets the control.",
+   "source": "https://www.lennox.com/dA/65a4ebdb88/100161.pdf ; https://www.lennox.com/dA/9b5cd3998b/508561-01c.pdf ; https://www.lennox.com/dA/26efc7adc5/508543-01c.pdf (LGWP Test Button Function / Start Up Procedure)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-yzt-2stage-hp-7seg"
+   ],
+   "prefixes": [
+    "YZT",
+    "HC19B",
+    "HL19B"
+   ],
+   "name": "Stored fault display (push button)",
+   "purpose": "Shows the stored faults (10 most recent kept) on the 7-segment digits.",
+   "steps": [
+    "Remove any thermostat call (system OFF).",
+    "Press the push button 2-6 s and release; stored faults display.",
+    "An active fault must be cleared before stored faults show."
+   ],
+   "exit": "Returns to normal. Hold more than 6 s with no call to clear stored (inactive) faults and reset counters.",
+   "source": "https://www.yorknow.com/pub/media/documentation/yzt_installguide.pdf (Fault code storage; Table 42)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-yzt-2stage-hp-7seg"
+   ],
+   "prefixes": [
+    "YZT",
+    "HC19B",
+    "HL19B"
+   ],
+   "name": "ASCD bypass / forced defrost (push button)",
+   "purpose": "With a call present, skips the 5-minute anti-short-cycle delay or forces a defrost.",
+   "steps": [
+    "With Y present: press 2-6 s to bypass the ASCD (contactor energizes if Y1 and high-pressure switch closed).",
+    "Heat pump in heating: press more than 6 s to start a forced defrost if coil temp is below terminate temp."
+   ],
+   "exit": "Defrost ends normally on coil temperature or when O is energized.",
+   "warnings": [
+    "Soft/hard lockout reset by button does not clear codes 25, 26 or 30."
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/yzt_installguide.pdf (Table 42 status code display and timing)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-demand-defrost-led"
+   ],
+   "prefixes": [
+    "YH4",
+    "XH4",
+    "RH4",
+    "YH5",
+    "XH5"
+   ],
+   "name": "TEST pins: stored code replay / clear",
+   "purpose": "Replays up to the last 5 stored codes on the STATUS LED, or clears them.",
+   "steps": [
+    "No Y call present.",
+    "Short the two TEST pins 2-5 s and remove: stored codes flash newest first (3 quick flashes = none stored).",
+    "Short more than 5 s to clear memory and reset the 6 h pressure-switch timer (6 quick flashes)."
+   ],
+   "exit": "Returns to normal display.",
+   "source": "https://www.yorknow.com/pub/media/documentation/yh4_installguide.pdf ; https://www.yorknow.com/pub/media/documentation/yh5_installguide.pdf (Test input, Table 54)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-demand-defrost-led"
+   ],
+   "prefixes": [
+    "YH4",
+    "XH4",
+    "RH4",
+    "YH5",
+    "XH5"
+   ],
+   "name": "TEST pins: ASCD bypass / forced defrost",
+   "purpose": "With a Y call, bypasses the anti-short-cycle delay or forces a defrost.",
+   "steps": [
+    "Y call present.",
+    "Short TEST 2-5 s: ASCD bypassed (contactor on if Y1 and HPS closed; M2 too if Y2).",
+    "Short more than 5 s: clears pressure-switch lockout, starts defrost ignoring coil temp, W out energized."
+   ],
+   "exit": "Remove the short: defrost terminates normally. If left shorted, defrost continues until removed.",
+   "source": "https://www.yorknow.com/pub/media/documentation/yh4_installguide.pdf ; https://www.yorknow.com/pub/media/documentation/yh5_installguide.pdf (Test input, Table 53)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-yzv-variable-capacity"
+   ],
+   "prefixes": [
+    "YZV",
+    "HC20",
+    "HL20"
+   ],
+   "name": "Outdoor display: fault mode",
+   "purpose": "Shows current or stored system faults (10 most recent) in text.",
+   "steps": [
+    "At the outdoor display use Menu and Select to go to MODES > FAULT MODE.",
+    "Choose CURRENT SYSTEM FAULTS or STORED SYSTEM FAULTS."
+   ],
+   "exit": "CLEAR FAULT LOG erases history; press Menu over 5 s to leave the menu (auto after 5 min idle).",
+   "source": "https://www.yorknow.com/pub/media/documentation/yzv_installguide.pdf (Table 7 outdoor display menu; Fault code storage)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-yzv-variable-capacity"
+   ],
+   "prefixes": [
+    "YZV",
+    "HC20",
+    "HL20"
+   ],
+   "name": "Test mode (ASCD bypass, forced defrost)",
+   "purpose": "Commissioning options: show configuration, bypass ASCD timer, start forced defrost (HP).",
+   "steps": [
+    "Outdoor display: MODES > TEST MODE.",
+    "OPERATIONAL MODE shows AC/HP and stored capacity.",
+    "BYPASS ASCD TIMER starts operation if the Hx thermostat has a call.",
+    "START FORCED DEFROST (heat pumps; only with no call from the thermostat)."
+   ],
+   "exit": "Press Menu over 5 s to exit; defrost ends on its own.",
+   "warnings": [
+    "Test mode is only available at the outdoor control."
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/yzv_installguide.pdf (Test mode operation, Table 4)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-yzv-variable-capacity"
+   ],
+   "prefixes": [
+    "YZV",
+    "HC20",
+    "HL20"
+   ],
+   "name": "Service mode / charge verification",
+   "purpose": "Locks the unit at maximum capacity for performance checks, or walks through charge verification.",
+   "steps": [
+    "Set the indoor thermostat to OFF.",
+    "Outdoor display: MODES > SERVICE MODE > COOLING or HEATING, or MODES > CHARGE VERIFICATION.",
+    "Follow the prompts; the display shows pressures, superheat and subcool."
+   ],
+   "exit": "Exit through the menu (Menu over 5 s) or after 5 min idle; restore thermostat.",
+   "source": "https://www.yorknow.com/pub/media/documentation/yzv_installguide.pdf (Service mode; Table 7)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-hmh7-inverter"
+   ],
+   "prefixes": [
+    "HMH7"
+   ],
+   "name": "Parameter query (7-segment)",
+   "purpose": "Reads fault code and live data (compressor Hz, temps, current, voltage) on the outdoor display board.",
+   "steps": [
+    "Open the maintenance panel (power on).",
+    "Use Select to choose outdoor parameters (P.), and Increase/Decrease to pick the parameter number.",
+    "P.0 (24-36k) or 0 (48-60k) = fault/protection code; other numbers show sensors and drive data per the manual tables.",
+    "Value appears after the code has been selected for about 3 s."
+   ],
+   "exit": "Close the panel; display returns to normal.",
+   "warnings": [
+    "Drive capacitors hold voltage; wait 5 minutes after power-off before touching the drive."
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/hmh7_installguide.pdf (Running a parameter query, Tables 13/14)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-y82v-z8vt-7seg-furnace"
+   ],
+   "prefixes": [
+    "Y82V",
+    "Z8VT"
+   ],
+   "name": "Fault history (L5F, last 5)",
+   "purpose": "Shows the five most recent stored faults on the 7-segment displays.",
+   "steps": [
+    "No active thermostat call.",
+    "Use the Right and Select buttons to go to L5F and press Select; most recent fault shows (--- = none).",
+    "Press Right to step through the others."
+   ],
+   "exit": "Back out with Left/Back. To clear: unlock (hold Left+Right 5 s until UnL), then hold Select 5 s; shows --- and 3 green flashes.",
+   "source": "https://www.yorknow.com/pub/media/documentation/y82v_installguide.pdf (Viewing and clearing fault code history)"
+  },
+  {
+   "equipmentIds": [
+    "york-furnace-2stage-vs"
+   ],
+   "prefixes": [
+    "TM9V"
+   ],
+   "name": "LAST ERROR recall (last 5)",
+   "purpose": "Flashes the five most recent error codes on the LED, newest first.",
+   "steps": [
+    "No heat, cool or continuous-fan call.",
+    "Press the LAST ERROR button; codes flash with 2 s between them (2 green flashes = none)."
+   ],
+   "exit": "LED returns to slow green after 5 s. Hold LAST ERROR over 5 s to clear (3 green flashes).",
+   "source": "https://www.yorknow.com/pub/media/documentation/tm9v_installguide.pdf (Fault code memory / LAST ERROR button)"
+  }
+ ],
+ "none": []
+}

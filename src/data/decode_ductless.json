@@ -1,0 +1,2034 @@
+{
+ "brands": [
+  {
+   "id": "mitsubishi-electric",
+   "name": "Mitsubishi Electric",
+   "aliases": [
+    "Mitsubishi",
+    "METUS",
+    "Mitsubishi Electric Trane",
+    "Mitsubishi Electric Trane HVAC US"
+   ],
+   "link": "https://building-center.org/mitsubishi-hvac-age/",
+   "serial": [
+    {
+     "id": "mitsubishi-y-m-unit-seq",
+     "label": "Mitsubishi Electric ductless (year digit + month code + unit letter + 5-digit sequence)",
+     "re": "^(?<year>\\d)(?<month>[1-9XYZ])(?<unit>[A-Z])(?<seq>\\d{5})[A-Z]?$",
+     "from": 2000,
+     "to": 2026,
+     "decode": {
+      "year": {
+       "kind": "y"
+      },
+      "month": {
+       "map": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "X": 10,
+        "Y": 11,
+        "Z": 12
+       }
+      },
+      "unit": {
+       "label": "Unit code",
+       "map": {
+        "U": "Outdoor unit"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Mitsubishi Electric installation manuals (PUHZ-SW / SUZ-SWM 'Serial number' section: year = last digit of Western-calendar year, month 1-9 then X/Y/Z, unit type letter U = outdoor, 5-digit sequence); layout cross-checked with building-center.org",
+     "notes": "Only the last digit of the year is coded, so the decade has to come from the refrigerant (R-410A from about 2006), the model generation or the unit's condition. Some secondary sources say the digit follows Mitsubishi's April-March fiscal year, so a unit built January-March may show the previous year's digit.",
+     "tests": [
+      {
+       "in": "89D00488D",
+       "years": [
+        2008,
+        2018
+       ],
+       "month": 9
+      },
+      {
+       "in": "4XU00001",
+       "years": [
+        2004,
+        2014,
+        2024
+       ],
+       "month": 10,
+       "fields": {
+        "Unit code": "Outdoor unit"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mitsubishi-thailand-t",
+     "label": "Mitsubishi Electric, 7 digits ending in T (Thailand-built)",
+     "re": "^(?<year>\\d)\\d{6}T$",
+     "from": 2000,
+     "to": 2026,
+     "decode": {
+      "year": {
+       "kind": "y"
+      }
+     },
+     "confidence": "low",
+     "source": "building-center.org Mitsubishi page (style ending in T); inspectorsjournal.com forum thread 16609 (same reading of first digit)",
+     "notes": "First digit = last digit of the build year; no month is coded. The trailing T is reported to mean built in Thailand.",
+     "tests": [
+      {
+       "in": "8001637 T",
+       "years": [
+        2008,
+        2018
+       ]
+      },
+      {
+       "in": "3002598T",
+       "years": [
+        2003,
+        2013,
+        2023
+       ]
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "mitsubishi-m-series",
+     "label": "Mitsubishi M-Series / S-prefix mini-split (MSZ, MSY, MUZ, MUY, MXZ, SLZ, SEZ, SUZ, SVZ, MFZ)",
+     "type": "Ductless mini-split indoor or outdoor unit",
+     "re": "^(?<family>[MS])(?<type>[SEFLVUX])(?<mode>[YZ])(?<zones>[2-8])?(?<series>[A-Z]{1,2})(?<cap>\\d{2})(?<volt>[NW])(?<ctrl>A)?(?<pan>H)?(?<hyper>Z)?",
+     "decode": {
+      "family": {
+       "label": "Family",
+       "map": {
+        "M": "M-Series mini-split",
+        "S": "Mini-split (S-prefix units used with M-Series / SUZ systems)"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "S": "Wall-mounted indoor unit",
+        "E": "Horizontal-ducted indoor unit",
+        "F": "Floor-mounted indoor unit",
+        "L": "Ceiling cassette indoor unit",
+        "V": "Multi-position air handler",
+        "U": "Single-zone outdoor unit",
+        "X": "Multi-zone outdoor unit"
+       }
+      },
+      "mode": {
+       "label": "Mode",
+       "map": {
+        "Y": "Cooling only (inverter)",
+        "Z": "Heat pump (inverter)"
+       }
+      },
+      "zones": {
+       "label": "Zones (multi-zone outdoor)",
+       "kind": "number",
+       "unit": "zones"
+      },
+      "series": {
+       "label": "Series"
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "N": "208/230V",
+        "W": "115V"
+       }
+      },
+      "pan": {
+       "label": "Base pan heater",
+       "map": {
+        "H": "Yes"
+       }
+      },
+      "hyper": {
+       "label": "Hyper-Heating",
+       "map": {
+        "Z": "H2i Hyper-Heating INVERTER"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Mitsubishi Electric M & P-Series product catalog (Spring 2020), M-Series and P-Series Model Reference Guide pages",
+     "tests": [
+      {
+       "in": "MSZ-FS12NA",
+       "fields": {
+        "Unit type": "Wall-mounted indoor unit",
+        "Mode": "Heat pump (inverter)",
+        "Capacity": "1 ton (12,000 BTU/h)",
+        "Voltage": "208/230V",
+        "Series": "FS"
+       }
+      },
+      {
+       "in": "MXZ-3C24NAHZ2",
+       "fields": {
+        "Unit type": "Multi-zone outdoor unit",
+        "Zones (multi-zone outdoor)": "3 zones",
+        "Capacity": "2 ton (24,000 BTU/h)",
+        "Base pan heater": "Yes",
+        "Hyper-Heating": "H2i Hyper-Heating INVERTER"
+       }
+      },
+      {
+       "in": "MXZ-2C20NAHZ2",
+       "fields": {
+        "Zones (multi-zone outdoor)": "2 zones",
+        "Capacity": "1.67 ton (20,000 BTU/h)"
+       }
+      },
+      {
+       "in": "MSY-GL24NA",
+       "fields": {
+        "Mode": "Cooling only (inverter)",
+        "Capacity": "2 ton (24,000 BTU/h)"
+       }
+      },
+      {
+       "in": "SLZ-KF09NA",
+       "fields": {
+        "Unit type": "Ceiling cassette indoor unit",
+        "Capacity": "0.75 ton (9,000 BTU/h)"
+       }
+      },
+      {
+       "in": "MUZ-FH12NAH",
+       "fields": {
+        "Unit type": "Single-zone outdoor unit",
+        "Base pan heater": "Yes"
+       }
+      },
+      {
+       "in": "SVZ-KP24NA",
+       "fields": {
+        "Unit type": "Multi-position air handler"
+       }
+      }
+     ]
+    },
+    {
+     "id": "mitsubishi-p-series",
+     "label": "Mitsubishi P-Series (PKA, PCA, PLA, PEAD, PVA, PUZ, PUY)",
+     "type": "Ductless / light-commercial split indoor or outdoor unit",
+     "re": "^P(?<type>[KCLEVU])(?<mode>[YZA])D?(?<gen>HA|A)?(?<cap>\\d{2})(?<volt>N)?",
+     "decode": {
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "K": "Wall-mounted indoor unit",
+        "C": "Ceiling-suspended indoor unit",
+        "L": "Ceiling cassette indoor unit",
+        "E": "Horizontal-ducted indoor unit",
+        "V": "Multi-position air handler",
+        "U": "Single-zone outdoor unit"
+       }
+      },
+      "mode": {
+       "label": "Mode",
+       "map": {
+        "Y": "Cooling only (inverter)",
+        "Z": "Heat pump (inverter)",
+        "A": "Indoor unit for heating and cooling"
+       }
+      },
+      "gen": {
+       "label": "Generation",
+       "map": {
+        "A": "Standard",
+        "HA": "Hyper-Heating INVERTER (H2i)"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "volt": {
+       "label": "Compressor voltage",
+       "map": {
+        "N": "208/230V"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Mitsubishi Electric M & P-Series product catalog (Spring 2020), M-Series and P-Series Model Reference Guide pages",
+     "tests": [
+      {
+       "in": "PUZ-A24NHA7",
+       "fields": {
+        "Unit type": "Single-zone outdoor unit",
+        "Mode": "Heat pump (inverter)",
+        "Capacity": "2 ton (24,000 BTU/h)",
+        "Compressor voltage": "208/230V"
+       }
+      },
+      {
+       "in": "PUZ-HA36NHA",
+       "fields": {
+        "Generation": "Hyper-Heating INVERTER (H2i)",
+        "Capacity": "3 ton (36,000 BTU/h)"
+       }
+      },
+      {
+       "in": "PUY-A12NHA7",
+       "fields": {
+        "Mode": "Cooling only (inverter)"
+       }
+      },
+      {
+       "in": "PEAD-A24AA7",
+       "fields": {
+        "Unit type": "Horizontal-ducted indoor unit",
+        "Capacity": "2 ton (24,000 BTU/h)"
+       }
+      },
+      {
+       "in": "PKA-A12HA7",
+       "fields": {
+        "Unit type": "Wall-mounted indoor unit",
+        "Capacity": "1 ton (12,000 BTU/h)"
+       }
+      },
+      {
+       "in": "PLA-A12EA7",
+       "fields": {
+        "Unit type": "Ceiling cassette indoor unit"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daikin",
+   "name": "Daikin",
+   "aliases": [
+    "Daikin Comfort",
+    "Daikin AC",
+    "Daikin Fit",
+    "Daikin Industries"
+   ],
+   "link": "https://building-center.org/daikin-hvac-age/",
+   "serial": [
+    {
+     "id": "daikin-unitary-yymm",
+     "label": "Daikin unitary (Fit, DX/DZ, air handlers; Goodman-built) — 10 digits YYMM + 6-digit sequence",
+     "re": "^(?<year>\\d{2})(?<month>0[1-9]|1[0-2])\\d{6}$",
+     "from": 2012,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {}
+     },
+     "confidence": "medium",
+     "source": "building-center.org Daikin page (10-digit style, year = digits 1-2, month = digits 3-4); same YYMM layout as Goodman (hvacdirect.com knowledge base) — Daikin Comfort unitary products are built in Goodman plants",
+     "notes": "Applies to Daikin-branded ducted unitary equipment, not Daikin ductless indoor/outdoor units. Daikin ductless rating plates normally print the manufacture date (year-month) separately; the ductless serial itself is not a date code. This format is identical to Goodman/Amana serials.",
+     "tests": [
+      {
+       "in": "1602393269",
+       "years": [
+        2016
+       ],
+       "month": 2
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "daikin-ductless-outdoor-single",
+     "label": "Daikin single-zone ductless outdoor unit (RX, RK, RXS, RXL, RXG …)",
+     "type": "Ductless single-zone outdoor unit",
+     "re": "^R(?<mode>[XK])(?<eff>[BNSGLT])?(?<cap>\\d{2})(?<series>[A-Z]{1,2})(?<power>VJ)U",
+     "decode": {
+      "mode": {
+       "label": "System type",
+       "map": {
+        "X": "Heat pump",
+        "K": "Cooling only"
+       }
+      },
+      "eff": {
+       "label": "Efficiency level",
+       "map": {
+        "N": "Standard",
+        "S": "High",
+        "G": "Highest (Quaternity)",
+        "L": "Low-ambient"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "power": {
+       "label": "Power supply",
+       "map": {
+        "VJ": "1-phase 208/230V"
+       }
+      },
+      "series": {
+       "label": "Series / generation code"
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin single- and multi-zone ductless catalog (RXS09LVJU catalog), 'How to Read Model Numbers' nomenclature pages",
+     "tests": [
+      {
+       "in": "RXS09LVJU",
+       "fields": {
+        "System type": "Heat pump",
+        "Efficiency level": "High",
+        "Capacity": "0.75 ton (9,000 BTU/h)",
+        "Power supply": "1-phase 208/230V"
+       }
+      },
+      {
+       "in": "RK12BXVJU",
+       "fields": {
+        "System type": "Cooling only",
+        "Capacity": "1 ton (12,000 BTU/h)"
+       }
+      },
+      {
+       "in": "RX30WMVJU9",
+       "fields": {
+        "System type": "Heat pump",
+        "Capacity": "2.5 ton (30,000 BTU/h)"
+       }
+      },
+      {
+       "in": "RXL15QMVJU",
+       "fields": {
+        "Efficiency level": "Low-ambient"
+       }
+      }
+     ],
+     "notes": "Requires the series letters and the North American 'VJU' power suffix, so look-alike strings from other brands (Bradford White RG2.., Rinnai RX199..) do not match."
+    },
+    {
+     "id": "daikin-ductless-outdoor-multi",
+     "label": "Daikin multi-zone outdoor unit (2MXS, 3MXS, 4MXS, 5MXS, RMXS)",
+     "type": "Ductless multi-zone outdoor unit",
+     "re": "^(?<ports>[2-5R])MX(?<eff>[SL])?(?<cap>\\d{2})(?:[A-Z0-9]*?(?<power>VJ))?",
+     "decode": {
+      "ports": {
+       "label": "Ports",
+       "map": {
+        "2": "2-port",
+        "3": "3-port",
+        "4": "4-port",
+        "5": "5-port",
+        "R": "8-port"
+       }
+      },
+      "eff": {
+       "label": "Efficiency level",
+       "map": {
+        "S": "High",
+        "L": "Low-ambient"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "power": {
+       "label": "Power supply",
+       "map": {
+        "VJ": "1-phase 208/230V"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin single- and multi-zone ductless catalog (RXS09LVJU catalog), 'How to Read Model Numbers' nomenclature pages",
+     "tests": [
+      {
+       "in": "4MXS36NMVJU",
+       "fields": {
+        "Ports": "4-port",
+        "Capacity": "3 ton (36,000 BTU/h)",
+        "Efficiency level": "High"
+       }
+      },
+      {
+       "in": "2MXS18NMVJU",
+       "fields": {
+        "Ports": "2-port",
+        "Capacity": "1.5 ton (18,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "daikin-ductless-indoor",
+     "label": "Daikin ductless indoor unit (FTX, FTK, FTXS, CTXS, CDXS, FDXS, FVXS …)",
+     "type": "Ductless indoor unit",
+     "re": "^(?<type>FT|CT|CD|FD|FV)(?<mode>[XK])(?<eff>[A-Z])?(?<cap>\\d{2})(?:[A-Z0-9]*?(?<power>VJ))?",
+     "decode": {
+      "type": {
+       "label": "Indoor type",
+       "map": {
+        "FT": "Wall-mount",
+        "CT": "Wall-mount (multi-zone outdoor only)",
+        "CD": "Slim duct (multi-zone outdoor only)",
+        "FD": "Slim duct",
+        "FV": "Floor-mounted"
+       }
+      },
+      "mode": {
+       "label": "System type",
+       "map": {
+        "X": "Heat pump",
+        "K": "Cooling only"
+       }
+      },
+      "eff": {
+       "label": "Efficiency / series letter",
+       "map": {
+        "N": "Standard",
+        "S": "High",
+        "G": "Highest (Quaternity)",
+        "*": "Series letter (see product literature)"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "power": {
+       "label": "Power supply",
+       "map": {
+        "VJ": "1-phase 208/230V"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin single- and multi-zone ductless catalog (RXS09LVJU catalog), 'How to Read Model Numbers' nomenclature pages; FVXS floor unit and 15/19 Series FTX/FTK listings from the same catalog's product line-up",
+     "tests": [
+      {
+       "in": "FTXS09LVJU",
+       "fields": {
+        "Indoor type": "Wall-mount",
+        "System type": "Heat pump",
+        "Efficiency / series letter": "High",
+        "Capacity": "0.75 ton (9,000 BTU/h)"
+       }
+      },
+      {
+       "in": "FTK09BXVJU",
+       "fields": {
+        "System type": "Cooling only"
+       }
+      },
+      {
+       "in": "CTXS07LVJU",
+       "fields": {
+        "Indoor type": "Wall-mount (multi-zone outdoor only)",
+        "Capacity": "0.58 ton (7,000 BTU/h)"
+       }
+      },
+      {
+       "in": "FVXS15NVJU",
+       "fields": {
+        "Indoor type": "Floor-mounted",
+        "Capacity": "1.25 ton (15,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "daikin-skyair-indoor",
+     "label": "Daikin SkyAir / ducted / cassette indoor unit (FAQ, FBQ, FCQ, FHQ, FTQ, FFQ, FDMQ)",
+     "type": "Ductless / ducted indoor unit",
+     "re": "^F(?<type>DM|A|B|C|H|T|F)Q(?<cap>\\d{2})",
+     "decode": {
+      "type": {
+       "label": "Indoor type",
+       "map": {
+        "A": "Wall-mount (SkyAir)",
+        "B": "DC ducted (SkyAir)",
+        "C": "Round-flow ceiling cassette",
+        "H": "Ceiling suspended",
+        "T": "Unitary air handler",
+        "F": "2' x 2' ceiling cassette",
+        "DM": "Concealed ducted"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin single- and multi-zone ductless catalog (RXS09LVJU catalog), 'How to Read Model Numbers' nomenclature pages (SkyAir FCQ page and Indoor Units page)",
+     "tests": [
+      {
+       "in": "FCQ18PAVJU",
+       "fields": {
+        "Indoor type": "Round-flow ceiling cassette",
+        "Capacity": "1.5 ton (18,000 BTU/h)"
+       }
+      },
+      {
+       "in": "FBQ24PVJU",
+       "fields": {
+        "Indoor type": "DC ducted (SkyAir)",
+        "Capacity": "2 ton (24,000 BTU/h)"
+       }
+      },
+      {
+       "in": "FAQ24TAVJU",
+       "fields": {
+        "Indoor type": "Wall-mount (SkyAir)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "daikin-skyair-outdoor",
+     "label": "Daikin SkyAir outdoor unit (RZQ / RZR)",
+     "type": "Split outdoor unit (SkyAir)",
+     "re": "^RZ(?<mode>[QR])(?<cap>\\d{2})",
+     "decode": {
+      "mode": {
+       "label": "System type",
+       "map": {
+        "Q": "Heat pump",
+        "R": "Cooling only"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin single- and multi-zone ductless catalog (RXS09LVJU catalog), 'How to Read Model Numbers' nomenclature pages (RZQ18PVJU example)",
+     "tests": [
+      {
+       "in": "RZQ18PVJU",
+       "fields": {
+        "System type": "Heat pump",
+        "Capacity": "1.5 ton (18,000 BTU/h)"
+       }
+      },
+      {
+       "in": "RZQ36TBVJU",
+       "fields": {
+        "Capacity": "3 ton (36,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "daikin-unitary-outdoor-2023",
+     "label": "Daikin unitary split outdoor unit, 2023+ nomenclature (DX/DZ, incl. Fit)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^D(?<type>[XZ])(?<eff>[03-9])(?<comp>[STV])(?<feat>[QECS])(?<region>[ANS])(?<cap>\\d{2})(?<elec>[134])",
+     "decode": {
+      "type": {
+       "label": "Type",
+       "map": {
+        "X": "Air conditioner (R-410A)",
+        "Z": "Heat pump (R-410A)"
+       }
+      },
+      "eff": {
+       "label": "Efficiency (SEER2)",
+       "map": {
+        "3": "13.4-13.7",
+        "4": "13.8-14.5",
+        "5": "14.6-15.5",
+        "6": "15.6-16.5",
+        "7": "16.6-17.5",
+        "8": "17.6-18.5",
+        "9": "18.6-19.5",
+        "0": "19.6 and up"
+       }
+      },
+      "comp": {
+       "label": "Compressor",
+       "map": {
+        "S": "Single-stage",
+        "T": "Two-stage",
+        "V": "Variable-speed"
+       }
+      },
+      "feat": {
+       "label": "Feature",
+       "map": {
+        "Q": "Introductory",
+        "E": "Enhanced",
+        "C": "Communicating (top flow)",
+        "S": "Side-discharge communicating"
+       }
+      },
+      "region": {
+       "label": "Sales region",
+       "map": {
+        "A": "All regions",
+        "N": "North",
+        "S": "Southeast & North"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "elec": {
+       "label": "Electrical",
+       "map": {
+        "1": "208/230V 1-phase",
+        "3": "208/230V 3-phase",
+        "4": "460V 3-phase"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin Comfort '2023 Unitary Product Nomenclature' sheet (NOM-PF-2023, 04/22)",
+     "tests": [
+      {
+       "in": "DX7TCA3610AA",
+       "fields": {
+        "Type": "Air conditioner (R-410A)",
+        "Efficiency (SEER2)": "16.6-17.5",
+        "Compressor": "Two-stage",
+        "Capacity": "3 ton (36,000 BTU/h)",
+        "Electrical": "208/230V 1-phase"
+       }
+      }
+     ]
+    },
+    {
+     "id": "daikin-air-handler-2023",
+     "label": "Daikin air handler, 2023+ nomenclature (DMVT, DMVE, DCS …)",
+     "type": "Air handler",
+     "re": "^D(?<app>[CMWF])(?<motor>[SV])(?<exp>[EFT])(?<cap>\\d{2})(?<width>[A-DLMS])(?<cabinet>[NPU])(?<elec>1)(?<ref>[46])(?<kw>\\d{2})",
+     "decode": {
+      "app": {
+       "label": "Application",
+       "map": {
+        "C": "Ceiling mounted",
+        "M": "Multi-positional",
+        "W": "Wall mounted",
+        "F": "Fit-compatible multi-position"
+       }
+      },
+      "motor": {
+       "label": "Motor",
+       "map": {
+        "S": "Multi-speed ECM",
+        "V": "Variable-speed ECM, communicating"
+       }
+      },
+      "exp": {
+       "label": "Expansion device",
+       "map": {
+        "E": "Electronic expansion valve",
+        "F": "Flowrator",
+        "T": "Thermal expansion valve"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "cabinet": {
+       "label": "Cabinet",
+       "map": {
+        "N": "Uncased",
+        "P": "Painted",
+        "U": "Unpainted"
+       }
+      },
+      "elec": {
+       "label": "Electrical",
+       "map": {
+        "1": "208/230V 1-phase"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A",
+        "6": "R-410A or R-22"
+       }
+      },
+      "kw": {
+       "label": "Factory electric heat",
+       "kind": "number",
+       "unit": "kW"
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin Comfort '2023 Unitary Product Nomenclature' sheet (NOM-PF-2023, 04/22)",
+     "tests": [
+      {
+       "in": "DMVT36BP1400AA",
+       "fields": {
+        "Application": "Multi-positional",
+        "Motor": "Variable-speed ECM, communicating",
+        "Expansion device": "Thermal expansion valve",
+        "Capacity": "3 ton (36,000 BTU/h)",
+        "Refrigerant": "R-410A",
+        "Factory electric heat": "0 kW"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fujitsu",
+   "name": "Fujitsu",
+   "aliases": [
+    "Fujitsu General",
+    "Halcyon",
+    "AirStage",
+    "AIRSTAGE"
+   ],
+   "link": "https://www.building-center.org/fujitsu-hvac-age",
+   "serial": [],
+   "model": [
+    {
+     "id": "fujitsu-nextgen",
+     "label": "Fujitsu AIRSTAGE 'next generation' models (ASUG, AOUG, ARUH, AUUG …)",
+     "type": "Ductless indoor or outdoor unit",
+     "re": "^A(?<type>[BCDGMORSU])U(?<gen>[A-Z])(?<cap>\\d{2})(?<ref>[KL])(?<tier>[TZMPNUWE])(?<ver>[A-Z])?(?<cls>[SHP])?(?<heads>[1-5])?",
+     "decode": {
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "B": "Ceiling-suspended indoor unit",
+        "C": "Compact cassette indoor unit",
+        "D": "Slim ducted indoor unit",
+        "M": "Multi-position air handler",
+        "O": "Outdoor unit (single or multi)",
+        "R": "Medium-static ducted indoor unit",
+        "S": "Wall-mount indoor unit",
+        "U": "Large cassette indoor unit",
+        "G": "Floor-mount indoor unit"
+       }
+      },
+      "gen": {
+       "label": "System generation"
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "ref": {
+       "label": "System",
+       "map": {
+        "L": "R-410A inverter heat pump (cooling & heating)",
+        "K": "R-32 inverter heat pump (cooling & heating)"
+       }
+      },
+      "tier": {
+       "label": "Tier",
+       "map": {
+        "Z": "High tier",
+        "M": "Mid tier",
+        "P": "Standard plus / entry tier",
+        "E": "Split terminal heat pump",
+        "U": "Single-zone non-wall-mount",
+        "T": "Top tier",
+        "N": "Entry tier",
+        "W": "Multi-zone outdoor"
+       }
+      },
+      "cls": {
+       "label": "Outdoor class / features",
+       "map": {
+        "S": "Standard",
+        "H": "XLTH (extra-low-temperature heating)",
+        "P": "XLTH+ (extra-low-temperature heating plus)"
+       }
+      },
+      "heads": {
+       "label": "Indoor heads supported",
+       "kind": "number"
+      }
+     },
+     "confidence": "high",
+     "source": "Fujitsu General America AIRSTAGE catalog 6-26-FG2028 (Rev. 10/2023), 'Fujitsu AIRSTAGE Model Nomenclature' page; Fujitsu AIRSTAGE catalog 6-26-FG2028 (02/2026) R-32 'Model Nomenclature' page (function K = R-32 heat pump; tiers T/Z/M/P/N/U/W; outdoor class S/H/P)",
+     "notes": "Third letter U = Fujitsu, 60 Hz, 208-230V, North America. Heat pump for North America per the nomenclature. Character 7 must be the function letter (L or K) and character 8 the tier letter; this keeps Goodman 'ARUF37C14'-style air handlers from matching.",
+     "tests": [
+      {
+       "in": "AOUG15LZAH1",
+       "fields": {
+        "Unit type": "Outdoor unit (single or multi)",
+        "System generation": "G",
+        "Capacity": "1.25 ton (15,000 BTU/h)",
+        "Tier": "High tier",
+        "Indoor heads supported": "1",
+        "Outdoor class / features": "XLTH (extra-low-temperature heating)"
+       }
+      },
+      {
+       "in": "ASUH09KTAS",
+       "fields": {
+        "Unit type": "Wall-mount indoor unit",
+        "Capacity": "0.75 ton (9,000 BTU/h)"
+       }
+      },
+      {
+       "in": "AOUH24KWAH3",
+       "fields": {
+        "Unit type": "Outdoor unit (single or multi)",
+        "Capacity": "2 ton (24,000 BTU/h)",
+        "System": "R-32 inverter heat pump (cooling & heating)",
+        "Tier": "Multi-zone outdoor",
+        "Outdoor class / features": "XLTH (extra-low-temperature heating)",
+        "Indoor heads supported": "3"
+       }
+      },
+      {
+       "in": "AGUH09KUAS",
+       "fields": {
+        "Unit type": "Floor-mount indoor unit",
+        "Capacity": "0.75 ton (9,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "fujitsu-legacy",
+     "label": "Fujitsu legacy models (ASU, AOU, AGU, ARU, ABU, AUU + RL…)",
+     "type": "Ductless indoor or outdoor unit",
+     "re": "^A(?<type>[OSGRBU])U(?<cap>\\d{1,2})R(?<inv>L)?",
+     "decode": {
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "O": "Outdoor unit (single or multi)",
+        "S": "Wall-mount indoor unit",
+        "G": "Floor-mount indoor unit",
+        "R": "Ducted indoor unit",
+        "B": "Ceiling/floor (universal) indoor unit",
+        "U": "Ceiling cassette indoor unit"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "inv": {
+       "label": "Compressor",
+       "map": {
+        "L": "Inverter"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Fujitsu General America AIRSTAGE catalog 6-26-FG2028 (Rev. 10/2023), 'Fujitsu AIRSTAGE Model Nomenclature' page (legacy section: AOU/ASU/AGU, BTU/h in thousands, R = reverse-cycle heat pump, L = inverter)",
+     "notes": "ARU, ABU and AUU type letters are read using the next-generation type letters (R ducted, B ceiling, U cassette); the legacy table itself lists only AOU, ASU and AGU. Every legacy unit with R after the size is a reverse-cycle heat pump.",
+     "tests": [
+      {
+       "in": "ASU12RLS3",
+       "fields": {
+        "Unit type": "Wall-mount indoor unit",
+        "Capacity": "1 ton (12,000 BTU/h)",
+        "Compressor": "Inverter"
+       }
+      },
+      {
+       "in": "ASU9RLS3Y",
+       "fields": {
+        "Capacity": "0.75 ton (9,000 BTU/h)"
+       }
+      },
+      {
+       "in": "AOU36RLXFZ",
+       "fields": {
+        "Unit type": "Outdoor unit (single or multi)",
+        "Capacity": "3 ton (36,000 BTU/h)"
+       }
+      },
+      {
+       "in": "ARU9RLF",
+       "fields": {
+        "Unit type": "Ducted indoor unit"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg",
+   "name": "LG",
+   "aliases": [
+    "LG Electronics",
+    "LG Air Conditioning Technologies",
+    "Multi F",
+    "Art Cool",
+    "GoldStar"
+   ],
+   "link": "https://building-center.org/lg-hvac-age/",
+   "serial": [
+    {
+     "id": "lg-ymm-12",
+     "label": "LG, 12 characters: year digit + 2-digit month + origin letter + 8 characters",
+     "re": "^(?<year>\\d)(?<month>0[1-9]|1[0-2])(?<origin>[A-Z])[A-Z0-9]{8}$",
+     "from": 2000,
+     "to": 2026,
+     "decode": {
+      "year": {
+       "kind": "y"
+      },
+      "month": {},
+      "origin": {
+       "label": "Country of origin",
+       "map": {
+        "K": "Korea"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "building-center.org LG page (style 1) and rapidhvacparts.com 'Understanding LG's Multi-V serial number nomenclature' agree; servicemag.org appliance guide gives the same layout for LG",
+     "notes": "Decade is not coded. LG Multi V generation (last digit of the model) or a separate label date can settle it.",
+     "tests": [
+      {
+       "in": "407HAVN79423",
+       "years": [
+        2004,
+        2014,
+        2024
+       ],
+       "month": 7
+      },
+      {
+       "in": "804KCPY43321",
+       "years": [
+        2008,
+        2018
+       ],
+       "month": 4,
+       "fields": {
+        "Country of origin": "Korea"
+       }
+      },
+      {
+       "in": "207KRMK0Y171",
+       "years": [
+        2002,
+        2012,
+        2022
+       ],
+       "month": 7
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "lg-single-zone",
+     "label": "LG single-zone mini-split (LS, LA, LC, LD, LH, LV + N/U)",
+     "type": "Ductless indoor, outdoor or system",
+     "re": "^L(?<frame>[ASCDHV])(?<unit>[NU])?(?<cap>\\d{2})\\d?(?<mode>H)(?<style>SV|FV|EV|XV|YV|VP|LV|V|T)?",
+     "decode": {
+      "frame": {
+       "label": "Frame type",
+       "map": {
+        "A": "Art Cool wall-mount",
+        "S": "Standard wall-mount",
+        "C": "Four-way ceiling cassette",
+        "D": "Ceiling-concealed duct (low static)",
+        "H": "Ceiling-concealed duct (high static)",
+        "V": "Vertical/horizontal air handler"
+       }
+      },
+      "unit": {
+       "label": "Unit",
+       "map": {
+        "N": "Indoor unit",
+        "U": "Outdoor unit"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "mode": {
+       "label": "System type",
+       "map": {
+        "H": "Heat pump"
+       }
+      },
+      "style": {
+       "label": "Style",
+       "map": {
+        "SV": "High-efficiency inverter / Art Cool Mirror",
+        "FV": "Standard efficiency",
+        "EV": "Mega",
+        "XV": "Mega 115V",
+        "YV": "Art Cool Premier",
+        "VP": "Art Cool Gallery",
+        "LV": "Extended piping",
+        "V": "Standard inverter",
+        "T": "Thermostat compatible"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "LG single-zone installation/engineering manual 'Unit Nomenclature' pages (e.g. LS090HFV3, LC098HV manuals)",
+     "notes": "No N or U after the frame letter means the code names the complete system (indoor + outdoor).",
+     "tests": [
+      {
+       "in": "LSN120HSV5",
+       "fields": {
+        "Frame type": "Standard wall-mount",
+        "Unit": "Indoor unit",
+        "Capacity": "1 ton (12,000 BTU/h)",
+        "System type": "Heat pump",
+        "Style": "High-efficiency inverter / Art Cool Mirror"
+       }
+      },
+      {
+       "in": "LSU090HFV3",
+       "fields": {
+        "Unit": "Outdoor unit",
+        "Capacity": "0.75 ton (9,000 BTU/h)",
+        "Style": "Standard efficiency"
+       }
+      },
+      {
+       "in": "LS120HSV5",
+       "fields": {
+        "Frame type": "Standard wall-mount",
+        "Capacity": "1 ton (12,000 BTU/h)"
+       }
+      },
+      {
+       "in": "LC188HHV4",
+       "fields": {
+        "Frame type": "Four-way ceiling cassette",
+        "Capacity": "1.5 ton (18,000 BTU/h)"
+       }
+      },
+      {
+       "in": "LC098HV",
+       "fields": {
+        "Capacity": "0.75 ton (9,000 BTU/h)",
+        "Style": "Standard inverter"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lg-multi-f",
+     "label": "LG Multi F multi-zone (LMU outdoor, LMN/LMAN/LMCN/LMDN/LMHN/LMVN indoor)",
+     "type": "Multi-zone mini-split indoor or outdoor unit",
+     "re": "^LM(?<comp>AN|CN|DN|HN|VN|N|U)(?<cap>\\d{2})\\d?(?<feat>HH|H)?",
+     "decode": {
+      "comp": {
+       "label": "Unit",
+       "map": {
+        "AN": "Art Cool wall-mount indoor unit",
+        "N": "Standard wall-mount indoor unit",
+        "CN": "Four-way ceiling cassette indoor unit",
+        "DN": "Ceiling-concealed duct (low static) indoor unit",
+        "HN": "Ceiling-concealed duct (high static) indoor unit",
+        "VN": "Vertical/horizontal air handler",
+        "U": "Multi-zone outdoor unit"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "feat": {
+       "label": "System type",
+       "map": {
+        "H": "Heat pump",
+        "HH": "High-heat heat pump"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "LG Multi F engineering manual 'Unit Nomenclature' page",
+     "tests": [
+      {
+       "in": "LMU540HV",
+       "fields": {
+        "Unit": "Multi-zone outdoor unit",
+        "Capacity": "4.5 ton (54,000 BTU/h)",
+        "System type": "Heat pump"
+       }
+      },
+      {
+       "in": "LMU240HHV",
+       "fields": {
+        "Capacity": "2 ton (24,000 BTU/h)",
+        "System type": "High-heat heat pump"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "samsung",
+   "name": "Samsung",
+   "aliases": [
+    "Samsung HVAC",
+    "Samsung Climate Solutions",
+    "WindFree"
+   ],
+   "link": "https://www.building-center.org/samsung-hvac-age/",
+   "serial": [
+    {
+     "id": "samsung-15-year-month",
+     "label": "Samsung 15-character serial (year letter = 8th, month = 9th)",
+     "re": "^[A-Z0-9]{7}(?<year>[BCDFGHJKLMNPQRSTWXYZ])(?<month>[1-9ABC])\\d{5}[A-Z]$",
+     "from": 2001,
+     "to": 2026,
+     "decode": {
+      "year": {
+       "map": {
+        "R": [
+         2001,
+         2021
+        ],
+        "T": [
+         2002,
+         2022
+        ],
+        "W": [
+         2003,
+         2023
+        ],
+        "X": [
+         2004,
+         2024
+        ],
+        "Y": [
+         2005,
+         2025
+        ],
+        "L": [
+         2006,
+         2026
+        ],
+        "P": [
+         2007,
+         2027
+        ],
+        "Q": [
+         2008,
+         2028
+        ],
+        "S": [
+         2009,
+         2029
+        ],
+        "Z": [
+         2010,
+         2030
+        ],
+        "B": 2011,
+        "C": 2012,
+        "D": 2013,
+        "F": 2014,
+        "G": 2015,
+        "H": 2016,
+        "J": 2017,
+        "K": 2018,
+        "M": 2019,
+        "N": 2020
+       }
+      },
+      "month": {
+       "map": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "A": 10,
+        "B": 11,
+        "C": 12
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Samsung support (samsung.com/ru 'how to check date of manufacture': year letters F=2014 … Z=2030, month 1-9/A/B/C, counted back from the end); building-center.org Samsung appliances page and servicemag.org (8th = year, 9th = month); older letters (2001-2013) from tab-tv.com table",
+     "notes": "Year letters repeat every 20 years (R=2001 or 2021, etc.). Samsung documents this for its products in general; confirm against the unit's label date if one is printed.",
+     "tests": [
+      {
+       "in": "J0V07DDC400695M",
+       "years": [
+        2012
+       ],
+       "month": 4
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "samsung-ar-wall",
+     "label": "Samsung wall-mount single split (AR…)",
+     "type": "Ductless wall-mount indoor or outdoor unit",
+     "re": "^AR(?<cap>\\d{2})(?<year>[A-Z])(?<ptype>[CPRQVSX])(?<feat>[A-Z])(?<design>[A-Z])(?<series>[A-Z])(?<color>[A-Z]{2})(?<unit>[NX])?",
+     "decode": {
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "year": {
+       "label": "Model (design) year",
+       "map": {
+        "F": "2013",
+        "H": "2014",
+        "J": "2015",
+        "K": "2016",
+        "M": "2017",
+        "N": "2018",
+        "R": "2019",
+        "T": "2020",
+        "A": "2021"
+       }
+      },
+      "ptype": {
+       "label": "Product type",
+       "map": {
+        "C": "On/off cooling only (R-22)",
+        "P": "On/off heat pump (R-22)",
+        "R": "On/off cooling only (R-410A)",
+        "Q": "On/off heat pump (R-410A)",
+        "V": "Inverter cooling only",
+        "S": "Inverter heat pump",
+        "X": "Inverter (R-32)"
+       }
+      },
+      "unit": {
+       "label": "Unit",
+       "map": {
+        "N": "Indoor unit",
+        "X": "Outdoor unit"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Samsung RAC technical data book (Europe R410A, ver 1.4) and Samsung Climate Solutions 2021 catalogue, residential nomenclature pages",
+     "notes": "The year letter is the model's design year, not the build date.",
+     "tests": [
+      {
+       "in": "AR18JSPFAWKXEU",
+       "fields": {
+        "Capacity": "1.5 ton (18,000 BTU/h)",
+        "Model (design) year": "2015",
+        "Product type": "Inverter heat pump",
+        "Unit": "Outdoor unit"
+       }
+      },
+      {
+       "in": "AR12TSFABWKNCV",
+       "fields": {
+        "Capacity": "1 ton (12,000 BTU/h)",
+        "Model (design) year": "2020",
+        "Unit": "Indoor unit"
+       }
+      },
+      {
+       "in": "AR12TXEAAWKNEU",
+       "fields": {
+        "Product type": "Inverter (R-32)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "samsung-ac-commercial",
+     "label": "Samsung commercial split (AC…: cassette, duct, ceiling, console, outdoor)",
+     "type": "Light-commercial split indoor or outdoor unit",
+     "re": "^AC(?<cap>\\d{3})(?<year>[A-Z])(?<ptype>[NX])(?<note>[14NLMCJPATFS])?",
+     "decode": {
+      "cap": {
+       "label": "Capacity code (3 digits; US ×1,000 BTU/h, EU indoor ×0.1 kW)"
+      },
+      "year": {
+       "label": "Model (design) year",
+       "map": {
+        "F": "2013",
+        "H": "2014",
+        "J": "2015",
+        "K": "2016",
+        "M": "2017",
+        "N": "2018",
+        "R": "2019",
+        "T": "2020",
+        "A": "2021"
+       }
+      },
+      "ptype": {
+       "label": "Unit",
+       "map": {
+        "N": "Indoor unit",
+        "X": "Outdoor unit"
+       }
+      },
+      "note": {
+       "label": "Indoor style",
+       "map": {
+        "1": "WindFree 1-way cassette",
+        "N": "WindFree 4-way 600x600 cassette",
+        "4": "4-way / 360 cassette",
+        "L": "LSP (slim) duct",
+        "M": "MSP duct",
+        "C": "Ceiling",
+        "J": "Console",
+        "P": "Floor-standing",
+        "A": "Triangle wall-mount",
+        "T": "Max wall-mount"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Samsung Climate Solutions 2021 catalogue, Commercial Split nomenclature",
+     "notes": "Samsung's capacity units in this field differ by region (kBTU/h on US models such as AC036, tenths of kW on many EU indoor units), so the raw code is shown.",
+     "tests": [
+      {
+       "in": "AC120RN4PKH",
+       "fields": {
+        "Model (design) year": "2019",
+        "Unit": "Indoor unit",
+        "Indoor style": "4-way / 360 cassette"
+       }
+      },
+      {
+       "in": "AC120RXADKH",
+       "fields": {
+        "Unit": "Outdoor unit"
+       }
+      }
+     ]
+    },
+    {
+     "id": "samsung-aj-multi-outdoor",
+     "label": "Samsung free-joint multi outdoor (AJ…X J n)",
+     "type": "Multi-zone outdoor unit",
+     "re": "^AJ(?<cap>\\d{3})(?<year>[A-Z])XJ(?<ports>[2-5])",
+     "decode": {
+      "cap": {
+       "label": "Capacity code (3 digits; US ×1,000 BTU/h, EU ×0.1 kW)"
+      },
+      "year": {
+       "label": "Model (design) year",
+       "map": {
+        "F": "2013",
+        "H": "2014",
+        "J": "2015",
+        "K": "2016",
+        "M": "2017",
+        "N": "2018",
+        "R": "2019",
+        "T": "2020",
+        "A": "2021"
+       }
+      },
+      "ports": {
+       "label": "Max indoor units",
+       "kind": "number"
+      }
+     },
+     "confidence": "medium",
+     "source": "Samsung Climate Solutions 2021 catalogue, Multi Split nomenclature",
+     "tests": [
+      {
+       "in": "AJ052TXJ3KG",
+       "fields": {
+        "Model (design) year": "2020",
+        "Max indoor units": "3"
+       }
+      }
+     ]
+    },
+    {
+     "id": "samsung-aj-multi-indoor",
+     "label": "Samsung free-joint multi indoor (AJ…B/N…)",
+     "type": "Multi-zone indoor unit",
+     "re": "^AJ(?<cap>\\d{3})(?<year>[A-Z])(?<ptype>[BN])(?<note>[N1MLJ])",
+     "decode": {
+      "cap": {
+       "label": "Capacity code (3 digits; US ×1,000 BTU/h, EU ×0.1 kW)"
+      },
+      "year": {
+       "label": "Model (design) year",
+       "map": {
+        "F": "2013",
+        "H": "2014",
+        "J": "2015",
+        "K": "2016",
+        "M": "2017",
+        "N": "2018",
+        "R": "2019",
+        "T": "2020",
+        "A": "2021"
+       }
+      },
+      "ptype": {
+       "label": "Unit",
+       "map": {
+        "B": "Indoor unit (non-NASA)",
+        "N": "Indoor unit (NASA)"
+       }
+      },
+      "note": {
+       "label": "Indoor style",
+       "map": {
+        "N": "WindFree 4-way 600x600 cassette",
+        "1": "WindFree 1-way cassette",
+        "M": "MSP duct",
+        "L": "Slim duct",
+        "J": "Console"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Samsung Climate Solutions 2021 catalogue, Multi Split nomenclature",
+     "tests": [
+      {
+       "in": "AJ026TBNDEG",
+       "fields": {
+        "Unit": "Indoor unit (non-NASA)",
+        "Indoor style": "WindFree 4-way 600x600 cassette"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gree",
+   "name": "Gree",
+   "aliases": [
+    "Gree Comfort",
+    "Gree Electric"
+   ],
+   "link": "https://www.building-center.org/gree",
+   "serial": [],
+   "model": [
+    {
+     "id": "gree-us-2018",
+     "label": "Gree US mini-split naming (series + size + HP + voltage + version + unit)",
+     "type": "Ductless indoor or outdoor unit",
+     "re": "^(?<gen>\\d)?(?<series>[A-Z]{2,6}?)(?<cap>\\d{2})(?<mode>HP)(?<volt>115|208|230)V(?<phase>1)(?<ref>R32)?(?<ver>[A-Z])(?<unit>[HOCDF])",
+     "decode": {
+      "gen": {
+       "label": "Generation",
+       "kind": "number"
+      },
+      "series": {
+       "label": "Series",
+       "map": {
+        "LIV": "Livo",
+        "LIVV": "Livo",
+        "LIVO": "Livo",
+        "VIR": "Vireo",
+        "SAP": "Sapphire",
+        "ENV": "Envo",
+        "MULTI": "Multi-zone outdoor (Multi)",
+        "MUE": "Multi Eco multi-zone outdoor",
+        "FLEXX": "Flexx",
+        "CAS": "Ceiling cassette",
+        "DUC": "Slim duct",
+        "DUCT": "Slim duct",
+        "FLR": "Floor/ceiling",
+        "CON": "Console",
+        "CONS": "Console",
+        "*": "Gree series code"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "mode": {
+       "label": "Mode",
+       "map": {
+        "HP": "Heat pump"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "115": "115V",
+        "208": "208V",
+        "230": "208/230V"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "R32": "R-32"
+       }
+      },
+      "unit": {
+       "label": "Unit",
+       "map": {
+        "H": "Indoor unit",
+        "O": "Outdoor unit",
+        "C": "Ceiling cassette indoor unit",
+        "D": "Slim duct indoor unit",
+        "F": "Floor/ceiling or console indoor unit"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Gree full-line catalog 2023 and Gree R32 quick reference guide (greecomfort.com): indoor/outdoor model pairs such as LIV12HP230V1R32AH / LIV12HP230V1R32AO",
+     "notes": "Gree publishes these model numbers in matched indoor/outdoor pairs but no position-by-position key; the last letter meanings are read from those pairs (…AH indoor, …AO outdoor, …BC cassette, …BD duct, …BF floor/console). Gree's rating tag prints the build date as year.month (e.g. 2020.05); the serial itself is not decoded here.",
+     "tests": [
+      {
+       "in": "LIV12HP230V1R32AH",
+       "fields": {
+        "Series": "Livo",
+        "Capacity": "1 ton (12,000 BTU/h)",
+        "Voltage": "208/230V",
+        "Refrigerant": "R-32",
+        "Unit": "Indoor unit"
+       }
+      },
+      {
+       "in": "4LIV12HP115V1AO",
+       "fields": {
+        "Generation": "4",
+        "Series": "Livo",
+        "Voltage": "115V",
+        "Unit": "Outdoor unit"
+       }
+      },
+      {
+       "in": "CAS18HP230V1BC",
+       "fields": {
+        "Unit": "Ceiling cassette indoor unit",
+        "Capacity": "1.5 ton (18,000 BTU/h)"
+       }
+      },
+      {
+       "in": "MULTI36HP230V1EO",
+       "fields": {
+        "Series": "Multi-zone outdoor (Multi)",
+        "Capacity": "3 ton (36,000 BTU/h)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "midea",
+   "name": "Midea",
+   "aliases": [
+    "MrCool",
+    "MRCOOL",
+    "Pioneer",
+    "Senville",
+    "Midea America",
+    "Carrier ductless (Midea-built)",
+    "Bosch Climate"
+   ],
+   "link": "https://www.building-center.org/mrcool-hvac-age/",
+   "serial": [
+    {
+     "id": "midea-22-ymdd",
+     "label": "Midea-built mini-split 22-character barcode serial (12th = year digit, 13th = month, 14-15 = day)",
+     "re": "^\\d{11}(?<year>\\d)(?<month>[1-9ABC])(?<day>0[1-9]|[12]\\d|3[01])\\d{7}$",
+     "from": 2010,
+     "to": 2026,
+     "decode": {
+      "year": {
+       "kind": "y"
+      },
+      "month": {
+       "map": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6,
+        "7": 7,
+        "8": 8,
+        "9": 9,
+        "A": 10,
+        "B": 11,
+        "C": 12
+       }
+      }
+     },
+     "confidence": "low",
+     "source": "building-center.org MRCOOL page (22-digit style with two decoded examples); InterNACHI forum 'Lennox mini split age' thread (Midea-type 22-digit serial, year at 12th digit)",
+     "notes": "Only the last digit of the year is coded. Seen on MrCool and other Midea-built mini-splits; not confirmed by Midea. Other Midea serial styles exist and are not decoded.",
+     "tests": [
+      {
+       "in": "2402135890267230130069",
+       "years": [
+        2016,
+        2026
+       ],
+       "month": 7
+      },
+      {
+       "in": "240253122046A200150045",
+       "years": [
+        2016,
+        2026
+       ],
+       "month": 10
+      },
+      {
+       "in": "2403666610977150160249",
+       "years": [
+        2017
+       ],
+       "month": 7
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "mrcool-ductless",
+     "label": "MrCool ductless (DIY, Advantage, Olympus): series-size-HP-unit-voltage-generation",
+     "type": "Ductless indoor or outdoor unit",
+     "re": "^(?<series>DIY|OES|OHH|A|O)(?<cap>\\d{2})(?<mode>HP)?(?<unit>WMAH|C)(?<volt>115|230)(?<gen>[A-Z])?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "DIY": "DIY",
+        "A": "Advantage",
+        "O": "Olympus",
+        "OES": "Olympus E Star",
+        "OHH": "Olympus Hyper Heat"
+       }
+      },
+      "cap": {
+       "label": "Capacity",
+       "kind": "tons"
+      },
+      "mode": {
+       "label": "Mode",
+       "map": {
+        "HP": "Heat pump"
+       }
+      },
+      "unit": {
+       "label": "Unit",
+       "map": {
+        "WMAH": "Wall-mount air handler (indoor)",
+        "C": "Condenser (outdoor)"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "115": "115V",
+        "230": "208/230V"
+       }
+      },
+      "gen": {
+       "label": "Generation / revision letter"
+      }
+     },
+     "confidence": "medium",
+     "source": "MrCool product catalogs (mrcool.com mc-cat-2020 and current mc-catalog): spec tables list indoor DIY-12-HP-WMAH-115C25 with outdoor DIY-12-HP-C-115C25, A-12-HP-WMAH-230B with A-12-HP-C-230B, O-12-WMAH-230B with O-ES-12-HP-C-230B",
+     "tests": [
+      {
+       "in": "DIY-12-HP-WMAH-115C25",
+       "fields": {
+        "Series": "DIY",
+        "Capacity": "1 ton (12,000 BTU/h)",
+        "Unit": "Wall-mount air handler (indoor)",
+        "Voltage": "115V",
+        "Generation / revision letter": "C"
+       }
+      },
+      {
+       "in": "A-24-HP-C-230B",
+       "fields": {
+        "Series": "Advantage",
+        "Unit": "Condenser (outdoor)",
+        "Capacity": "2 ton (24,000 BTU/h)"
+       }
+      },
+      {
+       "in": "O-HH-18-HP-C-230B",
+       "fields": {
+        "Series": "Olympus Hyper Heat"
+       }
+      },
+      {
+       "in": "O-12-WMAH-230B",
+       "fields": {
+        "Series": "Olympus",
+        "Unit": "Wall-mount air handler (indoor)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panasonic",
+   "name": "Panasonic",
+   "aliases": [
+    "Panasonic Exterios",
+    "ClimaPure"
+   ],
+   "link": "https://www.building-center.org/panasonic-hvac-age/",
+   "serial": [],
+   "model": [
+    {
+     "id": "panasonic-cs-cu",
+     "label": "Panasonic mini-split (CS- indoor / CU- outdoor)",
+     "type": "Ductless indoor or outdoor unit",
+     "re": "^(?<unit>CS|CU)(?<ports>[2-5])?(?<series>[A-Z]{1,3}?)(?<cap>\\d{1,2})(?<style>SD)?[A-Z0-9]{0,4}U[A-Z]{0,2}$",
+     "decode": {
+      "unit": {
+       "label": "Unit",
+       "map": {
+        "CS": "Indoor unit",
+        "CU": "Outdoor unit"
+       }
+      },
+      "ports": {
+       "label": "Zones (multi-zone outdoor)",
+       "kind": "number"
+      },
+      "series": {
+       "label": "Series",
+       "map": {
+        "E": "Exterios E",
+        "XE": "Exterios XE / ClimaPure XE",
+        "RE": "Pro",
+        "*": "Panasonic series code"
+       }
+      },
+      "cap": {
+       "label": "Nominal size class",
+       "kind": "kbtu"
+      },
+      "style": {
+       "label": "Style",
+       "map": {
+        "SD": "Slim duct"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Panasonic North America product pages (E12RKUA: indoor CS-E12RKUA, outdoor CU-E12RKUA; E12SD3UA slim duct: CS-E12SD3UAW / CU-E12SD3UA)",
+     "notes": "The size number is a class: e.g. size 12 is rated about 11,500 BTU/h. Panasonic plates print the production year-month separately; the serial is not decoded. North American models end in a U-region suffix (UA, UAW, NBU); the rule requires it so coil models like Goodman CSCF1824N6 do not match.",
+     "tests": [
+      {
+       "in": "CS-E12RKUA",
+       "fields": {
+        "Unit": "Indoor unit",
+        "Series": "Exterios E",
+        "Nominal size class": "12,000 BTU/h"
+       }
+      },
+      {
+       "in": "CU-E12SD3UA",
+       "fields": {
+        "Unit": "Outdoor unit",
+        "Style": "Slim duct"
+       }
+      },
+      {
+       "in": "CS-XE9WKUA",
+       "fields": {
+        "Series": "Exterios XE / ClimaPure XE",
+        "Nominal size class": "9,000 BTU/h"
+       }
+      },
+      {
+       "in": "CU-4KE31NBU",
+       "fields": {
+        "Unit": "Outdoor unit",
+        "Zones (multi-zone outdoor)": "4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "toshiba",
+   "name": "Toshiba",
+   "aliases": [
+    "Toshiba Carrier",
+    "Toshiba-Carrier"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "toshiba-ras-indoor",
+     "label": "Toshiba RAS indoor unit (RAS-B…, RAS-M…)",
+     "type": "Ductless indoor unit",
+     "re": "^RAS(?<line>[BM])(?<cap>\\d{2})(?<series>[A-Z]\\d)(?<style>MU|K|F|D)V",
+     "decode": {
+      "line": {
+       "label": "Line",
+       "map": {
+        "B": "Single-split indoor",
+        "M": "Multi-split indoor"
+       }
+      },
+      "cap": {
+       "label": "Capacity class",
+       "map": {
+        "05": "≈1.5 kW (~5,000 BTU/h)",
+        "07": "≈2.0 kW (~7,000 BTU/h)",
+        "10": "≈2.5 kW (~9,000 BTU/h)",
+        "13": "≈3.3-3.5 kW (~12,000 BTU/h)",
+        "16": "≈4.2-4.6 kW (~15,000 BTU/h)",
+        "18": "≈5.0 kW (~18,000 BTU/h)",
+        "22": "≈6.1 kW (~21,000 BTU/h)",
+        "24": "≈6.5-7.0 kW (~24,000 BTU/h)"
+       },
+       "required": true
+      },
+      "series": {
+       "label": "Series code"
+      },
+      "style": {
+       "label": "Indoor style",
+       "map": {
+        "K": "Wall-mount",
+        "F": "Floor console",
+        "MU": "Compact 4-way cassette",
+        "D": "Ducted"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Toshiba (UK) RAS residential specification (updated 30.04.26): matched indoor/outdoor model pairs with rated capacities",
+     "notes": "Toshiba capacity numbers are classes, not thousands of BTU/h; the actual rating varies a little by series.",
+     "tests": [
+      {
+       "in": "RAS-B10S4KVG-E",
+       "fields": {
+        "Line": "Single-split indoor",
+        "Capacity class": "≈2.5 kW (~9,000 BTU/h)",
+        "Indoor style": "Wall-mount"
+       }
+      },
+      {
+       "in": "RAS-B13J2FVG-E",
+       "fields": {
+        "Indoor style": "Floor console"
+       }
+      },
+      {
+       "in": "RAS-M10S4MUVG-E",
+       "fields": {
+        "Line": "Multi-split indoor",
+        "Indoor style": "Compact 4-way cassette"
+       }
+      }
+     ]
+    },
+    {
+     "id": "toshiba-ras-outdoor",
+     "label": "Toshiba RAS single-split outdoor unit",
+     "type": "Ductless outdoor unit",
+     "re": "^RAS(?<cap>\\d{2})(?<series>[A-Z]\\d)AV",
+     "decode": {
+      "cap": {
+       "label": "Capacity class",
+       "map": {
+        "05": "≈1.5 kW (~5,000 BTU/h)",
+        "07": "≈2.0 kW (~7,000 BTU/h)",
+        "10": "≈2.5 kW (~9,000 BTU/h)",
+        "13": "≈3.3-3.5 kW (~12,000 BTU/h)",
+        "16": "≈4.2-4.6 kW (~15,000 BTU/h)",
+        "18": "≈5.0 kW (~18,000 BTU/h)",
+        "22": "≈6.1 kW (~21,000 BTU/h)",
+        "24": "≈6.5-7.0 kW (~24,000 BTU/h)"
+       },
+       "required": true
+      },
+      "series": {
+       "label": "Series code"
+      }
+     },
+     "confidence": "medium",
+     "source": "Toshiba (UK) RAS residential specification (updated 30.04.26): matched indoor/outdoor model pairs with rated capacities",
+     "tests": [
+      {
+       "in": "RAS-18E2AVG-E",
+       "fields": {
+        "Capacity class": "≈5.0 kW (~18,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "toshiba-ras-multi-outdoor",
+     "label": "Toshiba RAS multi-split outdoor unit (RAS-2M…, 3M…, 4M…, 5M…)",
+     "type": "Multi-zone outdoor unit",
+     "re": "^RAS(?<ports>[2-5])M(?<cap>\\d{2})(?<series>[A-Z]\\d)AV",
+     "decode": {
+      "ports": {
+       "label": "Max indoor units",
+       "kind": "number"
+      },
+      "cap": {
+       "label": "Rated cooling",
+       "map": {
+        "10": "3.3 kW (~11,300 BTU/h)",
+        "14": "4.0 kW (~13,600 BTU/h)",
+        "18": "5.2 kW (~17,700 BTU/h)",
+        "26": "7.5 kW (~25,600 BTU/h)",
+        "27": "8.0 kW (~27,300 BTU/h)",
+        "34": "10.0 kW (~34,100 BTU/h)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Toshiba (UK) RAS residential specification (updated 30.04.26): matched indoor/outdoor model pairs with rated capacities",
+     "tests": [
+      {
+       "in": "RAS-3M26G3AVG-E",
+       "fields": {
+        "Max indoor units": "3",
+        "Rated cooling": "7.5 kW (~25,600 BTU/h)"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

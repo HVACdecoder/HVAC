@@ -1,0 +1,1579 @@
+{
+ "match": [
+  {
+   "equipmentId": "mitsubishi-aseries-indoor-check-codes",
+   "prefixes": [
+    "PKA",
+    "PCA",
+    "PLA",
+    "PEAD",
+    "PUZ",
+    "PUY"
+   ],
+   "source": "data.json models; https://docs.mylinkdrive.com/DAMRoot/Original/10005/M_PKA-A~HA6_SERVICE_OCH580_2016-01.pdf"
+  },
+  {
+   "equipmentId": "mitsubishi-mseries-wall-lamp-blink",
+   "prefixes": [
+    "MSZA",
+    "MSZGA",
+    "MSYA",
+    "MSYGA",
+    "MSZFH",
+    "MSZFE",
+    "MSZGE",
+    "MSYGE",
+    "MSZGL",
+    "MSYGL"
+   ],
+   "source": "data.json models; https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-MSY-GL06-24NA_SERVICE_OBH732D.pdf ; https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FH06-18NA_SERVICE_OBH683E_11-21.pdf"
+  },
+  {
+   "equipmentId": "daikin-inverter-pair-wall",
+   "prefixes": [
+    "FTX",
+    "FTXS",
+    "FTK",
+    "FTKS",
+    "CTXS",
+    "RXS",
+    "RKS",
+    "RXB",
+    "RKB",
+    "RXL",
+    "FDXS"
+   ],
+   "source": "data.json models; https://daikinac.com/docs/default-source/lv-series-wall-mount/sm-fd(t)xs09-36lvju-rk(x)s09-36lvju.pdf"
+  },
+  {
+   "equipmentId": "daikin-multi-skyair-indoor",
+   "prefixes": [
+    "RMXS",
+    "2MXS",
+    "3MXS",
+    "4MXS",
+    "5MXS",
+    "MXS",
+    "CTXG",
+    "CTXS",
+    "FTXS",
+    "CDXS",
+    "FDXS",
+    "FVXS",
+    "FFQ",
+    "BPMKS"
+   ],
+   "source": "data.json models; https://daikinac.com/docs/default-source/rmxs-series-8-zone-multi-split/sm-sius181631e---rmxs-service-manual.pdf"
+  },
+  {
+   "equipmentId": "fujitsu-halcyon-wall-lmas",
+   "prefixes": [
+    "ASUH09LMAS",
+    "ASUH12LMAS",
+    "ASUH18LMAS",
+    "ASUH24LMAS",
+    "ASUG09LMAS",
+    "ASUG12LMAS",
+    "AOUH09LMAS",
+    "AOUH12LMAS",
+    "AOUH18LMAS",
+    "AOUH24LMAS",
+    "ASUH09LPAS",
+    "ASUH12LPAS",
+    "AOUH09LPAS",
+    "AOUH12LPAS",
+    "AOUH12LMAH"
+   ],
+   "source": "data.json models; manuals.json Fujitsu LMAS/LPAS/LMAH entries"
+  },
+  {
+   "equipmentId": "lg-single-zone-multi-f",
+   "prefixes": [
+    "LSN",
+    "LSU",
+    "LS09",
+    "LS12",
+    "LS18",
+    "LS24",
+    "LS30",
+    "LS36",
+    "LAN",
+    "LAU",
+    "LA09",
+    "LA12",
+    "LA15",
+    "LA18",
+    "LA24",
+    "LMU"
+   ],
+   "source": "data.json models; https://media.us.lg.com/asset/a856ffc4-ffb5-44a2-aed1-89d1cdaae50a/IM_SZ_WallMounted_ExtendedPiping_3HLV_06_24-pdf.pdf ; https://media.us.lg.com/asset/dc7c54c2-e563-4ac6-97d5-8cbb740c8b13/IM_MultiF-ODU-3HV-1HV-Installation-Manual_10_24-pdf.pdf"
+  },
+  {
+   "equipmentId": "samsung-ductless-e-codes",
+   "prefixes": [
+    "AR0",
+    "AR1",
+    "AR2",
+    "AR3",
+    "AC0",
+    "AJ0",
+    "M22D"
+   ],
+   "source": "data.json models; https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/RAC/Wind+Free+2.0_Quantum+2.0_IDU+and+ODU+Inst+Manuals/Service+Manual/WIND+FREE+2_QUANTUM+2_SERVICE_MANUAL_QMD_CV_12262019.pdf"
+  },
+  {
+   "equipmentId": "gree-allmatch-r32",
+   "prefixes": [
+    "LIVV",
+    "LIV0",
+    "LIV1",
+    "LIV2",
+    "LIV3",
+    "4LIV",
+    "3VIR",
+    "SAP"
+   ],
+   "source": "data.json models (Livo/Vireo/Sapphire); manuals.json Gree service manuals"
+  },
+  {
+   "equipmentId": "midea-legacy-e-f-p",
+   "prefixes": [
+    "40MAQ",
+    "38MAQ"
+   ],
+   "source": "data.json models; https://www.shareddocs.com/hvac/docs/1009/Public/05/38-40MAQ-01SM.pdf"
+  },
+  {
+   "equipmentId": "midea-new-eh-ec-pc",
+   "prefixes": [
+    "38MARB",
+    "40MHHA",
+    "DIY06HPWMAH230D25",
+    "DIY09HPC115D25",
+    "DIY09HPWMAH115D25",
+    "DIY09HPWMAH230D25",
+    "DIY12HPC115D25",
+    "DIY12HPWMAH115D25",
+    "DIY12HPWMAH230D25",
+    "DIY18HPC230D25",
+    "DIY18HPWMAH230D25",
+    "DIY24HPC230D25",
+    "DIY24HPWMAH230D25",
+    "DIY36HPC230D25",
+    "DIY36HPWMAH230D25",
+    "DIYMULTI318HP230D",
+    "DIYMULTI427HP230D",
+    "DIYMULTI536HP230D",
+    "DIYMULTI648HP230D",
+    "DIYMULTI655HP230D",
+    "DIY09HPWMAH230C25",
+    "DIY12HPC115C25",
+    "DIY12HPWMAH115C25",
+    "DIY12HPWMAH230C25",
+    "DIY18HPC230C25",
+    "DIY18HPWMAH230C25",
+    "DIY24HPC230C25",
+    "DIY24HPWMAH230C25",
+    "DIY36HPC230C25",
+    "DIY36HPWMAH230C25",
+    "DIYMULTI218HP230C",
+    "DIYMULTI327HP230C",
+    "DIYMULTI436HP230C",
+    "DIYMULTI548HP230C",
+    "O09HPWMAH230C",
+    "O12HPWMAH230C",
+    "O18HPWMAH230C",
+    "O24HPWMAH230C",
+    "MULTI318HP230C",
+    "MULTI427HP230C",
+    "MULTI536HP230C",
+    "MULTI648HP230C"
+   ],
+   "source": "data.json models; https://doxrepo.mrcool.com/mc-diy-5-sz-sm-en-01.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0C/SG-38MARB-03.pdf ; manuals.json MRCOOL model lists"
+  },
+  {
+   "equipmentId": "panasonic-ductless-hf",
+   "prefixes": [
+    "CSE",
+    "CSXE",
+    "CSHE",
+    "CSRE",
+    "CSZ",
+    "CSXZ",
+    "CUE",
+    "CUXE",
+    "CUHE",
+    "CURE",
+    "CUZ",
+    "CUXZ",
+    "CU2",
+    "CU3",
+    "CU4",
+    "CU5"
+   ],
+   "source": "data.json models (CS/CU-*, XE/XZ/E/HE series, multi)"
+  },
+  {
+   "equipmentId": "x1-senville-aura-ductless",
+   "prefixes": [
+    "SENA"
+   ],
+   "source": "data.json models (Senville AURA series)"
+  },
+  {
+   "equipmentId": "rinnai-sensei-n-series",
+   "prefixes": [
+    "RU199",
+    "RU180",
+    "RU160",
+    "RU130",
+    "RUR199",
+    "RUR160",
+    "RUS65",
+    "RUS75",
+    "CU199",
+    "CU160",
+    "REUN"
+   ],
+   "source": "data.json models; https://media.rinnai.us/salsify_asset/s-6b715523-18d3-43c0-ab28-1ef5090e137c/100000467-N%20Series%20Residential%20Condensing%20Installation%20and%20Operation%20Manual.pdf"
+  },
+  {
+   "equipmentId": "rinnai-vc-rl-series",
+   "prefixes": [
+    "RL75",
+    "RL94",
+    "REUVC2528",
+    "REUVC2837",
+    "REUVC2025",
+    "V75",
+    "V65"
+   ],
+   "source": "data.json models; https://media.rinnai.us/salsify_asset/s-d8dba17e-35c3-45d7-8953-8d3ce916df8d/100000244-VC%20Installation%20and%20Operation%20Manual.pdf"
+  },
+  {
+   "equipmentId": "navien-npe-a2-s2",
+   "prefixes": [
+    "NPE150S2",
+    "NPE180A2",
+    "NPE210A2",
+    "NPE240A2",
+    "NPE180S2",
+    "NPE210S2",
+    "NPE240S2"
+   ],
+   "source": "data.json models; https://www.navieninc.com/downloads/npe-a-s-manuals-installation-manual-en/download"
+  },
+  {
+   "equipmentId": "navien-npe-original",
+   "prefixes": [
+    "NPE180A",
+    "NPE210A",
+    "NPE240A",
+    "NPE150S",
+    "NPE180S",
+    "NPE210S",
+    "NPE240S"
+   ],
+   "source": "data.json models; https://www.navieninc.com/downloads/npe-installation-manual-en/download (longest-prefix rule: NPE...A2/S2 must win over these)"
+  },
+  {
+   "equipmentId": "navien-ncb-h-combi",
+   "prefixes": [
+    "NCB190060H",
+    "NCB190080H",
+    "NCB240110H",
+    "NCB240130H",
+    "NCB250150H"
+   ],
+   "source": "data.json models; https://www.navieninc.com/downloads/ncb-h-installation-and-operation-manual-en/download"
+  },
+  {
+   "equipmentId": "noritz-tankless",
+   "prefixes": [
+    "NR98",
+    "NR83",
+    "NR71",
+    "NRC98",
+    "NRC83",
+    "NRC111",
+    "NRC1111",
+    "NRC661",
+    "NRC711",
+    "NRCP98",
+    "NRCP111",
+    "NRCP982",
+    "NRCP1112",
+    "NRCR111",
+    "NRCR92",
+    "NRCB180",
+    "NRCB199",
+    "EZ111",
+    "EZ98",
+    "EZ71",
+    "CB180",
+    "CB199",
+    "NCC199",
+    "NCC1991",
+    "NC199",
+    "NC1991"
+   ],
+   "source": "data.json models; https://support-embed.noritz.com/file-download/NRC1111-OD-NG/service_manual ; https://support-embed.noritz.com/file-download/GQ-C3261WX-FF-1%20US%20NG%20(EZ111DV)/service_manual"
+  },
+  {
+   "equipmentId": "takagi-th3-condensing",
+   "prefixes": [
+    "TH3DV",
+    "TH3OS",
+    "TH3IN",
+    "TH3J",
+    "TH3S",
+    "TH3M",
+    "TK540X3",
+    "TK340X3",
+    "TK240X3",
+    "TK540",
+    "TK340",
+    "TK240",
+    "TK140"
+   ],
+   "source": "data.json models; https://www.takagi.com/media/61398/2000534342.pdf"
+  },
+  {
+   "equipmentId": "takagi-tk4-kjr2-d2",
+   "prefixes": [
+    "TKJR2",
+    "TK4IN",
+    "TK4OS",
+    "TD2IN",
+    "TD2OS",
+    "TD3U",
+    "TK110",
+    "TK310",
+    "TK510"
+   ],
+   "source": "data.json models; https://www.takagi.com/media/49042/t-kjr2-t-k4-t-d2-troubleshooting-guide-321923.pdf"
+  },
+  {
+   "equipmentId": "rheem-rtgh-95-condensing",
+   "prefixes": [
+    "RTGH95DVLN",
+    "RTGH95DVLP",
+    "RTGH95XLN",
+    "RTGH95XLP"
+   ],
+   "source": "data.json models (RTGH-95DV / RTGH-95X; '-3'/ELN Wi-Fi generation deliberately excluded per data.json note)"
+  },
+  {
+   "equipmentId": "rheem-proterra-hybrid",
+   "prefixes": [
+    "XE40T10H",
+    "XE50T10H",
+    "XE65T10H",
+    "XE80T10H",
+    "PROPH"
+   ],
+   "source": "data.json models (XE65T10H45U0, ProTerra XE series); https://media.rheem.com/blobazrheem/wp-content/uploads/sites/36/2025/04/Use-Care-Manual.pdf"
+  },
+  {
+   "equipmentId": "bosch-therm-250sx-635es",
+   "prefixes": [
+    "250SX",
+    "GWH635",
+    "635ES",
+    "2400E",
+    "GWH2400E"
+   ],
+   "source": "data.json models; https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-therm-gas-tankless/201009031229480_635es_english_11_2007.pdf ; https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-aquastar-models/201109162028550_250sx_english.pdf"
+  },
+  {
+   "equipmentId": "bosch-greentherm-t9800-t9900",
+   "prefixes": [
+    "T9800SE",
+    "T9800SEO",
+    "T9900SE",
+    "T9900ISE",
+    "T9900I"
+   ],
+   "source": "data.json models; https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/gas-tankless-water-heaters/6720816815_greentherm_t9800se_iom_en_06.2023.pdf"
+  },
+  {
+   "equipmentId": "aosmith-atmospheric-honeywell-thermopile",
+   "prefixes": [
+    "GSN",
+    "GTN",
+    "GSL",
+    "GTL"
+   ],
+   "source": "data.json models (Lochinvar GSN/GTN/GSL/GTL)"
+  },
+  {
+   "equipmentId": "aosmith-power-vent-hsi",
+   "prefixes": [
+    "GS650YRVIT"
+   ],
+   "source": "data.json models (State GS6 50 YRVIT)"
+  },
+  {
+   "equipmentId": "bw-icon-atmospheric",
+   "prefixes": [
+    "RG130",
+    "RG140",
+    "RG150",
+    "RG230",
+    "RG240",
+    "RG250"
+   ],
+   "source": "data.json models (RG-series atmospheric with ICON)"
+  },
+  {
+   "equipmentId": "bw-icon-power-vent",
+   "prefixes": [
+    "RG1PV",
+    "RG2PV",
+    "URG1PV",
+    "URG2PV",
+    "RG1PDV",
+    "RG2PDV",
+    "URG1PDV",
+    "URG2PDV",
+    "LG2PV"
+   ],
+   "source": "data.json models; manuals.json Bradford White light-duty power vent parts lists"
+  },
+  {
+   "equipmentId": "bw-aerotherm",
+   "prefixes": [
+    "RE2H50S",
+    "RE2H65T",
+    "RE2H80T",
+    "RE2H50R"
+   ],
+   "source": "data.json models"
+  },
+  {
+   "equipmentId": "wr-37e73a-intellivent",
+   "prefixes": [
+    "37E73A"
+   ],
+   "source": "data.json models (37E73A-903 / -906)"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "rinnai-sensei-n-series",
+    "rinnai-vc-rl-series"
+   ],
+   "prefixes": [
+    "RU199",
+    "RU180",
+    "RU160",
+    "RU130",
+    "RUR199",
+    "RUR160",
+    "RUS65",
+    "RUS75",
+    "CU199",
+    "CU160",
+    "REUN",
+    "RL75",
+    "RL94",
+    "REUVC2528",
+    "REUVC2837",
+    "REUVC2025",
+    "V75",
+    "V65"
+   ],
+   "name": "Diagnostic code history (last 9)",
+   "purpose": "Shows the last nine stored diagnostic codes on the MC-91-2 style controller.",
+   "steps": [
+    "Press On/Off to turn the heater off.",
+    "Press and hold On/Off for about 2 seconds, then (still holding) press the Up arrow.",
+    "The last 9 codes flash one after another on the display - write them down.",
+    "Code FF in the list is the service marker a tech entered after previous maintenance."
+   ],
+   "exit": "Hold On/Off for 2 s and press Up again, then press On/Off to turn the heater back on.",
+   "warnings": [
+    "RX/CX and RE/REP models use different controllers - see Rinnai TB 100000652."
+   ],
+   "source": "https://media.rinnai.us/salsify_asset/s-6b715523-18d3-43c0-ab28-1ef5090e137c/100000467-N%20Series%20Residential%20Condensing%20Installation%20and%20Operation%20Manual.pdf (sec. 4.5, p.59) ; https://media.rinnai.us/salsify_asset/s-30a549e1-7b9f-43cb-9b19-52764756638e/100000652-Troubleshooting%20TWH%20Diagnostic%20Codes%20(3).pdf (p.72) ; https://media.rinnai.us/salsify_asset/s-d8dba17e-35c3-45d7-8953-8d3ce916df8d/100000244-VC%20Installation%20and%20Operation%20Manual.pdf (p.36)"
+  },
+  {
+   "equipmentIds": [
+    "rinnai-sensei-n-series",
+    "rinnai-vc-rl-series"
+   ],
+   "prefixes": [
+    "RU199",
+    "RU180",
+    "RU160",
+    "RU130",
+    "RUR199",
+    "RUR160",
+    "RUS65",
+    "RUS75",
+    "CU199",
+    "CU160",
+    "REUN",
+    "RL75",
+    "RL94",
+    "REUVC2528",
+    "REUVC2837",
+    "REUVC2025",
+    "V75",
+    "V65"
+   ],
+   "name": "Maintenance monitor / performance data",
+   "purpose": "Displays live data such as flow rate, outlet/inlet temperature, combustion hours, fan speed and exhaust temperature.",
+   "steps": [
+    "Press and hold the Down arrow.",
+    "Keep holding Down for about 2 seconds, then also press and hold On/Off.",
+    "Use Up/Down to scroll item numbers: 01 flow (x0.1 GPM), 02 outlet °F, 03 burner hours (x100), 04 burner cycles, 05 fan Hz, 08 inlet °F, 09 fan current, 11 heat-exchanger outlet °F, 21 exhaust °F (items vary by model).",
+    "Read the value shown after each item number."
+   ],
+   "exit": "Repeat the Down + On/Off press to leave; the set temperature reappears.",
+   "warnings": [
+    "VC/RL controllers show only items 01-02; check the tech sheet inside the front cover for the unit's own list."
+   ],
+   "source": "https://media.rinnai.us/salsify_asset/s-6b715523-18d3-43c0-ab28-1ef5090e137c/100000467-N%20Series%20Residential%20Condensing%20Installation%20and%20Operation%20Manual.pdf (sec. 4.4, p.58) ; https://media.rinnai.us/salsify_asset/s-30a549e1-7b9f-43cb-9b19-52764756638e/100000652-Troubleshooting%20TWH%20Diagnostic%20Codes%20(3).pdf (p.73-74) ; https://media.rinnai.us/salsify_asset/s-d8dba17e-35c3-45d7-8953-8d3ce916df8d/100000244-VC%20Installation%20and%20Operation%20Manual.pdf (p.36)"
+  },
+  {
+   "equipmentIds": [
+    "rinnai-sensei-n-series"
+   ],
+   "prefixes": [
+    "RU199",
+    "RU180",
+    "RU160",
+    "RU130",
+    "RUR199",
+    "RUR160",
+    "RUS65",
+    "RUS75",
+    "CU199",
+    "CU160",
+    "REUN"
+   ],
+   "name": "Enter service marker (FF)",
+   "purpose": "Logs code FF into the history so the next tech can see when service was done.",
+   "steps": [
+    "After finishing service, press Up, Down and On/Off at the same time.",
+    "FF shows on the controller and is stored in the code history."
+   ],
+   "exit": "Returns to normal display on its own.",
+   "source": "https://media.rinnai.us/salsify_asset/s-6b715523-18d3-43c0-ab28-1ef5090e137c/100000467-N%20Series%20Residential%20Condensing%20Installation%20and%20Operation%20Manual.pdf (sec. 4.5, code FF)"
+  },
+  {
+   "equipmentIds": [
+    "rinnai-vc-rl-series"
+   ],
+   "prefixes": [
+    "RL75",
+    "RL94",
+    "REUVC2528",
+    "REUVC2837",
+    "REUVC2025",
+    "V75",
+    "V65"
+   ],
+   "name": "Forced low / forced high fire (gas pressure check)",
+   "purpose": "Locks the burner at minimum or maximum firing so manifold gas pressure can be checked against the rating-plate/tech-sheet values.",
+   "steps": [
+    "Turn off gas, water and power; remove the front panel (4 screws).",
+    "Confirm the gas-type switch (Dip SW2 #1: ON = NG, OFF = LP) matches the rating plate.",
+    "Remove the burner test-point screw on the gas control and connect a manometer.",
+    "Restore gas and power; open hot taps for maximum flow (at least about 3 GPM).",
+    "Set Dip SW1 #8 ON, press PC-board switch A for 1 s: forced LOW. Read pressure (A = up, B = down adjust only if out of spec).",
+    "Set SW1 #8 OFF then ON, press switch B for 1 s: forced HIGH. Read pressure.",
+    "Set SW1 #8 OFF, close taps."
+   ],
+   "exit": "Dip SW1 #8 OFF; shut gas/power, remove manometer, refit plug, restore and leak-check.",
+   "warnings": [
+    "Licensed gas technician only.",
+    "Regulator is factory set - adjust only after all other causes are ruled out.",
+    "Keep high water flow or the unit can overheat/shut off.",
+    "Live 120 V with the panel off."
+   ],
+   "source": "https://media.rinnai.us/salsify_asset/s-24e965ce-6c9a-403d-a1c1-992c72272724/U307-0716(01)%20VC%20indoor%20tech%20sheet.pdf (Gas Pressure Setting)"
+  },
+  {
+   "equipmentIds": [
+    "navien-npe-a2-s2"
+   ],
+   "prefixes": [
+    "NPE150S2",
+    "NPE180A2",
+    "NPE210A2",
+    "NPE240A2",
+    "NPE180S2",
+    "NPE210S2",
+    "NPE240S2"
+   ],
+   "name": "Error history",
+   "purpose": "Lists recent errors with details from the front-panel menu.",
+   "steps": [
+    "Press the Menu button.",
+    "Select 3. Error History.",
+    "Use Up/Down to move through the errors; press OK to see details of one."
+   ],
+   "exit": "Press Back to return.",
+   "source": "https://www.navieninc.com/downloads/npe-a-s-manuals-installation-manual-en/download (sec. 7.4.3)"
+  },
+  {
+   "equipmentIds": [
+    "navien-npe-a2-s2"
+   ],
+   "prefixes": [
+    "NPE150S2",
+    "NPE180A2",
+    "NPE210A2",
+    "NPE240A2",
+    "NPE180S2",
+    "NPE210S2",
+    "NPE240S2"
+   ],
+   "name": "Installer menu / service status info",
+   "purpose": "Shows live operating data (Service Status Info) and installer parameters.",
+   "steps": [
+    "Press and hold Menu and Back together for 3 seconds.",
+    "Select 1. Installer Menu.",
+    "Enter the installer password with Up/Down and OK (factory default per manual is 1234 unless changed).",
+    "Select 1. Service Status Info and scroll items with Up/Down."
+   ],
+   "exit": "Press Back repeatedly to return to normal mode.",
+   "warnings": [
+    "Parameter changes are for qualified installers only."
+   ],
+   "source": "https://www.navieninc.com/downloads/npe-a-s-manuals-installation-manual-en/download (sec. 7.5.1)"
+  },
+  {
+   "equipmentIds": [
+    "navien-npe-a2-s2"
+   ],
+   "prefixes": [
+    "NPE150S2",
+    "NPE180A2",
+    "NPE210A2",
+    "NPE240A2",
+    "NPE180S2",
+    "NPE210S2",
+    "NPE240S2"
+   ],
+   "name": "Test mode (component tests)",
+   "purpose": "Runs individual components: fan ramp, water flow adjust valve, dual venturi, pump (A2) / external pump (S2), mixing valve (S2).",
+   "steps": [
+    "Press and hold Menu and Back together for 3 seconds.",
+    "Select 3. Test Mode.",
+    "Use Up/Down to pick a test, OK to run it (fan ramps up/down; valves stroke open-closed and show %; pump cycles 10 s on / 5 s off)."
+   ],
+   "exit": "Press Back to leave the test.",
+   "source": "https://www.navieninc.com/downloads/npe-a-s-manuals-installation-manual-en/download (sec. 7.5.3)"
+  },
+  {
+   "equipmentIds": [
+    "navien-npe-a2-s2"
+   ],
+   "prefixes": [
+    "NPE150S2",
+    "NPE180A2",
+    "NPE210A2",
+    "NPE240A2",
+    "NPE180S2",
+    "NPE210S2",
+    "NPE240S2"
+   ],
+   "name": "Special operation (forced min/max fire)",
+   "purpose": "Holds the burner at 1st/2nd-stage minimum or maximum for gas pressure / combustion checks.",
+   "steps": [
+    "Press and hold Menu and Back together for 3 seconds.",
+    "Select 4. Special Operations.",
+    "Choose 1st MIN, 1st MAX, 2nd MIN or 2nd MAX and press OK (keep enough hot water flowing)."
+   ],
+   "exit": "Select 1. Normal, or press Back.",
+   "warnings": [
+    "Combustion/gas adjustments by a qualified gas technician only."
+   ],
+   "source": "https://www.navieninc.com/downloads/npe-a-s-manuals-installation-manual-en/download (sec. 7.5.4)"
+  },
+  {
+   "equipmentIds": [
+    "navien-npe-original"
+   ],
+   "prefixes": [
+    "NPE180A",
+    "NPE210A",
+    "NPE240A",
+    "NPE150S",
+    "NPE180S",
+    "NPE210S",
+    "NPE240S"
+   ],
+   "name": "Information mode",
+   "purpose": "Shows flow rate (GPM), outlet temperature and inlet temperature.",
+   "steps": [
+    "Press the Information button on the front panel.",
+    "Use + / - to switch between items."
+   ],
+   "exit": "Press Reset.",
+   "source": "https://www.navieninc.com/downloads/npe-user-s-information-manual-en/download (sec. 3.3)"
+  },
+  {
+   "equipmentIds": [
+    "navien-npe-original"
+   ],
+   "prefixes": [
+    "NPE180A",
+    "NPE210A",
+    "NPE240A",
+    "NPE150S",
+    "NPE180S",
+    "NPE210S",
+    "NPE240S"
+   ],
+   "name": "Diagnostic menu - operation mode (forced min/max)",
+   "purpose": "Forces 1-stage minimum or 2-stage maximum firing for gas pressure checks.",
+   "steps": [
+    "Press and hold the Diagnostics button more than 5 seconds until 1.TST shows.",
+    "Press + once to show 2.OPR, then press Information to open it.",
+    "Press + once for MIN.1 (1-stage minimum).",
+    "Press + until MAX.2 shows (MAX.1 on NPE-150S) for maximum."
+   ],
+   "exit": "Press Reset twice to return to normal operation.",
+   "warnings": [
+    "Gas pressure work by a qualified technician only; run enough hot water flow."
+   ],
+   "source": "https://www.navieninc.com/downloads/npe-installation-manual-en/download (sec. 6.1.1)"
+  },
+  {
+   "equipmentIds": [
+    "navien-ncb-h-combi"
+   ],
+   "prefixes": [
+    "NCB190060H",
+    "NCB190080H",
+    "NCB240110H",
+    "NCB240130H",
+    "NCB250150H"
+   ],
+   "name": "Error history",
+   "purpose": "Shows the 10 most recent errors, newest at the top.",
+   "steps": [
+    "Press the Menu button.",
+    "Select 4. Error History."
+   ],
+   "exit": "Press Back.",
+   "source": "https://www.navieninc.com/downloads/ncb-h-installation-and-operation-manual-en/download (sec. 11.5.4)"
+  },
+  {
+   "equipmentIds": [
+    "navien-ncb-h-combi"
+   ],
+   "prefixes": [
+    "NCB190060H",
+    "NCB190080H",
+    "NCB240110H",
+    "NCB240130H",
+    "NCB250150H"
+   ],
+   "name": "Test mode (component tests)",
+   "purpose": "Runs fan, boiler/zone/recirc pumps, zone valves, 3-way valve, flow-control and mixing valves, dual venturi one at a time.",
+   "steps": [
+    "Press and hold Back and Menu together for 3 seconds.",
+    "Select 6. Test Mode.",
+    "Turn the Command dial to pick a test; press the dial to start/stop or toggle it."
+   ],
+   "exit": "Press Back to return.",
+   "source": "https://www.navieninc.com/downloads/ncb-h-installation-and-operation-manual-en/download (sec. 11.6.6)"
+  },
+  {
+   "equipmentIds": [
+    "navien-ncb-h-combi"
+   ],
+   "prefixes": [
+    "NCB190060H",
+    "NCB190080H",
+    "NCB240110H",
+    "NCB240130H",
+    "NCB250150H"
+   ],
+   "name": "Special operations (forced min/max fire)",
+   "purpose": "Holds the burner at 1st/2nd-stage minimum or DHW/space-heat maximum for combustion and gas checks.",
+   "steps": [
+    "Press and hold Back and Menu together for 3 seconds.",
+    "Select 7. Special Operations.",
+    "Turn the dial to 1st MIN, DHW 1st MAX, 2nd MIN, DHW 2nd MAX, SH 1st MAX or SH 2nd MAX and press it."
+   ],
+   "exit": "Select 1. Normal; the boiler also returns to normal by itself after 3 hours with no input.",
+   "warnings": [
+    "Combustion work by a qualified gas technician only."
+   ],
+   "source": "https://www.navieninc.com/downloads/ncb-h-installation-and-operation-manual-en/download (sec. 11.6.7)"
+  },
+  {
+   "equipmentIds": [
+    "noritz-tankless"
+   ],
+   "prefixes": [
+    "NRC98",
+    "NRC83",
+    "NRC1111",
+    "NR981",
+    "NR83"
+   ],
+   "name": "Maintenance monitor + error code history (RC-7651M remote)",
+   "purpose": "Shows live data and the last 8 error codes (items 91-98) on the RC-7651M remote.",
+   "steps": [
+    "Press and hold Up and Down together for more than 2 seconds (works on or off, running or idle).",
+    "Item number shows for 2 s, then its value.",
+    "Press Up/Down once, then pick another item; items 91 (most recent) to 98 are the error history."
+   ],
+   "exit": "Hold Up + Down for 2 s again, or leave it 10 minutes.",
+   "warnings": [
+    "To clear stored codes: with power OFF on the remote, hold Down more than 5 s.",
+    "NCC1991/NC1991 use the RC-9018M menu remote instead (hold Up + Down 5 s)."
+   ],
+   "source": "https://support-embed.noritz.com/file-download/NRC1111-OD-NG/service_manual (Displaying Maintenance Monitors, p.62)"
+  },
+  {
+   "equipmentIds": [
+    "noritz-tankless"
+   ],
+   "prefixes": [
+    "EZ111",
+    "EZ98",
+    "NRCR111",
+    "NRCR92"
+   ],
+   "name": "Maintenance monitor + error code history (EZ series)",
+   "purpose": "Live data and last 8 error codes (items 91-98) via the unit's operation panel or circuit-board buttons.",
+   "steps": [
+    "Newer EZ (operation panel): press Menu, choose Maintenance Monitor, press OK.",
+    "Board-button versions: hold MODE 2 s, use Up/Down to show F.02, press MODE, then Up/Down to pick data numbers.",
+    "Items 91-98 = error history, newest first (3-digit codes may show like 73-1)."
+   ],
+   "exit": "Board: hold MODE 2 s. Panel: press Back.",
+   "source": "https://support-embed.noritz.com/file-download/GQ-C3261WX-FF-1%20US%20NG%20(EZ111DV)/service_manual (Displaying Maintenance Monitor, p.103-109)"
+  },
+  {
+   "equipmentIds": [
+    "takagi-th3-condensing"
+   ],
+   "prefixes": [
+    "TH3DV",
+    "TH3OS",
+    "TH3IN",
+    "TH3J",
+    "TH3S",
+    "TK540X3",
+    "TK340X3",
+    "TK240X3",
+    "TK540",
+    "TK340",
+    "TK240"
+   ],
+   "name": "Diagnostic mode (incl. last 3 error codes)",
+   "purpose": "Reads unit data: hours, cycles, fan rpm, inlet/outlet/heat-exchanger/exhaust temperatures, flame-rod current, flow, and error history (modes 11-13).",
+   "steps": [
+    "On the unit's controller (or the parent unit / remote), press HOT and COLD together for at least 5 seconds.",
+    "Use HOT/COLD to scroll to the mode number (e.g. 11 = latest error, 12 = 2nd, 13 = 3rd; 6 = outlet temp; 8 = flow).",
+    "Press INFO to show that value.",
+    "Linked systems: '0' = whole system, 1-4 = each heater; press INFO to pick the unit first."
+   ],
+   "exit": "Hold HOT + COLD 5 s, press ON/OFF, or wait 30 minutes.",
+   "warnings": [
+    "Mode 14 clears the error history - don't select it unless you mean to."
+   ],
+   "source": "https://www.takagi.com/media/61398/2000534342.pdf (Diagnostic Mode, p.45-47) ; https://www.takagi.com/media/2000585401.pdf (Diagnostic Mode)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-greentherm-t9800-t9900"
+   ],
+   "prefixes": [
+    "T9800SE",
+    "T9800SEO",
+    "T9900SE",
+    "T9900ISE",
+    "T9900I"
+   ],
+   "name": "Information menu - failure history & operation data",
+   "purpose": "Shows the last 10 error codes with date/time, burner cycles/hours and live sensor data (NTCs, fan speed, flow, ionization).",
+   "steps": [
+    "From the set-point screen touch the menu symbol - display shows P4 Information.",
+    "Open P4, then scroll to FH Failure History and open it.",
+    "Use up/down to step through the 10 errors; the info symbol shows date and time of each.",
+    "OD Operation Data in the same menu shows live readings."
+   ],
+   "exit": "Touch the back/home symbol to return to the main menu.",
+   "warnings": [
+    "'...' means no errors stored."
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/gas-tankless-water-heaters/6720816815_greentherm_t9800se_iom_en_06.2023.pdf (sec. 6.5.1) ; https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/gas-tankless-water-heaters/6720813635_greentherm_t9900se160-199_i199_iom_en_06.2024.pdf"
+  },
+  {
+   "equipmentIds": [
+    "bosch-greentherm-t9800-t9900"
+   ],
+   "prefixes": [
+    "T9800SE",
+    "T9800SEO",
+    "T9900SE",
+    "T9900ISE",
+    "T9900I"
+   ],
+   "name": "P1 max power (gas pressure test)",
+   "purpose": "Runs the burner at maximum to read dynamic inlet gas pressure.",
+   "steps": [
+    "Connect a manometer to the inlet gas test port.",
+    "Turn the heater on and open hot taps for at least about 6 GPM.",
+    "Enter the AU Technical Settings menu (password 1886 per manual) and select P1 Max. Power.",
+    "With all other gas appliances at full fire, record the lowest operating pressure."
+   ],
+   "exit": "Leave the menu (unit returns to P2/normal) and close taps.",
+   "warnings": [
+    "Licensed professional only.",
+    "If the unit drops back to P2, open more hot taps."
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/gas-tankless-water-heaters/6720816815_greentherm_t9800se_iom_en_06.2023.pdf (sec. 4 gas pressure test & 6.6)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-therm-250sx-635es"
+   ],
+   "prefixes": [
+    "GWH635",
+    "635ES"
+   ],
+   "name": "Control board diagnostic mode (last 10 errors)",
+   "purpose": "Shows inlet/outlet temp, flow, fan speed, burner power and the last 10 fault codes (1F-10F).",
+   "steps": [
+    "Turn the unit's on/off switch OFF.",
+    "Hold the Program button while switching it ON; release when 188 shows (display then reads P2).",
+    "Press Up until P4 shows - diagnostic mode.",
+    "Press Program: display shows E. Use Up/Down to pick an item (1d inlet temp, 2d outlet, 3d flow x0.1 GPM, 5d fan Hz, 6d burner %, 1F-10F error history).",
+    "Press Program to show its value, again to go back to the list."
+   ],
+   "exit": "Scroll to E, press Program (shows P4), then switch the unit off and on.",
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-therm-gas-tankless/201009031229480_635es_english_11_2007.pdf (sec. 5.5, p.32)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-therm-250sx-635es"
+   ],
+   "prefixes": [
+    "250SX",
+    "GWH635",
+    "635ES"
+   ],
+   "name": "P1 maximum power (gas pressure check)",
+   "purpose": "Forces full burner output to read operating gas pressure.",
+   "steps": [
+    "Connect a manometer to the gas test port.",
+    "Switch OFF, hold Program while switching ON; release at 188 (shows P2).",
+    "Press + (Up) until P1 shows.",
+    "Open hot water to at least 6 GPM so the burner lights and record the pressure."
+   ],
+   "exit": "Switch the unit off and back on.",
+   "warnings": [
+    "Gas work by a qualified technician only."
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-aquastar-models/201109162028550_250sx_english.pdf (gas pressure section) ; https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-therm-gas-tankless/201009031229480_635es_english_11_2007.pdf"
+  },
+  {
+   "equipmentIds": [
+    "rheem-proterra-hybrid"
+   ],
+   "prefixes": [
+    "XE40T10H",
+    "XE50T10H",
+    "XE65T10H",
+    "XE80T10H",
+    "PROPH"
+   ],
+   "name": "Current alarms & alarm history",
+   "purpose": "Reads active alarms and the stored alarm history from the settings menu.",
+   "steps": [
+    "Press NEXT repeatedly to step through the settings menu.",
+    "At CURRENT ALARMS use Up/Down to scroll the active codes (Clear Alarm button clears them).",
+    "Press NEXT to ALARM HISTORY and use Up/Down to scroll past alarms."
+   ],
+   "exit": "Keep pressing NEXT past the menu or wait for the display to time out.",
+   "warnings": [
+    "CLEAR HISTORY (next item) erases the history."
+   ],
+   "source": "https://media.rheem.com/blobazrheem/wp-content/uploads/sites/36/2025/04/Use-Care-Manual.pdf (Setting Menu p.25; Troubleshooting Alarm Codes p.32)"
+  },
+  {
+   "equipmentIds": [
+    "aosmith-hybrid-heat-pump"
+   ],
+   "prefixes": [],
+   "name": "Power-up system self-diagnostic",
+   "purpose": "Each time power is applied the control checks the heat pump for about 8 minutes before running.",
+   "steps": [
+    "Restore power to the heater.",
+    "The UIM shows -, --, --- repeating while the check runs (about 8 minutes).",
+    "Afterwards the fan should start; any fault found is shown as a code on the UIM."
+   ],
+   "exit": "Ends automatically.",
+   "warnings": [
+    "Fan will not start if inlet water <59°F or ambient outside 45-120°F."
+   ],
+   "source": "https://www.aosmithatlowes.com/media/1017/100277324.pdf (start-up notice & Diagnostic Codes)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-mseries-wall-lamp-blink"
+   ],
+   "prefixes": [
+    "MSZGL",
+    "MSYGL",
+    "MSZFH"
+   ],
+   "name": "Test run (emergency operation switch)",
+   "purpose": "Runs the unit for a 30-minute service test run (fan high, no temperature control), then emergency mode.",
+   "steps": [
+    "Press the EMERGENCY OPERATION switch on the right side of the indoor unit once (cool) - MSZ: press twice for heat.",
+    "The OPERATION INDICATOR lights; the first 30 minutes is the test run."
+   ],
+   "exit": "Press the switch again until the lamp goes out, or send any command from the remote.",
+   "warnings": [
+    "Do not use the switch during normal operation.",
+    "Protection functions stay active."
+   ],
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-MSY-GL06-24NA_SERVICE_OBH732D.pdf (8-10) ; https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FH06-18NA_SERVICE_OBH683E_11-21.pdf (8-13)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-mseries-wall-lamp-blink"
+   ],
+   "prefixes": [
+    "MSZGL",
+    "MSYGL",
+    "MSZFH"
+   ],
+   "name": "Failure mode recall (stored fault)",
+   "purpose": "Makes the indoor unit blink/beep the last stored fault even after the live code has cleared.",
+   "steps": [
+    "Power on. On the wireless remote hold OPERATION SELECT and TEMP down (TOO COOL) together, press RESET, release RESET, keep holding the other two 3 s until all LCD segments show, then release.",
+    "Aim at the unit and press OFF/ON.",
+    "Lamp blinks every 0.5 s with beeps = stored fault. If the lamp stays on 3 s first (no beep) it is an outdoor fault.",
+    "Count at least 2 cycles of blinks and look the count up in the service manual table."
+   ],
+   "exit": "Turn power off and on, and press RESET on the remote (must be done or the unit won't run normally).",
+   "warnings": [
+    "To erase the memory after repair: recall again, press the emergency operation switch, then release recall."
+   ],
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-MSY-GL06-24NA_SERVICE_OBH732D.pdf (9-2) ; https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FH06-18NA_SERVICE_OBH683E_11-21.pdf (9-2)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-aseries-indoor-check-codes"
+   ],
+   "prefixes": [
+    "PKA",
+    "PCA",
+    "PLA",
+    "PEAD"
+   ],
+   "name": "Self-check (IR wireless remote)",
+   "purpose": "Makes the indoor unit beep/blink the stored check code for a chosen refrigerant address.",
+   "steps": [
+    "Press CHECK twice: CHECK lights and refrigerant address 00 blinks.",
+    "Use TEMP buttons to choose the refrigerant address (set by outdoor SW1).",
+    "Aim at the unit and press HOUR - the unit beeps and the lamp blinks the code within ~3 s.",
+    "Count blinks: pattern A = indoor fault, pattern B (3 s on first) = outdoor fault; look up in the table."
+   ],
+   "exit": "Aim at the unit and press ON/OFF.",
+   "warnings": [
+    "Only 2 beeps and no lamp = no error stored; 3 quick beeps = wrong refrigerant address."
+   ],
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/M_PKA-A~HA6_SERVICE_OCH580_2016-01.pdf (9-2, p.16-17)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-aseries-indoor-check-codes"
+   ],
+   "prefixes": [
+    "PKA",
+    "PCA",
+    "PLA",
+    "PEAD"
+   ],
+   "name": "Error history / self check (wired remote)",
+   "purpose": "Shows the error history of each unit on the wired (PAR-40/Smart ME-type) remote.",
+   "steps": [
+    "Press MENU and open the Service menu.",
+    "Choose Self check (error history per unit) or Check > Error history (view and delete history; Request code for live data)."
+   ],
+   "exit": "Press RETURN back to the main screen.",
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/M_PKA-A~HA6_SERVICE_OCH580_2016-01.pdf (wired remote function list, p.8)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-aseries-indoor-check-codes"
+   ],
+   "prefixes": [
+    "PKA",
+    "PCA",
+    "PLA",
+    "PEAD",
+    "PUZ",
+    "PUY"
+   ],
+   "name": "Test run (wired remote)",
+   "purpose": "Runs a 2-hour cooling or heating test run with pipe temperature shown.",
+   "steps": [
+    "Power on and wait until PLEASE WAIT clears (about 2 min).",
+    "MENU > Service menu > Test run > Test run, press SELECT.",
+    "F1 switches Cool/Heat; check air temperature. SELECT opens vane check (F1/F2), RETURN goes back.",
+    "Confirm the outdoor fan runs (speed varies with conditions)."
+   ],
+   "exit": "Press ON/OFF (stops automatically after 2 hours).",
+   "warnings": [
+    "Megger power terminals first: at least 1 MΩ; never megger the control (low-voltage) terminals."
+   ],
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_PLA-A~EA7_INSTALL_BH79D659K03.pdf (7.2.1)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-inverter-pair-wall",
+    "daikin-multi-skyair-indoor"
+   ],
+   "prefixes": [
+    "FTX",
+    "FTXS",
+    "FTK",
+    "FTKS",
+    "CTXS",
+    "FDXS",
+    "RXS",
+    "RKS"
+   ],
+   "name": "Service check (wireless remote, ARC452-type)",
+   "purpose": "Finds the active error code by stepping the remote through codes until the unit gives a long beep.",
+   "steps": [
+    "Method 1: hold TIMER CANCEL 5 s - 00 shows in the temperature display.",
+    "Press TIMER CANCEL repeatedly; codes step 00, U4, L5, E6, H6, H0, A6, E7, U0, F3, A5, F6, C7, A3... A long beep = that's the code.",
+    "Method 2 (if not found): press TEMP up, TEMP down and MODE together; left digit blinks - change with TEMP until two beeps, press MODE, change right digit until a long beep."
+   ],
+   "exit": "Hold TIMER CANCEL 5 s (method 1) or press MODE (method 2); auto-exits after 60 s idle.",
+   "warnings": [
+    "Short beep / two beeps = not the code. Remote models other than ARC452 may differ."
+   ],
+   "source": "https://daikinac.com/docs/default-source/lv-series-wall-mount/sm-fd(t)xs09-36lvju-rk(x)s09-36lvju.pdf (Service Check Function, p.91-93)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-inverter-pair-wall"
+   ],
+   "prefixes": [
+    "FTX",
+    "FTXS",
+    "FTK",
+    "FTKS",
+    "CTXS",
+    "FDXS",
+    "RXS",
+    "RKS"
+   ],
+   "name": "Forced cooling",
+   "purpose": "Runs the system in cooling at a fixed compressor frequency for 15 minutes for checks/pump-down.",
+   "steps": [
+    "With the unit off, make sure the outdoor unit is not running, not in fault and not in 3-minute delay.",
+    "Hold the indoor unit ON/OFF button (SW1) for 5-9 seconds (or press SW1 on the outdoor board)."
+   ],
+   "exit": "Stops after 15 minutes, or press SW1 again or ON/OFF on the remote.",
+   "warnings": [
+    "Hold the indoor button 5-9 s; holding 10 s or more stops forced cooling instead."
+   ],
+   "source": "https://daikinac.com/docs/default-source/lv-series-wall-mount/sm-fd(t)xs09-36lvju-rk(x)s09-36lvju.pdf (Forced Cooling Operation, p.384-385)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-inverter-pair-wall"
+   ],
+   "prefixes": [
+    "FTX",
+    "FTXS",
+    "FTK",
+    "FTKS",
+    "CTXS",
+    "FDXS"
+   ],
+   "name": "Trial operation (wireless remote)",
+   "purpose": "Runs cooling or heating for ~30 min regardless of room temperature limits.",
+   "steps": [
+    "Press ON/OFF to start the unit.",
+    "Press TEMP up, TEMP down and MODE together.",
+    "Press MODE twice - T shows (trial).",
+    "Press MODE to choose cool or heat."
+   ],
+   "exit": "Ends after about 30 minutes or press ON/OFF.",
+   "source": "https://daikinac.com/docs/default-source/lv-series-wall-mount/sm-fd(t)xs09-36lvju-rk(x)s09-36lvju.pdf (Trial Operation, p.386)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-multi-skyair-indoor"
+   ],
+   "prefixes": [
+    "RMXS"
+   ],
+   "name": "Check operation (outdoor TEST button)",
+   "purpose": "Mandatory start-up check: verifies wiring and that stop valves are open (unit shows U3 until done).",
+   "steps": [
+    "Close panels; power on outdoor and indoor (outdoor 6 h before start).",
+    "Hold TEST (BS4) on the outdoor PCB for 5 seconds; H2P blinks during the test (up to ~15-30 min).",
+    "Result: H3P on = normal; H2P + H3P on = abnormal - read the error on the indoor remote (E3/E4 etc.)."
+   ],
+   "exit": "Ends automatically.",
+   "warnings": [
+    "Mount front panels during the check to avoid false results."
+   ],
+   "source": "https://daikinac.com/docs/default-source/rmxs-series-8-zone-multi-split/sm-sius181631e---rmxs-service-manual.pdf (1.1.3 Check Operation)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-multi-skyair-indoor"
+   ],
+   "prefixes": [
+    "RMXS",
+    "FFQ"
+   ],
+   "name": "Test operation (BRC1E73 wired remote)",
+   "purpose": "Runs a test operation from the wired remote service menu.",
+   "steps": [
+    "Set COOL or HEAT on the remote.",
+    "Hold Cancel 4 s or more (backlight on) - Service Settings menu opens.",
+    "Choose Test Operation, press Menu/OK; 'Test Operation' shows at the bottom.",
+    "Press On/Off within 10 s; watch the indoor unit at least 10 minutes."
+   ],
+   "exit": "Press On/Off to stop.",
+   "source": "https://daikinac.com/docs/default-source/rmxs-series-8-zone-multi-split/sm-sius181631e---rmxs-service-manual.pdf (Test Operation, BRC1E73)"
+  },
+  {
+   "equipmentIds": [
+    "lg-single-zone-multi-f"
+   ],
+   "prefixes": [
+    "LSN",
+    "LSU",
+    "LS09",
+    "LS12",
+    "LS18",
+    "LS24",
+    "LS30",
+    "LS36",
+    "LAN",
+    "LAU",
+    "LA09",
+    "LA12",
+    "LA15",
+    "LA18",
+    "LA24"
+   ],
+   "name": "Test run (indoor ON/OFF button)",
+   "purpose": "Starts the system from the indoor unit to verify operation after installation.",
+   "steps": [
+    "Confirm drain, piping and wiring are complete and both service valves are fully open.",
+    "Power the outdoor unit, then press and hold the indoor unit ON/OFF button for 3-5 seconds.",
+    "Run 15-20 min in cooling/heating and check suction pressure and supply/return split."
+   ],
+   "exit": "Turn off with the remote or the ON/OFF button.",
+   "source": "https://media.us.lg.com/asset/a856ffc4-ffb5-44a2-aed1-89d1cdaae50a/IM_SZ_WallMounted_ExtendedPiping_3HLV_06_24-pdf.pdf (Test Run, p.66)"
+  },
+  {
+   "equipmentIds": [
+    "lg-single-zone-multi-f"
+   ],
+   "prefixes": [
+    "LMU"
+   ],
+   "name": "Forced cooling / wiring error check (outdoor DIP switch)",
+   "purpose": "Outdoor DIP switch modes: forced cooling, or automatic indoor-outdoor wiring check on Multi F / Multi F MAX.",
+   "steps": [
+    "Turn the breaker OFF.",
+    "Set DIP 1 ON (others off) for Forced Cooling, or DIP 2 ON (others off) for Wiring Error Check.",
+    "Turn power back on to apply the setting."
+   ],
+   "exit": "Power off, return all DIP switches OFF (normal), power on.",
+   "warnings": [
+    "DIP switches must be set with power off - shock hazard.",
+    "Settings apply only after a power cycle."
+   ],
+   "source": "https://media.us.lg.com/asset/dc7c54c2-e563-4ac6-97d5-8cbb740c8b13/IM_MultiF-ODU-3HV-1HV-Installation-Manual_10_24-pdf.pdf (Outdoor Unit DIP Switch Settings, p.85)"
+  },
+  {
+   "equipmentIds": [
+    "samsung-ductless-e-codes"
+   ],
+   "prefixes": [
+    "AR07TSF",
+    "AR09TSF",
+    "AR12TSF",
+    "AR15TSF",
+    "AR18TSF",
+    "AR24TSF"
+   ],
+   "name": "Error history (wireless remote)",
+   "purpose": "Shows up to the last 3 error codes on the indoor display.",
+   "steps": [
+    "Turn the indoor unit and remote off.",
+    "Point the remote at the unit and press Mode, Set and < together.",
+    "Codes show on the indoor display newest first (00 = no history)."
+   ],
+   "exit": "Press the power button once.",
+   "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Service+Bulletins/RAC+CAC+FJM/SB2021-0002_Error+History+Retrieval_08112021.pdf (SB2021-0002; AR**TSF**WKNCV)"
+  },
+  {
+   "equipmentIds": [
+    "samsung-ductless-e-codes"
+   ],
+   "prefixes": [
+    "AR07TSF",
+    "AR09TSF",
+    "AR12TSF",
+    "AR15TSF",
+    "AR18TSF",
+    "AR24TSF"
+   ],
+   "name": "Smart Install (self-check trial run)",
+   "purpose": "Automatic installation check that runs the system and flags piping/valve/refrigerant problems.",
+   "steps": [
+    "With the unit in standby, press SET, Mode and Power together on the supplied remote for 4 seconds.",
+    "The remote is locked out while the check runs; watch for a Smart Install error on completion."
+   ],
+   "exit": "Ends automatically when the check completes.",
+   "warnings": [
+    "Works only with the supplied wireless remote."
+   ],
+   "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/RAC/Wind+Free+2.0_Quantum+2.0_IDU+and+ODU+Inst+Manuals/Service+Manual/WIND+FREE+2_QUANTUM+2_SERVICE_MANUAL_QMD_CV_12262019.pdf (9-2-17 Smart Install)"
+  },
+  {
+   "equipmentIds": [
+    "gree-allmatch-r32"
+   ],
+   "prefixes": [
+    "4LIV"
+   ],
+   "name": "Refrigerant recovery (pump-down, Fo)",
+   "purpose": "Runs forced cooling so refrigerant can be pumped into the outdoor unit.",
+   "steps": [
+    "Within 5 minutes after power-up (on or off), press LIGHT on the remote 3 times within 3 s - Fo shows.",
+    "Close the liquid valve; after about 5 min check the service port, and if no refrigerant comes out close the gas valve and turn the unit off."
+   ],
+   "exit": "Any remote signal, or automatically after 25 minutes.",
+   "warnings": [
+    "Pump-down by a qualified technician; do not run the compressor with the gas valve closed longer than needed."
+   ],
+   "source": "https://www.greecomfort.com/assets/our-products/livo-gen4/documents/livo-gen4-service-manual-9mbh-24mbh-a.pdf (Refrigerant recovery function)"
+  },
+  {
+   "equipmentIds": [
+    "gree-allmatch-r32"
+   ],
+   "prefixes": [
+    "4LIV"
+   ],
+   "name": "Forced (compulsory) defrost",
+   "purpose": "Starts a defrost cycle on demand in heating.",
+   "steps": [
+    "With the unit ON in HEAT, set the temperature to 60.8°F (16°C).",
+    "Within 5 s press TEMP + - + - + - on the remote.",
+    "Heating indicator cycles on 10 s / off 0.5 s while in forced defrost."
+   ],
+   "exit": "Ends on its own when defrost finishes; unit returns to heating.",
+   "source": "https://www.greecomfort.com/assets/our-products/livo-gen4/documents/livo-gen4-service-manual-9mbh-24mbh-a.pdf (Compulsory defrosting function)"
+  },
+  {
+   "equipmentIds": [
+    "midea-new-eh-ec-pc"
+   ],
+   "prefixes": [
+    "DIY06HPWMAH230D25",
+    "DIY09HPWMAH230D25",
+    "DIY12HPWMAH230D25",
+    "DIY09HPWMAH115D25",
+    "DIY12HPWMAH115D25",
+    "DIY18HPWMAH230D25",
+    "DIY24HPWMAH230D25",
+    "DIY36HPWMAH230D25"
+   ],
+   "name": "Point check / engineer mode (wireless remote)",
+   "purpose": "Queries the current error code and live temperatures/settings from the indoor unit.",
+   "steps": [
+    "With the unit on or in standby (remote not locked), press ON/OFF + Fan speed together for 7 seconds.",
+    "Remote shows code 0 - press OK to send 'error code' query (Na = no fault).",
+    "Use Up/Down to pick codes 1-30 (1 = T1 room temp, 2 = T2 coil, 3 = T3 outdoor coil...) and press OK to query each."
+   ],
+   "exit": "Press ON/OFF + Fan speed for 2 s, or leave it 60 s.",
+   "warnings": [
+    "Some codes change settings (Ch prompts) - only query unless you mean to change a setting."
+   ],
+   "source": "https://doxrepo.mrcool.com/mc-diy-5-sz-sm-en-01.pdf (Outdoor Unit Point Check Function, p.38-43)"
+  },
+  {
+   "equipmentIds": [
+    "midea-new-eh-ec-pc"
+   ],
+   "prefixes": [
+    "DIY06HPWMAH230D25",
+    "DIY09HPWMAH230D25",
+    "DIY12HPWMAH230D25",
+    "DIY09HPWMAH115D25",
+    "DIY12HPWMAH115D25",
+    "DIY18HPWMAH230D25",
+    "DIY24HPWMAH230D25",
+    "DIY36HPWMAH230D25",
+    "38MARB"
+   ],
+   "name": "Forced cooling / forced auto (MANUAL CONTROL button)",
+   "purpose": "Runs cooling at rated speed for 30 min (then auto at 76°F) - used for test runs in cold weather.",
+   "steps": [
+    "Lift the front panel; find the MANUAL CONTROL (AUTO/COOL, 'TOUCH' on 38MARB) button on the right side.",
+    "Press once = forced AUTO; press again (within 5 s) = forced COOL (display may show FC)."
+   ],
+   "exit": "Press the button a third time, or send on/off/timer/sleep from the remote.",
+   "source": "https://doxrepo.mrcool.com/mc-diy-5-sz-im-um-en-01.pdf (2.5 Manual Operation, 7.2 Test Run) ; https://doxrepo.mrcool.com/mc-diy-5-sz-sm-en-01.pdf (Forced Operation Function) ; https://www.shareddocs.com/hvac/docs/1009/Public/0C/SG-38MARB-03.pdf"
+  },
+  {
+   "equipmentIds": [
+    "midea-new-eh-ec-pc"
+   ],
+   "prefixes": [
+    "DIY06HPWMAH230D25",
+    "DIY09HPWMAH230D25",
+    "DIY12HPWMAH230D25",
+    "DIY09HPWMAH115D25",
+    "DIY12HPWMAH115D25",
+    "DIY18HPWMAH230D25",
+    "DIY24HPWMAH230D25",
+    "DIY36HPWMAH230D25"
+   ],
+   "name": "Forced defrost",
+   "purpose": "Starts defrost on demand.",
+   "steps": [
+    "Put the unit in forced cooling (see above).",
+    "Hold the AUTO/COOL button 5 s - indoor fan stops, defrost lamp lights."
+   ],
+   "exit": "Ends when defrost finishes, by remote off, or hold AUTO/COOL 5 s again.",
+   "source": "https://doxrepo.mrcool.com/mc-diy-5-sz-sm-en-01.pdf (Forced defrosting mode)"
+  },
+  {
+   "equipmentIds": [
+    "midea-legacy-e-f-p"
+   ],
+   "prefixes": [
+    "40MAQ",
+    "38MAQ"
+   ],
+   "name": "Forced cooling / forced auto (manual button)",
+   "purpose": "Runs cooling at a fixed frequency for 30 minutes (then auto at 75°F) without the remote.",
+   "steps": [
+    "With the unit off, press the manual button under the front panel once = forced AUTO.",
+    "Press it again within 5 s = forced COOL."
+   ],
+   "exit": "Press the manual button again (turns unit off).",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/38-40MAQ-01SM.pdf (Forced Operation Function)"
+  },
+  {
+   "equipmentIds": [
+    "panasonic-ductless-hf"
+   ],
+   "prefixes": [
+    "CSE",
+    "CSXE",
+    "CSHE",
+    "CSRE",
+    "CSZ",
+    "CSXZ"
+   ],
+   "name": "Self-diagnosis (remote CHECK button)",
+   "purpose": "Steps the remote through codes until the unit beeps on the stored H/F code.",
+   "steps": [
+    "Aim the remote at the unit and hold CHECK about 5 s with a pin - display shows '- -'.",
+    "Press TIMER up or down repeatedly; each press sends the next code.",
+    "A beep from the unit means the displayed code is the stored error - note it."
+   ],
+   "exit": "The source page does not give an exit step.",
+   "warnings": [
+    "Panasonic page covers inverter models generally; remote layouts vary."
+   ],
+   "source": "https://www.panasonic.com/au/hvac/learn-more/panasonic-air-conditioner-error-codes-using-the-self-diagnosis-function.html"
+  }
+ ],
+ "none": [
+  {
+   "equipmentIds": [
+    "aosmith-atmospheric-honeywell-thermopile"
+   ],
+   "prefixes": [
+    "GSN",
+    "GTN",
+    "GSL",
+    "GTL"
+   ],
+   "note": "No service/test menu. The Honeywell/Resideo thermopile gas control reports faults only through the status-light flash code (count flashes before the 3 s pause).",
+   "source": "https://assets.lochinvar.com/damroot/Original/10014/043896100324809%20Service%20Handbook%202020.pdf (Lighting the Pilot / Diagnostic Flash Codes)"
+  },
+  {
+   "equipmentIds": [
+    "aosmith-power-vent-hsi"
+   ],
+   "prefixes": [
+    "GS650YRVIT"
+   ],
+   "note": "No test mode. Read the gas control status-light flash code; reset a soft lockout by sliding ON/OFF to OFF for 10 s then ON.",
+   "source": "https://www.aosmithatlowes.com/media/1373/100341461.pdf (status light / lockout reset)"
+  },
+  {
+   "equipmentIds": [
+    "aosmith-atmospheric-uln-hsi-ldo"
+   ],
+   "prefixes": [],
+   "note": "No test mode. Read the gas control status light; if it shows no flash, read the separate LDO module status light.",
+   "source": "https://www.aosmithatlowes.com/media/1809/100366637.pdf (Status Light Code tables)"
+  },
+  {
+   "equipmentIds": [
+    "bw-icon-atmospheric"
+   ],
+   "prefixes": [
+    "RG130",
+    "RG140",
+    "RG150",
+    "RG230",
+    "RG240",
+    "RG250"
+   ],
+   "note": "No test mode on the ICON valve; diagnostics are the status LED flash codes (count, then 3 s pause).",
+   "source": "https://bradfordwhitecorp.s3.amazonaws.com/wp-content/uploads/canada_residential_gas_natural_atmospheric_vent_high_input_naeca_compliant_qsguide_icon_atmospheric_vent_water_heaters_m_series_rg_series.pdf"
+  },
+  {
+   "equipmentIds": [
+    "bw-icon-power-vent"
+   ],
+   "prefixes": [
+    "RG1PV",
+    "RG2PV",
+    "URG1PV",
+    "URG2PV",
+    "RG1PDV",
+    "RG2PDV",
+    "URG1PDV",
+    "URG2PDV",
+    "LG2PV"
+   ],
+   "note": "No test mode on the ICON valve; read the status LED flash code (e.g. 1 flash/4 s = standby, bright/dim = heating).",
+   "source": "https://bradfordwhitecorp.s3.amazonaws.com/wp-content/uploads/55598.pdf"
+  },
+  {
+   "equipmentIds": [
+    "bw-icon-damper"
+   ],
+   "prefixes": [],
+   "note": "No test mode on the ICON valve; read the status LED flash code.",
+   "source": "https://bradfordwhitecorp.s3.amazonaws.com/wp-content/uploads/55599.pdf"
+  }
+ ]
+}

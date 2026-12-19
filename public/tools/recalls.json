@@ -1,0 +1,7090 @@
+{
+ "generated": "2026-12-19",
+ "source": "US CPSC recall notices (cpsc.gov / saferproducts.gov recall API). Hazard/remedy text paraphrased.",
+ "schemaNotes": {
+  "models": "prefixes match the start of the cleaned model (uppercase, letters/digits only); \"?\" matches any one character. exact must equal the cleaned model.",
+  "serial.ranges": "from/to compared with the cleaned serial. If from/to are shorter than the serial, only the first N characters are compared (prefix range). \"?\" in from/to matches any character. Optional key = character positions to read first (e.g. [2,3,0,1] reads a week-year code year-first). Optional models = only applies to those model prefixes (longest match wins).",
+  "serial.dates": "manufacture date range YYYY-MM from the notice (some converted from week codes, see notes).",
+  "serial.incomplete": "some ranges in the notice could not be read; a serial outside the listed ranges gives \"possible\" instead of no match.",
+  "allModels": "notice covers all models of the listed brands; needs a brand match, and when the notice gives serial or date limits the unit must be shown to fall inside them.",
+  "requireBrand": "model prefixes are too generic; only checked when the brand id matches.",
+  "conditional": "notice has a condition the app cannot check (fuel conversion, altitude, sticker, installed part); best certainty is \"possible\".",
+  "conditionalModels": "matches through these prefixes are capped at \"possible\" (e.g. the air handler that may hold a recalled heater)."
+ },
+ "recalls": [
+  {
+   "id": "cpsc-99-061",
+   "title": "Rheem electric furnaces and air handlers: heating elements can shed molten metal",
+   "date": "1999-02-16",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/1999/CPSC-Rheem-Manufacturing-Announce-Recall-to-Repair-Electric-Furnaces-and-Air-Handlers",
+   "brands": [
+    "rheem"
+   ],
+   "brandNames": [
+    "Rheem"
+   ],
+   "product": "electric furnaces / air handlers",
+   "hazard": "Heating elements can break apart and blow molten particles through the ducts, a fire risk.",
+   "remedy": "Free repair: new blower assembly with an improved heating element.",
+   "models": {
+    "prefixes": [
+     "RBEA",
+     "RBHA",
+     "UBEA",
+     "UBHA",
+     "WBEA",
+     "WBEMA",
+     "WBHA",
+     "WBHMA"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "1992-08",
+     "to": "1995-11"
+    }
+   },
+   "notes": "Only downflow and horizontal installations. Date code = the 4 digits after the letter M in the serial, week+year, 3592 through 4595 (week 35 of 1992 to week 45 of 1995). The month range here is converted from those week codes.",
+   "conditional": true,
+   "units": "About 135,000"
+  },
+  {
+   "id": "cpsc-99-158",
+   "title": "Trane / American Standard accessory electric heaters can cycle continuously",
+   "date": "1999-08-18",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/1999/CPSC-The-Trane-Company-and-American-Standard-Inc-Announce-Recall-of-Home-Heating-and-Air-Conditioning-Components",
+   "brands": [
+    "trane"
+   ],
+   "brandNames": [
+    "Trane",
+    "American Standard"
+   ],
+   "product": "accessory electric heaters in air handlers",
+   "hazard": "Mis-routed wiring can make the heat strip cycle on and off continuously and overheat nearby combustibles.",
+   "remedy": "Free inspection and repair through a Trane / American Standard dealer.",
+   "models": {
+    "prefixes": [
+     "BAYHTR1419A",
+     "BAYHTR1419B",
+     "TVF036A140A",
+     "TWE030C140A",
+     "TWE030C140B",
+     "TWE030C140F",
+     "TWE030C14FB",
+     "TWE030P130A",
+     "TWE030P130B",
+     "TWE030P13FA",
+     "TWE030P13FB",
+     "TWE031E13FA",
+     "TWE031E13FB",
+     "TWE036C140A",
+     "TWE036C140B",
+     "TWE036C140F",
+     "TWE036C14FB",
+     "TWE036P130A",
+     "TWE036P130B",
+     "TWE037E13FA",
+     "TWE037E13FB",
+     "TWE040E13FA",
+     "TWE040E13FB",
+     "TWE042C140B",
+     "TWE042C140C",
+     "TWE042C14FB",
+     "TWE042C14FC",
+     "TWE042P130A",
+     "TWE042P130B",
+     "TWE042P13FA",
+     "TWE042P13FB",
+     "TWE048C140A",
+     "TWE048C140B",
+     "TWE048C140F",
+     "TWE048C14FC",
+     "TWE048P130A",
+     "TWE048P130B",
+     "TWE048P13FA",
+     "TWE048P13FB",
+     "TWE060C15FC",
+     "TWE060C15FD",
+     "TWE060D150A",
+     "TWE060D150B",
+     "TWE060P130A",
+     "TWE060P130B",
+     "TWE060P13FA",
+     "TWE060P13FB",
+     "TWE063P130A",
+     "TWE063P130B",
+     "TWE063P13FA",
+     "TWE063P13FB",
+     "TWE065E13FA",
+     "TWE065E13FB",
+     "TWG048A140A",
+     "TWG060A150A",
+     "TWV036B140A"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Recalled heater models BAYHTR1419A and BAYHTR1419B. The air handler models listed may or may not contain one; each listed model has one more digit after the final letter. Heaters sold October 1997 through May 1999.",
+   "conditionalModels": [
+    "TW",
+    "TV"
+   ]
+  },
+  {
+   "id": "cpsc-00-003",
+   "title": "York Diamond 80 downflow furnaces: insulation can fall onto heat exchanger",
+   "date": "1999-10-13",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2000/CPSC-York-International-Corp-Announce-Recall-of-York-International-Corporation-Diamond-80-Furnaces",
+   "brands": [
+    "york"
+   ],
+   "brandNames": [
+    "York",
+    "Fraser-Johnston",
+    "Luxaire",
+    "Moncrief"
+   ],
+   "product": "gas furnaces (downflow, 80%)",
+   "hazard": "Poorly glued insulation can drop onto the heat exchanger and ignite nearby materials.",
+   "remedy": "Free repair by a York dealer.",
+   "models": {
+    "prefixes": [
+     "P2DP",
+     "PBKD",
+     "XEDO2"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "EECM",
+      "to": "EGEM"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Serial numbers beginning EECM through EGEM.",
+   "units": "About 12,000"
+  },
+  {
+   "id": "cpsc-01-507",
+   "title": "Trane Voyager light-commercial gas/electric rooftops: flue tube can separate (CO)",
+   "date": "2001-01-24",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2001/CPSC-Trane-Company-Announce-Recall-of-Voyager-Heating-and-Air-Conditioning-Systems",
+   "brands": [
+    "trane"
+   ],
+   "brandNames": [
+    "Trane",
+    "American Standard"
+   ],
+   "product": "packaged rooftop gas/electric units (3-5 ton)",
+   "hazard": "An internal flue tube can separate from the heat exchanger and let flue gas into the building air.",
+   "remedy": "Free inspection; heat exchanger end plate and flue tube assemblies replaced.",
+   "models": {
+    "prefixes": [
+     "YCD036C1H",
+     "YCD048C1H",
+     "YCD060C1H",
+     "YCD060C3H",
+     "YCD060C4H",
+     "YCD060CWH",
+     "YCH048C1H",
+     "YCH060C1H",
+     "YCH060C3H",
+     "YCH060C4H"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "R21",
+      "to": "R33"
+     }
+    ],
+    "dates": {
+     "from": "2000-06",
+     "to": "2000-08"
+    }
+   },
+   "notes": "Built June 1 to August 16, 2000; serial numbers beginning R21 through R33.",
+   "units": "967"
+  },
+  {
+   "id": "cpsc-01-077",
+   "title": "Carrier duct-free high-wall splits sold in Puerto Rico: condensate can short the control board",
+   "date": "2001-02-01",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2001/CPSC-Carrier-Puerto-Rico-Inc-Announce-Recall-of-Air-Conditioners-Sold-in-Puerto-Rico",
+   "brands": [
+    "carrier"
+   ],
+   "brandNames": [
+    "Carrier"
+   ],
+   "product": "ductless split air conditioners",
+   "hazard": "Condensate can splash onto the control board, short it and start a fire.",
+   "remedy": "Stop using; free replacement unit.",
+   "models": {
+    "prefixes": [
+     "38RCA",
+     "42RCA"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Recall covered units sold in Puerto Rico by Carrier (Puerto Rico) Inc.",
+   "conditional": true,
+   "units": "About 460"
+  },
+  {
+   "id": "cpsc-01-085",
+   "title": "AquaStar natural-gas tankless water heater can produce high CO",
+   "date": "2001-02-15",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2001/CPSC-Controlled-Energy-Corporation-Announce-Recall-of-Water-Heaters",
+   "brands": [
+    "aquastar",
+    "controlled-energy"
+   ],
+   "brandNames": [
+    "AquaStar"
+   ],
+   "product": "gas tankless water heaters",
+   "hazard": "Exhaust can carry dangerous carbon monoxide levels.",
+   "remedy": "Turn off; free on-site repair by a licensed plumber.",
+   "models": {
+    "prefixes": [
+     "AQ38BNG"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 320"
+  },
+  {
+   "id": "cpsc-01-116",
+   "title": "Frigidaire / White-Westinghouse / Kenmore 240 V through-wall ACs can short circuit",
+   "date": "2001-03-28",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2001/CPSC-White-Consolidated-Industries-Inc-Announce-Recall-of-Air-Conditioners",
+   "brands": [
+    "frigidaire",
+    "white-westinghouse",
+    "kenmore"
+   ],
+   "brandNames": [
+    "Frigidaire",
+    "White-Westinghouse",
+    "Kenmore"
+   ],
+   "product": "through-the-wall air conditioners",
+   "hazard": "Internal short circuit can cause fire, shock or burns.",
+   "remedy": "Stop using; free repair.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "25370093000",
+     "25379093990",
+     "FAH096J2T1",
+     "WAH096H2T1",
+     "WAH09EH2T1"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 17,000"
+  },
+  {
+   "id": "cpsc-01-189",
+   "title": "California \"NOx rod\" horizontal gas furnaces (Consolidated Industries made): fire risk",
+   "date": "2001-07-09",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2001/CPSC-Announces-Recall-of-Furnaces-in-California",
+   "brands": [
+    "goodman",
+    "bard",
+    "carrier",
+    "goettl",
+    "heat-controller",
+    "trane"
+   ],
+   "brandNames": [
+    "Amana",
+    "Bard",
+    "Sunburst by Carrier",
+    "Goettl / American Best",
+    "Goodman",
+    "Janitrol",
+    "GMC",
+    "Comfort-Aire",
+    "Trane",
+    "American Standard"
+   ],
+   "product": "horizontal gas furnaces with NOx rods",
+   "hazard": "These furnaces pose a substantial fire risk.",
+   "remedy": "No remedy available: the firm that ran the recall is out of business.",
+   "models": {
+    "prefixes": [
+     "ESG040D36B",
+     "ESG050D36B",
+     "ESG050D36D",
+     "ESG060D36B",
+     "ESG060D48B",
+     "ESG060D48D",
+     "ESG075D48D",
+     "ESG080D60B",
+     "ESG080D60D",
+     "ESG100D60B",
+     "ESG100D60D",
+     "ESG120D60B",
+     "ESG140D60B",
+     "GSE100DN5X",
+     "GSE50DN3X",
+     "GSE75DN3X",
+     "GSH100T5N",
+     "GSH40T3N",
+     "GSH50T3N",
+     "GSH60T4N",
+     "GSH75T4N",
+     "GSH80T5N",
+     "HAC040N",
+     "HAC050N",
+     "HAC060N",
+     "HAC075N",
+     "HAC080N",
+     "HAC100N",
+     "HBA040N",
+     "HBA060N",
+     "HBA080N",
+     "HBA100N",
+     "HBA120N",
+     "HCA040ND",
+     "HCA060ND",
+     "HCA080ND",
+     "HCA100ND",
+     "HCA120ND",
+     "HCA140ND",
+     "HCC040N",
+     "HCC050N",
+     "HCC060N",
+     "HCC075N",
+     "HCC080N",
+     "HCC100N",
+     "ISG060D36AX",
+     "ISG080D48AX",
+     "ISG100D60AX",
+     "ISG120D60AX",
+     "THN050A936A",
+     "THN060A948A",
+     "THN075A948A",
+     "THN100A960A"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Sold in California. Identify by steel rods above the burners. Model letters in parentheses on the notice (D, E or F; X, RX, XC or RXC) are covered by the prefixes.",
+   "conditional": true,
+   "units": "About 30,000"
+  },
+  {
+   "id": "cpsc-01-523",
+   "title": "York / Luxaire / Coleman gas furnaces: heat exchanger tubes can detach (CO)",
+   "date": "2001-09-06",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2001/CPSC-York-International-Corporation-Announce-Recall-of-Gas-Furnaces",
+   "brands": [
+    "york"
+   ],
+   "brandNames": [
+    "York",
+    "Luxaire",
+    "Coleman"
+   ],
+   "product": "gas furnaces",
+   "hazard": "A badly made heat exchanger tube can separate and leak flue gas, including CO.",
+   "remedy": "Stop using; free inspection, with heat exchanger replacement if needed.",
+   "models": {
+    "prefixes": [
+     "FL8B08016UH12",
+     "G8D10020UHC11",
+     "G8T08016UHB11",
+     "G8T10020UHC11A",
+     "L8T08016UHB11",
+     "L8T10020UHC11",
+     "L8T11520UHC11",
+     "P1DUC20L08001",
+     "P4HUB12N08001",
+     "P4HUB16L06401",
+     "P4HUB16L08001",
+     "P4HUB16N06401",
+     "P4HUB16N08001",
+     "P4HUB16N09201",
+     "P4HUC16N09201",
+     "P4HUC20L08001",
+     "P4HUC20N06401",
+     "P4HUC20N08001",
+     "P4HUC20N09201"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "WGKM007655",
+      "to": "WGKM007659",
+      "models": [
+       "FL8B08016UH12"
+      ]
+     },
+     {
+      "from": "WGKM007605",
+      "to": "WGKM007619",
+      "models": [
+       "G8D10020UHC11"
+      ]
+     },
+     {
+      "from": "WFKM003094",
+      "to": "WFKM003143",
+      "models": [
+       "G8T08016UHB11A"
+      ]
+     },
+     {
+      "from": "WFKM003144",
+      "to": "WFKM003193",
+      "models": [
+       "G8T10020UHC11A"
+      ]
+     },
+     {
+      "from": "WGKM007710",
+      "to": "WGKM007739",
+      "models": [
+       "L8T08016UHB11"
+      ]
+     },
+     {
+      "from": "WGKM012457",
+      "to": "WGKM012506",
+      "models": [
+       "L8T10020UHC11"
+      ]
+     },
+     {
+      "from": "WGKM018664",
+      "to": "WGKM018668",
+      "models": [
+       "L8T11520UHC11"
+      ]
+     },
+     {
+      "from": "WGKM007620",
+      "to": "WGKM007629",
+      "models": [
+       "P1DUC20L08001"
+      ]
+     },
+     {
+      "from": "WFKM003055",
+      "to": "WFKM003128",
+      "models": [
+       "P4HUB12N08001"
+      ]
+     },
+     {
+      "from": "WFKM047734",
+      "to": "WFKM047783",
+      "models": [
+       "P4HUB12N08001"
+      ]
+     },
+     {
+      "from": "WFKM020141",
+      "to": "WFKM020240",
+      "models": [
+       "P4HUB12N08001"
+      ]
+     },
+     {
+      "from": "WGKM007550",
+      "to": "WGKM007654",
+      "models": [
+       "P4HUB12N08001"
+      ]
+     },
+     {
+      "from": "WGKM022174",
+      "to": "WGKM022308",
+      "models": [
+       "P4HUB12N08001"
+      ]
+     },
+     {
+      "from": "WFKM003129",
+      "to": "WFKM014912",
+      "models": [
+       "P4HUB16N06401"
+      ]
+     },
+     {
+      "from": "WFKM031608",
+      "to": "WFKM031822",
+      "models": [
+       "P4HUB16N06401"
+      ]
+     },
+     {
+      "from": "WFKM056001",
+      "to": "WFKM056450",
+      "models": [
+       "P4HUB16N06401"
+      ]
+     },
+     {
+      "from": "WFKM068950",
+      "to": "WFKM069349",
+      "models": [
+       "P4HUB16N06401"
+      ]
+     },
+     {
+      "from": "WGKM009491",
+      "to": "WGKM009852",
+      "models": [
+       "P4HUB16N06401"
+      ]
+     },
+     {
+      "from": "WGKM022833",
+      "to": "WGKM023051",
+      "models": [
+       "P4HUB16N06401"
+      ]
+     },
+     {
+      "from": "WFKM016427",
+      "to": "WFKM016526",
+      "models": [
+       "P4HUB16L06401"
+      ]
+     },
+     {
+      "from": "WFKM031458",
+      "to": "WFKM031607",
+      "models": [
+       "P4HUB16L06401"
+      ]
+     },
+     {
+      "from": "WFKM047784",
+      "to": "WFKM054043",
+      "models": [
+       "P4HUB16L06401"
+      ]
+     },
+     {
+      "from": "WFKM063721",
+      "to": "WFKM064395",
+      "models": [
+       "P4HUB16L06401"
+      ]
+     },
+     {
+      "from": "WGKM009291",
+      "to": "WGKM009490",
+      "models": [
+       "P4HUB16L06401"
+      ]
+     },
+     {
+      "from": "WGKM022319",
+      "to": "WGKM022831",
+      "models": [
+       "P4HUB16L06401"
+      ]
+     },
+     {
+      "from": "WFKM020241",
+      "to": "WFKM020290",
+      "models": [
+       "P4HUC20N06401"
+      ]
+     },
+     {
+      "from": "WFKM031824",
+      "to": "WFKM031872",
+      "models": [
+       "P4HUC20N06401"
+      ]
+     },
+     {
+      "from": "WFKM020291",
+      "to": "WFKM020365",
+      "models": [
+       "P4HUC20L08001"
+      ]
+     },
+     {
+      "from": "WFKM031873",
+      "to": "WFKM032032",
+      "models": [
+       "P4HUC20L08001"
+      ]
+     },
+     {
+      "from": "WGKM018256",
+      "to": "WGKM018455",
+      "models": [
+       "P4HUC20L08001"
+      ]
+     },
+     {
+      "from": "WGKM031478",
+      "to": "WGKM031877",
+      "models": [
+       "P4HUC20L08001"
+      ]
+     },
+     {
+      "from": "WFKM020366",
+      "to": "WFKM020465",
+      "models": [
+       "P4HUC20N09201"
+      ]
+     },
+     {
+      "from": "WFKM063106",
+      "to": "WFKM063195",
+      "models": [
+       "P4HUC20N09201"
+      ]
+     },
+     {
+      "from": "WGKM018669",
+      "to": "WGKM018738",
+      "models": [
+       "P4HUC20N09201"
+      ]
+     },
+     {
+      "from": "WGKM018739",
+      "to": "WGKM018913",
+      "models": [
+       "P4HUC20N09201"
+      ]
+     },
+     {
+      "from": "WFKM032033",
+      "to": "WFKM032107",
+      "models": [
+       "P4HUC20N08001"
+      ]
+     },
+     {
+      "from": "WGKM018466",
+      "to": "WGKM018663",
+      "models": [
+       "P4HUC20N08001"
+      ]
+     },
+     {
+      "from": "WFKM032108",
+      "to": "WFKM032157",
+      "models": [
+       "P4HUC16N09201"
+      ]
+     },
+     {
+      "from": "WGKM012322",
+      "to": "WGKM012406",
+      "models": [
+       "P4HUC16N09201"
+      ]
+     },
+     {
+      "from": "WGKM012000",
+      "to": "WGKM012104",
+      "models": [
+       "P4HUB16L08001"
+      ]
+     },
+     {
+      "from": "WGKM030646",
+      "to": "WGKM030722",
+      "models": [
+       "P4HUB16L08001"
+      ]
+     },
+     {
+      "from": "WGKM012105",
+      "to": "WGKM012321",
+      "models": [
+       "P4HUB16N08001"
+      ]
+     },
+     {
+      "from": "WGKM030726",
+      "to": "WGKM030923",
+      "models": [
+       "P4HUB16N09201"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Serials all start WFKM or WGKM. The notice gives G8T08016UHB11 the range WGKM007661-WFKM007709 (start and end prefixes disagree), so that model has no range here and gets \"possible\". The serial/model table was flattened on the source; pairing assumes each set of ranges precedes its model, as in the first rows.",
+   "units": "About 7,000"
+  },
+  {
+   "id": "cpsc-02-020",
+   "title": "American Water Heater brand natural-gas water heaters: burners can make excess CO",
+   "date": "2001-10-18",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2002/CPSC-American-Water-Heater-Co-Announce-Recall-to-Replace-Burners-in-Gas-Water-Heaters",
+   "brands": [
+    "aosmith",
+    "american-water-heater"
+   ],
+   "brandNames": [
+    "American Proline",
+    "Envirotemp",
+    "Mor-Flo",
+    "Powerflex",
+    "Premier Plus",
+    "U.S. Craftmaster"
+   ],
+   "product": "gas tank water heaters (natural gas)",
+   "hazard": "Burners can produce too much carbon monoxide.",
+   "remedy": "Free burner repair.",
+   "models": {
+    "prefixes": [],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "0124",
+      "to": "0127"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Natural gas units only, 30-75 gal, serial starting 0124 through 0127, under the brand names listed. Other American Water Heater models are not included.",
+   "allModels": true,
+   "requireBrand": true,
+   "conditional": true,
+   "units": "About 16,000"
+  },
+  {
+   "id": "cpsc-02-524",
+   "title": "Viessmann SR-RN-2 / SR-RN2R boiler controls in Atola-RN boilers can bypass the damper interlock",
+   "date": "2002-03-13",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2002/CPSC-Viessmann-Manufacturing-Company-US-Inc-Announce-Recall-of-SR-RN-2-and-SR-RN2R-Boiler-Control-",
+   "brands": [
+    "viessmann"
+   ],
+   "brandNames": [
+    "Viessmann"
+   ],
+   "product": "boiler controls (Atola-RN boilers)",
+   "hazard": "A relay can fail so the burner fires without the flue damper interlock, risking CO.",
+   "remedy": "Free redundant wiring module installed.",
+   "models": {
+    "prefixes": [
+     "ATOLARN",
+     "SRRN2"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Whole production of these controls (built December 1998 to December 2001); no visible date code.",
+   "units": "190"
+  },
+  {
+   "id": "cpsc-02-533",
+   "title": "Seahorse / \"Bradford & White\" outdoor gas water heaters: heat exchanger can block",
+   "date": "2002-04-10",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2002/CPSC-and-Gas-Fired-Products-Inc-Announce-Recall-of-Water-Heaters",
+   "brands": [
+    "gas-fired-products",
+    "seahorse"
+   ],
+   "brandNames": [
+    "Seahorse",
+    "Bradford & White (as printed)"
+   ],
+   "product": "outdoor gas water heaters",
+   "hazard": "The heat exchanger can clog, causing venting and cracking problems and a fire risk.",
+   "remedy": "Stop using; free repair kit.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "HE15N",
+     "HE15X",
+     "WH60L1",
+     "WH60L3",
+     "WH60L5",
+     "WH60N1",
+     "WH60N3",
+     "WH60N5",
+     "WHT60L1",
+     "WHT60L3",
+     "WHT60L5",
+     "WHT60N1",
+     "WHT60N3",
+     "WHT60N5"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Made by Gas-Fired Products Inc. The notice prints the second brand as \"Bradford & White\"; it is not linked to Bradford White Corporation here.",
+   "units": "About 1,300 Seahorse® and 25 \"Bradford & White\" water heaters"
+  },
+  {
+   "id": "cpsc-02-152",
+   "title": "ECR-built gas boilers (Dunkirk, Kenmore, Bryant/Carrier/Payne, Lennox, Pennco): excess CO",
+   "date": "2002-05-02",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2002/CPSC-ECR-International-Announce-Recall-to-Repair-of-Gas-Boilers",
+   "brands": [
+    "ecr",
+    "dunkirk",
+    "kenmore",
+    "carrier",
+    "lennox",
+    "pennco"
+   ],
+   "brandNames": [
+    "Dunkirk",
+    "Sears Kenmore",
+    "Bryant",
+    "Carrier",
+    "Payne",
+    "Lennox",
+    "Pennco"
+   ],
+   "product": "gas boilers",
+   "hazard": "Poor combustion can put too much carbon monoxide in the flue.",
+   "remedy": "Free repair through ECR International.",
+   "models": {
+    "prefixes": [
+     "1502HWD",
+     "1502HWID",
+     "1503HWD",
+     "1503HWID",
+     "1504HWD",
+     "1504HWID",
+     "1505HWD",
+     "1505HWID",
+     "1506HWD",
+     "1506HWID",
+     "1507HWD",
+     "1507HWID",
+     "1508HWD",
+     "1508HWID",
+     "1509HWD",
+     "1509HWID",
+     "BW1AAN",
+     "BW1AAP",
+     "BW2AAP",
+     "GWB8",
+     "PVWB4",
+     "PVWB5",
+     "PVWB6",
+     "PVWB7",
+     "PVWB8",
+     "PVWB9",
+     "PWB4",
+     "PWB5",
+     "PWB6",
+     "PWB7",
+     "PWB8",
+     "PWB9",
+     "PWX4",
+     "PWX5",
+     "PWX6",
+     "PWX7",
+     "PWX8",
+     "PWX9"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "3201",
+      "to": "5201",
+      "models": [
+       "PVWB",
+       "PWB",
+       "PWX"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "0102",
+      "to": "0902",
+      "models": [
+       "PVWB",
+       "PWB",
+       "PWX"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "3401",
+      "to": "5001",
+      "models": [
+       "GWB8"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "0102",
+      "to": "0502",
+      "models": [
+       "GWB8"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "3601",
+      "to": "5201",
+      "models": [
+       "BW1AAN",
+       "BW1AAP",
+       "BW2AAP"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "0102",
+      "to": "0902",
+      "models": [
+       "BW1AAN",
+       "BW1AAP",
+       "BW2AAP"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "901310924",
+      "to": "901520424",
+      "models": [
+       "150"
+      ]
+     },
+     {
+      "from": "902010421",
+      "to": "902080424",
+      "models": [
+       "150"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Full serial ranges: Dunkirk/Kenmore 320100007S-520100299S and 010200098S-090200182S; Lennox 340100148S-500100600S and 010200199S-050200279S; Carrier/Bryant/Payne 3601V04044S-5201V08708S and 0102V000015S-0902V01118S; Pennco 90131-0924 to 90152-0424 and 90201-0421 to 90208-0424. The first 4 digits are week+year, so they are compared year-first here; ranges are checked on the 4-digit week/year only (sequence-number limits at each end are not applied). Pennco LP-only models 1502-1509.",
+   "units": "About 8,000"
+  },
+  {
+   "id": "cpsc-02-553",
+   "title": "Bradford White 75-gal power-vent gas water heaters: wrong flue baffles (CO)",
+   "date": "2002-08-15",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2002/CPSC-Bradford-White-Corporation-Announce-Recall-of-Gas-Water-Heater",
+   "brands": [
+    "bradford-white"
+   ],
+   "brandNames": [
+    "Bradford White"
+   ],
+   "product": "gas tank water heaters (power vent)",
+   "hazard": "Badly made flue baffles can cause high carbon monoxide.",
+   "remedy": "Contact installer or Bradford White; free in-home correction.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "MIITW75T6CX12",
+     "MIITW75T6EN12",
+     "TW375S763X",
+     "TW375S76E3N"
+    ]
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "YD0000000",
+      "to": "YE1395234"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Serials \"YD\" (all) through YE1395234.",
+   "units": "1,220"
+  },
+  {
+   "id": "cpsc-03-540",
+   "title": "Weil-McLain Ultra 155 and 230 boilers: loose gas valve screws",
+   "date": "2003-05-13",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2003/CPSC-Weil-McLain-Announce-Recall-of-Ultra-155--230-Gas-Boilers",
+   "brands": [
+    "weil-mclain"
+   ],
+   "brandNames": [
+    "Weil-McLain"
+   ],
+   "product": "condensing gas boilers",
+   "hazard": "Gas valve mounting screws may be loose, risking a gas leak.",
+   "remedy": "Installer tightens/replaces screws (safety notice kit).",
+   "models": {
+    "prefixes": [
+     "ULTRA155",
+     "ULTRA230"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "No serial range given; covers early Ultra 155/230 production before May 2003.",
+   "conditional": true,
+   "units": "1,700"
+  },
+  {
+   "id": "cpsc-03-156",
+   "title": "GSW water heaters with S.I.T. 650 AC4 gas controls: burn risk on lighting",
+   "date": "2003-07-02",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2003/CPSC-Firms-Announce-Recall-of-GSW-Water-Heaters-With-SIT-Temperature-Controls-",
+   "brands": [
+    "john-wood",
+    "gsw"
+   ],
+   "brandNames": [
+    "GSW"
+   ],
+   "product": "gas tank water heaters",
+   "hazard": "Ignition flashback or tank overheating can cause burns.",
+   "remedy": "Follow the revised lighting/relighting instructions (cool water first).",
+   "models": {
+    "prefixes": [],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "0202694162",
+      "to": "0304507825"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Only GSW heaters with the S.I.T. 650 AC4 control, serials 0202694162 to 0304507825.",
+   "allModels": true,
+   "requireBrand": true,
+   "conditional": true,
+   "units": "13,000 (In addition, 140,000 units were sold in Canada)"
+  },
+  {
+   "id": "cpsc-04-122",
+   "title": "Trane / American Standard accessory heater BAYHTR1415BRKAC can overheat wiring",
+   "date": "2004-04-20",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2004/CPSC-American-Standard-Companies-Announce-Recall-of-Trane-and-American-Standard-Accessory-Electric-Heaters-",
+   "brands": [
+    "trane"
+   ],
+   "brandNames": [
+    "Trane",
+    "American Standard"
+   ],
+   "product": "accessory electric heaters in air handlers",
+   "hazard": "Wiring in the heat kit can overheat and lead to thermostat fires.",
+   "remedy": "Free inspection and repair through the installer.",
+   "models": {
+    "prefixes": [
+     "BAYHTR1415BRK"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2003-04",
+     "to": "2004-02"
+    }
+   },
+   "notes": "Heater model BAYHTR1415BRKAC built April 14, 2003 to February 6, 2004, inside Trane / American Standard air handlers installed April 2003 to February 2004.",
+   "units": "About 37,000"
+  },
+  {
+   "id": "cpsc-04-128",
+   "title": "White-Rodgers LP/convertible water heater gas controls can soot the burner",
+   "date": "2004-04-28",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2004/CPSC-White-Rodgers-Announce-Recall-of-LP-and-Convertible-Gas-Water-Heater-Temperature-Controls-",
+   "brands": [
+    "aosmith",
+    "white-rodgers"
+   ],
+   "brandNames": [
+    "White-Rodgers (control)",
+    "A.O. Smith",
+    "Apollo",
+    "Crosley",
+    "Energysense",
+    "Freedom",
+    "Intertherm",
+    "Kenmore",
+    "Maytag",
+    "Mission",
+    "Myers",
+    "Penfield",
+    "President",
+    "Reliance",
+    "Sentry",
+    "State"
+   ],
+   "product": "gas water heater temperature controls",
+   "hazard": "The valve can open slowly, sooting the burner and creating a fire risk.",
+   "remedy": "Free control replacement by a technician.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "37C55U658",
+     "37C57U602",
+     "37C72U520",
+     "37C72U546",
+     "37C72U547",
+     "37C72U548",
+     "37C72U676"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Control date code (stamped on the control) 0240 to 0329, i.e. week 40 of 2002 to week 29 of 2003. Match on the control model; the heater serial list was on the firm website.",
+   "conditional": true,
+   "units": "88,000"
+  },
+  {
+   "id": "cpsc-04-151",
+   "title": "Frigidaire / Carrier through-wall AC/heat units: damaged heating coil can short",
+   "date": "2004-06-03",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2004/CPSC-Electrolux-Home-Products-Announce-Recall-of-Air-ConditioningHeating-Units-",
+   "brands": [
+    "frigidaire",
+    "carrier"
+   ],
+   "brandNames": [
+    "Frigidaire",
+    "Carrier"
+   ],
+   "product": "through-the-wall AC / heating units",
+   "hazard": "A heating coil damaged during assembly can short and overheat.",
+   "remedy": "Stop using; free inspection and repair.",
+   "models": {
+    "prefixes": [
+     "52FED31201AA",
+     "FAH12EM21"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "5,800"
+  },
+  {
+   "id": "cpsc-04-569",
+   "title": "Friedrich P-series PTACs: fan switch between speeds can overheat",
+   "date": "2004-07-27",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2004/CPSC-Friedrich-Air-Conditioning-Co-Announce-Recall-to-Repair-Packaged-Terminal-Air-Conditioners",
+   "brands": [
+    "friedrich"
+   ],
+   "brandNames": [
+    "Friedrich"
+   ],
+   "product": "PTACs",
+   "hazard": "The rotary switch can rest between high and low fan, overheating the unit.",
+   "remedy": "Free repair; do not use heat mode until repaired.",
+   "models": {
+    "prefixes": [
+     "P"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2002-11",
+     "to": "2003-12"
+    }
+   },
+   "notes": "All P-series PTACs made November 1, 2002 to December 31, 2003, notice serial range LBLP00001 through LCMP9999 (lengths differ, so it is not used for matching). Also P-series units given a replacement heater June-December 2003.",
+   "requireBrand": true,
+   "units": "About 26,400 PTAC units, and about 1,600 replacement heater assemblies used in repairs"
+  },
+  {
+   "id": "cpsc-04-229",
+   "title": "Goodman-made Amana / Trane / American Standard PTACs (3.5 kW+ heat): fire risk",
+   "date": "2004-09-30",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2004/CPSC-Goodman-Company-LP-Announce-Recall-of-Amana-Trane-and-American-Standard-Brand",
+   "brands": [
+    "goodman",
+    "trane"
+   ],
+   "brandNames": [
+    "Amana",
+    "Trane",
+    "American Standard"
+   ],
+   "product": "PTACs / PTHPs",
+   "hazard": "With a clogged filter, safety limits can fail and the unit can catch fire.",
+   "remedy": "Free replacement thermal limit switch.",
+   "models": {
+    "prefixes": [
+     "PTC073A35",
+     "PTC074A35",
+     "PTC093A35",
+     "PTC093A50",
+     "PTC094A35",
+     "PTC094A50",
+     "PTC123A35",
+     "PTC123A50",
+     "PTC124A35",
+     "PTC124A50",
+     "PTC153A35",
+     "PTC153A50",
+     "PTC154A35",
+     "PTC154A50",
+     "PTEC0701G",
+     "PTEC0702G",
+     "PTEC0901G",
+     "PTEC0901J",
+     "PTEC0902G",
+     "PTEC0902J",
+     "PTEC1201G",
+     "PTEC1201J",
+     "PTEC1202G",
+     "PTEC1202J",
+     "PTEC1501G",
+     "PTEC1501J",
+     "PTEC1502G",
+     "PTEC1502J",
+     "PTH073A35",
+     "PTH074A35",
+     "PTH093A35",
+     "PTH093A50",
+     "PTH094A35",
+     "PTH094A50",
+     "PTH123A35",
+     "PTH123A50",
+     "PTH124A35",
+     "PTH124A50",
+     "PTH153A35",
+     "PTH153A50",
+     "PTH154A35",
+     "PTH154A50",
+     "PTHC0701G",
+     "PTHC0702G",
+     "PTHC0901G",
+     "PTHC0901J",
+     "PTHC0902G",
+     "PTHC0902J",
+     "PTHC1201G",
+     "PTHC1201J",
+     "PTHC1202G",
+     "PTHC1202J",
+     "PTHC1501G",
+     "PTHC1501J",
+     "PTHC1502G",
+     "PTHC1502J"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "96",
+      "to": "99",
+      "models": [
+       "PTH073A35",
+       "PTH074A35",
+       "PTH093A35",
+       "PTH093A50",
+       "PTH094A35",
+       "PTH094A50",
+       "PTH123A35",
+       "PTH123A50",
+       "PTH124A35",
+       "PTH124A50",
+       "PTH153A35",
+       "PTH153A50",
+       "PTH154A35",
+       "PTH154A50",
+       "PTC073A35",
+       "PTC074A35",
+       "PTC093A35",
+       "PTC093A50",
+       "PTC094A35",
+       "PTC094A50",
+       "PTC123A35",
+       "PTC123A50",
+       "PTC124A35",
+       "PTC124A50",
+       "PTC153A35",
+       "PTC153A50",
+       "PTC154A35",
+       "PTC154A50"
+      ]
+     },
+     {
+      "from": "00",
+      "to": "02",
+      "models": [
+       "PTH073A35",
+       "PTH074A35",
+       "PTH093A35",
+       "PTH093A50",
+       "PTH094A35",
+       "PTH094A50",
+       "PTH123A35",
+       "PTH123A50",
+       "PTH124A35",
+       "PTH124A50",
+       "PTH153A35",
+       "PTH153A50",
+       "PTH154A35",
+       "PTH154A50",
+       "PTC073A35",
+       "PTC074A35",
+       "PTC093A35",
+       "PTC093A50",
+       "PTC094A35",
+       "PTC094A50",
+       "PTC123A35",
+       "PTC123A50",
+       "PTC124A35",
+       "PTC124A50",
+       "PTC153A35",
+       "PTC153A50",
+       "PTC154A35",
+       "PTC154A50"
+      ]
+     },
+     {
+      "from": "0301",
+      "to": "0303",
+      "models": [
+       "PTH073A35",
+       "PTH074A35",
+       "PTH093A35",
+       "PTH093A50",
+       "PTH094A35",
+       "PTH094A50",
+       "PTH123A35",
+       "PTH123A50",
+       "PTH124A35",
+       "PTH124A50",
+       "PTH153A35",
+       "PTH153A50",
+       "PTH154A35",
+       "PTH154A50",
+       "PTC073A35",
+       "PTC074A35",
+       "PTC093A35",
+       "PTC093A50",
+       "PTC094A35",
+       "PTC094A50",
+       "PTC123A35",
+       "PTC123A50",
+       "PTC124A35",
+       "PTC124A50",
+       "PTC153A35",
+       "PTC153A50",
+       "PTC154A35",
+       "PTC154A50"
+      ]
+     },
+     {
+      "from": "A96",
+      "to": "A99",
+      "models": [
+       "PTHC0701G",
+       "PTHC0702G",
+       "PTHC0901G",
+       "PTHC0901J",
+       "PTHC0902G",
+       "PTHC0902J",
+       "PTHC1201G",
+       "PTHC1201J",
+       "PTHC1202G",
+       "PTHC1202J",
+       "PTHC1501G",
+       "PTHC1501J",
+       "PTHC1502G",
+       "PTHC1502J",
+       "PTEC0701G",
+       "PTEC0702G",
+       "PTEC0901G",
+       "PTEC0901J",
+       "PTEC0902G",
+       "PTEC0902J",
+       "PTEC1201G",
+       "PTEC1201J",
+       "PTEC1202G",
+       "PTEC1202J",
+       "PTEC1501G",
+       "PTEC1501J",
+       "PTEC1502G",
+       "PTEC1502J"
+      ]
+     },
+     {
+      "from": "A00",
+      "to": "A02",
+      "models": [
+       "PTHC0701G",
+       "PTHC0702G",
+       "PTHC0901G",
+       "PTHC0901J",
+       "PTHC0902G",
+       "PTHC0902J",
+       "PTHC1201G",
+       "PTHC1201J",
+       "PTHC1202G",
+       "PTHC1202J",
+       "PTHC1501G",
+       "PTHC1501J",
+       "PTHC1502G",
+       "PTHC1502J",
+       "PTEC0701G",
+       "PTEC0702G",
+       "PTEC0901G",
+       "PTEC0901J",
+       "PTEC0902G",
+       "PTEC0902J",
+       "PTEC1201G",
+       "PTEC1201J",
+       "PTEC1202G",
+       "PTEC1202J",
+       "PTEC1501G",
+       "PTEC1501J",
+       "PTEC1502G",
+       "PTEC1502J"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Amana built Jan 1996-Mar 2003 (serial starts 96-02 or 0301-0303); Trane/American Standard built Jan 1996-Aug 2002 (serial starts A96-A02).",
+   "units": "About 875,000"
+  },
+  {
+   "id": "cpsc-05-047",
+   "title": "Coleman / Evcon / Red T manufactured-home gas furnaces can overheat",
+   "date": "2004-11-15",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2005/CPSC-York-International-Corp-Announce-Recall-of-Gas-Furnaces-",
+   "brands": [
+    "york"
+   ],
+   "brandNames": [
+    "Coleman",
+    "Coleman Evcon",
+    "Red T"
+   ],
+   "product": "gas furnaces for manufactured homes",
+   "hazard": "The furnace can overheat, crack the heat exchanger and burn through the cabinet.",
+   "remedy": "Do not use heat until inspected; free inspection and repair.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "DGAM075BDD",
+     "DGAM075BDE",
+     "DGAM075BDF",
+     "DGAT070BDD",
+     "DGAT070BDE",
+     "DGAT070BDF",
+     "DGAT075BDD",
+     "DGAT075BDE",
+     "DGAT075BDF",
+     "DLAS075BDD",
+     "DLAS075BDE",
+     "DLAS075BDF"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Re-announced February 2012 (12-102) after more fires.",
+   "units": "About 226,000",
+   "related": [
+    {
+     "id": "cpsc-12-102",
+     "date": "2012-02-03",
+     "url": "https://www.cpsc.gov/Recalls/2012/Fire-Concerns-Prompt-York-International-to-Reannounce-Recall-of-Gas-Furnaces-for-Manufactured-Homes"
+    }
+   ]
+  },
+  {
+   "id": "cpsc-05-073",
+   "title": "Robertshaw 7000-series MV gas valves can stick open",
+   "date": "2004-12-22",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2005/CPSC-Robertshaw-Controls-Company-Announce-Recall-of-Certain-Models-of-7000-Series-Gas-Control-Valves-",
+   "brands": [
+    "robertshaw"
+   ],
+   "brandNames": [
+    "Robertshaw"
+   ],
+   "product": "gas control valves (heaters, boilers, furnaces)",
+   "hazard": "If the pilot goes out, the valve can stay open and leak gas.",
+   "remedy": "Free repair or replacement.",
+   "models": {
+    "prefixes": [
+     "7000AMV",
+     "7000BMV",
+     "7000MVLC",
+     "7000MVRCLC"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Date codes 0306 to 0436 (made Feb 2003 to Sep 2004). Also any MV valve in that range converted to LP. Not every valve in the range is affected.",
+   "conditional": true,
+   "units": "About 425,000 gas control valves"
+  },
+  {
+   "id": "cpsc-05-104",
+   "title": "Trane / American Standard gas-electric packaged units: cracked gas valve body",
+   "date": "2005-02-11",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2005/CPSC-American-Standard-Companies-Announce-Recall-of-Gas-Electric-HeatingCooling-Units-",
+   "brands": [
+    "trane"
+   ],
+   "brandNames": [
+    "Trane",
+    "American Standard"
+   ],
+   "product": "packaged gas/electric units (2-5 ton)",
+   "hazard": "A crack in the gas valve body can leak gas into the burner compartment.",
+   "remedy": "Installer replaces the gas valve free.",
+   "models": {
+    "prefixes": [
+     "YCP",
+     "YCX",
+     "YCY",
+     "YCZ"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "3383",
+      "to": "4475",
+      "models": [
+       "YCP",
+       "YCX"
+      ]
+     },
+     {
+      "from": "4282",
+      "to": "4475",
+      "models": [
+       "YCY",
+       "YCZ"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "YCP/YCX with serial starting 3383-4475; YCY/YCZ with serial starting 4282-4475.",
+   "units": "About 18,200"
+  },
+  {
+   "id": "cpsc-05-274",
+   "title": "Robertshaw R110 gas valves on water heaters: screws can break",
+   "date": "2005-09-16",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2005/CPSC-Robertshaw-Controls-Co-Announce-Recall-of-Gas-Control-Valves-on-Water-Heaters-",
+   "brands": [
+    "aosmith",
+    "bradford-white",
+    "rheem",
+    "john-wood",
+    "robertshaw",
+    "lochinvar"
+   ],
+   "brandNames": [
+    "Robertshaw (valve)",
+    "American Proline",
+    "Bradford White",
+    "GE",
+    "GSW",
+    "Hotpoint",
+    "Jetglas",
+    "John Wood",
+    "Lochinvar",
+    "Premier Plus",
+    "Powerflex",
+    "Rheem",
+    "Richmond",
+    "Ruud",
+    "Vanguard",
+    "Whirlpool",
+    "U.S. Craftmaster"
+   ],
+   "product": "gas water heater control valves",
+   "hazard": "Valve screws can break and leak gas.",
+   "remedy": "Check model/serial with Robertshaw; free valve replacement.",
+   "models": {
+    "prefixes": [],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2005-07",
+     "to": "2005-08"
+    }
+   },
+   "notes": "R110 valves made July 25 to August 14, 2005 (date codes 5-31 to 5-33); not all are affected. Dates are the valve dates; heater build date may be a little later. Electric heaters not included.",
+   "allModels": true,
+   "requireBrand": true,
+   "conditional": true,
+   "units": "About 178,000"
+  },
+  {
+   "id": "cpsc-06-002",
+   "title": "75-gal propane water heaters (A.O. Smith, State, Reliance, Apollo, Maytag): soot fire risk",
+   "date": "2005-10-06",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2006/CPSC-AO-Smith-Recall-of-Water-Heaters",
+   "brands": [
+    "aosmith",
+    "maytag"
+   ],
+   "brandNames": [
+    "A.O. Smith",
+    "State",
+    "Reliance",
+    "Apollo",
+    "Maytag"
+   ],
+   "product": "gas tank water heaters (75 gal LP)",
+   "hazard": "Burners can soot up, creating a fire risk.",
+   "remedy": "Free repair.",
+   "models": {
+    "prefixes": [
+     "675CRRS",
+     "A675CQRSL",
+     "A675CRRSL",
+     "BT80271",
+     "FCG75271",
+     "GS675CRRS",
+     "HRP11275Q",
+     "PCG75271",
+     "S7576PE",
+     "SBS7576PE"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2004-01",
+     "to": "2005-07"
+    }
+   },
+   "notes": "Built January 2004 to July 2005. Serial starts: Jan-Jun 2004 MA04/AA04/A04 ... MF04/AF04/F04; Jul 2004 G04 ... Jul 2005 G05 (month letter + 2-digit year).",
+   "units": "About 5,000"
+  },
+  {
+   "id": "cpsc-06-011",
+   "title": "ICP \"Gas-Pack\" packaged gas/electric units: control board can ignite",
+   "date": "2005-10-19",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2006/CPSC-International-Comfort-Products-LLC-Announce-Recall-to-Repair-Packaged-Gas-Electric-Heating-and-Cooling-Units-or-Gas-Packs",
+   "brands": [
+    "icp",
+    "kenmore"
+   ],
+   "brandNames": [
+    "Airquest",
+    "Arcoaire",
+    "Comfortmaker",
+    "Heil",
+    "KeepRite",
+    "Kenmore",
+    "ICP Commercial",
+    "Tempstar"
+   ],
+   "product": "packaged gas/electric units",
+   "hazard": "The control board can catch fire.",
+   "remedy": "Free replacement control board and capacitor.",
+   "models": {
+    "prefixes": [
+     "GPCM",
+     "GPFM",
+     "GPSM",
+     "PGC",
+     "PGF",
+     "PGS"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "?0041",
+      "to": "?0326"
+     }
+    ],
+    "dates": {
+     "from": "2000-10",
+     "to": "2003-06"
+    }
+   },
+   "notes": "Built week 41 of 2000 to week 26 of 2003 (serial like L004112345: plant letter, 2-digit year, week). \"Certain limited\" units; ICP confirms by full model/serial.",
+   "conditional": true,
+   "units": "About 28,700"
+  },
+  {
+   "id": "cpsc-06-527",
+   "title": "Weil-McLain GV boilers: blower assembly can leak gas",
+   "date": "2006-02-01",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2006/CPSC-Weil-McLain-Company-Announce-Recall-of-Boilers",
+   "brands": [
+    "weil-mclain"
+   ],
+   "brandNames": [
+    "Weil-McLain"
+   ],
+   "product": "gas boilers",
+   "hazard": "The blower assembly is not sealed and can leak gas.",
+   "remedy": "Repaired free by Weil-McLain.",
+   "models": {
+    "prefixes": [
+     "GV3",
+     "GV4",
+     "GV5",
+     "GV6"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "CP5075477",
+      "to": "CP5221234"
+     }
+    ],
+    "dates": {
+     "from": "2005-04",
+     "to": "2005-10"
+    }
+   },
+   "notes": "",
+   "units": "1,131"
+  },
+  {
+   "id": "cpsc-06-252",
+   "title": "Triangle Tube Delta combination water heaters: burner plate seal can leak CO",
+   "date": "2006-09-07",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2006/Delta-Combination-Water-Heaters-Recalled-by-Triangle-Tube-for-Carbon-Monoxide-Poisoning-Hazard",
+   "brands": [
+    "triangle-tube"
+   ],
+   "brandNames": [
+    "Triangle Tube",
+    "Delta"
+   ],
+   "product": "combination (boiler/water heater) units",
+   "hazard": "Burner plate and flue hood seal can fail and leak flue gas.",
+   "remedy": "Stop using; free repair.",
+   "models": {
+    "prefixes": [
+     "PG25",
+     "PG30",
+     "PG35",
+     "PG40",
+     "PG45",
+     "PGPLUS25",
+     "PGPLUS30",
+     "PGPLUS35",
+     "PGPLUS40",
+     "PGPLUS45"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "The notice lists serial numbers \"1148 through 620\", which cannot be read as a range; check with Triangle Tube.",
+   "conditional": true,
+   "units": "About 3,000"
+  },
+  {
+   "id": "cpsc-07-020",
+   "title": "Weil-McLain Ultra boilers mis-tagged for LP: CO risk",
+   "date": "2006-10-31",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2007/Weil-McLain-Recalls-Ultra-Series-Boilers-for-Carbon-Monoxide-Hazard",
+   "brands": [
+    "weil-mclain"
+   ],
+   "brandNames": [
+    "Weil-McLain"
+   ],
+   "product": "condensing gas boilers",
+   "hazard": "Natural-gas boilers may carry a tag saying LP; if hooked to LP without the kit they can make CO.",
+   "remedy": "Free safety inspection if installed on propane.",
+   "models": {
+    "prefixes": [
+     "ULTRA105",
+     "ULTRA155",
+     "ULTRA230",
+     "ULTRA310",
+     "ULTRA80"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "CP5071716",
+      "to": "CP5327000"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Only matters if the boiler runs on LP (propane).",
+   "conditional": true,
+   "units": "About 16,000"
+  },
+  {
+   "id": "cpsc-07-508",
+   "title": "Trane PTEE / PTHE PTACs (Haier-built): heater can short",
+   "date": "2006-11-30",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2007/Trane-Recalls-Air-Conditioners-after-Incidents-of-Units-Smoking",
+   "brands": [
+    "trane"
+   ],
+   "brandNames": [
+    "Trane"
+   ],
+   "product": "PTACs",
+   "hazard": "The heating element can shift, short, and (on 265 V units) stay powered.",
+   "remedy": "Power connectors rewired/replaced; heaters inspected.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "PTEE0701UAA",
+     "PTEE0702UAA",
+     "PTEE0901UAA",
+     "PTEE0902UAA",
+     "PTEE1201UAA",
+     "PTEE1202UAA",
+     "PTEE1501UAA",
+     "PTEE1502UAA",
+     "PTHE0701UAA",
+     "PTHE0702UAA",
+     "PTHE0901UAA",
+     "PTHE0902UAA",
+     "PTHE1201UAA",
+     "PTHE1202UAA",
+     "PTHE1501UAA",
+     "PTHE1502UAA"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2006-03",
+     "to": "2006-07"
+    }
+   },
+   "notes": "Date code F06C through F06G on the data plate.",
+   "units": "About 10,580"
+  },
+  {
+   "id": "cpsc-07-063",
+   "title": "Crown Bermuda BSI / Cayman CWI boilers: excess CO",
+   "date": "2006-12-19",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2007/Crown-Boiler-Co-Recalls-Boilers-Due-to-Carbon-Monoxide-Poisoning-Hazard",
+   "brands": [
+    "crown"
+   ],
+   "brandNames": [
+    "Crown"
+   ],
+   "product": "gas boilers",
+   "hazard": "Boilers can produce too much carbon monoxide.",
+   "remedy": "Free repair.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "BSI069EN",
+     "BSI069SN",
+     "BSI172EL",
+     "BSI172SL",
+     "CWI069EN",
+     "CWI069SN",
+     "CWI172EL",
+     "CWI172SL"
+    ]
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "CROWNB000304258",
+      "to": "CROWNB000411446"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Notice says serial numbers \"CROWNB000304258 and CROWNB000411446\"; read here as a range.",
+   "units": "About 400"
+  },
+  {
+   "id": "cpsc-07-089",
+   "title": "Erie Boiler Boss BB2400 / BB1200 controls can overheat water",
+   "date": "2007-01-25",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2007/TAC-LLC-Recalls-Erie-Boiler-Boss-Boiler-Controls-for-Scald-Hazard",
+   "brands": [
+    "erie",
+    "tac"
+   ],
+   "brandNames": [
+    "Erie (TAC)"
+   ],
+   "product": "boiler controls",
+   "hazard": "Control can fail and let water temperature climb to the high limit; scald risk if limits also fail.",
+   "remedy": "Free replacement control.",
+   "models": {
+    "prefixes": [
+     "BB1200",
+     "BB2400"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "All installed units; uninstalled stock had carton date codes before 0523 (BB2400) / 0647 (BB1200).",
+   "units": "About 850"
+  },
+  {
+   "id": "cpsc-07-108",
+   "title": "Paloma-built power-vent tankless (Rheem, Ruud, Richmond, Paloma): CO risk",
+   "date": "2007-02-21",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2007/Tankless-Water-Heaters-Recalled-for-Repair-Due-to-Carbon-Monoxide-Poisoning-Hazard",
+   "brands": [
+    "rheem",
+    "paloma"
+   ],
+   "brandNames": [
+    "Paloma",
+    "Rheem",
+    "Ruud",
+    "Richmond"
+   ],
+   "product": "gas tankless water heaters (power vent, 199,900 Btu)",
+   "hazard": "Parts can shift in shipping so the filter door switch fails; lint buildup can cause CO.",
+   "remedy": "Free repair; do not run with the filter door off.",
+   "models": {
+    "prefixes": [
+     "GT199PV",
+     "PH28CIFS",
+     "PH28RIFS",
+     "PTG74PV",
+     "RMTG74PV",
+     "RTG74PV",
+     "RUTG74PV"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 42,200"
+  },
+  {
+   "id": "cpsc-07-535",
+   "title": "Laars 9600 CB boilers and HWG water heaters: plastic vent parts can crack (CO)",
+   "date": "2007-03-19",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2007/Laars-Heating-Systems-Recalls-Gas-Boilers-and-Water-Heaters-Due-to-Carbon-Monoxide-Poisoning-Hazard",
+   "brands": [
+    "laars"
+   ],
+   "brandNames": [
+    "Laars"
+   ],
+   "product": "condensing boilers / water heaters",
+   "hazard": "Internal black plastic vent parts can crack and leak flue gas.",
+   "remedy": "Free repair.",
+   "models": {
+    "prefixes": [
+     "CB150",
+     "CB175",
+     "CB200",
+     "HWG150",
+     "HWG175",
+     "HWG200"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Only units with black vent pipe/tubing (\"Mark II\", 9600 CB / 9600 HWG).",
+   "conditional": true,
+   "units": "About 2,100"
+  },
+  {
+   "id": "cpsc-07-143",
+   "title": "Venmar-built heat recovery ventilators (many brands): motor can overheat",
+   "date": "2007-03-29",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2007/Venmar-Ventilation-Inc-Recalls-Heat-Recovery-Ventilators-Due-to-Fire-Hazard",
+   "brands": [
+    "carrier",
+    "icp",
+    "york",
+    "rheem",
+    "nordyne",
+    "venmar",
+    "broan"
+   ],
+   "brandNames": [
+    "Venmar",
+    "Flair",
+    "vanEE",
+    "Conformax",
+    "NuTone",
+    "Carrier",
+    "Bryant",
+    "Payne",
+    "Day & Night",
+    "Heil",
+    "York",
+    "Sears",
+    "Broan Guardian",
+    "Rheem",
+    "Ruud",
+    "Protech",
+    "Weatherking"
+   ],
+   "product": "HRVs / ERVs",
+   "hazard": "Motors can overheat and start a fire.",
+   "remedy": "Turn off and unplug; free inspection and repair.",
+   "models": {
+    "prefixes": [
+     "5263554",
+     "84ERV",
+     "84HRV",
+     "ERV",
+     "HEIL",
+     "HRV",
+     "NUTR130"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2006-10",
+     "to": "2007-08"
+    }
+   },
+   "notes": "Made October 2006 to August 2007. Carrier/Bryant/Payne V-prefixed models (V + 9 characters) and Venmar/vanEE/Flair house models are not matched here.",
+   "requireBrand": true,
+   "units": "About 32,000"
+  },
+  {
+   "id": "cpsc-07-151",
+   "title": "NTI Trinity Ti boilers: condensate fitting can leak (CO)",
+   "date": "2007-04-05",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2007/NY-Thermal-Inc-Recalls-to-Repair-Gas-Fired-Hot-Water-Boilers-Due-to-Carbon-Monoxide-Hazard",
+   "brands": [
+    "nti"
+   ],
+   "brandNames": [
+    "NTI"
+   ],
+   "product": "gas boilers",
+   "hazard": "Acidic condensate can make a fitting leak, risking CO.",
+   "remedy": "Free repair.",
+   "models": {
+    "prefixes": [
+     "TI100",
+     "TI150",
+     "TI200",
+     "TI400"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2005-11",
+     "to": "2007-01"
+    }
+   },
+   "notes": "",
+   "units": "About 4,800"
+  },
+  {
+   "id": "cpsc-07-567",
+   "title": "Trane CleanEffects / American Standard AccuClean air cleaners: arcing fire risk",
+   "date": "2007-08-03",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2007/Trane-CleanEffects-and-American-Standard-AccuClean-Air-Filtration-Systems-Recalled-Due-to-Fire-Hazard",
+   "brands": [
+    "trane"
+   ],
+   "brandNames": [
+    "Trane",
+    "American Standard"
+   ],
+   "product": "whole-house electronic air cleaners",
+   "hazard": "Arcing in the collection cells can overheat or ignite them.",
+   "remedy": "Stop using; free fix through the dealer.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "AFD145ALFR000A",
+     "AFD14DALFR000A",
+     "AFD175ALFR000A",
+     "AFD17DALFR000A",
+     "AFD210ALFR000A",
+     "AFD215ALAH000A",
+     "AFD21DALFR000A",
+     "AFD235ALAH000A",
+     "AFD245ALFR000A",
+     "AFD260ALAH000A",
+     "TFD145ALFR000A",
+     "TFD14DALFR000A",
+     "TFD175ALFR000A",
+     "TFD17DALFR000A",
+     "TFD210ALFR000A",
+     "TFD215ALAH000A",
+     "TFD21DALFR000A",
+     "TFD235ALAH000A",
+     "TFD245ALFR000A",
+     "TFD24DALFR000A",
+     "TFD260ALAH000A"
+    ]
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "000000000",
+      "to": "722199999"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Serials before 7222*****. Units built into the air handler/furnace or with the \"Perfect Fit\" upgrade are not included.",
+   "units": "About 135,000"
+  },
+  {
+   "id": "cpsc-08-073",
+   "title": "Carrier / Bryant PTACs and PTHPs (2002-2005): heater can break",
+   "date": "2007-11-07",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/Packaged-Terminal-Air-Conditioners-and-Heat-Pumps-Recalled-by-Carrier-Due-to-Fire-Hazard",
+   "brands": [
+    "carrier"
+   ],
+   "brandNames": [
+    "Carrier",
+    "Bryant",
+    "FAST"
+   ],
+   "product": "PTACs / PTHPs",
+   "hazard": "The electric heater can break, a fire risk.",
+   "remedy": "Do not use heat until inspected; free repair.",
+   "models": {
+    "prefixes": [
+     "52C",
+     "52P",
+     "84"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2002-01",
+     "to": "2005-12"
+    }
+   },
+   "notes": "Made 2002-2005; full serial list from Carrier.",
+   "requireBrand": true,
+   "conditional": true,
+   "units": "About 185,000"
+  },
+  {
+   "id": "cpsc-08-136",
+   "title": "Venmar-built HRVs/ERVs: thermal protector can fail",
+   "date": "2007-12-13",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/Venmar-Ventilation-Inc-Recalls-Heat-Recovery-Ventilators-Due-to-Fire-Hazard",
+   "brands": [
+    "carrier",
+    "rheem",
+    "venmar",
+    "broan"
+   ],
+   "brandNames": [
+    "Venmar",
+    "Vane",
+    "Rheem",
+    "Ruud",
+    "Protech",
+    "Carrier",
+    "Bryant",
+    "Broan"
+   ],
+   "product": "HRVs / ERVs",
+   "hazard": "The motor thermal protector can fail, a fire risk.",
+   "remedy": "Turn off and unplug; free inspection and repair.",
+   "models": {
+    "prefixes": [
+     "84ERV",
+     "84HRV"
+    ],
+    "exact": [
+     "ERV200HC",
+     "ERVBBLHU1200",
+     "ERVCCLHU1150",
+     "ERVCCLHU1200",
+     "HRV100H",
+     "HRV200H",
+     "HRVBBLHA1250",
+     "HRVBBSVU1200",
+     "HRVCCLHA1150",
+     "HRVCCLHA1250",
+     "HRVCCLVU1150",
+     "HRVCCLVU1200",
+     "HRVCCSVU1150",
+     "HRVCCSVU1200"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2006-10",
+     "to": "2007-08"
+    }
+   },
+   "notes": "Made October 2006 to August 2007.",
+   "units": "About 1,100"
+  },
+  {
+   "id": "cpsc-08-530",
+   "title": "McQuay / Remington ComfortPac PTACs and PTHPs: heater wiring can spark",
+   "date": "2007-12-20",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/McQuay-Recalls-Air-ConditionersHeat-Pumps-Following-Fires",
+   "brands": [
+    "mcquay",
+    "remington"
+   ],
+   "brandNames": [
+    "McQuay",
+    "Remington"
+   ],
+   "product": "PTACs / PTHPs",
+   "hazard": "Heater element wires can overheat and spark.",
+   "remedy": "Stop using; free repair kit.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "PTAC12B208KXBA",
+     "PTAC12B208KXCA",
+     "PTAC12B265MXBA",
+     "PTAC12B265MXCA",
+     "PTAC15B208KXBA",
+     "PTAC15B208KXCA",
+     "PTAC15B265MXBA",
+     "PTAC15B265MXCA",
+     "PTHP12B208KXBA",
+     "PTHP12B208KXCA",
+     "PTHP12B265MXBA",
+     "PTHP12B265MXCA",
+     "PTHP15B208KXBA",
+     "PTHP15B208KXCA",
+     "PTHP15B265MXBA",
+     "PTHP15B265MXCA"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "\"B\" and \"B+\" vintage units; power cord part 105575703 (208/230 V) or 105575803 (265 V).",
+   "units": "About 8,800"
+  },
+  {
+   "id": "cpsc-08-545",
+   "title": "Greenheck indirect gas-fired furnaces: ignition module can fail to shut down",
+   "date": "2008-02-21",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/Greenheck-Fan-Recalls-Indirect-Gas-Fired-Furnaces-Due-to-Risk-of-Fire",
+   "brands": [
+    "greenheck"
+   ],
+   "brandNames": [
+    "Greenheck"
+   ],
+   "product": "indirect gas-fired make-up air furnaces",
+   "hazard": "The ignition module can fail to shut the unit off on high temperature.",
+   "remedy": "Free repair.",
+   "models": {
+    "prefixes": [
+     "ERCH",
+     "ERH",
+     "IG",
+     "PVF"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Only units with ignition control module 35-615922-125.",
+   "requireBrand": true,
+   "conditional": true,
+   "units": "About 1,500"
+  },
+  {
+   "id": "cpsc-08-199",
+   "title": "Rinnai EnergySaver RHFE-431 / 556 direct-vent wall furnaces: gasket can leak CO",
+   "date": "2008-02-21",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/Rinnai-Recalls-Wall-Furnaces-Due-to-Carbon-Monoxide-Hazard",
+   "brands": [
+    "rinnai"
+   ],
+   "brandNames": [
+    "Rinnai"
+   ],
+   "product": "direct-vent wall furnaces",
+   "hazard": "A gasket can fail and leak carbon monoxide.",
+   "remedy": "Stop using; free repair kit.",
+   "models": {
+    "prefixes": [
+     "RHFE431",
+     "RHFE556"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "0002",
+      "to": "0712"
+     }
+    ],
+    "dates": {
+     "from": "2000-02",
+     "to": "2007-12"
+    }
+   },
+   "notes": "Built February 2000 to December 2007; serial first four digits are YYMM.",
+   "units": "About 52,000"
+  },
+  {
+   "id": "cpsc-08-241",
+   "title": "A.O. Smith / State 75-gal gas water heaters: hot flue and exhaust leak",
+   "date": "2008-04-03",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/AO-Smith-Recalls-Gas-Water-Heaters-Due-to-Fire-and-Carbon-Monoxide-Hazards",
+   "brands": [
+    "aosmith"
+   ],
+   "brandNames": [
+    "A.O. Smith",
+    "State"
+   ],
+   "product": "gas tank water heaters (75 gal)",
+   "hazard": "Flue gas can get too hot and exhaust can spill into the room.",
+   "remedy": "Stop using; free repair.",
+   "models": {
+    "prefixes": [
+     "FCG75300",
+     "FCG75301",
+     "GS675CRRS",
+     "GS675XRRS"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "L07A071460",
+      "to": "L07A144966",
+      "models": [
+       "FCG75"
+      ]
+     },
+     {
+      "from": "M07A009387",
+      "to": "M07A072884",
+      "models": [
+       "FCG75"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "A.O. Smith serial ranges L07A071460-L07A144966 or M07A009387-M07A072884. The notice table gives no serial range for the State models GS6 75 XRR S / GS6 75 CRR S.",
+   "units": "About 1,500"
+  },
+  {
+   "id": "cpsc-08-555",
+   "title": "Goodman GPG packaged gas/electric units: wrong electrical data on serial plate",
+   "date": "2008-04-03",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/Goodman-Manufacturing-Co-Recalls-Heating-and-Cooling-Units-Due-to-Fire-Hazard",
+   "brands": [
+    "goodman"
+   ],
+   "brandNames": [
+    "Goodman"
+   ],
+   "product": "packaged gas/electric units",
+   "hazard": "Wrong ratings on the plate can lead to undersized wiring and fire.",
+   "remedy": "Free new plate and wiring inspection.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "GPG13480901AC",
+     "GPG13481151AC",
+     "GPG13600901BB",
+     "GPG13601151BB",
+     "GPG13601401BB"
+    ]
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "0712",
+      "to": "0712"
+     },
+     {
+      "from": "0801",
+      "to": "0802"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 1,000"
+  },
+  {
+   "id": "cpsc-08-567",
+   "title": "Williamson-Thermoflo GWS / GWI boilers: CO if vent leaks",
+   "date": "2008-05-06",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/Williamson-Thermoflo-Gas-Boilers-Recalled-Due-to-Carbon-Monoxide-Hazard",
+   "brands": [
+    "williamson-thermoflo",
+    "weil-mclain"
+   ],
+   "brandNames": [
+    "Williamson-Thermoflo"
+   ],
+   "product": "gas boilers",
+   "hazard": "A vent leak can let CO into the building.",
+   "remedy": "Free safety inspection and repair.",
+   "models": {
+    "prefixes": [
+     "GWI063",
+     "GWI095",
+     "GWI127",
+     "GWI158",
+     "GWS127",
+     "GWS158"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "CP5160092",
+      "to": "CP5663040",
+      "models": [
+       "GWS"
+      ]
+     },
+     {
+      "from": "CP4363986",
+      "to": "CP5699844",
+      "models": [
+       "GWI"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 1,800"
+  },
+  {
+   "id": "cpsc-08-566",
+   "title": "Weil-McLain CGs / CGi boilers: CO if vent leaks",
+   "date": "2008-05-06",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/Weil-McLain-Gas-Boilers-Recalled-Due-to-Carbon-Monoxide-Hazard",
+   "brands": [
+    "weil-mclain"
+   ],
+   "brandNames": [
+    "Weil-McLain"
+   ],
+   "product": "gas boilers",
+   "hazard": "A vent leak can let CO into the building.",
+   "remedy": "Free safety inspection and repair.",
+   "models": {
+    "prefixes": [
+     "CGI3",
+     "CGI5",
+     "CGI6",
+     "CGS3",
+     "CGS4",
+     "CGS5",
+     "CGS6"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "CP5071501",
+      "to": "CP5694976",
+      "models": [
+       "CGS"
+      ]
+     },
+     {
+      "from": "CP4134351",
+      "to": "CP5698635",
+      "models": [
+       "CGI"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "CGi models are Series 2.",
+   "units": "About 32,000"
+  },
+  {
+   "id": "cpsc-08-369",
+   "title": "Venmar CES light-commercial HRVs: motor can overheat",
+   "date": "2008-08-20",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/Venmar-CES-Inc-Recalls-Heat-Recovery-Ventilators-Due-to-Fire-Hazard",
+   "brands": [
+    "carrier",
+    "york",
+    "icp",
+    "broan",
+    "venmar"
+   ],
+   "brandNames": [
+    "Flair",
+    "Venmar",
+    "PrepAir",
+    "vanEE",
+    "Carrier",
+    "York",
+    "Heil",
+    "Aston",
+    "Broan",
+    "Venmate"
+   ],
+   "product": "light-commercial HRVs",
+   "hazard": "Motors can overheat, a fire risk.",
+   "remedy": "Disconnect; free repair.",
+   "models": {
+    "prefixes": [
+     "62AA064",
+     "62AA127",
+     "HRV1150",
+     "HRV1200I",
+     "HRV600I",
+     "HRV650",
+     "PREPAIR1200I",
+     "PREPAIR600I",
+     "VIXRD",
+     "VRC300",
+     "VRC600"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "No date range given. The \"X\" characters in the notice models can be any letter or digit.",
+   "conditional": true,
+   "units": "About 3,400"
+  },
+  {
+   "id": "cpsc-08-602",
+   "title": "Goodman-built 5 kW PTACs (Amana, Comfort-Aire, Century): power cord can overheat",
+   "date": "2008-08-27",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/Goodman-Company-Recalls-Air-ConditionerHeat-Pump-PTAC-Units-Due-to-Fire-Hazard",
+   "brands": [
+    "goodman",
+    "heat-controller"
+   ],
+   "brandNames": [
+    "Amana",
+    "Comfort-Aire",
+    "Century"
+   ],
+   "product": "PTACs",
+   "hazard": "Power cords can overheat.",
+   "remedy": "Free replacement power cord.",
+   "models": {
+    "prefixes": [
+     "PT???3?50",
+     "EKT???150"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "0702112056",
+      "to": "0804237539"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Models PTxxx3x50xx (Amana) and EKTxxx-150x (Comfort-Aire, Century); ? = any character. Re-announced December 2009 (10-058).",
+   "units": "About 30,000",
+   "related": [
+    {
+     "id": "cpsc-10-058",
+     "date": "2009-12-08",
+     "url": "https://www.cpsc.gov/Recalls/2010/Goodman-Company-Reannounces-Recall-of-Air-ConditionerHeat-Pump-Units-Due-to-Fire-Hazard"
+    }
+   ]
+  },
+  {
+   "id": "cpsc-08-397",
+   "title": "PB Heat (Peerless) DE / PSC II boilers: pressure switch may not shut down",
+   "date": "2008-09-11",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2008/PB-Heat-Recalls-Gas-Boilers-Due-to-Carbon-Monoxide-Hazard",
+   "brands": [
+    "pb-heat",
+    "peerless"
+   ],
+   "brandNames": [
+    "Peerless (PB Heat)"
+   ],
+   "product": "gas boilers",
+   "hazard": "A faulty pressure switch may not shut the boiler down when the vent is blocked, causing CO.",
+   "remedy": "Free inspection and repair.",
+   "models": {
+    "prefixes": [
+     "DE03",
+     "DE04",
+     "DE05",
+     "DE06",
+     "PSCII03",
+     "PSCII04",
+     "PSCII05",
+     "PSCII06"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "5040768",
+      "to": "5052860",
+      "models": [
+       "DE"
+      ]
+     },
+     {
+      "from": "5040777",
+      "to": "5052166",
+      "models": [
+       "PSCII"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Units with the Endura ES2035 pressure switch.",
+   "conditional": true,
+   "units": "About 1,200"
+  },
+  {
+   "id": "cpsc-09-002",
+   "title": "Viessmann Vitodens 200 boilers: O-ring gas leak",
+   "date": "2008-10-02",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2009/Viessmann-US-Recalls-Boilers-Due-to-Fire-Hazard",
+   "brands": [
+    "viessmann"
+   ],
+   "brandNames": [
+    "Viessmann"
+   ],
+   "product": "wall-hung condensing boilers",
+   "hazard": "The boiler can leak gas.",
+   "remedy": "Stop using (weather permitting); free O-ring replacement.",
+   "models": {
+    "prefixes": [
+     "WB21144",
+     "WB21560",
+     "WB2624",
+     "WB2832"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "71670632",
+      "to": "71670636",
+      "models": [
+       "WB2624C"
+      ]
+     },
+     {
+      "from": "71703172",
+      "to": "71703176",
+      "models": [
+       "WB2624C"
+      ]
+     },
+     {
+      "from": "71670642",
+      "to": "71670646",
+      "models": [
+       "WB2624"
+      ]
+     },
+     {
+      "from": "71703182",
+      "to": "71703186",
+      "models": [
+       "WB2624"
+      ]
+     },
+     {
+      "from": "71670652",
+      "to": "71670656",
+      "models": [
+       "WB2832"
+      ]
+     },
+     {
+      "from": "71703192",
+      "to": "71703196",
+      "models": [
+       "WB2832"
+      ]
+     },
+     {
+      "from": "71670662",
+      "to": "71670666",
+      "models": [
+       "WB21144"
+      ]
+     },
+     {
+      "from": "71885782",
+      "to": "71885786",
+      "models": [
+       "WB21144"
+      ]
+     },
+     {
+      "from": "71670672",
+      "to": "71670676",
+      "models": [
+       "WB21560"
+      ]
+     },
+     {
+      "from": "71885772",
+      "to": "71885776",
+      "models": [
+       "WB21560"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Serial prefix by model, and the 8th digit must be 2-6. Vitodens 100 not included.",
+   "units": "About 4,600"
+  },
+  {
+   "id": "cpsc-09-008",
+   "title": "Effikal RVGP-PC vent dampers on atmospheric gas boilers: CO risk",
+   "date": "2008-10-09",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2009/Gas-Vent-Dampers-Recalled-by-Effikal-Due-to-Carbon-Monoxide-Hazard",
+   "brands": [
+    "effikal",
+    "burnham",
+    "crown",
+    "weil-mclain",
+    "williamson-thermoflo",
+    "laars",
+    "lochinvar",
+    "peerless",
+    "raypak",
+    "new-yorker",
+    "hydrotherm",
+    "rbi",
+    "smith",
+    "allied-engineering",
+    "union-steam"
+   ],
+   "brandNames": [
+    "Effikal (damper)",
+    "Allied Engineering",
+    "Burnham",
+    "Crown",
+    "Hydro Therm",
+    "Laars",
+    "Lochinvar",
+    "RBI",
+    "Smith",
+    "New Yorker",
+    "Peerless",
+    "Raypak",
+    "Union Steam",
+    "Weil-McLain",
+    "Williamson-Thermoflo"
+   ],
+   "product": "automatic gas vent dampers",
+   "hazard": "The damper can fail; if the blocked-vent switch does not trip, CO can spill.",
+   "remedy": "Stop using (weather permitting); free damper replacement.",
+   "models": {
+    "prefixes": [
+     "RVGPPC"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "3538074",
+      "to": "3687571"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Damper date codes 0728 to 0809; damper serials 3588428-3687571 (Burnham/New Yorker to 3647820/3647827; Weil-McLain and Williamson-Thermoflo 3538074-3647830). Range here is the union; check the brand-specific limits.",
+   "conditional": true,
+   "units": "About 45,000"
+  },
+  {
+   "id": "cpsc-09-104",
+   "title": "Rheem / Ruud / United Refrigeration oil furnaces: burner can run with blower off",
+   "date": "2009-01-22",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2009/Rheem-Recalls-to-Repair-Oil-Fired-Furnaces-Due-to-Fire-Hazard",
+   "brands": [
+    "rheem",
+    "united-refrigeration"
+   ],
+   "brandNames": [
+    "Rheem Classic",
+    "Ruud Achiever",
+    "United Refrigeration Thermal Zone"
+   ],
+   "product": "oil furnaces",
+   "hazard": "If miswired, the oil burner can keep firing after the blower stops.",
+   "remedy": "Free inspection and repair by the installer.",
+   "models": {
+    "prefixes": [
+     "ROBF",
+     "ROPF",
+     "TZODH",
+     "TZOUP"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2006-01",
+     "to": "2008-11"
+    }
+   },
+   "notes": "Date code = 4 digits after \"M\" in the serial (week+year): 0106-5206, 0107-5207, 0108-4808. Month range here is converted from the week codes.",
+   "units": "About 14,000"
+  },
+  {
+   "id": "cpsc-09-752",
+   "title": "Buderus GB142 wall-hung boilers: connector can overheat",
+   "date": "2009-07-09",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2009/Bosch-Thermotechnology-Recalls-Boilers-Due-to-Fire-Hazard",
+   "brands": [
+    "bosch"
+   ],
+   "brandNames": [
+    "Buderus"
+   ],
+   "product": "wall-hung condensing boilers",
+   "hazard": "An electrical connector can overheat.",
+   "remedy": "Stop using; free repair.",
+   "models": {
+    "prefixes": [
+     "GB14224",
+     "GB14230",
+     "GB14245",
+     "GB14260"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Only date codes 7246 through 7256; units with a green sticker inside the control drawer are already fixed.",
+   "conditional": true,
+   "units": "About 90"
+  },
+  {
+   "id": "cpsc-09-769",
+   "title": "WoodMaster AFS 900 outdoor wood furnaces: hopper fire",
+   "date": "2009-09-17",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2009/Furnaces-Recalled-by-Northwest-Manufacturing-Due-to-Fire-Hazard",
+   "brands": [
+    "woodmaster",
+    "northwest-manufacturing"
+   ],
+   "brandNames": [
+    "WoodMaster"
+   ],
+   "product": "outdoor wood furnaces",
+   "hazard": "A failed temperature gauge can let the fuel hopper catch fire.",
+   "remedy": "Stop using; free repair.",
+   "models": {
+    "prefixes": [
+     "AFS900"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 600"
+  },
+  {
+   "id": "cpsc-09-770",
+   "title": "Buderus GB312 floor boilers: ignition fault can damage venting (CO)",
+   "date": "2009-09-23",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2009/Gas-Boilers-Recalled-by-Bosch-Thermotechnology-Corp-Due-to-Carbon-Monoxide-Poisoning-Hazard",
+   "brands": [
+    "bosch"
+   ],
+   "brandNames": [
+    "Buderus"
+   ],
+   "product": "floor-standing condensing boilers",
+   "hazard": "Weak transformer output can cause ignition problems that damage the venting.",
+   "remedy": "Inspected and repaired by Bosch.",
+   "models": {
+    "prefixes": [
+     "GB312120",
+     "GB312160",
+     "GB312200",
+     "GB312240",
+     "GB312280",
+     "GB31290"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "85"
+  },
+  {
+   "id": "cpsc-10-087",
+   "title": "Watts 1-inch 140X-9 T&P relief valves (large water heaters) may not relieve",
+   "date": "2009-12-22",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2010/Temperature-and-Pressure-Relief-Valves-for-Large-Water-Heaters-Recalled-by-Watts-Regulator-Due-to-Rupture-and-Burn-Hazards",
+   "brands": [
+    "watts"
+   ],
+   "brandNames": [
+    "Watts"
+   ],
+   "product": "T&P relief valves",
+   "hazard": "The valve may not relieve pressure, risking tank rupture.",
+   "remedy": "Free repair.",
+   "models": {
+    "prefixes": [
+     "140X9"
+    ],
+    "exact": [
+     "0259708",
+     "0259844",
+     "0259924",
+     "0259925",
+     "0259930"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Date codes 0641R through 0930R, printed after \"M15\" on the tag.",
+   "conditional": true,
+   "units": "About 900"
+  },
+  {
+   "id": "cpsc-10-743",
+   "title": "Comverge module inside TXU Energy (White-Rodgers) thermostats can overheat",
+   "date": "2010-06-17",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2010/Comverge-Recalls-Communication-Module-Inside-TXU-Energy-Thermostats-Due-to-Risk-of-Fire-Hazard",
+   "brands": [
+    "white-rodgers",
+    "comverge",
+    "txu-energy"
+   ],
+   "brandNames": [
+    "TXU Energy",
+    "White-Rodgers"
+   ],
+   "product": "programmable thermostats",
+   "hazard": "The communication module can overheat.",
+   "remedy": "Free module replacement.",
+   "models": {
+    "prefixes": [],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1015857",
+      "to": "1022518"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Only TXU Energy thermostats, serial 1015857 to 1022518 (on top of the housing).",
+   "allModels": true,
+   "requireBrand": true,
+   "conditional": true,
+   "units": "About 6,300"
+  },
+  {
+   "id": "cpsc-10-751",
+   "title": "Bosch boiler survey kit adapter on Buderus GB142 can leak gas",
+   "date": "2010-08-09",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2010/Bosch-Thermotechnology-Recalls-Boiler-Survey-Kits-Due-to-Fire-Hazard",
+   "brands": [
+    "bosch"
+   ],
+   "brandNames": [
+    "Buderus"
+   ],
+   "product": "service kit used on wall-hung boilers",
+   "hazard": "A silver gas-pipe adapter from the kit can leak gas.",
+   "remedy": "Ask the servicer; free removal and repair.",
+   "models": {
+    "prefixes": [
+     "GB14224",
+     "GB14230",
+     "GB14245",
+     "GB14260"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Only boilers serviced after February 1, 2010 with service kit 8718600187 installed.",
+   "conditional": true,
+   "units": "About 1,500"
+  },
+  {
+   "id": "cpsc-11-096",
+   "title": "White-Rodgers 1F88 / 1F85RF-275 utility programmable thermostats: battery leak fire",
+   "date": "2011-01-12",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2011/White-Rodgers-Recalls-Home-Heating-and-Cooling-Thermostats",
+   "brands": [
+    "white-rodgers",
+    "emerson"
+   ],
+   "brandNames": [
+    "White-Rodgers"
+   ],
+   "product": "programmable thermostats",
+   "hazard": "The thermostat keeps charging the AA backup batteries, which can leak and catch fire.",
+   "remedy": "Remove the AA batteries; free repair kit.",
+   "models": {
+    "prefixes": [
+     "1F88"
+    ],
+    "exact": [
+     "1F85RF275"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2005-01",
+     "to": "2010-09"
+    }
+   },
+   "notes": "Date codes beginning 05-09 or 1001-1039 (year+week), inside the front cover.",
+   "units": "About 180,000 in the United States and 8,300 in Canada"
+  },
+  {
+   "id": "cpsc-11-197",
+   "title": "Lennox TUA garage heaters built without rollout switch",
+   "date": "2011-04-14",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2011/Lennox-Industries-Recalls-to-Repair-Garage-Heaters-Due-to-Fire-Hazard",
+   "brands": [
+    "lennox"
+   ],
+   "brandNames": [
+    "Lennox"
+   ],
+   "product": "gas unit/garage heaters",
+   "hazard": "Some heaters lack the required flame rollout switch.",
+   "remedy": "Stop using; free inspection and repair.",
+   "models": {
+    "prefixes": [
+     "TUA060SNAF1",
+     "TUA100SNAF1",
+     "TUA100SNSF1",
+     "TUA125SNAF1",
+     "TUA125SNSF1"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "5609H",
+      "to": "5610M",
+      "models": [
+       "TUA060"
+      ]
+     },
+     {
+      "from": "6004G",
+      "to": "6010L",
+      "models": [
+       "TUA100",
+       "TUA125"
+      ]
+     },
+     {
+      "from": "5604G",
+      "to": "5610L",
+      "models": [
+       "TUA100",
+       "TUA125"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Ranges compare the first five serial characters (e.g. 5609H#### to 5610M#####).",
+   "units": "About 440"
+  },
+  {
+   "id": "cpsc-11-198",
+   "title": "ADP FOA unit heaters built without rollout switch",
+   "date": "2011-04-14",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2011/ADP-Recalls-to-Repair-Unit-Heaters-Due-to-Fire-Hazard1",
+   "brands": [
+    "adp",
+    "lennox"
+   ],
+   "brandNames": [
+    "ADP"
+   ],
+   "product": "gas unit heaters",
+   "hazard": "Some heaters lack the required flame rollout switch.",
+   "remedy": "Stop using; free inspection and repair.",
+   "models": {
+    "prefixes": [
+     "FOAN100111",
+     "FOAN125111",
+     "FOAN60111",
+     "FOAP100111",
+     "FOAP125111"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "5609K",
+      "to": "5610M",
+      "models": [
+       "FOAN60"
+      ]
+     },
+     {
+      "from": "6003J",
+      "to": "6010L",
+      "models": [
+       "FOAN100",
+       "FOAP100",
+       "FOAN125",
+       "FOAP125"
+      ]
+     },
+     {
+      "from": "5603J",
+      "to": "5610L",
+      "models": [
+       "FOAN100",
+       "FOAP100",
+       "FOAN125",
+       "FOAP125"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 400"
+  },
+  {
+   "id": "cpsc-11-247",
+   "title": "GE Zoneline PTACs (2010-2011): heater component can fail",
+   "date": "2011-06-14",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2011/General-Electric-Sharp-Recalls-GE-Air-Conditioning-and-Heating-Units-Due-to-Fire-Hazard1",
+   "brands": [
+    "ge"
+   ],
+   "brandNames": [
+    "GE"
+   ],
+   "product": "PTACs / PTHPs",
+   "hazard": "A heating-system component can fail and start a fire.",
+   "remedy": "Do not use heat; free repair.",
+   "models": {
+    "prefixes": [
+     "AZ41",
+     "AZ61"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "AT",
+      "to": "AT"
+     },
+     {
+      "from": "DT",
+      "to": "DT"
+     },
+     {
+      "from": "FT",
+      "to": "FT"
+     },
+     {
+      "from": "GT",
+      "to": "GT"
+     },
+     {
+      "from": "HT",
+      "to": "HT"
+     },
+     {
+      "from": "LT",
+      "to": "LT"
+     },
+     {
+      "from": "MT",
+      "to": "MT"
+     },
+     {
+      "from": "RT",
+      "to": "RT"
+     },
+     {
+      "from": "ST",
+      "to": "ST"
+     },
+     {
+      "from": "TT",
+      "to": "TT"
+     },
+     {
+      "from": "VT",
+      "to": "VT"
+     },
+     {
+      "from": "ZT",
+      "to": "ZT"
+     },
+     {
+      "from": "AV",
+      "to": "AV"
+     },
+     {
+      "from": "DV",
+      "to": "DV"
+     },
+     {
+      "from": "FV",
+      "to": "FV"
+     }
+    ],
+    "dates": {
+     "from": "2010-01",
+     "to": "2011-03"
+    }
+   },
+   "notes": "Built January 2010 to March 2011; serial beginning with the two letters listed.",
+   "units": "About 90,600"
+  },
+  {
+   "id": "cpsc-12-074",
+   "title": "Navien CR / CC tankless water heaters (2008): vent collar can detach (CO)",
+   "date": "2011-12-27",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2012/Navien-Recalls-Tankless-Water-Heaters-Due-to-Risk-of-Carbon-Monoxide-Poisoning",
+   "brands": [
+    "navien"
+   ],
+   "brandNames": [
+    "Navien"
+   ],
+   "product": "gas tankless water heaters",
+   "hazard": "The vent collar connection can come apart, risking CO.",
+   "remedy": "Stop using; free repair (vent collar parts replaced).",
+   "models": {
+    "prefixes": [
+     "CC180",
+     "CC210",
+     "CC240",
+     "CR180",
+     "CR210",
+     "CR240"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2008-01",
+     "to": "2008-12"
+    }
+   },
+   "notes": "Made in 2008 (year printed on the side label).",
+   "units": "About 13,000"
+  },
+  {
+   "id": "cpsc-13-715",
+   "title": "Amana APG packaged gas/electric unit: wrong electrical data on plate",
+   "date": "2013-01-04",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2013/Goodman-Company-Recalls-Amana-Heating-and-Cooling-Units-Due-to-Fire-Hazard",
+   "brands": [
+    "goodman"
+   ],
+   "brandNames": [
+    "Amana"
+   ],
+   "product": "packaged gas/electric units",
+   "hazard": "Wrong ratings on the serial plate can lead to undersized wiring.",
+   "remedy": "Free new plate and wiring inspection.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "APG154911541BA"
+    ]
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1206",
+      "to": "1210"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 155"
+  },
+  {
+   "id": "cpsc-14-035",
+   "title": "Crown CWD cast-iron boilers: pressure switch may not stop burners (CO)",
+   "date": "2013-12-03",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2014/Crown-Boiler-Recalls-Home-Heating-Boilers",
+   "brands": [
+    "crown"
+   ],
+   "brandNames": [
+    "Crown"
+   ],
+   "product": "gas boilers",
+   "hazard": "With a blocked vent the air pressure switch may not shut the burners off.",
+   "remedy": "Free in-home repair.",
+   "models": {
+    "prefixes": [
+     "CWD"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2005-05",
+     "to": "2013-07"
+    }
+   },
+   "notes": "Built May 1, 2005 to July 1, 2013 (date on the rating label, or two-letter codes EB through FJ).",
+   "units": "About 2,200"
+  },
+  {
+   "id": "cpsc-14-077",
+   "title": "New Yorker PVCG boilers: pressure switch may not stop burners (CO)",
+   "date": "2014-01-09",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2014/New-Yorker-Boiler-Recalls-Home-Heating-Boilers",
+   "brands": [
+    "new-yorker"
+   ],
+   "brandNames": [
+    "New Yorker"
+   ],
+   "product": "gas boilers",
+   "hazard": "With a blocked vent the air pressure switch may not shut the burners off.",
+   "remedy": "Free inspection and repair.",
+   "models": {
+    "prefixes": [
+     "PVCG30API",
+     "PVCG40API",
+     "PVCG50ANI",
+     "PVCG50API",
+     "PVCG60ANI",
+     "PVCG70ANI",
+     "PVCG80ANI",
+     "PVCG90ANI"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "65320695",
+      "to": "65383954"
+     }
+    ],
+    "dates": {
+     "from": "2012-05",
+     "to": "2013-02"
+    }
+   },
+   "notes": "",
+   "units": "About 191"
+  },
+  {
+   "id": "cpsc-14-076",
+   "title": "U.S. Boiler ESC / PVG / SCG boilers: pressure switch may not stop burners (CO)",
+   "date": "2014-01-09",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2014/US-Boiler-Recalls-Home-Heating-Boilers",
+   "brands": [
+    "us-boiler"
+   ],
+   "brandNames": [
+    "U.S. Boiler"
+   ],
+   "product": "gas boilers",
+   "hazard": "With a blocked vent the air pressure switch may not shut the burners off.",
+   "remedy": "Free inspection and repair.",
+   "models": {
+    "prefixes": [
+     "ESC3",
+     "ESC4",
+     "ESC5",
+     "ESC6",
+     "ESC7",
+     "ESC8",
+     "ESC9",
+     "PVG3",
+     "PVG4",
+     "PVG5",
+     "PVG6",
+     "PVG7",
+     "PVG8",
+     "PVG9",
+     "SCG3",
+     "SCG4",
+     "SCG5",
+     "SCG6",
+     "SCG7",
+     "SCG8",
+     "SCG9"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "65249110",
+      "to": "65382278",
+      "models": [
+       "ESC"
+      ]
+     },
+     {
+      "from": "64870666",
+      "to": "65385748",
+      "models": [
+       "PVG"
+      ]
+     },
+     {
+      "from": "97939433",
+      "to": "97939433",
+      "models": [
+       "PVG"
+      ]
+     },
+     {
+      "from": "35200197",
+      "to": "35200197",
+      "models": [
+       "SCG"
+      ]
+     },
+     {
+      "from": "65283322",
+      "to": "65858729",
+      "models": [
+       "SCG"
+      ]
+     }
+    ],
+    "dates": {
+     "from": "2005-12",
+     "to": "2013-02"
+    }
+   },
+   "notes": "",
+   "units": "About 26,000 in the United States and about 310 in Canada"
+  },
+  {
+   "id": "cpsc-14-166",
+   "title": "White-Rodgers blue-screen digital thermostats (many brands): battery leak fire",
+   "date": "2014-04-30",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2014/White-Rodgers-Recalls-Home-Heating-and-Cooling-Thermostats",
+   "brands": [
+    "white-rodgers",
+    "emerson",
+    "rheem",
+    "nordyne"
+   ],
+   "brandNames": [
+    "COMFORTSENTRY",
+    "DICO",
+    "Emerson",
+    "Frigidaire",
+    "Maytag",
+    "Nutone",
+    "Partners Choice",
+    "Rheem",
+    "Ruud",
+    "Unico",
+    "WaterFurnace",
+    "Westinghouse",
+    "White-Rodgers",
+    "Zonefirst"
+   ],
+   "product": "digital thermostats",
+   "hazard": "Alkaline batteries can leak onto the board, a fire risk.",
+   "remedy": "If no battery icon shows on the left of the screen, free repair or replacement.",
+   "models": {
+    "prefixes": [
+     "1F8?04"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Four models; the firm's recall page calls them \"1F8x-04xx\". Recalled units show no battery icon on the left of the blue screen. Sold January 2006 to December 2013.",
+   "conditional": true,
+   "units": "About 740,000 in the United States and 403,000 in Canada"
+  },
+  {
+   "id": "cpsc-14-203",
+   "title": "Weil-McLain Ultra boilers: manifold cap can crack (gas leak)",
+   "date": "2014-06-10",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2014/Weil-McLain-Recalls-Ultra-Series-Boilers",
+   "brands": [
+    "weil-mclain"
+   ],
+   "brandNames": [
+    "Weil-McLain"
+   ],
+   "product": "condensing gas boilers",
+   "hazard": "A manifold cap can crack and release gas.",
+   "remedy": "Stop using, shut gas off; free inspection and repair.",
+   "models": {
+    "prefixes": [
+     "ULTRA105",
+     "ULTRA155",
+     "ULTRA230",
+     "ULTRA80"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "CP6557046",
+      "to": "CP6955985"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 7,900 in the United States and 540 in Canada"
+  },
+  {
+   "id": "cpsc-14-737",
+   "title": "Trane XB300 / American Standard Silver SI condensers: weak ground screws",
+   "date": "2014-06-24",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2014/Trane-Recalls-Air-Conditioning-Systems",
+   "brands": [
+    "trane"
+   ],
+   "brandNames": [
+    "Trane",
+    "American Standard"
+   ],
+   "product": "split AC outdoor units",
+   "hazard": "Ground screws may not hold, a shock risk.",
+   "remedy": "Shut off at the breaker; free repair through the dealer.",
+   "models": {
+    "prefixes": [
+     "2TTM3018A1000A",
+     "2TTM3024A1000A",
+     "2TTM3030A1000A",
+     "2TTM3036A1000A",
+     "2TTM3042A1000A",
+     "2TTM3048A1000A",
+     "2TTM3060A1000A",
+     "4A7M3018A1000A",
+     "4A7M3024A1000A",
+     "4A7M3030A1000A",
+     "4A7M3036A1000A",
+     "4A7M3042A1000A",
+     "4A7M3048A1000A",
+     "4A7M3060A1000A",
+     "4TTM3018A1000A",
+     "4TTM3018A1000B",
+     "4TTM3018A1000C",
+     "4TTM3024A1000A",
+     "4TTM3024A1000B",
+     "4TTM3024A1000C",
+     "4TTM3024B1000A",
+     "4TTM3030A1000A",
+     "4TTM3030A1000B",
+     "4TTM3030A1000C",
+     "4TTM3030B1000A",
+     "4TTM3036A1000A",
+     "4TTM3036A1000B",
+     "4TTM3036A1000C",
+     "4TTM3042A1000A",
+     "4TTM3042A1000B",
+     "4TTM3042A1000C",
+     "4TTM3048A1000A",
+     "4TTM3048A1000B",
+     "4TTM3048A1000C",
+     "4TTM3060A1000A",
+     "4TTM3060A1000B",
+     "4TTM3060A1000C"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "The notice lists 14 characters; units carry a 15th digit.",
+   "units": "About 100,600"
+  },
+  {
+   "id": "cpsc-14-263",
+   "title": "Goodman-built 3.5 kW PTACs (Amana, Century, Comfort-Aire, Goodman, York): power cord can overheat",
+   "date": "2014-08-27",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2014/Goodman-Company-Recalls-Air-Conditioning-and-Heating-Units",
+   "brands": [
+    "goodman",
+    "heat-controller",
+    "york"
+   ],
+   "brandNames": [
+    "Amana",
+    "Century",
+    "Comfort-Aire",
+    "Goodman",
+    "York International"
+   ],
+   "product": "PTACs / PTHPs",
+   "hazard": "Power cords can overheat.",
+   "remedy": "Unplug; free replacement cord.",
+   "models": {
+    "prefixes": [
+     "EKTC",
+     "EKTH",
+     "PMC",
+     "PMH",
+     "PTC",
+     "PTH",
+     "UCYB",
+     "UCYH"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "0701009633",
+      "to": "0804272329"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Notice identifies units by brand, 3.5 kW rating and serial 0701009633-0804272329 only. Model prefixes here are taken from other Goodman PTAC notices, not this one.",
+   "conditional": true,
+   "units": "About 233,500"
+  },
+  {
+   "id": "cpsc-15-703",
+   "title": "McDonnell & Miller 750-series low-water cut-offs: miswired probe/ground",
+   "date": "2014-10-09",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2015/Fluid-Handling-Recalls-Low-Water-Cut-Off-Control-Units-for-Hot-Water-or-Steam-Boilers",
+   "brands": [
+    "mcdonnell-miller",
+    "xylem"
+   ],
+   "brandNames": [
+    "McDonnell & Miller"
+   ],
+   "product": "boiler low-water cut-offs",
+   "hazard": "Ground and probe wires may be swapped, a fire/explosion risk.",
+   "remedy": "Free inspection, repair or replacement.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "750MT120",
+     "751MT120",
+     "751PMT120",
+     "752PMT24"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Only date codes G41 or H41 (inked inside the back plate).",
+   "conditional": true,
+   "units": "About 1,200"
+  },
+  {
+   "id": "cpsc-15-026",
+   "title": "Coaire / Quietside condensing tankless water heaters: overheating",
+   "date": "2014-11-13",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2015/Tankless-Water-Heaters-Recalled",
+   "brands": [
+    "coaire",
+    "quietside",
+    "daesung"
+   ],
+   "brandNames": [
+    "Coaire",
+    "Quietside"
+   ],
+   "product": "gas tankless water heaters",
+   "hazard": "The heaters can overheat, a fire risk.",
+   "remedy": "Stop using; free repair.",
+   "models": {
+    "prefixes": [],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "All models of these two brands (\"S-Line Condensing\").",
+   "allModels": true,
+   "requireBrand": true,
+   "units": "About 29,000 in the United States and 2,200 in Canada"
+  },
+  {
+   "id": "cpsc-15-107",
+   "title": "Giant gas water heaters: flame arrestor can fail",
+   "date": "2015-03-31",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2015/Giant-Factories-Recalls-Water-Heaters-Due-to-Risk-of-Fire-Explosion",
+   "brands": [
+    "giant"
+   ],
+   "brandNames": [
+    "Giant"
+   ],
+   "product": "gas tank water heaters",
+   "hazard": "The flame arrestor can fail, risking ignition of nearby flammable vapors.",
+   "remedy": "Free inspection and fix.",
+   "models": {
+    "prefixes": [
+     "UG3030MFN2UUS",
+     "UG4032LFP1UUS",
+     "UG5036LFP1UUS",
+     "UG5040LFN1UUS"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "A7093000",
+      "to": "A7093000",
+      "models": [
+       "UG3030MFN2UUS"
+      ]
+     },
+     {
+      "from": "A7176930",
+      "to": "A7176932",
+      "models": [
+       "UG3030MFN2UUS"
+      ]
+     },
+     {
+      "from": "A7125009",
+      "to": "A7125069",
+      "models": [
+       "UG4032LFP1UUS"
+      ]
+     },
+     {
+      "from": "A7129350",
+      "to": "A7129373",
+      "models": [
+       "UG4032LFP1UUS"
+      ]
+     },
+     {
+      "from": "A7136418",
+      "to": "A7136422",
+      "models": [
+       "UG4032LFP1UUS"
+      ]
+     },
+     {
+      "from": "A7170513",
+      "to": "A7170522",
+      "models": [
+       "UG4032LFP1UUS"
+      ]
+     },
+     {
+      "from": "A7170524",
+      "to": "A7170527",
+      "models": [
+       "UG4032LFP1UUS"
+      ]
+     },
+     {
+      "from": "A7177431",
+      "to": "A7177431",
+      "models": [
+       "UG4032LFP1UUS"
+      ]
+     },
+     {
+      "from": "A7182196",
+      "to": "A7182283",
+      "models": [
+       "UG4032LFP1UUS"
+      ]
+     },
+     {
+      "from": "A7120387",
+      "to": "A7120387",
+      "models": [
+       "UG5036LFP1UUS"
+      ]
+     },
+     {
+      "from": "A7120400",
+      "to": "A7120417",
+      "models": [
+       "UG5040LFN1UUS"
+      ]
+     },
+     {
+      "from": "A7121718",
+      "to": "A7121722",
+      "models": [
+       "UG5040LFN1UUS"
+      ]
+     },
+     {
+      "from": "A7147644",
+      "to": "A7147651",
+      "models": [
+       "UG5040LFN1UUS"
+      ]
+     },
+     {
+      "from": "A7181128",
+      "to": "A7181133",
+      "models": [
+       "UG5040LFN1UUS"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Only heaters with a gap between the tank bottom and combustion chamber.",
+   "conditional": true,
+   "units": "About 240"
+  },
+  {
+   "id": "cpsc-15-155",
+   "title": "John Wood oil-fired water heaters: misaligned combustion chamber",
+   "date": "2015-06-02",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2015/A-O-Smith-Recalls-John-Wood-Brand-Oil-Fired-Water-Heaters",
+   "brands": [
+    "john-wood",
+    "aosmith"
+   ],
+   "brandNames": [
+    "John Wood"
+   ],
+   "product": "oil-fired water heaters",
+   "hazard": "The combustion chamber can be misaligned and overheat the outer jacket.",
+   "remedy": "Turn off; free inspection and replacement.",
+   "models": {
+    "prefixes": [
+     "JW517",
+     "JW717"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1349A021678",
+      "to": "1503A016643",
+      "models": [
+       "JW517"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "JW717 range is printed as 1421M001517 through 436M000040 (end looks truncated), so JW717 is matched on model only.",
+   "units": "About 250"
+  },
+  {
+   "id": "cpsc-15-746",
+   "title": "Trane / American Standard 15 and 25 kW heaters in TAM7/TAM8 air handlers",
+   "date": "2015-08-14",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2015/Trane-and-American-Standard-Recall-Accessory-Heaters",
+   "brands": [
+    "trane"
+   ],
+   "brandNames": [
+    "Trane",
+    "American Standard"
+   ],
+   "product": "accessory electric heaters in air handlers",
+   "hazard": "A breaker wired with reverse polarity can let the heater overheat.",
+   "remedy": "Use cooling/off only; free inspection and replacement through the dealer.",
+   "models": {
+    "prefixes": [
+     "BAYEVBC15BK1BAA",
+     "BAYEVCC25BK1BAA",
+     "TAM7",
+     "TAM8"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1447B2BP1X",
+      "to": "1512B2CDDX",
+      "models": [
+       "BAYEVBC15BK1BAA"
+      ]
+     },
+     {
+      "from": "1503B2AP0X",
+      "to": "1513B2BHXX",
+      "models": [
+       "BAYEVCC25BK1BAA"
+      ]
+     }
+    ],
+    "dates": {
+     "from": "2014-11",
+     "to": "2015-03"
+    }
+   },
+   "notes": "Heaters made November 2014 to March 2015. Heater serial ranges as listed; check the heater nameplate inside the air handler.",
+   "conditionalModels": [
+    "TAM7",
+    "TAM8"
+   ],
+   "units": "About 3,900"
+  },
+  {
+   "id": "cpsc-16-025",
+   "title": "GE Zoneline PTACs: moisture and shorted parts can arc",
+   "date": "2015-11-03",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2016/GE-Recalls-GE-Air-Conditioning-and-Heating-Units",
+   "brands": [
+    "ge"
+   ],
+   "brandNames": [
+    "GE"
+   ],
+   "product": "PTACs",
+   "hazard": "Outdoor moisture plus two shorted parts can cause arcing near the heater.",
+   "remedy": "Free repair; keep the vent door closed meanwhile.",
+   "models": {
+    "prefixes": [
+     "AZ40E09E",
+     "AZ41E07E",
+     "AZ41E09E",
+     "AZ41E12E",
+     "AZ41E15E",
+     "AZ61H07E",
+     "AZ61H09E",
+     "AZ61H12E",
+     "AZ61H15E"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "AT",
+      "to": "AT"
+     },
+     {
+      "from": "AV",
+      "to": "AV"
+     },
+     {
+      "from": "AZ",
+      "to": "AZ"
+     },
+     {
+      "from": "DT",
+      "to": "DT"
+     },
+     {
+      "from": "DV",
+      "to": "DV"
+     },
+     {
+      "from": "DZ",
+      "to": "DZ"
+     },
+     {
+      "from": "FT",
+      "to": "FT"
+     },
+     {
+      "from": "FV",
+      "to": "FV"
+     },
+     {
+      "from": "FZ",
+      "to": "FZ"
+     },
+     {
+      "from": "GS",
+      "to": "GS"
+     },
+     {
+      "from": "GT",
+      "to": "GT"
+     },
+     {
+      "from": "GV",
+      "to": "GV"
+     },
+     {
+      "from": "GZ",
+      "to": "GZ"
+     },
+     {
+      "from": "HT",
+      "to": "HT"
+     },
+     {
+      "from": "HV",
+      "to": "HV"
+     },
+     {
+      "from": "HZ",
+      "to": "HZ"
+     },
+     {
+      "from": "LT",
+      "to": "LT"
+     },
+     {
+      "from": "LV",
+      "to": "LV"
+     },
+     {
+      "from": "LZ",
+      "to": "LZ"
+     },
+     {
+      "from": "MT",
+      "to": "MT"
+     },
+     {
+      "from": "MV",
+      "to": "MV"
+     },
+     {
+      "from": "MZ",
+      "to": "MZ"
+     },
+     {
+      "from": "RT",
+      "to": "RT"
+     },
+     {
+      "from": "RV",
+      "to": "RV"
+     },
+     {
+      "from": "RZ",
+      "to": "RZ"
+     },
+     {
+      "from": "ST",
+      "to": "ST"
+     },
+     {
+      "from": "SV",
+      "to": "SV"
+     },
+     {
+      "from": "SZ",
+      "to": "SZ"
+     },
+     {
+      "from": "TT",
+      "to": "TT"
+     },
+     {
+      "from": "TV",
+      "to": "TV"
+     },
+     {
+      "from": "TZ",
+      "to": "TZ"
+     },
+     {
+      "from": "VS",
+      "to": "VS"
+     },
+     {
+      "from": "VT",
+      "to": "VT"
+     },
+     {
+      "from": "VV",
+      "to": "VV"
+     },
+     {
+      "from": "VZ",
+      "to": "VZ"
+     },
+     {
+      "from": "ZS",
+      "to": "ZS"
+     },
+     {
+      "from": "ZT",
+      "to": "ZT"
+     },
+     {
+      "from": "ZV",
+      "to": "ZV"
+     },
+     {
+      "from": "ZZ",
+      "to": "ZZ"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Serial must begin with one of the listed letter pairs.",
+   "units": "About 33,500"
+  },
+  {
+   "id": "cpsc-16-102",
+   "title": "Goodman PTAC / Amana room AC power cord recall expanded",
+   "date": "2016-02-17",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2016/Goodman-Company-Expands-Recall-of-Air-Conditioning-and-Heating-Units",
+   "brands": [
+    "goodman",
+    "heat-controller",
+    "york"
+   ],
+   "brandNames": [
+    "Amana",
+    "Century",
+    "Comfort-Aire",
+    "Goodman",
+    "York International"
+   ],
+   "product": "PTACs / room air conditioners",
+   "hazard": "Power cords can overheat.",
+   "remedy": "Unplug; free replacement cord.",
+   "models": {
+    "prefixes": [
+     "EKTC",
+     "EKTH",
+     "PMC",
+     "PMH",
+     "PTC",
+     "PTH",
+     "UCYB",
+     "UCYH"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "0701009633",
+      "to": "0804272329"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Adds Amana room ACs (RAC) and any PTAC/RAC with a beige cord dated (MMYY) ending 06 or 07, or 0108 through 1808. Model prefixes are taken from other Goodman PTAC notices.",
+   "conditional": true,
+   "units": "About 5,300 (In addition, about 233,500 PTAC units were recalledin August 2014.)"
+  },
+  {
+   "id": "cpsc-16-729",
+   "title": "Viessmann Vitodens 200-W B2HB-45 / 57: overheating and CO",
+   "date": "2016-02-25",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2016/Viessmann-Recalls-Gas-Boilers",
+   "brands": [
+    "viessmann"
+   ],
+   "brandNames": [
+    "Viessmann"
+   ],
+   "product": "wall-hung condensing boilers",
+   "hazard": "The boiler can overheat and leak flue gas.",
+   "remedy": "Free inspection and repair.",
+   "models": {
+    "prefixes": [
+     "B2HB45",
+     "B2HB57"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "7554703501001105",
+      "to": "7554703501369106",
+      "models": [
+       "B2HB45"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Units with a blue dot / handwritten label are fixed. B2HB-57 range printed as 7554704501001102 to 7554703501411109 (end lower than start), so it is matched on model only.",
+   "units": "About 165 in the United States (in addition, about 141 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-16-731",
+   "title": "Carlin oil burners in Williamson / Thermoflo furnaces and boilers may not shut off",
+   "date": "2016-03-10",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2016/Carlin-Recalls-Williamson-and-Thermoflo-Furnaces-and-Boilers-Equipped-with-Carlin",
+   "brands": [
+    "williamson-thermoflo",
+    "carlin"
+   ],
+   "brandNames": [
+    "Williamson",
+    "Thermoflo"
+   ],
+   "product": "oil furnaces / boilers with Carlin burners",
+   "hazard": "A wiring fault can keep the burner running.",
+   "remedy": "Free repair.",
+   "models": {
+    "prefixes": [],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Installation date label between April 1 and November 30, 2015 (install date, not build date).",
+   "allModels": true,
+   "requireBrand": true,
+   "conditional": true,
+   "units": "About 110"
+  },
+  {
+   "id": "cpsc-16-171",
+   "title": "American Standard gas water heaters (Water Heating Technologies): flammable vapor gap",
+   "date": "2016-05-24",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2016/Water-Heating-Technologies-Recalls-Gas-Water-Heaters",
+   "brands": [
+    "trane",
+    "water-heating-technologies"
+   ],
+   "brandNames": [
+    "American Standard"
+   ],
+   "product": "gas tank water heaters",
+   "hazard": "A gap at the burner flange can let flammable vapors ignite.",
+   "remedy": "Stop using; free inspection, repair or replacement.",
+   "models": {
+    "prefixes": [
+     "GN",
+     "GSN"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Model numbers beginning GN or GSN; full model/serial list on the firm website.",
+   "requireBrand": true,
+   "conditional": true,
+   "units": "About 14,400"
+  },
+  {
+   "id": "cpsc-16-177",
+   "title": "Rheem Performance Platinum electric water heaters (Home Depot): control panel overheats",
+   "date": "2016-05-26",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2016/Rheem-Recalls-to-Repair-Water-Heaters",
+   "brands": [
+    "rheem"
+   ],
+   "brandNames": [
+    "Rheem"
+   ],
+   "product": "electric water heaters",
+   "hazard": "The control panel can overheat.",
+   "remedy": "Turn off; free repair by Rheem.",
+   "models": {
+    "prefixes": [
+     "XE40M12EC55U0",
+     "XE50M12EC55U0",
+     "XE50T12EC55U0",
+     "XE80T12EC55U0"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "A0114",
+      "to": "A5214",
+      "key": [
+       0,
+       3,
+       4,
+       1,
+       2
+      ]
+     },
+     {
+      "from": "M0114",
+      "to": "M5214",
+      "key": [
+       0,
+       3,
+       4,
+       1,
+       2
+      ]
+     },
+     {
+      "from": "Q0114",
+      "to": "Q5214",
+      "key": [
+       0,
+       3,
+       4,
+       1,
+       2
+      ]
+     },
+     {
+      "from": "A0515",
+      "to": "A0515",
+      "models": [
+       "XE40M",
+       "XE50M"
+      ],
+      "key": [
+       0,
+       3,
+       4,
+       1,
+       2
+      ]
+     },
+     {
+      "from": "A1015",
+      "to": "A1615",
+      "models": [
+       "XE40M",
+       "XE50M"
+      ],
+      "key": [
+       0,
+       3,
+       4,
+       1,
+       2
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Serial letter + week + 2-digit year: A/M/Q 01-52 of 2014; XE40M/XE50M also A0515 and A1015-A1615. Built Jan 1 2014 - Dec 21 2014, Jan 30 2015, Mar 3 - Apr 13 2015.",
+   "units": "About 54,000"
+  },
+  {
+   "id": "cpsc-17-709",
+   "title": "Trane / American Standard / Ameristar furnaces: loose junction-box ground",
+   "date": "2016-11-08",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2017/Trane-Recalls-Furnaces",
+   "brands": [
+    "trane"
+   ],
+   "brandNames": [
+    "Trane",
+    "American Standard",
+    "Ameristar"
+   ],
+   "product": "gas furnaces",
+   "hazard": "The junction box ground wire can come loose, a shock risk if a part shorts.",
+   "remedy": "Free replacement junction box installed.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "ADC1B060A9361AE",
+     "ADC1B080A9421AF",
+     "ADD1B080A9H31BC",
+     "ADD1C100A9481BA",
+     "ADD1D120A9H51BC",
+     "ADD2B080A9V3VAB",
+     "ADE1A060A9361AE",
+     "ADE1B080A9451AE",
+     "ADE1B100A9451AE",
+     "ADE1D120A9601AD",
+     "ADH1B065A9421AB",
+     "ADH1C085A9481AA",
+     "ADHMB080ACV3VBC",
+     "AUC1B040A9241AF",
+     "AUC1B060A9361AF",
+     "AUC1B080A9421AF",
+     "AUC1C100A9481AE",
+     "AUC1D100A9601AE",
+     "AUC1D120A9601AE",
+     "AUD1A040A9241BA",
+     "AUD1A040A9301BA",
+     "AUD1A040A9H21BC",
+     "AUD1A060A9241BA",
+     "AUD1A060A9361BA",
+     "AUD1B060A9361BA",
+     "AUD1B080A9361BA",
+     "AUD1B080A9481BA",
+     "AUD1B080A9H31BC",
+     "AUD1B100A9361BA",
+     "AUD1B100A9451BA",
+     "AUD1C080A9601BA",
+     "AUD1C080A9H41BC",
+     "AUD1C100A9481BA",
+     "AUD1C100A9601BA",
+     "AUD1C100A9H51BC",
+     "AUD1D120A9601BA",
+     "AUD1D140A9H51BC",
+     "AUD2B060A9V3VBB",
+     "AUD2B060ACV32AC",
+     "AUD2B080A9362AD",
+     "AUD2B080A9V3VBB",
+     "AUD2B080ACV32AC",
+     "AUD2C080A9V4VBB",
+     "AUD2C080ACV42AB",
+     "AUD2C080ACV42AC",
+     "AUD2C100A9V5VBB",
+     "AUD2C100ACV52AC",
+     "AUD2C100B9V5VBB",
+     "AUD2D120ACV52AC",
+     "AUD2D140A9V5VBB",
+     "AUE1A040A9241AE",
+     "AUE1A060A9361AD",
+     "AUE1B060A9361AE",
+     "AUE1B080A9361AE",
+     "AUE1B080A9481AE",
+     "AUE1B100A9361AE",
+     "AUE1C100A9481AE",
+     "AUE1C100A9601AD",
+     "AUE1D120A9601AD",
+     "AUH1B040A9241AB",
+     "AUH1B060A9361AB",
+     "AUH1B060A9H31BA",
+     "AUH1B080A9421BB",
+     "AUH1B080A9H31CA",
+     "AUH1C080A9601AA",
+     "AUH1C100A9481AA",
+     "AUH1C100A9H41BA",
+     "AUH1D120A9601AA",
+     "AUH2B060A9V3VBA",
+     "AUH2B080A942VAB",
+     "AUH2B080A9V3VBA",
+     "AUH2C100A948VAA",
+     "AUHMB060ACV3VBC",
+     "AUHMC100ACV4VBB",
+     "M801P040AU24AAC",
+     "M801P060AU24AAC",
+     "M801P060AU36AAB",
+     "M801P080BU36AAC",
+     "M801P080BU48AAC",
+     "M801P100CU48AAC",
+     "M801P120DD60AAC",
+     "M801P120DU60AAB",
+     "M951P040BD24AAB",
+     "M951P040BU24AAB",
+     "M951P060BU36AAB",
+     "M951P065BD42AAB",
+     "M951P080BU42ABB",
+     "M951P085CD48AAA",
+     "M951P100CU48AAA",
+     "M952V060BD36ABA",
+     "M952V060BU36ABA",
+     "M952V080BU36ABA",
+     "M952V100CU48ABA",
+     "TDC1B060A9361AE",
+     "TDC1B080A9421AF",
+     "TDD1A060A9241BA",
+     "TDD1B060A9361BA",
+     "TDD1B060A9H31BC",
+     "TDD1C100A9481BA",
+     "TDD2B060A9V3VAB",
+     "TDD2B080A9V3VAB",
+     "TDD2C100A9482AE",
+     "TDD2C100A9V5VAB",
+     "TDE1B060A9361AE",
+     "TDE1B080A9451AE",
+     "TDE1B100A9451AE",
+     "TDE1C100A9601AD",
+     "TDH1B040A9241AB",
+     "TDH1B040A9H21BA",
+     "TDH1B065A9421AB",
+     "TDH1C085A9481AA",
+     "TDH1C085A9H41BA",
+     "TDH1D110A9601AA",
+     "TDH2B080A942VAB",
+     "TUC1B040A9241AF",
+     "TUC1B060A9361AF",
+     "TUC1B080A9421AF",
+     "TUC1C100A9481AE",
+     "TUC1D100A9601AE",
+     "TUC1D120A9601AE",
+     "TUD1A040A9241BA",
+     "TUD1A040A9H21BC",
+     "TUD1A060A9241BA",
+     "TUD1A060A9361BA",
+     "TUD1B060A9361BA",
+     "TUD1B060A9H31BC",
+     "TUD1B080A9361BA",
+     "TUD1B080A9481BA",
+     "TUD1B080A9H31BC",
+     "TUD1B100A9361BA",
+     "TUD1B100A9451BA",
+     "TUD1C080A9601BA",
+     "TUD1C080A9H41BC",
+     "TUD1C100A9481BA",
+     "TUD1C100A9601BA",
+     "TUD1C100A9H51BC",
+     "TUD1C120A9541BA",
+     "TUD1D120A9601BA",
+     "TUD1D120A9H51BC",
+     "TUD2A040A9242AD",
+     "TUD2A060A9362AC",
+     "TUD2B060A9V3VBB",
+     "TUD2B060ACV32AC",
+     "TUD2B080A9V3VBB",
+     "TUD2B080ACV32AC",
+     "TUD2B100A9V3VBB",
+     "TUD2C080A9V4VBB",
+     "TUD2C080ACV42AC",
+     "TUD2C080B9V4VBB",
+     "TUD2C100A9602AC",
+     "TUD2C100A9V5VBB",
+     "TUD2C100ACV52AC",
+     "TUD2C100B9V5VBB",
+     "TUD2D120A9V5VBB",
+     "TUD2D120ACV52AC",
+     "TUD2D120B9V5VBB",
+     "TUD2D140A9602AC",
+     "TUE1A040A9241AE",
+     "TUE1A060A9241AE",
+     "TUE1A060A9361AD",
+     "TUE1B060A9361AE",
+     "TUE1B080A9361AE",
+     "TUE1B080A9481AE",
+     "TUE1B100A9361AE",
+     "TUE1C100A9481AE",
+     "TUE1C100A9601AD",
+     "TUE1D120A9601AD",
+     "TUH1B040A9241AB",
+     "TUH1B040A9H21BA",
+     "TUH1B060A9361AB",
+     "TUH1B060A9H31BA",
+     "TUH1B080A9421BB",
+     "TUH1B080A9H31CA",
+     "TUH1C080A9601AA",
+     "TUH1C100A9481AA",
+     "TUH1C100A9H41BA",
+     "TUH1D100A9601AA",
+     "TUH1D120A9601AA",
+     "TUH1D120A9H51BA",
+     "TUH2B060A936VAB",
+     "TUH2B060A9V3VBA",
+     "TUH2B080A942VAB",
+     "TUH2B080A9V3VBA",
+     "TUH2B080A9V4VBA",
+     "TUHMB060ACV3VBC",
+     "TUHMB080ACV3VBC",
+     "TUHMC100ACV4VBB",
+     "TUHMD120ACV5VBB"
+    ]
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "16304",
+      "to": "16324"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Serial numbers beginning 16304 through 16324.",
+   "units": "About 17,700"
+  },
+  {
+   "id": "cpsc-17-094",
+   "title": "Carrier / Bryant / FAST PTACs and PTHPs: cord plug can overheat",
+   "date": "2017-02-23",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2017/Carrier-Expands-Recall-of-Packaged-Terminal-Air-Conditioners-and-Heat-Pumps",
+   "brands": [
+    "carrier"
+   ],
+   "brandNames": [
+    "Carrier",
+    "Bryant",
+    "FAST"
+   ],
+   "product": "PTACs / PTHPs",
+   "hazard": "The power cord plug can overheat.",
+   "remedy": "Unplug; free replacement cord.",
+   "models": {
+    "prefixes": [
+     "52CE",
+     "52CQ",
+     "52ME",
+     "52PC",
+     "52PE",
+     "52PQ",
+     "53MQ",
+     "840",
+     "841",
+     "842"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Expanded in 2017 from the December 2015 recall (16-065: 52CE/52CQ/52PE/52PQ and Bryant/FAST 840/841). Serial list from Carrier.",
+   "requireBrand": true,
+   "conditional": true,
+   "units": "About 94,000 (in addition, about 285,000 were previously recalled in December 2015 and 185,000 were previously recalled in November 2007)",
+   "related": [
+    {
+     "id": "cpsc-16-065",
+     "date": "2015-12-22",
+     "url": "https://www.cpsc.gov/Recalls/2016/Carrier-Recalls-to-Repair-Packaged-Terminal-Air-Conditioners-Heat-Pumps-Previously-Recalled-Units"
+    }
+   ]
+  },
+  {
+   "id": "cpsc-17-103",
+   "title": "Goodman AWUF / ACNF air handlers: pull-out disconnect may not cut power",
+   "date": "2017-03-02",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2017/Goodman-Recalls-Air-Handlers",
+   "brands": [
+    "goodman"
+   ],
+   "brandNames": [
+    "Goodman"
+   ],
+   "product": "air handlers (wall/ceiling, apartment)",
+   "hazard": "The pull-out disconnect may not remove power, a shock risk for servicers.",
+   "remedy": "Free inspection and repair.",
+   "models": {
+    "prefixes": [
+     "ACNF",
+     "AWUF"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1511",
+      "to": "1512"
+     },
+     {
+      "from": "1601",
+      "to": "1610"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 210,000 (in addition, 20 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-17-145",
+   "title": "Goodman / Amana / Daikin 80% furnaces: blower motor not grounded",
+   "date": "2017-05-02",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2017/Goodman-Recalls-Furnaces",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandNames": [
+    "Goodman",
+    "Amana",
+    "Daikin"
+   ],
+   "product": "gas furnaces (80%)",
+   "hazard": "The blower motor is not grounded, a shock risk for servicers.",
+   "remedy": "Free repair.",
+   "models": {
+    "prefixes": [
+     "AMEH80",
+     "DM80HE",
+     "GME8"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1609",
+      "to": "1612"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 4,100"
+  },
+  {
+   "id": "cpsc-17-150",
+   "title": "Carrier Greenspeed / Bryant Evolution Extreme heat pumps: fuse board capacitors",
+   "date": "2017-05-11",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2017/Carrier-and-Bryant-Recall-Heat-Pumps",
+   "brands": [
+    "carrier"
+   ],
+   "brandNames": [
+    "Carrier",
+    "Bryant"
+   ],
+   "product": "variable-speed heat pumps",
+   "hazard": "Fuse-board capacitors can fail and overheat the unit.",
+   "remedy": "Free replacement fuse board by an authorized tech.",
+   "models": {
+    "prefixes": [
+     "25VNA024",
+     "25VNA036",
+     "25VNA048",
+     "25VNA060",
+     "280ANV024",
+     "280ANV036",
+     "280ANV048",
+     "280ANV060"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "No serial range in the notice; Carrier confirms by serial.",
+   "conditional": true,
+   "units": "About 23,300 (In addition about 2,000 sold in Canada)"
+  },
+  {
+   "id": "cpsc-18-113",
+   "title": "Goodman / Amana / York / Energy Knight PTACs: outdoor fan motor overheats",
+   "date": "2018-03-01",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2018/Goodman-Company-Recalls-Packaged-Terminal-Air-Conditioners-and-Heat-Pumps-Due-to-Burn-and-Fire-Hazards",
+   "brands": [
+    "goodman",
+    "york",
+    "energy-knight"
+   ],
+   "brandNames": [
+    "Goodman",
+    "Amana",
+    "York International",
+    "Energy Knight"
+   ],
+   "product": "PTACs / PTHPs",
+   "hazard": "Outdoor fan motors can overheat.",
+   "remedy": "Free repair kit installed by a tech.",
+   "models": {
+    "prefixes": [
+     "EKTC15",
+     "EKTH15",
+     "PMC15",
+     "PMH12",
+     "PMH15",
+     "PTC15",
+     "PTH12",
+     "PTH15",
+     "UCYB15",
+     "UCYH15"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1001",
+      "to": "1709"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 534,000 in the U.S. (In addition, about 3,400 in Canada)"
+  },
+  {
+   "id": "cpsc-18-115",
+   "title": "Goodman / Amana / Daikin modular blowers: wrong electrical data on label",
+   "date": "2018-03-05",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2018/Goodman-Manufacturing-Recalls-Modular-Blowers-Due-to-Fire-Hazard",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandNames": [
+    "Goodman",
+    "Amana",
+    "Daikin"
+   ],
+   "product": "modular blowers (air handlers)",
+   "hazard": "Wrong ratings can lead to undersized wiring or breakers.",
+   "remedy": "Stop using; free inspection and new label (rewire if needed).",
+   "models": {
+    "prefixes": [
+     "MBR1200AA",
+     "MBR1600AA",
+     "MBVC1600AA",
+     "MBVC2000AA"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1704",
+      "to": "1705"
+     },
+     {
+      "from": "1708",
+      "to": "1708"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 1,650 in the U.S. (In addition, about 80 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-18-731",
+   "title": "Carrier WeatherExpert 48/50LC rooftops with Humidi-MiZer: fan ignores smoke detector",
+   "date": "2018-03-19",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2018/Carrier-Recalls-to-Repair-Commercial-Rooftop-HVAC-Units-Due-to-Fire-Hazard-Recall-Alert",
+   "brands": [
+    "carrier"
+   ],
+   "brandNames": [
+    "Carrier"
+   ],
+   "product": "commercial rooftop units",
+   "hazard": "The reheat fan may keep running when a smoke detector trips.",
+   "remedy": "Free control board replacement.",
+   "models": {
+    "prefixes": [
+     "48LC",
+     "50LC"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1214P",
+      "to": "3317P",
+      "key": [
+       2,
+       3,
+       0,
+       1,
+       4
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Sizes 07-26 with \"A\" in the 6th and \"0\" in the 14th model character (count dashes), e.g. 48LCTA24F2M5-0S1B3; serial 1214P to 3317P (week+year+P).",
+   "conditional": true,
+   "units": "About 530"
+  },
+  {
+   "id": "cpsc-18-157",
+   "title": "NTI Trinity Tft and Slant/Fin CHS boilers: grommet seal can let CO out",
+   "date": "2018-05-15",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2018/NY-Thermal-Recalls-Boilers-Due-to-Carbon-Monoxide-Hazard",
+   "brands": [
+    "nti",
+    "slant-fin"
+   ],
+   "brandNames": [
+    "NTI",
+    "Slant/Fin"
+   ],
+   "product": "condensing gas boilers",
+   "hazard": "A grommet seal can shrink and dislodge, letting CO escape.",
+   "remedy": "Free repair.",
+   "models": {
+    "prefixes": [
+     "CHS110",
+     "CHS155",
+     "CHS175",
+     "CHS200",
+     "CHS250",
+     "CHS300",
+     "CHS340",
+     "CHS399",
+     "CHS85",
+     "TFT110",
+     "TFT155",
+     "TFT175",
+     "TFT200",
+     "TFT250",
+     "TFT300",
+     "TFT340",
+     "TFT399",
+     "TFT60",
+     "TFT85"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 16,000 (in addition, about 7,000 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-19-016",
+   "title": "Hydrolevel HydroStat 3000 controllers on Slant/Fin VSPH boilers can overheat boiler",
+   "date": "2018-10-18",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2019/Hydrolevel-Recalls-Controllers-for-Slant-Fin-Boilers-Due-to-Fire-Hazard",
+   "brands": [
+    "hydrolevel",
+    "slant-fin"
+   ],
+   "brandNames": [
+    "Hydrolevel",
+    "Slant/Fin"
+   ],
+   "product": "boiler controllers",
+   "hazard": "A controller fault can overheat the boiler.",
+   "remedy": "Free repair by a contractor.",
+   "models": {
+    "prefixes": [
+     "HYDROSTAT3000",
+     "VSPH"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Only VSPH boilers fitted with the HydroStat Model 3000.",
+   "conditionalModels": [
+    "VSPH"
+   ],
+   "units": "About 3,900 (in addition, about 370 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-19-030",
+   "title": "A.O. Smith 30-gal gas water heater G6-UT3030NV (Lowe's): flame arrestor",
+   "date": "2018-11-08",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2019/A-O-Smith-Recalls-30-Gallon-Gas-Water-Heaters-Due-to-Fire-Hazard-Sold-Exclusively-at-Lowes",
+   "brands": [
+    "aosmith"
+   ],
+   "brandNames": [
+    "A.O. Smith"
+   ],
+   "product": "gas tank water heaters",
+   "hazard": "The flame arrestor may not work.",
+   "remedy": "Turn off; free repair.",
+   "models": {
+    "prefixes": [
+     "G6UT3030N"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1805",
+      "to": "1809"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 190"
+  },
+  {
+   "id": "cpsc-19-029",
+   "title": "A.O. Smith-built Ultra-Low NOx gas water heaters: burner screen tears",
+   "date": "2018-11-08",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2019/A-O-Smith-Recalls-Ultra-Low-NOx-Water-Heaters-Due-to-Fire-Hazard",
+   "brands": [
+    "aosmith"
+   ],
+   "brandNames": [
+    "A.O. Smith",
+    "American",
+    "Kenmore",
+    "Reliance",
+    "State",
+    "U.S. Craftmaster",
+    "Whirlpool"
+   ],
+   "product": "gas tank water heaters (ultra-low NOx)",
+   "hazard": "Torn burner screens can radiate heat, a fire risk on wood floors.",
+   "remedy": "Turn off; free repair if needed.",
+   "models": {
+    "prefixes": [],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1115",
+      "to": "1631"
+     }
+    ],
+    "dates": {
+     "from": "2011-04",
+     "to": "2016-08"
+    }
+   },
+   "notes": "Only Ultra-Low NOx models (sold mostly in California air districts), 30/40/50 gal, serial first four digits 1115-1631 (year+week). Built April 8, 2011 to August 1, 2016. Lookup at waterheaterrecall.com.",
+   "allModels": true,
+   "requireBrand": true,
+   "conditional": true,
+   "units": "About 616,000"
+  },
+  {
+   "id": "cpsc-19-047",
+   "title": "Emerson Sensi Wi-Fi thermostats (2014-2015): line-voltage contact can damage unit",
+   "date": "2018-12-12",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2019/White-Rodgers-Recalls-Thermostats-Due-to-Fire-Hazard",
+   "brands": [
+    "emerson",
+    "white-rodgers"
+   ],
+   "brandNames": [
+    "Emerson Sensi"
+   ],
+   "product": "Wi-Fi thermostats",
+   "hazard": "Contact with line voltage can damage the thermostat and start a fire.",
+   "remedy": "Check date code; contact the firm.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "1F86U42WF",
+     "UP500W"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": {
+     "from": "2014-04",
+     "to": "2015-09"
+    }
+   },
+   "notes": "\"Emerson\" printed on the front and date code 1416-1536 (year+week) on the back.",
+   "units": "About 135,000 (in addition, about 15,000 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-19-057",
+   "title": "Navien NPE-180A/S and NCB-180E converted to propane: conversion kit can cause CO",
+   "date": "2018-12-20",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2019/Navien-Recalls-Tankless-Water-Heaters-and-Boilers-Due-to-Risk-of-Carbon-Monoxide-Poisoning",
+   "brands": [
+    "navien"
+   ],
+   "brandNames": [
+    "Navien"
+   ],
+   "product": "condensing tankless water heaters / combi boilers",
+   "hazard": "The natural-gas-to-LP conversion kit can make the unit produce excess CO.",
+   "remedy": "Stop using on propane; free replacement conversion kit.",
+   "models": {
+    "prefixes": [
+     "NCB180E",
+     "NPE180A",
+     "NPE180S"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "7410?18709",
+      "to": "7410?18X14",
+      "models": [
+       "NPE180A"
+      ]
+     },
+     {
+      "from": "7419?18709",
+      "to": "7419?18X14",
+      "models": [
+       "NPE180S"
+      ]
+     },
+     {
+      "from": "6608?18709",
+      "to": "6608?18X14",
+      "models": [
+       "NCB180E"
+      ]
+     }
+    ],
+    "dates": {
+     "from": "2018-07",
+     "to": "2018-10"
+    }
+   },
+   "notes": "Only units converted to propane. Built July 9 to October 14, 2018. Serial = 4-digit product code + letter + YY + month (1-9, X=Oct) + DD, e.g. 7410x18709xxxx.",
+   "conditional": true,
+   "units": "About 3,400"
+  },
+  {
+   "id": "cpsc-19-111",
+   "title": "Viessmann Vitodens 200-W / 222-F: heat exchanger back plate corrosion (CO)",
+   "date": "2019-04-25",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2019/Viessmann-Recalls-Boilers-Due-to-Carbon-Monoxide-Hazard",
+   "brands": [
+    "viessmann"
+   ],
+   "brandNames": [
+    "Viessmann"
+   ],
+   "product": "condensing gas boilers",
+   "hazard": "The heat exchanger back plate can corrode and leak flue gas.",
+   "remedy": "Free in-home inspection and repair.",
+   "models": {
+    "prefixes": [
+     "B2HB19",
+     "B2HB26",
+     "B2HB35",
+     "B2TB19",
+     "B2TB35"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "7538092401003107",
+      "to": "7538092701038106"
+     },
+     {
+      "from": "7538093401002107",
+      "to": "7538093701177109"
+     },
+     {
+      "from": "7538094401003101",
+      "to": "7538094701446103"
+     },
+     {
+      "from": "7542250401001100",
+      "to": "7542250401210106"
+     },
+     {
+      "from": "7542251401001107",
+      "to": "7542251701257105"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 2,900 (in addition, about 1,400 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-20-009",
+   "title": "Carrier / Bryant ductless heat pump outdoor units: fan motor failure",
+   "date": "2019-10-10",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2020/Carrier-Recalls-Carrier-and-BryantBranded-Heat-Pumps-Due-to-Fire-Hazard",
+   "brands": [
+    "carrier"
+   ],
+   "brandNames": [
+    "Carrier",
+    "Bryant"
+   ],
+   "product": "ductless heat pump outdoor units",
+   "hazard": "The fan motor can fail and overheat the unit.",
+   "remedy": "Free repair through the installer.",
+   "models": {
+    "prefixes": [
+     "38MBQB48",
+     "38MGQC18",
+     "38MGQF48",
+     "538REQ048RBMA",
+     "538TEQ018RCMA",
+     "538TEQ048RFMA"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Product numbers 38MGQC18---301--, 38MGQF48---301--, 38MBQB48--301--, 538TEQ018RCMAAAA, 538TEQ048RFMAAAA, 538REQ048RBMAAAA.",
+   "conditional": true,
+   "units": "About 5,350 (in addition, about 450 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-20-046",
+   "title": "Buderus GB125-35 oil condensing boilers: blocked siphon, delayed ignition (CO)",
+   "date": "2019-12-20",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2020/Bosch-Thermotechnology-Recalls-Buderus-Boilers-Due-to-Carbon-Monoxide-Poisoning-Hazard",
+   "brands": [
+    "bosch"
+   ],
+   "brandNames": [
+    "Buderus"
+   ],
+   "product": "oil condensing boilers",
+   "hazard": "A blocked siphon can cause delayed ignition that damages the exhaust.",
+   "remedy": "Free repair.",
+   "models": {
+    "prefixes": [
+     "GB12535"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 170"
+  },
+  {
+   "id": "cpsc-20-083",
+   "title": "Lennox ductless heat pumps MPA018/048: electrical failure, fire",
+   "date": "2020-02-27",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2020/Lennox-Industries-Recalls-Ductless-Heat-Pumps-Due-to-Fire-Hazard",
+   "brands": [
+    "lennox"
+   ],
+   "brandNames": [
+    "Lennox"
+   ],
+   "product": "ductless heat pump outdoor units",
+   "hazard": "Internal electrical parts can fail and overheat.",
+   "remedy": "Free outdoor unit replacement.",
+   "models": {
+    "prefixes": [
+     "MPA018S4M1P",
+     "MPA048S4M1P",
+     "MPA048S4S1P"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "6915",
+      "to": "6916"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 1,650 (in addition, about 380 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-20-141",
+   "title": "Lochinvar / A.O. Smith / State condensing boilers: flue grommet (CO)",
+   "date": "2020-06-18",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2020/Lochinvar-Recalls-Condensing-Residential-Boilers-Due-to-Risk-of-Carbon-Monoxide-Poisoning",
+   "brands": [
+    "lochinvar",
+    "aosmith"
+   ],
+   "brandNames": [
+    "Lochinvar",
+    "A.O. Smith",
+    "State Proline"
+   ],
+   "product": "condensing boilers / combi boilers",
+   "hazard": "The flue grommet can deteriorate and let CO escape.",
+   "remedy": "Free repair by a technician.",
+   "models": {
+    "prefixes": [
+     "ACB110HN",
+     "ACB110HP",
+     "ACB110SN",
+     "ACB110SP",
+     "ACB150HN",
+     "ACB150HP",
+     "ACB150SN",
+     "ACB150SP",
+     "ACB199HN",
+     "ACB199HP",
+     "ACB199SN",
+     "ACB199SP",
+     "APN285",
+     "EPB080N",
+     "EPB110N",
+     "EPB150N",
+     "EPB199N",
+     "EPC110N",
+     "EPC150N",
+     "EPC199N",
+     "KHB055L",
+     "KHB055N",
+     "KHB085L",
+     "KHB085N",
+     "KHB110L",
+     "KHB110N",
+     "KHB155L",
+     "KHB155N",
+     "KHB199L",
+     "KHB199N",
+     "KHB285L",
+     "KHB285N",
+     "NKB050L",
+     "NKB050N",
+     "NKB080L",
+     "NKB080N",
+     "NKB110L",
+     "NKB110N",
+     "NKB150L",
+     "NKB150N",
+     "NKB199L",
+     "NKB199N",
+     "NKC110L",
+     "NKC110N",
+     "NKC150L",
+     "NKC150N",
+     "NKC199L",
+     "NKC199N",
+     "SCB110HN",
+     "SCB110HP",
+     "SCB110SN",
+     "SCB110SP",
+     "SCB150HN",
+     "SCB150HP",
+     "SCB150SN",
+     "SCB150SP",
+     "SCB199HN",
+     "SCB199HP",
+     "SCB199SN",
+     "SCB199SP",
+     "WHB055L",
+     "WHB055N",
+     "WHB085L",
+     "WHB085N",
+     "WHB110L",
+     "WHB110N",
+     "WHB155L",
+     "WHB155N",
+     "WHB199L",
+     "WHB199N",
+     "WHB285L",
+     "WHB285N",
+     "WHB399L",
+     "WHB399N",
+     "WHL1568647",
+     "WHL200",
+     "WHL286",
+     "WHN056",
+     "WHN086",
+     "WHN111",
+     "WHN156",
+     "WHN200",
+     "WHN286"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "103475818",
+      "to": "115078306"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Sold after August 2016.",
+   "units": "About 34,300 (In addition, about 3,642 units were sold in Canada)"
+  },
+  {
+   "id": "cpsc-20-157",
+   "title": "Triangle Tube Prestige / Aerco Esteem boilers: vent adapter and ignition (CO)",
+   "date": "2020-07-28",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2020/Triangle-Tube-Recalls-to-Repair-Gas-Boilers-Due-to-Risk-of-Carbon-Monoxide-Hazard-One-Death-Reported-In-Home-Remedy-May-Be-Delayed-Due-To-COVID-19-Restrictions",
+   "brands": [
+    "triangle-tube",
+    "aerco"
+   ],
+   "brandNames": [
+    "Triangle Tube Prestige",
+    "Aerco Esteem"
+   ],
+   "product": "wall-hung condensing boilers",
+   "hazard": "Flue gas can escape if the vent adapter is not secured; the 2025 notice adds delayed ignition / part damage.",
+   "remedy": "Free inspection and repair, now including a new ignition system.",
+   "models": {
+    "prefixes": [
+     "PA110",
+     "PA155",
+     "PA175",
+     "PA250",
+     "PA299",
+     "PA399",
+     "PA80",
+     "PB110",
+     "PB155",
+     "PB175",
+     "PB250",
+     "PB299",
+     "PB399",
+     "PB80",
+     "PEA110",
+     "PEB2110",
+     "PT110",
+     "PT175",
+     "PT250",
+     "PT399",
+     "PT60",
+     "PTE110"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "PT0000110",
+      "to": "PT0053776"
+     },
+     {
+      "from": "PA044058",
+      "to": "PA149487"
+     },
+     {
+      "from": "PEA078169",
+      "to": "PEA143958"
+     },
+     {
+      "from": "AE1100",
+      "to": "AE1239"
+     },
+     {
+      "from": "PTA002645",
+      "to": "PTA097961"
+     },
+     {
+      "from": "PTE030446",
+      "to": "PTE049177"
+     },
+     {
+      "from": "PTEA002889",
+      "to": "PTEA003086"
+     },
+     {
+      "from": "PEB2157356",
+      "to": "PEB2159813"
+     },
+     {
+      "from": "PB2152110",
+      "to": "PB2163489"
+     }
+    ],
+    "dates": {
+     "from": "2011-11",
+     "to": "2019-10"
+    },
+    "incomplete": true
+   },
+   "notes": "Combines the 2020 notice (20-157, made Nov 2011 to Oct 2019) and the 2025 notice (25-157, Dec 2011 to Apr 2019, per-model ranges). Some ranges in both notices have mismatched lengths (e.g. PTA002645-PTA09800, PTE0000568-PTE053690); the ranges here are the readable ones, so a non-matching serial gives \"possible\".",
+   "units": "About 63,000",
+   "related": [
+    {
+     "id": "cpsc-25-157",
+     "date": "2025-02-27",
+     "url": "https://www.cpsc.gov/Recalls/2025/Triangle-Tube-Recalls-Prestige-and-Aerco-Esteem-Gas-Boilers-Due-to-Carbon-Monoxide-CO-Poisoning-Hazard-Two-Deaths-Reported"
+    }
+   ]
+  },
+  {
+   "id": "cpsc-22-016",
+   "title": "Giant gas water heaters with Emerson 37H73A/37H74A valves: power handle short",
+   "date": "2021-11-03",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2022/Usines-Giant-Factories-Recalls-Gas-Water-Heaters-with-Emerson-Control-Valves-Due-to-Risk-of-Carbon-Monoxide-Poisoning",
+   "brands": [
+    "giant",
+    "white-rodgers",
+    "emerson"
+   ],
+   "brandNames": [
+    "Giant"
+   ],
+   "product": "gas tank water heaters",
+   "hazard": "The valve power handle can short and overheat.",
+   "remedy": "Free valve replacement by a technician.",
+   "models": {
+    "prefixes": [
+     "37H73A301P1",
+     "37H74A301P1",
+     "UG4038LFPV2P1UUS",
+     "UG4040LFPV2N1UUS",
+     "UG5038LFPV2P1UUS",
+     "UG5038LFPV2P2UUS",
+     "UG5038TFPDV1N2UUS",
+     "UG5040LFPV2N1UUS",
+     "UG5040LFPV2N2UUS",
+     "UG7576MEPV1N2UUS",
+     "UG7576MEPV1P2UUS"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Emerson valve date code 1821 to 1839 (label on the valve bracket).",
+   "conditional": true,
+   "units": "About 168 (in addition, about 10,832 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-22-021",
+   "title": "Goodman / Daikin / Amana evaporator coil drain pans can melt above gas furnaces",
+   "date": "2021-11-18",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2022/Goodman-Manufacturing-Company-Recalls-Evaporator-Coil-Drain-Pans-Installed-with-Condensing-Gas-Furnaces-Due-to-Fire-Hazard",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandNames": [
+    "Goodman",
+    "Amana",
+    "Daikin"
+   ],
+   "product": "evaporator coil drain pans",
+   "hazard": "The plastic drain pan can overheat, melt and deform above a furnace in upflow.",
+   "remedy": "Register for a free repair (verification tool at recallrtr.com/drainpan).",
+   "models": {
+    "prefixes": [],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "1901",
+      "to": "2101"
+     },
+     {
+      "from": "1811",
+      "to": "1812"
+     }
+    ],
+    "dates": {
+     "from": "2019-01",
+     "to": "2021-11"
+    }
+   },
+   "notes": "Use the COIL serial. Coils sold Jan 2019-Nov 2021 with serial prefix 1901-2101 (plus certain 1811-1812, added 2024) above condensing furnaces in upflow; 2022 expansion adds certain non-Goodman/Daikin/Amana non-condensing furnaces. Also pans replaced in repairs in that window.",
+   "allModels": true,
+   "requireBrand": true,
+   "conditional": true,
+   "units": "About 298,300 (In addition, about 44,000 in Canada)",
+   "related": [
+    {
+     "id": "cpsc-22-193",
+     "date": "2022-07-28",
+     "url": "https://www.cpsc.gov/Recalls/2022/Daikin-Comfort-Technologies-Manufacturing-formerly-Goodman-Manufacturing-Company-L-P-Expands-Recall-of-Evaporator-Coil-Drain-Pans-to-Include-Those-Installed-with-Non-Condensing-Gas-Furnaces-Due-to-Fire-Hazard"
+    },
+    {
+     "id": "cpsc-24-080",
+     "date": "2024-01-11",
+     "url": "https://www.cpsc.gov/Recalls/2024/Daikin-Comfort-Technologies-Manufacturing-formerly-Goodman-Manufacturing-Company-LP-Expands-Recall-of-Evaporator-Coil-Drain-Pans-to-Include-Additional-Units"
+    }
+   ]
+  },
+  {
+   "id": "cpsc-22-176",
+   "title": "Laars Mini-Therm JX / Bradford White Brute Mini boilers: blocked vent switch (CO)",
+   "date": "2022-06-30",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2022/Laars-Heating-Systems-Company-Recalls-Residential-Boilers-Due-to-Carbon-Monoxide-Hazard",
+   "brands": [
+    "laars",
+    "bradford-white"
+   ],
+   "brandNames": [
+    "Laars Mini-Therm JX",
+    "Bradford White Brute Mini"
+   ],
+   "product": "atmospheric gas boilers",
+   "hazard": "The blocked-vent temperature switch can malfunction and let CO into the home.",
+   "remedy": "Free repair by a certified tech.",
+   "models": {
+    "prefixes": [
+     "BJX050",
+     "BJX075",
+     "JX050",
+     "JX075"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "V21306297",
+      "to": "V22311517",
+      "models": [
+       "JX050",
+       "BJX050"
+      ]
+     },
+     {
+      "from": "V21306262",
+      "to": "V21311453",
+      "models": [
+       "JX075",
+       "BJX075"
+      ]
+     }
+    ],
+    "dates": {
+     "from": "2021-01",
+     "to": "2022-01"
+    }
+   },
+   "notes": "",
+   "units": "About 545 (In addition, about 26 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-23-218",
+   "title": "Armstrong Air / AirEase 96% furnaces: misassembled part, high CO",
+   "date": "2023-06-08",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2023/Allied-Air-Enterprises-Recalls-Armstrong-Air-and-Air-Ease-Gas-Furnaces-Due-to-Carbon-Monoxide-Poisoning-Hazard",
+   "brands": [
+    "allied"
+   ],
+   "brandNames": [
+    "Armstrong Air",
+    "AirEase"
+   ],
+   "product": "gas furnaces (96%)",
+   "hazard": "A misassembled part can make the furnace produce high CO.",
+   "remedy": "Free in-home repair.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "A96UH1E045B12S",
+     "A96UH1E070B12S",
+     "A96UH1E110C20S"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Sold September 2022 to March 2023.",
+   "units": "About 9,255"
+  },
+  {
+   "id": "cpsc-23-243",
+   "title": "ECR boilers (Dunkirk, Utica, Pennco, Green Mountain, Columbia): missing flue cover plate",
+   "date": "2023-07-13",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2023/ECR-International-Recalls-Gas-Fired-Hot-Water-Residential-Boilers-Due-to-Carbon-Monoxide-Poisoning-Hazard",
+   "brands": [
+    "ecr",
+    "dunkirk",
+    "utica",
+    "pennco",
+    "green-mountain",
+    "columbia"
+   ],
+   "brandNames": [
+    "Dunkirk",
+    "Utica Boilers",
+    "Utica Heating",
+    "Pennco",
+    "Green Mountain",
+    "Columbia"
+   ],
+   "product": "gas boilers",
+   "hazard": "The flue inspection cover plate can be missing, letting flue gas out.",
+   "remedy": "Free inspection and cover plate install.",
+   "models": {
+    "prefixes": [
+     "15B060K",
+     "15B095K",
+     "15B120K",
+     "15B150K",
+     "15B175K",
+     "15B235K",
+     "DXL060K",
+     "DXL095K",
+     "DXL120K",
+     "DXL150K",
+     "DXL175K",
+     "DXL205K",
+     "DXL235K",
+     "GMGW060K",
+     "GMGW095K",
+     "GMGW120K",
+     "GMGW150K",
+     "GMGW175K",
+     "GMGW235K",
+     "MCB060K",
+     "MCB095K",
+     "MCB120K",
+     "MCB150K",
+     "MCB175K",
+     "MCB235K",
+     "MGB060K",
+     "MGB095K",
+     "MGB120K",
+     "MGB150K",
+     "MGB175K",
+     "MGB205K",
+     "MGB235K",
+     "UH15B060K",
+     "UH15B095K",
+     "UH15B120K",
+     "UH15B150K",
+     "UH15B175K",
+     "UH15B235K"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "392201652S",
+      "to": "402202738S",
+      "models": [
+       "DXL"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "012302567S",
+      "to": "012302567S",
+      "models": [
+       "DXL"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "012302571S",
+      "to": "012302571S",
+      "models": [
+       "DXL"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "402200481S",
+      "to": "402202693S",
+      "models": [
+       "MGB"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "012302268S",
+      "to": "012302566S",
+      "models": [
+       "MGB"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "402201449S",
+      "to": "402202214S",
+      "models": [
+       "MCB"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "392201654S",
+      "to": "402202800S",
+      "models": [
+       "UH15B"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "012302274S",
+      "to": "012303099S",
+      "models": [
+       "UH15B"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "392202597S",
+      "to": "402202806S",
+      "models": [
+       "15B"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "012301918S",
+      "to": "012303055S",
+      "models": [
+       "15B"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "392201653S",
+      "to": "402202686S",
+      "models": [
+       "GMGW"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     },
+     {
+      "from": "012301924S",
+      "to": "012301961S",
+      "models": [
+       "GMGW"
+      ],
+      "key": [
+       2,
+       3,
+       0,
+       1
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Serials are week+year+sequence+\"s\" (e.g. 392201652s); compared year-first.",
+   "units": "About 1,745"
+  },
+  {
+   "id": "cpsc-23-779",
+   "title": "Amana PTACs with DigiAir module: compressor can overheat",
+   "date": "2023-08-03",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2023/Daikin-Comfort-Technologies-Recalls-Amana-Packaged-Terminal-Air-Conditioners-and-Heat-Pumps-Due-to-Burn-and-Fire-Hazards-Recall-Alert",
+   "brands": [
+    "goodman"
+   ],
+   "brandNames": [
+    "Amana"
+   ],
+   "product": "PTACs / PTHPs",
+   "hazard": "The DigiAir make-up air compressor can overheat.",
+   "remedy": "Disable DigiAir per instructions; free repair.",
+   "models": {
+    "prefixes": [
+     "PMC",
+     "PMH"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Only units with the factory DigiAir module.",
+   "conditional": true,
+   "units": "About 62,100 (In addition, about 302 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-24-018",
+   "title": "Lochinvar / A.O. Smith / State condensing boilers: flue collector can crack (CO)",
+   "date": "2023-11-02",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2024/Lochinvar-Recalls-Condensing-Boilers-Due-to-Risk-of-Carbon-Monoxide-Poisoning",
+   "brands": [
+    "lochinvar",
+    "aosmith"
+   ],
+   "brandNames": [
+    "Lochinvar",
+    "A.O. Smith",
+    "State Industries"
+   ],
+   "product": "condensing boilers / combi boilers",
+   "hazard": "The flue collector can crack after a hard ignition, leaking CO.",
+   "remedy": "Free repair (steel plate added under the flue collector).",
+   "models": {
+    "prefixes": [
+     "ACB110H",
+     "ACB110S",
+     "ACB150H",
+     "ACB150S",
+     "ACB199H",
+     "ACB199S",
+     "NCF110L",
+     "NCF110N",
+     "NCF150L",
+     "NCF150N",
+     "NCF199L",
+     "NCF199N",
+     "NKB080L",
+     "NKB080N",
+     "NKB110L",
+     "NKB110N",
+     "NKB150L",
+     "NKB150N",
+     "NKB199L",
+     "NKB199N",
+     "NKC110L",
+     "NKC110N",
+     "NKC150L",
+     "NKC150N",
+     "NKC199L",
+     "NKC199N",
+     "SCB110H",
+     "SCB110S",
+     "SCB150H",
+     "SCB150S",
+     "SCB199H",
+     "SCB199S"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "125325485",
+      "to": "134830284"
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Sold August 2021 to August 2023.",
+   "units": "About 17, 370 (In addition, about 782 units were sold in Canada)"
+  },
+  {
+   "id": "cpsc-24-161",
+   "title": "U.S. Boiler / New Yorker / Advantage / FORCE / Archer boilers above 5,400 ft: CO",
+   "date": "2024-03-14",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2024/US-Boiler-Company-Recalls-Gas-Fired-Hot-Water-Residential-Boilers-Due-to-Carbon-Monoxide-Poisoning-Hazard",
+   "brands": [
+    "us-boiler",
+    "new-yorker",
+    "advantage",
+    "force",
+    "archer"
+   ],
+   "brandNames": [
+    "U.S. Boiler",
+    "New Yorker",
+    "Advantage",
+    "FORCE",
+    "Archer"
+   ],
+   "product": "gas boilers",
+   "hazard": "At high altitude the blocked vent switch may not stop the burners, letting CO out.",
+   "remedy": "Free new burner orifice and blocked vent switch if needed.",
+   "models": {
+    "prefixes": [
+     "AG3",
+     "AG4",
+     "AG5",
+     "AG6",
+     "CG20F",
+     "CG30E",
+     "CG30F",
+     "CG40E",
+     "CG40F",
+     "CG50E",
+     "CG50F",
+     "CG60E",
+     "CG60F",
+     "CG70E",
+     "CG70F",
+     "CG80E",
+     "CG80F",
+     "CG90E",
+     "CG90F",
+     "ES23",
+     "ES24",
+     "ES25",
+     "ES26",
+     "ES27",
+     "ES28",
+     "ES29",
+     "FORCE02E",
+     "FORCE03E",
+     "FORCE04E",
+     "FORCE05E",
+     "FORCE06E",
+     "FORCE07E",
+     "FORCE08E",
+     "FORCE09E",
+     "LCR2038",
+     "LCR3068",
+     "LCR4102",
+     "LCR5136",
+     "LCR6170",
+     "X202",
+     "X203",
+     "X204",
+     "X205",
+     "X206",
+     "X207",
+     "X208",
+     "X209"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Only installs above 5,400 ft. U.S. Boiler Series 3 models 303-309 are also recalled but are not matched here (too generic).",
+   "conditional": true,
+   "units": "About 2,500"
+  },
+  {
+   "id": "cpsc-24-168",
+   "title": "Crown Aruba IV (AWR) boilers above 2,000 ft: CO",
+   "date": "2024-03-21",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2024/Crown-Boiler-Recalls-Home-Heating-Boilers-Due-to-Carbon-Monoxide-Poisoning-Hazard",
+   "brands": [
+    "crown"
+   ],
+   "brandNames": [
+    "Crown"
+   ],
+   "product": "gas boilers",
+   "hazard": "At altitude the blocked vent switch may not stop the burners.",
+   "remedy": "Free new burner orifice and blocked vent switch if needed.",
+   "models": {
+    "prefixes": [
+     "AWR"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Only boilers set up for altitudes above 2,000 ft; any build date.",
+   "conditional": true,
+   "units": "About 1,100"
+  },
+  {
+   "id": "cpsc-24-260",
+   "title": "Amana / Daikin / Goodman packaged ACs and heat pumps: wrong electrical ratings on plate",
+   "date": "2024-06-13",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2024/Daikin-Comfort-Technologies-Manufacturing-Recalls-Amana-Daikin-Goodman-Branded-Air-Conditioning-and-Heat-Pump-Packaged-Units-Due-to-Fire-Hazard",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandNames": [
+    "Amana",
+    "Daikin",
+    "Goodman"
+   ],
+   "product": "packaged ACs / heat pumps",
+   "hazard": "Incorrect ratings on the serial plate can lead to wrong wiring.",
+   "remedy": "Do not open the panel; free inspection and repair.",
+   "models": {
+    "prefixes": [],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "No model list in the notice: check goodmanmfg.com/package-recall. Sold January to March 2024. Not matched automatically.",
+   "conditional": true,
+   "units": "About 12,100"
+  },
+  {
+   "id": "cpsc-24-286",
+   "title": "Daikin FIT / Amana S-series / Goodman SD heat pumps: can heat in cooling mode after power loss",
+   "date": "2024-06-27",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2024/Daikin-Comfort-Technologies-Manufacturing-Recalls-Daikin-FIT-mana-Brand-S-series-and-Goodman-SD-Heat-Pumps-Due-to-Risk-of-Excessive-Heat-Exposure",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandNames": [
+    "Daikin FIT",
+    "Amana S-Series",
+    "Goodman SD"
+   ],
+   "product": "side-discharge heat pumps",
+   "hazard": "After a power interruption the unit may heat while set to cool.",
+   "remedy": "Software update (Wi-Fi) or register for a free update.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "ASZS601810AA",
+     "ASZS601810AB",
+     "ASZS602410AA",
+     "ASZS602410AB",
+     "ASZS60241EAB",
+     "ASZS603010AA",
+     "ASZS603010AB",
+     "ASZS603610AA",
+     "ASZS603610AB",
+     "DZ6VSA1810AA",
+     "DZ6VSA1810AB",
+     "DZ6VSA2410AA",
+     "DZ6VSA2410AB",
+     "DZ6VSA241EAB",
+     "DZ6VSA3010AA",
+     "DZ6VSA3010AB",
+     "DZ6VSA3610AA",
+     "DZ6VSA3610AB",
+     "GSZS601810AB",
+     "GSZS602410AB",
+     "GSZS603010AB",
+     "GSZS603610AB"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 56,000 (In addition, about 5,522 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-25-325",
+   "title": "HTP Elite Ultra ELU boilers: burner door can leak (fire, CO)",
+   "date": "2025-06-05",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2025/HTP-Brand-Boilers-Recalled-Due-to-Fire-and-Carbon-Monoxide-Poisoning-Hazards-and-Risk-of-Serious-Injury-or-Death-Made-by-NTI-Boilers",
+   "brands": [
+    "htp",
+    "nti"
+   ],
+   "brandNames": [
+    "HTP"
+   ],
+   "product": "wall-hung condensing boilers",
+   "hazard": "Wrong burner door studs can let flame and gas escape.",
+   "remedy": "Free repair by a certified tech.",
+   "models": {
+    "prefixes": [
+     "ELU150WBN",
+     "ELU199WBN"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "3260035C8242770000111",
+      "to": "3260035C8242850000104",
+      "models": [
+       "ELU150"
+      ]
+     },
+     {
+      "from": "3260036C8243240000051",
+      "to": "3260036C8250150000084",
+      "models": [
+       "ELU199"
+      ]
+     }
+    ],
+    "dates": null,
+    "incomplete": true
+   },
+   "notes": "Notice prints \"3260035C8 (242770000111-242850000104)\"; read here as one serial string (same layout as the 2026 NTI/HTP notice).",
+   "units": "About 96 (In addition, 9 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-25-326",
+   "title": "NTI TRX Series II boilers: burner door can leak (fire, CO)",
+   "date": "2025-06-05",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2025/NTI-Brand-Boilers-Recalled-Due-to-Fire-and-Carbon-Monoxide-CO-Poisoning-Hazards-and-Risk-of-Serious-Injury-or-Death-Made-by-NTI-Boilers",
+   "brands": [
+    "nti"
+   ],
+   "brandNames": [
+    "NTI"
+   ],
+   "product": "wall-hung condensing boilers",
+   "hazard": "Wrong burner door studs can let flame and gas escape.",
+   "remedy": "Free repair by a certified tech.",
+   "models": {
+    "prefixes": [
+     "TRX150",
+     "TRX199"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "3314306C8242830000177",
+      "to": "3314306C8250130000073",
+      "models": [
+       "TRX150"
+      ]
+     },
+     {
+      "from": "3314307C8242740000006",
+      "to": "3314307C8250220000014",
+      "models": [
+       "TRX199"
+      ]
+     },
+     {
+      "from": "3314308C8242750000127",
+      "to": "3314308C8250410000051",
+      "models": [
+       "TRX199C"
+      ]
+     }
+    ],
+    "dates": null,
+    "incomplete": true
+   },
+   "notes": "Serial strings assembled as in the HTP notice (product code + range).",
+   "units": "About 323 (In addition, 459 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-25-313",
+   "title": "Rinnai i-Series Plus boilers: door screws can let CO out",
+   "date": "2025-06-05",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2025/Rinnai-America-Recalls-Boilers-Due-to-Carbon-Monoxide-CO-Poisoning-Hazard",
+   "brands": [
+    "rinnai"
+   ],
+   "brandNames": [
+    "Rinnai"
+   ],
+   "product": "wall-hung condensing boilers",
+   "hazard": "Wrong screws can keep the boiler door from sealing, leaking CO.",
+   "remedy": "Free repair by a certified tech.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "IP175199C",
+     "IP175S",
+     "IP199199C",
+     "IP199S"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 2,030 (In addition, 249 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-25-369",
+   "title": "Trane / American Standard 4YCZ gas/electric packaged units: gas valve can open",
+   "date": "2025-07-03",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2025/Trane-Recalls-Gas-Electric-Packaged-Units-Due-to-Risk-of-Gas-Leak-Fire-Hazard",
+   "brands": [
+    "trane"
+   ],
+   "brandNames": [
+    "Trane",
+    "American Standard"
+   ],
+   "product": "packaged gas/electric units",
+   "hazard": "The gas valve can open unexpectedly and leak gas.",
+   "remedy": "Do not use heat; dealer replaces the ignition board free.",
+   "models": {
+    "prefixes": [
+     "4YCZ5024F1060A",
+     "4YCZ5036F1070A",
+     "4YCZ5036F1090A",
+     "4YCZ5048E1090A",
+     "4YCZ5048E1115A"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "24061381FA",
+      "to": "24453189FA",
+      "models": [
+       "4YCZ5024F1060A"
+      ]
+     },
+     {
+      "from": "24013024FA",
+      "to": "24482966FA",
+      "models": [
+       "4YCZ5036F1070A"
+      ]
+     },
+     {
+      "from": "24061367FA",
+      "to": "24442702FA",
+      "models": [
+       "4YCZ5036F1090A"
+      ]
+     },
+     {
+      "from": "24061326FA",
+      "to": "24492348FA",
+      "models": [
+       "4YCZ5048E1090A"
+      ]
+     },
+     {
+      "from": "24106164FA",
+      "to": "24415095FA",
+      "models": [
+       "4YCZ5048E1115A"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 4,790"
+  },
+  {
+   "id": "cpsc-25-441",
+   "title": "IBC CX combi boilers: hot water can exceed setpoint",
+   "date": "2025-08-21",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2025/Combi-Boilers-Recalled-Due-to-Burn-Hazard-Manufactured-by-IBC-Technologies",
+   "brands": [
+    "ibc"
+   ],
+   "brandNames": [
+    "IBC"
+   ],
+   "product": "combi boilers",
+   "hazard": "Domestic hot water can get hotter than the set temperature.",
+   "remedy": "Free mixing valve install if needed; heating use can continue.",
+   "models": {
+    "prefixes": [
+     "010130A1",
+     "010131A1",
+     "010132A1",
+     "010133A1",
+     "CX150",
+     "CX199"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "ICGFSW10199230400064",
+      "to": "ICGFSW10199240300821",
+      "models": [
+       "CX199"
+      ]
+     },
+     {
+      "from": "ICGFSW10199230700336",
+      "to": "ICGFSW10199240400827",
+      "models": [
+       "CX199"
+      ]
+     },
+     {
+      "from": "ICGFSW10150230500056",
+      "to": "ICGFSW10150240400582",
+      "models": [
+       "CX150"
+      ]
+     },
+     {
+      "from": "ICGFSW10150230700192",
+      "to": "ICGFSW10150240400583",
+      "models": [
+       "CX150"
+      ]
+     },
+     {
+      "from": "I262400165",
+      "to": "I162500429",
+      "models": [
+       "CX199"
+      ],
+      "key": [
+       0,
+       3,
+       4,
+       1,
+       2
+      ]
+     },
+     {
+      "from": "I262400137",
+      "to": "I162500430",
+      "models": [
+       "CX199"
+      ],
+      "key": [
+       0,
+       3,
+       4,
+       1,
+       2
+      ]
+     },
+     {
+      "from": "I292400198",
+      "to": "I102500001",
+      "models": [
+       "CX150"
+      ],
+      "key": [
+       0,
+       3,
+       4,
+       1,
+       2
+      ]
+     },
+     {
+      "from": "I442400415",
+      "to": "I022500103",
+      "models": [
+       "CX150"
+      ],
+      "key": [
+       0,
+       3,
+       4,
+       1,
+       2
+      ]
+     }
+    ],
+    "dates": {
+     "from": "2023-04",
+     "to": "2025-04"
+    }
+   },
+   "notes": "Built April 2023-April 2024 (ICGFSW1-... serials) and June 2024-April 2025 (I + week + year serials, compared year-first). NG and LP ranges are merged per size here.",
+   "units": "About 1,100 (In addition, about 880 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-26-026",
+   "title": "VST (VESTA.DS) tankless water heaters / boilers: exhaust duct can crack (CO)",
+   "date": "2025-10-16",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2026/VESTA-DS-Recalls-VST-Brand-Tankless-Water-Heaters-Due-to-Carbon-Monoxide-CO-Poisoning-Hazard-and-Risk-of-Serious-Injury-and-Death",
+   "brands": [
+    "vst",
+    "vesta"
+   ],
+   "brandNames": [
+    "VST",
+    "VESTA.DS"
+   ],
+   "product": "gas tankless water heaters",
+   "hazard": "The exhaust duct can crack and let CO into the home.",
+   "remedy": "Stop using; free repair by a certified tech.",
+   "models": {
+    "prefixes": [
+     "VRP150",
+     "VRP199",
+     "VRPPLUS150",
+     "VRPPLUS199",
+     "VRS150",
+     "VRS199",
+     "VRSPLUS150",
+     "VRSPLUS199",
+     "VTP150",
+     "VTP199",
+     "VTS150",
+     "VTS199"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 36,700 (In addition, about 3,500 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-26-581",
+   "title": "Amana window and through-wall AC/heat pumps: heater stays live on ground fault",
+   "date": "2026-06-25",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2026/Daikin-Comfort-Technologies-Manufacturing-Recalls-Amana-Air-Conditioners-and-Heat-Pumps-Due-to-Risk-of-Serious-Injury-from-Fire-and-Burns",
+   "brands": [
+    "goodman"
+   ],
+   "brandNames": [
+    "Amana"
+   ],
+   "product": "through-the-wall and window units",
+   "hazard": "The heating element can stay energized during a ground fault even when off.",
+   "remedy": "Stop using; refund from DCT.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "AE093J35AA",
+     "AE123J35AA",
+     "AE183J35AA",
+     "AH093J35AA",
+     "AH123J35AA",
+     "AH183J35AA",
+     "PBE093J35AA",
+     "PBE123J35AA",
+     "PBH073J35AA",
+     "PBH093J35AA",
+     "PBH113J35AA"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "",
+   "units": "About 13,514 (In addition, about 53 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-26-711",
+   "title": "Airedale ClassMate / SchoolMate classroom heat pumps: ventilation fan can short",
+   "date": "2026-08-20",
+   "agency": "CPSC",
+   "url": "https://www.cpsc.gov/Recalls/2026/Modine-Manufacturing-Company-Recalls-Airedale-Heating-and-Cooling-Ventilation-Fans-Due-to-Fire-Hazard",
+   "brands": [
+    "airedale",
+    "modine"
+   ],
+   "brandNames": [
+    "Airedale"
+   ],
+   "product": "classroom unit ventilators / heat pumps",
+   "hazard": "Water on the fan circuit board can short the fan motor and overheat it.",
+   "remedy": "Unplug or switch off the fan per Modine; free repair.",
+   "models": {
+    "prefixes": [
+     "CMD?????C",
+     "CMD?????D",
+     "CMD?????E",
+     "CMP?????C",
+     "CMP?????D",
+     "CMP?????E",
+     "SMG?????H",
+     "SMG?????J",
+     "SMG?????K",
+     "SMG?????N",
+     "SMG?????P",
+     "SMW?????H",
+     "SMW?????J",
+     "SMW?????K",
+     "SMW?????N",
+     "SMW?????P",
+     "CMS?????H",
+     "CMS?????J",
+     "CMS?????K",
+     "CMS?????N",
+     "CMS?????P"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Model families CMD, CMP (9th character C, D or E) and SMG, SMW, CMS (9th character H, J, K, N or P).",
+   "units": "About 6,061 (In addition, about 735 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-26-734",
+   "title": "Amana PBC / PBH through-wall units (2025-2026): snubber circuit can flame",
+   "date": "2026-09-03",
+   "agency": "CPSC",
+   "url": "https://cpsc.gov/Recalls/2026/Daikin-Comfort-Technologies-Manufacturing-Recalls-Amana-Through-The-Wall-Air-Conditioners-and-Heat-Pumps-Due-to-Risk-of-Serious-Injury-from-Fire",
+   "brands": [
+    "goodman"
+   ],
+   "brandNames": [
+    "Amana"
+   ],
+   "product": "through-the-wall AC / heat pumps",
+   "hazard": "The snubber circuit can short and emit flames.",
+   "remedy": "Stop using; refund from DCT.",
+   "models": {
+    "prefixes": [],
+    "exact": [
+     "PBC092J00AA",
+     "PBC093J00AA",
+     "PBC122J00AA",
+     "PBC123J00AA",
+     "PBH092J12AA"
+    ]
+   },
+   "serial": {
+    "ranges": null,
+    "dates": null
+   },
+   "notes": "Sold April 2025 to June 2026. Model list from the cpsc.gov page.",
+   "units": "About 4,633 (In addition, about 126 were sold in Canada)"
+  },
+  {
+   "id": "cpsc-27-051",
+   "title": "NTI FTVN / TFTN and HTP EFTU boilers: condensate dish crack, front cover can blow off",
+   "date": "2026-10-29",
+   "agency": "CPSC",
+   "url": "https://cpsc.gov/Recalls/2027/NTI-and-HTP-Brand-Gas-Boilers-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-Carbon-Monoxide-CO-Poisoning-and-Impact-Hazards-Manufactured-by-Ariston-formerly-NTI-Boilers",
+   "brands": [
+    "nti",
+    "htp",
+    "ariston"
+   ],
+   "brandNames": [
+    "NTI",
+    "HTP"
+   ],
+   "product": "condensing gas boilers",
+   "hazard": "A delayed ignition can crack the condensate dish; trapped gas can ignite and blow the cover off (fire, CO, impact).",
+   "remedy": "Stop using; free repair by a certified tech.",
+   "models": {
+    "prefixes": [
+     "EFTU150WBN",
+     "EFTU150WCN",
+     "EFTU199WBN",
+     "EFTU199WCN",
+     "FTVN150",
+     "FTVN199",
+     "TFTN150",
+     "TFTN199"
+    ],
+    "exact": []
+   },
+   "serial": {
+    "ranges": [
+     {
+      "from": "2107072138176723",
+      "to": "2110052238206421",
+      "models": [
+       "FTVN150"
+      ]
+     },
+     {
+      "from": "3260054C8222970000170",
+      "to": "3260054C8230380000090",
+      "models": [
+       "FTVN150"
+      ]
+     },
+     {
+      "from": "2106142138175874",
+      "to": "2110182238207369",
+      "models": [
+       "FTVN150C"
+      ]
+     },
+     {
+      "from": "3260055C8222940000044",
+      "to": "3260055C8230730000052",
+      "models": [
+       "FTVN150C"
+      ]
+     },
+     {
+      "from": "2108162138179329",
+      "to": "2110122238206830",
+      "models": [
+       "FTVN199"
+      ]
+     },
+     {
+      "from": "3260056C8222940000032",
+      "to": "3260056C8230790000049",
+      "models": [
+       "FTVN199"
+      ]
+     },
+     {
+      "from": "2108052138178753",
+      "to": "2110132238206920",
+      "models": [
+       "FTVN199C"
+      ]
+     },
+     {
+      "from": "3260057C8223060000023",
+      "to": "3260057C8230390000200",
+      "models": [
+       "FTVN199C"
+      ]
+     },
+     {
+      "from": "2109212238205511",
+      "to": "2110062238206565",
+      "models": [
+       "TFTN150"
+      ]
+     },
+     {
+      "from": "3260136C8222940000065",
+      "to": "3260136C8230590000049",
+      "models": [
+       "TFTN150"
+      ]
+     },
+     {
+      "from": "2108112238202611",
+      "to": "2109222238205641",
+      "models": [
+       "TFTN199"
+      ]
+     },
+     {
+      "from": "3260137C8222940000069",
+      "to": "3260137C8230340000104",
+      "models": [
+       "TFTN199"
+      ]
+     },
+     {
+      "from": "2104012138170619",
+      "to": "2107262238201686",
+      "models": [
+       "EFTU150WBN"
+      ]
+     },
+     {
+      "from": "3260030C8222990000007",
+      "to": "3260030C8222990000054",
+      "models": [
+       "EFTU150WBN"
+      ]
+     },
+     {
+      "from": "2107212138177792",
+      "to": "2107222238201640",
+      "models": [
+       "EFTU150WCN"
+      ]
+     },
+     {
+      "from": "3260031C8223130000029",
+      "to": "3260031C8223130000062",
+      "models": [
+       "EFTU150WCN"
+      ]
+     },
+     {
+      "from": "2107222138177940",
+      "to": "2108032238202110",
+      "models": [
+       "EFTU199WBN"
+      ]
+     }
+    ],
+    "dates": null
+   },
+   "notes": "Sold May 2021 to July 2026. EFTU-199WCN range printed as 2108042138178703 - 2103022238192594 (end lower than start), so it is matched on model only. Ranges from the cpsc.gov page table.",
+   "units": "4,726 (In addition, 2,261 were sold in Canada)"
+  }
+ ]
+}

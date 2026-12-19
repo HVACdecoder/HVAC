@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers deploys this repo on every push to main.
+  "name": "hvac-codes-4821",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // only the manual-download helper runs code; every other file is served straight from public/
+    "run_worker_first": ["/relay"]
+  },
+  "observability": { "enabled": false }
+}

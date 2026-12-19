@@ -1,0 +1,3632 @@
+{
+ "trees": [
+  {
+   "id": "start-here",
+   "title": "Start here: not sure where to begin",
+   "type": "general",
+   "summary": "Assumes nothing: safety first, then codes, equipment type and symptom, handing you to the right tree.",
+   "start": "s1",
+   "nodes": {
+    "go-odor-smell": {
+     "goto": "odor-smell",
+     "why": "Odors that aren't gas or burning."
+    },
+    "s1": {
+     "q": "Do you smell gas (rotten-egg odor)?",
+     "yes": "s1a",
+     "no": "s2",
+     "hint": "A faint whiff right at the burner during light-off is different from an odor in the room."
+    },
+    "s1a": {
+     "q": "Is the odor strong, or noticeable away from the appliance?",
+     "yes": "s1e",
+     "no": "s1b"
+    },
+    "s1e": {
+     "end": "Strong gas odor: don't touch switches, phones or flames. Get everyone out, then call the gas utility or 911 from outside. Don't go back in until it's cleared.",
+     "warn": "Possible gas leak. Leave the building first, then call."
+    },
+    "s1b": {
+     "action": "With no flames or sparks nearby and the call off, leak-test every joint from the shutoff to the burner with a detector or solution. Gas must be on to find a leak; shut the appliance gas cock as soon as you find one.",
+     "next": "s1c"
+    },
+    "s1c": {
+     "q": "Did you find a leak?",
+     "yes": "s1d",
+     "no": "s2"
+    },
+    "s1d": {
+     "end": "Keep the gas off. Repair the leak and retest. If you can't repair it now, red-tag the appliance and tell the customer in writing.",
+     "warn": "Never leave a known gas leak in service."
+    },
+    "s2": {
+     "q": "Is a CO alarm sounding, or does anyone have headache, nausea or dizziness?",
+     "yes": "s2a",
+     "no": "s3"
+    },
+    "s2a": {
+     "action": "Get everyone to fresh air. If anyone has symptoms, call 911. Shut off fuel-burning appliances.",
+     "next": "s2b",
+     "warn": "CO can kill. People first, equipment second."
+    },
+    "s2b": {
+     "action": "With a calibrated analyzer, measure ambient CO and test each fuel-burning appliance (flue and around it).",
+     "next": "s2c"
+    },
+    "s2c": {
+     "q": "Did you find a source (spillage, blocked or disconnected vent, high flue CO, cracked heat exchanger)?",
+     "yes": "s2d",
+     "no": "s2e"
+    },
+    "s2d": {
+     "end": "Shut off and red-tag the appliance and tell the customer in writing. Repair the cause (vent, heat exchanger, firing rate), then retest CO before returning it to service.",
+     "warn": "Combustion problem: run a combustion/CO test and red-tag the appliance if unsafe."
+    },
+    "s2e": {
+     "end": "No appliance source found. Check outside sources (vehicles, generator, attached garage, fireplace, neighbor's vent) and the alarm's age or end-of-life chirp. Don't restart appliances until the alarm is explained."
+    },
+    "s3": {
+     "q": "Is there a burning or electrical smell, smoke, or scorched wiring?",
+     "yes": "s3a",
+     "no": "s4"
+    },
+    "s3a": {
+     "q": "Is it a faint dusty smell during the first heat cycles of the season?",
+     "yes": "s3b",
+     "no": "s3c"
+    },
+    "s3b": {
+     "end": "Normal dust burn-off on the heat exchanger or strips. It should fade within an hour or two. If it lingers, kill power and inspect."
+    },
+    "s3c": {
+     "action": "Kill power at the breaker. If there's smoke you can't trace or any flame, get everyone out and call 911.",
+     "next": "s3d",
+     "warn": "Don't restore power until you've found the source."
+    },
+    "s3d": {
+     "q": "Did you find burned wiring, a melted connector, or a failed motor or capacitor?",
+     "yes": "s3e",
+     "no": "s3f"
+    },
+    "s3e": {
+     "end": "Replace the damaged parts and find why they failed (loose lug, undersized wire, failed motor, shorted coil). Check motors and heat strips to ground before restoring power."
+    },
+    "s3f": {
+     "q": "Is it more of a chemical, musty or 'dirty socks' odor than burning?",
+     "yes": "go-odor-smell",
+     "no": "s3g"
+    },
+    "s3g": {
+     "end": "Burning smell, no source found: leave power off and inspect heat strips, blower motor, inducer, transformer, board and the line-voltage splices. Restore power only with the source found."
+    },
+    "s4": {
+     "q": "Is water pooled near electrical parts, wiring or a panel?",
+     "yes": "s4a",
+     "no": "s5"
+    },
+    "s4a": {
+     "action": "Kill power at the breaker before touching anything. Don't stand in water near live parts.",
+     "next": "L1",
+     "warn": "Water plus line voltage: shock hazard."
+    },
+    "s5": {
+     "q": "Do you suspect a refrigerant leak indoors (hissing, oily residue, leak detector alarm)?",
+     "yes": "s5a",
+     "no": "e1"
+    },
+    "s5a": {
+     "q": "Is it an A2L system (R-454B or R-32 on the nameplate)?",
+     "yes": "s5b",
+     "no": "s5c"
+    },
+    "s5b": {
+     "end": "A2L leak: ventilate, remove ignition sources, no open flames or brazing. If the leak detection system turned the blower on, let it run (it dilutes the refrigerant). Leak-search and repair with A2L-rated tools per the OEM.",
+     "warn": "A2L refrigerants are mildly flammable."
+    },
+    "s5c": {
+     "end": "Ventilate the room; a large leak in a small room can displace oxygen. Leak-search, repair, evacuate and weigh in the charge. Recover per EPA rules."
+    },
+    "e1": {
+     "q": "Is an error code, blink code or fault message showing anywhere (thermostat, board LED, outdoor board, display)?",
+     "yes": "e2",
+     "no": "rw1",
+     "hint": "Check the furnace or air handler board LED through the sight glass before cycling power."
+    },
+    "e2": {
+     "q": "Have you already looked it up in the Codes tab?",
+     "yes": "e4",
+     "no": "e3"
+    },
+    "e3": {
+     "end": "Open the Codes tab, pick the brand and enter the code or blink pattern. Then tap Previous step to come back here and answer Yes."
+    },
+    "e4": {
+     "q": "Did the code point to a clear fix you can make now?",
+     "yes": "e5",
+     "no": "rw1"
+    },
+    "e5": {
+     "end": "Make the fix from the code, then run a full cycle and recheck. If it comes back, start here again and answer No to this question."
+    },
+    "rw1": {
+     "q": "Was work done on the system recently (install, repair, new thermostat, power outage)?",
+     "yes": "rw2",
+     "no": "int1"
+    },
+    "rw2": {
+     "action": "Ask what was done and when. Check that work first: wiring and thermostat setup (O/B, equipment type), valves left closed, panels and door switch, breakers, gas conversion, charge.",
+     "next": "int1"
+    },
+    "int1": {
+     "q": "Is the problem happening right now?",
+     "yes": "k1",
+     "no": "int2"
+    },
+    "int2": {
+     "action": "Intermittent: read fault history on every board and smart thermostat. Ask when it happens (time of day, weather, long runs, rain, wind). Then answer the next questions for the complaint as reported.",
+     "next": "k1"
+    },
+    "go-oil-furnace-no-heat": {
+     "goto": "oil-furnace-no-heat",
+     "why": "Oil burner: primary lockout, CAD cell, fuel, nozzle, combustion."
+    },
+    "k1": {
+     "q": "Is the complaint about hot water (water heater or tankless)?",
+     "yes": "W1",
+     "no": "k2"
+    },
+    "k2": {
+     "q": "Is it a ductless mini-split (wall, ceiling-cassette or floor head with a remote)?",
+     "yes": "D1",
+     "no": "k3"
+    },
+    "k3": {
+     "q": "Is it a packaged unit (heating and cooling in one outdoor cabinet, ducts through the wall or roof)?",
+     "yes": "P1",
+     "no": "k4"
+    },
+    "k4": {
+     "q": "Is the heat from a boiler (radiators, baseboard or radiant floor)?",
+     "yes": "B0",
+     "no": "k5",
+     "hint": "Answer Yes for hot-water or steam boilers. The next question separates them."
+    },
+    "k5": {
+     "q": "Is there a heat pump outdoors (it runs in winter too)?",
+     "yes": "k6",
+     "no": "k7",
+     "hint": "Nameplate says 'heat pump'; thermostat uses an O/B wire. A straight AC sits idle in winter."
+    },
+    "k6": {
+     "q": "Is there also a gas or oil furnace indoors (dual fuel)?",
+     "yes": "mDF",
+     "no": "mHP"
+    },
+    "k7": {
+     "q": "Is there a gas furnace indoors?",
+     "yes": "mFA",
+     "no": "k8"
+    },
+    "k8": {
+     "q": "Is it an electric air handler or electric furnace (heat strips)?",
+     "yes": "mEA",
+     "no": "k9"
+    },
+    "k9": {
+     "q": "Is it an oil furnace?",
+     "yes": "mOF",
+     "no": "k10"
+    },
+    "k10": {
+     "end": "Couldn't identify the system. Scan the rating plate or note model and serial, then check the Manuals tab for the service manual."
+    },
+    "mFA": {
+     "q": "Gas furnace (with or without AC): is the complaint no heat or not enough heat?",
+     "yes": "HF1",
+     "no": "CM"
+    },
+    "mHP": {
+     "q": "Heat pump with air handler: is the complaint no heat or not enough heat?",
+     "yes": "HH1",
+     "no": "CM"
+    },
+    "mDF": {
+     "q": "Dual fuel: is the complaint no heat or not enough heat?",
+     "yes": "DF1",
+     "no": "CM"
+    },
+    "mEA": {
+     "q": "Electric air handler / furnace: is the complaint no heat or not enough heat?",
+     "yes": "HE1",
+     "no": "CM"
+    },
+    "mOF": {
+     "q": "Oil furnace: is the complaint no heat or not enough heat?",
+     "yes": "go-oil-furnace-no-heat",
+     "no": "CM"
+    },
+    "DF1": {
+     "q": "At today's outdoor temperature, should the heat pump be the one running (above the switchover temp)?",
+     "yes": "HH1",
+     "no": "HF1",
+     "hint": "Check the switchover/balance-point setting in the thermostat or control."
+    },
+    "CM": {
+     "q": "Is the complaint no cooling or not enough cooling?",
+     "yes": "C1",
+     "no": "O1"
+    },
+    "go-thermostat-wrong-temp": {
+     "goto": "thermostat-wrong-temp",
+     "why": "Thermostat reading or control doesn't match the room."
+    },
+    "go-ac-breaker-trips": {
+     "goto": "ac-breaker-trips",
+     "why": "Outdoor unit's breaker trips."
+    },
+    "SET1": {
+     "q": "Does the thermostat show the wrong room temperature compared with your thermometer?",
+     "yes": "go-thermostat-wrong-temp",
+     "no": "SET2"
+    },
+    "SET2": {
+     "end": "Correct the mode, setpoint, schedule or hold, and fan setting. Run a full cycle and confirm."
+    },
+    "PWR1": {
+     "q": "Was a breaker tripped or a disconnect fuse blown?",
+     "yes": "PWR2",
+     "no": "PWR4"
+    },
+    "PWR2": {
+     "q": "Is it the outdoor unit's circuit?",
+     "yes": "go-ac-breaker-trips",
+     "no": "PWR3"
+    },
+    "PWR3": {
+     "goto": "ah-no-airflow",
+     "why": "Indoor circuit trips: check heat strips and the blower motor for shorts to ground before resetting.",
+     "warn": "Don't keep resetting a breaker that trips. Find the short."
+    },
+    "PWR4": {
+     "end": "Turn on the breaker, disconnect or service switch, and seat the door panel so the door switch closes. Retest. If anything trips, start here again."
+    },
+    "go-tstat-blank": {
+     "goto": "tstat-blank",
+     "why": "Thermostat has no power: batteries, C wire, transformer, fuse."
+    },
+    "go-furnace-short-cycle": {
+     "goto": "furnace-short-cycle",
+     "why": "Flame drops out or the furnace cycles off on faults."
+    },
+    "go-furnace-pressure-switch": {
+     "goto": "furnace-pressure-switch",
+     "why": "Inducer runs but draft isn't proven."
+    },
+    "go-furnace-ignitor": {
+     "goto": "furnace-ignitor",
+     "why": "Draft is proven but there's no glow or spark."
+    },
+    "go-furnace-blower": {
+     "goto": "furnace-blower",
+     "why": "Blower motor won't run (PSC and ECM checks)."
+    },
+    "go-furnace-no-heat": {
+     "goto": "furnace-no-heat",
+     "why": "Walks the full gas furnace ignition sequence step by step."
+    },
+    "go-furnace-limit-rollout": {
+     "goto": "furnace-limit-rollout",
+     "why": "Limit or rollout switch is opening."
+    },
+    "go-blower-runs-constantly": {
+     "goto": "blower-runs-constantly",
+     "why": "Indoor blower never shuts off."
+    },
+    "go-zoning-issues": {
+     "goto": "zoning-issues",
+     "why": "Zone dampers or zone panel problems."
+    },
+    "go-uneven-temps": {
+     "goto": "uneven-temps",
+     "why": "Some rooms too hot or too cold."
+    },
+    "go-airflow-weak": {
+     "goto": "airflow-weak",
+     "why": "Weak airflow at the registers."
+    },
+    "go-furnace-no-heat-2": {
+     "goto": "furnace-no-heat",
+     "why": "Measure temperature rise and firing rate (end of the 'no heat' tree)."
+    },
+    "go-humidity-low": {
+     "goto": "humidity-low",
+     "why": "House too dry in winter."
+    },
+    "HF1": {
+     "q": "Is the thermostat display on?",
+     "yes": "HF2",
+     "no": "go-tstat-blank"
+    },
+    "HF2": {
+     "q": "Is the thermostat in HEAT with the setpoint above room temperature?",
+     "yes": "HF3",
+     "no": "SET1"
+    },
+    "HF3": {
+     "q": "Is air coming out of the supply registers?",
+     "yes": "HF11",
+     "no": "HF4"
+    },
+    "HF4": {
+     "q": "Is the furnace powered (breaker on, service switch on, door panel seated)?",
+     "yes": "HF5",
+     "no": "PWR1"
+    },
+    "HF5": {
+     "q": "Is the inducer motor running?",
+     "yes": "HF6",
+     "no": "HF10"
+    },
+    "HF6": {
+     "q": "Does it light, then shut off within seconds or minutes?",
+     "yes": "go-furnace-short-cycle",
+     "no": "HF7"
+    },
+    "HF7": {
+     "q": "Does it stop after the inducer runs, or show a pressure switch code?",
+     "yes": "go-furnace-pressure-switch",
+     "no": "HF8"
+    },
+    "HF8": {
+     "q": "Does the ignitor glow or the igniter spark?",
+     "yes": "HF9",
+     "no": "go-furnace-ignitor"
+    },
+    "HF9": {
+     "q": "Do the burners light and stay lit, but the blower never starts?",
+     "yes": "go-furnace-blower",
+     "no": "go-furnace-no-heat"
+    },
+    "HF10": {
+     "q": "Is the blower running nonstop with no burner (limit/rollout)?",
+     "yes": "go-furnace-limit-rollout",
+     "no": "go-furnace-no-heat"
+    },
+    "HF11": {
+     "q": "Is the air coming out cold or room temperature?",
+     "yes": "HF12",
+     "no": "HF15"
+    },
+    "HF12": {
+     "q": "Do the burners come on at all?",
+     "yes": "HF13",
+     "no": "HF5"
+    },
+    "HF13": {
+     "q": "Is a limit or rollout code showing, or do the burners shut off while the blower keeps running?",
+     "yes": "go-furnace-limit-rollout",
+     "no": "HF14"
+    },
+    "HF14": {
+     "q": "Does the flame drop out or the furnace cycle off on a fault?",
+     "yes": "go-furnace-short-cycle",
+     "no": "HF14a"
+    },
+    "HF14a": {
+     "q": "Is the blower running constantly, even with the fan set to AUTO and no call?",
+     "yes": "go-blower-runs-constantly",
+     "no": "go-furnace-no-heat"
+    },
+    "HF15": {
+     "q": "Is the air warm but the house won't reach setpoint?",
+     "yes": "HF16",
+     "no": "HF21"
+    },
+    "HF16": {
+     "q": "Is the filter clean?",
+     "yes": "HF17",
+     "no": "HF16e"
+    },
+    "HF16e": {
+     "end": "Replace the filter and check its size and MERV. Recheck temperature rise and let the house recover."
+    },
+    "HF17": {
+     "q": "Are some rooms fine and others cold?",
+     "yes": "HF17a",
+     "no": "HF18"
+    },
+    "HF17a": {
+     "q": "Does the home have zone dampers or more than one thermostat on this system?",
+     "yes": "go-zoning-issues",
+     "no": "go-uneven-temps"
+    },
+    "HF18": {
+     "q": "Is airflow weak at most registers?",
+     "yes": "go-airflow-weak",
+     "no": "HF19"
+    },
+    "HF19": {
+     "q": "Does the furnace shut off before the house warms up?",
+     "yes": "go-furnace-short-cycle",
+     "no": "HF20"
+    },
+    "HF20": {
+     "q": "Is it extremely cold out (near or below design temperature)?",
+     "yes": "HF20e",
+     "no": "go-furnace-no-heat-2"
+    },
+    "HF20e": {
+     "end": "May be at capacity on a design day. Confirm full firing rate (clock the meter), temperature rise and duct leakage, then explain to the customer. A load calc will confirm sizing."
+    },
+    "HF21": {
+     "q": "Does it short cycle (runs only a few minutes at a time)?",
+     "yes": "go-furnace-short-cycle",
+     "no": "HF22"
+    },
+    "HF22": {
+     "q": "Does the heat run but the house feels dry or causes static shocks?",
+     "yes": "go-humidity-low",
+     "no": "O1"
+    },
+    "go-ah-no-airflow": {
+     "goto": "ah-no-airflow",
+     "why": "Indoor blower not running or weak airflow at the unit."
+    },
+    "go-hp-not-heating": {
+     "goto": "hp-not-heating",
+     "why": "Heat pump heating checks: reversing valve, charge, aux heat."
+    },
+    "go-hp-defrost": {
+     "goto": "hp-defrost",
+     "why": "Outdoor coil icing or defrost stuck."
+    },
+    "go-ac-outdoor-fan-not-running": {
+     "goto": "ac-outdoor-fan-not-running",
+     "why": "Compressor runs but the outdoor fan doesn't."
+    },
+    "go-reversing-valve": {
+     "goto": "reversing-valve",
+     "why": "Heat pump in the wrong mode, stuck mid-shift or leaking through."
+    },
+    "go-hp-aux-heat-always-on": {
+     "goto": "hp-aux-heat-always-on",
+     "why": "Aux or strip heat runs too much."
+    },
+    "go-hp-not-heating-2": {
+     "goto": "hp-not-heating",
+     "why": "Check balance point and that aux heat stages on (end of the heat pump tree)."
+    },
+    "go-ac-short-cycle-2": {
+     "goto": "ac-short-cycle",
+     "why": "Heat pump short cycling: same checks as cooling (pressure switches, stat, sizing)."
+    },
+    "HH1": {
+     "q": "Is the thermostat display on?",
+     "yes": "HH2",
+     "no": "go-tstat-blank"
+    },
+    "HH2": {
+     "q": "Is the thermostat in HEAT (not EM HEAT) with the setpoint above room temperature?",
+     "yes": "HH3",
+     "no": "HH2a"
+    },
+    "HH2a": {
+     "q": "Is it set to emergency heat?",
+     "yes": "HH2e",
+     "no": "SET1"
+    },
+    "HH2e": {
+     "end": "Emergency heat locks out the heat pump. Switch to HEAT and confirm the outdoor unit starts. Ask why it was set (it may have been a workaround for a failed heat pump)."
+    },
+    "HH3": {
+     "q": "Is the indoor blower running?",
+     "yes": "HH4",
+     "no": "HH3a"
+    },
+    "HH3a": {
+     "q": "Is the air handler powered (breaker on, disconnect on, panel seated)?",
+     "yes": "go-ah-no-airflow",
+     "no": "PWR1"
+    },
+    "HH4": {
+     "q": "Is the outdoor unit running at all (fan or compressor)?",
+     "yes": "HH6",
+     "no": "HH5"
+    },
+    "HH5": {
+     "q": "Does the outdoor breaker trip or was it found tripped?",
+     "yes": "go-ac-breaker-trips",
+     "no": "go-hp-not-heating"
+    },
+    "HH6": {
+     "q": "Is the outdoor fan running?",
+     "yes": "HH7",
+     "no": "HH6a"
+    },
+    "HH6a": {
+     "q": "Is it in defrost (fan off a few minutes, steam from the coil)?",
+     "yes": "go-hp-defrost",
+     "no": "go-ac-outdoor-fan-not-running"
+    },
+    "HH7": {
+     "q": "Is the outdoor coil heavily iced?",
+     "yes": "go-hp-defrost",
+     "no": "HH8"
+    },
+    "HH8": {
+     "q": "Is the supply air warm (roughly 15–30°F above return)?",
+     "yes": "HH9",
+     "no": "HH8a"
+    },
+    "HH8a": {
+     "q": "Is the supply air colder than the room, as if it were cooling (and not just a short defrost)?",
+     "yes": "go-reversing-valve",
+     "no": "go-hp-not-heating",
+     "hint": "During defrost the unit cools for a few minutes and the strips may temper the air. Wait it out before answering."
+    },
+    "HH9": {
+     "q": "Is aux or strip heat running all the time, or are electric bills high?",
+     "yes": "go-hp-aux-heat-always-on",
+     "no": "HH10"
+    },
+    "HH10": {
+     "q": "Is it below about 35°F outside?",
+     "yes": "go-hp-not-heating-2",
+     "no": "HH11"
+    },
+    "HH11": {
+     "q": "Are some rooms fine and others cold?",
+     "yes": "HF17a",
+     "no": "HH12"
+    },
+    "HH12": {
+     "q": "Is airflow weak at most registers?",
+     "yes": "go-airflow-weak",
+     "no": "HH13"
+    },
+    "HH13": {
+     "q": "Does it short cycle or does the blower run constantly?",
+     "yes": "HH13a",
+     "no": "go-hp-not-heating"
+    },
+    "HH13a": {
+     "q": "Is it the blower that never shuts off?",
+     "yes": "go-blower-runs-constantly",
+     "no": "go-ac-short-cycle-2"
+    },
+    "go-heat-strips-not-working": {
+     "goto": "heat-strips-not-working",
+     "why": "Electric heat strips: call, breakers, sequencers, limits, elements."
+    },
+    "go-high-energy-bills": {
+     "goto": "high-energy-bills",
+     "why": "Bills higher than expected."
+    },
+    "HE1": {
+     "q": "Is the thermostat display on?",
+     "yes": "HE2",
+     "no": "go-tstat-blank"
+    },
+    "HE2": {
+     "q": "Is the thermostat in HEAT with the setpoint above room temperature?",
+     "yes": "HE3",
+     "no": "SET1"
+    },
+    "HE3": {
+     "q": "Is the blower running?",
+     "yes": "HE4",
+     "no": "HE3a"
+    },
+    "HE3a": {
+     "q": "Is the air handler powered (breakers on, disconnect on, panel seated)?",
+     "yes": "go-ah-no-airflow",
+     "no": "PWR1"
+    },
+    "HE4": {
+     "q": "Is the supply air warm?",
+     "yes": "HE6",
+     "no": "go-heat-strips-not-working"
+    },
+    "HE6": {
+     "q": "Are some rooms fine and others cold?",
+     "yes": "HF17a",
+     "no": "HE7"
+    },
+    "HE7": {
+     "q": "Is airflow weak at most registers?",
+     "yes": "go-airflow-weak",
+     "no": "HE8"
+    },
+    "HE8": {
+     "q": "Is the complaint high electric bills?",
+     "yes": "go-high-energy-bills",
+     "no": "HE9"
+    },
+    "HE9": {
+     "q": "Is only part of the heat working (some strips cold, low amps)?",
+     "yes": "go-heat-strips-not-working",
+     "no": "O1"
+    },
+    "go-ac-frozen-coil": {
+     "goto": "ac-frozen-coil",
+     "why": "Ice on the indoor coil or suction line."
+    },
+    "go-ac-water-leak": {
+     "goto": "ac-water-leak",
+     "why": "Indoor coil drain, pan, pump and float switch checks."
+    },
+    "go-ac-outdoor-not-running": {
+     "goto": "ac-outdoor-not-running",
+     "why": "Indoor is calling but the outdoor unit is off."
+    },
+    "go-ac-outdoor-fan-not-running-2": {
+     "goto": "ac-outdoor-fan-not-running",
+     "why": "Compressor runs but the outdoor fan doesn't.",
+     "warn": "Shut the unit off: running without the condenser fan drives head pressure very high."
+    },
+    "go-ac-compressor-wont-start": {
+     "goto": "ac-compressor-wont-start",
+     "why": "Fan runs but the compressor won't start or trips."
+    },
+    "go-ac-short-cycle": {
+     "goto": "ac-short-cycle",
+     "why": "Cooling turns on and off every few minutes."
+    },
+    "go-ac-runs-no-cool": {
+     "goto": "ac-runs-no-cool",
+     "why": "Outdoor runs but cooling is poor: charge, metering, compressor."
+    },
+    "go-humidity-high": {
+     "goto": "humidity-high",
+     "why": "House feels humid or clammy."
+    },
+    "go-ac-high-head": {
+     "goto": "ac-high-head",
+     "why": "Discharge pressure above chart or high-pressure trips."
+    },
+    "C1": {
+     "q": "Is the thermostat display on?",
+     "yes": "C2",
+     "no": "go-tstat-blank"
+    },
+    "C2": {
+     "q": "Is the thermostat in COOL with the setpoint below room temperature?",
+     "yes": "C3",
+     "no": "SET1"
+    },
+    "C3": {
+     "q": "Is the indoor blower running?",
+     "yes": "C4",
+     "no": "C3a"
+    },
+    "C3a": {
+     "q": "Is the furnace or air handler powered (breaker, service switch, door panel)?",
+     "yes": "C3b",
+     "no": "PWR1"
+    },
+    "C3b": {
+     "q": "Is the indoor unit a gas furnace?",
+     "yes": "go-furnace-blower",
+     "no": "go-ah-no-airflow"
+    },
+    "C4": {
+     "q": "Is there ice on the indoor coil or the large copper suction line?",
+     "yes": "go-ac-frozen-coil",
+     "no": "C5"
+    },
+    "C5": {
+     "q": "Is the outdoor unit running at all?",
+     "yes": "C8",
+     "no": "C6"
+    },
+    "C6": {
+     "q": "Is the outdoor breaker on and the disconnect in?",
+     "yes": "C7",
+     "no": "PWR1"
+    },
+    "C7": {
+     "q": "Is the drain pan full or a float switch tripped?",
+     "yes": "go-ac-water-leak",
+     "no": "go-ac-outdoor-not-running"
+    },
+    "C8": {
+     "q": "Is the outdoor fan running?",
+     "yes": "C9",
+     "no": "go-ac-outdoor-fan-not-running-2"
+    },
+    "C9": {
+     "q": "Is the compressor running (suction line getting cold, discharge line getting hot)?",
+     "yes": "C10",
+     "no": "go-ac-compressor-wont-start",
+     "hint": "A loud hum with no pumping, or a compressor that buzzes and cuts out, is not running: answer No."
+    },
+    "C10": {
+     "q": "Does it shut off after a few minutes and restart?",
+     "yes": "go-ac-short-cycle",
+     "no": "C11"
+    },
+    "C11": {
+     "q": "Is it below about 60°F outside?",
+     "yes": "C11e",
+     "no": "C12"
+    },
+    "C11e": {
+     "end": "Low ambient: below about 55–60°F, charge readings aren't reliable and the coil can freeze without low-ambient controls. Check airflow and controls now; verify charge on a warmer day or by weight."
+    },
+    "C12": {
+     "q": "Is the air from the registers cool, but the house won't reach setpoint?",
+     "yes": "C13",
+     "no": "C12a"
+    },
+    "C12a": {
+     "q": "Is it a heat pump blowing warm air (clearly above room temperature) in COOL?",
+     "yes": "go-reversing-valve",
+     "no": "go-ac-runs-no-cool",
+     "hint": "Warm supply air with the outdoor coil cold to the touch means the unit is heating instead of cooling."
+    },
+    "C13": {
+     "q": "Is the filter clean?",
+     "yes": "C14",
+     "no": "C13e"
+    },
+    "C13e": {
+     "end": "Replace the filter and check its size and MERV. Check the coil for dirt and let the house recover before judging capacity."
+    },
+    "C14": {
+     "q": "Does the house feel humid or clammy?",
+     "yes": "go-humidity-high",
+     "no": "C15"
+    },
+    "C15": {
+     "q": "Are some rooms fine and others warm?",
+     "yes": "HF17a",
+     "no": "C16"
+    },
+    "C16": {
+     "q": "Is airflow weak at most registers?",
+     "yes": "go-airflow-weak",
+     "no": "C17"
+    },
+    "C17": {
+     "q": "Is it on a very hot day (above design temperature)?",
+     "yes": "C17a",
+     "no": "C18"
+    },
+    "C17a": {
+     "end": "May be at capacity. A system sized for design conditions can run nonstop and fall a few degrees behind on extreme days. Verify charge, airflow and temperature split before calling it normal."
+    },
+    "C18": {
+     "q": "Do you have gauges on, showing head pressure above the chart?",
+     "yes": "go-ac-high-head",
+     "no": "C19"
+    },
+    "C19": {
+     "q": "Is the complaint mainly high electric bills?",
+     "yes": "go-high-energy-bills",
+     "no": "go-ac-runs-no-cool"
+    },
+    "go-noise-outdoor": {
+     "goto": "noise-outdoor",
+     "why": "Noise from the outdoor unit."
+    },
+    "go-noise-indoor": {
+     "goto": "noise-indoor",
+     "why": "Noise from the indoor unit or ducts."
+    },
+    "O1": {
+     "q": "Is water leaking, the drain pan full, or a float switch tripped?",
+     "yes": "L1",
+     "no": "O2"
+    },
+    "O2": {
+     "q": "Is the complaint a noise?",
+     "yes": "O2a",
+     "no": "O3"
+    },
+    "O2a": {
+     "q": "Is the noise from the outdoor unit?",
+     "yes": "go-noise-outdoor",
+     "no": "go-noise-indoor"
+    },
+    "O3": {
+     "q": "Is it an odor (not gas, not burning)?",
+     "yes": "go-odor-smell",
+     "no": "O4"
+    },
+    "O4": {
+     "q": "Does the indoor blower run all the time, even with the fan in AUTO?",
+     "yes": "go-blower-runs-constantly",
+     "no": "O5"
+    },
+    "O5": {
+     "q": "Is it too humid indoors?",
+     "yes": "go-humidity-high",
+     "no": "O6"
+    },
+    "O6": {
+     "q": "Is it too dry indoors in winter (static shocks, dry skin)?",
+     "yes": "go-humidity-low",
+     "no": "O7"
+    },
+    "O7": {
+     "q": "Are some rooms too hot or cold compared with others?",
+     "yes": "HF17a",
+     "no": "O8"
+    },
+    "O8": {
+     "q": "Is airflow weak at the registers?",
+     "yes": "go-airflow-weak",
+     "no": "O9"
+    },
+    "O9": {
+     "q": "Does the thermostat read wrong, or does the system ignore it?",
+     "yes": "go-thermostat-wrong-temp",
+     "no": "O10"
+    },
+    "O10": {
+     "q": "Is the thermostat blank?",
+     "yes": "go-tstat-blank",
+     "no": "O11"
+    },
+    "O11": {
+     "q": "Is the complaint high energy bills?",
+     "yes": "O11a",
+     "no": "O12"
+    },
+    "O11a": {
+     "q": "Is it a heat pump with aux heat running a lot?",
+     "yes": "go-hp-aux-heat-always-on",
+     "no": "go-high-energy-bills"
+    },
+    "O12": {
+     "q": "Does it short cycle?",
+     "yes": "O12a",
+     "no": "O13"
+    },
+    "O12a": {
+     "q": "Is it short cycling in heating on a gas furnace?",
+     "yes": "go-furnace-short-cycle",
+     "no": "go-ac-short-cycle"
+    },
+    "O13": {
+     "q": "Does a breaker trip?",
+     "yes": "PWR2",
+     "no": "O14"
+    },
+    "O14": {
+     "q": "Is there ice on the outdoor coil of a heat pump in winter?",
+     "yes": "go-hp-defrost",
+     "no": "O15"
+    },
+    "O15": {
+     "end": "No tree fits yet. Note the complaint, model and serial numbers, look up any code in the Codes tab, and check the service manual in the Manuals tab."
+    },
+    "go-wh-leaking": {
+     "goto": "wh-leaking",
+     "why": "Water heater leak: tank, fittings, T&P valve."
+    },
+    "go-ductless-drain-leak": {
+     "goto": "ductless-drain-leak",
+     "why": "Water from a ductless indoor head."
+    },
+    "go-furnace-condensate": {
+     "goto": "furnace-condensate",
+     "why": "Condensing furnace drain, trap and collector box checks."
+    },
+    "go-steam-boiler-no-heat-2": {
+     "goto": "steam-boiler-no-heat",
+     "why": "Steam water loss: vents spitting, wet returns, sections, safety valve (water-loss steps of the steam tree)."
+    },
+    "go-boiler-leak": {
+     "goto": "boiler-leak",
+     "why": "Boiler leak or relief valve discharging."
+    },
+    "L1": {
+     "q": "Is the water coming from a water heater or tankless heater?",
+     "yes": "go-wh-leaking",
+     "no": "L2"
+    },
+    "L2": {
+     "q": "Is it from a ductless indoor head?",
+     "yes": "go-ductless-drain-leak",
+     "no": "L3"
+    },
+    "L3": {
+     "q": "Is it from a 90%+ furnace (PVC vent, condensate trap, inducer)?",
+     "yes": "go-furnace-condensate",
+     "no": "L4",
+     "hint": "If it's coming from the AC coil on top of the furnace, answer No."
+    },
+    "L4": {
+     "q": "Is it from a boiler or its piping?",
+     "yes": "L4s",
+     "no": "go-ac-water-leak"
+    },
+    "L4s": {
+     "q": "Is it a steam boiler (sight glass, pressuretrol)?",
+     "yes": "go-steam-boiler-no-heat-2",
+     "no": "go-boiler-leak"
+    },
+    "go-electric-tankless-no-hot": {
+     "goto": "electric-tankless-no-hot",
+     "why": "Electric tankless: breakers, flow activation, elements, sizing."
+    },
+    "go-tankless-no-ignition": {
+     "goto": "tankless-no-ignition",
+     "why": "Flow activation, fan, igniter, gas and flame rod."
+    },
+    "go-tankless-temp-flow": {
+     "goto": "tankless-temp-flow",
+     "why": "Temperature swings, low flow or not enough capacity."
+    },
+    "go-wh-noise": {
+     "goto": "wh-noise",
+     "why": "Rumbling, popping or other water heater noise."
+    },
+    "go-wh-electric-2": {
+     "goto": "wh-electric",
+     "why": "Elements and thermostats work like an electric tank. First check the mode (heat pump, hybrid, electric), air filter, condensate drain and room temperature."
+    },
+    "go-wh-electric": {
+     "goto": "wh-electric",
+     "why": "Elements, thermostats and ECO checks."
+    },
+    "go-wh-power-vent": {
+     "goto": "wh-power-vent",
+     "why": "Power-vent blower, pressure switch and ignition checks."
+    },
+    "go-wh-gas-no-hot": {
+     "goto": "wh-gas-no-hot",
+     "why": "Pilot, thermocouple, FVIR and gas control checks."
+    },
+    "go-wh-not-enough-hot-water": {
+     "goto": "wh-not-enough-hot-water",
+     "why": "Hot water runs out or isn't hot enough."
+    },
+    "W1": {
+     "q": "Is the water heater leaking?",
+     "yes": "go-wh-leaking",
+     "no": "W2"
+    },
+    "W2": {
+     "q": "Is it a tankless (on-demand) heater?",
+     "yes": "T0",
+     "no": "W3"
+    },
+    "T0": {
+     "q": "Is it an electric tankless?",
+     "yes": "go-electric-tankless-no-hot",
+     "no": "T1"
+    },
+    "T1": {
+     "q": "Does it fail to fire at all when a hot tap is opened?",
+     "yes": "go-tankless-no-ignition",
+     "no": "T2"
+    },
+    "T2": {
+     "q": "Is the temperature fluctuating, or is there not enough hot water or flow?",
+     "yes": "go-tankless-temp-flow",
+     "no": "T3"
+    },
+    "T3": {
+     "q": "Is it making unusual noise?",
+     "yes": "go-wh-noise",
+     "no": "W9"
+    },
+    "W3": {
+     "q": "Is it a heat pump water heater (fan and compressor on top)?",
+     "yes": "W3a",
+     "no": "W4"
+    },
+    "W3a": {
+     "q": "Is there no hot water at all?",
+     "yes": "go-wh-electric-2",
+     "no": "WC1"
+    },
+    "W4": {
+     "q": "Is it an electric tank (no gas line or vent)?",
+     "yes": "W4a",
+     "no": "W5"
+    },
+    "W4a": {
+     "q": "Is there no hot water at all?",
+     "yes": "go-wh-electric",
+     "no": "WC1"
+    },
+    "W5": {
+     "q": "Does it have a vent blower on top and plug into an outlet (power vent)?",
+     "yes": "W5a",
+     "no": "W6"
+    },
+    "W5a": {
+     "q": "Is there no hot water at all?",
+     "yes": "go-wh-power-vent",
+     "no": "WC1"
+    },
+    "W6": {
+     "q": "Is it a gas tank with a draft hood on top (atmospheric)?",
+     "yes": "W6a",
+     "no": "W6e"
+    },
+    "W6a": {
+     "q": "Is there no hot water at all?",
+     "yes": "go-wh-gas-no-hot",
+     "no": "WC1"
+    },
+    "W6e": {
+     "end": "Other type (indirect off a boiler, oil-fired, combi): no tree yet. Check the boiler's call for DHW, aquastat, circulator or zone valve, or the oil burner. Use the Manuals tab."
+    },
+    "WC1": {
+     "q": "Does hot water run out too fast or isn't it hot enough?",
+     "yes": "go-wh-not-enough-hot-water",
+     "no": "WC2"
+    },
+    "WC2": {
+     "q": "Is it noisy (rumbling, popping, sizzling)?",
+     "yes": "go-wh-noise",
+     "no": "WC3"
+    },
+    "WC3": {
+     "q": "Does the hot water smell like rotten eggs?",
+     "yes": "WC3e",
+     "no": "W9"
+    },
+    "WC3e": {
+     "end": "Sulfur smell in hot water only: bacteria reacting with the anode. Flush and disinfect the tank, and replace the anode with aluminum-zinc or a powered anode."
+    },
+    "W9": {
+     "end": "No tree fits yet. Note the model and serial, look up any code in the Codes tab, and check the Manuals tab."
+    },
+    "go-ductless-no-response": {
+     "goto": "ductless-no-response",
+     "why": "Remote, receiver, power and indoor board checks."
+    },
+    "go-ductless-ice": {
+     "goto": "ductless-ice",
+     "why": "Ice on the indoor coil of a ductless head."
+    },
+    "go-ductless-comm-error": {
+     "goto": "ductless-comm-error",
+     "why": "Indoor and outdoor boards aren't talking."
+    },
+    "go-ductless-no-cool-heat": {
+     "goto": "ductless-no-cool-heat",
+     "why": "Head runs but air isn't cold or hot."
+    },
+    "go-ductless-no-cool-heat-2": {
+     "goto": "ductless-no-cool-heat",
+     "why": "Capacity checks: filters, coils, charge, sensors."
+    },
+    "D1": {
+     "q": "Is it a multi-zone system (several heads on one outdoor unit)?",
+     "yes": "D1a",
+     "no": "D2"
+    },
+    "D1a": {
+     "action": "Note which heads are affected. All heads down points to the outdoor unit or power; one head points to that head, its wiring or its piping port.",
+     "next": "D2"
+    },
+    "D2": {
+     "q": "Is power on (breaker and outdoor disconnect)?",
+     "yes": "D3",
+     "no": "PWR1"
+    },
+    "D3": {
+     "q": "Does the head respond to the remote (beep, louvers move)?",
+     "yes": "D4",
+     "no": "go-ductless-no-response"
+    },
+    "D4": {
+     "q": "Is water dripping from the indoor head?",
+     "yes": "go-ductless-drain-leak",
+     "no": "D5"
+    },
+    "D5": {
+     "q": "Is there ice on the indoor coil or the lines?",
+     "yes": "go-ductless-ice",
+     "no": "D6"
+    },
+    "D6": {
+     "q": "Is a communication error code showing?",
+     "yes": "go-ductless-comm-error",
+     "no": "D7"
+    },
+    "D7": {
+     "q": "Does the indoor fan run but the air isn't cold or hot?",
+     "yes": "go-ductless-no-cool-heat",
+     "no": "D8"
+    },
+    "D8": {
+     "q": "Is it heating or cooling, but the room never reaches setpoint?",
+     "yes": "go-ductless-no-cool-heat-2",
+     "no": "D9"
+    },
+    "D9": {
+     "q": "Is the complaint a noise?",
+     "yes": "D9a",
+     "no": "D10"
+    },
+    "D9a": {
+     "q": "Is the noise from the outdoor unit?",
+     "yes": "go-noise-outdoor",
+     "no": "go-noise-indoor"
+    },
+    "D10": {
+     "q": "Does it smell musty or moldy when it starts?",
+     "yes": "go-odor-smell",
+     "no": "D11"
+    },
+    "D11": {
+     "q": "Does it cool but the room stays humid?",
+     "yes": "go-humidity-high",
+     "no": "D12"
+    },
+    "D12": {
+     "q": "Is the complaint high energy bills?",
+     "yes": "go-high-energy-bills",
+     "no": "D13"
+    },
+    "D13": {
+     "end": "No ductless tree fits yet. Check mode and setpoint, look up any code in the Codes tab, and check the service manual in the Manuals tab."
+    },
+    "go-packaged-unit-no-heat-cool": {
+     "goto": "packaged-unit-no-heat-cool",
+     "why": "Packaged unit not heating or cooling."
+    },
+    "go-steam-boiler-no-heat": {
+     "goto": "steam-boiler-no-heat",
+     "why": "Steam boiler: water level, LWCO, pressuretrol, vents, returns."
+    },
+    "go-oil-furnace-no-heat-2": {
+     "goto": "oil-furnace-no-heat",
+     "why": "Oil burner checks (primary, CAD cell, pump, nozzle, combustion) are the same on a boiler. Skip the blower steps; if the burner fires fine, use 'Hydronic boiler: no heat' for circulation, zones and air."
+    },
+    "go-boiler-no-heat": {
+     "goto": "boiler-no-heat",
+     "why": "Boiler: no heat or not enough heat."
+    },
+    "P1": {
+     "q": "Is the complaint no heating or no cooling?",
+     "yes": "go-packaged-unit-no-heat-cool",
+     "no": "O1"
+    },
+    "B0": {
+     "q": "Is it a steam boiler (sight glass, pressuretrol, radiator air vents or steam traps)?",
+     "yes": "go-steam-boiler-no-heat",
+     "no": "B1",
+     "hint": "A steam boiler has a sight glass and a pressuretrol, and runs at 2 psi or less. A hot-water boiler has a combined pressure/temperature gauge (about 12–30 psi) and a circulator pump. The steam tree also covers banging, surging and water loss."
+    },
+    "B1": {
+     "q": "Is the complaint no heat or not enough heat from the boiler?",
+     "yes": "B1o",
+     "no": "B2"
+    },
+    "B1o": {
+     "q": "Is the boiler oil-fired (oil burner with a primary control, oil tank or oil line)?",
+     "yes": "go-oil-furnace-no-heat-2",
+     "no": "go-boiler-no-heat"
+    },
+    "B2": {
+     "q": "Is the boiler leaking or the relief valve discharging?",
+     "yes": "go-boiler-leak",
+     "no": "B3"
+    },
+    "B3": {
+     "q": "Is the boiler noisy (banging, gurgling, kettling)?",
+     "yes": "B3e",
+     "no": "B4"
+    },
+    "B3e": {
+     "end": "No boiler-noise tree yet. Gurgling: air in the system (purge, check the air vent and separator). Kettling: scale or low flow (circulator, flush). Banging in a hot-water system: thermal expansion of pipes rubbing on joists, or a zone valve or flow check slamming shut."
+    },
+    "B4": {
+     "q": "Does the home also have central AC or ductwork with a complaint?",
+     "yes": "k5",
+     "no": "B5"
+    },
+    "B5": {
+     "end": "No tree fits yet. Note the model and serial, look up any code in the Codes tab, and check the Manuals tab."
+    }
+   }
+  },
+  {
+   "id": "furnace-no-heat",
+   "title": "Gas furnace: no heat",
+   "type": "furnace",
+   "summary": "Walk the ignition sequence: call -> inducer -> pressure switch -> ignition -> gas valve -> flame proof -> blower.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is there 24 VAC between W and C at the furnace board with the stat calling for heat?",
+     "yes": "n3",
+     "no": "n2",
+     "hint": "Set the stat 5°F above room temp in HEAT mode."
+    },
+    "n2": {
+     "q": "Is there 24 VAC between R and C at the board?",
+     "yes": "n2a",
+     "no": "n2b"
+    },
+    "n2a": {
+     "action": "Momentarily jumper R to W at the board.",
+     "next": "n2c"
+    },
+    "n2c": {
+     "q": "Does the furnace start its sequence with R–W jumpered?",
+     "yes": "n2d",
+     "no": "n3"
+    },
+    "n2d": {
+     "end": "Thermostat or W wire fault. Repair the wire or replace/configure the thermostat."
+    },
+    "n2b": {
+     "action": "Check door switch, 115 V supply and service switch, breaker, transformer, and the 3 A/5 A low-voltage fuse.",
+     "next": "n2e"
+    },
+    "n2e": {
+     "q": "Was the low-voltage fuse blown?",
+     "yes": "n2f",
+     "no": "n2g"
+    },
+    "n2f": {
+     "end": "Find the short before replacing the fuse: stat wire, outdoor unit wires, pinched wiring, shorted valve or relay coil. Replace with the same amp rating."
+    },
+    "n2g": {
+     "goto": "tstat-blank",
+     "why": "Restore the missing supply (door switch, 115 V feed or transformer). Confirm 24 VAC R–C and retest. See 'Thermostat: blank' tree."
+    },
+    "n3": {
+     "action": "Read and record the board's LED fault code before cycling power.",
+     "next": "n4",
+     "hint": "Many boards clear the code on power loss."
+    },
+    "n4": {
+     "q": "Does the inducer motor start?",
+     "yes": "n6",
+     "no": "n5"
+    },
+    "n5": {
+     "q": "Is the blower running nonstop with no burner (limit/rollout open code)?",
+     "yes": "n5a",
+     "no": "n5b"
+    },
+    "n5a": {
+     "goto": "furnace-limit-rollout",
+     "why": "Limit or rollout circuit is open. Go to the 'Limit / rollout trips' tree."
+    },
+    "n5b": {
+     "q": "Is 115 V present at the inducer output on the board?",
+     "yes": "n5c",
+     "no": "n5f"
+    },
+    "n5c": {
+     "end": "Kill power. Check inducer for seized bearings, loose wheel or open winding. Replace the inducer."
+    },
+    "n5f": {
+     "end": "No inducer output with a valid W call. If the code says 'pressure switch closed with inducer off', replace the stuck switch with the exact OEM part. Otherwise check board ground and connectors, then replace the board.",
+     "warn": "Never jumper or bypass a safety switch to keep the unit running."
+    },
+    "n6": {
+     "q": "Does the pressure switch close after the inducer comes up to speed?",
+     "yes": "n8",
+     "no": "n7",
+     "hint": "Closed switch: ~0 VAC across its two terminals, 24 VAC each side to C."
+    },
+    "n7": {
+     "goto": "furnace-pressure-switch",
+     "why": "Draft not proven. Go to the 'Pressure switch open' tree."
+    },
+    "n8": {
+     "q": "After prepurge, does the ignitor glow (HSI) or spark?",
+     "yes": "n10",
+     "no": "n9"
+    },
+    "n9": {
+     "goto": "furnace-ignitor",
+     "why": "Go to the 'Ignitor won't glow / no spark' tree."
+    },
+    "n10": {
+     "q": "Is 24 VAC at the gas valve during trial for ignition?",
+     "yes": "n12",
+     "no": "n11"
+    },
+    "n11": {
+     "end": "Board not powering the valve: check valve harness and any limits wired in the valve circuit (power off for continuity). If good, replace the board."
+    },
+    "n12": {
+     "q": "Do the burners light?",
+     "yes": "n14",
+     "no": "n13"
+    },
+    "n13": {
+     "action": "Check manual gas cocks are open, then measure inlet gas pressure (static and running) and manifold pressure.",
+     "next": "n13b",
+     "hint": "Typical inlet: NG 5–7 in. WC, LP 11–13 in. WC. Use the rating plate."
+    },
+    "n13b": {
+     "q": "Is inlet gas pressure correct?",
+     "yes": "n13e",
+     "no": "n13d"
+    },
+    "n13e": {
+     "q": "With the valve energized, is there manifold (outlet) pressure?",
+     "yes": "n13f",
+     "no": "n13c"
+    },
+    "n13f": {
+     "end": "Gas reaches the burners but won't light: check ignitor position and strength (a weak HSI can glow but not light gas), plugged orifices, burner alignment and crossovers, and an NG/LP orifice mix-up. Correct and retest.",
+     "warn": "Don't keep re-cycling the call with gas flowing and no light: unburned gas can cause a delayed-ignition boom."
+    },
+    "n13c": {
+     "end": "Valve has 24 VAC and good inlet but no outlet pressure: replace the gas valve. Leak-test all joints after.",
+     "warn": "Leak-check with solution or a detector after any gas work."
+    },
+    "n13d": {
+     "end": "Fix the gas supply: closed valve, air in line, meter/regulator, empty LP tank or undersized pipe. Retest."
+    },
+    "n14": {
+     "q": "Does the flame stay lit past the trial period (about 4–7 s)?",
+     "yes": "n16",
+     "no": "n15"
+    },
+    "n15": {
+     "goto": "furnace-short-cycle",
+     "why": "Flame not proven. Go to the 'Short cycling / flame drops out' tree."
+    },
+    "n16": {
+     "q": "Does the blower start after the heat-on delay?",
+     "yes": "n18",
+     "no": "n17"
+    },
+    "n17": {
+     "goto": "furnace-blower",
+     "why": "Go to the 'Blower won't run' tree. Don't leave the unit firing without the blower.",
+     "warn": "Running without airflow will trip limits and can overheat the heat exchanger."
+    },
+    "n18": {
+     "action": "Let it run 10+ minutes and measure temperature rise (supply minus return).",
+     "next": "n19"
+    },
+    "n19": {
+     "q": "Is the rise within the nameplate range?",
+     "yes": "n20",
+     "no": "n21"
+    },
+    "n20": {
+     "end": "Furnace sequences normally. If the complaint remains, check thermostat setup, ducts, zoning and load."
+    },
+    "n21": {
+     "end": "Correct airflow (filter, blower speed, static) or firing rate (manifold pressure), then recheck the rise.",
+     "warn": "Run a combustion/CO test after changing gas pressure or firing rate."
+    }
+   }
+  },
+  {
+   "id": "furnace-short-cycle",
+   "title": "Gas furnace: short cycling / flame drops out",
+   "type": "furnace",
+   "summary": "Flame lights then shuts off, or the furnace cycles on faults.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Does the flame go out within a few seconds of lighting (before the blower starts)?",
+     "yes": "n2",
+     "no": "n10"
+    },
+    "n2": {
+     "action": "Measure flame signal: DC microamps in series with the flame sensor lead.",
+     "next": "n3",
+     "hint": "Most boards want roughly 1–6 µA; check the board spec."
+    },
+    "n3": {
+     "q": "Is flame signal below the manufacturer's minimum?",
+     "yes": "n4",
+     "no": "n8"
+    },
+    "n4": {
+     "action": "Kill power. Remove the flame sensor, clean the rod with a fine non-metallic pad, and inspect the porcelain for cracks.",
+     "next": "n5"
+    },
+    "n5": {
+     "q": "Are 115 V polarity and furnace ground correct?",
+     "yes": "n6",
+     "no": "n5b",
+     "hint": "Hot–neutral ~115 V, neutral–ground ~0 V. Check the burner and board ground wires."
+    },
+    "n5b": {
+     "end": "Correct the reversed polarity or bad ground, then recheck flame signal."
+    },
+    "n6": {
+     "q": "After cleaning, is flame signal in spec and does the flame hold?",
+     "yes": "n6e",
+     "no": "n7"
+    },
+    "n6e": {
+     "end": "Fixed. Look for contaminated combustion air (drywall dust, chemicals) that coats the sensor."
+    },
+    "n7": {
+     "end": "Replace the flame sensor. Confirm the flame fully contacts the rod. If still low, check the lead and board terminal; replace the board last."
+    },
+    "n8": {
+     "q": "Is the flame lifting, rolling or not touching the sensor?",
+     "yes": "n9",
+     "no": "n9b"
+    },
+    "n9": {
+     "end": "Correct gas pressure, clean burners and orifices, align burners, and check venting.",
+     "warn": "If the flame moves or changes when the blower starts, suspect a cracked heat exchanger. Inspect, CO-test and red-tag if confirmed."
+    },
+    "n9b": {
+     "end": "Good signal but still drops out: check for pressure switch chatter (vent, inducer) or intermittent 24 VAC to the gas valve. Repair the cause."
+    },
+    "n10": {
+     "q": "Does it run a few minutes, shut down with a fault, then restart?",
+     "yes": "n11",
+     "no": "n20"
+    },
+    "n11": {
+     "action": "Read the LED code and fault history.",
+     "next": "n12"
+    },
+    "n12": {
+     "q": "Is it a limit / high-temperature fault?",
+     "yes": "n13",
+     "no": "n14"
+    },
+    "n13": {
+     "goto": "furnace-limit-rollout",
+     "why": "Go to the 'Limit / rollout trips' tree."
+    },
+    "n14": {
+     "q": "Is it a pressure switch fault?",
+     "yes": "n15",
+     "no": "n16"
+    },
+    "n15": {
+     "goto": "furnace-pressure-switch",
+     "why": "Go to the 'Pressure switch open' tree."
+    },
+    "n16": {
+     "end": "Check for a loose W/R wire, thermostat losing power, and loose board connectors. Repair and monitor fault history."
+    },
+    "n20": {
+     "q": "Are the cycles normal but too frequent (stat satisfies quickly)?",
+     "yes": "n21",
+     "no": "n22"
+    },
+    "n21": {
+     "end": "Adjust thermostat cycle rate / heat anticipator, move the stat away from supply air or drafts, and check for oversizing."
+    },
+    "n22": {
+     "end": "No fault seen now. Run several full cycles with a meter connected and recheck fault history on return."
+    }
+   }
+  },
+  {
+   "id": "furnace-pressure-switch",
+   "title": "Gas furnace: pressure switch open",
+   "type": "furnace",
+   "summary": "Inducer runs but draft is not proven.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Does the inducer run at full speed with no rubbing or noise?",
+     "yes": "n3",
+     "no": "n2"
+    },
+    "n2": {
+     "end": "Kill power. Repair or replace the inducer (debris, bearings, wheel, capacitor if used)."
+    },
+    "n3": {
+     "action": "Kill power. Inspect the switch hose(s) for cracks, kinks, water or a plugged port. Clear and reconnect.",
+     "next": "n4"
+    },
+    "n4": {
+     "q": "With the inducer running, does the switch now close?",
+     "yes": "n5",
+     "no": "n6"
+    },
+    "n5": {
+     "end": "Proves now; the hose was the problem. Confirm correct hose routing and watch for repeat faults (wind at the vent, loose terminals)."
+    },
+    "n6": {
+     "action": "Measure draft at the switch port with a manometer while the inducer runs.",
+     "next": "n7",
+     "hint": "Compare to the setpoint printed on the switch."
+    },
+    "n7": {
+     "q": "Is measured draft stronger than the switch setpoint?",
+     "yes": "n8",
+     "no": "n9"
+    },
+    "n8": {
+     "end": "Switch fails to close with enough draft. Replace with the exact OEM pressure switch.",
+     "warn": "Never jumper or bypass a safety switch to keep the unit running."
+    },
+    "n9": {
+     "q": "(90%+ units) Is water backing up in the inducer, collector box or trap?",
+     "yes": "n10",
+     "no": "n11"
+    },
+    "n10": {
+     "goto": "furnace-condensate",
+     "why": "Go to the 'Condensate issues (90%+)' tree."
+    },
+    "n11": {
+     "action": "Inspect vent and intake: nests, ice, snow, debris, sags holding water, terminations, and length/elbows vs. allowed.",
+     "next": "n12"
+    },
+    "n12": {
+     "q": "Did you find a vent or intake restriction?",
+     "yes": "n13",
+     "no": "n14"
+    },
+    "n13": {
+     "end": "Clear the restriction, correct slope and supports, fix terminations. Recheck draft."
+    },
+    "n14": {
+     "q": "Is the heat exchanger or flue path restricted (soot, plugged secondary)?",
+     "yes": "n15",
+     "no": "n16"
+    },
+    "n15": {
+     "end": "Clean or replace the restricted heat exchanger and find the cause (overfiring, bad combustion).",
+     "warn": "Combustion problem: run a combustion/CO test and red-tag the appliance if unsafe."
+    },
+    "n16": {
+     "end": "Weak inducer: check wheel, housing gasket leaks and motor voltage. Replace the inducer.",
+     "warn": "Never jumper or bypass a safety switch to keep the unit running."
+    }
+   }
+  },
+  {
+   "id": "furnace-limit-rollout",
+   "title": "Gas furnace: limit or rollout trips",
+   "type": "furnace",
+   "summary": "High limit or flame rollout opens.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is it the main high limit (not a rollout switch) that opened?",
+     "yes": "n2",
+     "no": "n20",
+     "hint": "Check the LED code. Rollouts sit near the burners and are often manual reset."
+    },
+    "n2": {
+     "q": "Is the air filter clean?",
+     "yes": "n4",
+     "no": "n3"
+    },
+    "n3": {
+     "end": "Replace the filter and check the return is sized right. Recheck temperature rise."
+    },
+    "n4": {
+     "q": "Does the blower run at the correct heat speed with a clean wheel?",
+     "yes": "n6",
+     "no": "n5"
+    },
+    "n5": {
+     "goto": "furnace-blower",
+     "why": "Go to the 'Blower won't run' tree. Clean the wheel, check capacitor or ECM, set the correct heat tap."
+    },
+    "n6": {
+     "action": "Measure temperature rise and total external static pressure.",
+     "next": "n7",
+     "hint": "Compare rise to the nameplate; many furnaces are rated around 0.5 in. WC TESP."
+    },
+    "n7": {
+     "q": "Is temperature rise above the nameplate range?",
+     "yes": "n8",
+     "no": "n12"
+    },
+    "n8": {
+     "q": "Is total external static high?",
+     "yes": "n9",
+     "no": "n10"
+    },
+    "n9": {
+     "end": "Fix duct restrictions: closed registers or dampers, dirty A-coil, undersized return. Recheck rise."
+    },
+    "n10": {
+     "q": "Is manifold pressure above spec (overfiring)?",
+     "yes": "n11",
+     "no": "n11b"
+    },
+    "n11": {
+     "end": "Set manifold pressure to spec and verify orifices (NG/LP, altitude). Clock the meter.",
+     "warn": "Overfiring can crack the heat exchanger. CO-test after adjusting."
+    },
+    "n11b": {
+     "end": "Raise the heat blower speed within the rise range and recheck."
+    },
+    "n12": {
+     "end": "Rise is in range. Watch a long cycle: a blower that slows or stops (weak capacitor, overheating or failing ECM) will trip the limit. With power off, confirm the limit is closed cold. If it opens while supply air is well below its rating, replace it with the exact OEM limit. Check heat exchanger baffles.",
+     "warn": "Never jumper or bypass a safety switch to keep the unit running."
+    },
+    "n20": {
+     "action": "Rollout tripped. Do not keep resetting it. Kill gas and power before inspecting.",
+     "next": "n21"
+    },
+    "n21": {
+     "q": "Is there scorching, melted wiring or soot near the burners?",
+     "yes": "n22",
+     "no": "n23"
+    },
+    "n22": {
+     "end": "Keep gas off. Find the cause: blocked flue or heat exchanger, cracked heat exchanger, misaligned burners or overfiring. Repair before reset.",
+     "warn": "Rollout means flame or flue gas is escaping the combustion chamber: high CO and fire risk. Red-tag if the heat exchanger is cracked or blocked."
+    },
+    "n23": {
+     "action": "Check vent draft and blockage, burner alignment and manifold pressure. Inspect the heat exchanger and flue passages for cracks or blockage (camera if available).",
+     "next": "n24"
+    },
+    "n24": {
+     "q": "Are venting, burners, heat exchanger and gas pressure all within spec?",
+     "yes": "n25",
+     "no": "n22"
+    },
+    "n25": {
+     "end": "Reset once and watch the flame through a full cycle with a CO analyzer. If it trips again with no cause found, replace the switch with the exact OEM part and recheck.",
+     "warn": "Never jumper or bypass a rollout switch."
+    }
+   }
+  },
+  {
+   "id": "furnace-ignitor",
+   "title": "Gas furnace: ignitor won't glow / no spark",
+   "type": "furnace",
+   "summary": "No ignition source after the inducer proves draft.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is it a hot surface ignitor (HSI) system?",
+     "yes": "n2",
+     "no": "n20"
+    },
+    "n2": {
+     "q": "Does the inducer run and the pressure switch prove before the ignition stage?",
+     "yes": "n4",
+     "no": "n3"
+    },
+    "n3": {
+     "goto": "furnace-pressure-switch",
+     "why": "The board won't energize the ignitor until draft proves. Go to the 'Pressure switch open' tree."
+    },
+    "n4": {
+     "q": "Is ignitor voltage present at the ignitor plug during warm-up?",
+     "yes": "n5",
+     "no": "n8",
+     "hint": "Usually 120 V; some are 80 V or 24 V. Check the label or manual."
+    },
+    "n5": {
+     "action": "Kill power. Unplug the ignitor and measure its resistance.",
+     "next": "n6",
+     "hint": "Silicon carbide ~40–90 Ω, silicon nitride ~10–20 Ω (varies; check spec)."
+    },
+    "n6": {
+     "q": "Is the ignitor open, out of spec, or visibly cracked?",
+     "yes": "n7",
+     "no": "n7b"
+    },
+    "n7": {
+     "end": "Replace with the correct ignitor type and voltage. Handle by the base only; don't touch the element."
+    },
+    "n7b": {
+     "end": "Ignitor tests good: check the plug and harness for burned or loose pins. Repair and retest."
+    },
+    "n8": {
+     "q": "Is the board showing a fault code (lockout, polarity, limit)?",
+     "yes": "n9",
+     "no": "n10"
+    },
+    "n9": {
+     "end": "Fix the indicated fault (polarity, ground, open limit). Reset by cycling power after repair."
+    },
+    "n10": {
+     "end": "Draft proven but no ignitor output: check the harness, then replace the control board."
+    },
+    "n20": {
+     "q": "Is it intermittent pilot (pilot lights first, then main burner)?",
+     "yes": "n21",
+     "no": "n30"
+    },
+    "n21": {
+     "q": "Is there spark at the pilot during trial?",
+     "yes": "n23",
+     "no": "n22"
+    },
+    "n22": {
+     "action": "Kill power. Check the spark lead, electrode insulator, spark gap and module ground.",
+     "next": "n22b",
+     "hint": "Gap is often about 1/8 in.; check the spec."
+    },
+    "n22b": {
+     "q": "Are the lead, gap, insulator and ground all good?",
+     "yes": "n22c",
+     "no": "n22d"
+    },
+    "n22c": {
+     "end": "Replace the ignition module or control board."
+    },
+    "n22d": {
+     "end": "Repair the lead, reset the gap, or replace the electrode. Retest."
+    },
+    "n23": {
+     "q": "Does the pilot light and get proven (flame signal)?",
+     "yes": "n24",
+     "no": "n25"
+    },
+    "n24": {
+     "end": "Pilot proven but no main burner: check 24 VAC at the main valve operator; if present, replace the gas valve."
+    },
+    "n25": {
+     "end": "Check pilot gas: clogged orifice or tubing, low pressure. Clean the pilot assembly and check the sensor ground."
+    },
+    "n30": {
+     "action": "Direct spark: kill power and inspect the electrode, gap, lead and ground.",
+     "next": "n31"
+    },
+    "n31": {
+     "q": "After inspection, is there spark at the burner during trial?",
+     "yes": "n32",
+     "no": "n22b"
+    },
+    "n32": {
+     "goto": "furnace-no-heat",
+     "why": "Spark but no light: check gas pressure and valve voltage. See 'Gas furnace: no heat' tree."
+    }
+   }
+  },
+  {
+   "id": "furnace-blower",
+   "title": "Furnace / air handler: blower won't run",
+   "type": "furnace",
+   "summary": "PSC and ECM blower motor checks.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Does the blower run with the thermostat fan set to ON?",
+     "yes": "n10",
+     "no": "n2"
+    },
+    "n2": {
+     "action": "Momentarily jumper R to G at the board.",
+     "next": "n3"
+    },
+    "n3": {
+     "q": "Does the blower start?",
+     "yes": "n4",
+     "no": "n5"
+    },
+    "n4": {
+     "end": "Thermostat or G wire fault. Repair the wire or replace the thermostat."
+    },
+    "n5": {
+     "q": "Is it a PSC motor (with a run capacitor)?",
+     "yes": "n6",
+     "no": "n15"
+    },
+    "n6": {
+     "q": "Is line voltage present at the motor leads during the call?",
+     "yes": "n7",
+     "no": "n9"
+    },
+    "n7": {
+     "action": "Kill power. Discharge and test the run capacitor (µF). Spin the wheel by hand.",
+     "next": "n8"
+    },
+    "n8": {
+     "q": "Is the capacitor within its rated tolerance and the wheel free?",
+     "yes": "n8b",
+     "no": "n8c"
+    },
+    "n8b": {
+     "end": "Motor has failed (open winding, seized, or tripping its internal overload). If the motor is hot, let it cool and recheck windings with power off. Replace, matching HP, RPM, voltage and rotation."
+    },
+    "n8c": {
+     "end": "Replace the capacitor (same µF, equal or higher voltage) or free and clean the wheel and bearings."
+    },
+    "n9": {
+     "end": "Board isn't powering the motor: check the board fuse and fan relay output. Replace the board if the call is present but no output."
+    },
+    "n15": {
+     "q": "ECM/X13: is constant line voltage present at the motor power plug?",
+     "yes": "n16",
+     "no": "n16b"
+    },
+    "n16b": {
+     "end": "Restore line voltage to the motor: board LINE terminals, plug, wiring."
+    },
+    "n16": {
+     "q": "Is the 24 VAC tap signal (or PWM/communication signal) reaching the motor during the call?",
+     "yes": "n17",
+     "no": "n9"
+    },
+    "n17": {
+     "action": "Kill power and wait about 5 minutes for capacitors to drain. Check the wheel is free; test with an OEM motor tester if available.",
+     "next": "n18"
+    },
+    "n18": {
+     "q": "Does the motor or module test as failed?",
+     "yes": "n19",
+     "no": "n20"
+    },
+    "n19": {
+     "end": "Replace the ECM module or motor with the correct OEM (programmed) part."
+    },
+    "n20": {
+     "end": "Check the control harness and board outputs and settings. Replace the board if it isn't sending a proper signal."
+    },
+    "n10": {
+     "q": "Does it run on fan ON but not during a heat or cooling call?",
+     "yes": "n11",
+     "no": "n12"
+    },
+    "n11": {
+     "end": "Heat: the board won't start the blower until flame is proven and the heat-on delay ends, so confirm flame first. Cooling: confirm Y reaches the board (and the ECM cool tap). Then check the heat/cool tap wiring and board relay outputs; replace the board if confirmed."
+    },
+    "n12": {
+     "end": "Blower runs in all modes. For low airflow, check filter, wheel, static pressure and speed taps."
+    }
+   }
+  },
+  {
+   "id": "furnace-condensate",
+   "title": "Condensing furnace (90%+): condensate issues",
+   "type": "furnace",
+   "summary": "Leaks, flooded collector box, or pressure switch faults from water.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is water leaking from or around the furnace?",
+     "yes": "n2",
+     "no": "n10"
+    },
+    "n2": {
+     "action": "Kill power. Find the source: trap, drain hoses, vent joints, inducer drain, or the AC coil above.",
+     "next": "n3"
+    },
+    "n3": {
+     "q": "Is the leak from the AC evaporator coil or its pan?",
+     "yes": "n4",
+     "no": "n5"
+    },
+    "n4": {
+     "goto": "ac-water-leak",
+     "why": "Go to the 'Water leak / condensate overflow' tree."
+    },
+    "n5": {
+     "q": "Is the trap or a drain hose plugged or cracked?",
+     "yes": "n6",
+     "no": "n7"
+    },
+    "n6": {
+     "end": "Clean and flush the trap and hoses, replace cracked parts, and prime the trap with water. Verify flow."
+    },
+    "n7": {
+     "q": "Is condensate leaking from a vent pipe joint?",
+     "yes": "n8",
+     "no": "n9"
+    },
+    "n8": {
+     "end": "Repair the joint. Confirm the vent slopes back to the furnace (about 1/4 in. per ft) and is supported.",
+     "warn": "A leaking vent joint can release flue gas. CO-test after repair."
+    },
+    "n9": {
+     "end": "Inspect the collector box and secondary heat exchanger for cracks; replace parts as needed.",
+     "warn": "A cracked secondary heat exchanger can leak flue gas. Red-tag if found."
+    },
+    "n10": {
+     "q": "Does it lock out on pressure switch with water in the inducer or collector box?",
+     "yes": "n11",
+     "no": "n16"
+    },
+    "n11": {
+     "action": "Kill power. Clean the trap, collector box drain ports, and clear water from the pressure switch hose.",
+     "next": "n12"
+    },
+    "n12": {
+     "q": "Is there a condensate pump?",
+     "yes": "n13",
+     "no": "n15"
+    },
+    "n13": {
+     "q": "Does the pump run and discharge when filled with water?",
+     "yes": "n15",
+     "no": "n14"
+    },
+    "n14": {
+     "end": "Clean or replace the condensate pump. Make sure its overflow switch is wired in.",
+     "warn": "Never bypass a float/overflow switch."
+    },
+    "n15": {
+     "q": "Is the drain or vent freezing (unheated space, cold termination)?",
+     "yes": "n15a",
+     "no": "n15b"
+    },
+    "n15a": {
+     "end": "Protect the drain from freezing (reroute, approved heat tape) and clear ice from the vent termination."
+    },
+    "n15b": {
+     "end": "Check the trap and port setup for the furnace orientation per the install manual, and drain slope. Correct and retest."
+    },
+    "n16": {
+     "end": "No condensate fault found. Confirm the trap is primed and the drain flows freely; monitor."
+    }
+   }
+  },
+  {
+   "id": "ac-outdoor-not-running",
+   "title": "AC / heat pump: no cooling, outdoor unit not running",
+   "type": "ac_hp",
+   "summary": "Indoor call present but condenser is off.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is the indoor blower running with the stat in COOL and calling?",
+     "yes": "n3",
+     "no": "n2"
+    },
+    "n2": {
+     "action": "No indoor power or call. Check furnace/air handler power, fuse and transformer.",
+     "next": "n2x"
+    },
+    "n2x": {
+     "q": "Is the thermostat display blank?",
+     "yes": "n2t",
+     "no": "n2h"
+    },
+    "n2t": {
+     "goto": "tstat-blank",
+     "why": "Thermostat has no power: trace 24 VAC back to the equipment."
+    },
+    "n2h": {
+     "goto": "ah-no-airflow",
+     "why": "Thermostat has power but the indoor blower isn't running."
+    },
+    "n3": {
+     "q": "Is there 24 VAC across the contactor coil at the outdoor unit?",
+     "yes": "n10",
+     "no": "n4"
+    },
+    "n4": {
+     "q": "Is there 24 VAC from Y to C at the indoor board?",
+     "yes": "n6",
+     "no": "n5"
+    },
+    "n5": {
+     "action": "Momentarily jumper R to Y at the indoor board.",
+     "next": "n5b"
+    },
+    "n5b": {
+     "q": "Does the outdoor contactor pull in?",
+     "yes": "n5c",
+     "no": "n6"
+    },
+    "n5c": {
+     "end": "Thermostat or Y wire to the stat is at fault. Repair or replace."
+    },
+    "n6": {
+     "action": "Trace the low-voltage path to the outdoor unit: wire breaks and any safeties in series (float switch, pressure switches, control board).",
+     "next": "n7"
+    },
+    "n7": {
+     "q": "Is a float or condensate safety switch open?",
+     "yes": "n7a",
+     "no": "n8"
+    },
+    "n7a": {
+     "goto": "ac-water-leak",
+     "why": "Go to the 'Water leak / condensate overflow' tree and clear the drain.",
+     "warn": "Never bypass a float switch."
+    },
+    "n8": {
+     "q": "Is a high/low pressure switch open or the outdoor board locked out?",
+     "yes": "n8a",
+     "no": "n9"
+    },
+    "n8a": {
+     "q": "Is it a high-pressure trip or lockout (not low pressure)?",
+     "yes": "n8c",
+     "no": "n8d"
+    },
+    "n8c": {
+     "goto": "ac-high-head",
+     "why": "Find the cause of the high-pressure trip before resetting."
+    },
+    "n8d": {
+     "end": "Low pressure: find the cause before resetting. Check charge and airflow."
+    },
+    "n9": {
+     "end": "Repair the open low-voltage wire between indoor and outdoor. Confirm 24 VAC at the contactor coil."
+    },
+    "n10": {
+     "q": "Is the contactor pulled in?",
+     "yes": "n12",
+     "no": "n11"
+    },
+    "n11": {
+     "end": "24 VAC at the coil but it won't pull in: kill power and check the coil for an open (ohms) or a binding armature. Replace the contactor."
+    },
+    "n12": {
+     "q": "Is line voltage present on the line side of the contactor?",
+     "yes": "n14",
+     "no": "n13",
+     "hint": "Live 240 V test: CAT-rated meter, keep clear of the fan, don't touch the contactor by hand."
+    },
+    "n13": {
+     "action": "Check breaker, disconnect fuses and wiring.",
+     "next": "n13b"
+    },
+    "n13b": {
+     "q": "Does the breaker trip when the unit tries to start?",
+     "yes": "n13c",
+     "no": "n13d"
+    },
+    "n13c": {
+     "goto": "ac-compressor-wont-start",
+     "why": "Breaker trips on start: check the compressor and fan for shorts."
+    },
+    "n13d": {
+     "end": "Repair the supply fault (breaker, disconnect fuses, wiring) and confirm line voltage at the contactor."
+    },
+    "n14": {
+     "q": "Is full line voltage present on the load side of the contactor?",
+     "yes": "n16",
+     "no": "n15"
+    },
+    "n15": {
+     "end": "Kill power. Contacts are pitted or burned: replace the contactor."
+    },
+    "n16": {
+     "goto": "ac-compressor-wont-start",
+     "why": "Power reaches the unit but nothing runs. Go to 'Compressor won't start / trips breaker' and check fan motor and capacitor."
+    }
+   }
+  },
+  {
+   "id": "ac-runs-no-cool",
+   "title": "AC / heat pump: outdoor runs but no cooling",
+   "type": "ac_hp",
+   "summary": "Use pressures, superheat and subcooling to pin down charge, metering, compressor or reversing valve.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Are both the compressor and outdoor fan running?",
+     "yes": "n4",
+     "no": "n2"
+    },
+    "n2": {
+     "q": "Is only the fan running (compressor off)?",
+     "yes": "n3",
+     "no": "n3b"
+    },
+    "n3": {
+     "goto": "ac-compressor-wont-start",
+     "why": "Go to the 'Compressor won't start / trips breaker' tree."
+    },
+    "n3b": {
+     "end": "Compressor runs but fan doesn't: shut the unit off, kill power, check fan capacitor, motor and blade. Replace failed part.",
+     "warn": "Running without the condenser fan drives head pressure very high."
+    },
+    "n4": {
+     "q": "Is indoor airflow normal (clean filter, coil and blower)?",
+     "yes": "n6",
+     "no": "n5"
+    },
+    "n5": {
+     "goto": "ah-no-airflow",
+     "why": "Fix airflow first. Go to 'Air handler: no/low airflow' or 'Frozen evaporator coil'."
+    },
+    "n6": {
+     "action": "Connect gauges/probes. Record suction and liquid pressure, superheat, subcooling, outdoor temp and indoor wet bulb.",
+     "next": "n7",
+     "hint": "Let it run 10–15 min first. Use the OEM charging chart."
+    },
+    "n7": {
+     "q": "Are suction and discharge pressures nearly equal?",
+     "yes": "n8",
+     "no": "n10"
+    },
+    "n8": {
+     "q": "Is it a heat pump?",
+     "yes": "n9",
+     "no": "n9b"
+    },
+    "n9": {
+     "goto": "reversing-valve",
+     "why": "Equal or close pressures on a heat pump: the reversing valve may be stuck mid-shift or leaking through, or the compressor isn't pumping. The reversing valve tree separates the two."
+    },
+    "n9b": {
+     "end": "Compressor isn't pumping (internal valve or bypass failure). Check amps vs RLA, confirm, then replace the compressor.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n10": {
+     "q": "Low suction, high superheat, low subcooling?",
+     "yes": "n11",
+     "no": "n13"
+    },
+    "n11": {
+     "end": "Undercharged. Leak search, repair, evacuate and weigh in the charge. Recover per EPA rules.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n13": {
+     "q": "Low suction, high superheat, normal or high subcooling?",
+     "yes": "n14",
+     "no": "n16"
+    },
+    "n14": {
+     "end": "Metering restriction. Check TXV bulb contact and insulation, powerhead, filter-drier temperature drop and kinked liquid line. Repair the restriction."
+    },
+    "n16": {
+     "q": "High suction and high head with low superheat?",
+     "yes": "n17",
+     "no": "n18"
+    },
+    "n17": {
+     "end": "Overcharged or dirty condenser. Clean the coil and confirm fan; if still high, recover to target subcooling.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n18": {
+     "q": "High suction, low head, and compressor amps low?",
+     "yes": "n8",
+     "no": "n19",
+     "hint": "On a heat pump this can be the reversing valve leaking through, not the compressor. The next question checks."
+    },
+    "n19": {
+     "end": "Readings look normal. Check the load: sizing, duct leaks, return leaks pulling attic air, and thermostat settings."
+    }
+   }
+  },
+  {
+   "id": "ac-compressor-wont-start",
+   "title": "AC / heat pump: compressor won't start or trips breaker",
+   "type": "ac_hp",
+   "summary": "Capacitor, contactor, hard start, overload and locked rotor checks.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Does the breaker trip as soon as the compressor tries to start?",
+     "yes": "n20",
+     "no": "n2"
+    },
+    "n2": {
+     "q": "Is line voltage present at the compressor terminals (C to R) on a call?",
+     "yes": "n4",
+     "no": "n3",
+     "hint": "Live 240 V test at the terminal plug; keep clear of the fan."
+    },
+    "n3": {
+     "q": "Is the contactor pulled in with full line voltage on its load side?",
+     "yes": "n3a",
+     "no": "n3b"
+    },
+    "n3a": {
+     "end": "Power is lost between the contactor and the compressor: kill power, discharge the capacitor, and check the wires, terminal plug and compressor terminals for burns or breaks. Repair and retest."
+    },
+    "n3b": {
+     "goto": "ac-outdoor-not-running",
+     "why": "Contactor or supply problem. Go to 'No cooling, outdoor unit not running'."
+    },
+    "n4": {
+     "q": "Is the compressor humming but not starting?",
+     "yes": "n5",
+     "no": "n10"
+    },
+    "n5": {
+     "action": "Kill power and discharge the capacitor. Test HERM and FAN sides in µF.",
+     "next": "n6"
+    },
+    "n6": {
+     "q": "Is the capacitor within its rated tolerance?",
+     "yes": "n8",
+     "no": "n7"
+    },
+    "n7": {
+     "end": "Replace the capacitor (same µF, equal or higher voltage). Restart and check amps."
+    },
+    "n8": {
+     "q": "Is supply voltage within ±10% of nameplate while it tries to start?",
+     "yes": "n9",
+     "no": "n8b"
+    },
+    "n8b": {
+     "end": "Correct low voltage: loose connections, wire size, utility supply."
+    },
+    "n9": {
+     "action": "Kill power and install a hard-start kit matched to the compressor.",
+     "next": "n9b"
+    },
+    "n9b": {
+     "q": "Does the compressor start and run at normal amps?",
+     "yes": "n9c",
+     "no": "n9d"
+    },
+    "n9c": {
+     "end": "Leave the hard start in place and tell the customer the compressor is aging. Verify pressures and charge."
+    },
+    "n9d": {
+     "end": "Locked rotor: draws near LRA and won't turn with a good capacitor, a hard start, and correct voltage at the terminals during the attempt. Confirm the windings with power off, then replace the compressor with a new filter-drier and proper evacuation.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n10": {
+     "q": "Is the compressor silent and very hot to the touch?",
+     "yes": "n11",
+     "no": "n12"
+    },
+    "n11": {
+     "end": "Internal overload is open. Let it cool (can take an hour or more), then find the cause: low charge, high head, bad capacitor, low voltage."
+    },
+    "n12": {
+     "action": "Kill power and discharge the capacitor. Measure winding resistance C–S, C–R and S–R.",
+     "next": "n13",
+     "hint": "S–R should equal C–S plus C–R."
+    },
+    "n13": {
+     "q": "Is a winding open with the compressor cool?",
+     "yes": "n14",
+     "no": "n15"
+    },
+    "n14": {
+     "end": "Open winding confirmed: replace the compressor.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n15": {
+     "end": "Windings OK. Recheck contactor, capacitor and wiring connections, then retry."
+    },
+    "n20": {
+     "action": "Kill power and discharge the capacitor. Check each compressor terminal to ground (bare copper) with a megohmmeter or ohmmeter.",
+     "next": "n21"
+    },
+    "n21": {
+     "q": "Is any terminal shorted to ground?",
+     "yes": "n22",
+     "no": "n23"
+    },
+    "n22": {
+     "end": "Grounded/shorted compressor: replace. Acid-test the oil; use suction and liquid driers if it was a burnout.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n23": {
+     "q": "Are windings shorted to each other (far below spec ohms)?",
+     "yes": "n22",
+     "no": "n24"
+    },
+    "n24": {
+     "end": "Check breaker size vs. max fuse/breaker on the nameplate, a weak breaker, shorted wiring, contactor and fan motor. Replace the faulty part."
+    }
+   }
+  },
+  {
+   "id": "ac-frozen-coil",
+   "title": "AC / heat pump: frozen evaporator coil",
+   "type": "ac_hp",
+   "summary": "Ice on the indoor coil or suction line.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "action": "Turn cooling off and run the fan only (or heat) to thaw. Protect against overflow while it melts.",
+     "next": "n2"
+    },
+    "n2": {
+     "q": "Is the filter dirty or restrictive?",
+     "yes": "n3",
+     "no": "n4"
+    },
+    "n3": {
+     "end": "Replace the filter. After thaw, run and verify pressures and temperature split."
+    },
+    "n4": {
+     "q": "Does the blower run at the correct cooling speed?",
+     "yes": "n6",
+     "no": "n5"
+    },
+    "n5": {
+     "goto": "ah-no-airflow",
+     "why": "Go to the 'Air handler: no/low airflow' or 'Blower won't run' tree."
+    },
+    "n6": {
+     "q": "Are returns, supplies, registers and dampers open?",
+     "yes": "n8",
+     "no": "n7"
+    },
+    "n7": {
+     "end": "Open or repair restrictions and check static pressure."
+    },
+    "n8": {
+     "q": "After thaw, is the evaporator coil clean?",
+     "yes": "n10",
+     "no": "n9"
+    },
+    "n9": {
+     "end": "Kill power and clean the coil with a coil-safe cleaner. Verify airflow."
+    },
+    "n10": {
+     "action": "Run cooling and check charge with superheat and subcooling.",
+     "next": "n11"
+    },
+    "n11": {
+     "q": "Low suction with high superheat?",
+     "yes": "n12",
+     "no": "n13"
+    },
+    "n12": {
+     "end": "Low charge. Leak search, repair, evacuate and weigh in the charge.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n13": {
+     "q": "Low suction with low superheat (flooding)?",
+     "yes": "n14",
+     "no": "n15"
+    },
+    "n14": {
+     "end": "Low load or TXV overfeeding. Confirm airflow, check TXV bulb mounting and insulation; replace the TXV if confirmed."
+    },
+    "n15": {
+     "q": "Does the outdoor unit keep running after the stat is satisfied?",
+     "yes": "n16",
+     "no": "n17"
+    },
+    "n16": {
+     "end": "Kill power. Welded contactor or shorted Y wire: replace the contactor or repair wiring."
+    },
+    "n17": {
+     "end": "Check for cooling at low outdoor temps without low-ambient controls, and a very low thermostat setting."
+    }
+   }
+  },
+  {
+   "id": "ac-high-head",
+   "title": "AC / heat pump: high head pressure",
+   "type": "ac_hp",
+   "summary": "Discharge pressure above chart, high-pressure switch trips.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is the outdoor fan running?",
+     "yes": "n3",
+     "no": "n2"
+    },
+    "n2": {
+     "end": "Kill power. Check fan capacitor, motor, blade and (heat pumps) defrost board fan output. Replace failed part."
+    },
+    "n3": {
+     "q": "Is the condenser coil clean and unobstructed?",
+     "yes": "n5",
+     "no": "n4"
+    },
+    "n4": {
+     "end": "Kill power, clean the coil and clear debris or shrubs. Recheck pressures."
+    },
+    "n5": {
+     "q": "Is discharge air recirculating (boxed in, under a deck, blowing at a wall)?",
+     "yes": "n6",
+     "no": "n7"
+    },
+    "n6": {
+     "end": "Restore clearances per the install manual or relocate the unit."
+    },
+    "n7": {
+     "q": "Is the fan turning the right direction at full speed with the correct blade?",
+     "yes": "n9",
+     "no": "n8"
+    },
+    "n8": {
+     "end": "Correct the blade, replace a weak motor or capacitor, and confirm rotation."
+    },
+    "n9": {
+     "action": "Measure subcooling and condenser approach temperature.",
+     "next": "n10"
+    },
+    "n10": {
+     "q": "Is subcooling high?",
+     "yes": "n11",
+     "no": "n13"
+    },
+    "n11": {
+     "q": "Has the system recently been charged, or is it clearly overcharged?",
+     "yes": "n12",
+     "no": "n12b"
+    },
+    "n12": {
+     "end": "Recover excess refrigerant to target subcooling.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n12b": {
+     "q": "Could there be non-condensables (system opened, poor evacuation)?",
+     "yes": "n12c",
+     "no": "n12d"
+    },
+    "n12c": {
+     "end": "Recover the charge, replace the filter-drier, evacuate to 500 microns or less with a decay test, and weigh in the charge.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n12d": {
+     "action": "Check for a liquid line restriction (temperature drop across the drier).",
+     "next": "n12e"
+    },
+    "n12e": {
+     "q": "Is suction pressure also low?",
+     "yes": "n12f",
+     "no": "n12g"
+    },
+    "n12f": {
+     "goto": "ac-runs-no-cool",
+     "why": "High subcooling with low suction: work through restriction and metering checks."
+    },
+    "n12g": {
+     "end": "Repair any restriction found and recheck subcooling against the OEM chart."
+    },
+    "n13": {
+     "end": "Normal subcooling: check for high indoor load, too much indoor airflow, mismatched coil, or wrong refrigerant. Verify against the OEM charging chart.",
+     "warn": "Never bypass the high-pressure switch."
+    }
+   }
+  },
+  {
+   "id": "hp-not-heating",
+   "title": "Heat pump: not heating",
+   "type": "ac_hp",
+   "summary": "Outdoor unit, reversing valve, charge and aux heat.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Are the outdoor compressor and fan both running on a heat call?",
+     "yes": "n5",
+     "no": "n2"
+    },
+    "n2": {
+     "q": "Is the thermostat in emergency heat, or the unit in lockout?",
+     "yes": "n3",
+     "no": "n4"
+    },
+    "n3": {
+     "end": "Clear emergency heat. Read the lockout code and fix the cause (pressure switch, sensor) before resetting."
+    },
+    "n4": {
+     "goto": "ac-outdoor-not-running",
+     "why": "Go to 'No cooling, outdoor unit not running' (same power and 24 V checks). Also confirm Y and O/B wiring."
+    },
+    "n5": {
+     "q": "Is air leaving the outdoor coil colder than outdoor air?",
+     "yes": "n9",
+     "no": "n6",
+     "hint": "In heat mode the outdoor coil absorbs heat, so discharge air is colder."
+    },
+    "n6": {
+     "goto": "reversing-valve",
+     "why": "The outdoor coil isn't absorbing heat, so the unit may be in the wrong mode or the valve leaking through. Check O/B setup, solenoid voltage and coil, and valve tube temperatures."
+    },
+    "n9": {
+     "q": "Is the outdoor coil heavily iced?",
+     "yes": "n10",
+     "no": "n11"
+    },
+    "n10": {
+     "goto": "hp-defrost",
+     "why": "Go to the 'Heat pump: defrost problems' tree."
+    },
+    "n11": {
+     "action": "Check the charge in heating with the OEM heating chart or method.",
+     "next": "n12",
+     "hint": "Confirm indoor airflow first (clean filter, correct blower speed); low airflow pushes heating head pressure up and skews the readings."
+    },
+    "n12": {
+     "q": "Is the charge low?",
+     "yes": "n13",
+     "no": "n14"
+    },
+    "n13": {
+     "end": "Leak search, repair, evacuate and weigh in charge (best by weight or per the OEM's heating method).",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n14": {
+     "q": "Is it below the balance point (heat pump alone can't keep up)?",
+     "yes": "n15",
+     "no": "n16"
+    },
+    "n15": {
+     "q": "Does auxiliary/strip heat energize on a W2/AUX call?",
+     "yes": "n17",
+     "no": "n16b"
+    },
+    "n16b": {
+     "goto": "heat-strips-not-working",
+     "why": "Aux heat doesn't come on: check the call, lockouts, breakers, sequencers, limits and elements."
+    },
+    "n17": {
+     "end": "Working as designed. Explain the balance point and check stat staging and lockout settings."
+    },
+    "n16": {
+     "end": "Check indoor airflow, duct leakage and supply temp rise, and confirm the thermostat is set up for a heat pump."
+    }
+   }
+  },
+  {
+   "id": "hp-defrost",
+   "title": "Heat pump: stuck in defrost / won't defrost",
+   "type": "ac_hp",
+   "summary": "Defrost board, sensor and reversing valve checks.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is ice building on the outdoor coil and not clearing?",
+     "yes": "n2",
+     "no": "n15"
+    },
+    "n2": {
+     "action": "Light frost is normal; solid ice that blocks the coil is not. Look for water dripping onto the unit from the roof or gutter.",
+     "next": "n3"
+    },
+    "n3": {
+     "q": "Is the cause external (roof water, unit sitting in snow or ice)?",
+     "yes": "n4",
+     "no": "n5"
+    },
+    "n4": {
+     "end": "Fix the gutter or drainage and raise the unit on a stand so melt water drains away."
+    },
+    "n5": {
+     "action": "Force a defrost using the board's test pins or procedure.",
+     "next": "n6"
+    },
+    "n6": {
+     "q": "Does it enter defrost (valve shifts, fan stops, aux heat on)?",
+     "yes": "n10",
+     "no": "n7"
+    },
+    "n7": {
+     "q": "Does the defrost sensor read correctly (ohms vs temperature table, or closed when cold)?",
+     "yes": "n8",
+     "no": "n9"
+    },
+    "n8": {
+     "end": "Board won't initiate defrost: check its outputs and the reversing valve. Replace the defrost board."
+    },
+    "n9": {
+     "end": "Replace the defrost sensor and clamp it on the correct tube."
+    },
+    "n10": {
+     "q": "Does defrost end with the coil clear?",
+     "yes": "n11",
+     "no": "n12"
+    },
+    "n11": {
+     "end": "Defrost works when forced. Check the interval setting (30/60/90 min), sensor location, and low charge (causes heavy icing)."
+    },
+    "n12": {
+     "end": "Check defrost termination temperature, charge, and that the reversing valve fully shifts."
+    },
+    "n15": {
+     "q": "Is it stuck in defrost (fan off, steam, cold air indoors for a long time)?",
+     "yes": "n16",
+     "no": "n20"
+    },
+    "n16": {
+     "q": "Does the defrost sensor read wrong (shorted, or still cold/closed after the coil is warm and clear)?",
+     "yes": "n9",
+     "no": "n17"
+    },
+    "n17": {
+     "q": "Is the defrost board output to the valve or fan stuck on?",
+     "yes": "n18",
+     "no": "n19"
+    },
+    "n18": {
+     "end": "Replace the defrost board."
+    },
+    "n19": {
+     "end": "Check thermostat O/B setting and wiring; a wrong O/B setup can look like a stuck defrost."
+    },
+    "n20": {
+     "end": "Normal operation: short defrost cycles with steam and a 'whoosh' are expected. Explain to the customer."
+    }
+   }
+  },
+  {
+   "id": "ah-no-airflow",
+   "title": "Air handler: no or low airflow",
+   "type": "air_handler",
+   "summary": "Blower not running or weak air at registers.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is the blower motor running?",
+     "yes": "n10",
+     "no": "n2"
+    },
+    "n2": {
+     "q": "Is line voltage present at the air handler (breaker, disconnect)?",
+     "yes": "n4",
+     "no": "n3"
+    },
+    "n3": {
+     "end": "Restore power. If the breaker trips, check heater elements and the motor for shorts to ground."
+    },
+    "n4": {
+     "q": "Is there 24 VAC R to C at the air handler board?",
+     "yes": "n6",
+     "no": "n5"
+    },
+    "n5": {
+     "goto": "tstat-blank",
+     "why": "Check transformer, fuse and float switch. See the 'Thermostat: blank' tree."
+    },
+    "n6": {
+     "action": "Momentarily jumper R to G at the board.",
+     "next": "n7"
+    },
+    "n7": {
+     "q": "Does the blower start?",
+     "yes": "n8",
+     "no": "n9"
+    },
+    "n8": {
+     "end": "Thermostat or G wire fault. Repair."
+    },
+    "n9": {
+     "goto": "furnace-blower",
+     "why": "Go to 'Furnace / air handler: blower won't run' for PSC/ECM motor checks."
+    },
+    "n10": {
+     "q": "Is airflow weak at the registers?",
+     "yes": "n11",
+     "no": "n20"
+    },
+    "n11": {
+     "q": "Is the filter clean?",
+     "yes": "n12",
+     "no": "n12a"
+    },
+    "n12a": {
+     "end": "Replace the filter; review filter type (high-MERV filters can be too restrictive)."
+    },
+    "n12": {
+     "q": "Is the evaporator coil iced?",
+     "yes": "n12b",
+     "no": "n13"
+    },
+    "n12b": {
+     "goto": "ac-frozen-coil",
+     "why": "Go to the 'Frozen evaporator coil' tree."
+    },
+    "n13": {
+     "q": "Is the blower wheel clean?",
+     "yes": "n14",
+     "no": "n14a"
+    },
+    "n14a": {
+     "end": "Kill power, pull and clean the blower wheel, and check the coil face."
+    },
+    "n14": {
+     "action": "Measure total external static pressure.",
+     "next": "n15"
+    },
+    "n15": {
+     "q": "Is static above the unit's rating?",
+     "yes": "n16",
+     "no": "n17"
+    },
+    "n16": {
+     "end": "Fix duct restrictions: undersized return, closed dampers, crushed flex, dirty coil."
+    },
+    "n17": {
+     "end": "Check the speed tap or ECM airflow setting vs. required CFM (roughly 350–400 CFM per ton in cooling), and look for disconnected ducts."
+    },
+    "n20": {
+     "end": "Airflow at the unit is normal. Check individual runs, dampers and balancing."
+    }
+   }
+  },
+  {
+   "id": "ac-water-leak",
+   "title": "AC / air handler: water leak / condensate overflow",
+   "type": "ac_hp",
+   "summary": "Water from the indoor unit, drain pan or float switch shutdown.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "action": "Turn cooling off to stop condensate. Find where the water is coming from.",
+     "next": "n2"
+    },
+    "n2": {
+     "q": "Is the primary drain pan full or overflowing?",
+     "yes": "n3",
+     "no": "n10"
+    },
+    "n3": {
+     "q": "Is the drain line clogged?",
+     "yes": "n4",
+     "no": "n5"
+    },
+    "n4": {
+     "end": "Clear the line (wet-vac from the outlet, flush), clean the trap, add a cleanout and vent. Confirm slope (at least 1/8 in. per ft)."
+    },
+    "n5": {
+     "q": "Is there a condensate pump that isn't running?",
+     "yes": "n6",
+     "no": "n7"
+    },
+    "n6": {
+     "end": "Clean or replace the pump and wire its overflow switch to stop cooling.",
+     "warn": "Never bypass a float/overflow switch."
+    },
+    "n7": {
+     "end": "Check the trap on draw-through coils (negative pressure needs a proper trap) and that the unit is level."
+    },
+    "n10": {
+     "q": "Is there water in the secondary/emergency pan?",
+     "yes": "n11",
+     "no": "n13"
+    },
+    "n11": {
+     "end": "Primary pan or drain is leaking: repair or replace it, clear the secondary drain, and make sure a float switch is installed."
+    },
+    "n13": {
+     "q": "Are the coil, cabinet or suction line sweating outside the pan?",
+     "yes": "n14",
+     "no": "n15"
+    },
+    "n14": {
+     "end": "Insulate the suction line and fittings, seal cabinet air leaks, and check for low airflow causing a cold coil."
+    },
+    "n15": {
+     "q": "Is the coil iced?",
+     "yes": "n16",
+     "no": "n17"
+    },
+    "n16": {
+     "goto": "ac-frozen-coil",
+     "why": "Go to the 'Frozen evaporator coil' tree."
+    },
+    "n17": {
+     "end": "Check for sweating attic ducts or boots, a humidifier leak, or 90%+ furnace condensate. Repair the source."
+    }
+   }
+  },
+  {
+   "id": "ductless-no-response",
+   "title": "Ductless: unit won't respond to remote",
+   "type": "ductless",
+   "summary": "Remote, receiver, power and indoor board checks.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Does the remote's display respond when buttons are pressed?",
+     "yes": "n3",
+     "no": "n2"
+    },
+    "n2": {
+     "end": "Replace the remote batteries and check the battery contacts. Retest."
+    },
+    "n3": {
+     "action": "Point the remote at a phone camera and press a button.",
+     "next": "n4",
+     "hint": "The IR LED shows as flashes on the screen."
+    },
+    "n4": {
+     "q": "Does the remote emit IR?",
+     "yes": "n6",
+     "no": "n5"
+    },
+    "n5": {
+     "end": "Replace the remote with the correct OEM model."
+    },
+    "n6": {
+     "q": "Does the indoor unit show any lights or display?",
+     "yes": "n10",
+     "no": "n7"
+    },
+    "n7": {
+     "q": "Is power present at the outdoor unit and at the indoor terminal block per the wiring diagram?",
+     "yes": "n9",
+     "no": "n8",
+     "warn": "On many minis the interconnect terminals carry line voltage."
+    },
+    "n8": {
+     "end": "Restore power: breaker, disconnect, wiring."
+    },
+    "n9": {
+     "end": "Kill power. Check the indoor board fuse and connectors (including the display board). Replace the failed board."
+    },
+    "n10": {
+     "q": "Does it respond to the manual/emergency button on the indoor unit?",
+     "yes": "n11",
+     "no": "n13"
+    },
+    "n11": {
+     "q": "Is the receiver blocked or hit by direct sun or LED lighting interference?",
+     "yes": "n11a",
+     "no": "n12"
+    },
+    "n11a": {
+     "end": "Remove the obstruction or interference and retest."
+    },
+    "n12": {
+     "end": "Check the remote is set to the right model/address if required; otherwise replace the display/receiver board."
+    },
+    "n13": {
+     "q": "Is an error code or flashing light shown?",
+     "yes": "n14",
+     "no": "n15"
+    },
+    "n14": {
+     "end": "Look up the code in the app's error-code section and follow it."
+    },
+    "n15": {
+     "end": "Kill power 3–5 minutes and restart. Check for a wired controller or Wi-Fi adapter overriding the remote; replace the indoor board if confirmed."
+    }
+   }
+  },
+  {
+   "id": "ductless-no-cool-heat",
+   "title": "Ductless: indoor runs but no cooling / heating",
+   "type": "ductless",
+   "summary": "Indoor fan runs but air isn't cold/hot.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is the outdoor unit running?",
+     "yes": "n6",
+     "no": "n2"
+    },
+    "n2": {
+     "q": "Is an error code displayed?",
+     "yes": "n3",
+     "no": "n4"
+    },
+    "n3": {
+     "q": "Is it a communication error (indoor ↔ outdoor)?",
+     "yes": "n3a",
+     "no": "n3b",
+     "hint": "Look up the code in the Codes tab if unsure."
+    },
+    "n3a": {
+     "goto": "ductless-comm-error",
+     "why": "Communication error: check power, interconnect wiring and signal."
+    },
+    "n3b": {
+     "end": "Look up the code in the Codes tab and follow it."
+    },
+    "n4": {
+     "q": "Are mode and setpoint correct (not fan/dry, not satisfied)?",
+     "yes": "n5",
+     "no": "n4a"
+    },
+    "n4a": {
+     "end": "Correct the settings. On multi-zone, check for heads calling opposite modes (heat vs cool)."
+    },
+    "n5": {
+     "goto": "ductless-comm-error",
+     "why": "Check outdoor power and inverter board LED codes; then follow 'Ductless: communication error'."
+    },
+    "n6": {
+     "q": "Are the indoor filters, coil and blower wheel clean?",
+     "yes": "n8",
+     "no": "n7"
+    },
+    "n7": {
+     "end": "Kill power. Clean filters, coil and blower wheel (wheels often grow mold). Retest."
+    },
+    "n8": {
+     "q": "Is the outdoor coil clean and the outdoor fan running?",
+     "yes": "n10",
+     "no": "n9"
+    },
+    "n9": {
+     "end": "Clean the coil and check the outdoor fan motor and its board output."
+    },
+    "n10": {
+     "action": "Run in test mode or high demand 10–15 min. Read service-port pressure, coil temps, and check room and pipe thermistors.",
+     "next": "n11",
+     "hint": "Inverters change speed, so readings vary; use the OEM chart."
+    },
+    "n11": {
+     "q": "In cooling, is suction low with high superheat?",
+     "yes": "n12",
+     "no": "n13"
+    },
+    "n12": {
+     "end": "Likely low charge. Leak-check flare joints first, repair, evacuate and weigh in charge adjusted for line set length.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n13": {
+     "q": "In heating, is it blowing cool and the 4-way valve not shifting?",
+     "yes": "n14",
+     "no": "n15"
+    },
+    "n14": {
+     "end": "Check 4-way valve coil voltage from the inverter board and coil resistance. Replace the coil or valve."
+    },
+    "n15": {
+     "end": "Check thermistors against the OEM table and EEV operation. On multi-zone, confirm each head's wiring and piping go to the same port letter."
+    }
+   }
+  },
+  {
+   "id": "ductless-comm-error",
+   "title": "Ductless: communication error (indoor ↔ outdoor)",
+   "type": "ductless",
+   "summary": "Signal between indoor and outdoor boards lost.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "action": "Record the exact code. Kill power to the outdoor unit for 5 minutes, then restore.",
+     "next": "n2"
+    },
+    "n2": {
+     "q": "Does the error come back?",
+     "yes": "n3",
+     "no": "n20"
+    },
+    "n3": {
+     "q": "Is the outdoor unit powered (inverter board LEDs on)?",
+     "yes": "n5",
+     "no": "n4"
+    },
+    "n4": {
+     "end": "Restore outdoor power. Check the outdoor board fuse, reactor and wiring."
+    },
+    "n5": {
+     "action": "Kill power. Verify interconnect wiring: correct terminals, tight, no splices, correct gauge, not run with other circuits.",
+     "next": "n6",
+     "warn": "Interconnect terminals often carry line voltage when powered."
+    },
+    "n6": {
+     "q": "Is any wire loose, miswired, spliced or damaged?",
+     "yes": "n7",
+     "no": "n8"
+    },
+    "n7": {
+     "end": "Correct the wiring with continuous cable of the right gauge. On multi-zone, match wiring to piping for each port."
+    },
+    "n8": {
+     "action": "With power on, measure the signal terminal per the OEM method (often a fluctuating DC voltage).",
+     "next": "n9",
+     "hint": "Values vary by brand; use the service manual.",
+     "warn": "Live test: on many brands the signal wire is referenced to line voltage. Use a CAT-rated meter and probe only the terminals the manual names."
+    },
+    "n9": {
+     "q": "Is the signal fluctuating as expected at the outdoor terminals?",
+     "yes": "n11",
+     "no": "n10"
+    },
+    "n10": {
+     "end": "Outdoor board isn't communicating. Check its fuse and connectors; replace the outdoor (inverter) board."
+    },
+    "n11": {
+     "q": "Is the same signal present at the indoor terminals?",
+     "yes": "n13",
+     "no": "n12"
+    },
+    "n12": {
+     "end": "Interconnect cable fault: replace the cable."
+    },
+    "n13": {
+     "end": "Indoor board fault likely. Check fuse and connectors; replace the indoor board. Confirm indoor and outdoor models are a compatible match."
+    },
+    "n20": {
+     "end": "Intermittent: check for loose connections, surge/lightning damage, or interference from line-voltage wires in the same conduit. Monitor."
+    }
+   }
+  },
+  {
+   "id": "ductless-ice",
+   "title": "Ductless: ice on indoor coil",
+   "type": "ductless",
+   "summary": "Indoor coil freezes in cooling.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "action": "Switch to fan only to thaw and protect the wall below from drips.",
+     "next": "n2"
+    },
+    "n2": {
+     "q": "Are the filters dirty?",
+     "yes": "n3",
+     "no": "n4"
+    },
+    "n3": {
+     "end": "Clean filters and advise regular cleaning (monthly in heavy use)."
+    },
+    "n4": {
+     "q": "Is the blower wheel or coil dirty, or the fan slow?",
+     "yes": "n5",
+     "no": "n6"
+    },
+    "n5": {
+     "end": "Kill power. Clean wheel and coil with a mini-split cleaning bag/kit. Check fan motor speed."
+    },
+    "n6": {
+     "q": "Is the room very cold with the unit at a minimum setpoint and low load?",
+     "yes": "n7",
+     "no": "n8"
+    },
+    "n7": {
+     "end": "Raise the setpoint and confirm the room sensor reads correctly."
+    },
+    "n8": {
+     "action": "Kill power. Check the indoor coil thermistor resistance against the OEM table.",
+     "next": "n9"
+    },
+    "n9": {
+     "q": "Is the coil sensor out of spec?",
+     "yes": "n10",
+     "no": "n11"
+    },
+    "n10": {
+     "end": "Replace the coil thermistor (freeze protection depends on it)."
+    },
+    "n11": {
+     "action": "Check pressure and superheat; leak-check the flares.",
+     "next": "n12"
+    },
+    "n12": {
+     "q": "Is the charge low?",
+     "yes": "n13",
+     "no": "n14"
+    },
+    "n13": {
+     "end": "Leak search (flares first), repair, evacuate and weigh in charge.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n14": {
+     "end": "Check the EEV (stuck or restricted) and outdoor sensors; replace the failed EEV coil or valve. On multi-zone, check for crossed piping or wiring.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    }
+   }
+  },
+  {
+   "id": "ductless-drain-leak",
+   "title": "Ductless: water leaking from indoor unit",
+   "type": "ductless",
+   "summary": "Drain pan, hose, level and pump checks.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is water dripping from the front or bottom of the indoor unit?",
+     "yes": "n2",
+     "no": "n10"
+    },
+    "n2": {
+     "q": "Is the coil iced?",
+     "yes": "n3",
+     "no": "n4"
+    },
+    "n3": {
+     "goto": "ductless-ice",
+     "why": "Go to the 'Ductless: ice on indoor coil' tree."
+    },
+    "n4": {
+     "q": "Is the drain pan or hose clogged (slime, debris)?",
+     "yes": "n5",
+     "no": "n6"
+    },
+    "n5": {
+     "end": "Kill power. Clean the pan and flush the hose. Suggest a cleaning schedule."
+    },
+    "n6": {
+     "q": "Does the drain hose fall continuously with no sags, kinks or uphill runs?",
+     "yes": "n7",
+     "no": "n6a"
+    },
+    "n6a": {
+     "end": "Re-route the hose with steady fall from the unit outlet."
+    },
+    "n7": {
+     "q": "Is the unit level (or pitched slightly toward the drain side)?",
+     "yes": "n8",
+     "no": "n7a"
+    },
+    "n7a": {
+     "end": "Re-level the mounting plate and unit."
+    },
+    "n8": {
+     "q": "Is there a condensate pump?",
+     "yes": "n9",
+     "no": "n8a"
+    },
+    "n8a": {
+     "end": "Check the drain connection at the unit (sealed and insulated) and insulation on lines in the wall. Repair."
+    },
+    "n9": {
+     "end": "Clean and test the pump and float; replace the pump if it won't run. Make sure its safety switch stops the unit.",
+     "warn": "Never bypass a float switch."
+    },
+    "n10": {
+     "end": "Water at the wall or line set: insulate the suction line and flare nuts and check for condensation at the wall penetration."
+    }
+   }
+  },
+  {
+   "id": "wh-gas-no-hot",
+   "title": "Gas tank water heater: no hot water (atmospheric)",
+   "type": "water_heater",
+   "summary": "Pilot, thermocouple, FVIR and gas control checks.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is the pilot lit?",
+     "yes": "n10",
+     "no": "n2",
+     "warn": "If you smell gas, stop. Ventilate and find the leak before lighting."
+    },
+    "n2": {
+     "q": "Is it an FVIR (sealed combustion chamber) unit?",
+     "yes": "n3",
+     "no": "n5",
+     "hint": "FVIR tanks have a flame arrestor at the bottom and a thermal cutoff/lockout."
+    },
+    "n3": {
+     "action": "Inspect the flame arrestor for lint or dust and look for flammable vapors or chemicals nearby.",
+     "next": "n4"
+    },
+    "n4": {
+     "q": "Is the arrestor blocked or the thermal cutoff open/locked out?",
+     "yes": "n4a",
+     "no": "n5"
+    },
+    "n4a": {
+     "end": "Clean the arrestor per the OEM procedure. Replace the thermal switch only with the OEM part, after finding why it tripped.",
+     "warn": "Don't bypass the thermal cutoff. Trips can mean flammable vapors, poor combustion air or a blocked arrestor."
+    },
+    "n5": {
+     "action": "Relight the pilot following the label instructions.",
+     "next": "n6"
+    },
+    "n6": {
+     "q": "Does the pilot light?",
+     "yes": "n7",
+     "no": "n6a"
+    },
+    "n6a": {
+     "q": "Is gas on and the piezo sparking?",
+     "yes": "n6b",
+     "no": "n6c"
+    },
+    "n6b": {
+     "end": "Clean or replace the pilot orifice and tube; bleed air from the line."
+    },
+    "n6c": {
+     "end": "Restore gas supply, or replace the piezo igniter or electrode."
+    },
+    "n7": {
+     "q": "Does the pilot stay lit after releasing the pilot button?",
+     "yes": "n10",
+     "no": "n8"
+    },
+    "n8": {
+     "action": "Check the pilot flame covers the thermocouple tip and measure thermocouple millivolts.",
+     "next": "n9",
+     "hint": "Open circuit is often around 20–30 mV; check the control's spec."
+    },
+    "n9": {
+     "q": "Is the pilot weak or thermocouple output low?",
+     "yes": "n9a",
+     "no": "n9b"
+    },
+    "n9a": {
+     "end": "Clean the pilot and replace the thermocouple (or thermopile). Snug it into the valve; don't overtighten."
+    },
+    "n9b": {
+     "end": "Gas control safety magnet has failed. Replace the gas control valve."
+    },
+    "n10": {
+     "q": "Does the main burner light when the temperature is turned up?",
+     "yes": "n12",
+     "no": "n11"
+    },
+    "n11": {
+     "end": "Pilot lit but no main burner. Thermopile (millivolt) controls: check thermopile output under load and the temperature sensor/ECO per the OEM before replacing anything. Thermocouple controls: check the burner orifice isn't plugged, then replace the gas control (the ECO is usually built in). An ECO trip means the tank overheated: find out why."
+    },
+    "n12": {
+     "q": "Is hot water still short?",
+     "yes": "n13",
+     "no": "n14"
+    },
+    "n13": {
+     "end": "Check for a broken dip tube, heavy sediment, setpoint, crossed piping and demand vs. tank size."
+    },
+    "n14": {
+     "end": "Operating normally. Check draft at the draft hood and CO in the flue.",
+     "warn": "Spillage test at the draft hood and inspect the vent. Red-tag if it spills or CO is high."
+    }
+   }
+  },
+  {
+   "id": "wh-power-vent",
+   "title": "Gas power-vent water heater: won't fire",
+   "type": "water_heater",
+   "summary": "Blower, pressure switch, ignition and flame proof.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is 120 V present and the unit plugged in?",
+     "yes": "n3",
+     "no": "n2"
+    },
+    "n2": {
+     "end": "Restore power: receptacle, breaker. Check the OEM's receptacle requirements (some don't want GFCI)."
+    },
+    "n3": {
+     "q": "Is the control showing a status/error code?",
+     "yes": "n4",
+     "no": "n5"
+    },
+    "n4": {
+     "action": "Look up the code in the app and note it.",
+     "next": "n5"
+    },
+    "n5": {
+     "q": "Does the blower start on a call for heat?",
+     "yes": "n7",
+     "no": "n6"
+    },
+    "n6": {
+     "end": "Kill power. Check the blower motor, wiring and control output. Replace the blower or control."
+    },
+    "n7": {
+     "q": "Does the pressure switch close with the blower running?",
+     "yes": "n10",
+     "no": "n8"
+    },
+    "n8": {
+     "action": "Check the vent: length and elbows within limits, terminations clear, no water in the pipe; check the switch hose and condensate trap.",
+     "next": "n9"
+    },
+    "n9": {
+     "q": "Did you find a vent, hose or drain problem?",
+     "yes": "n9a",
+     "no": "n9b"
+    },
+    "n9a": {
+     "end": "Correct the vent, hose or condensate drainage. Retest."
+    },
+    "n9b": {
+     "end": "Replace the pressure switch with the OEM part.",
+     "warn": "Never jumper or bypass a safety switch to keep the unit running."
+    },
+    "n10": {
+     "q": "Does the igniter glow/spark or the pilot light?",
+     "yes": "n12",
+     "no": "n11"
+    },
+    "n11": {
+     "end": "Kill power. Check igniter resistance or spark electrode/gap and the control output. Replace the failed part."
+    },
+    "n12": {
+     "q": "Does the main burner light and stay lit?",
+     "yes": "n14",
+     "no": "n13"
+    },
+    "n13": {
+     "end": "Check gas pressure, flame sensor or thermocouple, and 120 V polarity/ground. Clean or replace the sensor."
+    },
+    "n14": {
+     "end": "Unit fires. If hot water is still short, check ECO trips, setpoint and sizing.",
+     "warn": "Verify vent joints are sealed; CO-test near the heater."
+    }
+   }
+  },
+  {
+   "id": "wh-electric",
+   "title": "Electric tank water heater: no hot water",
+   "type": "water_heater",
+   "summary": "Elements, thermostats and high limit (ECO).",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "action": "Note the safety steps: test live voltage only with proper PPE; kill the breaker and verify dead before touching wiring.",
+     "next": "n2"
+    },
+    "n2": {
+     "q": "Is the breaker on and ~240 V present at the upper thermostat line terminals?",
+     "yes": "n4",
+     "no": "n3"
+    },
+    "n3": {
+     "end": "Restore supply (breaker, disconnect, wiring). If the breaker trips, check elements for shorts to ground."
+    },
+    "n4": {
+     "q": "Is the high limit (ECO) tripped (red reset button)?",
+     "yes": "n5",
+     "no": "n7"
+    },
+    "n5": {
+     "action": "Kill power and press the ECO reset. Find the cause before leaving.",
+     "next": "n6"
+    },
+    "n6": {
+     "q": "Is a thermostat stuck closed or an element grounded (element terminal to tank not OL)?",
+     "yes": "n6a",
+     "no": "n6b"
+    },
+    "n6a": {
+     "end": "Replace the stuck thermostat or grounded element. Fill the tank completely before restoring power.",
+     "warn": "Never energize an element in a dry tank."
+    },
+    "n6b": {
+     "end": "If it trips again with no cause, replace the upper thermostat/ECO. Confirm thermostats sit flat against the tank."
+    },
+    "n7": {
+     "action": "Kill power. Disconnect one lead on each element and measure resistance.",
+     "next": "n8",
+     "hint": "4500 W at 240 V ≈ 12.8 Ω; 3500 W ≈ 16.5 Ω."
+    },
+    "n8": {
+     "q": "Is either element open or shorted to ground?",
+     "yes": "n9",
+     "no": "n10"
+    },
+    "n9": {
+     "end": "Replace the element (match wattage and voltage). Fill the tank and bleed air before restoring power.",
+     "warn": "Dry-firing destroys a new element."
+    },
+    "n10": {
+     "q": "With power on and the tank cold, does the upper thermostat pass voltage to the upper element?",
+     "yes": "n12",
+     "no": "n11"
+    },
+    "n11": {
+     "end": "Kill power and replace the upper thermostat (it also feeds the lower thermostat)."
+    },
+    "n12": {
+     "q": "When the top is satisfied, does voltage switch to the lower element?",
+     "yes": "n14",
+     "no": "n13"
+    },
+    "n13": {
+     "end": "Kill power and replace the thermostat that isn't switching (upper or lower)."
+    },
+    "n14": {
+     "end": "Electrical side OK. Check the dip tube, sediment, mixing valve, settings, and demand vs. tank size."
+    }
+   }
+  },
+  {
+   "id": "tankless-no-ignition",
+   "title": "Tankless water heater: no ignition",
+   "type": "tankless",
+   "summary": "Flow activation, fan, igniter, gas and flame rod.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is an error code shown on the unit or remote?",
+     "yes": "n2",
+     "no": "n3"
+    },
+    "n2": {
+     "action": "Look up the code in the app and note it, then continue.",
+     "next": "n3"
+    },
+    "n3": {
+     "q": "Is 120 V present and the display/board on?",
+     "yes": "n5",
+     "no": "n4"
+    },
+    "n4": {
+     "end": "Restore power and check the board fuse. Look for surge or freeze damage."
+    },
+    "n5": {
+     "q": "With a hot tap open, is flow above the minimum activation rate?",
+     "yes": "n8",
+     "no": "n6",
+     "hint": "Often around 0.4–0.6 GPM; check the spec or the unit's flow readout."
+    },
+    "n6": {
+     "q": "Are the inlet filter and aerators clean, with no crossover?",
+     "yes": "n7",
+     "no": "n6a",
+     "hint": "Crossover test: shut the heater's cold inlet; if hot taps still flow, there's a crossover."
+    },
+    "n6a": {
+     "end": "Clean the inlet screen and aerators; repair the crossover (mixing valve or faucet cartridge)."
+    },
+    "n7": {
+     "end": "Test the flow sensor per the OEM procedure and replace it if failed."
+    },
+    "n8": {
+     "q": "Does the combustion fan start?",
+     "yes": "n10",
+     "no": "n9"
+    },
+    "n9": {
+     "end": "Kill power. Check fan wiring and voltage; replace the fan or board."
+    },
+    "n10": {
+     "q": "Does the igniter spark?",
+     "yes": "n12",
+     "no": "n11"
+    },
+    "n11": {
+     "end": "Kill power. Check igniter, electrode gap and lead. Replace the igniter."
+    },
+    "n12": {
+     "q": "Is inlet gas pressure correct both static and at maximum fire?",
+     "yes": "n14",
+     "no": "n13",
+     "hint": "Tankless units need high input; check dynamic pressure at full fire."
+    },
+    "n13": {
+     "end": "Correct the gas supply: pipe size, regulator, meter, LP tank level, undersized flex."
+    },
+    "n14": {
+     "q": "Does the flame rod prove flame?",
+     "yes": "n16",
+     "no": "n15"
+    },
+    "n15": {
+     "end": "Kill power. Clean or replace the flame rod and check its ground."
+    },
+    "n16": {
+     "q": "Are vent and intake clear and within length limits, with the condensate drain flowing?",
+     "yes": "n17",
+     "no": "n16a"
+    },
+    "n16a": {
+     "end": "Clear the vent/intake and the condensate drain (condensing units).",
+     "warn": "Blocked venting creates a CO hazard."
+    },
+    "n17": {
+     "end": "Run the OEM diagnostic/test mode; replace the gas valve or main board as it directs."
+    }
+   }
+  },
+  {
+   "id": "tankless-temp-flow",
+   "title": "Tankless water heater: fluctuating temperature / not enough flow",
+   "type": "tankless",
+   "summary": "Capacity, scale, gas supply, minimum flow and crossover.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is it a brief burst of cold between hot draws ('cold sandwich')?",
+     "yes": "n2",
+     "no": "n4"
+    },
+    "n2": {
+     "end": "Normal for many tankless units. Reduce it with recirculation or a buffer tank, or explain to the customer."
+    },
+    "n4": {
+     "q": "Does temperature drop when flow is high?",
+     "yes": "n5",
+     "no": "n10"
+    },
+    "n5": {
+     "q": "Does demand exceed capacity at the incoming water temperature?",
+     "yes": "n6",
+     "no": "n7",
+     "hint": "GPM ≈ output BTU ÷ (500 × temp rise °F)."
+    },
+    "n6": {
+     "end": "Undersized for the demand: limit simultaneous use, reduce flow, or add a unit."
+    },
+    "n7": {
+     "q": "Is the heat exchanger likely scaled (hard water, no recent flush, scale code)?",
+     "yes": "n8",
+     "no": "n9"
+    },
+    "n8": {
+     "end": "Kill power, close the service valves, and descale with a pump and approved descaler per the OEM. Recommend scale prevention."
+    },
+    "n9": {
+     "end": "Check gas pressure at full fire (pipe size, regulator); low dynamic pressure limits output."
+    },
+    "n10": {
+     "q": "Is hot water flow or pressure low at the fixtures?",
+     "yes": "n11",
+     "no": "n13"
+    },
+    "n11": {
+     "q": "Is the inlet filter clogged or a service valve partly closed?",
+     "yes": "n12",
+     "no": "n12b"
+    },
+    "n12": {
+     "end": "Clean the inlet filter and fully open the valves."
+    },
+    "n12b": {
+     "end": "Check for heat exchanger scale (descale), clogged aerators and mixing valves."
+    },
+    "n13": {
+     "q": "Does the unit shut off when a low-flow fixture is used?",
+     "yes": "n14",
+     "no": "n15"
+    },
+    "n14": {
+     "end": "Flow is under minimum activation: clean aerators, increase flow, adjust minimum flow if the model allows, or add a buffer tank."
+    },
+    "n15": {
+     "q": "Is there a crossover (hot taps flow with the heater's cold inlet closed)?",
+     "yes": "n16",
+     "no": "n17"
+    },
+    "n16": {
+     "end": "Repair the crossover: failed mixing or thermostatic valve cartridge, single-handle faucet, or recirc check valve."
+    },
+    "n17": {
+     "end": "Check the outlet and inlet thermistors and setpoint. Replace a failed sensor."
+    }
+   }
+  },
+  {
+   "id": "tstat-blank",
+   "title": "Thermostat: blank / no power",
+   "type": "thermostat",
+   "summary": "Batteries, C wire, transformer, fuse and safety switches.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is it a battery-powered thermostat (no C wire used)?",
+     "yes": "n2",
+     "no": "n4"
+    },
+    "n2": {
+     "action": "Replace the batteries with fresh ones.",
+     "next": "n3"
+    },
+    "n3": {
+     "q": "Does the display come back?",
+     "yes": "n3a",
+     "no": "n4"
+    },
+    "n3a": {
+     "end": "Fixed. Advise yearly battery replacement."
+    },
+    "n4": {
+     "q": "Is there 24 VAC between R and C at the thermostat base?",
+     "yes": "n5",
+     "no": "n6"
+    },
+    "n5": {
+     "end": "Power is present: reseat the thermostat on its base and check terminals; otherwise replace the thermostat. For smart stats, confirm C is landed at the equipment."
+    },
+    "n6": {
+     "q": "Is there 24 VAC R to C at the equipment control board?",
+     "yes": "n7",
+     "no": "n8"
+    },
+    "n7": {
+     "end": "Thermostat cable is open or shorted between the equipment and the stat. Find the break or use a spare conductor."
+    },
+    "n8": {
+     "q": "Is the furnace/air handler powered (breaker, service switch, door switch closed)?",
+     "yes": "n9",
+     "no": "n8a"
+    },
+    "n8a": {
+     "end": "Restore line power: breaker, service switch, door switch."
+    },
+    "n9": {
+     "q": "Is the low-voltage fuse on the board blown?",
+     "yes": "n10",
+     "no": "n11"
+    },
+    "n10": {
+     "end": "Find the short first: disconnect stat and outdoor wires one at a time, check pinched wires and shorted coils. Replace the fuse with the same rating."
+    },
+    "n11": {
+     "q": "Is a float switch or condensate safety open in the R circuit?",
+     "yes": "n12",
+     "no": "n13"
+    },
+    "n12": {
+     "goto": "ac-water-leak",
+     "why": "Clear the drain problem first (see 'Water leak / condensate overflow').",
+     "warn": "Never bypass a float switch."
+    },
+    "n13": {
+     "q": "With line voltage on the transformer primary, is the secondary 24–28 VAC?",
+     "yes": "n14",
+     "no": "n15"
+    },
+    "n14": {
+     "end": "Transformer is fine but R isn't reaching the terminals: check board connections and replace the board."
+    },
+    "n15": {
+     "end": "Kill power and replace the transformer (match VA and voltages). Find what caused it to fail."
+    }
+   }
+  }
+ ]
+}

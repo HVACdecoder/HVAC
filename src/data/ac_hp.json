@@ -1,0 +1,5805 @@
+{
+ "brands": [
+  {
+   "id": "trane",
+   "name": "Trane",
+   "family": [
+    "American Standard"
+   ],
+   "equipment": [
+    {
+     "id": "trane-link-comfortlink-outdoor",
+     "type": "ac_hp",
+     "name": "Link / ComfortLink II communicating outdoor units (incl. variable-speed XV/XL)",
+     "models": [
+      "4TWV",
+      "4TTV",
+      "4A6V",
+      "4A7V",
+      "4TWL9",
+      "4TWL9036A1000BA"
+     ],
+     "codeDisplay": "Alert ID shown on the Trane/American Standard comfort control or Link thermostat (format ERR.xxx.yy); also in outdoor CDA alert menu",
+     "codes": [
+      {
+       "code": "ERR.018.02",
+       "title": "AC sensing error (Y1 input)",
+       "meaning": "Outdoor control does not see 24 VAC on its Y1 sensing input, used to detect short power interruptions.",
+       "causes": [
+        "Missing/faulty Y1 input wire to J1 on outdoor control"
+       ],
+       "checks": [
+        "Verify 24 VAC on the red wire at the top-center pin of J1"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.018.04",
+       "title": "Outdoor control (IVSC) internal failure",
+       "meaning": "The variable-speed outdoor control/drive reports an internal fault.",
+       "causes": [
+        "Failed outdoor control",
+        "Voltage spikes or static discharge"
+       ],
+       "checks": [
+        "Cycle power; if it persists replace the outdoor control (IVSC)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.067.00",
+       "title": "Ambient temperature sensor fault",
+       "meaning": "Outdoor ambient sensor reads open, shorted or out of range.",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor out of calibration",
+        "No reference voltage from board"
+       ],
+       "checks": [
+        "Compare sensor ohms to the chart in the unit literature",
+        "With sensor unplugged, board should supply about 3-5 VDC"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.067.01",
+       "title": "Outdoor coil temperature sensor fault",
+       "meaning": "Outdoor coil sensor reads open, shorted or out of range.",
+       "causes": [
+        "Open/shorted sensor or harness",
+        "No reference voltage from board"
+       ],
+       "checks": [
+        "Ohm the sensor against the temperature chart",
+        "Check 3-5 VDC source with sensor unplugged"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.067.02",
+       "title": "Outdoor liquid temperature sensor fault",
+       "meaning": "Outdoor liquid-line sensor reads open, shorted or out of range.",
+       "causes": [
+        "Open/shorted sensor or harness"
+       ],
+       "checks": [
+        "Ohm the sensor against the chart",
+        "Check 3-5 VDC source with sensor unplugged"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.067.03",
+       "title": "Outdoor external temperature sensor fault",
+       "meaning": "Remote outdoor sensor on a communicating outdoor unit is open, shorted or out of range.",
+       "causes": [
+        "Open/shorted sensor or wiring"
+       ],
+       "checks": [
+        "Ohm the sensor against the chart",
+        "Check source voltage at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.067.04",
+       "title": "Compressor dome/discharge sensor fault (cooling)",
+       "meaning": "Compressor temperature sensor faulted while cooling.",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor out of range"
+       ],
+       "checks": [
+        "Ohm sensor against chart",
+        "Sensor may be on dome top or discharge line depending on compressor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.067.05",
+       "title": "Compressor dome/discharge sensor fault (heating)",
+       "meaning": "Compressor temperature sensor faulted while heating; heating may run in limp mode.",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor out of range"
+       ],
+       "checks": [
+        "Ohm sensor against chart",
+        "Check harness and connector"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.067.06",
+       "title": "Suction temperature sensor fault (cooling)",
+       "meaning": "Suction line sensor reads open, shorted or out of range in cooling.",
+       "causes": [
+        "Open/shorted sensor or harness"
+       ],
+       "checks": [
+        "Ohm sensor against chart",
+        "Check mounting and insulation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.067.07",
+       "title": "Suction temperature sensor fault (heating)",
+       "meaning": "Suction line sensor reads open, shorted or out of range in heating.",
+       "causes": [
+        "Open/shorted sensor or harness"
+       ],
+       "checks": [
+        "Ohm sensor against chart",
+        "Check mounting and insulation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.067.08",
+       "title": "Dome sensor not attached properly",
+       "meaning": "Compressor temperature did not rise at least 20°F within 6 minutes of start, so the sensor is assumed loose.",
+       "causes": [
+        "Sensor fallen off dome/discharge line",
+        "Compressor not actually running"
+       ],
+       "checks": [
+        "Re-secure the sensor",
+        "Confirm compressor is running"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.068.00",
+       "title": "Defrost fault A",
+       "meaning": "Many defrosts ending with a low coil-to-ambient temperature difference (low heat pump capacity).",
+       "causes": [
+        "Compressor not pumping",
+        "Shorted coil sensor",
+        "Low capacity"
+       ],
+       "checks": [
+        "Check heating pressures and capacity",
+        "Check coil sensor resistance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.068.01",
+       "title": "Defrost fault B and/or C",
+       "meaning": "Defrost performance abnormal (very high delta-T or repeated timed terminations).",
+       "causes": [
+        "Open ambient or coil sensor",
+        "Low charge",
+        "Outdoor TXV not controlling",
+        "Reversing valve stuck in heat",
+        "Outdoor fan failure or running in defrost"
+       ],
+       "checks": [
+        "Check sensors, charge, reversing valve and outdoor fan operation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.068.02",
+       "title": "Defrost faults A and B/C together",
+       "meaning": "Both low delta-T and high delta-T defrost faults have accumulated.",
+       "causes": [
+        "See faults A and B/C"
+       ],
+       "checks": [
+        "Check charge, sensors, reversing valve and outdoor fan"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.079.00",
+       "title": "Low pressure cut-out (soft lockout)",
+       "meaning": "LPCO opened; 5-minute soft lockout. In heating it opens at about 35 psi and closes at about 55 psi.",
+       "causes": [
+        "Low charge",
+        "Refrigerant restriction",
+        "Low indoor airflow (cooling)",
+        "Low outdoor airflow/iced coil (heating)",
+        "Open/shorted LPCO wiring"
+       ],
+       "checks": [
+        "Check refrigerant charge (subcooling/superheat)",
+        "Check indoor and outdoor airflow, filter and coils",
+        "Check LPCO switch and wiring continuity with power off"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.079.01",
+       "title": "LPCO did not reset during soft lockout",
+       "meaning": "Low pressure switch stayed open through the 5-minute soft lockout; unit restarts when it closes.",
+       "causes": [
+        "Little or no refrigerant",
+        "Restriction",
+        "Open switch wiring"
+       ],
+       "checks": [
+        "Check pressures and charge",
+        "Check switch wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.079.02",
+       "title": "LPCO hard lockout",
+       "meaning": "Low pressure switch tripped repeatedly in a short time.",
+       "causes": [
+        "Little or no refrigerant",
+        "Restriction",
+        "Switch wiring open/shorted"
+       ],
+       "checks": [
+        "Find and repair leak/restriction",
+        "Check switch and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.080.00",
+       "title": "High pressure trip (soft lockout)",
+       "meaning": "High pressure switch opened (about 650 psig, resets below 500 psig); 5-minute soft lockout.",
+       "causes": [
+        "Overcharge",
+        "Outdoor fan failure or blocked coil (cooling)",
+        "Indoor blower failure or low airflow (heating)",
+        "Non-condensables"
+       ],
+       "checks": [
+        "Check fan/blower operation and coil cleanliness",
+        "Check charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.080.01",
+       "title": "High pressure hard lockout",
+       "meaning": "HPCO opened repeatedly or did not reset within the soft-lockout period.",
+       "causes": [
+        "Same as high pressure trip"
+       ],
+       "checks": [
+        "Correct airflow/charge problem before reset",
+        "On VS systems also see 184.08"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.080.02",
+       "title": "Reduced capacity after high pressure trip",
+       "meaning": "High pressure limit was exceeded; restart allowed at reduced capacity.",
+       "causes": [
+        "Overcharge",
+        "Airflow problem",
+        "Non-condensables"
+       ],
+       "checks": [
+        "Check airflow and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.088.01",
+       "title": "Drive ground fault hard lockout",
+       "meaning": "Drive saw about 10 A to ground on 10 consecutive occurrences.",
+       "causes": [
+        "Compressor or wiring shorted to ground",
+        "Drive fault"
+       ],
+       "checks": [
+        "Run the drive diagnostics from the outdoor CDA / service app",
+        "Follow the Variable Speed Outdoor Unit Technical Service Manual",
+        "Check earth ground and harness connections",
+        "Megger compressor and check harness insulation"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.089.00",
+       "title": "Equipment missing",
+       "meaning": "A component discovered at start-up has stopped reporting on the communication bus.",
+       "causes": [
+        "Loss of power to a component",
+        "Bus wiring fault"
+       ],
+       "checks": [
+        "Measure D to B: about 12 VDC normal, about 16 VDC means lost communication"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.091.02",
+       "title": "System communication error",
+       "meaning": "Heat/cool demand messages missed (3 missed 1-minute messages).",
+       "causes": [
+        "D data wire broken or grounded",
+        "D and B reversed at outdoor unit"
+       ],
+       "checks": [
+        "Check D-B voltage at indoor and outdoor units",
+        "Check Bit Master LED on indoor control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.094.00",
+       "title": "System communication error",
+       "meaning": "Thermostat/system controller not hearing from indoor unit, outdoor unit or both.",
+       "causes": [
+        "Indoor or outdoor unit powered down",
+        "Loose/bad bus connection"
+       ],
+       "checks": [
+        "Check power to each unit",
+        "Check bus wiring between units and controller"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.102.00",
+       "title": "Y2 without Y1",
+       "meaning": "Outdoor unit sees 24 V on Y2 but not on Y1.",
+       "causes": [
+        "Y1 and Y2 field wires swapped"
+       ],
+       "checks": [
+        "Correct Y1/Y2 wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.106.01",
+       "title": "Outdoor external switch activated",
+       "meaning": "Outdoor external-switch input is enabled and its contacts are open.",
+       "causes": [
+        "External device opened (e.g. load shed)",
+        "Open circuit in switch wiring"
+       ],
+       "checks": [
+        "Verify the external switch configuration",
+        "Trace the open circuit"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.113.00",
+       "title": "Outdoor liquid pressure sensor fault",
+       "meaning": "Liquid pressure transducer reads shorted (0 VDC) or open (about 5 VDC) or out of range.",
+       "causes": [
+        "Failed transducer or harness",
+        "No 5 VDC supply from board"
+       ],
+       "checks": [
+        "Compare DC volts to the chart",
+        "With sensor unplugged, board should supply 5 VDC"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.114.01",
+       "title": "Compressor size mismatch (PM)",
+       "meaning": "Outdoor tonnage in its personality module does not fit the indoor unit's capacity range.",
+       "causes": [
+        "Indoor/outdoor not a rated match"
+       ],
+       "checks": [
+        "Check AHRI matchup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.126.00",
+       "title": "Equipment change alert",
+       "meaning": "Reporting equipment differs from what was originally discovered.",
+       "causes": [
+        "Component lost power briefly",
+        "Equipment changed"
+       ],
+       "checks": [
+        "Review the diagnostics summary table",
+        "Cycle power to missing components; check D-B voltage"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ERR.155.02",
+       "title": "Outdoor EEV motor fault",
+       "meaning": "Outdoor EEV coil open or intermittently shorted; cooling only allowed.",
+       "causes": [
+        "Open/shorted EEV coil or harness"
+       ],
+       "checks": [
+        "Compare EEV coil resistance to Service Facts"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.155.03",
+       "title": "EEV diagnostics error",
+       "meaning": "EEV motor current/voltage out of range; heating may run in limp mode.",
+       "causes": [
+        "Low ambient",
+        "Bad EEV windings or harness"
+       ],
+       "checks": [
+        "Check EEV coil resistance and harness"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.156.01",
+       "title": "High superheat (outdoor)",
+       "meaning": "Outdoor unit has seen superheat above 50°F for over 20 minutes.",
+       "causes": [
+        "Low charge",
+        "Restricted liquid line/drier",
+        "Suction sensor out of calibration"
+       ],
+       "checks": [
+        "Check charge and restriction",
+        "Check suction sensor location, mounting and insulation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.164.02",
+       "title": "Outdoor EEV open, high superheat (heating)",
+       "meaning": "Outdoor EEV is fully open yet superheat is above 50°F in heating.",
+       "causes": [
+        "Low charge",
+        "Restriction",
+        "EEV stuck or not seated",
+        "Suction sensor/transducer error"
+       ],
+       "checks": [
+        "Run EEV open/close test",
+        "Check charge and sensors"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.164.03",
+       "title": "Outdoor EEV at minimum, low superheat (heating)",
+       "meaning": "Outdoor EEV is at minimum yet superheat is below 3°F in heating.",
+       "causes": [
+        "Overcharge",
+        "EEV stuck or not seated",
+        "Sensor calibration"
+       ],
+       "checks": [
+        "Run EEV open/close test",
+        "Check charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.165.01",
+       "title": "Low superheat occurrences (heating)",
+       "meaning": "Outdoor EEV at minimum but superheat under 3°F for 20 minutes of heating.",
+       "causes": [
+        "Overcharge",
+        "EEV stuck",
+        "Normal at minimum speed in low ambient"
+       ],
+       "checks": [
+        "Check charge and EEV operation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.174.00",
+       "title": "Suction pressure sensor fault",
+       "meaning": "Suction pressure transducer missing, open, shorted or under range; can cause hard lockout.",
+       "causes": [
+        "Failed transducer or harness",
+        "No 5 VDC from board"
+       ],
+       "checks": [
+        "Compare DC volts to chart",
+        "With sensor disconnected board should supply 5 VDC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.175.00",
+       "title": "Limp-along mode",
+       "meaning": "A sensor fault put the compressor at a fixed speed.",
+       "causes": [
+        "Dome, suction, ambient or indoor ET/GT sensor faulted",
+        "Refrigerant or airflow issue"
+       ],
+       "checks": [
+        "Look for accompanying sensor alerts"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.175.01",
+       "title": "Suction pressure out of range",
+       "meaning": "Depends on control software. 2023 Trane alert guide: suction transducer reads above about 375 psig, so the compressor waits until it drops below about 365 psig. Older 4TWL Service Facts: lost suction transducer reading, hard lockout cleared only by cycling power.",
+       "causes": [
+        "Failed or out-of-range suction pressure transducer",
+        "Very high ambient (over about 112°F)",
+        "Several sensors failing at once (older software)"
+       ],
+       "checks": [
+        "Check transducer wiring and compare its reading with gauges",
+        "Check suction sensor location, mounting and insulation",
+        "Update outdoor software if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.175.02",
+       "title": "Excessive low superheat",
+       "meaning": "Multiple low-superheat limp events occurred (follows repeated 175.03).",
+       "causes": [
+        "See 175.03"
+       ],
+       "checks": [
+        "Troubleshoot as 175.03"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.175.03",
+       "title": "Limp mode - low superheat",
+       "meaning": "Superheat below 3°F for 20 minutes; compressor held at fixed speed. Five in about 10 hours gives 175.02.",
+       "causes": [
+        "Improper charge",
+        "Low indoor airflow (<400 CFM/ton)",
+        "Third-party indoor coil",
+        "Outdoor EEV not closing"
+       ],
+       "checks": [
+        "Check pressures vs charts and airflow",
+        "Check suction sensor/transducer calibration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.175.04",
+       "title": "Dome and suction sensor faults together",
+       "meaning": "Both sensors faulted in heating; repeated occurrences lead to universal hard lockout.",
+       "causes": [
+        "Sensor mounting/insulation",
+        "Unseated connector pins"
+       ],
+       "checks": [
+        "Check both sensors' location, insulation and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.176.00",
+       "title": "Modbus communication hard lockout",
+       "meaning": "Loss of internal communication inside the drive (hard lockout).",
+       "causes": [
+        "EMI/poor ground",
+        "Harness between AOC and drive",
+        "Drive failure"
+       ],
+       "checks": [
+        "Check earth ground and AOC-drive harness",
+        "Reprogram drive software"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.176.01",
+       "title": "Modbus communication failure",
+       "meaning": "Loss of internal drive communication (5-minute soft lockout).",
+       "causes": [
+        "EMI/poor ground",
+        "Loose AOC-drive harness"
+       ],
+       "checks": [
+        "Check grounding and harness"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.177.00",
+       "title": "Drive overcurrent derate",
+       "meaning": "High drive output current; compressor speed reduced.",
+       "causes": [
+        "High load",
+        "Overcharge",
+        "Dirty condenser/recirculation (cooling)",
+        "Low indoor airflow (heating)",
+        "Liquid in compressor at start"
+       ],
+       "checks": [
+        "Check refrigerant charge (subcooling/superheat)",
+        "Check indoor and outdoor airflow, filter and coils"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.177.02",
+       "title": "Drive software overcurrent",
+       "meaning": "Drive output current exceeded its limit (5-minute soft lockout).",
+       "causes": [
+        "High load",
+        "Overcharge",
+        "Airflow problems"
+       ],
+       "checks": [
+        "Check refrigerant charge (subcooling/superheat)",
+        "Check indoor and outdoor airflow, filter and coils"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.177.03",
+       "title": "Drive hardware overcurrent",
+       "meaning": "Drive current exceeded the hardware limit (5-minute soft lockout).",
+       "causes": [
+        "High load",
+        "Drive or compressor problem"
+       ],
+       "checks": [
+        "Run the drive diagnostics from the outdoor CDA / service app",
+        "Follow the Variable Speed Outdoor Unit Technical Service Manual",
+        "Check earth ground and harness connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.177.04",
+       "title": "Drive overcurrent hard lockout",
+       "meaning": "Repeated hardware or software overcurrent events within an hour.",
+       "causes": [
+        "Compressor internal short or short to ground",
+        "Burnt compressor harness"
+       ],
+       "checks": [
+        "Run the drive diagnostics from the outdoor CDA / service app",
+        "Follow the Variable Speed Outdoor Unit Technical Service Manual",
+        "Check earth ground and harness connections",
+        "Check compressor windings and terminal harness"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.177.05",
+       "title": "Outdoor fan drive overcurrent",
+       "meaning": "Outdoor fan motor overcurrent (5-minute soft lockout).",
+       "causes": [
+        "Ice bridging blade to orifice",
+        "Coil iced up / poor defrost",
+        "Wind"
+       ],
+       "checks": [
+        "Clear ice/obstruction",
+        "Consider higher defrost termination temperature or wind baffle"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.177.06",
+       "title": "Outdoor fan hardware overcurrent",
+       "meaning": "Outdoor fan motor hardware overcurrent (5-minute soft lockout).",
+       "causes": [
+        "Fan motor failure",
+        "Shorted harness",
+        "Fouled coil"
+       ],
+       "checks": [
+        "Check fan motor and harness"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.178.00",
+       "title": "DC bus voltage high",
+       "meaning": "Drive DC bus voltage high (5-minute soft lockout).",
+       "causes": [
+        "High input voltage spikes"
+       ],
+       "checks": [
+        "Compare DC bus voltage at test pins to CDA reading",
+        "Run the drive diagnostics from the outdoor CDA / service app"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.178.01",
+       "title": "DC bus voltage low",
+       "meaning": "Drive DC bus voltage low (5-minute soft lockout); often logged after a power cycle.",
+       "causes": [
+        "Low supply voltage",
+        "Power interruption"
+       ],
+       "checks": [
+        "Verify supply is at least 187 VAC",
+        "Check DC bus at test pins"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.179.03",
+       "title": "Inverter temperature derate",
+       "meaning": "Power module hot; compressor speed reduced.",
+       "causes": [
+        "High load in cooling",
+        "Heat sink/cold plate contact poor"
+       ],
+       "checks": [
+        "Check thermal grease and cold plate torque"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.179.05",
+       "title": "Inverter temperature lockout",
+       "meaning": "Power module over-temperature lockout.",
+       "causes": [
+        "High load",
+        "Heat sink performance loss"
+       ],
+       "checks": [
+        "Check thermal grease and cold plate torque",
+        "Run the drive diagnostics from the outdoor CDA / service app"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.179.06",
+       "title": "Fan power module over temperature",
+       "meaning": "Outdoor fan power module (IPM) exceeded safe temperature.",
+       "causes": [
+        "Cold plate loose or no thermal grease",
+        "Poor control box ventilation",
+        "Extreme ambient"
+       ],
+       "checks": [
+        "Correct cold plate mounting and grease"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.180.00",
+       "title": "Low supply voltage / high power derate",
+       "meaning": "Line voltage below about 200 VAC and/or high drive power; compressor speed reduced.",
+       "causes": [
+        "Low line voltage",
+        "Overcharge",
+        "High load / airflow problems"
+       ],
+       "checks": [
+        "Measure line voltage under load",
+        "Check charge and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.180.02",
+       "title": "Low supply voltage fault",
+       "meaning": "Supply under about 175 VAC (5-minute soft lockout).",
+       "causes": [
+        "Brownout or power flicker"
+       ],
+       "checks": [
+        "Measure supply voltage; often paired with 178.01"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.180.03",
+       "title": "High power fault",
+       "meaning": "Drive output current exceeded internal limit (5-minute soft lockout).",
+       "causes": [
+        "Overcharge",
+        "High load",
+        "Airflow problems"
+       ],
+       "checks": [
+        "Check refrigerant charge (subcooling/superheat)",
+        "Check indoor and outdoor airflow, filter and coils"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.181.00",
+       "title": "Gate drive failure",
+       "meaning": "Drive hardware failure (5-minute soft lockout); 10 in a row gives hard lockout 181.07.",
+       "causes": [
+        "Drive failure"
+       ],
+       "checks": [
+        "Run the drive diagnostics from the outdoor CDA / service app",
+        "Follow the Variable Speed Outdoor Unit Technical Service Manual",
+        "Check earth ground and harness connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.181.02",
+       "title": "Motor phase loss",
+       "meaning": "Drive found an open compressor circuit at start-up.",
+       "causes": [
+        "Open compressor lead or winding"
+       ],
+       "checks": [
+        "Run the drive diagnostics from the outdoor CDA / service app",
+        "Follow the Variable Speed Outdoor Unit Technical Service Manual",
+        "Check earth ground and harness connections",
+        "Check compressor cable and windings"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.181.04",
+       "title": "Compressor stall",
+       "meaning": "Locked-rotor/stall detected (5-minute soft lockout).",
+       "causes": [
+        "Liquid in compressor",
+        "Gross overcharge",
+        "Service valves closed",
+        "Failing compressor"
+       ],
+       "checks": [
+        "Run drive diagnostics",
+        "Allow at least 1 hour of preheat with power on",
+        "Verify valves open and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.181.07",
+       "title": "Gate drive failure hard lockout",
+       "meaning": "Ten consecutive gate drive failures.",
+       "causes": [
+        "Drive failure"
+       ],
+       "checks": [
+        "Run the drive diagnostics from the outdoor CDA / service app",
+        "Follow the Variable Speed Outdoor Unit Technical Service Manual",
+        "Check earth ground and harness connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.181.08",
+       "title": "Illegal configuration (PM)",
+       "meaning": "Personality module data corrupt or wrong for this variable-speed unit.",
+       "causes": [
+        "Wrong or bad PM, common after drive replacement"
+       ],
+       "checks": [
+        "Replace/verify the personality module"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.181.09",
+       "title": "No compressor motor detected",
+       "meaning": "Drive cannot detect the compressor circuit.",
+       "causes": [
+        "Compressor cable missing/damaged/unplugged",
+        "All windings open"
+       ],
+       "checks": [
+        "Verify cable continuity on all 3 leads",
+        "Check compressor winding resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.182.00",
+       "title": "Startup algorithm fault",
+       "meaning": "Compressor failed to reach 2400 RPM within 3 minutes (5-minute soft lockout).",
+       "causes": [
+        "Overcharge",
+        "Liquid in compressor on new start-up"
+       ],
+       "checks": [
+        "Let sump heat run at least 3 hours",
+        "Check charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.182.01",
+       "title": "Startup algorithm hard lockout",
+       "meaning": "Five consecutive failed start attempts.",
+       "causes": [
+        "Overcharge",
+        "Liquid in compressor"
+       ],
+       "checks": [
+        "Let sump heat run at least 3 hours",
+        "Check charge"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.184.00",
+       "title": "Indoor coil freeze protection (cooling)",
+       "meaning": "Suction below about 78 psig (20°F saturated) for 20 minutes; 15-minute soft lockout.",
+       "causes": [
+        "Low indoor airflow",
+        "Low charge",
+        "Restriction",
+        "Low ambient"
+       ],
+       "checks": [
+        "Check airflow (400 CFM/ton) and charge",
+        "Check metering device/superheat"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.184.01",
+       "title": "Compressor dome temperature protection - high speed",
+       "meaning": "Compressor too hot at high speed (15-minute soft lockout).",
+       "causes": [
+        "Low charge",
+        "Restricted metering device",
+        "Restricted condenser airflow",
+        "High indoor setpoint in heat"
+       ],
+       "checks": [
+        "Check superheat and charge",
+        "Check dome sensor calibration",
+        "Increase indoor airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.184.02",
+       "title": "Compressor dome temperature protection - low speed",
+       "meaning": "Compressor too hot at low speed (15-minute soft lockout).",
+       "causes": [
+        "Low charge",
+        "Restricted metering device",
+        "Restricted condenser airflow"
+       ],
+       "checks": [
+        "Check superheat and charge",
+        "Check dome sensor calibration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.184.03",
+       "title": "Low suction pressure protection - cooling",
+       "meaning": "Suction below about 50 psig in cooling (5-minute soft lockout).",
+       "causes": [
+        "Low charge",
+        "EEV pump-down",
+        "Low-side restriction",
+        "Transducer error"
+       ],
+       "checks": [
+        "Check charge, restrictions and transducer"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.184.04",
+       "title": "Low suction pressure protection - heating",
+       "meaning": "Low suction in heating (5-minute soft lockout).",
+       "causes": [
+        "Low charge",
+        "Iced outdoor coil",
+        "Low outdoor airflow",
+        "Very low ambient"
+       ],
+       "checks": [
+        "Check charge, defrost and outdoor airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.184.05",
+       "title": "Max current limit protection",
+       "meaning": "Drive reached maximum current at low speed (5-minute soft lockout).",
+       "causes": [
+        "Extreme conditions",
+        "High compression ratio",
+        "Damaged compressor"
+       ],
+       "checks": [
+        "Review history for dome-temperature alerts"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.184.06",
+       "title": "Diagonal current protection",
+       "meaning": "Current exceeded allowable limit for conditions (5-minute soft lockout).",
+       "causes": [
+        "High load",
+        "Low indoor airflow",
+        "Overcharge"
+       ],
+       "checks": [
+        "Check indoor static and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.184.07",
+       "title": "Max protection hard lockout",
+       "meaning": "Too many 184.xx protection shutdowns.",
+       "causes": [
+        "Underlying 184.xx condition"
+       ],
+       "checks": [
+        "Review alert history and fix the cause"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.184.08",
+       "title": "Universal hard lockout",
+       "meaning": "System is in hard lockout; outdoor EEV drives open.",
+       "causes": [
+        "Any hard-lockout alert"
+       ],
+       "checks": [
+        "Fix the alert that caused it",
+        "Clear: reboot from thermostat menu (Link) or cycle outdoor power/clear CDA history (legacy)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.184.10",
+       "title": "Reversing (switch-over) valve in wrong mode",
+       "meaning": "SOV is in heating position during a cooling call (5-minute soft lockout).",
+       "causes": [
+        "SOV disconnected or broken wiring",
+        "Incorrect coil mounting"
+       ],
+       "checks": [
+        "Check SOV wiring and polarity to drive",
+        "Check coil mounting"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.185.00",
+       "title": "Dome temperature protect - hold",
+       "meaning": "Compressor dome hot; speed limited.",
+       "causes": [
+        "Extreme low-ambient heating",
+        "Improper charge",
+        "Low indoor airflow"
+       ],
+       "checks": [
+        "Check charge and duct static",
+        "Indoor airflow at least 400 CFM/ton"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ERR.185.08",
+       "title": "Indoor coil freeze protect - speed down",
+       "meaning": "Suction below about 93 psi for 20 minutes in cooling; speed reduced.",
+       "causes": [
+        "Low ambient",
+        "Low indoor airflow",
+        "Low charge"
+       ],
+       "checks": [
+        "Check airflow and charge"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ERR.185.09",
+       "title": "Oil return active",
+       "meaning": "Oil-return routine running to bring oil back to compressor.",
+       "causes": [
+        "Low dome temperature on-cycle",
+        "Short cycling"
+       ],
+       "checks": [
+        "Normal unless frequent"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ERR.186.08",
+       "title": "High fan current - hold",
+       "meaning": "Outdoor fan current high; compressor speed limited.",
+       "causes": [
+        "Ice on fan/coil",
+        "Heavy rain",
+        "Obstruction"
+       ],
+       "checks": [
+        "Clear obstruction; check defrost"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ERR.187.00",
+       "title": "Evacuation mode",
+       "meaning": "Evacuation mode was run: outdoor unit locked out and EEV fully open.",
+       "causes": [
+        "Service mode selected"
+       ],
+       "checks": [
+        "Exit evacuation mode when service is done"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ERR.187.01",
+       "title": "Drive diagnostics mode",
+       "meaning": "Drive diagnostic test is in progress.",
+       "causes": [
+        "Technician-initiated test"
+       ],
+       "checks": [
+        "Record results for warranty"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ERR.188.00",
+       "title": "Internal drive error (MOC)",
+       "meaning": "Internal drive error, hard lockout (188.00-188.10 are similar MOC internal errors).",
+       "causes": [
+        "Drive failure",
+        "Poor grounding"
+       ],
+       "checks": [
+        "Run the drive diagnostics from the outdoor CDA / service app",
+        "Follow the Variable Speed Outdoor Unit Technical Service Manual",
+        "Check earth ground and harness connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.189.00",
+       "title": "Control board high temperature derate",
+       "meaning": "Internal control board hot; compressor speed limited.",
+       "causes": [
+        "High ambient",
+        "Blocked control box ventilation",
+        "Recirculation/blocked coil"
+       ],
+       "checks": [
+        "Check ventilation, coil and cold plate"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ERR.189.01",
+       "title": "Control board high temperature soft lockout",
+       "meaning": "Control board over temperature (5-minute soft lockout).",
+       "causes": [
+        "High ambient",
+        "Blocked ventilation",
+        "Heat sink loss",
+        "Sensor failure"
+       ],
+       "checks": [
+        "Check ventilation, cold plate and grease"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.191.00",
+       "title": "Outdoor fan phase loss",
+       "meaning": "Outdoor fan lost a phase (5-minute soft lockout).",
+       "causes": [
+        "Fan cable unplugged",
+        "Open winding or harness",
+        "Loose Molex pin"
+       ],
+       "checks": [
+        "Check fan motor harness and windings"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.191.01",
+       "title": "Outdoor fan rotation fault",
+       "meaning": "Fan cannot reach target speed (5-minute soft lockout).",
+       "causes": [
+        "Wind",
+        "Failing fan motor"
+       ],
+       "checks": [
+        "Run the drive diagnostics from the outdoor CDA / service app",
+        "Follow the Variable Speed Outdoor Unit Technical Service Manual",
+        "Install wind baffle kit if diagnostics pass"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Trane residential owner's manuals",
+       "url": "https://www.trane.com/residential/en/resources/owners-manuals/",
+       "kind": "owner"
+      },
+      {
+       "title": "System Alerts in the Trane Home app (Trane support)",
+       "url": "https://support.tranehome.com/hc/en-us/articles/34646349526285-System-Alerts-in-the-Trane-Home-App",
+       "kind": "literature"
+      }
+     ],
+     "sources": [
+      "Drive: TR-Alarm-Guide-Booklet (2).pdf (Trane/American Standard System Alert Guide, updated Nov 2023)",
+      "Drive: 4TWL9036A1000BA - Service Facts.pdf"
+     ],
+     "notes": "Soft lockouts last 5 or 15 minutes; hard lockouts on variable-speed units also log ERR.184.08. Alert list is from the Nov 2023 System Alert Guide; Trane notes all alerts are subject to change. Model prefixes taken from alerts that name them (4TWV, 4TTV, 4A6V, 4A7V, 4TWL90)."
+    },
+    {
+     "id": "trane-link-comfortlink-indoor",
+     "type": "air_handler",
+     "name": "Link / ComfortLink II communicating air handlers (TAM8/TAM9/TEM8) - indoor alerts",
+     "models": [
+      "TAM8",
+      "TAM9",
+      "TEM8",
+      "AAM8"
+     ],
+     "codeDisplay": "Alert ID shown on the comfort control / Link thermostat (ERR.xxx.yy)",
+     "codes": [
+      {
+       "code": "ERR.052.00",
+       "title": "Indoor coil air sensor open",
+       "meaning": "Indoor coil air sensor (used for defrost heat control) reads open (about 3.3 VDC at AFC J10).",
+       "causes": [
+        "Sensor unplugged or open",
+        "Harness open"
+       ],
+       "checks": [
+        "Check sensor and harness at AFC J10"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.052.01",
+       "title": "Indoor coil air sensor shorted",
+       "meaning": "Indoor coil air sensor reads shorted (0 VDC at AFC J10).",
+       "causes": [
+        "Shorted sensor or harness"
+       ],
+       "checks": [
+        "Check sensor and harness"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.091.00",
+       "title": "Blower communication loss",
+       "meaning": "Control board lost communication with the serial blower motor.",
+       "causes": [
+        "No line voltage to motor (230 V air handler)",
+        "Bad low-voltage harness",
+        "Failed motor or board"
+       ],
+       "checks": [
+        "Check ~12 VDC between 12V and GND at board and motor plug",
+        "Do the 24 V go/no-go motor test per Service Facts"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.092.00",
+       "title": "Check fuse",
+       "meaning": "24 V fuse on control board is open; status LED on solid.",
+       "causes": [
+        "Shorted low-voltage field wiring",
+        "High low-voltage current draw"
+       ],
+       "checks": [
+        "Find the short before replacing fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.101.00",
+       "title": "Y1 relay off error",
+       "meaning": "Y1 relay on indoor control is off during a cooling call.",
+       "causes": [
+        "Internal control failure"
+       ],
+       "checks": [
+        "Replace indoor control board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.101.01",
+       "title": "Y1 relay on error",
+       "meaning": "Y1 relay on indoor control is on without a cooling call, or 24 V sensed on Y1 with a communicating outdoor unit.",
+       "causes": [
+        "24 V applied to Y1 terminal",
+        "Relay stuck closed"
+       ],
+       "checks": [
+        "Remove stray 24 V on Y1",
+        "Replace board if relay stuck"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.104.00",
+       "title": "Electric heat relay stuck open",
+       "meaning": "Heat relay on control board will not close.",
+       "causes": [
+        "Failed control board"
+       ],
+       "checks": [
+        "Replace control board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.104.01",
+       "title": "Electric heat relay stuck closed",
+       "meaning": "Voltage sensed on heat circuit when it should be off.",
+       "causes": [
+        "Induced voltage on heater harness",
+        "Relay failure",
+        "Open element or NTCO"
+       ],
+       "checks": [
+        "Disconnect heater harness and recycle power to isolate",
+        "Follow heater troubleshooting chart in Service Facts"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "ERR.104.02",
+       "title": "All electric heat relays stuck open",
+       "meaning": "All heat relays on the electric heat control are open.",
+       "causes": [
+        "Failed EHC"
+       ],
+       "checks": [
+        "Replace control board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.105.00",
+       "title": "Heat interlock relay off",
+       "meaning": "Internal interlock relay (proves blower before heat) is stuck open.",
+       "causes": [
+        "Failed control board"
+       ],
+       "checks": [
+        "Replace control board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.105.01",
+       "title": "Heat interlock relay on",
+       "meaning": "Heat interlock relay stuck closed.",
+       "causes": [
+        "Failed control board"
+       ],
+       "checks": [
+        "Replace control board"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "ERR.105.02",
+       "title": "Heat relay and interlock relay on",
+       "meaning": "Both heat relay and interlock relay are stuck closed.",
+       "causes": [
+        "Failed control board"
+       ],
+       "checks": [
+        "Replace control board"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "ERR.106.00",
+       "title": "Indoor external switch activated",
+       "meaning": "Indoor external-switch input is enabled and open (e.g. float switch).",
+       "causes": [
+        "External device open",
+        "Open circuit"
+       ],
+       "checks": [
+        "Check configuration and the device on the external switch terminals"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.114.02",
+       "title": "PM blower HP mismatch",
+       "meaning": "Blower motor horsepower does not match indoor personality module data; usually stops operation.",
+       "causes": [
+        "Wrong motor or wrong PM"
+       ],
+       "checks": [
+        "Verify PM and motor match unit nameplate"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.114.03",
+       "title": "Personality module missing (local copy OK)",
+       "meaning": "PM missing or not seated; system runs on stored copy.",
+       "causes": [
+        "PM not seated"
+       ],
+       "checks": [
+        "Power off, reseat PM, power on; replace PM if it persists"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.114.05",
+       "title": "Personality module corrupt - not operational",
+       "meaning": "Both copies of PM data are corrupt; system usually will not run.",
+       "causes": [
+        "Power surge",
+        "Field wiring damage"
+       ],
+       "checks": [
+        "Replace PM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.114.06",
+       "title": "Personality module missing - not operational",
+       "meaning": "PM missing with no local copy; system usually will not run.",
+       "causes": [
+        "PM missing or not seated"
+       ],
+       "checks": [
+        "Reseat or replace PM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.123.00",
+       "title": "Electric heat configuration fault",
+       "meaning": "Number of heat stages discovered differs from those reporting/configured.",
+       "causes": [
+        "Thermostat heat stages don't match AFC kW setting (TAM9/TEM8)",
+        "Unprogrammed EHC with kW jumper on PARK (TAM8/AAM8)",
+        "Open TCO or heater contactor circuit"
+       ],
+       "checks": [
+        "Match thermostat heat stages to AFC kW selection",
+        "Set kW jumper to match model"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.125.00",
+       "title": "Input 24 VAC too low",
+       "meaning": "Control voltage drops below 24 V under load.",
+       "causes": [
+        "Undersized transformer (75 VA needed for air handlers)"
+       ],
+       "checks": [
+        "Measure 24 V under load",
+        "Verify transformer size"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.152.00",
+       "title": "Heating element open",
+       "meaning": "Electric heat control detected an open element or non-cycling limit (NTCO).",
+       "causes": [
+        "Open element",
+        "Open NTCO",
+        "Low airflow"
+       ],
+       "checks": [
+        "Follow heater flowchart in Service Facts",
+        "Check filter, blower and coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.153.00",
+       "title": "Cycling limit open",
+       "meaning": "Cycling limit (CTCO) tripped 6 times in one heating cycle.",
+       "causes": [
+        "Low airflow - dirty filter, blower wheel or coil"
+       ],
+       "checks": [
+        "Check airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.153.01",
+       "title": "Cycling limit open with no airflow demand",
+       "meaning": "CTCO tripped while no airflow was requested.",
+       "causes": [
+        "Low airflow"
+       ],
+       "checks": [
+        "Check airflow; cycle power to clear"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.154.00",
+       "title": "Electric heat locked out - low airflow",
+       "meaning": "Minimum airflow for electric heat (about 60%) could not be met; compressor heat continues.",
+       "causes": [
+        "High static",
+        "Dirty filter/blocked registers"
+       ],
+       "checks": [
+        "Compare static/airflow to Service Facts table",
+        "Clear restrictions"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.154.01",
+       "title": "Low airflow limiting electric heat stages",
+       "meaning": "EHC is limiting heat stages because airflow is too low.",
+       "causes": [
+        "High static",
+        "Restrictions"
+       ],
+       "checks": [
+        "Check static pressure and filter"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.155.00",
+       "title": "Indoor EEV motor fault (repeated)",
+       "meaning": "Indoor EEV motor fault seen 8 times in a row.",
+       "causes": [
+        "Bad EEV coil or harness"
+       ],
+       "checks": [
+        "Compare EEV coil resistance to Service Facts"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.155.01",
+       "title": "Indoor EEV winding open/shorted",
+       "meaning": "Indoor EEV winding open or shorted.",
+       "causes": [
+        "Bad EEV coil or harness"
+       ],
+       "checks": [
+        "Check EEV coil resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.156.00",
+       "title": "High indoor superheat",
+       "meaning": "Indoor superheat above 30°F for 5 consecutive cooling cycles.",
+       "causes": [
+        "Low charge",
+        "Restricted liquid line/drier",
+        "EEV motor not seated",
+        "ET/GT sensor error"
+       ],
+       "checks": [
+        "Check charge and restriction",
+        "Check sensor resistance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.157.00",
+       "title": "Internal condensate float switch",
+       "meaning": "Internal condensate switch tripped.",
+       "causes": [
+        "Plugged drain or pan"
+       ],
+       "checks": [
+        "Clear drain and pan"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.158.00",
+       "title": "Indoor coil frost protection",
+       "meaning": "Evaporator sensor below freezing for 20 minutes; compressor off 5 minutes.",
+       "causes": [
+        "Low airflow",
+        "Low charge",
+        "Low outdoor ambient"
+       ],
+       "checks": [
+        "Check airflow and charge",
+        "Check ET sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.159.00",
+       "title": "AFC lost comm with EVC/aux heat",
+       "meaning": "Airflow control lost communication with the EEV control (and aux heat control on TAM8).",
+       "causes": [
+        "Open harness between boards"
+       ],
+       "checks": [
+        "Ohm harness between AFC and EVC/distribution board",
+        "If AFC unit LED does not blink every 4 s, replace AFC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.159.01",
+       "title": "AFC lost comm with electric heat control",
+       "meaning": "Airflow control lost communication with the EHC.",
+       "causes": [
+        "Open harness"
+       ],
+       "checks": [
+        "Ohm harness between EHC and distribution board J9"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.159.03",
+       "title": "AFC lost comm with EEV control",
+       "meaning": "Airflow control lost communication with the EVC.",
+       "causes": [
+        "Open harness"
+       ],
+       "checks": [
+        "Ohm harness between EVC and AFC/distribution board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.159.04",
+       "title": "Indoor display (CDA) comm error",
+       "meaning": "Indoor display assembly not communicating.",
+       "causes": [
+        "Open harness to display"
+       ],
+       "checks": [
+        "Ohm harness between display and AFC J9 (TAM9)"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ERR.161.00",
+       "title": "EEV coil temperature sensor error",
+       "meaning": "Indoor coil (ET) sensor reads open or shorted.",
+       "causes": [
+        "Bad sensor or harness"
+       ],
+       "checks": [
+        "Check sensor volts/ohms per Service Facts"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.161.01",
+       "title": "EEV gas temperature sensor error",
+       "meaning": "Indoor gas (GT) sensor reads open or shorted.",
+       "causes": [
+        "Bad sensor or harness"
+       ],
+       "checks": [
+        "Check sensor volts/ohms per Service Facts"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.163.00",
+       "title": "EVC control failure",
+       "meaning": "Internal error on the indoor EEV control.",
+       "causes": [
+        "EEV motor/harness fault",
+        "Failed EVC"
+       ],
+       "checks": [
+        "Unplug EEV harness and cycle power; if error clears check EEV/harness, else replace EVC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.164.00",
+       "title": "Indoor EEV at minimum, low superheat",
+       "meaning": "Indoor EEV at minimum but superheat under 3°F in cooling.",
+       "causes": [
+        "Overcharge",
+        "Leaking external check valve",
+        "Stuck EEV",
+        "Sensor calibration"
+       ],
+       "checks": [
+        "Run EEV open/close test from CDA",
+        "Check charge",
+        "Do coil frost test"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.164.01",
+       "title": "Indoor EEV open, high superheat",
+       "meaning": "Indoor EEV fully open but superheat above 30°F in cooling.",
+       "causes": [
+        "Low charge",
+        "Restricted liquid line/drier",
+        "Stuck EEV"
+       ],
+       "checks": [
+        "Run EEV open/close test",
+        "Check charge and restriction"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.166.00",
+       "title": "Low superheat occurrences (cooling)",
+       "meaning": "Indoor EEV at minimum with superheat under 3°F for 20 minutes; repeats can lock out.",
+       "causes": [
+        "Overcharge",
+        "Stuck EEV",
+        "Leaking check valve"
+       ],
+       "checks": [
+        "Run EEV test",
+        "Check charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.171.00",
+       "title": "Indoor blower communication error",
+       "meaning": "Blower motor not communicating with the AFC; blower will not run.",
+       "causes": [
+        "Motor harness open/shorted or unplugged",
+        "Wrong/failed motor",
+        "Faulty AFC or wrong PM"
+       ],
+       "checks": [
+        "Ohm motor harness",
+        "Verify motor and PM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.200.01",
+       "title": "System capacity below 100%",
+       "meaning": "Blower cannot reach 100% of requested airflow at the target static setting.",
+       "causes": [
+        "Restrictive filter or ducts"
+       ],
+       "checks": [
+        "Reduce external static pressure"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ERR.200.02",
+       "title": "System capacity below 70%",
+       "meaning": "Blower cannot reach 70% of requested airflow.",
+       "causes": [
+        "Restrictive filter or ducts"
+       ],
+       "checks": [
+        "Reduce external static pressure"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ERR.202.00",
+       "title": "Mitigation control board not communicating",
+       "meaning": "A2L refrigerant mitigation board missing or offline.",
+       "causes": [
+        "MCB unpowered or bus disconnected"
+       ],
+       "checks": [
+        "Check MCB power and bus connection"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ERR.202.03",
+       "title": "A2L sensor 1 alarm",
+       "meaning": "Refrigerant sensor 1 detects a high refrigerant concentration.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Ventilate, find and repair the leak per A2L procedures"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "ERR.202.06",
+       "title": "A2L sensor 2 alarm",
+       "meaning": "Refrigerant sensor 2 detects a high refrigerant concentration.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Ventilate, find and repair the leak per A2L procedures"
+       ],
+       "severity": "safety"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Trane residential owner's manuals",
+       "url": "https://www.trane.com/residential/en/resources/owners-manuals/",
+       "kind": "owner"
+      },
+      {
+       "title": "System Alerts in the Trane Home app (Trane support)",
+       "url": "https://support.tranehome.com/hc/en-us/articles/34646349526285-System-Alerts-in-the-Trane-Home-App",
+       "kind": "literature"
+      }
+     ],
+     "sources": [
+      "Drive: TR-Alarm-Guide-Booklet (2).pdf (Trane/American Standard System Alert Guide, updated Nov 2023)"
+     ],
+     "notes": "Same alert guide also covers furnaces, air cleaners and zoning; furnace-only alerts are left to the furnace dataset. ERR.202.xx alerts apply to A2L (R-454B) systems with a mitigation control board."
+    },
+    {
+     "id": "trane-tam7-air-handler",
+     "type": "air_handler",
+     "name": "TAM7 / American Standard Hyperion variable-speed air handler (AFC/EVC/EHC boards)",
+     "models": [
+      "TAM7A0A24H21SA",
+      "TAM7A0B30H21SA",
+      "TAM7A0C36H31SA",
+      "TAM7A0C42H31SA",
+      "TAM7A0C48H41SA",
+      "TAM7A0C60H51SA",
+      "AAM7"
+     ],
+     "codeDisplay": "Red FAULT LED blink count on each board (AFC, EVC, EHC); blue UNIT LED shows comm status; green STATUS LED shows mode/CFM",
+     "codes": [
+      {
+       "code": "AFC red: solid",
+       "title": "AFC internal failure",
+       "meaning": "Airflow control has an internal failure.",
+       "causes": [
+        "Failed AFC"
+       ],
+       "checks": [
+        "Cycle power; replace AFC if it stays on"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "AFC red: 1",
+       "title": "24 VAC fuse blown",
+       "meaning": "Low-voltage fuse on the AFC is open.",
+       "causes": [
+        "Short in low-voltage wiring"
+       ],
+       "checks": [
+        "Find the short, then replace fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "AFC red: 2",
+       "title": "PM data corrupt/missing or motor mismatch",
+       "meaning": "Personality module problem or blower motor does not match PM.",
+       "causes": [
+        "PM missing/corrupt",
+        "Wrong motor"
+       ],
+       "checks": [
+        "Reseat/replace PM; verify motor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "AFC red: 4",
+       "title": "Blower communication error",
+       "meaning": "AFC cannot talk to blower motor (status LED on solid).",
+       "causes": [
+        "Motor harness",
+        "Failed motor"
+       ],
+       "checks": [
+        "Check motor harness and motor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "AFC red: 5",
+       "title": "Internal communication error",
+       "meaning": "Boards inside the air handler are not communicating; board whose Unit LED blinks 2/sec is suspect.",
+       "causes": [
+        "Harness between AFC/EVC/EHC/HHC",
+        "Failed board"
+       ],
+       "checks": [
+        "Check Unit LEDs on each board and harnesses"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "AFC red: 11",
+       "title": "EVC fault",
+       "meaning": "The EEV control reports a fault - read the EVC red LED.",
+       "causes": [
+        "See EVC code"
+       ],
+       "checks": [
+        "Read EVC fault LED"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "AFC red: 12",
+       "title": "EHC/HHC fault",
+       "meaning": "The heat control reports a fault - read its red LED.",
+       "causes": [
+        "See EHC code"
+       ],
+       "checks": [
+        "Read EHC/HHC fault LED"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EVC red: 1",
+       "title": "EEV stepper coil open/intermittent",
+       "meaning": "Stepper motor coil open or intermittently shorted.",
+       "causes": [
+        "Bad coil or harness"
+       ],
+       "checks": [
+        "Ohm EEV coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EVC red: 2",
+       "title": "EVC internal failure",
+       "meaning": "EEV control has an internal failure.",
+       "causes": [
+        "Failed EVC"
+       ],
+       "checks": [
+        "Replace EVC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EVC red: 3",
+       "title": "Gas temperature (GT) sensor out of range",
+       "meaning": "GT sensor input out of range; EEV moves to a safe position.",
+       "causes": [
+        "Bad sensor/harness",
+        "No 5 VDC from control"
+       ],
+       "checks": [
+        "Check sensor resistance and 5 VDC supply"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EVC red: 4",
+       "title": "Evaporator (ET) sensor out of range",
+       "meaning": "ET sensor input out of range; EEV moves to a safe position.",
+       "causes": [
+        "Bad sensor/harness"
+       ],
+       "checks": [
+        "Check sensor resistance and 5 VDC supply"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EVC red: 5",
+       "title": "EEV stepper coil shorted",
+       "meaning": "Stepper coil shorted; Yo output disabled.",
+       "causes": [
+        "Shorted coil"
+       ],
+       "checks": [
+        "Ohm EEV coil"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EVC red: 6",
+       "title": "Valve not responding",
+       "meaning": "EEV does not respond to position changes (possible stuck valve).",
+       "causes": [
+        "Stuck EEV"
+       ],
+       "checks": [
+        "Run EEV open/close test"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EVC red: 7",
+       "title": "High superheat",
+       "meaning": "High superheat detected.",
+       "causes": [
+        "Low charge",
+        "Restriction"
+       ],
+       "checks": [
+        "Check charge and liquid line"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EVC red: 10",
+       "title": "Low superheat",
+       "meaning": "Low superheat; 5 consecutive calls with this disable Yo.",
+       "causes": [
+        "Low airflow",
+        "Stuck valve"
+       ],
+       "checks": [
+        "Check airflow and EEV"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EVC red: 11",
+       "title": "Condensate switch open 100 s",
+       "meaning": "Condensate drain switch has been open for 100 seconds; Yo disabled.",
+       "causes": [
+        "Plugged drain"
+       ],
+       "checks": [
+        "Clear drain/pan; check switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EVC red: 13",
+       "title": "Indoor frost protection",
+       "meaning": "Coil frost protection active; Yo disabled.",
+       "causes": [
+        "Low charge",
+        "Low airflow"
+       ],
+       "checks": [
+        "Check charge and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EVC red: 14",
+       "title": "Internal communication fault",
+       "meaning": "All operation stopped due to internal comm fault.",
+       "causes": [
+        "Wiring terminations"
+       ],
+       "checks": [
+        "Cycle power and check terminations"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EVC red: 15",
+       "title": "Configuration fault",
+       "meaning": "All operation stopped; configuration problem.",
+       "causes": [
+        "PM error"
+       ],
+       "checks": [
+        "Cycle power; check for PM error"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EVC red: 16",
+       "title": "Outdoor status fault",
+       "meaning": "All operation stopped; outdoor status unknown.",
+       "causes": [
+        "Outdoor communication problem"
+       ],
+       "checks": [
+        "Check outdoor unit and bus"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EHC red: 1",
+       "title": "EHC internal communication error",
+       "meaning": "Electric heat control lost internal communication.",
+       "causes": [
+        "Harness",
+        "Failed board"
+       ],
+       "checks": [
+        "Check harness to AFC"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EHC red: 2",
+       "title": "Heat relay stuck open",
+       "meaning": "A heater relay will not close.",
+       "causes": [
+        "Failed relay/board"
+       ],
+       "checks": [
+        "Replace EHC"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EHC red: 3",
+       "title": "Heat relay stuck closed",
+       "meaning": "A heater relay is stuck closed.",
+       "causes": [
+        "Failed relay/board"
+       ],
+       "checks": [
+        "Remove power; replace EHC"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EHC red: 4",
+       "title": "NTCO or element open",
+       "meaning": "Non-cycling limit or heating element is open.",
+       "causes": [
+        "Open element",
+        "Tripped NTCO from low airflow"
+       ],
+       "checks": [
+        "Ohm elements and limits with power off",
+        "Check airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EHC red: 5",
+       "title": "Cycling limit (CTCO) open",
+       "meaning": "Cycling limit opened.",
+       "causes": [
+        "Low airflow"
+       ],
+       "checks": [
+        "Check filter, blower and ducts"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EHC red: 6",
+       "title": "Configuration error",
+       "meaning": "Heater model and kW jumper do not match.",
+       "causes": [
+        "Wrong kW jumper"
+       ],
+       "checks": [
+        "Set kW jumper to heater model"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EHC red: 8",
+       "title": "Blower interlock relay fault",
+       "meaning": "Blower interlock relay stuck open or closed.",
+       "causes": [
+        "Failed board"
+       ],
+       "checks": [
+        "Replace EHC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Unit (blue): solid",
+       "title": "No communication with AFC",
+       "meaning": "Board cannot establish communication with the AFC (normal = 1 flash every 4 s; rapid 2/s = bus busy).",
+       "causes": [
+        "Harness to AFC",
+        "AFC failure"
+       ],
+       "checks": [
+        "Check harness; check AFC unit LED"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Trane residential owner's manuals",
+       "url": "https://www.trane.com/residential/en/resources/owners-manuals/",
+       "kind": "owner"
+      },
+      {
+       "title": "System Alerts in the Trane Home app (Trane support)",
+       "url": "https://support.tranehome.com/hc/en-us/articles/34646349526285-System-Alerts-in-the-Trane-Home-App",
+       "kind": "literature"
+      }
+     ],
+     "sources": [
+      "https://hvacrschool.com/wp-content/uploads/2018/05/TAM7.pdf (copy of Trane 'Hyperion Field Reference Data - TAM7')"
+     ],
+     "notes": "Each board stores the last four faults and replays them after a power cycle. Clear by holding the Unit Test button 10-12 s, waiting 5 s, then cycling 230 V. AFC status LED: solid = power-up/fault replay, 1 flash/s = idle, multiple flashes = 1 per 100 CFM requested. Model list uses '*' prefix A or T per the document."
+    }
+   ]
+  },
+  {
+   "id": "carrier",
+   "name": "Carrier",
+   "family": [
+    "Bryant"
+   ],
+   "equipment": [
+    {
+     "id": "carrier-2stage-hp-infinity",
+     "type": "ac_hp",
+     "name": "Infinity / two-stage heat pump outdoor control (25HNB6, 25HNB9)",
+     "models": [
+      "25HNB6",
+      "25HNB9"
+     ],
+     "codeDisplay": "Amber STATUS LED: short flashes = first digit, long flashes = second digit (e.g. 3 short + 2 long = 32)",
+     "codes": [
+      {
+       "code": "1 (pause)",
+       "title": "Low stage running",
+       "meaning": "Normal low-stage cooling or heating.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "2 (pause)",
+       "title": "High stage running",
+       "meaning": "Normal high-stage cooling or heating.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "5 (pause)",
+       "title": "Brownout protection disabled",
+       "meaning": "User has turned off 230 V brownout protection.",
+       "causes": [],
+       "checks": [
+        "Re-enable unless power is very noisy"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "6 (pause)",
+       "title": "Brownout protection active",
+       "meaning": "Brownout protection is enabled (default).",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "16",
+       "title": "System communication failure",
+       "meaning": "Lost communication with the Infinity user interface.",
+       "causes": [
+        "ABCD wiring fault",
+        "UI or indoor unit not powered"
+       ],
+       "checks": [
+        "Check ABCD wiring at UI, indoor and outdoor units"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "25",
+       "title": "Invalid model plug",
+       "meaning": "Model plug missing or wrong; unit will not run without the correct plug.",
+       "causes": [
+        "Missing/incorrect model plug",
+        "Replacement board without plug transferred"
+       ],
+       "checks": [
+        "Install correct model plug (see unit model plug table)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "31",
+       "title": "High pressure switch open",
+       "meaning": "High pressure switch opened. Compressor off, fan runs up to 15 min, retries every 15 min.",
+       "causes": [
+        "Overcharge",
+        "Outdoor fan failure / dirty coil (cooling)",
+        "Low indoor airflow (heating)"
+       ],
+       "checks": [
+        "Check charge, outdoor fan and coil airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "32",
+       "title": "Low pressure or discharge temp switch open",
+       "meaning": "Low pressure switch or discharge temperature switch opened.",
+       "causes": [
+        "Low charge",
+        "Low indoor airflow (cooling)",
+        "Outdoor fan/coil problem (heating)"
+       ],
+       "checks": [
+        "Check charge and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "45",
+       "title": "Control fault",
+       "meaning": "Outdoor control board has failed.",
+       "causes": [
+        "Failed board"
+       ],
+       "checks": [
+        "Replace outdoor control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "46",
+       "title": "Brownout (230 V)",
+       "meaning": "Line voltage under 187 V for 4 seconds; runs again once above 190 V.",
+       "causes": [
+        "Low line voltage"
+       ],
+       "checks": [
+        "Measure line voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "47",
+       "title": "No 230 V at unit",
+       "meaning": "No 230 V at contactor while indoor unit is powered and there is a demand.",
+       "causes": [
+        "Disconnect open",
+        "Power wiring open"
+       ],
+       "checks": [
+        "Verify disconnect and 230 V wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "53",
+       "title": "Outdoor air temp sensor fault",
+       "meaning": "OAT sensor not reading or out of range.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Ohm sensor against chart; check wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "55",
+       "title": "Outdoor coil sensor fault",
+       "meaning": "OCT sensor not reading or out of range.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Ohm sensor; check wiring and mounting"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "56",
+       "title": "Thermistors out of range",
+       "meaning": "OAT and OCT readings disagree more than allowed.",
+       "causes": [
+        "Sensor mislocated or failing"
+       ],
+       "checks": [
+        "Ohm both sensors; check mounting"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "71",
+       "title": "Low stage thermal cutout",
+       "meaning": "Compressor ran then stopped on low-stage demand (internal overload).",
+       "causes": [
+        "Compressor overload trip",
+        "Start relay/capacitor held in too long"
+       ],
+       "checks": [
+        "Check compressor amps, voltage and start components"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "72",
+       "title": "High stage thermal cutout",
+       "meaning": "Compressor ran then stopped on high-stage demand.",
+       "causes": [
+        "Compressor overload trip",
+        "Start components"
+       ],
+       "checks": [
+        "Check compressor amps, voltage and start components"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "73",
+       "title": "Contactor shorted",
+       "meaning": "Compressor voltage sensed with no demand.",
+       "causes": [
+        "Contactor stuck closed",
+        "Wiring error"
+       ],
+       "checks": [
+        "Check contactor and wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "74",
+       "title": "No 230 V at compressor",
+       "meaning": "Compressor voltage not sensed at start.",
+       "causes": [
+        "Contactor stuck open",
+        "Wiring error"
+       ],
+       "checks": [
+        "Check contactor and control box wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "81",
+       "title": "Low stage thermal lockout",
+       "meaning": "Thermal cutout on 3 consecutive cycles; low stage locked out 4 h or until 24 V is cycled.",
+       "causes": [
+        "Repeated compressor overload"
+       ],
+       "checks": [
+        "Find cause of overload trips"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "82",
+       "title": "High stage thermal lockout",
+       "meaning": "Thermal cutout on 3 consecutive cycles; high stage locked out 4 h or until 24 V is cycled.",
+       "causes": [
+        "Repeated compressor overload"
+       ],
+       "checks": [
+        "Find cause of overload trips"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "83",
+       "title": "Low pressure lockout",
+       "meaning": "Low pressure trip on 3 consecutive cycles; locked out 4 h or until 24 V is cycled.",
+       "causes": [
+        "Low charge",
+        "Airflow problem"
+       ],
+       "checks": [
+        "Check charge and airflow"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "84",
+       "title": "High pressure lockout",
+       "meaning": "High pressure trip on 3 consecutive cycles; locked out 4 h or until 24 V is cycled.",
+       "causes": [
+        "Overcharge",
+        "Airflow problem"
+       ],
+       "checks": [
+        "Check charge and airflow"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "25HNB6/25HNB9 Installation Instructions (Carrier)",
+       "url": "https://www.shareddocs.com/hvac/docs/1009/Public/06/25HNB6-9-4SI.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.shareddocs.com/hvac/docs/1009/Public/06/25HNB6-9-4SI.pdf"
+     ],
+     "notes": "Codes marked * in the manual (31, 32, 71, 72): compressor off, fan runs up to 15 min, retries every 15 min; cycling 24 V skips the delay. Bryant Evolution equivalents use similar controls - confirm with Bryant literature."
+    },
+    {
+     "id": "carrier-vs-r454b",
+     "type": "ac_hp",
+     "name": "Variable-speed AC/HP with Puron Advance R-454B (26VNA, 27VNA, 27VPA)",
+     "models": [
+      "26VNA",
+      "27VNA",
+      "27VPA9"
+     ],
+     "codeDisplay": "Base fault code reported at the thermostat; PCM matrix display adds expansion fault/malfunction digits",
+     "codes": [
+      {
+       "code": "13",
+       "title": "Software upgrade recommended",
+       "meaning": "System control software upgrade is recommended.",
+       "causes": [],
+       "checks": [
+        "Update software"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "14",
+       "title": "Line voltage low",
+       "meaning": "Supply voltage is low.",
+       "causes": [
+        "Utility/low line voltage"
+       ],
+       "checks": [
+        "Measure line voltage at terminal block"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "15",
+       "title": "Line voltage high",
+       "meaning": "Supply voltage is high.",
+       "causes": [
+        "High line voltage"
+       ],
+       "checks": [
+        "Measure line voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "18",
+       "title": "Indoor coil freeze protection",
+       "meaning": "Protection against indoor coil freezing is active.",
+       "causes": [
+        "Low indoor airflow",
+        "Low charge"
+       ],
+       "checks": [
+        "Check airflow and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "24",
+       "title": "5 V PCM power out of range",
+       "meaning": "5 V external power from the primary control module (PCM) is out of range.",
+       "causes": [
+        "Shorted sensor/transducer wiring",
+        "PCM fault"
+       ],
+       "checks": [
+        "Check sensors on 5 V supply; replace PCM if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "25",
+       "title": "Model configuration fault",
+       "meaning": "Model configuration invalid, missing, changed, or VFD/model mismatch.",
+       "causes": [
+        "Replacement PCM not configured",
+        "Wrong VFD"
+       ],
+       "checks": [
+        "Configure model/serial via thermostat or service tool"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "26",
+       "title": "PCM software/reprogramming failure",
+       "meaning": "PCM firmware old or reprogramming failed.",
+       "causes": [
+        "Failed update"
+       ],
+       "checks": [
+        "Re-run software update"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "28",
+       "title": "PCM fuse open",
+       "meaning": "Fuse 1 (PEV/reversing valve) or fuse 2 (liquid line valve) open.",
+       "causes": [
+        "Shorted solenoid coil or wiring"
+       ],
+       "checks": [
+        "Check coil resistance and wiring before replacing fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "31",
+       "title": "High pressure",
+       "meaning": "High pressure limit, switch trip or high-pressure disable.",
+       "causes": [
+        "Overcharge",
+        "Outdoor fan/coil problem (cooling)",
+        "Low indoor airflow (heating)"
+       ],
+       "checks": [
+        "Check airflow and charge",
+        "Check HPS continuity with power off"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "32",
+       "title": "Low pressure",
+       "meaning": "Compressor low pressure limit or low-pressure disable.",
+       "causes": [
+        "Low charge",
+        "Restriction",
+        "Low airflow"
+       ],
+       "checks": [
+        "Check charge and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "33",
+       "title": "Low discharge pressure limit",
+       "meaning": "Discharge pressure too low for compressor envelope.",
+       "causes": [
+        "Low charge",
+        "Low ambient"
+       ],
+       "checks": [
+        "Check charge and fan control"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "34",
+       "title": "Compressor high temperature limit",
+       "meaning": "Compressor discharge temperature too high.",
+       "causes": [
+        "Low charge",
+        "Restriction"
+       ],
+       "checks": [
+        "Check charge and superheat"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "35",
+       "title": "High compression ratio limit",
+       "meaning": "Compressor operating above allowed compression ratio.",
+       "causes": [
+        "Airflow problems",
+        "Charge"
+       ],
+       "checks": [
+        "Check airflow and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "36",
+       "title": "Low compression ratio limit",
+       "meaning": "Compressor operating below allowed compression ratio.",
+       "causes": [
+        "Overcharge",
+        "Valve issues"
+       ],
+       "checks": [
+        "Check charge and reversing valve"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "38",
+       "title": "Compressor start error / no pump",
+       "meaning": "Compressor failed to start, is not pumping, or high differential pressure blocks start.",
+       "causes": [
+        "Unequalized pressures",
+        "Compressor fault",
+        "VFD estimator error"
+       ],
+       "checks": [
+        "Check pressures and compressor; run VFD checks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "39",
+       "title": "Outdoor fan fault",
+       "meaning": "Fan start error, speed error, unexpected shutdown or fan motor error.",
+       "causes": [
+        "Ice/obstruction",
+        "Fan motor or harness fault"
+       ],
+       "checks": [
+        "Check fan, harness and motor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "41",
+       "title": "Defrost overrun",
+       "meaning": "Defrost lasted too long.",
+       "causes": [
+        "Low charge",
+        "Sensor problem",
+        "Reversing valve"
+       ],
+       "checks": [
+        "Check charge, OCT sensor and valve"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "44",
+       "title": "PEV timeout",
+       "meaning": "Pressure equalizer valve timeout.",
+       "causes": [
+        "PEV coil/valve fault"
+       ],
+       "checks": [
+        "Check PEV solenoid and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "51",
+       "title": "OAT sensor fault",
+       "meaning": "Outdoor air thermistor open/low or shorted/high.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Ohm sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "52",
+       "title": "OCT/LLT sensor fault",
+       "meaning": "Outdoor coil (HP) or liquid line (AC) thermistor open or shorted.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Ohm sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "53",
+       "title": "Suction thermistor fault",
+       "meaning": "Outdoor suction thermistor open or shorted.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Ohm sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "54",
+       "title": "Discharge thermistor fault",
+       "meaning": "Outdoor discharge thermistor open or shorted.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Ohm sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "55",
+       "title": "Liquid line thermistor fault (HP)",
+       "meaning": "Liquid line temperature sensor open or shorted.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Ohm sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "57",
+       "title": "P1 pressure transducer fault",
+       "meaning": "Pressure sensor P1 open, shorted or in error.",
+       "causes": [
+        "Transducer or harness"
+       ],
+       "checks": [
+        "Check 5 V supply and signal voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "58",
+       "title": "P2 pressure transducer fault",
+       "meaning": "Pressure sensor P2 open, shorted or in error.",
+       "causes": [
+        "Transducer or harness"
+       ],
+       "checks": [
+        "Check 5 V supply and signal voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "61",
+       "title": "Reversing valve fault",
+       "meaning": "Reversing valve solenoid open or valve timeout.",
+       "causes": [
+        "Open coil",
+        "Stuck valve"
+       ],
+       "checks": [
+        "Check coil resistance and valve shift"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "62",
+       "title": "PEV solenoid open",
+       "meaning": "Pressure equalizer valve solenoid open.",
+       "causes": [
+        "Open coil/wiring"
+       ],
+       "checks": [
+        "Check coil resistance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "64",
+       "title": "EXV-H fault",
+       "meaning": "Heating expansion valve phase open or shorted to ground.",
+       "causes": [
+        "EXV coil or harness"
+       ],
+       "checks": [
+        "Check coil resistance and insulation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "66",
+       "title": "VFD control relay coil fault",
+       "meaning": "VFD control relay coil open or shorted.",
+       "causes": [
+        "Relay or wiring"
+       ],
+       "checks": [
+        "Check relay coil"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "81",
+       "title": "PFC / VFD wiring error",
+       "meaning": "Power factor correction error, unbalanced PFCM, or VFD wiring error.",
+       "causes": [
+        "VFD fault",
+        "Miswiring"
+       ],
+       "checks": [
+        "Check VFD wiring and run VFD diagnostics"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "82",
+       "title": "VFD power dropout / voltage shutdown",
+       "meaning": "VFD reset or shutdown on power dropout, low or high voltage.",
+       "causes": [
+        "Power interruption",
+        "Line voltage out of range"
+       ],
+       "checks": [
+        "Check line voltage stability"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "83",
+       "title": "Compressor current limit",
+       "meaning": "Compressor current limit reached (speed reduction or shutdown) or under-speed shutdown.",
+       "causes": [
+        "High load",
+        "Overcharge",
+        "Compressor issue"
+       ],
+       "checks": [
+        "Check airflow, charge, compressor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "84",
+       "title": "VFD heat sink overtemp",
+       "meaning": "VFD heat sink over temperature shutdown.",
+       "causes": [
+        "Poor cooling of VFD",
+        "High ambient"
+       ],
+       "checks": [
+        "Check VFD cooling path and ambient"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "85",
+       "title": "DC bus under/over voltage",
+       "meaning": "DC bus voltage outside limits; shutdown.",
+       "causes": [
+        "Line voltage issue",
+        "VFD fault"
+       ],
+       "checks": [
+        "Check line voltage; run VFD diagnostics"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "86",
+       "title": "VFD communication error",
+       "meaning": "PCM lost communication with VFD.",
+       "causes": [
+        "Comm cable",
+        "VFD fault"
+       ],
+       "checks": [
+        "Check PCM-VFD cable"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "87",
+       "title": "VFD initialization/reset error",
+       "meaning": "VFD failed to initialize, reset unexpectedly or failed reprogramming.",
+       "causes": [
+        "VFD fault",
+        "Power issue"
+       ],
+       "checks": [
+        "Cycle power; reprogram; replace VFD if repeated"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "88",
+       "title": "VFD internal error",
+       "meaning": "Internal VFD sensor or microprocessor error.",
+       "causes": [
+        "Failed VFD"
+       ],
+       "checks": [
+        "Replace VFD after confirming wiring and power"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Variable Speed AC & HP (R-454B) Service Manual",
+       "url": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/ACHPVSR454-02SM.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.shareddocs.com/hvac/docs/1009/Public/0F/ACHPVSR454-02SM.pdf"
+     ],
+     "notes": "Table 10 covers 26VNA/27VNA; 27VPA9 has its own table (not extracted). Several base codes group multiple sub-faults - read the expansion digits on the PCM display."
+    }
+   ]
+  },
+  {
+   "id": "lennox",
+   "name": "Lennox",
+   "family": [],
+   "equipment": [
+    {
+     "id": "lennox-xp21-a175",
+     "type": "ac_hp",
+     "name": "XP21 two-stage heat pump control (A175) with iComfort alert codes",
+     "models": [
+      "XP21-024",
+      "XP21-036",
+      "XP21-048",
+      "XP21-060"
+     ],
+     "codeDisplay": "DS11 green / DS14 red = system status & pressure faults; DS15 yellow / DS13 red = compressor faults; iComfort Touch shows matching alert number",
+     "codes": [
+      {
+       "code": "DS11/DS14 off/off",
+       "title": "No power or control failure",
+       "meaning": "No 24 V at heat pump control R and C, or control failed.",
+       "causes": [
+        "No 24 V",
+        "Failed control"
+       ],
+       "checks": [
+        "Check transformer 24 V; replace control if 24 V present and LEDs dark"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS11/DS14 simultaneous slow",
+       "title": "Normal",
+       "meaning": "Normal operation or standby.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "DS11/DS14 alternating slow",
+       "title": "5-minute anti-short-cycle",
+       "meaning": "Anti-short-cycle delay after power-up, safety trip or end of demand.",
+       "causes": [],
+       "checks": [
+        "Jumper FIELD TEST pins 1-2 s to bypass"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "DS11/DS14 simultaneous fast (alert 180)",
+       "title": "Ambient sensor problem",
+       "meaning": "Ambient sensor open, shorted or out of range; reverts to time/temperature defrost.",
+       "causes": [
+        "Bad RT13 sensor or harness"
+       ],
+       "checks": [
+        "Ohm sensor (pins 3-4) against chart"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS11/DS14 alternating fast (alert 417)",
+       "title": "Coil sensor problem",
+       "meaning": "Coil sensor open/shorted; no defrost will be performed.",
+       "causes": [
+        "Bad RT21 sensor or harness"
+       ],
+       "checks": [
+        "Ohm sensor (pins 5-6) against chart"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS11/DS14 on/on",
+       "title": "Heat pump control failure",
+       "meaning": "Internal control failure.",
+       "causes": [
+        "Failed control"
+       ],
+       "checks": [
+        "Cycle 24 V; replace control if code stays"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS14 slow flash (alert 410)",
+       "title": "Low pressure fault",
+       "meaning": "Low pressure switch (S87) opened.",
+       "causes": [
+        "Restricted coil airflow",
+        "Incorrect charge",
+        "Metering device problem"
+       ],
+       "checks": [
+        "Check airflow, fans and charge (subcooling/approach)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS14 on (alert 411)",
+       "title": "Low pressure lockout",
+       "meaning": "Low pressure switch tripped 5 times (five-strike lockout).",
+       "causes": [
+        "Same as low pressure fault"
+       ],
+       "checks": [
+        "Fix cause; reset by cycling R or jumpering FIELD TEST"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS11 slow flash (alert 412)",
+       "title": "High pressure fault",
+       "meaning": "High pressure switch (S4) opened.",
+       "causes": [
+        "Restricted airflow",
+        "Overcharge",
+        "Metering problem"
+       ],
+       "checks": [
+        "Check coils, fans and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS11 on (alert 413)",
+       "title": "High pressure lockout",
+       "meaning": "High pressure switch tripped 5 times (five-strike lockout).",
+       "causes": [
+        "Same as high pressure fault"
+       ],
+       "checks": [
+        "Fix cause; reset control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS11 slow + DS14 on (alert 414)",
+       "title": "Discharge line temperature fault",
+       "meaning": "Discharge line exceeded about 279°F; compressor off until below about 225°F.",
+       "causes": [
+        "Low charge",
+        "Restriction",
+        "Airflow"
+       ],
+       "checks": [
+        "Check charge and superheat"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS11 fast + DS14 on (alert 415)",
+       "title": "Discharge temperature lockout",
+       "meaning": "Repeated discharge temperature trips (five-strike).",
+       "causes": [
+        "Low charge",
+        "Restriction"
+       ],
+       "checks": [
+        "Correct cause; reset control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS14 fast flash (alert 417)",
+       "title": "Discharge sensor fault",
+       "meaning": "Discharge sensor open, shorted or out of range after 90 s of running.",
+       "causes": [
+        "Bad RT28 sensor"
+       ],
+       "checks": [
+        "Ohm sensor (pins 1-2) against chart"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS11 3 fast (alert 418)",
+       "title": "W output hardware fault",
+       "meaning": "Aux heat output sensed active - control fault.",
+       "causes": [
+        "Failed control"
+       ],
+       "checks": [
+        "Replace heat pump control"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS11 3 fast + DS14 on (alert 419)",
+       "title": "W output hardware lockout",
+       "meaning": "Five W output faults in one cooling demand.",
+       "causes": [
+        "Failed control"
+       ],
+       "checks": [
+        "Replace heat pump control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS14 3 fast (alert 421)",
+       "title": "W external miswire",
+       "meaning": "Aux heat output sensed after compressor off.",
+       "causes": [
+        "W field wiring error"
+       ],
+       "checks": [
+        "Check W wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Alert 105",
+       "title": "Device communication failure",
+       "meaning": "Thermostat lost communication with a device that had communicated after power-up.",
+       "causes": [
+        "Bus open/short",
+        "Device stopped responding"
+       ],
+       "checks": [
+        "Check RSBus (i+ i-) wiring and device power"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Alert 120",
+       "title": "Unresponsive device",
+       "meaning": "A device did not get the expected response on the RSBus.",
+       "causes": [
+        "Device malfunction",
+        "Wiring"
+       ],
+       "checks": [
+        "Check wiring and device"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Alert 124",
+       "title": "Active subnet controller missing",
+       "meaning": "Device has not received the thermostat heartbeat for 3 minutes.",
+       "causes": [
+        "Lost thermostat connection",
+        "Thermostat failure"
+       ],
+       "checks": [
+        "Check thermostat and bus wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Alert 125",
+       "title": "Hardware failure",
+       "meaning": "Full or partial system hardware failure.",
+       "causes": [
+        "Control failure"
+       ],
+       "checks": [
+        "Clears 300 s after recovery; replace failed control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Alert 126",
+       "title": "Internal control communication failure",
+       "meaning": "Internal communication problem on heat pump control.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Cycle power; replace control if persistent"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Alert 131",
+       "title": "Corrupted control parameters",
+       "meaning": "Stored configuration data corrupt; system will not run.",
+       "causes": [
+        "Memory corruption"
+       ],
+       "checks": [
+        "Reconfigure from thermostat; replace control if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Alert 132",
+       "title": "Failed flash CRC check",
+       "meaning": "Firmware check failed; control in boot-loader mode.",
+       "causes": [
+        "Firmware corruption"
+       ],
+       "checks": [
+        "Reset; follow thermostat memory-corrupt procedure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS13 on (alert 400)",
+       "title": "Compressor internal overload trip",
+       "meaning": "Y1 demand present but compressor not running.",
+       "causes": [
+        "Compressor protector open",
+        "Disconnect/breaker open",
+        "Contactor not closing",
+        "Pressure switch open"
+       ],
+       "checks": [
+        "Check head pressure, supply voltage, contactor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS15 1 flash (alert 401)",
+       "title": "Long run time",
+       "meaning": "Compressor running extremely long cycles.",
+       "causes": [
+        "Low charge",
+        "Indoor blower not running",
+        "Frozen coil",
+        "Metering device",
+        "Dirty condenser",
+        "Liquid line restriction"
+       ],
+       "checks": [
+        "Check charge, airflow, metering device and thermostat"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS15 2 flashes (alert 402)",
+       "title": "System pressure trip",
+       "meaning": "Compressor protector open from high head pressure.",
+       "causes": [
+        "Overcharge or non-condensables",
+        "Condenser airflow/fan problem",
+        "Return duct leakage"
+       ],
+       "checks": [
+        "Check fan, coil and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS15 3 flashes (alert 403)",
+       "title": "Short cycling",
+       "meaning": "Compressor runs under 3 minutes.",
+       "causes": [
+        "Intermittent thermostat demand",
+        "Faulty control/relay"
+       ],
+       "checks": [
+        "Check thermostat demand and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS15 4 flashes (alert 404)",
+       "title": "Locked rotor",
+       "meaning": "Compressor will not start.",
+       "causes": [
+        "Failed run capacitor",
+        "Low line voltage",
+        "Liquid in compressor",
+        "Seized bearings"
+       ],
+       "checks": [
+        "Check capacitor, voltage and compressor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS15 5 flashes (alert 405)",
+       "title": "Open circuit",
+       "meaning": "No compressor current.",
+       "causes": [
+        "Disconnect/breaker/fuse open",
+        "Contactor failed",
+        "Open wiring",
+        "Long protector reset",
+        "Damaged windings"
+       ],
+       "checks": [
+        "Check power path and winding resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS15 6 flashes (alert 406)",
+       "title": "Open start circuit",
+       "meaning": "No current in start circuit.",
+       "causes": [
+        "Failed run capacitor",
+        "Open S wiring",
+        "Damaged start winding"
+       ],
+       "checks": [
+        "Check capacitor and S-lead; ohm windings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS15 7 flashes (alert 407)",
+       "title": "Open run circuit",
+       "meaning": "No current in run circuit.",
+       "causes": [
+        "Open R wiring",
+        "Damaged winding"
+       ],
+       "checks": [
+        "Check R-lead; ohm windings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS15 8 flashes (alert 408)",
+       "title": "Welded contactor",
+       "meaning": "Compressor runs with no demand.",
+       "causes": [
+        "Contactor failed closed",
+        "Demand signal not wired to module"
+       ],
+       "checks": [
+        "Check contactor and Y wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "DS15 9 flashes (alert 409)",
+       "title": "Secondary low voltage",
+       "meaning": "24 VAC below 18 VAC.",
+       "causes": [
+        "Overloaded transformer",
+        "Low line voltage"
+       ],
+       "checks": [
+        "Measure 24 V and line voltage"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "Drive: XP21-036-230-05 - Service.pdf (Lennox XP21 Installation & Service Procedures, tables 14-15)"
+     ],
+     "notes": "Fast flash = 0.5 s, slow flash = 1 s, pause = 2 s. Five-strike lockout applies to high/low pressure, discharge temperature and W faults; reset by removing R or jumpering FIELD TEST 1-2 s. 'Moderate' alerts escalate to 'critical' after 10 minutes."
+    },
+    {
+     "id": "lennox-demand-defrost-a108",
+     "type": "ac_hp",
+     "name": "Merit ML14KP1 heat pump demand defrost control (A108)",
+     "models": [
+      "ML14KP1"
+     ],
+     "codeDisplay": "Two LEDs on demand defrost control: DS2 green, DS1 red (off/on/slow/fast flash)",
+     "codes": [
+      {
+       "code": "DS2/DS1 off/off",
+       "title": "Power problem",
+       "meaning": "No 24 V at defrost control R and C, or control failure.",
+       "causes": [
+        "No 24 V",
+        "Failed control"
+       ],
+       "checks": [
+        "Check 24 V; replace control if powered and dark"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Simultaneous slow flash",
+       "title": "Normal",
+       "meaning": "Normal operation or standby.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Alternating slow flash",
+       "title": "5-minute anti-short-cycle",
+       "meaning": "Delay after power-up, safety trip or end of demand.",
+       "causes": [],
+       "checks": [
+        "Jumper TEST pins to override"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Simultaneous fast flash",
+       "title": "Ambient sensor problem",
+       "meaning": "Ambient sensor open/shorted/out of range; reverts to time/temperature defrost.",
+       "causes": [
+        "Bad sensor or harness"
+       ],
+       "checks": [
+        "Ohm sensor against chart"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Alternating fast flash",
+       "title": "Coil sensor problem",
+       "meaning": "Coil sensor open/shorted/out of range; no defrost.",
+       "causes": [
+        "Bad sensor or harness"
+       ],
+       "checks": [
+        "Ohm sensor against chart"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS2/DS1 on/on",
+       "title": "Defrost control failure",
+       "meaning": "Internal component failure.",
+       "causes": [
+        "Failed control"
+       ],
+       "checks": [
+        "Cycle 24 V; replace if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS2 off / DS1 slow flash",
+       "title": "Low pressure fault",
+       "meaning": "Low pressure switch opened (one strike).",
+       "causes": [
+        "Restricted coil airflow",
+        "Wrong charge",
+        "Metering device"
+       ],
+       "checks": [
+        "Check airflow, fan motors and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS2 off / DS1 on",
+       "title": "Low pressure lockout",
+       "meaning": "Five low-pressure strikes.",
+       "causes": [
+        "Same as low pressure fault"
+       ],
+       "checks": [
+        "Fix cause, then reset by cycling 24 V"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "DS2 slow flash / DS1 off",
+       "title": "High pressure fault",
+       "meaning": "High pressure switch opened (one strike).",
+       "causes": [
+        "Restricted coil airflow",
+        "Overcharge",
+        "Metering device"
+       ],
+       "checks": [
+        "Check airflow and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DS2 on / DS1 off",
+       "title": "High pressure lockout",
+       "meaning": "Five high-pressure strikes.",
+       "causes": [
+        "Same as high pressure fault"
+       ],
+       "checks": [
+        "Fix cause, then reset"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "ML14KP1 Installation Instructions (Lennox)",
+       "url": "https://www.lennox.com/dA/32cfd147e5/508396-02.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.lennox.com/dA/32cfd147e5/508396-02.pdf"
+     ],
+     "notes": "Each pressure fault adds a strike; 5 strikes = lockout."
+    },
+    {
+     "id": "lennox-ahc-7seg",
+     "type": "air_handler",
+     "name": "Air handlers with AHC 7-segment control",
+     "models": [
+      "Lennox air handler AHC control (document 508662-01)"
+     ],
+     "codeDisplay": "7-segment display; enter Error Code Recall mode (idle, hold button until 'E') to list last 10 codes; E000 = none",
+     "codes": [
+      {
+       "code": "E105",
+       "title": "Communication problem",
+       "meaning": "Air handler lost communication with thermostat/outdoor unit; self-recovers.",
+       "causes": [
+        "Electrical noise",
+        "Wiring"
+       ],
+       "checks": [
+        "Check i+/i- wiring and nearby high-voltage noise"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E114",
+       "title": "Power quality problem",
+       "meaning": "Line power frequency/distortion problem at the air handler.",
+       "causes": [
+        "Generator or poor power"
+       ],
+       "checks": [
+        "Check line voltage and frequency"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E115",
+       "title": "Low 24 VAC",
+       "meaning": "Control voltage below 18-30 VAC range.",
+       "causes": [
+        "Transformer overloaded",
+        "Low line voltage"
+       ],
+       "checks": [
+        "Measure 24 V"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E120",
+       "title": "Delayed response",
+       "meaning": "Air handler slow to respond on the system bus.",
+       "causes": [
+        "Wiring"
+       ],
+       "checks": [
+        "Check all wiring connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E124",
+       "title": "Lost communication with thermostat",
+       "meaning": "iComfort thermostat lost communication with the air handler.",
+       "causes": [
+        "Wiring",
+        "Power"
+       ],
+       "checks": [
+        "Check connections, ohm wires, cycle power"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E130",
+       "title": "Configuration jumper missing",
+       "meaning": "An air handler configuration jumper is missing.",
+       "causes": [
+        "Missing jumper"
+       ],
+       "checks": [
+        "Install jumper per guide"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E131",
+       "title": "Control parameters corrupt",
+       "meaning": "Air handler control parameters corrupted.",
+       "causes": [
+        "Memory corruption"
+       ],
+       "checks": [
+        "Replace control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E180",
+       "title": "Outdoor sensor problem",
+       "meaning": "Thermostat sees a problem with the outdoor sensor wired to the air handler.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Compare sensor resistance to chart"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E202",
+       "title": "Unit size / blower mismatch",
+       "meaning": "Unit size code does not match the blower motor.",
+       "causes": [
+        "Wrong size code"
+       ],
+       "checks": [
+        "Reconfigure unit size code"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E203",
+       "title": "Unit size not set",
+       "meaning": "Air handler unit size code not selected.",
+       "causes": [
+        "Not configured"
+       ],
+       "checks": [
+        "Set unit size code"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E292",
+       "title": "Blower motor won't start",
+       "meaning": "Indoor blower motor will not start.",
+       "causes": [
+        "Seized bearing",
+        "Stuck wheel",
+        "Obstruction"
+       ],
+       "checks": [
+        "Check motor and wheel"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E310",
+       "title": "Discharge air sensor problem",
+       "meaning": "Problem with the discharge air sensor.",
+       "causes": [
+        "Bad sensor"
+       ],
+       "checks": [
+        "Compare resistance to chart; replace if needed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E312",
+       "title": "Cannot deliver requested CFM",
+       "meaning": "High static prevents requested airflow.",
+       "causes": [
+        "Dirty filter",
+        "Restrictive ducts"
+       ],
+       "checks": [
+        "Check filter and duct system"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E313",
+       "title": "Indoor/outdoor capacity mismatch",
+       "meaning": "Indoor and outdoor unit capacities do not match.",
+       "causes": [
+        "Wrong match"
+       ],
+       "checks": [
+        "Verify matched system"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E345",
+       "title": "O relay failed",
+       "meaning": "O relay pilot contacts did not close or coil did not energize.",
+       "causes": [
+        "Failed relay"
+       ],
+       "checks": [
+        "Check relay/board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E346",
+       "title": "R-O jumper not removed",
+       "meaning": "R to O jumper not removed on air handler control.",
+       "causes": [
+        "Configuration error"
+       ],
+       "checks": [
+        "Remove/cut R-O per guide"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E347",
+       "title": "Y1 relay failed",
+       "meaning": "Y1 relay did not operate.",
+       "causes": [
+        "Failed relay"
+       ],
+       "checks": [
+        "Check relay/board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E348",
+       "title": "Y2 relay failed",
+       "meaning": "Y2 relay did not operate.",
+       "causes": [
+        "Failed relay"
+       ],
+       "checks": [
+        "Check relay/board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E350",
+       "title": "Electric heat not configured",
+       "meaning": "Electric heat not configured on air handler.",
+       "causes": [
+        "Not set up"
+       ],
+       "checks": [
+        "Configure electric heat stages"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E351",
+       "title": "1st stage electric heat problem",
+       "meaning": "Stage 1 heat relay did not operate.",
+       "causes": [
+        "Relay/heater fault"
+       ],
+       "checks": [
+        "Check relay, sequencer and element"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E352",
+       "title": "2nd stage electric heat problem",
+       "meaning": "Stage 2 heat relay did not operate; runs on stage 1.",
+       "causes": [
+        "Relay/heater fault"
+       ],
+       "checks": [
+        "Check relay and element"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E353",
+       "title": "3rd stage electric heat problem",
+       "meaning": "Stage 3 heat relay did not operate; runs on stage 1.",
+       "causes": [
+        "Relay/heater fault"
+       ],
+       "checks": [
+        "Check relay and element"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E354",
+       "title": "4th stage electric heat problem",
+       "meaning": "Stage 4 heat relay did not operate; runs on stage 1.",
+       "causes": [
+        "Relay/heater fault"
+       ],
+       "checks": [
+        "Check relay and element"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E355",
+       "title": "5th stage electric heat problem",
+       "meaning": "Stage 5 heat relay did not operate; runs on stage 1.",
+       "causes": [
+        "Relay/heater fault"
+       ],
+       "checks": [
+        "Check relay and element"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E409",
+       "title": "Low secondary voltage",
+       "meaning": "24 V secondary below 18 VAC; after 10 minutes the thermostat shuts air handler off.",
+       "causes": [
+        "Overloaded transformer",
+        "Low line voltage"
+       ],
+       "checks": [
+        "Measure 24 V and line voltage"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Air Handler Control 7-Segment Display & Configuration Guide 508662-01",
+       "url": "https://www.lennox.com/dA/c634162810/508662-01.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.lennox.com/dA/c634162810/508662-01.pdf"
+     ],
+     "notes": "Codes are from the AHC label sheet; some partially legible codes (E132, E201, E295) were left out."
+    }
+   ]
+  },
+  {
+   "id": "goodman",
+   "name": "Goodman",
+   "family": [
+    "Amana",
+    "Daikin"
+   ],
+   "equipment": [
+    {
+     "id": "goodman-comfortbridge-outdoor",
+     "type": "ac_hp",
+     "name": "Communicating condensers & heat pumps (control PCBHR104/PCBHR105)",
+     "models": [
+      "ASXC16",
+      "ASXC18",
+      "ASZC16",
+      "ASZC18",
+      "DSXC16",
+      "DSXC18",
+      "DSZC16",
+      "DSZC18",
+      "GSXC16",
+      "GSXC18",
+      "GSZC16",
+      "GSZC18",
+      "GSZC7"
+     ],
+     "codeDisplay": "Diagnostic/status 7-segment LED display on the outdoor integrated control",
+     "codes": [
+      {
+       "code": "A2",
+       "title": "Outdoor air temp sensor fault",
+       "meaning": "Outdoor air sensor shorted, open, disconnected or out of range.",
+       "causes": [
+        "Bad sensor or connection"
+       ],
+       "checks": [
+        "Check connection; replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A3",
+       "title": "Outdoor coil temp sensor fault",
+       "meaning": "Outdoor coil sensor fault; heat pump may not heat.",
+       "causes": [
+        "Bad sensor or connection"
+       ],
+       "checks": [
+        "Check connection; replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E5",
+       "title": "Open fuse",
+       "meaning": "Low-voltage fuse open.",
+       "causes": [
+        "Short in low-voltage wiring"
+       ],
+       "checks": [
+        "Correct short; replace with 3 A automotive fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE",
+       "title": "Board misoperation",
+       "meaning": "Compressor relay contacts welded.",
+       "causes": [
+        "Failed control"
+       ],
+       "checks": [
+        "Check wiring on correct terminals; replace control"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "b0",
+       "title": "Indoor blower not running",
+       "meaning": "Circulator blower not running when it should be.",
+       "causes": [
+        "Indoor blower motor problem",
+        "Indoor-outdoor communication error"
+       ],
+       "checks": [
+        "Check indoor motor, wiring and indoor control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "b9",
+       "title": "Low indoor airflow",
+       "meaning": "Airflow lower than demanded; may run reduced or stay on low stage.",
+       "causes": [
+        "Blower motor problem",
+        "Dirty filter",
+        "Restrictive ducts",
+        "Indoor/outdoor mismatch"
+       ],
+       "checks": [
+        "Check filter, ducts and system match"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "d0",
+       "title": "No shared data",
+       "meaning": "Communicating system but control has no shared data.",
+       "causes": [
+        "Shared data not loaded"
+       ],
+       "checks": [
+        "Load shared data with Bluetooth Shared Data Loader BTSDL01, or wire as legacy"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "d1",
+       "title": "Invalid shared data",
+       "meaning": "Shared or network data invalid for this control.",
+       "causes": [
+        "Wrong data"
+       ],
+       "checks": [
+        "Load correct shared data (BTSDL01)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "d2",
+       "title": "System mismatch",
+       "meaning": "Outdoor unit requires more airflow than indoor unit can supply, or indoor unit lacks EEV.",
+       "causes": [
+        "Unrated match",
+        "Airflow trim set out of range"
+       ],
+       "checks": [
+        "Verify AHRI match; check trim settings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "d3",
+       "title": "Configuration mismatch",
+       "meaning": "Shared data does not match control hardware.",
+       "causes": [
+        "Wrong data"
+       ],
+       "checks": [
+        "Re-populate correct data"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "d4",
+       "title": "Invalid shared data on loader",
+       "meaning": "Data on BTSDL01 was rejected.",
+       "causes": [
+        "Wrong loader data"
+       ],
+       "checks": [
+        "Verify and re-load correct data"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "01 (low side fault)",
+       "title": "Low side fault",
+       "meaning": "Four compressor protector trips with long run times (>3 h) between them.",
+       "causes": [
+        "Low charge",
+        "Liquid line restriction",
+        "Indoor blower failure",
+        "Thermostat set very low"
+       ],
+       "checks": [
+        "Check charge, restriction, blower"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "01 (LPCO trip)",
+       "title": "Low pressure cut-out trip",
+       "meaning": "Low pressure switch open with demand present; compressor and fan off.",
+       "causes": [
+        "Low charge",
+        "Restriction",
+        "Indoor blower failure"
+       ],
+       "checks": [
+        "Check charge and blower; check LPS"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "L1",
+       "title": "Low pressure lockout",
+       "meaning": "Low pressure switch tripped 3 times in one demand.",
+       "causes": [
+        "Low charge",
+        "Restriction",
+        "Blower failure"
+       ],
+       "checks": [
+        "Fix cause; cycle 24 VAC to clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "02 (high side fault)",
+       "title": "High side fault",
+       "meaning": "Four protector trips with 1-15 minutes run time between them.",
+       "causes": [
+        "Blocked condenser coil",
+        "Outdoor fan not running"
+       ],
+       "checks": [
+        "Clean coil; check fan motor, wiring, capacitor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "02 (HPCO trip)",
+       "title": "High pressure cut-out trip",
+       "meaning": "High pressure switch open with demand present.",
+       "causes": [
+        "Blocked condenser",
+        "Outdoor fan failure"
+       ],
+       "checks": [
+        "Clean coil; check fan"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "L2",
+       "title": "High pressure lockout",
+       "meaning": "High pressure switch tripped 3 times in one demand.",
+       "causes": [
+        "Blocked condenser",
+        "Outdoor fan failure"
+       ],
+       "checks": [
+        "Fix cause; cycle 24 VAC to clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "03",
+       "title": "Short cycling",
+       "meaning": "Last 4 cycles each under 3 minutes; minimum run time raised to 3 minutes.",
+       "causes": [
+        "Intermittent thermostat demand",
+        "Faulty compressor relay"
+       ],
+       "checks": [
+        "Check thermostat and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "04",
+       "title": "Locked rotor",
+       "meaning": "Four consecutive protector trips with under 15 s average run.",
+       "causes": [
+        "Seized compressor",
+        "Failed run capacitor",
+        "Low line voltage"
+       ],
+       "checks": [
+        "Check capacitor, wiring, voltage, compressor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "05",
+       "title": "Open circuit",
+       "meaning": "Compressor and fan off over 4 hours; pressure switches closed.",
+       "causes": [
+        "Power disconnected",
+        "Compressor protector failed",
+        "Wiring"
+       ],
+       "checks": [
+        "Check breakers, wiring and compressor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "06",
+       "title": "Open start circuit",
+       "meaning": "Start winding open or capacitor failed.",
+       "causes": [
+        "Open start winding",
+        "Failed capacitor",
+        "Wiring"
+       ],
+       "checks": [
+        "Check compressor, capacitor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "L6",
+       "title": "Open start circuit lockout",
+       "meaning": "Open start circuit detected 4 times.",
+       "causes": [
+        "Same as 06"
+       ],
+       "checks": [
+        "Repair; cycle 24 VAC to clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "07",
+       "title": "Open run circuit",
+       "meaning": "Run winding open.",
+       "causes": [
+        "Open run winding",
+        "Wiring"
+       ],
+       "checks": [
+        "Check compressor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "L7",
+       "title": "Open run circuit lockout",
+       "meaning": "Open run circuit detected 4 times.",
+       "causes": [
+        "Same as 07"
+       ],
+       "checks": [
+        "Repair; cycle 24 VAC to clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "08",
+       "title": "No line voltage",
+       "meaning": "Control sees no line voltage (under 185 VAC).",
+       "causes": [
+        "Breaker/fuse open"
+       ],
+       "checks": [
+        "Check breakers and supply"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "L8",
+       "title": "Low line voltage",
+       "meaning": "Line voltage under 185 VAC.",
+       "causes": [
+        "Low supply"
+       ],
+       "checks": [
+        "Correct supply; contact utility"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "H8",
+       "title": "High line voltage",
+       "meaning": "Line voltage over 255 VAC.",
+       "causes": [
+        "High supply"
+       ],
+       "checks": [
+        "Correct supply; contact utility"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "09",
+       "title": "Low pilot voltage",
+       "meaning": "24 V secondary under 18 VAC; clears above 21 VAC.",
+       "causes": [
+        "Transformer overloaded",
+        "Low line voltage"
+       ],
+       "checks": [
+        "Check fuse and transformer"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "P0",
+       "title": "Compressor protector open",
+       "meaning": "No current through run or start windings.",
+       "causes": [
+        "Open run winding",
+        "Wiring",
+        "Failed capacitor"
+       ],
+       "checks": [
+        "Check compressor, wiring, capacitor"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Service & Troubleshooting: ASXC/DSXC/GSXC, ASZC/DSZC/GSZC (RS6200007r27)",
+       "url": "https://daikincomfort.com/docs/default-source/chpf/sm-rs6200007r27.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://daikincomfort.com/docs/default-source/chpf/sm-rs6200007r27.pdf"
+     ],
+     "notes": "Units built before the PCBHR104 change (e.g. ASXC160 1BD earlier) used PCBHR103 - see the LED entry. Codes 01 and 02 each have two meanings (fault vs. switch trip) depending on symptoms."
+    },
+    {
+     "id": "goodman-legacy-comm-led",
+     "type": "ac_hp",
+     "name": "Earlier communicating outdoor controls PCBHR101-103 / PBBGR101-102",
+     "models": [
+      "ASXC",
+      "ASZC",
+      "DSXC",
+      "DSZC (earlier builds)"
+     ],
+     "codeDisplay": "Green, yellow and red LEDs; yellow flash count gives the fault, green/red states show trip vs lockout",
+     "codes": [
+      {
+       "code": "Yellow 1 (green off, red off)",
+       "title": "Low side fault",
+       "meaning": "Very long run time / repeated protector trips with long runs.",
+       "causes": [
+        "Low charge",
+        "Liquid line restriction",
+        "Indoor blower failure"
+       ],
+       "checks": [
+        "Check charge and blower"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 1 + green on",
+       "title": "Low pressure cut-out trip",
+       "meaning": "Low pressure switch open with demand.",
+       "causes": [
+        "Low charge",
+        "Restriction"
+       ],
+       "checks": [
+        "Check charge and LPS"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 1 + green on + red on",
+       "title": "LPCO lockout (3 trips)",
+       "meaning": "Low pressure switch tripped 3 times in one demand.",
+       "causes": [
+        "Low charge",
+        "Restriction"
+       ],
+       "checks": [
+        "Fix cause; cycle 24 VAC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 2 (green off)",
+       "title": "High side fault",
+       "meaning": "Repeated protector trips with short run times.",
+       "causes": [
+        "Blocked condenser",
+        "Outdoor fan not running"
+       ],
+       "checks": [
+        "Clean coil; check fan"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 2 + green on",
+       "title": "High pressure cut-out trip",
+       "meaning": "High pressure switch open with demand.",
+       "causes": [
+        "Blocked condenser",
+        "Outdoor fan"
+       ],
+       "checks": [
+        "Clean coil; check fan"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 2 + green on + red on",
+       "title": "HPCO lockout (3 trips)",
+       "meaning": "High pressure switch tripped 3 times in one demand.",
+       "causes": [
+        "Blocked condenser",
+        "Outdoor fan"
+       ],
+       "checks": [
+        "Fix cause; cycle 24 VAC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 3",
+       "title": "Short cycling",
+       "meaning": "Last 4 run cycles under 3 minutes.",
+       "causes": [
+        "Intermittent demand",
+        "Faulty relay"
+       ],
+       "checks": [
+        "Check thermostat and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 4 + red on",
+       "title": "Locked rotor",
+       "meaning": "Compressor will not start.",
+       "causes": [
+        "Seized compressor",
+        "Failed run capacitor",
+        "Low voltage"
+       ],
+       "checks": [
+        "Check capacitor, voltage, compressor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 5",
+       "title": "Open circuit",
+       "meaning": "No compressor operation over 4 hours.",
+       "causes": [
+        "Power disconnected",
+        "Wiring"
+       ],
+       "checks": [
+        "Check power and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 6",
+       "title": "Open start circuit",
+       "meaning": "Start winding/capacitor problem (red on = lockout).",
+       "causes": [
+        "Open start winding",
+        "Failed capacitor"
+       ],
+       "checks": [
+        "Check compressor and capacitor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 7",
+       "title": "Open run circuit",
+       "meaning": "Run winding open (red on = lockout).",
+       "causes": [
+        "Open run winding",
+        "Wiring"
+       ],
+       "checks": [
+        "Check compressor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 8",
+       "title": "Low line voltage (green on = high line voltage)",
+       "meaning": "Line voltage out of range.",
+       "causes": [
+        "Supply problem"
+       ],
+       "checks": [
+        "Measure line voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 9",
+       "title": "Low pilot voltage",
+       "meaning": "24 V secondary too low.",
+       "causes": [
+        "Transformer overloaded",
+        "Low line"
+       ],
+       "checks": [
+        "Check transformer and fuse"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Service & Troubleshooting (RS6200007r27)",
+       "url": "https://daikincomfort.com/docs/default-source/chpf/sm-rs6200007r27.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://daikincomfort.com/docs/default-source/chpf/sm-rs6200007r27.pdf"
+     ],
+     "notes": "Red Y1 LED shows whether a Y1 call is present."
+    },
+    {
+     "id": "goodman-comfortbridge-ah",
+     "type": "air_handler",
+     "name": "ComfortBridge air handlers (B* control)",
+     "models": [
+      "AVPTC",
+      "MBVC"
+     ],
+     "codeDisplay": "7-segment display on air handler control; fault history in the FC menu",
+     "codes": [
+      {
+       "code": "C1",
+       "title": "Communication error with outdoor unit",
+       "meaning": "Air handler lost communication with outdoor unit.",
+       "causes": [
+        "Improper low-voltage wiring",
+        "Outdoor board lost power"
+       ],
+       "checks": [
+        "Correct wiring; find why outdoor lost power"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E5",
+       "title": "Open fuse",
+       "meaning": "Low-voltage fuse open.",
+       "causes": [
+        "Short in low-voltage wiring"
+       ],
+       "checks": [
+        "Correct short; replace with 3 A automotive fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EC",
+       "title": "Heater kit mismatch",
+       "meaning": "Heater too large, too small or not matched; electric heat will not run.",
+       "causes": [
+        "Wrong heater or DIP switch 9-11 setting"
+       ],
+       "checks": [
+        "Verify heater kit allowed and DIP switch selection"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "b0",
+       "title": "Blower motor not running",
+       "meaning": "Blower feedback under 50 RPM repeatedly.",
+       "causes": [
+        "Open/shorted motor",
+        "No 115 VAC to motor",
+        "Harness"
+       ],
+       "checks": [
+        "Ohm motor; check primary voltage and harness"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "b1",
+       "title": "Blower motor communication error",
+       "meaning": "No valid motor communication for 5 s.",
+       "causes": [
+        "Harness",
+        "Control voltage",
+        "Failed motor"
+       ],
+       "checks": [
+        "Check 3-15 VDC (typ. 9-15) on pins 1 & 4; test motor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "b2",
+       "title": "Blower in power/temp/speed limit",
+       "meaning": "Motor reports power, temperature or speed limiting.",
+       "causes": [
+        "Wrong motor HP",
+        "Wrong shared data",
+        "High static",
+        "High ambient"
+       ],
+       "checks": [
+        "Verify motor and shared data; check static"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "b3",
+       "title": "Reduced airflow - motor limiting",
+       "meaning": "Airflow less than expected because motor is limiting.",
+       "causes": [
+        "Blocked filter",
+        "Restrictive ducts",
+        "High ambient"
+       ],
+       "checks": [
+        "Clean filter; check ducts"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "b4",
+       "title": "Blower current trip / lost rotor",
+       "meaning": "Motor reports current trip or lost rotor control.",
+       "causes": [
+        "Sudden load change",
+        "Blocked inlet/outlet",
+        "Obstruction"
+       ],
+       "checks": [
+        "Check filters, grilles and blower housing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "b5",
+       "title": "Blower failed to start 10 times",
+       "meaning": "Motor locked; 10 start attempts failed.",
+       "causes": [
+        "Seized bearings",
+        "Failed motor"
+       ],
+       "checks": [
+        "Check shaft rotation; replace motor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "b6",
+       "title": "Blower over/under voltage or overtemp",
+       "meaning": "Motor shut down for voltage or power-module temperature.",
+       "causes": [
+        "Line voltage out of range",
+        "High ambient"
+       ],
+       "checks": [
+        "Check air handler supply voltage"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "b9",
+       "title": "Low indoor airflow (electric heat)",
+       "meaning": "Airflow too low during electric heat.",
+       "causes": [
+        "Blocked filter",
+        "Restrictive ducts"
+       ],
+       "checks": [
+        "Clean filters; check registers and ducts"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "d0",
+       "title": "No shared data",
+       "meaning": "No network/shared data on air handler.",
+       "causes": [
+        "Data not loaded"
+       ],
+       "checks": [
+        "Load shared data with BTSDL01"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "d1",
+       "title": "Invalid shared data",
+       "meaning": "Shared data not appropriate for this air handler.",
+       "causes": [
+        "Wrong data"
+       ],
+       "checks": [
+        "Load correct shared data"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "d4",
+       "title": "Loader data rejected",
+       "meaning": "BTSDL01 data rejected by control.",
+       "causes": [
+        "Wrong data"
+       ],
+       "checks": [
+        "Verify and reload"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Service & Troubleshooting (RS6200007r27)",
+       "url": "https://daikincomfort.com/docs/default-source/chpf/sm-rs6200007r27.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://daikincomfort.com/docs/default-source/chpf/sm-rs6200007r27.pdf"
+     ],
+     "notes": "Air handler troubleshooting matrix in the manual has some unreadable code characters; only codes confirmed in the dedicated error-code pages are listed. B0/B1 pages also apply to DV**REC/DV**PEC furnace blowers."
+    }
+   ]
+  },
+  {
+   "id": "daikin",
+   "name": "Daikin",
+   "family": [
+    "Goodman",
+    "Amana"
+   ],
+   "equipment": [
+    {
+     "id": "daikin-fit",
+     "type": "ac_hp",
+     "name": "Daikin Fit side-discharge inverter AC/HP",
+     "models": [
+      "DX6VS",
+      "DZ6VS",
+      "DZ6VSA"
+     ],
+     "codeDisplay": "Two-digit code on the thermostat; 'E'-prefixed code on the outdoor control board LED display",
+     "codes": [
+      {
+       "code": "E12 (tstat 12)",
+       "title": "Memory error",
+       "meaning": "General control memory error.",
+       "causes": [
+        "Electrical noise",
+        "Faulty board"
+       ],
+       "checks": [
+        "Replace control board if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E13 (tstat 13)",
+       "title": "Repeated high pressure faults (critical)",
+       "meaning": "Frequent high pressure faults.",
+       "causes": [
+        "Dirty outdoor coil",
+        "Service valve not fully open",
+        "Overcharge",
+        "Outdoor fan not running",
+        "EEV fault"
+       ],
+       "checks": [
+        "Clean coil; open valves fully; check charge, fan, EEVs"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "14 (tstat only)",
+       "title": "High pressure faults (minor)",
+       "meaning": "High pressure faults but operation continues.",
+       "causes": [
+        "Same as E13"
+       ],
+       "checks": [
+        "Check as E13"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E15 (tstat 15)",
+       "title": "Repeated low pressure faults (critical)",
+       "meaning": "Frequent low pressure faults.",
+       "causes": [
+        "Valve not fully open",
+        "Restriction",
+        "Low charge/leak",
+        "Pressure sensor",
+        "Indoor blower",
+        "EEV"
+       ],
+       "checks": [
+        "Check valves, charge, leak test, sensor, blower"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "16 (tstat only)",
+       "title": "Low pressure faults (minor)",
+       "meaning": "Low pressure faults but operation continues.",
+       "causes": [
+        "Same as E15"
+       ],
+       "checks": [
+        "Check as E15"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E17 (tstat 17)",
+       "title": "Repeated compressor faults",
+       "meaning": "Frequent compressor faults.",
+       "causes": [
+        "Valve not open",
+        "Compressor lead lost phase",
+        "Compressor motor failure"
+       ],
+       "checks": [
+        "Check compressor wiring and motor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E18 (tstat 18)",
+       "title": "Control board fault",
+       "meaning": "Control board may need replacement.",
+       "causes": [
+        "Fan motor wiring",
+        "Faulty board",
+        "Noise"
+       ],
+       "checks": [
+        "Check fan wiring; replace board if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E19 (tstat 19)",
+       "title": "Outdoor fan/board faults",
+       "meaning": "Frequent outdoor fan or board faults.",
+       "causes": [
+        "Fan obstruction",
+        "Fan wiring",
+        "Fan not running"
+       ],
+       "checks": [
+        "Clear debris; check fan motor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E20 (tstat 20)",
+       "title": "Outdoor EEV fault",
+       "meaning": "Outdoor EEV fault.",
+       "causes": [
+        "EEV coil disconnected or faulty"
+       ],
+       "checks": [
+        "Check EEV coil connection and coil"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E21 (tstat 21)",
+       "title": "Low discharge superheat",
+       "meaning": "Frequent low discharge superheat.",
+       "causes": [
+        "Thermistor",
+        "EEV",
+        "Overcharge",
+        "Pressure sensor"
+       ],
+       "checks": [
+        "Check thermistors, EEVs, charge"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E22 (tstat 22)",
+       "title": "High discharge temperature",
+       "meaning": "Frequent high discharge temperature faults.",
+       "causes": [
+        "Discharge thermistor loose/mispositioned",
+        "Low charge",
+        "Overcharge",
+        "Compressor"
+       ],
+       "checks": [
+        "Check thermistor and position; check charge"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E23 (tstat 23)",
+       "title": "Discharge sensor out of range",
+       "meaning": "Discharge temperature sensor out of range.",
+       "causes": [
+        "Bad thermistor/connection"
+       ],
+       "checks": [
+        "Check resistance and connection"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E24 (tstat 24)",
+       "title": "High pressure switch open",
+       "meaning": "High pressure switch is open.",
+       "causes": [
+        "HPS failed or tripped"
+       ],
+       "checks": [
+        "Check HPS resistance with power off"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E25 (tstat 25)",
+       "title": "Outdoor air sensor fault",
+       "meaning": "Outdoor air thermistor open or shorted.",
+       "causes": [
+        "Bad thermistor"
+       ],
+       "checks": [
+        "Test and replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E26 (tstat 26)",
+       "title": "Pressure sensor not reacting",
+       "meaning": "Pressure sensor not responding properly.",
+       "causes": [
+        "Sensor or connection"
+       ],
+       "checks": [
+        "Check sensor connection"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E27 (tstat 27)",
+       "title": "Defrost thermistor out of range",
+       "meaning": "Outdoor coil defrost thermistor out of range.",
+       "causes": [
+        "Thermistor/connection"
+       ],
+       "checks": [
+        "Check thermistor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E28 (tstat 28)",
+       "title": "Outdoor coil thermistor out of range",
+       "meaning": "Outdoor coil thermistor out of range.",
+       "causes": [
+        "Thermistor/connection"
+       ],
+       "checks": [
+        "Check thermistor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E29 (tstat 29)",
+       "title": "Liquid thermistor out of range",
+       "meaning": "Liquid temperature thermistor out of range.",
+       "causes": [
+        "Thermistor/connection"
+       ],
+       "checks": [
+        "Check thermistor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E30 (tstat 30)",
+       "title": "Control board fault",
+       "meaning": "Board may need replacement.",
+       "causes": [
+        "Wiring disconnected",
+        "Faulty board",
+        "Noise"
+       ],
+       "checks": [
+        "Check board wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E32 (tstat 32)",
+       "title": "Control board high temperature",
+       "meaning": "Repeated outdoor board high temperature.",
+       "causes": [
+        "High ambient",
+        "Valve not open",
+        "Cooling bracket/thermal grease (larger models)",
+        "Low refrigerant flow"
+       ],
+       "checks": [
+        "Check valves, charge, cooling bracket and grease"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "33 (tstat only)",
+       "title": "Board high temperature (minor)",
+       "meaning": "Board high temperature, operation continues.",
+       "causes": [
+        "As E32"
+       ],
+       "checks": [
+        "Check as E32"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E34 (tstat 34)",
+       "title": "High current - possible short",
+       "meaning": "Board detected high current (possible short).",
+       "causes": [
+        "Current spike",
+        "Valve not open",
+        "Compressor lead lost phase",
+        "Board/compressor fault"
+       ],
+       "checks": [
+        "Check supply, valves, compressor wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E35 (tstat 35)",
+       "title": "High current",
+       "meaning": "Board detected high current.",
+       "causes": [
+        "Short",
+        "Overcharge",
+        "Blocked coil",
+        "Compressor"
+       ],
+       "checks": [
+        "Check clearances, valves, charge"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E36 (tstat 36)",
+       "title": "Startup abnormal",
+       "meaning": "Abnormal condition during compressor start.",
+       "causes": [
+        "Lost phase",
+        "Inconsistent load",
+        "Board"
+       ],
+       "checks": [
+        "Check compressor wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E37 (tstat 37)",
+       "title": "Control board fault",
+       "meaning": "Board may need replacement.",
+       "causes": [
+        "Fan motor wiring",
+        "Board"
+       ],
+       "checks": [
+        "Check fan wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E38 (tstat 38)",
+       "title": "Compressor voltage issue",
+       "meaning": "Voltage related compressor issue.",
+       "causes": [
+        "High/low supply",
+        "Lost phase",
+        "Board"
+       ],
+       "checks": [
+        "Check supply voltage and compressor wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E39 (tstat 39)",
+       "title": "Control board fault",
+       "meaning": "Board may need replacement.",
+       "causes": [
+        "Thermistor connections",
+        "Board"
+       ],
+       "checks": [
+        "Check thermistor connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E40 (tstat 40)",
+       "title": "Compressor/board mismatch",
+       "meaning": "Control compressor data does not match compressor.",
+       "causes": [
+        "Wrong memory card",
+        "Wrong board"
+       ],
+       "checks": [
+        "Check memory card and board vs model"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E41 (tstat 41)",
+       "title": "Low refrigerant",
+       "meaning": "Low refrigerant condition detected.",
+       "causes": [
+        "Leak",
+        "Low charge",
+        "Thermistor"
+       ],
+       "checks": [
+        "Leak test; check charge"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E42 (tstat 42)",
+       "title": "Low supply voltage",
+       "meaning": "Supply voltage low.",
+       "causes": [
+        "Low line voltage"
+       ],
+       "checks": [
+        "Check breakers and supply"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E43 (tstat 43)",
+       "title": "High supply voltage",
+       "meaning": "Supply voltage high.",
+       "causes": [
+        "High line voltage"
+       ],
+       "checks": [
+        "Correct supply"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E44 (tstat 44)",
+       "title": "Outdoor temp out of range",
+       "meaning": "Outdoor temperature outside operating range; may still run.",
+       "causes": [
+        "Extreme ambient"
+       ],
+       "checks": [
+        "Retry within operating range"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E47 (tstat 47)",
+       "title": "Cannot run System Verification - heat on",
+       "meaning": "Verification test blocked because indoor heat is on.",
+       "causes": [
+        "Furnace/heater on"
+       ],
+       "checks": [
+        "Turn indoor heat off at thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E49 (tstat 49)",
+       "title": "Cannot enter Charging Mode - heat on",
+       "meaning": "Charging mode blocked because indoor heat is on.",
+       "causes": [
+        "Heater on"
+       ],
+       "checks": [
+        "Turn heat off at thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E50 (tstat 50)",
+       "title": "Board voltage issue",
+       "meaning": "Voltage problem on control board.",
+       "causes": [
+        "Supply voltage/frequency",
+        "Board",
+        "Noise"
+       ],
+       "checks": [
+        "Check supply"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E51 (tstat 51)",
+       "title": "Network communication issue",
+       "meaning": "Outdoor board detects communication problems.",
+       "causes": [
+        "Communication wiring"
+       ],
+       "checks": [
+        "Check wiring; follow network troubleshooting"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E56 (tstat 56)",
+       "title": "Suction sensor out of range",
+       "meaning": "Outdoor suction temperature sensor out of range.",
+       "causes": [
+        "Thermistor",
+        "Reversing valve"
+       ],
+       "checks": [
+        "Check thermistor and reversing valve"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E58 (tstat 58)",
+       "title": "Compressor overload protector open",
+       "meaning": "Compressor overload (OL) sensor opened.",
+       "causes": [
+        "OL sensor failed or misplaced",
+        "Jumper X33A wrong"
+       ],
+       "checks": [
+        "Check OL sensor and jumper X33A"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb0 (tstat b0)",
+       "title": "Indoor airflow near zero",
+       "meaning": "Estimated indoor airflow near 0 CFM.",
+       "causes": [
+        "Failed/unplugged blower motor",
+        "Excess static"
+       ],
+       "checks": [
+        "Check ID motor and ducts"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb9 (tstat b9)",
+       "title": "Indoor airflow low",
+       "meaning": "Airflow below requirement.",
+       "causes": [
+        "Blower motor",
+        "Excess static"
+       ],
+       "checks": [
+        "Check motor and static"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Ed0-Ed4 (tstat d0-d4)",
+       "title": "Shared data problem",
+       "meaning": "Missing/invalid shared data, airflow mismatch (d2), hardware mismatch (d3) or rejected memory card (d4).",
+       "causes": [
+        "Shared data",
+        "Unmatched system",
+        "Trim setting"
+       ],
+       "checks": [
+        "Verify system match and shared data"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "DX6VS/DZ6VS Installation & Service Reference",
+       "url": "https://daikinac.com/docs/default-source/daikin-fit---dx6vs/im-3p731493-1.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://daikinac.com/docs/default-source/daikin-fit---dx6vs/im-3p731493-1.pdf"
+     ],
+     "notes": "Codes shown with '-' for the board LED (14, 16, 33, 52-55, 57) are minor and appear only at the thermostat. Earlier Fit models (DX/DZ17VSS etc.) may differ - check their own manual."
+    }
+   ]
+  },
+  {
+   "id": "rheem",
+   "name": "Rheem",
+   "family": [
+    "Ruud"
+   ],
+   "equipment": [
+    {
+     "id": "rheem-defrost-control",
+     "type": "ac_hp",
+     "name": "Heat pump defrost control LEDs (RP14 / Ruud UP14 family)",
+     "models": [
+      "RP14",
+      "(-)P14"
+     ],
+     "codeDisplay": "Two LEDs (LED1, LED2) on the heat pump/defrost control: off, on or flashing",
+     "codes": [
+      {
+       "code": "LED1 off / LED2 off",
+       "title": "No power",
+       "meaning": "No 24 V to defrost control.",
+       "causes": [
+        "No 24 V"
+       ],
+       "checks": [
+        "Check transformer and fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Both flashing",
+       "title": "Normal",
+       "meaning": "Normal operation.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Alternate flashing",
+       "title": "Anti-short-cycle delay",
+       "meaning": "Compressor time delay is active.",
+       "causes": [],
+       "checks": [
+        "Wait; short TEST pins to bypass"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "LED1 on / LED2 off",
+       "title": "In defrost",
+       "meaning": "Unit is in defrost.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "LED1 on / LED2 on",
+       "title": "Coil sensor failure",
+       "meaning": "Coil sensor failed; control will not initiate defrost.",
+       "causes": [
+        "Bad or loose coil sensor"
+       ],
+       "checks": [
+        "About 30k ohms at 35°F; check mounting"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LED1 off / LED2 on",
+       "title": "Ambient sensor failure",
+       "meaning": "Ambient sensor failed; defrost every 34 min of run below 35°F coil.",
+       "causes": [
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check sensor resistance chart"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LED1 on / LED2 flash",
+       "title": "Low pressure control open",
+       "meaning": "Low pressure switch open (opens about 15 psig, closes about 40 psig).",
+       "causes": [
+        "Low charge",
+        "Low airflow",
+        "Restriction",
+        "Very low ambient"
+       ],
+       "checks": [
+        "Check charge and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LED1 off / LED2 flash",
+       "title": "Low pressure lockout",
+       "meaning": "LPS opened 3 times in a call; auto-exits if it occurred below 5°F once above 5°F.",
+       "causes": [
+        "Low charge",
+        "Restriction"
+       ],
+       "checks": [
+        "Fix cause; remove 24 V or short TEST pins to reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LED1 flash / LED2 on",
+       "title": "High pressure control open",
+       "meaning": "High pressure switch open (opens about 610 psig, closes about 420 psig).",
+       "causes": [
+        "Overcharge",
+        "Fan/coil airflow problem"
+       ],
+       "checks": [
+        "Check fan, coil and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LED1 flash / LED2 off",
+       "title": "High pressure lockout",
+       "meaning": "HPS opened 3 times in one call.",
+       "causes": [
+        "Overcharge",
+        "Airflow problem"
+       ],
+       "checks": [
+        "Fix cause; remove 24 V or short TEST pins to reset"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Rheem RP14 heat pump specification sheet",
+       "url": "https://files.myrheem.com/webpartners/ProductDocuments/723FE3DB-04AA-4E3F-998C-E2DF25D0259E.pdf",
+       "kind": "literature"
+      }
+     ],
+     "sources": [
+      "https://resource.gemaire.com/is/content/Watscocom/Gemaire/rheem_rp1418gj1na_article_65567183659552_en_ii.pdf (distributor copy of Rheem RP14 installation instructions, sect. 7 & 9.1)"
+     ],
+     "notes": "LED table was rebuilt from an encoded PDF table (two overlaid copies agreed). A flashing red light means a call is present and the unit may start suddenly. Reset lockouts by removing 24 V or shorting the TEST pins."
+    }
+   ]
+  },
+  {
+   "id": "copeland",
+   "name": "Copeland (Emerson)",
+   "family": [],
+   "equipment": [
+    {
+     "id": "copeland-comfort-alert",
+     "type": "ac_hp",
+     "name": "Comfort Alert diagnostics module (used on many brands' condensers)",
+     "models": [
+      "543-0010-01",
+      "943-0010-01",
+      "Comfort Alert module"
+     ],
+     "codeDisplay": "Green POWER LED, red TRIP LED, yellow ALERT LED flash count (1-9)",
+     "codes": [
+      {
+       "code": "Red TRIP solid",
+       "title": "Demand but compressor not running",
+       "meaning": "Y demand present but compressor not running.",
+       "causes": [
+        "Compressor protector open",
+        "Disconnect/breaker open",
+        "Broken wire",
+        "High pressure switch open",
+        "Contactor stuck open"
+       ],
+       "checks": [
+        "Check head pressure, supply voltage and contactor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 1",
+       "title": "Long run time",
+       "meaning": "Compressor running very long cycles (often low charge).",
+       "causes": [
+        "Low charge",
+        "Blower not running",
+        "Frozen coil",
+        "Metering device",
+        "Dirty condenser",
+        "Liquid line restriction",
+        "Thermostat"
+       ],
+       "checks": [
+        "Check charge and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 2",
+       "title": "System pressure trip",
+       "meaning": "Discharge pressure out of limits or compressor overloaded.",
+       "causes": [
+        "High head pressure / overcharge / non-condensables",
+        "Condenser fan not running",
+        "Poor condenser airflow",
+        "Return duct leak"
+       ],
+       "checks": [
+        "Check fan and coil; check charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 3",
+       "title": "Short cycling",
+       "meaning": "Compressor runs only briefly.",
+       "causes": [
+        "Intermittent thermostat demand",
+        "Defective time delay or control board"
+       ],
+       "checks": [
+        "Check thermostat and demand wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 4",
+       "title": "Locked rotor",
+       "meaning": "Compressor cannot start.",
+       "causes": [
+        "Failed run capacitor",
+        "Low line voltage",
+        "Liquid in compressor",
+        "Seized bearings"
+       ],
+       "checks": [
+        "Check capacitor, voltage and compressor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 5",
+       "title": "Open circuit",
+       "meaning": "No compressor power.",
+       "causes": [
+        "Disconnect/breaker/fuse open",
+        "Contactor failed open",
+        "High pressure switch open",
+        "Open wiring",
+        "Long protector reset",
+        "Damaged windings"
+       ],
+       "checks": [
+        "Check power path and windings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 6",
+       "title": "Open start circuit",
+       "meaning": "Current only in run circuit.",
+       "causes": [
+        "Failed run capacitor",
+        "Open S wiring",
+        "Damaged start winding"
+       ],
+       "checks": [
+        "Check capacitor and S lead"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 7",
+       "title": "Open run circuit",
+       "meaning": "Current only in start circuit.",
+       "causes": [
+        "Open R wiring",
+        "Damaged run winding"
+       ],
+       "checks": [
+        "Check R lead and windings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 8",
+       "title": "Welded contactor",
+       "meaning": "Compressor always runs.",
+       "causes": [
+        "Contactor failed closed",
+        "Demand not wired to module"
+       ],
+       "checks": [
+        "Check contactor and Y wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Yellow 9",
+       "title": "Low voltage",
+       "meaning": "Control circuit under 17 VAC.",
+       "causes": [
+        "Overloaded transformer",
+        "Low line voltage"
+       ],
+       "checks": [
+        "Measure 24 V"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Comfort Alert Troubleshooting Guide (Copeland)",
+       "url": "https://d1-live.copeland.com/documents/comfort-alert-troubleshooting-guide-en-2884896.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://d1-live.copeland.com/documents/comfort-alert-troubleshooting-guide-en-2884896.pdf"
+     ],
+     "notes": "TRIP and ALERT flashing together = control voltage too low. Code 8 is disabled on 543-0010-01 and 943-0010-01."
+    },
+    {
+     "id": "copeland-coresense-residential",
+     "type": "ac_hp",
+     "name": "CoreSense diagnostics for fixed-speed residential scroll compressors",
+     "models": [
+      "ZP*K5",
+      "ZR*K5"
+     ],
+     "codeDisplay": "Yellow RUN/ALERT LED (solid = running) and red TRIP/LOCK LED flash codes",
+     "codes": [
+      {
+       "code": "Yellow 1",
+       "title": "Long run time",
+       "meaning": "Alert only.",
+       "causes": [
+        "Low charge",
+        "Blower not running",
+        "Frozen coil",
+        "Metering device",
+        "Liquid line restriction",
+        "Thermostat"
+       ],
+       "checks": [
+        "Check charge and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 2 / Red 2",
+       "title": "Pressure trip",
+       "meaning": "Compressor pressure trip; locks out after 4 in a row (red 2).",
+       "causes": [
+        "Condenser fan not running",
+        "High head pressure",
+        "Poor condenser airflow"
+       ],
+       "checks": [
+        "Check fan and coil"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 3 / Red 3",
+       "title": "Pressure switch cycling",
+       "meaning": "Short cycling; locks out after 4 consecutive or 10 total (red 3).",
+       "causes": [
+        "Intermittent demand",
+        "Bad relay/board",
+        "Pressure switch cycling"
+       ],
+       "checks": [
+        "Check demand wiring and switches"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 4 / Red 4",
+       "title": "Locked rotor",
+       "meaning": "Locks out after 10 consecutive events (red 4).",
+       "causes": [
+        "Failed run capacitor",
+        "Low voltage",
+        "Liquid refrigerant",
+        "Seized bearings"
+       ],
+       "checks": [
+        "Check capacitor, voltage, compressor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 5 / Red 5",
+       "title": "Moderate run trip",
+       "meaning": "Protector trips after moderate run; locks out after 4 consecutive or 10 total (red 5).",
+       "causes": [
+        "Blower not running",
+        "Metering device",
+        "Poor condenser airflow",
+        "Low charge"
+       ],
+       "checks": [
+        "Check airflow and charge"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 9",
+       "title": "Over-current on PROT",
+       "meaning": "Module mis-wired or contactor coil shorted to ground.",
+       "causes": [
+        "Miswire",
+        "Shorted contactor coil"
+       ],
+       "checks": [
+        "Check module wiring and contactor coil"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red solid",
+       "title": "Demand but compressor not running",
+       "meaning": "Demand present but compressor not running.",
+       "causes": [
+        "Protector open",
+        "Power open",
+        "High pressure switch open",
+        "Contactor failed open"
+       ],
+       "checks": [
+        "Check power path and pressures"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://www.emerson.com/documents/commercial-residential/coresense-diagnostics-for-copeland-scroll-air-conditioning-compressors-en-us-160844.pdf"
+     ],
+     "notes": "Not for variable-speed or UltraTech compressors."
+    }
+   ]
+  }
+ ]
+}

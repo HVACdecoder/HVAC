@@ -1,0 +1,184 @@
+"""Merge helper outputs in data/ into app/data.json, with validation."""
+import json, glob, os, re, sys, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BAD_HOSTS = re.compile(r"drive\.google|docs\.google|manualslib|scribd|manualzz|pdfcoffee|yumpu|dokumen|issuu", re.I)
+TYPES = {"furnace", "ac_hp", "air_handler", "ductless", "water_heater", "tankless"}
+SEV = {"info", "warning", "lockout", "safety"}
+
+brands, trees, problems = {}, [], []
+for path in sorted(glob.glob(os.path.join(ROOT, "data", "*.json"))):
+    name = os.path.basename(path)
+    try:
+        d = json.load(open(path))
+    except Exception as e:
+        problems.append(f"{name}: not valid JSON ({e})"); continue
+    for t in d.get("trees", []):
+        nodes = t.get("nodes", {})
+        if t.get("start") not in nodes:
+            problems.append(f"{name}: tree {t.get('id')} start missing")
+        for nid, n in nodes.items():
+            for k in ("yes", "no", "next"):
+                if k in n and n[k] not in nodes:
+                    problems.append(f"{name}: tree {t['id']} node {nid}.{k} -> {n[k]} missing")
+        trees.append(t)
+    for b in d.get("brands", []):
+        bid = b["id"].strip().lower()
+        tgt = brands.setdefault(bid, {"id": bid, "name": b["name"], "family": [], "equipment": []})
+        for f in b.get("family", []) or []:
+            if f not in tgt["family"] and f != tgt["name"]:
+                tgt["family"].append(f)
+        ids = {e["id"] for e in tgt["equipment"]}
+        for e in b.get("equipment", []):
+            if e.get("type") not in TYPES:
+                problems.append(f"{name}: {e.get('id')} bad type {e.get('type')}"); continue
+            e["manuals"] = [m for m in e.get("manuals", []) if m.get("url", "").startswith("http") and not BAD_HOSTS.search(m["url"])]
+            seen, codes = set(), []
+            for c in e.get("codes", []):
+                c["code"] = str(c.get("code", "")).strip()
+                if not c["code"] or not c.get("title") or c["code"] in seen:
+                    continue
+                if c.get("severity") not in SEV:
+                    c.pop("severity", None)
+                seen.add(c["code"]); codes.append(c)
+            e["codes"] = codes
+            e.pop("sources", None)  # sources stay in data/ for auditing; not shipped
+            eid = e["id"]
+            while eid in ids:
+                eid += "-2"
+            e["id"] = eid; ids.add(eid)
+            if codes or e["manuals"]:
+                tgt["equipment"].append(e)
+
+for t in trees:
+    for nid, n in t.get("nodes", {}).items():
+        if "goto" in n and not any(x.get("id") == n["goto"] for x in trees):
+            problems.append(f"tree {t['id']} node {nid} goto {n['goto']} missing")
+# ---- curated fixes from reviews ----
+DROP = {"trane-furnace-s9v2-vs", "goodman-furnace-3digit-single-two-stage"}  # superseded by complete x2- entries
+for b in brands.values():
+    b["equipment"] = [e for e in b["equipment"] if e["id"] not in DROP]
+    for e in b["equipment"]:
+        if e["id"] == "goodman-furnace-comfortnet-pcbkf" and "GMVC96" not in e.get("models", []):
+            e.setdefault("models", []).append("GMVC96 (before BA revision)")
+        if e["id"] == "goodman-furnace-3digit-comfortbridge":
+            e["models"] = [m for m in e.get("models", []) if not m.upper().startswith(("DR96TN", "DD96TN"))]
+SHIP_TREES = False  # Troubleshoot tab removed at the user's request (trees kept in data/ for later)
+out = {"built": datetime.date.today().strftime("%B %-d, %Y"),
+       "brands": [b for b in brands.values() if b["equipment"]],
+       "trees": trees if SHIP_TREES else []}
+json.dump(out, open(os.path.join(ROOT, "app", "data.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+nc = sum(len(e["codes"]) for b in out["brands"] for e in b["equipment"])
+nm = sum(len(e["manuals"]) for b in out["brands"] for e in b["equipment"])
+print(f"brands={len(out['brands'])} equipment={sum(len(b['equipment']) for b in out['brands'])} codes={nc} manual_links={nm} trees={len(trees)}")
+for p in problems:
+    print("PROBLEM:", p)
+
+# ---- decoders ----
+dec = {}
+for path in sorted(glob.glob(os.path.join(ROOT, "data", "decode_*.json"))):
+    try:
+        d = json.load(open(path))
+    except Exception as e:
+        print("PROBLEM:", os.path.basename(path), "invalid JSON", e); continue
+    for b in d.get("brands", []):
+        t = dec.setdefault(b["id"], {"id": b["id"], "name": b["name"], "aliases": [], "serial": [], "model": []})
+        for a in b.get("aliases", []) or []:
+            if a not in t["aliases"] and a != t["name"]: t["aliases"].append(a)
+        if b.get("link") and not t.get("link"): t["link"] = b["link"]
+        cat = "water" if re.search(r"tank_wh|tankless", path) else "hvac"
+        if b.get("notes") and not t.get("notes"): t["notes"] = b["notes"]
+        for k in ("serial", "model"):
+            for r in b.get(k, []):
+                r = {x: v for x, v in r.items() if x not in ("tests", "source")}
+                r["cat"] = cat
+                if r.get("id") == "daikin-unitary-yymm": continue  # same Goodman-built format as goodman-yymm
+                t[k].append(r)
+json.dump({"brands": list(dec.values())}, open(os.path.join(ROOT, "app", "decoders.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+print(f"decoder brands={len(dec)} serial_rules={sum(len(b['serial']) for b in dec.values())} model_rules={sum(len(b['model']) for b in dec.values())}")
+
+# ---- manual library ----
+GOOD = re.compile(r"(shareddocs\.com|hvacpartners\.com|carrier\.com|bryant\.com|payne\.com|icpusa|heil|tempstar|comfortmaker|johnsoncontrols\.com|york\.com|coleman|luxaire|trane|americanstandardair\.com|lennox|alliedair|armstrongair|ducane|airease|daikin|goodmanmfg\.com|amana|rheem|ruud|nortek|bosch|mylinkdrive|mitsubishi|fujitsu|lghvac|lg\.com|samsung|gree|midea|mrcool|panasonic|toshiba|hotwater\.com|statewaterheaters|americanwaterheater|lochinvar|bradfordwhite|rinnai|navien|noritz|takagi|emerson|copeland|resideo|honeywell|aosmith|whiterodgers|scene7\.com|cdn\.globalimageserver\.com|nordyne\.com|reliancewaterheaters\.com|files\.hvacnavigator\.com|yorknow\.com|servicesgateway\.carrier\.com|fgai\d*\.ocecdn\.oraclecloud\.com|ocedev-fgai\d*\.ocecdn\.oraclecloud\.com)", re.I)
+KINDS = {"install","service","service_facts","product_data","owner","wiring","parts"}
+clean = lambda x: re.sub(r"[\s\-/.]+", "", str(x).upper())
+lib, seen, rejected = [], set(), 0
+for path in sorted(glob.glob(os.path.join(ROOT, "data", "manuals_*.json"))):
+    try:
+        d = json.load(open(path))
+    except Exception as e:
+        print("PROBLEM:", os.path.basename(path), "invalid JSON", e); continue
+    for m in d.get("manuals", []):
+        u = m.get("url", "")
+        if not u.startswith("http") or BAD_HOSTS.search(u) or not GOOD.search(u.split("/")[2] if "//" in u else u):
+            rejected += 1; continue
+        if u in seen: continue
+        seen.add(u)
+        lib.append({"b": m.get("brand",""), "bn": m.get("brandName",""), "s": m.get("series",""), "p": sorted({clean(x) for x in m.get("prefixes", []) if len(clean(x)) >= 3 and not (m.get("brand") == "bosch" and clean(x) in {"SCS","BIDA","BICA","BIKA","BMB"})}),
+                    "t": m.get("type",""), "k": m.get("kind") if m.get("kind") in KINDS else "product_data", "ti": m.get("title",""), "d": m.get("doc",""), "u": u})
+# literature already attached to code entries
+for b in out["brands"]:
+    for e in b["equipment"]:
+        for m in e.get("manuals", []):
+            if m["url"] in seen: continue
+            seen.add(m["url"])
+            k = {"service":"service","install":"install","owner":"owner"}.get(m.get("kind"), "product_data")
+            lib.append({"b": b["id"], "bn": b["name"], "s": e["name"], "p": sorted({clean(x) for x in e.get("models", []) if len(clean(x)) >= 3}), "t": e["type"], "k": k, "ti": m["title"], "d": "", "u": m["url"]})
+# Apply link QC results (wrong/dead documents removed, bad titles fixed)
+_qc = os.path.join(ROOT, "data", "manuals_qc.json")
+if os.path.exists(_qc):
+    try:
+        qc = json.load(open(_qc)); rm = set(qc.get("remove", [])); rt = qc.get("retitle", {}); sug = qc.get("suggest_series", {}) or {}
+        for m in lib:  # real manuals filed under the wrong series: re-key them instead of dropping
+            if m["u"] in sug:
+                v = sug[m["u"]]; v = v if isinstance(v, list) else re.split(r"[,/;]\s*|\s+and\s+", str(v))
+                ps = sorted({clean(x) for x in v if len(clean(x)) >= 3})
+                if ps: m["p"] = ps; m["s"] = ", ".join(str(x).strip() for x in v if str(x).strip())[:60]; rm.discard(m["u"])
+        lib = [m for m in lib if m["u"] not in rm]
+        for m in lib:
+            if m["u"] in rt: m["ti"] = rt[m["u"]]
+    except Exception as e:
+        print("PROBLEM: manuals_qc.json", e)
+# Documents that are really parts lists get the Parts label, whatever kind the collector gave them
+PARTS_TITLE = re.compile(r"parts? (list|catalog|manual|breakdown)|replacement parts|repair parts|service parts|spare parts|exploded (view|parts)|illustrated parts|/parts_list/|-service-parts", re.I)
+NOT_PARTS = re.compile(r"service manual &|service manual and|technical support|installation", re.I)
+for m in lib:
+    if m["k"] != "parts" and (PARTS_TITLE.search(m["ti"]) or PARTS_TITLE.search(m["u"])) and not NOT_PARTS.search(m["ti"]):
+        m["k"] = "parts"
+# Shared split-system service manuals cover these Goodman/Amana condensers too
+for m in lib:
+    if m["d"].upper().startswith("RS6200006") or "RS6200006" in m["u"].upper():
+        m["p"] = sorted(set(m["p"]) | {"GSX13", "GSX14", "GSX16", "GSZ13", "GSZ14", "GSZ16", "ASX13", "ASX14", "ASX16", "ASZ13", "ASZ14", "ASZ16"})
+json.dump({"manuals": lib}, open(os.path.join(ROOT, "app", "manuals.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+from collections import Counter
+print(f"manuals={len(lib)} rejected={rejected} by kind={dict(Counter(x['k'] for x in lib))}")
+
+# ---- Test / diagnostic modes + model -> code-set matching (app/testmodes.json) ----
+import glob as _g
+eq_ids = {e["id"] for b in out["brands"] for e in b["equipment"]}
+def _clean(p): return re.sub(r"[^A-Z0-9]", "", str(p).upper())
+def _src(s):
+    # keep only manufacturer-hosted links (same allowlist as manuals); otherwise keep the text without a link
+    m = re.search(r"https?://\S+", s or "")
+    host = re.sub(r"^https?://([^/]+).*", r"\1", m.group(0)).lower() if m else ""
+    if m and (not GOOD.search(m.group(0).rstrip(").,")) or "completeheating" in host):
+        return re.sub(r"https?://\S+", "", s).strip(" ()-") or "Manufacturer manual (dealer-hosted copy)"
+    return s
+tm = {"match": [], "modes": [], "none": []}
+for f in sorted(_g.glob(os.path.join(ROOT, "data", "testmodes_*.json"))):
+    d = json.load(open(f))
+    for m in d.get("match", []):
+        if m["equipmentId"] in eq_ids:
+            pre = sorted({_clean(p) for p in m["prefixes"] if len(_clean(p)) >= 3})
+            if pre: tm["match"].append({"e": m["equipmentId"], "p": pre})
+    for key in ("modes", "none"):
+        for m in d.get(key, []):
+            ids = [i for i in m.get("equipmentIds", []) if i in eq_ids]
+            pre = sorted({_clean(p) for p in m.get("prefixes", []) if len(_clean(p)) >= 3})
+            if not ids and not pre: continue
+            r = dict(m); r["equipmentIds"] = ids; r["prefixes"] = pre; r["source"] = _src(m.get("source", ""))
+            tm[key].append(r)
+# corrections from reviewers
+for m in tm["match"]:
+    if "915SB" in m["p"] and m["e"] == "carrier-furnace-major-minor": m["p"].remove("915SB")
+json.dump(tm, open(os.path.join(ROOT, "app", "testmodes.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+print("testmodes: match", len(tm["match"]), "modes", len(tm["modes"]), "none", len(tm["none"]))

@@ -1,0 +1,2482 @@
+{
+ "brands": [
+  {
+   "id": "trane",
+   "name": "Trane / American Standard",
+   "aliases": [
+    "Trane",
+    "American Standard",
+    "Ameristar",
+    "RunTru",
+    "Trane Technologies",
+    "American Standard Heating & Air Conditioning"
+   ],
+   "link": "https://www.building-center.org/trane-hvac-age/",
+   "serial": [
+    {
+     "id": "trane-yyww-2010",
+     "label": "Trane / American Standard, 2010 to now (YYWW + 6)",
+     "re": "^(?<year>\\d{2})(?<week>\\d{2})[0-9A-Z]{5}(?<plant>[A-Z])$",
+     "from": 2010,
+     "to": 2027,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "week": {},
+      "plant": {
+       "label": "Plant",
+       "map": {
+        "A": "Monterrey, Mexico",
+        "D": "Springhill, LA",
+        "F": "Tyler, TX",
+        "G": "Trenton, NJ",
+        "H": "Fort Smith, AR",
+        "L": "Lynn Haven, FL",
+        "V": "Vidalia, GA",
+        "X": "Sourced (outside supplier)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Parts Town Trane serial guide; trustedhome.org Trane decoder; cross-checked with building-center.org Trane page; Trane residential product catalog 22-8301-37 (serial layout: 1-2 year, 3-4 fiscal week, 5 day, 6-8 time, 9 line, 10 plant)",
+     "notes": "10 characters. Digits 1-2 are the year, 3-4 the week. Most plates also print the manufacture date; trust that if they differ. Character 10 is the plant; letters not in the catalog's list are left undecoded.",
+     "tests": [
+      {
+       "in": "1204123ABF",
+       "years": [
+        2012
+       ],
+       "week": 4
+      },
+      {
+       "in": "18221ABCDE",
+       "years": [
+        2018
+       ],
+       "week": 22
+      },
+      {
+       "in": "24061381FA",
+       "years": [
+        2024
+       ],
+       "week": 6,
+       "fields": {
+        "Plant": "Monterrey, Mexico"
+       }
+      },
+      {
+       "in": "10161KEDAF",
+       "years": [
+        2010
+       ],
+       "week": 16,
+       "fields": {
+        "Plant": "Tyler, TX"
+       }
+      }
+     ]
+    },
+    {
+     "id": "trane-yww-2002",
+     "label": "Trane / American Standard, 2002-2009 (YWW + 6)",
+     "re": "^(?<year>\\d)(?<week>\\d{2})[0-9A-Z]{5}[A-Z]$",
+     "from": 2002,
+     "to": 2009,
+     "decode": {
+      "year": {
+       "kind": "y"
+      },
+      "week": {}
+     },
+     "confidence": "medium",
+     "source": "Parts Town Trane serial guide; trustedhome.org Trane decoder; inspectapedia Furnace_Age.pdf; cross-checked with building-center.org",
+     "notes": "9 characters. Digit 1 is the last digit of the year, digits 2-3 the week.",
+     "tests": [
+      {
+       "in": "752ABC12F",
+       "years": [
+        2007
+       ],
+       "week": 52
+      },
+      {
+       "in": "5321234XF",
+       "years": [
+        2005
+       ],
+       "week": 32
+      }
+     ]
+    },
+    {
+     "id": "trane-letter-1983",
+     "label": "Trane / American Standard, 1983-2001 (year letter + week)",
+     "re": "^(?<year>[BCDEFGHJKLMNPRSWXYZ])(?<week>\\d{2})[0-9A-Z]{6}$",
+     "from": 1983,
+     "to": 2001,
+     "decode": {
+      "year": {
+       "map": {
+        "W": 1983,
+        "X": 1984,
+        "Y": 1985,
+        "S": 1986,
+        "B": 1987,
+        "C": 1988,
+        "D": 1989,
+        "E": 1990,
+        "F": 1991,
+        "G": 1992,
+        "H": 1993,
+        "J": 1994,
+        "K": 1995,
+        "L": 1996,
+        "M": 1997,
+        "N": 1998,
+        "P": 1999,
+        "R": 2000,
+        "Z": 2001
+       }
+      },
+      "week": {}
+     },
+     "confidence": "medium",
+     "source": "Parts Town Trane serial guide (letter table); howtolookatahouse.com Trane age article (same table); cross-checked with building-center.org and inspectapedia",
+     "notes": "9 characters: year letter, 2-digit week, 6 more. Letters are not alphabetical. One reference says L was not used; two others list L = 1996.",
+     "tests": [
+      {
+       "in": "K30123456",
+       "years": [
+        1995
+       ],
+       "week": 30
+      },
+      {
+       "in": "J1512AB34",
+       "years": [
+        1994
+       ],
+       "week": 15
+      },
+      {
+       "in": "Z0312345A",
+       "years": [
+        2001
+       ],
+       "week": 3
+      }
+     ]
+    },
+    {
+     "id": "trane-factory-yy-1970",
+     "label": "Trane / American Standard, factory letter + 2-digit year (1970s-1990s)",
+     "re": "^(?<plant>[AC])(?<year>\\d{2})[A-Z]\\d{5}$",
+     "from": 1970,
+     "to": 2026,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "plant": {
+       "label": "Factory code"
+      }
+     },
+     "confidence": "low",
+     "source": "building-center.org Trane page (style with factory letter then 2-digit year); trustedhome.org Trane decoder",
+     "notes": "Year only. The 4th character is a month code but the two sources disagree on its chart, so it is not decoded. Rare; confirm with the date on the plate.",
+     "tests": [
+      {
+       "in": "A87C12345",
+       "years": [
+        1987
+       ]
+      }
+     ]
+    },
+    {
+     "id": "trane-ym-1970s",
+     "label": "Trane, 1970s (year digit + month letter)",
+     "re": "^(?<year>\\d)(?<month>[A-L])\\d{4,5}$",
+     "from": 1970,
+     "to": 1979,
+     "decode": {
+      "year": {
+       "kind": "y"
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "I": 9,
+        "J": 10,
+        "K": 11,
+        "L": 12
+       }
+      }
+     },
+     "confidence": "low",
+     "source": "Energy Trust CPF_Age_Information.pdf (1C-xxxx = March 1971); Parts Town Trane serial guide (A = Jan through L = Dec)",
+     "notes": "Often printed with a dash (e.g. 3A-1234). Only the last digit of the year is given; assumed 1970s.",
+     "tests": [
+      {
+       "in": "1C-1234",
+       "years": [
+        1971
+       ],
+       "month": 3
+      },
+      {
+       "in": "3B1234",
+       "years": [
+        1973
+       ],
+       "month": 2
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "trane-outdoor-split",
+     "label": "Trane / American Standard split AC or heat pump (4TTR, 4TWR, 2TTB, 4A7A, 4A6H, 5TTV...)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^(?<ref>[245])(?<brand>[TA])(?<type>[TWC67])(?<family>[A-Z])(?<seer>\\d)(?<conn>[05X])(?<cap>\\d{2})(?<design>[A-Z])(?<volt>[1345AD])",
+     "decode": {
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "2": "R-22",
+        "4": "R-410A",
+        "5": "R-454B"
+       }
+      },
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "T": "Trane",
+        "A": "American Standard"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "T": "Split air conditioner",
+        "7": "Split air conditioner",
+        "W": "Split heat pump",
+        "6": "Split heat pump",
+        "C": "Cold-climate heat pump"
+       }
+      },
+      "family": {
+       "label": "Product family",
+       "map": {
+        "Z": "Leadership, two-stage",
+        "X": "Leadership",
+        "R": "Replacement / retail",
+        "B": "Basic",
+        "M": "Basic",
+        "A": "Light commercial",
+        "V": "Variable speed",
+        "*": "Family code (see product data)"
+       }
+      },
+      "seer": {
+       "label": "Nominal SEER / SEER2",
+       "map": {
+        "0": "20",
+        "1": "11",
+        "2": "12",
+        "3": "13",
+        "4": "14",
+        "5": "15",
+        "6": "16",
+        "7": "17",
+        "8": "18",
+        "9": "19"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "12": "1 ton (12,000 BTU/h nominal)",
+        "18": "1.5 ton (18,000 BTU/h nominal)",
+        "19": "1.5 ton (18,000 BTU/h nominal)",
+        "24": "2 ton (24,000 BTU/h nominal)",
+        "25": "2 ton (24,000 BTU/h nominal)",
+        "30": "2.5 ton (30,000 BTU/h nominal)",
+        "31": "2.5 ton (30,000 BTU/h nominal)",
+        "36": "3 ton (36,000 BTU/h nominal)",
+        "37": "3 ton (36,000 BTU/h nominal)",
+        "42": "3.5 ton (42,000 BTU/h nominal)",
+        "43": "3.5 ton (42,000 BTU/h nominal)",
+        "48": "4 ton (48,000 BTU/h nominal)",
+        "49": "4 ton (48,000 BTU/h nominal)",
+        "60": "5 ton (60,000 BTU/h nominal)",
+        "61": "5 ton (60,000 BTU/h nominal)",
+        "72": "6 ton (72,000 BTU/h nominal)"
+       }
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz",
+        "3": "200/230 V 3-phase 60 Hz",
+        "4": "460 V 3-phase 60 Hz",
+        "5": "400 V 3-phase 60 Hz",
+        "A": "220-240 V 1-phase 50 Hz",
+        "D": "380-415 V 3-phase 50 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Trane XR16 4TTR6 product data (model nomenclature); Trane ODR-PSD020B-EN (5TTV8, R-454B); American Standard 4A7A5 and 4A6H7 product data",
+     "notes": "Digit 6 is the line connection type (0 = brazed); digits 7-8 are the capacity.",
+     "tests": [
+      {
+       "in": "4TTR6036B1000AA",
+       "fields": {
+        "Refrigerant": "R-410A",
+        "Unit type": "Split air conditioner",
+        "Nominal SEER / SEER2": "16",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)",
+        "Power supply": "208/230 V 1-phase 60 Hz"
+       }
+      },
+      {
+       "in": "5TTV8X36A1000A",
+       "fields": {
+        "Refrigerant": "R-454B",
+        "Product family": "Variable speed",
+        "Nominal SEER / SEER2": "18",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)"
+       }
+      },
+      {
+       "in": "4A7A5036N1000A",
+       "fields": {
+        "Brand": "American Standard",
+        "Unit type": "Split air conditioner",
+        "Product family": "Light commercial",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)"
+       }
+      },
+      {
+       "in": "4A6H7024B1000AA",
+       "fields": {
+        "Unit type": "Split heat pump",
+        "Cooling capacity": "2 ton (24,000 BTU/h nominal)"
+       }
+      },
+      {
+       "in": "2TTB3036A1000AA",
+       "fields": {
+        "Refrigerant": "R-22",
+        "Product family": "Basic",
+        "Nominal SEER / SEER2": "13"
+       }
+      }
+     ]
+    },
+    {
+     "id": "trane-furnace-classic",
+     "label": "Trane / American Standard gas furnace, classic nomenclature (TUD, TUE, TDD, TUH, TDH, TUX...)",
+     "type": "Gas furnace",
+     "re": "^(?<brand>[TA])(?<cfg>[UD])(?<htype>[EDCXH])(?<stages>[12M])(?<width>[ABCD])(?<input>\\d{3})[A-Z](?<volt>[9ACFD])(?<air>[VH][2-6]|\\d{2})(?<inducer>[12V])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "T": "Trane",
+        "A": "American Standard"
+       }
+      },
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "U": "Upflow / horizontal",
+        "D": "Downflow / horizontal"
+       }
+      },
+      "htype": {
+       "label": "Heat exchanger",
+       "map": {
+        "E": "80% induced draft, standard",
+        "D": "80% induced draft, premium",
+        "C": "90% condensing, standard",
+        "X": "90% condensing, premium",
+        "H": "95%+ condensing, premium"
+       }
+      },
+      "stages": {
+       "label": "Heating stages",
+       "map": {
+        "1": "Single stage",
+        "2": "Two stage",
+        "M": "Modulating"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14.5 in",
+        "B": "17.5 in",
+        "C": "21 in",
+        "D": "24.5 in"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "volt": {
+       "label": "Electrical / control",
+       "map": {
+        "9": "115 V 60 Hz, natural gas",
+        "A": "115 V 50 Hz, natural gas",
+        "C": "115 V, communicating control",
+        "F": "115 V, integrated electronic filter",
+        "D": "115 V, communicating control + electronic filter"
+       }
+      },
+      "air": {
+       "label": "Cooling airflow",
+       "map": {
+        "24": "2 ton (PSC)",
+        "36": "3 ton (PSC)",
+        "42": "3.5 ton (PSC)",
+        "45": "4 ton (PSC)",
+        "48": "4 ton (PSC)",
+        "54": "5 ton (PSC)",
+        "60": "5 ton (PSC)",
+        "72": "6 ton (PSC)",
+        "V3": "3 ton, variable speed",
+        "V4": "4 ton, variable speed",
+        "V5": "5 ton, variable speed",
+        "*": "Airflow code (see product data)"
+       }
+      },
+      "inducer": {
+       "label": "Draft inducer",
+       "map": {
+        "1": "Single speed",
+        "2": "Two speed",
+        "V": "Variable speed"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Trane XR16 product data model nomenclature (furnace key); Trane residential product catalog 22-8301-37 TOC-7 (TUD1B080A9H31AA key)",
+     "notes": "XR80 / XV80 / XC95 marketing names use this nomenclature. American Standard units used A in place of T (AUD, ADD, AUH...).",
+     "tests": [
+      {
+       "in": "TUD1B080A9H31AA",
+       "fields": {
+        "Brand": "Trane",
+        "Configuration": "Upflow / horizontal",
+        "Heat exchanger": "80% induced draft, premium",
+        "Heating stages": "Single stage",
+        "Cabinet width": "17.5 in",
+        "Heating input": "80,000 BTU/h",
+        "Electrical / control": "115 V 60 Hz, natural gas",
+        "Draft inducer": "Single speed"
+       }
+      }
+     ]
+    },
+    {
+     "id": "trane-furnace-s-series",
+     "label": "Trane / American Standard S-Series gas furnace (S8B1, S8X1, S9X2, S9V2...)",
+     "type": "Gas furnace",
+     "re": "^S(?<afue>[89])(?<blower>[BPXV])(?<stages>[12M])(?<width>[ABCD])(?<input>\\d{3})(?<poise>[UDM])(?<cool>[2-6])(?<inducer>[PXV])(?<comm>[SCT])",
+     "decode": {
+      "afue": {
+       "label": "Efficiency",
+       "map": {
+        "8": "80% AFUE",
+        "9": "90%+ AFUE"
+       }
+      },
+      "blower": {
+       "label": "Blower",
+       "map": {
+        "B": "Base model",
+        "P": "PSC",
+        "X": "Constant-torque (CTM)",
+        "V": "Variable speed"
+       }
+      },
+      "stages": {
+       "label": "Gas valve",
+       "map": {
+        "1": "Single stage",
+        "2": "Two stage",
+        "M": "Modulating"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14.5 in",
+        "B": "17.5 in",
+        "C": "21 in",
+        "D": "24.5 in"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "poise": {
+       "label": "Configuration",
+       "map": {
+        "U": "Upflow / horizontal (3-way)",
+        "D": "Dedicated downflow",
+        "M": "4-way multi-poise"
+       }
+      },
+      "cool": {
+       "label": "Cooling airflow",
+       "map": {
+        "2": "2 ton",
+        "3": "3 ton",
+        "4": "4 ton",
+        "5": "5 ton",
+        "6": "6 ton"
+       }
+      },
+      "inducer": {
+       "label": "Inducer",
+       "map": {
+        "P": "PSC",
+        "X": "Constant-torque (CTM)",
+        "V": "Variable speed"
+       }
+      },
+      "comm": {
+       "label": "Controls",
+       "map": {
+        "S": "24 V",
+        "C": "Communicating",
+        "T": "24 V, low NOx"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Trane residential product catalog 22-8301-37 TOC-8 (S-Series key, example S8B1B080U2PSAA); Trane S9V2 product data 22-1964-1E-EN; FNR-PSD011B-EN (S9X2)",
+     "tests": [
+      {
+       "in": "S9V2B080U4VSBB",
+       "fields": {
+        "Efficiency": "90%+ AFUE",
+        "Blower": "Variable speed",
+        "Gas valve": "Two stage",
+        "Heating input": "80,000 BTU/h",
+        "Cooling airflow": "4 ton",
+        "Configuration": "Upflow / horizontal (3-way)"
+       }
+      },
+      {
+       "in": "S8B1B080U2PSAA",
+       "fields": {
+        "Efficiency": "80% AFUE",
+        "Gas valve": "Single stage",
+        "Cabinet width": "17.5 in",
+        "Cooling airflow": "2 ton"
+       }
+      },
+      {
+       "in": "S9X2B040D3PSBB",
+       "fields": {
+        "Blower": "Constant-torque (CTM)",
+        "Configuration": "Dedicated downflow",
+        "Heating input": "40,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "trane-air-handler",
+     "label": "Trane / American Standard air handler (TAM, TEM, GAM, TMM...)",
+     "type": "Air handler",
+     "re": "^(?<brand>[TG])(?<ptype>[AEM])(?<conv>[MFT])(?<tier>\\d)[A-Z]\\d(?<foot>[ABC])(?<cool>\\d{2})(?<airtype>[SMHV])(?<tons>[1-6])(?<volt>1)",
+     "decode": {
+      "brand": {
+       "label": "Brand line",
+       "map": {
+        "T": "Trane",
+        "G": "Trane Technologies 'good' line (Hyperion GAM)"
+       }
+      },
+      "ptype": {
+       "label": "Cabinet",
+       "map": {
+        "A": "Air handler",
+        "E": "Metal cabinet air handler",
+        "M": "Metal, over-water-heater cabinet"
+       }
+      },
+      "conv": {
+       "label": "Configuration",
+       "map": {
+        "M": "Multi-poise 4-way",
+        "F": "Upflow front return, 3-way",
+        "T": "3-way"
+       }
+      },
+      "tier": {
+       "label": "Product tier",
+       "map": {
+        "2": "Good, entry level",
+        "4": "Entry-level multi-speed",
+        "5": "Better, multi-speed",
+        "6": "Entry-level variable speed",
+        "7": "Best, variable speed",
+        "8": "Best, communicating variable speed"
+       }
+      },
+      "cool": {
+       "label": "Coil capacity",
+       "kind": "tons"
+      },
+      "airtype": {
+       "label": "Blower type",
+       "map": {
+        "S": "PSC",
+        "M": "Multi-speed (mid efficiency)",
+        "H": "High-efficiency multi-speed",
+        "V": "Variable speed"
+       }
+      },
+      "tons": {
+       "label": "Nominal airflow",
+       "kind": "number",
+       "unit": "ton"
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Trane residential product catalog 22-8301-37 TOC-6 (TEM4A0B36M31SAA and GAM5A0B36M31SAA keys); Trane XR16 product data air handler key",
+     "notes": "The digit pair after the tier (e.g. A0) is a design/feature code and is not decoded.",
+     "tests": [
+      {
+       "in": "TEM4A0B36M31SAA",
+       "fields": {
+        "Cabinet": "Metal cabinet air handler",
+        "Coil capacity": "3 ton (36,000 BTU/h)",
+        "Blower type": "Multi-speed (mid efficiency)",
+        "Nominal airflow": "3 ton"
+       }
+      },
+      {
+       "in": "GAM5A0B36M31SAA",
+       "fields": {
+        "Configuration": "Multi-poise 4-way",
+        "Product tier": "Better, multi-speed",
+        "Coil capacity": "3 ton (36,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "trane-coil",
+     "label": "Trane / American Standard evaporator coil (4TXC, 4TXF, 4CXC...)",
+     "type": "Indoor evaporator coil",
+     "re": "^(?<ref>[24])(?<series>[TC])X(?<feat>[CAF])(?<width>[ABCDH])(?<cap>0\\d{2})[A-Z](?<eff>[CS])(?<meter>\\d)(?<circ>[HC])(?<flow>[AUHC])",
+     "decode": {
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "2": "R-22",
+        "4": "R-410A"
+       }
+      },
+      "series": {
+       "label": "Series",
+       "map": {
+        "T": "Premium (heat pump / convertible)",
+        "C": "Standard (cooling only)"
+       }
+      },
+      "feat": {
+       "label": "Coil type",
+       "map": {
+        "C": "Cased A-coil",
+        "A": "Uncased A-coil",
+        "F": "Cased horizontal flat coil"
+       }
+      },
+      "width": {
+       "label": "Width",
+       "map": {
+        "A": "14.5 in",
+        "B": "17.5 in",
+        "C": "21 in",
+        "D": "24.5 in",
+        "H": "10.5 in"
+       }
+      },
+      "cap": {
+       "label": "Coil capacity",
+       "kind": "tons"
+      },
+      "meter": {
+       "label": "Metering",
+       "map": {
+        "3": "TXV, non-bleed",
+        "*": "Metering code (see product data)"
+       }
+      },
+      "circ": {
+       "label": "Circuitry",
+       "map": {
+        "H": "Heat pump",
+        "C": "Cooling"
+       }
+      },
+      "flow": {
+       "label": "Airflow",
+       "map": {
+        "A": "Upflow only",
+        "U": "Upflow / downflow",
+        "H": "Horizontal only",
+        "C": "Convertible (up, down, left, right)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Trane XR16 product data (heat pump/cooling coil key, example 4TXCB036AC3HCAA); Trane product catalog 22-8301-37 TOC-8",
+     "tests": [
+      {
+       "in": "4TXCB036AC3HCAA",
+       "fields": {
+        "Coil type": "Cased A-coil",
+        "Width": "17.5 in",
+        "Coil capacity": "3 ton (36,000 BTU/h)",
+        "Metering": "TXV, non-bleed",
+        "Airflow": "Convertible (up, down, left, right)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goodman",
+   "name": "Goodman / Amana / Janitrol / Daikin (ducted)",
+   "aliases": [
+    "Goodman",
+    "Amana",
+    "Janitrol",
+    "Daikin",
+    "GMC",
+    "Goodman Manufacturing",
+    "Daikin Comfort Technologies"
+   ],
+   "link": "https://www.building-center.org/goodman-hvac-age/",
+   "serial": [
+    {
+     "id": "goodman-yymm",
+     "label": "Goodman / Amana / Janitrol / Daikin ducted, mid-1980s to now (YYMM + 6)",
+     "re": "^(?<year>\\d{2})(?<month>\\d{2})\\d{6}$",
+     "from": 1985,
+     "to": 2027,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {}
+     },
+     "confidence": "medium",
+     "source": "HVACDirect knowledge base (Goodman date code, 2110 = October 2021); pickhvac.com Goodman age guide; CPSC 2017 Goodman air handler recall (serials 1511-1610 sold Nov 2015-Oct 2016); cross-checked with building-center.org Goodman and Janitrol pages",
+     "notes": "10 digits: digits 1-2 year, 3-4 month. Same format on Amana-brand and Daikin ducted units built by Goodman. One older reference reads digits 3-4 as a week on compressor serials; use the plate date if shown.",
+     "tests": [
+      {
+       "in": "2110123456",
+       "years": [
+        2021
+       ],
+       "month": 10
+      },
+      {
+       "in": "9704011000",
+       "years": [
+        1997
+       ],
+       "month": 4
+      },
+      {
+       "in": "1511987654",
+       "years": [
+        2015
+       ],
+       "month": 11
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "goodman-furnace-modern",
+     "label": "Goodman / Amana gas furnace (GMVC96, GMEC96, GMSS92, GMVM97, GR9S80, GRVT80, GD9S80, AMVC96...)",
+     "type": "Gas furnace",
+     "re": "^(?<brand>[GA])(?<cfg>[MCRD])(?<motor>[VES9])(?<valve>[MCST])(?<afue>80|9[2-7])(?<input>0[3-9]0|1[0-4]0)(?<cfm>[2-5])(?<width>[ABCD])(?<nox>[NXU])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "G": "Goodman",
+        "A": "Amana",
+        "D": "Daikin"
+       }
+      },
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "M": "Upflow / horizontal",
+        "R": "Upflow / horizontal",
+        "C": "Downflow / horizontal",
+        "D": "Downflow / horizontal"
+       }
+      },
+      "motor": {
+       "label": "Blower motor",
+       "map": {
+        "V": "Variable-speed ECM (communicating)",
+        "E": "Multi-speed ECM",
+        "S": "Single/multi-speed",
+        "9": "Nine-speed ECM"
+       }
+      },
+      "valve": {
+       "label": "Gas valve",
+       "map": {
+        "M": "Modulating",
+        "C": "Two stage",
+        "T": "Two stage",
+        "S": "Single stage"
+       }
+      },
+      "afue": {
+       "label": "Efficiency",
+       "map": {
+        "80": "80% AFUE",
+        "92": "92% AFUE",
+        "95": "95% AFUE",
+        "96": "96% AFUE",
+        "97": "97% AFUE",
+        "9": "90%+ AFUE",
+        "8": "80% AFUE"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "cfm": {
+       "label": "Max airflow",
+       "map": {
+        "2": "800 CFM",
+        "3": "1,200 CFM",
+        "4": "1,600 CFM",
+        "5": "2,000 CFM"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14 in cabinet",
+        "B": "17.5 in cabinet",
+        "C": "21 in cabinet",
+        "D": "24.5 in cabinet"
+       }
+      },
+      "nox": {
+       "label": "NOx",
+       "map": {
+        "N": "Low NOx, 90%",
+        "X": "Low NOx, 80%",
+        "U": "Ultra-low NOx"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman GMVC96 product specifications (SS-GMVC96, nomenclature p.2); Goodman GRVT80/GDVT80 and GR9S80/GD9S80 spec sheets (apps.goodmanmfg.com); Goodman master spec sheet (GMVM97); Daikin Comfort 2023 nomenclature (nom-pf-2023_nomenclature-g.pdf) for NOx codes",
+     "tests": [
+      {
+       "in": "GMVC960803BNB",
+       "fields": {
+        "Brand": "Goodman",
+        "Configuration": "Upflow / horizontal",
+        "Blower motor": "Variable-speed ECM (communicating)",
+        "Gas valve": "Two stage",
+        "Efficiency": "96% AFUE",
+        "Heating input": "80,000 BTU/h",
+        "Max airflow": "1,200 CFM",
+        "Cabinet width": "17.5 in cabinet",
+        "NOx": "Low NOx, 90%"
+       }
+      },
+      {
+       "in": "GR9S800603BN",
+       "fields": {
+        "Blower motor": "Nine-speed ECM",
+        "Gas valve": "Single stage",
+        "Efficiency": "80% AFUE",
+        "Heating input": "60,000 BTU/h"
+       }
+      },
+      {
+       "in": "GRVT800805CN",
+       "fields": {
+        "Gas valve": "Two stage",
+        "Max airflow": "2,000 CFM",
+        "Cabinet width": "21 in cabinet"
+       }
+      },
+      {
+       "in": "GDVT800603BX",
+       "fields": {
+        "Configuration": "Downflow / horizontal",
+        "NOx": "Low NOx, 80%"
+       }
+      },
+      {
+       "in": "GMVM970603BNA",
+       "fields": {
+        "Gas valve": "Modulating",
+        "Efficiency": "97% AFUE"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-furnace-older",
+     "label": "Goodman / Amana gas furnace, older nomenclature (GMS8, GMH8, GMH95, GMV95, GCH9, AMH95...)",
+     "type": "Gas furnace",
+     "re": "^(?<brand>[GA])(?<cfg>[MCDKH])(?<stage>[SHVE])(?<afue>95|92|9|8)(?<input>0[4-9]\\d|1[0-4]\\d)(?<cfm>[3-5])(?<width>[ABCD])(?<nox>[NXH])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "G": "Goodman",
+        "A": "Amana",
+        "D": "Daikin"
+       }
+      },
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "M": "Upflow / horizontal",
+        "C": "Downflow / horizontal",
+        "D": "Dedicated downflow",
+        "K": "Dedicated upflow",
+        "H": "High airflow"
+       }
+      },
+      "stage": {
+       "label": "Stages / blower",
+       "map": {
+        "S": "Single stage, multi-speed",
+        "H": "Two stage, multi-speed",
+        "V": "Two stage, variable speed",
+        "E": "ECM blower"
+       }
+      },
+      "afue": {
+       "label": "Efficiency",
+       "map": {
+        "80": "80% AFUE",
+        "92": "92% AFUE",
+        "95": "95% AFUE",
+        "96": "96% AFUE",
+        "97": "97% AFUE",
+        "9": "90%+ AFUE",
+        "8": "80% AFUE"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "cfm": {
+       "label": "Max airflow",
+       "map": {
+        "2": "800 CFM",
+        "3": "1,200 CFM",
+        "4": "1,600 CFM",
+        "5": "2,000 CFM"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14 in cabinet",
+        "B": "17.5 in cabinet",
+        "C": "21 in cabinet",
+        "D": "24.5 in cabinet"
+       }
+      },
+      "nox": {
+       "label": "Gas / NOx",
+       "map": {
+        "N": "Natural gas",
+        "X": "Low NOx",
+        "H": "High-airflow NOx"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Amana AMH95 specification sheet (SS-AMH95, apps.goodmanmfg.com); Goodman GMH95 product specifications (product identification page)",
+     "tests": [
+      {
+       "in": "AMH950453BXA",
+       "fields": {
+        "Brand": "Amana",
+        "Stages / blower": "Two stage, multi-speed",
+        "Efficiency": "95% AFUE",
+        "Heating input": "45,000 BTU/h",
+        "Max airflow": "1,200 CFM",
+        "Gas / NOx": "Low NOx"
+       }
+      },
+      {
+       "in": "AMH951155DXA",
+       "fields": {
+        "Heating input": "115,000 BTU/h",
+        "Max airflow": "2,000 CFM",
+        "Cabinet width": "24.5 in cabinet"
+       }
+      },
+      {
+       "in": "GCH950704CX",
+       "fields": {
+        "Brand": "Goodman",
+        "Configuration": "Downflow / horizontal",
+        "Heating input": "70,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "daikin-furnace",
+     "label": "Daikin ducted gas furnace (DM80VC, DM96VC, DC96VC, DM97MC, DR96TC, DM96SN...)",
+     "type": "Gas furnace",
+     "re": "^D(?<cfg>[MCRD])(?<afue>80|9[2-7])(?<valve>[MVHST])(?<motor>[CESN])(?<input>0[3-9]0|1[0-4]0)(?<cfm>[2-5])(?<width>[ABCD])(?<nox>[NXU])",
+     "decode": {
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "M": "Upflow / horizontal",
+        "R": "Upflow / horizontal",
+        "C": "Downflow / horizontal",
+        "D": "Downflow / horizontal"
+       }
+      },
+      "afue": {
+       "label": "Efficiency",
+       "map": {
+        "80": "80% AFUE",
+        "92": "92% AFUE",
+        "95": "95% AFUE",
+        "96": "96% AFUE",
+        "97": "97% AFUE",
+        "9": "90%+ AFUE",
+        "8": "80% AFUE"
+       }
+      },
+      "valve": {
+       "label": "Gas valve",
+       "map": {
+        "M": "Modulating",
+        "V": "Two stage",
+        "T": "Two stage",
+        "H": "Convertible two stage",
+        "S": "Single stage"
+       }
+      },
+      "motor": {
+       "label": "Blower motor",
+       "map": {
+        "C": "Variable-speed ECM, communicating",
+        "E": "Multi-speed ECM",
+        "S": "Multi-speed PSC",
+        "N": "Nine-speed ECM, non-communicating"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "cfm": {
+       "label": "Max airflow",
+       "map": {
+        "2": "800 CFM",
+        "3": "1,200 CFM",
+        "4": "1,600 CFM",
+        "5": "2,000 CFM"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14 in cabinet",
+        "B": "17.5 in cabinet",
+        "C": "21 in cabinet",
+        "D": "24.5 in cabinet"
+       }
+      },
+      "nox": {
+       "label": "NOx",
+       "map": {
+        "N": "Natural gas / low NOx (90%+)",
+        "X": "Low NOx",
+        "U": "Ultra-low NOx"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin DM96VC specification sheet (ss-dm96vc, daikincomfort.com); Daikin DR96TC/DD96TC R-32 spec sheet",
+     "tests": [
+      {
+       "in": "DM96VC0603BNA",
+       "fields": {
+        "Configuration": "Upflow / horizontal",
+        "Efficiency": "96% AFUE",
+        "Gas valve": "Two stage",
+        "Blower motor": "Variable-speed ECM, communicating",
+        "Heating input": "60,000 BTU/h"
+       }
+      },
+      {
+       "in": "DR96TC1005CNAA",
+       "fields": {
+        "Heating input": "100,000 BTU/h",
+        "Max airflow": "2,000 CFM",
+        "Cabinet width": "21 in cabinet"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-split-seer",
+     "label": "Goodman / Amana split AC or heat pump, SEER nomenclature (GSX13/14/16, GSZ, GSXC, ASXC, ASZC...)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^(?<brand>[GA])S(?<type>[XZ])(?<feat>[A-Z])?(?<seer>1[0-9]|2[0-4])(?<cap>0\\d{2})(?<volt>[1-4])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "G": "Goodman",
+        "A": "Amana",
+        "D": "Daikin"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "X": "Split air conditioner (R-410A)",
+        "Z": "Split heat pump (R-410A)"
+       }
+      },
+      "seer": {
+       "label": "Nominal SEER"
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "012": "1 ton (12,000 BTU/h nominal)",
+        "018": "1.5 ton (18,000 BTU/h nominal)",
+        "019": "1.5 ton (18,000 BTU/h nominal)",
+        "024": "2 ton (24,000 BTU/h nominal)",
+        "025": "2 ton (24,000 BTU/h nominal)",
+        "030": "2.5 ton (30,000 BTU/h nominal)",
+        "031": "2.5 ton (30,000 BTU/h nominal)",
+        "036": "3 ton (36,000 BTU/h nominal)",
+        "037": "3 ton (36,000 BTU/h nominal)",
+        "042": "3.5 ton (42,000 BTU/h nominal)",
+        "043": "3.5 ton (42,000 BTU/h nominal)",
+        "048": "4 ton (48,000 BTU/h nominal)",
+        "049": "4 ton (48,000 BTU/h nominal)",
+        "060": "5 ton (60,000 BTU/h nominal)",
+        "061": "5 ton (60,000 BTU/h nominal)",
+        "072": "6 ton (72,000 BTU/h nominal)"
+       }
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz",
+        "2": "220/240 V 1-phase 50 Hz",
+        "3": "208/230 V 3-phase 60 Hz",
+        "4": "460 V 3-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman GSX14 product specifications (nomenclature); Goodman GSX140301 product overview",
+     "notes": "A 4th letter (e.g. C in GSXC/ASXC) is a feature code such as communicating; it is not decoded.",
+     "tests": [
+      {
+       "in": "GSX140361",
+       "fields": {
+        "Brand": "Goodman",
+        "Unit type": "Split air conditioner (R-410A)",
+        "Nominal SEER": "14",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)",
+        "Power supply": "208/230 V 1-phase 60 Hz"
+       }
+      },
+      {
+       "in": "GSX140181KA",
+       "fields": {
+        "Cooling capacity": "1.5 ton (18,000 BTU/h nominal)"
+       }
+      },
+      {
+       "in": "ASZC180601",
+       "fields": {
+        "Brand": "Amana",
+        "Unit type": "Split heat pump (R-410A)",
+        "Nominal SEER": "18",
+        "Cooling capacity": "5 ton (60,000 BTU/h nominal)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-split-seer2",
+     "label": "Goodman / Amana split AC or heat pump, SEER2 nomenclature (GSXN3, GSXN4, GSXH5, GSXC7, GSXV9, GSZB...)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^(?<brand>[GA])S(?<type>[XZ])(?<tier>[NBMHCV])(?<seer2>\\d)(?<region>[0NSA])(?<cap>\\d{2})(?<volt>[134])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "G": "Goodman",
+        "A": "Amana",
+        "D": "Daikin"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "X": "Split air conditioner",
+        "Z": "Split heat pump"
+       }
+      },
+      "tier": {
+       "label": "Feature tier",
+       "map": {
+        "N": "Value",
+        "B": "Classic",
+        "M": "Multi-family",
+        "H": "Enhanced",
+        "C": "Premium",
+        "V": "Ultimate"
+       }
+      },
+      "seer2": {
+       "label": "Efficiency",
+       "map": {
+        "3": "SEER2 band 3 (about 13.4-13.7)",
+        "4": "SEER2 band 4 (about 13.8-14.5)",
+        "5": "SEER2 band 5 (about 14.6-15.5)",
+        "6": "SEER2 band 6 (about 15.6-16.5)",
+        "7": "SEER2 band 7 (about 16.6-17.5)",
+        "8": "SEER2 band 8 (about 17.6-18.5)",
+        "9": "SEER2 band 9 (about 18.6-19.5)",
+        "0": "SEER2 band 0 (19.6 or higher)"
+       }
+      },
+      "region": {
+       "label": "Sales region",
+       "map": {
+        "0": "All regions",
+        "A": "All regions",
+        "N": "North",
+        "S": "Southeast and North"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "12": "1 ton (12,000 BTU/h nominal)",
+        "18": "1.5 ton (18,000 BTU/h nominal)",
+        "19": "1.5 ton (18,000 BTU/h nominal)",
+        "24": "2 ton (24,000 BTU/h nominal)",
+        "25": "2 ton (24,000 BTU/h nominal)",
+        "30": "2.5 ton (30,000 BTU/h nominal)",
+        "31": "2.5 ton (30,000 BTU/h nominal)",
+        "36": "3 ton (36,000 BTU/h nominal)",
+        "37": "3 ton (36,000 BTU/h nominal)",
+        "42": "3.5 ton (42,000 BTU/h nominal)",
+        "43": "3.5 ton (42,000 BTU/h nominal)",
+        "48": "4 ton (48,000 BTU/h nominal)",
+        "49": "4 ton (48,000 BTU/h nominal)",
+        "60": "5 ton (60,000 BTU/h nominal)",
+        "61": "5 ton (60,000 BTU/h nominal)",
+        "72": "6 ton (72,000 BTU/h nominal)"
+       }
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz",
+        "2": "220/240 V 1-phase 50 Hz",
+        "3": "208/230 V 3-phase 60 Hz",
+        "4": "460 V 3-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman GSXN4 specification sheet (GSXN402410); Goodman/Daikin 2023 nomenclature guide (nom-pf-2023_nomenclature-g); Goodman master spec sheet",
+     "tests": [
+      {
+       "in": "GSXN403610",
+       "fields": {
+        "Unit type": "Split air conditioner",
+        "Feature tier": "Value",
+        "Efficiency": "SEER2 band 4 (about 13.8-14.5)",
+        "Sales region": "All regions",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)"
+       }
+      },
+      {
+       "in": "GSXN3N1810",
+       "fields": {
+        "Efficiency": "SEER2 band 3 (about 13.4-13.7)",
+        "Sales region": "North",
+        "Cooling capacity": "1.5 ton (18,000 BTU/h nominal)"
+       }
+      },
+      {
+       "in": "GSXV902410",
+       "fields": {
+        "Feature tier": "Ultimate",
+        "Efficiency": "SEER2 band 9 (about 18.6-19.5)",
+        "Cooling capacity": "2 ton (24,000 BTU/h nominal)"
+       }
+      },
+      {
+       "in": "GSXC702410",
+       "fields": {
+        "Feature tier": "Premium"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-split-r32",
+     "label": "Goodman / Amana / Daikin R-32 split AC or heat pump (GLXS4B, GLZS4B...)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^(?<brand>[GAD])L(?<type>[XZ])(?<comp>[ST])(?<seer2>\\d)(?<feat>[BMC])(?<region>[NSA])(?<cap>\\d{2})(?<volt>[134])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "G": "Goodman",
+        "A": "Amana",
+        "D": "Daikin"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "X": "Split air conditioner (R-32)",
+        "Z": "Split heat pump (R-32)"
+       }
+      },
+      "comp": {
+       "label": "Compressor",
+       "map": {
+        "S": "Single stage",
+        "T": "Two stage"
+       }
+      },
+      "seer2": {
+       "label": "Efficiency",
+       "map": {
+        "3": "SEER2 band 3 (about 13.4-13.7)",
+        "4": "SEER2 band 4 (about 13.8-14.5)",
+        "5": "SEER2 band 5 (about 14.6-15.5)",
+        "6": "SEER2 band 6 (about 15.6-16.5)",
+        "7": "SEER2 band 7 (about 16.6-17.5)",
+        "8": "SEER2 band 8 (about 17.6-18.5)",
+        "9": "SEER2 band 9 (about 18.6-19.5)",
+        "0": "SEER2 band 0 (19.6 or higher)"
+       }
+      },
+      "feat": {
+       "label": "Application",
+       "map": {
+        "B": "Standard",
+        "M": "Multi-family",
+        "C": "Communicating (top flow)"
+       }
+      },
+      "region": {
+       "label": "Sales region",
+       "map": {
+        "A": "All regions",
+        "N": "North",
+        "S": "Southeast and North"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "12": "1 ton (12,000 BTU/h nominal)",
+        "18": "1.5 ton (18,000 BTU/h nominal)",
+        "19": "1.5 ton (18,000 BTU/h nominal)",
+        "24": "2 ton (24,000 BTU/h nominal)",
+        "25": "2 ton (24,000 BTU/h nominal)",
+        "30": "2.5 ton (30,000 BTU/h nominal)",
+        "31": "2.5 ton (30,000 BTU/h nominal)",
+        "36": "3 ton (36,000 BTU/h nominal)",
+        "37": "3 ton (36,000 BTU/h nominal)",
+        "42": "3.5 ton (42,000 BTU/h nominal)",
+        "43": "3.5 ton (42,000 BTU/h nominal)",
+        "48": "4 ton (48,000 BTU/h nominal)",
+        "49": "4 ton (48,000 BTU/h nominal)",
+        "60": "5 ton (60,000 BTU/h nominal)",
+        "61": "5 ton (60,000 BTU/h nominal)",
+        "72": "6 ton (72,000 BTU/h nominal)"
+       }
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz",
+        "2": "220/240 V 1-phase 50 Hz",
+        "3": "208/230 V 3-phase 60 Hz",
+        "4": "460 V 3-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Goodman GLXS4BA specification sheet (nomenclature)",
+     "tests": [
+      {
+       "in": "GLXS4BA3610AA",
+       "fields": {
+        "Unit type": "Split air conditioner (R-32)",
+        "Compressor": "Single stage",
+        "Efficiency": "SEER2 band 4 (about 13.8-14.5)",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)"
+       }
+      },
+      {
+       "in": "GLXS4BA6010",
+       "fields": {
+        "Cooling capacity": "5 ton (60,000 BTU/h nominal)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "daikin-split-seer",
+     "label": "Daikin ducted split AC or heat pump, SEER nomenclature (DX16TC, DZ16TC, DZ18VC, DX14SA...)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^D(?<type>[XZ])(?<seer>1[3-9]|2[0-4])(?<comp>[STV])(?<feat>[ADCN])(?<cap>0\\d{2})(?<volt>[134])",
+     "decode": {
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "X": "Split air conditioner (R-410A)",
+        "Z": "Split heat pump (R-410A)"
+       }
+      },
+      "seer": {
+       "label": "Nominal SEER"
+      },
+      "comp": {
+       "label": "Compressor",
+       "map": {
+        "S": "Single stage",
+        "T": "Two stage",
+        "V": "Variable speed"
+       }
+      },
+      "feat": {
+       "label": "Feature set",
+       "map": {
+        "A": "Base",
+        "D": "Deluxe",
+        "C": "Communicating",
+        "N": "Nominal"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "012": "1 ton (12,000 BTU/h nominal)",
+        "018": "1.5 ton (18,000 BTU/h nominal)",
+        "019": "1.5 ton (18,000 BTU/h nominal)",
+        "024": "2 ton (24,000 BTU/h nominal)",
+        "025": "2 ton (24,000 BTU/h nominal)",
+        "030": "2.5 ton (30,000 BTU/h nominal)",
+        "031": "2.5 ton (30,000 BTU/h nominal)",
+        "036": "3 ton (36,000 BTU/h nominal)",
+        "037": "3 ton (36,000 BTU/h nominal)",
+        "042": "3.5 ton (42,000 BTU/h nominal)",
+        "043": "3.5 ton (42,000 BTU/h nominal)",
+        "048": "4 ton (48,000 BTU/h nominal)",
+        "049": "4 ton (48,000 BTU/h nominal)",
+        "060": "5 ton (60,000 BTU/h nominal)",
+        "061": "5 ton (60,000 BTU/h nominal)",
+        "072": "6 ton (72,000 BTU/h nominal)"
+       }
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz",
+        "2": "220/240 V 1-phase 50 Hz",
+        "3": "208/230 V 3-phase 60 Hz",
+        "4": "460 V 3-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin DZ16TC specification sheet (2019), nomenclature",
+     "tests": [
+      {
+       "in": "DZ16TC0361",
+       "fields": {
+        "Unit type": "Split heat pump (R-410A)",
+        "Nominal SEER": "16",
+        "Compressor": "Two stage",
+        "Feature set": "Communicating",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "daikin-split-seer2",
+     "label": "Daikin ducted split AC or heat pump, SEER2 nomenclature (DX5SE, DZ5SE...)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^D(?<type>[XZ])(?<seer2>\\d)(?<comp>[STV])(?<feat>[QE])(?<region>[ACNS])(?<cap>\\d{2})(?<volt>[134])",
+     "decode": {
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "X": "Split air conditioner",
+        "Z": "Split heat pump"
+       }
+      },
+      "seer2": {
+       "label": "Efficiency",
+       "map": {
+        "3": "SEER2 band 3 (about 13.4-13.7)",
+        "4": "SEER2 band 4 (about 13.8-14.5)",
+        "5": "SEER2 band 5 (about 14.6-15.5)",
+        "6": "SEER2 band 6 (about 15.6-16.5)",
+        "7": "SEER2 band 7 (about 16.6-17.5)",
+        "8": "SEER2 band 8 (about 17.6-18.5)",
+        "9": "SEER2 band 9 (about 18.6-19.5)",
+        "0": "SEER2 band 0 (19.6 or higher)"
+       }
+      },
+      "comp": {
+       "label": "Compressor",
+       "map": {
+        "S": "Single stage",
+        "T": "Two stage",
+        "V": "Variable speed"
+       }
+      },
+      "feat": {
+       "label": "Feature set",
+       "map": {
+        "Q": "Introductory",
+        "E": "Enhanced"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "12": "1 ton (12,000 BTU/h nominal)",
+        "18": "1.5 ton (18,000 BTU/h nominal)",
+        "19": "1.5 ton (18,000 BTU/h nominal)",
+        "24": "2 ton (24,000 BTU/h nominal)",
+        "25": "2 ton (24,000 BTU/h nominal)",
+        "30": "2.5 ton (30,000 BTU/h nominal)",
+        "31": "2.5 ton (30,000 BTU/h nominal)",
+        "36": "3 ton (36,000 BTU/h nominal)",
+        "37": "3 ton (36,000 BTU/h nominal)",
+        "42": "3.5 ton (42,000 BTU/h nominal)",
+        "43": "3.5 ton (42,000 BTU/h nominal)",
+        "48": "4 ton (48,000 BTU/h nominal)",
+        "49": "4 ton (48,000 BTU/h nominal)",
+        "60": "5 ton (60,000 BTU/h nominal)",
+        "61": "5 ton (60,000 BTU/h nominal)",
+        "72": "6 ton (72,000 BTU/h nominal)"
+       }
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz",
+        "2": "220/240 V 1-phase 50 Hz",
+        "3": "208/230 V 3-phase 60 Hz",
+        "4": "460 V 3-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Daikin DX5SE specification sheet (ss-dx5se, daikincomfort.com)",
+     "tests": [
+      {
+       "in": "DX5SEA3610AA",
+       "fields": {
+        "Unit type": "Split air conditioner",
+        "Efficiency": "SEER2 band 5 (about 14.6-15.5)",
+        "Compressor": "Single stage",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-packaged-seer",
+     "label": "Goodman / Amana packaged unit, SEER nomenclature (GPC14, GPH14, GPG14, GPD14...)",
+     "type": "Packaged unit",
+     "re": "^(?<brand>[GA])P(?<type>[CHGD])(?<seer>1[3-8])(?<cap>\\d{2})(?<input>0[4-9]0|1[0-4]0)?(?<air>[MH])(?<ref>4)(?<volt>[134])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "G": "Goodman",
+        "A": "Amana",
+        "D": "Daikin"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "C": "Packaged air conditioner",
+        "H": "Packaged heat pump",
+        "G": "Packaged gas/electric",
+        "D": "Packaged dual fuel"
+       }
+      },
+      "seer": {
+       "label": "Nominal SEER"
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "12": "1 ton (12,000 BTU/h nominal)",
+        "18": "1.5 ton (18,000 BTU/h nominal)",
+        "19": "1.5 ton (18,000 BTU/h nominal)",
+        "24": "2 ton (24,000 BTU/h nominal)",
+        "25": "2 ton (24,000 BTU/h nominal)",
+        "30": "2.5 ton (30,000 BTU/h nominal)",
+        "31": "2.5 ton (30,000 BTU/h nominal)",
+        "36": "3 ton (36,000 BTU/h nominal)",
+        "37": "3 ton (36,000 BTU/h nominal)",
+        "42": "3.5 ton (42,000 BTU/h nominal)",
+        "43": "3.5 ton (42,000 BTU/h nominal)",
+        "48": "4 ton (48,000 BTU/h nominal)",
+        "49": "4 ton (48,000 BTU/h nominal)",
+        "60": "5 ton (60,000 BTU/h nominal)",
+        "61": "5 ton (60,000 BTU/h nominal)",
+        "72": "6 ton (72,000 BTU/h nominal)"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "air": {
+       "label": "Airflow",
+       "map": {
+        "M": "Multi-position",
+        "H": "Horizontal"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A"
+       }
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz",
+        "2": "220/240 V 1-phase 50 Hz",
+        "3": "208/230 V 3-phase 60 Hz",
+        "4": "460 V 3-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman GPG14M specification sheet (SS-GPG14M, apps.goodmanmfg.com)",
+     "tests": [
+      {
+       "in": "GPG1436080M41",
+       "fields": {
+        "Unit type": "Packaged gas/electric",
+        "Nominal SEER": "14",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)",
+        "Heating input": "80,000 BTU/h",
+        "Airflow": "Multi-position"
+       }
+      },
+      {
+       "in": "GPG1461120M41AA",
+       "fields": {
+        "Cooling capacity": "5 ton (60,000 BTU/h nominal)",
+        "Heating input": "120,000 BTU/h"
+       }
+      },
+      {
+       "in": "GPC1436H41",
+       "fields": {
+        "Unit type": "Packaged air conditioner",
+        "Airflow": "Horizontal"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-packaged-seer2",
+     "label": "Goodman / Amana packaged unit, SEER2 nomenclature (GPCM3, GPHM3, GPGM3, GPDM3...)",
+     "type": "Packaged unit",
+     "re": "^(?<brand>[GA])P(?<type>[CHGDU])(?<air>[MH])(?<seer2>\\d)(?<cap>\\d{2})(?<input>0[4-9]0|1[0-4]0)?(?<ref>4)(?<volt>[134])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "G": "Goodman",
+        "A": "Amana",
+        "D": "Daikin"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "C": "Packaged air conditioner",
+        "H": "Packaged heat pump",
+        "G": "Packaged gas/electric",
+        "D": "Packaged dual fuel",
+        "U": "Packaged gas/electric, ultra-low NOx"
+       }
+      },
+      "air": {
+       "label": "Airflow",
+       "map": {
+        "M": "Multi-position",
+        "H": "Horizontal"
+       }
+      },
+      "seer2": {
+       "label": "Efficiency",
+       "map": {
+        "3": "SEER2 band 3 (about 13.4-13.7)",
+        "4": "SEER2 band 4 (about 13.8-14.5)",
+        "5": "SEER2 band 5 (about 14.6-15.5)",
+        "6": "SEER2 band 6 (about 15.6-16.5)",
+        "7": "SEER2 band 7 (about 16.6-17.5)",
+        "8": "SEER2 band 8 (about 17.6-18.5)",
+        "9": "SEER2 band 9 (about 18.6-19.5)",
+        "0": "SEER2 band 0 (19.6 or higher)"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "12": "1 ton (12,000 BTU/h nominal)",
+        "18": "1.5 ton (18,000 BTU/h nominal)",
+        "19": "1.5 ton (18,000 BTU/h nominal)",
+        "24": "2 ton (24,000 BTU/h nominal)",
+        "25": "2 ton (24,000 BTU/h nominal)",
+        "30": "2.5 ton (30,000 BTU/h nominal)",
+        "31": "2.5 ton (30,000 BTU/h nominal)",
+        "36": "3 ton (36,000 BTU/h nominal)",
+        "37": "3 ton (36,000 BTU/h nominal)",
+        "42": "3.5 ton (42,000 BTU/h nominal)",
+        "43": "3.5 ton (42,000 BTU/h nominal)",
+        "48": "4 ton (48,000 BTU/h nominal)",
+        "49": "4 ton (48,000 BTU/h nominal)",
+        "60": "5 ton (60,000 BTU/h nominal)",
+        "61": "5 ton (60,000 BTU/h nominal)",
+        "72": "6 ton (72,000 BTU/h nominal)"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A"
+       }
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz",
+        "2": "220/240 V 1-phase 50 Hz",
+        "3": "208/230 V 3-phase 60 Hz",
+        "4": "460 V 3-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman GPGM3 specification sheet (GPGM32404041); Goodman/Daikin 2023 nomenclature guide",
+     "tests": [
+      {
+       "in": "GPGM33608041",
+       "fields": {
+        "Unit type": "Packaged gas/electric",
+        "Efficiency": "SEER2 band 3 (about 13.4-13.7)",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)",
+        "Heating input": "80,000 BTU/h",
+        "Refrigerant": "R-410A"
+       }
+      },
+      {
+       "in": "GPHM33641AA",
+       "fields": {
+        "Unit type": "Packaged heat pump",
+        "Cooling capacity": "3 ton (36,000 BTU/h nominal)"
+       }
+      },
+      {
+       "in": "GPGM36112041",
+       "fields": {
+        "Cooling capacity": "5 ton (60,000 BTU/h nominal)",
+        "Heating input": "120,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-air-handler",
+     "label": "Goodman / Amana multi-position air handler (ARUF, ARPT, ASPT, AVPTC, AVPEC)",
+     "type": "Air handler",
+     "re": "^A(?<motor>[VSR])(?<finish>[PU])(?<exp>[TEF])(?<comm>C)?(?<cap>\\d{2})(?<width>[ABCD])(?<volt>1)(?<ref>[46])",
+     "decode": {
+      "motor": {
+       "label": "Blower",
+       "map": {
+        "V": "Variable-speed ECM, communicating",
+        "S": "Multi-speed ECM (EEM)",
+        "R": "PSC"
+       }
+      },
+      "finish": {
+       "label": "Cabinet",
+       "map": {
+        "P": "Painted",
+        "U": "Unpainted"
+       }
+      },
+      "exp": {
+       "label": "Metering",
+       "map": {
+        "T": "TXV",
+        "E": "Electronic expansion valve (EEV)",
+        "F": "Flowrator (piston)"
+       }
+      },
+      "comm": {
+       "label": "Controls",
+       "map": {
+        "C": "ComfortBridge communicating"
+       }
+      },
+      "cap": {
+       "label": "Nominal capacity",
+       "map": {
+        "24": "2 ton",
+        "25": "2 ton",
+        "29": "2.5 ton",
+        "30": "2.5 ton",
+        "31": "2.5 ton",
+        "33": "2 ton",
+        "35": "3 ton",
+        "36": "3 ton",
+        "37": "2.5-3.5 ton",
+        "39": "3 ton",
+        "42": "3.5 ton",
+        "48": "4 ton",
+        "49": "4 ton",
+        "59": "4-5 ton",
+        "60": "5 ton",
+        "61": "5 ton",
+        "*": "See spec sheet"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "B": "17.5 in",
+        "C": "21 in",
+        "D": "24.5 in",
+        "A": "14 in"
+       }
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A",
+        "6": "R-22 / R-410A"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman AVPTC specification sheet (SS-GAVPTC, nomenclature); Goodman ARUF/ASPT installation manual IO-901N (cabinet letter = 7th character); Daikin Comfort 2023 nomenclature (nom-pf-2023_nomenclature-g.pdf): expansion device E = electronic expansion valve, F = flowrator, T = TXV",
+     "notes": "Capacity codes are cooling ranges, not exact tons; 37 covers 2.5-3.5 ton. Electric heat is a separate HKS/HKR kit. Expansion code 'V' removed: it is not in the Goodman/Daikin key.",
+     "tests": [
+      {
+       "in": "AVPTC37C14B",
+       "fields": {
+        "Blower": "Variable-speed ECM, communicating",
+        "Controls": "ComfortBridge communicating",
+        "Nominal capacity": "2.5-3.5 ton",
+        "Cabinet width": "21 in",
+        "Refrigerant": "R-410A"
+       }
+      },
+      {
+       "in": "ASPT37C14",
+       "fields": {
+        "Blower": "Multi-speed ECM (EEM)",
+        "Metering": "TXV",
+        "Cabinet width": "21 in"
+       }
+      },
+      {
+       "in": "ARUF25B14",
+       "fields": {
+        "Blower": "PSC",
+        "Cabinet": "Unpainted",
+        "Metering": "Flowrator (piston)",
+        "Nominal capacity": "2 ton"
+       }
+      },
+      {
+       "in": "ASPT61D14",
+       "fields": {
+        "Nominal capacity": "5 ton",
+        "Cabinet width": "24.5 in"
+       }
+      },
+      {
+       "in": "AVPEC37C14",
+       "fields": {
+        "Blower": "Variable-speed ECM, communicating",
+        "Metering": "Electronic expansion valve (EEV)",
+        "Controls": "ComfortBridge communicating",
+        "Cabinet width": "21 in",
+        "Refrigerant": "R-410A"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-amst-air-handler",
+     "label": "Goodman / Amana multi-position air handler, AM-series layout (AMST, AMVE...)",
+     "type": "Air handler",
+     "re": "^AM(?<motor>[SV])(?<exp>[TEF])(?<cap>\\d{2})(?<width>[BCD])(?<finish>[UNP])(?<volt>1)(?<ref>[34])(?<heat>\\d{2})",
+     "decode": {
+      "motor": {
+       "label": "Blower",
+       "map": {
+        "S": "Multi-speed ECM",
+        "V": "Variable-speed ECM, communicating"
+       }
+      },
+      "exp": {
+       "label": "Metering",
+       "map": {
+        "T": "TXV",
+        "E": "Electronic expansion valve (EEV)",
+        "F": "Flowrator (piston)"
+       }
+      },
+      "cap": {
+       "label": "Nominal capacity",
+       "kind": "tons"
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "B": "17.5 in",
+        "C": "21 in",
+        "D": "24.5 in"
+       }
+      },
+      "finish": {
+       "label": "Cabinet",
+       "map": {
+        "U": "Unpainted",
+        "N": "Uncased",
+        "P": "Painted"
+       }
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A",
+        "3": "R-32"
+       }
+      },
+      "heat": {
+       "label": "Factory electric heat",
+       "map": {
+        "00": "None (field-installed HKTS kit)",
+        "*": "See spec sheet"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin AMST specification sheet SS-DAMST (04/2025) nomenclature (AMST36BU1400BA); Goodman AMST product page and R-32 nomenclature sheet (apps.goodmanmfg.com)",
+     "notes": "Position 2 M = multi-position; width comes BEFORE the finish letter in this layout (opposite of ARUF/ASPT). Last two letters are revision codes. Daikin-brand DM.. air handlers use the daikin-air-handler-2023 rule.",
+     "tests": [
+      {
+       "in": "AMST36BU1400BA",
+       "fields": {
+        "Blower": "Multi-speed ECM",
+        "Metering": "TXV",
+        "Nominal capacity": "3 ton (36,000 BTU/h)",
+        "Cabinet width": "17.5 in",
+        "Cabinet": "Unpainted",
+        "Refrigerant": "R-410A",
+        "Factory electric heat": "None (field-installed HKTS kit)"
+       }
+      },
+      {
+       "in": "AMST60DU1400",
+       "fields": {
+        "Nominal capacity": "5 ton (60,000 BTU/h)",
+        "Cabinet width": "24.5 in"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-wall-ceiling-air-handler",
+     "label": "Goodman / Amana wall-mount and ceiling-mount air handler (AWUF, AWUT, ACNF)",
+     "type": "Air handler (wall or ceiling mount)",
+     "re": "^A(?<mount>[WC])(?<finish>[UNP])(?<exp>[FT])(?<cap>1[89]|2[45]|3[0-27])(?<heat>00|03|05|06|08|10)(?<volt>1)(?<ref>[46])",
+     "decode": {
+      "mount": {
+       "label": "Mounting",
+       "map": {
+        "W": "Wall mount",
+        "C": "Ceiling mount"
+       }
+      },
+      "finish": {
+       "label": "Cabinet",
+       "map": {
+        "U": "Unpainted",
+        "N": "Uncased",
+        "P": "Painted"
+       }
+      },
+      "exp": {
+       "label": "Metering",
+       "map": {
+        "F": "Flowrator (piston)",
+        "T": "TXV"
+       }
+      },
+      "cap": {
+       "label": "Nominal capacity / motor",
+       "map": {
+        "18": "1.5 ton, PSC",
+        "19": "1.5 ton, ECM",
+        "24": "2 ton, PSC",
+        "25": "2 ton, ECM",
+        "30": "2.5 ton, PSC",
+        "31": "2.5 ton, ECM",
+        "32": "2.5 ton, ECM",
+        "36": "3 ton, PSC",
+        "37": "3 ton, ECM"
+       },
+       "required": true
+      },
+      "heat": {
+       "label": "Factory electric heat",
+       "map": {
+        "00": "None",
+        "03": "3 kW",
+        "05": "5 kW",
+        "06": "6 kW",
+        "08": "8 kW",
+        "10": "10 kW"
+       }
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/240 V 1-phase 60 Hz"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A",
+        "6": "R-410A or R-22"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman AWUF specification sheet SS-GAWUF and Amana ACNF specification sheet SS-AACNF (apps.goodmanmfg.com) nomenclature pages",
+     "notes": "Capacity code also tells the blower motor (odd codes are ECM, e.g. 25 = 2 ton ECM). Last two letters are engineering revision.",
+     "tests": [
+      {
+       "in": "AWUF240516B",
+       "fields": {
+        "Mounting": "Wall mount",
+        "Metering": "Flowrator (piston)",
+        "Nominal capacity / motor": "2 ton, PSC",
+        "Factory electric heat": "5 kW",
+        "Refrigerant": "R-410A or R-22"
+       }
+      },
+      {
+       "in": "AWUT371016A",
+       "fields": {
+        "Metering": "TXV",
+        "Nominal capacity / motor": "3 ton, ECM",
+        "Factory electric heat": "10 kW"
+       }
+      },
+      {
+       "in": "ACNF310816AA",
+       "fields": {
+        "Mounting": "Ceiling mount",
+        "Cabinet": "Uncased",
+        "Nominal capacity / motor": "2.5 ton, ECM",
+        "Factory electric heat": "8 kW"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-heat-kit",
+     "label": "Goodman / Amana electric heat kit (HKS)",
+     "type": "Electric heat kit for air handler",
+     "re": "^HKS(?<brk>[XC])(?<kw>\\d{2})H?(?<cab>[CDX])(?<ph>[A-G])",
+     "decode": {
+      "brk": {
+       "label": "Circuit breaker",
+       "map": {
+        "X": "No breaker",
+        "C": "With breaker"
+       }
+      },
+      "kw": {
+       "label": "Heat (at 240 V)",
+       "map": {
+        "03": "3.0 kW",
+        "05": "4.5 kW",
+        "06": "6.0 kW",
+        "08": "8.0 kW",
+        "10": "9.6 kW",
+        "15": "14.4 kW",
+        "19": "19.2 kW (150 F limit)",
+        "20": "19.2 kW (170 F limit)",
+        "25": "25.0 kW"
+       }
+      },
+      "cab": {
+       "label": "Fits cabinet",
+       "map": {
+        "C": "C cabinet",
+        "D": "D cabinet",
+        "X": "All cabinet sizes"
+       }
+      },
+      "ph": {
+       "label": "Power supply",
+       "map": {
+        "A": "208 V 1-phase",
+        "B": "240 V 1-phase",
+        "C": "208/240 V 1-phase",
+        "D": "208 V 3-phase",
+        "E": "240 V 3-phase",
+        "F": "208/240 V 3-phase",
+        "G": "460 V 3-phase"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman AVPTC specification sheet (SS-GAVPTC, heater kit nomenclature HKS X 03 X A AA)",
+     "tests": [
+      {
+       "in": "HKSX03XA",
+       "fields": {
+        "Circuit breaker": "No breaker",
+        "Heat (at 240 V)": "3.0 kW",
+        "Fits cabinet": "All cabinet sizes",
+        "Power supply": "208 V 1-phase"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-modular-blower",
+     "label": "Goodman / Amana / Daikin modular blower (MBVC, MBE, MBR)",
+     "type": "Modular blower (air handler without coil)",
+     "re": "^(?<fam>MBVC|MBE|MBR)(?<cfm>0800|1200|1600|2000)",
+     "decode": {
+      "fam": {
+       "label": "Blower",
+       "map": {
+        "MBVC": "Variable-speed ECM, communicating",
+        "MBE": "Variable-speed ECM",
+        "MBR": "Multi-speed PSC"
+       }
+      },
+      "cfm": {
+       "label": "Max airflow",
+       "kind": "number",
+       "unit": "CFM"
+      }
+     },
+     "confidence": "medium",
+     "source": "Goodman/Daikin 2023 nomenclature guide (modular blower airflow 12/16/20 = 1200/1600/2000 cfm); Goodman MBVC/MBE/MBR product specifications",
+     "notes": "Pair with a CAUF/CHPF/CSCF coil; electric heat is a separate kit.",
+     "tests": [
+      {
+       "in": "MBVC1600AA-1",
+       "fields": {
+        "Max airflow": "1600 CFM"
+       }
+      },
+      {
+       "in": "MBE1200AA-1",
+       "fields": {
+        "Max airflow": "1200 CFM"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-coil-classic",
+     "label": "Goodman / Amana evaporator coil (CAPF, CAUF, CHPF, CSCF, CAPT...)",
+     "type": "Indoor evaporator coil",
+     "re": "^C(?<app>[AHS])(?<finish>[UPC])(?<exp>[FTEN])(?<cap>1824|2430|3030|3036|3131|3137|3636|3642|3743|4860|4961)(?<width>[ABCDN])(?<ref>[246])",
+     "decode": {
+      "app": {
+       "label": "Coil type",
+       "map": {
+        "A": "Upflow / downflow A-coil",
+        "H": "Horizontal A-coil",
+        "S": "Horizontal slab coil"
+       }
+      },
+      "finish": {
+       "label": "Cabinet",
+       "map": {
+        "U": "Uncased",
+        "P": "Cased, painted",
+        "C": "Cased, unpainted"
+       }
+      },
+      "exp": {
+       "label": "Metering",
+       "map": {
+        "F": "Flowrator (piston)",
+        "T": "TXV",
+        "E": "Electronic expansion valve",
+        "N": "n/a (slab)"
+       }
+      },
+      "cap": {
+       "label": "Nominal capacity",
+       "map": {
+        "1824": "1.5-2 ton",
+        "2430": "2-2.5 ton",
+        "3030": "2.5 ton",
+        "3036": "2.5-3 ton",
+        "3131": "2.5 ton",
+        "3137": "2.5-3 ton",
+        "3636": "3 ton",
+        "3642": "3-3.5 ton",
+        "3743": "3-3.5 ton",
+        "4860": "4-5 ton",
+        "4961": "4-5 ton"
+       }
+      },
+      "width": {
+       "label": "Furnace width",
+       "map": {
+        "A": "14 in",
+        "B": "17.5 in",
+        "C": "21 in",
+        "D": "24.5 in",
+        "N": "n/a (slab)"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "2": "R-22",
+        "4": "R-410A",
+        "6": "R-22 or R-410A"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman CAPF/CAUF/CHPF/CSCF coil catalog (nomenclature and capacity codes)",
+     "tests": [
+      {
+       "in": "CAPF3636B6",
+       "fields": {
+        "Coil type": "Upflow / downflow A-coil",
+        "Cabinet": "Cased, painted",
+        "Metering": "Flowrator (piston)",
+        "Nominal capacity": "3 ton",
+        "Furnace width": "17.5 in"
+       }
+      },
+      {
+       "in": "CHPF2430B6",
+       "fields": {
+        "Coil type": "Horizontal A-coil",
+        "Nominal capacity": "2-2.5 ton"
+       }
+      },
+      {
+       "in": "CSCF1824N6",
+       "fields": {
+        "Coil type": "Horizontal slab coil",
+        "Nominal capacity": "1.5-2 ton"
+       }
+      },
+      {
+       "in": "CAPF4860C6AA",
+       "fields": {
+        "Nominal capacity": "4-5 ton",
+        "Furnace width": "21 in"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-coil-capta",
+     "label": "Goodman / Amana / Daikin evaporator coil, newer nomenclature (CAPTA, CHPTA, CAPEA...)",
+     "type": "Indoor evaporator coil",
+     "re": "^C(?<app>[AH])(?<finish>[UPC])(?<exp>[FTE])(?<cfg>[AS])(?<cap>\\d{2})(?<height>14|18|22|26|30)(?<width>[ABCDN])(?<ref>[246])",
+     "decode": {
+      "app": {
+       "label": "Application",
+       "map": {
+        "A": "Upflow / downflow",
+        "H": "Horizontal"
+       }
+      },
+      "finish": {
+       "label": "Cabinet",
+       "map": {
+        "U": "Uncased",
+        "P": "Cased, painted",
+        "C": "Cased, unpainted"
+       }
+      },
+      "exp": {
+       "label": "Metering",
+       "map": {
+        "F": "Flowrator (piston)",
+        "T": "TXV",
+        "E": "Electronic expansion valve"
+       }
+      },
+      "cfg": {
+       "label": "Coil type",
+       "map": {
+        "A": "A-coil",
+        "S": "Slab coil"
+       }
+      },
+      "cap": {
+       "label": "Nominal capacity",
+       "kind": "tons"
+      },
+      "height": {
+       "label": "Cased height",
+       "kind": "number",
+       "unit": "in"
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14 in",
+        "B": "17.5 in",
+        "C": "21 in",
+        "D": "24.5 in",
+        "N": "n/a (slab)"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "2": "R-22",
+        "4": "R-410A",
+        "6": "R-22 or R-410A"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Goodman CAPTA coil specification sheet (CAPTA3626C4, nomenclature field list)",
+     "notes": "The spec sheet lists the fields (capacity, cased height, width) but its layout is hard to read; capacity-then-height order matches the published model list.",
+     "tests": [
+      {
+       "in": "CAPTA3626C4",
+       "fields": {
+        "Metering": "TXV",
+        "Coil type": "A-coil",
+        "Nominal capacity": "3 ton (36,000 BTU/h)",
+        "Cased height": "26 in",
+        "Cabinet width": "21 in",
+        "Refrigerant": "R-410A"
+       }
+      },
+      {
+       "in": "CAPTA1818A4",
+       "fields": {
+        "Nominal capacity": "1.5 ton (18,000 BTU/h)",
+        "Cabinet width": "14 in"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

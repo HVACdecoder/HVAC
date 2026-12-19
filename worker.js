@@ -1,0 +1,144 @@
+/* Cloudflare Pages "advanced mode" worker for the HVAC field codes website.
+ *
+ * - Every request except GET /relay is answered from the uploaded files (env.ASSETS), with the cache headers below.
+ * - GET /relay?url=<encoded manufacturer PDF link> downloads a manual for the app's "Save offline" button, because most
+ *   manufacturer sites don't let another website download their PDFs directly. It only fetches from hosts that appear
+ *   in the app's manuals list (allowlist written by scripts/build_site.py), re-checks the host on every redirect
+ *   (max 5), only passes through real PDFs (starts with %PDF) up to 100 MB, and never caches anything.
+ * - The whole site sits behind Cloudflare Access, which signs the owner in before this code runs.
+ *
+ * Source: site/_worker.js. scripts/build_site.py fills in the allowlist between the BUILD markers.
+ */
+
+// @@BUILD-START@@
+const ALLOW_HOSTS = ["alembic-api.mrcool.dev", "assets.americanwaterheater.com", "assets.aosmith.com", "assets.hotwater.com", "assets.lochinvar.com", "assets.reliancewaterheaters.com", "assets.statewaterheaters.com", "bradfordwhitecorp.s3.amazonaws.com", "cdn.globalimageserver.com", "climate.emerson.com", "d1-live.copeland.com", "daikinac.com", "daikincomfort.com", "docs.bradfordwhite.com", "docs.johnsoncontrols.com", "docs.mylinkdrive.com", "doxrepo.mrcool.com", "elibrary.tranetechnologies.com", "files.hvacnavigator.com", "files.myrheem.com", "help.noritz.com", "help.senville.com", "images.samsung.com", "legacy.lghvac.com", "library.mitsubishielectric.co.uk", "literature.nordyne.com", "media.rheem.com", "media.rinnai.us", "media.us.lg.com", "mobile.goodmanmfg.com", "mrcool.com", "navieninc.com", "noritz.com", "ocedev-fgai2020.ocecdn.oraclecloud.com", "pts.rheem.com", "rinnai.us", "s1-auth.emerson.com", "s3.amazonaws.com", "s7d2.scene7.com", "s7d9.scene7.com", "samsung-files.s3.us-east-1.amazonaws.com", "support-embed.noritz.com", "support.mrcool.com", "support.tranehome.com", "www.aosmithatlowes.com", "www.bosch-homecomfort.com", "www.daikincomfort.com", "www.greecomfort.com", "www.greecommercial.com", "www.hotwater.com", "www.lennox.com", "www.lghvac.com", "www.mrcool.com", "www.mylinkdrive.com", "www.navieninc.com", "www.panasonic.com", "www.resideo.com", "www.rheem.com", "www.rinnai.us", "www.shareddocs.com", "www.takagi.com", "www.trane.com", "www.yorknow.com"];
+const ALLOW_SUFFIXES = ["americanwaterheater.com", "aosmith.com", "aosmithatlowes.com", "bosch-homecomfort.com", "bradfordwhite.com", "copeland.com", "daikinac.com", "daikincomfort.com", "emerson.com", "goodmanmfg.com", "greecomfort.com", "greecommercial.com", "hotwater.com", "hvacnavigator.com", "johnsoncontrols.com", "lennox.com", "lg.com", "lghvac.com", "lochinvar.com", "mitsubishielectric.co.uk", "mrcool.com", "mrcool.dev", "mylinkdrive.com", "myrheem.com", "navieninc.com", "nordyne.com", "noritz.com", "panasonic.com", "reliancewaterheaters.com", "resideo.com", "rheem.com", "rinnai.us", "samsung.com", "senville.com", "statewaterheaters.com", "takagi.com", "trane.com", "tranehome.com", "tranetechnologies.com", "yorknow.com"];
+const HTTP_HOSTS = ["cdn.globalimageserver.com"];
+const VERSION = "f8d7ceb64ca4";
+// @@BUILD-END@@
+
+const MAX_BYTES = 100 * 1024 * 1024;
+const MAX_REDIRECTS = 5;
+const HOSTS = new Set(ALLOW_HOSTS.map(h => h.toLowerCase()));
+const HTTP = new Set(HTTP_HOSTS.map(h => h.toLowerCase()));
+const UA = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36';
+
+export function hostAllowed(host) {
+  host = String(host || '').toLowerCase().replace(/\.$/, '');
+  if (!host || /^[\d.]+$/.test(host) || host.includes(':')) return false;   // no bare IPs
+  if (HOSTS.has(host)) return true;
+  return ALLOW_SUFFIXES.some(s => host === s || host.endsWith('.' + s));
+}
+
+export function urlAllowed(raw) {
+  let u;
+  try { u = new URL(raw); } catch (e) { return null; }
+  if (u.username || u.password) return null;
+  if (u.port && !((u.protocol === 'https:' && u.port === '443') || (u.protocol === 'http:' && u.port === '80'))) return null;
+  if (u.protocol === 'https:') return hostAllowed(u.hostname) ? u : null;
+  if (u.protocol === 'http:') return HTTP.has(u.hostname.toLowerCase()) ? u : null;
+  return null;
+}
+
+const text = (status, msg) => new Response(msg + '\n', {
+  status, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }
+});
+
+// Read until we have at least `n` bytes (or the end), returning the chunks read so far.
+async function peek(reader, n) {
+  const chunks = []; let len = 0;
+  while (len < n) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value); len += value.byteLength;
+  }
+  const head = new Uint8Array(len); let o = 0;
+  for (const c of chunks) { head.set(c, o); o += c.byteLength; }
+  return head;
+}
+const hasPdfMagic = b => { for (let i = 0; i + 3 < Math.min(b.length, 1024); i++) if (b[i] === 0x25 && b[i + 1] === 0x50 && b[i + 2] === 0x44 && b[i + 3] === 0x46) return true; return false; };
+
+export async function relay(request) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return text(405, 'Only GET');
+  // Same-origin only: the app's own pages may call this, other websites may not.
+  const sfs = request.headers.get('sec-fetch-site');
+  if (sfs && sfs !== 'same-origin' && sfs !== 'none') return text(403, 'Not allowed from another site');
+  const raw = new URL(request.url).searchParams.get('url');
+  if (!raw) return text(400, 'Missing url');
+  let target = urlAllowed(raw);
+  if (!target) return text(403, 'That site is not on the manuals list');
+
+  let resp;
+  for (let hop = 0; ; hop++) {
+    try {
+      resp = await fetch(target.href, { method: 'GET', redirect: 'manual', headers: { 'user-agent': UA, accept: 'application/pdf,*/*;q=0.8', 'accept-language': 'en-US,en;q=0.9' } });
+    } catch (e) { return text(502, 'Could not reach the manufacturer site'); }
+    if ([301, 302, 303, 307, 308].includes(resp.status)) {
+      const loc = resp.headers.get('location');
+      if (!loc) return text(502, 'Redirect without a location');
+      if (hop >= MAX_REDIRECTS) return text(508, 'Too many redirects');
+      let next;
+      try { next = new URL(loc, target); } catch (e) { return text(502, 'Bad redirect'); }
+      const ok = urlAllowed(next.href);
+      if (!ok) return text(403, 'The link redirects to a site that is not on the manuals list');
+      try { resp.body && resp.body.cancel(); } catch (e) {}
+      target = ok;
+      continue;
+    }
+    break;
+  }
+  if (!resp.ok) return text(502, 'The manufacturer site answered ' + resp.status);
+  const len = +resp.headers.get('content-length') || 0;
+  if (len > MAX_BYTES) { try { resp.body.cancel(); } catch (e) {} return text(413, 'File is larger than 100 MB'); }
+  if (!resp.body) return text(415, 'Not a PDF');
+
+  const reader = resp.body.getReader();
+  const head = await peek(reader, 1024);
+  if (!hasPdfMagic(head)) { try { reader.cancel(); } catch (e) {} return text(415, 'Not a PDF'); }
+
+  let sent = head.byteLength;
+  const body = new ReadableStream({
+    start(c) { if (head.byteLength) c.enqueue(head); },
+    async pull(c) {
+      const { done, value } = await reader.read();
+      if (done) { c.close(); return; }
+      sent += value.byteLength;
+      if (sent > MAX_BYTES) { try { reader.cancel(); } catch (e) {} c.error(new Error('too large')); return; }
+      c.enqueue(value);
+    },
+    cancel() { try { reader.cancel(); } catch (e) {} }
+  });
+  const headers = { 'content-type': 'application/pdf', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'content-disposition': 'inline' };
+  if (len) headers['content-length'] = String(len);
+  return new Response(request.method === 'HEAD' ? null : body, { status: 200, headers });
+}
+
+// ---------- static files ----------
+const MIME = { '.mjs': 'text/javascript; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webmanifest': 'application/manifest+json', '.json': 'application/json', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+export function cacheControl(path) {
+  if (path === '/' || /\/index\.html$/.test(path) || path === '/sw.js' || path.endsWith('.webmanifest')) return 'no-cache';
+  // big vendor files that only change with a library upgrade
+  if (/^\/(ocr|pdfjs|fonts)\//.test(path) || /\/(icon[\w-]*|apple-touch-icon)\.(png|svg)$/.test(path)) return 'private, max-age=604800';
+  return 'private, no-cache';   // app code and data: revalidated (cheap 304s); the offline copy comes from the service worker
+}
+
+export async function assets(request, env) {
+  const resp = await env.ASSETS.fetch(request);
+  if (resp.status >= 300 && resp.status !== 304) return resp;
+  const path = new URL(request.url).pathname;
+  const out = new Response(resp.body, resp);
+  out.headers.set('cache-control', cacheControl(path));
+  out.headers.set('x-content-type-options', 'nosniff');
+  const ext = (path.match(/\.[a-z0-9]+$/i) || [''])[0].toLowerCase();
+  if (MIME[ext] && resp.status === 200) out.headers.set('content-type', MIME[ext]);
+  if (path === '/sw.js') out.headers.set('service-worker-allowed', '/');
+  return out;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/relay') return relay(request);
+    return assets(request, env);
+  }
+};

@@ -1,0 +1,1272 @@
+{
+ "match": [
+  {
+   "equipmentId": "trane-link-comfortlink-outdoor",
+   "prefixes": [
+    "4TWV",
+    "4TTV",
+    "4A6V",
+    "4A7V",
+    "4TWL9",
+    "5TWV0",
+    "5TWV8",
+    "5TTV0",
+    "5TTV8",
+    "2TWZ9",
+    "2TTZ9"
+   ],
+   "source": "data.json models; https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/ODR-SVN006C-EN_06262026.pdf (5TWV0/5TTV0 Link); https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-BC53D1-7_02012009 (2TWZ9 ComfortLink II)"
+  },
+  {
+   "equipmentId": "trane-link-comfortlink-indoor",
+   "prefixes": [
+    "TAM8",
+    "TAM9",
+    "TEM8",
+    "AAM8"
+   ],
+   "source": "data.json models"
+  },
+  {
+   "equipmentId": "trane-tam7-air-handler",
+   "prefixes": [
+    "TAM7",
+    "AAM7"
+   ],
+   "source": "data.json models; https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-GJ34D1-6_03012017"
+  },
+  {
+   "equipmentId": "x2-trane-s9x2-s9x1-s9b1",
+   "prefixes": [
+    "S9X2",
+    "S9X1",
+    "S9B1"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX002C-EN_11212026.pdf"
+  },
+  {
+   "equipmentId": "x2-trane-s8x2-s8x1",
+   "prefixes": [
+    "S8X2",
+    "S8X1"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX008A-EN_10312026.pdf"
+  },
+  {
+   "equipmentId": "x2-trane-s9v2-vs-full",
+   "prefixes": [
+    "S9V2"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX001D-EN_11212026.pdf"
+  },
+  {
+   "equipmentId": "trane-furnace-single-stage-ifc",
+   "prefixes": [
+    "TUD1",
+    "TDD1",
+    "TUH1",
+    "TDH1",
+    "AUD1",
+    "ADD1",
+    "AUH1",
+    "ADH1",
+    "M951"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH93D1-1A-EN_07062020"
+  },
+  {
+   "equipmentId": "trane-furnace-vs-inducer-ifc",
+   "prefixes": [
+    "TUD2B060ACV",
+    "AUD2B060ACV",
+    "TUD2B080ACV",
+    "AUD2B080ACV",
+    "TUD2C080ACV",
+    "AUD2C080ACV",
+    "TUD2B100ACV",
+    "AUD2B100ACV",
+    "TUD2C100ACV",
+    "AUD2C100ACV",
+    "TUD2D120ACV",
+    "AUD2D120ACV",
+    "TUD2D140ACV",
+    "AUD2D140ACV",
+    "TDD2B060ACV",
+    "ADD2B060ACV",
+    "TDD2B080ACV",
+    "ADD2B080ACV",
+    "TDD2C100ACV",
+    "ADD2C100ACV",
+    "TDD2D120ACV",
+    "ADD2D120ACV",
+    "TUY",
+    "AUY",
+    "TDY",
+    "ADY"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH76D1-1A-EN_07062020; https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH41D1-1_01012008"
+  },
+  {
+   "equipmentId": "trane-furnace-two-stage-ifc-kit15943",
+   "prefixes": [
+    "TUD2A040A9242",
+    "AUD2A040A9242",
+    "TUD2B060A9362",
+    "AUD2B060A9362",
+    "TUD2B080A9362",
+    "AUD2B080A9362",
+    "TUD2C100A9482",
+    "AUD2C100A9482",
+    "TUD2D120A9602",
+    "AUD2D120A9602",
+    "TUD2D140A9602",
+    "AUD2D140A9602",
+    "TDD2A040A9242",
+    "ADD2A040A9242",
+    "TDD2B080A9362",
+    "ADD2B080A9362",
+    "TUD040R924",
+    "AUD040R924",
+    "TUD080R936",
+    "AUD080R936",
+    "TUD100R948",
+    "AUD100R948",
+    "TUD120R960",
+    "AUD120R960",
+    "TDD060R936",
+    "ADD060R936",
+    "TDD100R960",
+    "ADD100R960",
+    "TDD140R960",
+    "ADD140R960"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH61D1-4A-EN_07062020"
+  },
+  {
+   "equipmentId": "trane-furnace-communicating-ifc",
+   "prefixes": [
+    "TUHMC120",
+    "AUHMC120",
+    "CNT05141",
+    "CNT04829",
+    "CNT05457"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH50D1-2_08012009 (manual index lists AUHMC120/TUHMC120); board part numbers from data.json"
+  },
+  {
+   "equipmentId": "goodman-comfortbridge-outdoor",
+   "prefixes": [
+    "ASXC16",
+    "ASXC18",
+    "ASZC16",
+    "ASZC18",
+    "DSXC16",
+    "DSXC18",
+    "DSZC16",
+    "DSZC18",
+    "GSXC16",
+    "GSXC18",
+    "GSZC16",
+    "GSZC18",
+    "GSZC7"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6200007R27.pdf"
+  },
+  {
+   "equipmentId": "goodman-legacy-comm-led",
+   "prefixes": [
+    "ASXC",
+    "ASZC",
+    "DSXC",
+    "DSZC"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6200007R17.pdf (units built before the PCBHR104 change, e.g. ASXC160(24/36)1BD and earlier, used PCBHR103)"
+  },
+  {
+   "equipmentId": "goodman-comfortbridge-ah",
+   "prefixes": [
+    "AVPTC",
+    "MBVC"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6200007R27.pdf"
+  },
+  {
+   "equipmentId": "x2-goodman-gmvc96-ba",
+   "prefixes": [
+    "GMVC96",
+    "AMVC96",
+    "GCVC96",
+    "ACVC96"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612014R3.pdf; https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612023R2.pdf"
+  },
+  {
+   "equipmentId": "x2-goodman-gmvm97-ba",
+   "prefixes": [
+    "GMVM97",
+    "AMVM97",
+    "GCVM97",
+    "ACVM97"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612015R9.pdf"
+  },
+  {
+   "equipmentId": "x2-goodman-gmec96-tricolor",
+   "prefixes": [
+    "GMEC96",
+    "AMEC96",
+    "GCEC96",
+    "ACEC96"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612013R10.pdf"
+  },
+  {
+   "equipmentId": "x2-goodman-gmss9-red-led",
+   "prefixes": [
+    "GMSS92",
+    "GMSS96",
+    "GCSS92",
+    "GCSS96",
+    "AMSS92",
+    "AMSS96",
+    "ACSS92",
+    "ACSS96",
+    "VMSS9",
+    "VCSS9"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612012R8.pdf"
+  },
+  {
+   "equipmentId": "x2-goodman-9s-9c-3digit-full",
+   "prefixes": [
+    "GM9S92",
+    "GM9S96",
+    "GC9S96",
+    "AM9S92",
+    "AM9S96",
+    "AC9S96",
+    "VM9S96",
+    "VC9S96",
+    "GR9S80",
+    "GD9S80",
+    "AR9S80",
+    "AD9S80",
+    "VR9S80",
+    "VD9S80",
+    "GM9C80",
+    "GC9C80",
+    "AM9C80",
+    "AC9C80"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612022R1.pdf; https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621301.pdf; https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621007R2.pdf"
+  },
+  {
+   "equipmentId": "x2-daikin-dr96tn-dr9xsn-full",
+   "prefixes": [
+    "DR96TN",
+    "DD96TN",
+    "DR92SN",
+    "DR96SN",
+    "DD96SN",
+    "GR9T96",
+    "AR9T96",
+    "GD9T96",
+    "AD9T96",
+    "GR9S92",
+    "GR9S96",
+    "AR9S92",
+    "AR9S96",
+    "GD9S96",
+    "AD9S96"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612304R1.pdf (covers DR96TN/GR9T96/AR9T96/AD9T96/GD9T96); https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612301R1.pdf (covers AR9S9/GR9S9/DR92SN/DR96SN/DD96SN)"
+  },
+  {
+   "equipmentId": "goodman-furnace-red-led-legacy",
+   "prefixes": [
+    "GMS8",
+    "GMH8",
+    "GDS8",
+    "GDH8",
+    "GHS8",
+    "GME8",
+    "AMS8",
+    "AMH8",
+    "ADS8",
+    "ADH8"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-359J.pdf"
+  },
+  {
+   "equipmentId": "goodman-furnace-comfortnet-pcbkf",
+   "prefixes": [
+    "DM80VC",
+    "DC80VC",
+    "DD80VC",
+    "DM96VC",
+    "DC96VC",
+    "GMVC95",
+    "AMVC95",
+    "GCVC95",
+    "ACVC95",
+    "GCVC90",
+    "ACVC90",
+    "GMVC80",
+    "GMVC81",
+    "AMVC80",
+    "AMVC81",
+    "ADVC80",
+    "ADVC81"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612010R7.pdf; https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6621001R6.pdf; https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612002R4.pdf and RS6612008R5.pdf (manual index lists PCBKF104 for GMVC95/GCVC9 and GMVC8/AMVC8/ADVC8)"
+  },
+  {
+   "equipmentId": "goodman-furnace-3digit-comfortbridge",
+   "prefixes": [
+    "GRVT80",
+    "GDVT80",
+    "ARVT80",
+    "ADVT80"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621305R2.pdf"
+  },
+  {
+   "equipmentId": "daikin-fit",
+   "prefixes": [
+    "DX6VSA",
+    "DX6VSS",
+    "DZ6VSA",
+    "DX6VS",
+    "DZ6VS"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/SIUS612209EB.pdf"
+  },
+  {
+   "equipmentId": "rheem-defrost-control",
+   "prefixes": [
+    "RP14",
+    "UP14"
+   ],
+   "source": "https://files.myrheem.com/webpartners/ProductDocuments/723FE3DB-04AA-4E3F-998C-E2DF25D0259E.pdf"
+  },
+  {
+   "equipmentId": "x1-rheem-r96v-comm-7seg",
+   "prefixes": [
+    "R96V",
+    "U96V",
+    "R96MDV",
+    "U96MDV"
+   ],
+   "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/92-24161-124-08_R96V_Multi_Reduced.pdf"
+  },
+  {
+   "equipmentId": "rheem-furnace-7seg-single-stage",
+   "prefixes": [
+    "R95P",
+    "U95P",
+    "R801T",
+    "U801T",
+    "S801T"
+   ],
+   "source": "data.json models"
+  },
+  {
+   "equipmentId": "rheem-furnace-801t-uln",
+   "prefixes": [
+    "R801T",
+    "U801T"
+   ],
+   "source": "data.json models (ULN units carry the same R801T/U801T prefix; confirm Ultra-Low NOx on the rating plate)"
+  },
+  {
+   "equipmentId": "nordyne-furnace-g6r-utec",
+   "prefixes": [
+    "G6RC",
+    "G6RD",
+    "G6RL",
+    "FG6RC",
+    "FG6RD",
+    "FG6RL",
+    "KG6RC",
+    "KG6RD",
+    "KG6RL"
+   ],
+   "source": "data.json models; https://literature.nordyne.com/pdf/708128f.pdf (parts list naming G6RD/FG6R*/KG6R*)"
+  },
+  {
+   "equipmentId": "wr-50a55-843",
+   "prefixes": [
+    "50A55843",
+    "50A55"
+   ],
+   "source": "data.json models"
+  },
+  {
+   "equipmentId": "wr-50a65-843",
+   "prefixes": [
+    "50A65843",
+    "50A65"
+   ],
+   "source": "data.json models"
+  },
+  {
+   "equipmentId": "wr-50m56u-843",
+   "prefixes": [
+    "50M56U843",
+    "50M56U",
+    "50M56289"
+   ],
+   "source": "data.json models"
+  },
+  {
+   "equipmentId": "wr-50m56x-843",
+   "prefixes": [
+    "50M56X843",
+    "50M56X"
+   ],
+   "source": "https://media.copeland.com/7699e174-1750-402a-9b0b-b16b010c4c05/0037-7827001%20-%2050M56X-843%20installation%20Instructions%20(EF).pdf"
+  },
+  {
+   "equipmentId": "honeywell-s9200u1000",
+   "prefixes": [
+    "S9200U1000",
+    "S9200U"
+   ],
+   "source": "data.json models"
+  },
+  {
+   "equipmentId": "honeywell-smartvalve-sv9x",
+   "prefixes": [
+    "SV9410",
+    "SV9420",
+    "SV9510",
+    "SV9520",
+    "SV9610",
+    "SV9620",
+    "ST9160"
+   ],
+   "source": "data.json models"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "x2-trane-s9x2-s9x1-s9b1"
+   ],
+   "prefixes": [
+    "S9X2",
+    "S9X1",
+    "S9B1"
+   ],
+   "name": "Run Test Mode (component test)",
+   "purpose": "Cycles the inducer, igniter and blower speeds without lighting the burner so you can watch each part work.",
+   "steps": [
+    "Clear any thermostat call and let fan-off delays finish (display shows IdL).",
+    "Press MENU repeatedly until 'run' (Run Test Mode) shows on the IFC display.",
+    "Press OPTION. The LED flashes three times and the test starts.",
+    "Sequence: inducer low 30 s → inducer high 30 s (S9X2 only) → igniter 10 s → blower 1st-stage cool speed 10 s → 2nd-stage cool speed 10 s (not S9B1) → 1st-stage gas-heat speed 10 s → 2nd-stage gas-heat speed 10 s (S9X2 only).",
+    "The sequence runs three times in total unless you exit."
+   ],
+   "exit": "Press MENU once, cycle power to the furnace, or give a thermostat call for heat/cool/fan.",
+   "warnings": [
+    "Igniter gets hot enough to burn – keep hands clear.",
+    "Does not fire the burner or start the outdoor unit; use a real heat call to check ignition and flame.",
+    "Only touch the MENU and OPTION buttons on the IFC – line voltage is present."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX002C-EN_11212026.pdf (Figure 179, Run test mode)"
+  },
+  {
+   "equipmentIds": [
+    "x2-trane-s8x2-s8x1"
+   ],
+   "prefixes": [
+    "S8X2",
+    "S8X1"
+   ],
+   "name": "Run Test Mode (component test)",
+   "purpose": "Cycles the inducer, igniter and blower speeds without lighting the burner so you can watch each part work.",
+   "steps": [
+    "Clear any thermostat call and wait for IdL on the display.",
+    "Press MENU until 'run' shows on the IFC display.",
+    "Press OPTION. The LED flashes three times and the test starts.",
+    "Sequence: inducer low 30 s → inducer high 30 s → igniter 10 s → blower cool speeds 10 s each → gas-heat speeds 10 s each (2nd-stage steps skipped on single-stage models).",
+    "Sequence repeats two more times unless exited."
+   ],
+   "exit": "Press MENU once, cycle power, or give a valid thermostat call.",
+   "warnings": [
+    "Igniter is hot during the test.",
+    "The burner is not lit and the outdoor unit does not run in this test.",
+    "Line voltage present with the blower door off – touch only MENU/OPTION."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX008A-EN_10312026.pdf (Figure 78, S8X1/S8X2 run test mode)"
+  },
+  {
+   "equipmentIds": [
+    "x2-trane-s9x2-s9x1-s9b1",
+    "x2-trane-s8x2-s8x1"
+   ],
+   "prefixes": [
+    "S9X2",
+    "S9X1",
+    "S9B1",
+    "S8X2",
+    "S8X1"
+   ],
+   "name": "Fault recall – Last 6 Faults (L6F)",
+   "purpose": "Shows the six most recent stored error codes on the IFC display and lets you clear them.",
+   "steps": [
+    "With the furnace idle (IdL), press MENU until 'L6F' shows.",
+    "Press OPTION to step into the menu and read the stored codes (e.g. E3.1, E04).",
+    "To clear: while in L6F, hold OPTION at least 5 s, then release – three dashes flash three times to confirm."
+   ],
+   "exit": "Press MENU to move on; the display returns to status on its own after a short time.",
+   "warnings": [
+    "Write the codes down before clearing them."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX002C-EN_11212026.pdf (Figure 175–178, Integrated Furnace Control Menu)"
+  },
+  {
+   "equipmentIds": [
+    "x2-trane-s9v2-vs-full"
+   ],
+   "prefixes": [
+    "S9V2"
+   ],
+   "name": "Run Test Mode (ru1–ru7)",
+   "purpose": "Steps the IFC through seven component tests (inducer, igniter, blower) without a thermostat call.",
+   "steps": [
+    "Remove any thermostat call; display should read IdL.",
+    "Press MENU until 'run' (Run Test Mode) appears.",
+    "Press OPTION to start; the display steps through ru1 to ru7.",
+    "To pause on a step for measurements, press OPTION – the display shows HLD (not available on ru3, the igniter step)."
+   ],
+   "exit": "Not spelled out in the S9V2 manual; on the sister S9X/S8X IFCs pressing MENU, cycling power, or a thermostat call ends the test.",
+   "warnings": [
+    "Igniter step (ru3) cannot be held and gets very hot.",
+    "Line voltage present with the door off."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX001D-EN_11212026.pdf (Figure 135 segment menu, p. 81)"
+  },
+  {
+   "equipmentIds": [
+    "x2-trane-s9v2-vs-full"
+   ],
+   "prefixes": [
+    "S9V2"
+   ],
+   "name": "Fault recall – Last 6 Faults (L6F)",
+   "purpose": "Displays and clears the last six stored faults.",
+   "steps": [
+    "Press MENU until 'L6F' (Last 6 Faults) appears.",
+    "Press OPTION to enter; the last six faults can be viewed.",
+    "To clear: in L6F press OPTION to enter, then hold OPTION at least 5 s and release – three dashes flash three times."
+   ],
+   "exit": "Press MENU or wait for the display to return to status.",
+   "warnings": [
+    "Factory reset is a different action (MENU + OPTION together 15 s in idle) – don't hold both buttons unless you mean to reset settings."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX001D-EN_11212026.pdf (Fault Code Recovery, p. 82)"
+  },
+  {
+   "equipmentIds": [
+    "trane-furnace-vs-inducer-ifc"
+   ],
+   "prefixes": [
+    "TUY",
+    "AUY",
+    "TDY",
+    "ADY"
+   ],
+   "name": "Fault recall at power-up (last 4)",
+   "purpose": "The IFC replays its last four faults on the red LED every time power is applied.",
+   "steps": [
+    "Turn power off at the furnace switch/disconnect, then back on.",
+    "Watch the red LED: the newest stored fault flashes first, oldest last, with a 2 s pause between codes.",
+    "Green LED stays solid during the replay. Solid-red codes are not replayed."
+   ],
+   "exit": "Automatic – after the replay the LEDs return to normal status (red LED blinks once every 20 s).",
+   "warnings": [
+    "Documented for the KIT15017-15020 (*UY/*DY) IFC; the KIT17399 (*UD2/*DD2 ACV) instructions do not mention it."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH41D1-1_01012008 (Fault Code Recovery, p. 17)"
+  },
+  {
+   "equipmentIds": [
+    "trane-furnace-communicating-ifc"
+   ],
+   "prefixes": [
+    "TUHMC120",
+    "AUHMC120",
+    "CNT05141",
+    "CNT04829",
+    "CNT05457"
+   ],
+   "name": "Alert recall at power-up (last 4) / Last Four Faults menu",
+   "purpose": "Replays the four most recent alerts on the red LED after power-up; the same list is on the comfort control.",
+   "steps": [
+    "Cycle power to the furnace.",
+    "Watch the red alert LED: newest alert flashes first, oldest last, 2 s pause between codes. Solid-red codes are not included.",
+    "Or read them on the communicating comfort control under the 'Last Four Faults' menu item.",
+    "Alerts can be reset from the comfort control; the IFC confirms by lighting red and green LEDs for 2 s."
+   ],
+   "exit": "Automatic after the replay.",
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH46D1-2_08012009 (Diagnostic Features); same text in https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH42D1-2_08012009 and https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH50D1-2_08012009"
+  },
+  {
+   "equipmentIds": [
+    "trane-link-comfortlink-outdoor",
+    "trane-link-comfortlink-indoor"
+   ],
+   "prefixes": [
+    "5TWV0",
+    "5TWV8",
+    "5TTV0",
+    "5TTV8"
+   ],
+   "name": "Charging Mode – Cooling (Link variable-speed test mode)",
+   "purpose": "Runs the variable-speed outdoor unit and indoor blower at the fixed speed used to set or verify charge by subcooling.",
+   "steps": [
+    "Open the Technician menus on the UX360 thermostat (or connect with the Link Technician Mobile App).",
+    "Go to Test Modes and choose 'Charging Mode-Cooling'.",
+    "Follow the on-screen prompts.",
+    "Outdoor temperature must be 55–120 °F and indoor 70–80 °F; read subcooling against the nameplate/Service Facts value with line-length corrections."
+   ],
+   "exit": "End the test from the thermostat/app screen.",
+   "warnings": [
+    "This is the only approved way to set or verify charge on these variable-speed units.",
+    "If it is too cold, come back when conditions allow."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/ODR-SVN006C-EN_06262026.pdf (Start-Up and System Charge Adjustment, p. 26–27)"
+  },
+  {
+   "equipmentIds": [
+    "trane-link-comfortlink-outdoor"
+   ],
+   "prefixes": [
+    "5TWV0",
+    "5TWV8"
+   ],
+   "name": "Forced defrost (FRC DFT TEST)",
+   "purpose": "Forces the Link variable-speed heat pump into a defrost cycle to check defrost operation.",
+   "steps": [
+    "System must be running in heat mode with a thermostat demand.",
+    "On the UX360 thermostat Technician menus or the Link Technician Mobile App, open the defrost test (FRC DFT / DFC TEST).",
+    "Press ENTER to start. 'TEST IN PROGRESS' and the coil temperature show; the home screen shows DEFROST.",
+    "Defrost ends on coil temperature or after the 15-minute maximum; 'TEST COMPLETE' shows for 10 s."
+   ],
+   "exit": "Automatic at defrost termination. If a defrost fault occurs the test stops and posts an alert.",
+   "warnings": [
+    "Heat mode only."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/ODR-SVN006C-EN_06262026.pdf (Defrost Control – Forced Defrost, p. 31)"
+  },
+  {
+   "equipmentIds": [
+    "trane-link-comfortlink-outdoor",
+    "trane-link-comfortlink-indoor"
+   ],
+   "prefixes": [
+    "4TWV",
+    "4TTV",
+    "4A6V",
+    "4A7V",
+    "4TWL9",
+    "TAM8",
+    "TAM9",
+    "TEM8",
+    "AAM8"
+   ],
+   "name": "Service Menu > Test Modes (ComfortLink II XL850 control)",
+   "purpose": "Runs blower, cooling, heat-pump, indoor heat, charging, checkout (variable speed with forced defrost) and pump-down test modes from the comfort control.",
+   "steps": [
+    "On the XL850 go to Menu > Service > Technician Access > Proceed.",
+    "Open Service Menu > Test Modes.",
+    "Non-variable speed: pick Test Blower, Test Cool (stage 1/2), Test Compressor Heat, Test Indoor Heat, Compressor + Indoor Heat, or humidifier/aux.",
+    "Variable speed: Charging Mode-Cooling (charge by subcooling, 55–120 °F outdoor, 70–80 °F indoor), Check Charge Mode-Heating, Checkout Mode Cooling/Heating (set compressor %, forced defrost available from the heating checkout screen), Pump Down Mode Cooling/Heating."
+   ],
+   "exit": "Stop the test from the screen; every test mode ends on its own after 60 minutes.",
+   "warnings": [
+    "Check Charge Mode-Heating is for comparison only – not an approved way to set charge.",
+    "Pump-down modes run the compressor at full speed – watch pressures."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD73D1-9E-EN_08102023.pdf (8.1 Test Modes, p. 19)"
+  },
+  {
+   "equipmentIds": [
+    "trane-link-comfortlink-outdoor",
+    "trane-link-comfortlink-indoor"
+   ],
+   "prefixes": [
+    "4TWV",
+    "4TTV",
+    "4A6V",
+    "4A7V",
+    "4TWL9",
+    "TAM8",
+    "TAM9",
+    "TEM8",
+    "AAM8"
+   ],
+   "name": "Alert history (ComfortLink II XL850 control)",
+   "purpose": "Shows current alerts and alerts cleared in the last 30 days, with time stamps and likely causes.",
+   "steps": [
+    "Menu > Service > Technician Access > Proceed.",
+    "Service Menu > Diagnostics.",
+    "Choose Current Alerts or Alert History; tap an alert code for details and possible causes."
+   ],
+   "exit": "Back out of the menu.",
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD73D1-9E-EN_08102023.pdf (8.3 Diagnostics, p. 20)"
+  },
+  {
+   "equipmentIds": [
+    "trane-link-comfortlink-outdoor"
+   ],
+   "prefixes": [
+    "2TWZ9"
+   ],
+   "name": "Forced defrost / speed-up (AOC TEST pins)",
+   "purpose": "Starts a defrost cycle or speeds up defrost timings using the test pins on the ComfortLink II heat pump defrost control.",
+   "steps": [
+    "Unit running in heat mode. Find the pin block on the outdoor control: TEST_COMMON, TST and FRC_DFT.",
+    "Forced defrost: short TEST_COMMON to FRC_DFT for about 2 seconds.",
+    "Remove the short as soon as defrost starts.",
+    "Speed-up: shorting TEST_COMMON to TST speeds up all defrost-board timings; remove it to return to normal.",
+    "Normal board: status LED flashes once per second and about 12 VDC between D and B."
+   ],
+   "exit": "Remove the short; defrost ends normally on coil temperature/time. Leaving TEST_COMMON open = normal operation.",
+   "warnings": [
+    "High voltage in the control box – use an insulated jumper and keep clear of fan and terminals.",
+    "Never leave a jumper on the test pins."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-BC53D1-7_02012009 (F. Defrost Control / Defrost Control Checkout, p. 3–4)"
+  },
+  {
+   "equipmentIds": [
+    "goodman-comfortbridge-outdoor",
+    "goodman-legacy-comm-led"
+   ],
+   "prefixes": [
+    "ASZC",
+    "DSZC",
+    "GSZC"
+   ],
+   "name": "Forced defrost (TEST + RECALL buttons)",
+   "purpose": "Advances a communicating Goodman/Amana/Daikin heat pump into defrost to check the defrost sequence.",
+   "steps": [
+    "Power on, unit not running. Set the thermostat to call for heat.",
+    "On the outdoor UC control, press TEST and RECALL together for about 3 seconds, then release.",
+    "Unit should go into defrost immediately.",
+    "Check: 24 V across C and O (skip on fully communicating systems), frost melting, compressor running, 24 V across W2 and C.",
+    "If it does not behave as above, the control is suspect."
+   ],
+   "exit": "Defrost ends on coil temperature (~75 °F) or the 10-minute maximum. Set thermostat to OFF and kill power before removing any meter leads/wires.",
+   "warnings": [
+    "High voltage in the outdoor control box."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6200007R27.pdf (Testing Defrost Control – Communicating Units, p. 42; Defrost Cycle, p. 22)"
+  },
+  {
+   "equipmentIds": [
+    "goodman-comfortbridge-ah"
+   ],
+   "prefixes": [
+    "AVPTC",
+    "MBVC"
+   ],
+   "name": "Fault history (last 6) – push-button menu",
+   "purpose": "Shows the six most recent fault codes on the air handler 7-segment display and lets you clear them.",
+   "steps": [
+    "From the status display, press the RIGHT button once (fault-history menu, FC).",
+    "Use LEFT or RIGHT to review the stored faults (six most recent).",
+    "The same menu lets you clear the fault codes if desired – an option that is flashing is not selected until CENTER is pressed twice."
+   ],
+   "exit": "Press any two buttons together, or wait 30 s, to return to the status menu.",
+   "warnings": [
+    "Goodman recommends clearing the fault history after service so old codes don't mislead the next visit."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6200007R27.pdf (Air Handler Display menu table p. 61–62; wiring diagram note 5)"
+  },
+  {
+   "equipmentIds": [],
+   "prefixes": [
+    "GSZ13",
+    "GSZ14",
+    "SSZ14"
+   ],
+   "name": "Defrost board test (PCBDM TEST pins)",
+   "purpose": "Checks the PCBDM-style defrost control sequence on non-communicating Goodman heat pumps.",
+   "steps": [
+    "Power on, unit not running.",
+    "Jumper the defrost thermostat input: DFT to R (marked R-DFT on PCBDM133/PCBDM160).",
+    "Place a jumper across the TEST pins on the defrost board.",
+    "Call for heat. The unit should enter defrost within about 21 seconds.",
+    "Remove the TEST-pin jumper immediately.",
+    "Check: 24 V across C and O (O-RV on PCBDM133/160); line voltage across DF1–DF2 (fan relay open); 24 V across W2 (W on PCBDM133/160) and C."
+   ],
+   "exit": "Set thermostat OFF and disconnect power before removing the DFT jumper and any test leads. Remove the DFT jumper before returning the unit to service.",
+   "warnings": [
+    "PCBDM133/PCBDM160 boards have a 3-minute compressor off delay and (as shipped) pause the compressor 30 s at defrost start and end.",
+    "High voltage in the control box.",
+    "Never leave either jumper in place."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6200008R4.pdf (S-24 Testing Defrost Control); same procedure in https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6300011R15.pdf"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-gmvc96-ba"
+   ],
+   "prefixes": [
+    "GMVC96",
+    "AMVC96",
+    "GCVC96",
+    "ACVC96"
+   ],
+   "name": "Fault recall – Last 6 Faults (L6F)",
+   "purpose": "Lists the last six faults stored by the furnace control and lets you clear inactive ones.",
+   "steps": [
+    "From the Status menu press RIGHT (or LEFT) until 'L6F' shows.",
+    "Press CENTER to enter; use LEFT/RIGHT to read each stored code.",
+    "To clear: while in L6F hold CENTER 5 s – the display flashes three times when non-active faults are cleared."
+   ],
+   "exit": "Press any two buttons together or wait 30 s with no presses to return to the Status menu.",
+   "warnings": [
+    "A repeated fault is stored at most three times in a row."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612014R3.pdf (System Operation – Clearing Faults/Diagnostics, p. 34–35)"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-gmvc96-ba"
+   ],
+   "prefixes": [
+    "GMVC96",
+    "AMVC96",
+    "GCVC96",
+    "ACVC96"
+   ],
+   "name": "Gas Pressure Test (gPt) – run high fire",
+   "purpose": "Locks the furnace at 100% firing rate so manifold pressure can be measured.",
+   "steps": [
+    "Connect a manometer to the gas valve outlet pressure tap.",
+    "With the on-board buttons, go to the 'gPt' menu and select YES.",
+    "Furnace runs high fire for 5 minutes. Expected NG high stage 3.2–3.8 in. w.c. (nominal 3.5).",
+    "Longer test: with no communicating 1-2-R-C wires connected (and any RJ12 accessory module unplugged), give a W call – the furnace runs at 100% continuously."
+   ],
+   "exit": "gPt: after 5 minutes or press any of the three buttons. Long test: remove the W call.",
+   "warnings": [
+    "Goodman recommends the CoolCloud app for functional tests.",
+    "Inlet gas pressure must match the rating plate with all other gas appliances running."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612014R3.pdf (Run High Fire); same gPt procedure in https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612023R2.pdf"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-gmvm97-ba"
+   ],
+   "prefixes": [
+    "GMVM97",
+    "AMVM97",
+    "GCVM97",
+    "ACVM97"
+   ],
+   "name": "Fault recall – Last 6 Faults (L6F)",
+   "purpose": "Lists and clears stored alarms on the modulating furnace control.",
+   "steps": [
+    "From the Status menu press RIGHT until 'L6F' shows.",
+    "Press CENTER to enter and scroll the stored codes with LEFT/RIGHT.",
+    "To clear: in L6F hold CENTER 5 s; the display flashes three times."
+   ],
+   "exit": "Press two buttons together or wait 30 s.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612015R9.pdf (Clearing Faults)"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-gmvm97-ba"
+   ],
+   "prefixes": [
+    "GMVM97",
+    "AMVM97",
+    "GCVM97",
+    "ACVM97"
+   ],
+   "name": "Gas Pressure Test (gPt) – run high / low fire",
+   "purpose": "Holds 100% firing for manifold pressure checks; a second procedure holds low fire.",
+   "steps": [
+    "Manometer on the outlet pressure tap.",
+    "High fire: go to 'gPt' with the buttons and select YES – runs 100% for 5 minutes (NG nominal 3.5 in. w.c. at 100%, 0.9 at 50%).",
+    "Long high-fire test: no communicating 1-2-R-C wires connected, give a W call – runs 100% continuously.",
+    "Low fire: same wiring condition, give a W call, let it start ignition, remove W until display shows IdL, then call W again – it runs low fire for more than 5 minutes (if target runtime is set over 10 min)."
+   ],
+   "exit": "gPt: 5 minutes or press any button. Long tests: remove the W call.",
+   "warnings": [
+    "Do not adjust pressures outside the rating-plate ranges."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612015R9.pdf (Run High Fire / Run Low Fire)"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-gmec96-tricolor"
+   ],
+   "prefixes": [
+    "GMEC96",
+    "AMEC96",
+    "GCEC96",
+    "ACEC96"
+   ],
+   "name": "Fault recall (LAST ERROR button, last 5)",
+   "purpose": "Replays up to five stored fault codes on the LED and lets you clear them.",
+   "steps": [
+    "Remove the thermostat call (standby).",
+    "Press LAST ERROR for more than 1/5 s and less than 5 s (LED solid green during that window), then release.",
+    "LED flashes up to five stored codes, newest first, 2 s between codes. Two green flashes = no codes stored.",
+    "To clear: hold LAST ERROR 5–10 s (rapid green flash), release – three green flashes confirm memory is cleared."
+   ],
+   "exit": "Automatic after the codes play.",
+   "warnings": [
+    "Solid LED codes are not stored/replayed."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612013R10.pdf (Fault Recall, p. 60)"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-9s-9c-3digit-full"
+   ],
+   "prefixes": [
+    "GM9S92",
+    "GM9S96",
+    "GC9S96",
+    "AM9S92",
+    "AM9S96",
+    "AC9S96",
+    "VM9S96",
+    "VC9S96",
+    "GR9S80",
+    "GD9S80",
+    "AR9S80",
+    "AD9S80",
+    "VR9S80",
+    "VD9S80",
+    "GM9C80",
+    "GC9C80",
+    "AM9C80",
+    "AC9C80"
+   ],
+   "name": "View & clear stored faults (L6F / F10)",
+   "purpose": "Shows the stored fault list on the 3-digit display and erases it.",
+   "steps": [
+    "Press LEFT or RIGHT until 'L6F' shows (GR9S80 menu table lists it as 'F10', last 10 faults).",
+    "Press CENTER to view the stored faults.",
+    "To erase: hold CENTER 5–30 s – the display flashes '- - -' three times and returns to the menu."
+   ],
+   "exit": "Scroll away with LEFT/RIGHT or leave it to time out.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612022R1.pdf (To View & Clear Fault Codes, p. 29); https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621301.pdf; https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621007R2.pdf"
+  },
+  {
+   "equipmentIds": [
+    "x2-daikin-dr96tn-dr9xsn-full"
+   ],
+   "prefixes": [
+    "DR96TN",
+    "DD96TN",
+    "DR92SN",
+    "DR96SN",
+    "DD96SN",
+    "GR9T96",
+    "AR9T96",
+    "GD9T96",
+    "AD9T96",
+    "GR9S92",
+    "GR9S96",
+    "AR9S92",
+    "AR9S96",
+    "GD9S96",
+    "AD9S96"
+   ],
+   "name": "View & clear stored faults (F10 – last 10)",
+   "purpose": "Shows the last ten stored faults and erases them.",
+   "steps": [
+    "Press LEFT or RIGHT until 'F10' shows ('Err' shows the active alarm).",
+    "Press CENTER to view stored faults.",
+    "To erase: hold CENTER 5–30 s – display flashes '- - -' three times and returns to F10."
+   ],
+   "exit": "Scroll away or let the display time out.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612304R1.pdf (To View & Clear Fault Codes); menu table also in https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612301R1.pdf"
+  },
+  {
+   "equipmentIds": [
+    "goodman-furnace-red-led-legacy"
+   ],
+   "prefixes": [
+    "GMS8",
+    "GMH8",
+    "GDS8",
+    "GDH8",
+    "GHS8",
+    "GME8",
+    "AMS8",
+    "AMH8",
+    "ADS8",
+    "ADH8"
+   ],
+   "name": "Fault recall (push button, last 5)",
+   "purpose": "Replays the last five faults on the red diagnostic LED.",
+   "steps": [
+    "Remove all thermostat inputs (standby).",
+    "Press the push button on the ignition control about 2 seconds; release when the LED goes off.",
+    "LED flashes the last five codes, most recent first.",
+    "To clear all codes, hold the push button 6 seconds."
+   ],
+   "exit": "Automatic after the codes play.",
+   "warnings": [
+    "Removing the blower door without holding the door switch in drops power and erases the current flash code display."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-359J.pdf (Fault Recall, p. 34)"
+  },
+  {
+   "equipmentIds": [
+    "goodman-furnace-comfortnet-pcbkf"
+   ],
+   "prefixes": [
+    "DM80VC",
+    "DC80VC",
+    "DD80VC",
+    "DM96VC",
+    "DC96VC",
+    "GMVC95",
+    "AMVC95",
+    "GCVC95",
+    "ACVC95",
+    "GMVC80",
+    "AMVC80",
+    "ADVC80"
+   ],
+   "name": "Fault recall (push button, last 6)",
+   "purpose": "Replays the six most recent faults on the dual 7-segment display.",
+   "steps": [
+    "Remove all thermostat inputs (standby).",
+    "Press the push-button switch on the PCBKF control for more than 2 seconds.",
+    "The last six faults display, most recent to least recent.",
+    "With a ComfortNet CTK0* thermostat the fault history can also be viewed/cleared in its advanced menu (Clear Fault History = YES)."
+   ],
+   "exit": "Automatic after the codes play.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612010R7.pdf (wiring diagram note 5; ComfortNet menu 'Clear Fault History')"
+  },
+  {
+   "equipmentIds": [
+    "goodman-furnace-3digit-comfortbridge"
+   ],
+   "prefixes": [
+    "GRVT80",
+    "GDVT80",
+    "ARVT80",
+    "ADVT80",
+    "GRVT96",
+    "GDVT96",
+    "ARVT96",
+    "ADVT96"
+   ],
+   "name": "Fault recall – Last 10 Faults (F10)",
+   "purpose": "Lists the last ten faults and clears inactive ones.",
+   "steps": [
+    "From the Status menu press RIGHT until 'F10' (Last 10 Faults) shows.",
+    "Press CENTER to enter and scroll through codes with LEFT/RIGHT.",
+    "To clear: in F10 hold CENTER 5 s – display flashes three times."
+   ],
+   "exit": "Press two buttons together or wait 30 s.",
+   "warnings": [
+    "Older literature/labels call this menu L6F (last 6)."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621305R2.pdf (System Operation – Last 10 Faults menu); also https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612305R1.pdf"
+  },
+  {
+   "equipmentIds": [
+    "goodman-furnace-3digit-comfortbridge"
+   ],
+   "prefixes": [
+    "GRVT80",
+    "GDVT80",
+    "ARVT80",
+    "ADVT80",
+    "GRVT96",
+    "GDVT96",
+    "ARVT96",
+    "ADVT96"
+   ],
+   "name": "Gas Pressure Test (gPt) – run high fire",
+   "purpose": "Holds 100% firing rate so manifold pressure can be checked.",
+   "steps": [
+    "Manometer on the gas valve outlet tap.",
+    "With the on-board buttons go to 'gPt' and select YES.",
+    "Furnace runs high fire for 5 minutes (NG high stage 3.2–3.8 in. w.c.)."
+   ],
+   "exit": "After 5 minutes or press any of the three buttons.",
+   "warnings": [
+    "Goodman recommends the CoolCloud app for functional tests."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612305R1.pdf (Run High Fire); gPt also listed in https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621305R2.pdf menu table"
+  },
+  {
+   "equipmentIds": [
+    "daikin-fit"
+   ],
+   "prefixes": [
+    "DX6VSA",
+    "DX6VSS",
+    "DZ6VSA",
+    "DX6VS",
+    "DZ6VS"
+   ],
+   "name": "Error code history (Screen 1, last 6)",
+   "purpose": "Shows the six most recent faults on the outdoor 7-segment display.",
+   "steps": [
+    "At the outdoor control (Screen 0 shows the current fault), hold RECALL 5 s – display changes to Screen 1.",
+    "Press RECALL to show the most recent code; press again for each older code (six stored)."
+   ],
+   "exit": "Press LEARN to return to Screen 0.",
+   "warnings": [
+    "High voltage and inverter capacitors in the outdoor control box."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/SIUS612209EB.pdf (Setting the Mode Display, p. 36–38)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-fit"
+   ],
+   "prefixes": [
+    "DX6VSA",
+    "DX6VSS",
+    "DZ6VSA",
+    "DX6VS",
+    "DZ6VS"
+   ],
+   "name": "System Start-up / Verification Test",
+   "purpose": "Runs a 10–15 minute automatic check of equipment settings and function; required at first start-up (outdoor shows E11 until done).",
+   "steps": [
+    "Turn off electric heat or the gas furnace and set the thermostat to OFF.",
+    "Start the system test from the Daikin communicating thermostat setup screens.",
+    "Or at the outdoor board: hold RECALL + TEST together 5 s to reach Setting mode 2 (Screen 4), step to setting 4 'System Verification Test' with RECALL, press TEST, set 0 (ON), press TEST to confirm.",
+    "Let it run about 10–15 minutes (longer if an error is found)."
+   ],
+   "exit": "Ends automatically; any error code that appears points to the troubleshooting table.",
+   "source": "https://daikinac.com/docs/default-source/daikin-fit---dx6vs/im-3p731493-1.pdf (Step 3 System Start-up Test, p. 28); https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/SIUS612209EB.pdf (Screen 4 Setting mode 2, p. 44)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-fit"
+   ],
+   "prefixes": [
+    "DX6VSA",
+    "DX6VSS",
+    "DZ6VSA",
+    "DX6VS",
+    "DZ6VS"
+   ],
+   "name": "Charge Mode",
+   "purpose": "Runs the inverter at full capacity for about two hours so subcooling can be read and charge adjusted.",
+   "steps": [
+    "Finish the system start-up test and turn off electric heat.",
+    "Thermostat to OFF, then choose CHARGE MODE on the thermostat (or outdoor Setting mode 2, item 9 = 0).",
+    "When ready the display alternates 'cha' with the current subcooling (65–105 °F outdoor).",
+    "Measure subcooling with gauges and compare to the charging table; add or remove charge."
+   ],
+   "exit": "Ends automatically after about two hours and returns to thermostat control.",
+   "warnings": [
+    "If 'cha' keeps flashing, conditions are not right for subcooling adjustment – charge by weight per the line-set steps.",
+    "Use PVE-oil-dedicated gauges and hoses."
+   ],
+   "source": "https://daikinac.com/docs/default-source/daikin-fit---dx6vs/im-3p731493-1.pdf (Step 4 Measure Subcooling – Charge Mode, p. 29)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-fit"
+   ],
+   "prefixes": [
+    "DZ6VSA",
+    "DZ6VS"
+   ],
+   "name": "Force defrost",
+   "purpose": "Starts a defrost cycle on the Fit heat pump to check defrost operation.",
+   "steps": [
+    "Unit running in heat.",
+    "Select 'force defrost' on the communicating thermostat, or",
+    "at the outdoor board hold RECALL + TEST 5 s (Screen 4), step to setting 7 'Force Defrost Cycle' with RECALL, press TEST, set 0 (ON), press TEST to confirm."
+   ],
+   "exit": "Defrost ends on coil temperature (~54 °F) and the timer resets. Press LEARN to leave the setting screens.",
+   "warnings": [
+    "Heat pump (DZ) models only."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/SIUS612209EB.pdf (System Operation – defrost, p. 7; Screen 4 setting 7, p. 44)"
+  },
+  {
+   "equipmentIds": [
+    "x1-rheem-r96v-comm-7seg"
+   ],
+   "prefixes": [
+    "R96V",
+    "U96V",
+    "R96MDV",
+    "U96MDV"
+   ],
+   "name": "Status menu / fault history (FL, last 6)",
+   "purpose": "Push-button status menu shows stored faults (FL), airflow, fire rate, unit size and temperature rise.",
+   "steps": [
+    "Press the push-button (S8) less than 2 s to enter the Status menu; 'FL' shows first.",
+    "FL plays up to six faults from the last week, newest first (e.g. 21-14-29), each shown 1 s.",
+    "Press again (<2 s) for the next item: AF (CFM), Fr (fire rate), UI (input/1000), tr (temp rise).",
+    "To clear: while FL is showing, hold the button 5 s or more – segments flash three times when cleared."
+   ],
+   "exit": "Hold the button 2–5 s and release, or wait 60 s with no presses.",
+   "warnings": [
+    "Check display orientation dip switch S1-1 – an upside-down read gives wrong codes.",
+    "Faults older than 168 powered hours drop off automatically."
+   ],
+   "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/92-24161-124-08_R96V_Multi_Reduced.pdf (Integrated Furnace Control – Pushbutton, p. 95–96)"
+  },
+  {
+   "equipmentIds": [
+    "wr-50m56x-843"
+   ],
+   "prefixes": [
+    "50M56X843",
+    "50M56X"
+   ],
+   "name": "Fault code recall / reset (last 5)",
+   "purpose": "Shows up to five stored error codes and clears them.",
+   "steps": [
+    "Control in standby (On).",
+    "Recall: hold OPTION and SELECT together 2–5 s; 'FLt' shows, then the codes. Press OPTION (<1 s) to step to the next code. 'Eno' = none stored.",
+    "Reset: hold OPTION and SELECT together 5–10 s; release when 'CLr' alternates with 'FLt' – 'CLr' flashes three times."
+   ],
+   "exit": "Pressing OPTION after the last code returns to status.",
+   "warnings": [
+    "Thermostat calls are ignored while in recall/reset.",
+    "Codes are kept up to 14 days."
+   ],
+   "source": "https://media.copeland.com/7699e174-1750-402a-9b0b-b16b010c4c05/0037-7827001%20-%2050M56X-843%20installation%20Instructions%20(EF).pdf (Troubleshooting – Fault Code Recall, p. 12–13)"
+  },
+  {
+   "equipmentIds": [
+    "wr-50m56x-843"
+   ],
+   "prefixes": [
+    "50M56X843",
+    "50M56X"
+   ],
+   "name": "Self-Test Mode (StE)",
+   "purpose": "Tests inducer, igniter and blower speeds without a call for heat.",
+   "steps": [
+    "Auto-configuration must be complete first.",
+    "From standby press OPTION to enter the configuration menu; press OPTION to step to item 22 'StE'.",
+    "Press SELECT, choose 'yES' with OPTION, press SELECT to confirm.",
+    "Display flashes '- - -' three times, shows stored codes (or Eno), then 'tSt' alternating with the step: Ind (inducer on throughout), Ign (igniter 15 s), FAn/ht/CL (blower speeds 10 s each)."
+   ],
+   "exit": "Ends automatically – inducer and blower stop and display shows On. Any system fault stops the test and shows its code.",
+   "warnings": [
+    "Thermostat calls are ignored during the test.",
+    "Does not diagnose E41 (auto-configuration) errors."
+   ],
+   "source": "https://media.copeland.com/7699e174-1750-402a-9b0b-b16b010c4c05/0037-7827001%20-%2050M56X-843%20installation%20Instructions%20(EF).pdf (Self-Test Mode, p. 13; Table 1 item 22)"
+  }
+ ],
+ "none": []
+}

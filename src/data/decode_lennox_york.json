@@ -1,0 +1,2527 @@
+{
+ "brands": [
+  {
+   "id": "lennox",
+   "name": "Lennox",
+   "aliases": [
+    "Lennox International",
+    "Lennox Industries",
+    "Dave Lennox Signature",
+    "Lennox Elite",
+    "Lennox Merit"
+   ],
+   "link": "https://www.building-center.org/lennox/",
+   "serial": [
+    {
+     "id": "lennox-ppyym-1974",
+     "label": "Lennox, 1974 to now: plant (2 digits) + year (2 digits) + month letter + 5-6 digit sequence",
+     "re": "^(?<plant>\\d{2})(?<year>\\d{2})(?<month>[A-HJ-M])\\d{5,6}$",
+     "from": 1974,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "J": 9,
+        "K": 10,
+        "L": 11,
+        "M": 12
+       }
+      },
+      "plant": {
+       "label": "Plant",
+       "map": {
+        "19": "Saltillo, Mexico",
+        "58": "Marshalltown, Iowa"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Industries, XC13 Installation & Service Procedure Corp. 0521-L9 (rev. Aug 2018), 'Typical Serial Number Identification' - https://www.lennox.com/dA/00a07dc5df/corp0521r.pdf; cross-checked with Energy Trust CPF age sheet and InspectAPedia furnace-age table",
+     "notes": "Month letters run A (Jan) to M (Dec) with I skipped. Lennox's own sheet names plants 19 and 58; other plant numbers are shown as-is. Allied Air (Armstrong, AirEase, Ducane, Concord, Magic-Pak) uses the same layout, so pick the brand from the plate.",
+     "tests": [
+      {
+       "in": "1909C05716",
+       "years": [
+        2009
+       ],
+       "month": 3,
+       "fields": {
+        "Plant": "Saltillo, Mexico"
+       }
+      },
+      {
+       "in": "5893A12930",
+       "years": [
+        1993
+       ],
+       "month": 1,
+       "fields": {
+        "Plant": "Marshalltown, Iowa"
+       }
+      },
+      {
+       "in": "5898G07568",
+       "years": [
+        1998
+       ],
+       "month": 7
+      },
+      {
+       "in": "1606B13871",
+       "years": [
+        2006
+       ],
+       "month": 2
+      }
+     ]
+    },
+    {
+     "id": "lennox-yym-pre1974",
+     "label": "Lennox, before 1974: year (2 digits) + month (1-2 digits) + sequence",
+     "re": "^(?<year>[4-7]\\d)(?<month>1[0-2]|[1-9])\\d{0,6}$",
+     "from": 1940,
+     "to": 1973,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {}
+     },
+     "confidence": "low",
+     "source": "Energy Trust of Oregon CPF Age Information (https://insider.energytrust.org/wp-content/uploads/CPF_Age_Information.pdf); building-center.org Lennox page",
+     "notes": "All-digit serial. The month can be one or two digits, so a 1 followed by 0-2 is read as October-December; check against the unit's condition.",
+     "tests": [
+      {
+       "in": "724",
+       "years": [
+        1972
+       ],
+       "month": 4
+      },
+      {
+       "in": "7321234",
+       "years": [
+        1973
+       ],
+       "month": 2
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "lennox-furnace-tier",
+     "label": "Lennox gas furnace (SL/EL/ML tier naming, e.g. SL280UHV, EL296UHV, ML180UH, SLP98)",
+     "type": "Gas furnace",
+     "re": "^(?<tier>SL|EL|ML)(?<stage>[12P])(?<afue>[89]\\d)(?<cfg>UH|DF)(?<input>\\d{3})(?<nox>[XN])?(?<blower>[EVP])(?<ac>24|36|48|60)(?<width>[A-D])(?<rds>K)?",
+     "decode": {
+      "tier": {
+       "label": "Product tier",
+       "map": {
+        "SL": "Dave Lennox Signature Collection",
+        "EL": "Elite Series",
+        "ML": "Merit Series"
+       }
+      },
+      "stage": {
+       "label": "Heating stages",
+       "map": {
+        "1": "One-stage",
+        "2": "Two-stage",
+        "P": "Variable / modulating (Precise Comfort)"
+       }
+      },
+      "afue": {
+       "label": "AFUE",
+       "kind": "number",
+       "unit": "%"
+      },
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "UH": "Upflow / horizontal",
+        "DF": "Downflow"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "map": {
+        "030": "30,000 BTU/h",
+        "040": "40,000 BTU/h",
+        "045": "44,000 BTU/h",
+        "060": "60,000 BTU/h",
+        "070": "66,000 BTU/h",
+        "080": "80,000 BTU/h",
+        "090": "88,000 BTU/h",
+        "100": "100,000 BTU/h",
+        "110": "110,000 BTU/h",
+        "135": "132,000 BTU/h"
+       }
+      },
+      "nox": {
+       "label": "NOx",
+       "map": {
+        "X": "Low NOx (California 40 ng/J)",
+        "N": "Ultra-low NOx (14 ng/J)"
+       }
+      },
+      "blower": {
+       "label": "Blower motor",
+       "map": {
+        "E": "Constant-torque (Power Saver)",
+        "V": "Variable-speed",
+        "P": "PSC"
+       }
+      },
+      "ac": {
+       "label": "Add-on cooling (blower size)",
+       "map": {
+        "24": "about 2 tons",
+        "36": "about 3 tons (range 1.5-3.5 by model)",
+        "48": "about 4 tons (range 2.5-4 by model)",
+        "60": "about 5 tons (range 3-5 by model)"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14-1/2 in.",
+        "B": "17-1/2 in.",
+        "C": "21 in.",
+        "D": "24-1/2 in."
+       }
+      },
+      "rds": {
+       "label": "Refrigerant detection",
+       "map": {
+        "K": "Refrigerant-detection ready (A2L)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Model Number Identification (Current Product) Form 210965, March 2025 - https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf; EL296UHV and EL196UHE product specifications (lennox.com)",
+     "notes": "Input codes are nominal: Lennox lists 070 as 66,000 and 090 as 88,000 BTU/h on current models.",
+     "tests": [
+      {
+       "in": "SLP99UH070XV36BK",
+       "fields": {
+        "Product tier": "Dave Lennox Signature Collection",
+        "Heating stages": "Variable / modulating (Precise Comfort)",
+        "AFUE": "99 %",
+        "Heating input": "66,000 BTU/h",
+        "Blower motor": "Variable-speed",
+        "Cabinet width": "17-1/2 in."
+       }
+      },
+      {
+       "in": "SL280UH070XV36BK",
+       "fields": {
+        "Heating stages": "Two-stage",
+        "AFUE": "80 %",
+        "Refrigerant detection": "Refrigerant-detection ready (A2L)"
+       }
+      },
+      {
+       "in": "EL296UH070XV36B",
+       "fields": {
+        "Product tier": "Elite Series",
+        "AFUE": "96 %",
+        "Configuration": "Upflow / horizontal"
+       }
+      },
+      {
+       "in": "EL196UH070XE36B",
+       "fields": {
+        "Heating stages": "One-stage",
+        "Blower motor": "Constant-torque (Power Saver)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-furnace-g-modern",
+     "label": "Lennox G-series gas furnace, 1990s-2000s (G61MPV, G71MPP, G51MP, G60DFV...)",
+     "type": "Gas furnace",
+     "re": "^(?<series>G[2-7]\\d[A-Z]{1,4})(?<ac>24|36|48|60)(?<width>[A-D])(?<input>\\d{3})",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "G61MPV": "G61MPV 90%+ two-stage, variable-speed",
+        "G71MPP": "G71MPP 90%+ variable-capacity",
+        "*": "Lennox G-series furnace"
+       }
+      },
+      "ac": {
+       "label": "Add-on cooling (blower size)",
+       "map": {
+        "24": "about 2 tons",
+        "36": "about 3 tons",
+        "48": "about 4 tons",
+        "60": "about 5 tons"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14-1/2 in.",
+        "B": "17-1/2 in.",
+        "C": "21 in.",
+        "D": "24-1/2 in."
+       }
+      },
+      "input": {
+       "label": "Heating input (nominal)",
+       "kind": "kbtu"
+      }
+     },
+     "confidence": "medium",
+     "source": "Lennox G61MPV installation instructions (https://www.lennox.com/lib/legacy-res/pdfs/installation_maintenance/lennox_g61mpv_iom.pdf) and G71MPP IOM (lennox.com) model lists; field order matches Lennox current model ID sheet",
+     "notes": "Layout read from Lennox model lists (series - blower size + cabinet - input). Lennox G-series names are not decoded letter by letter.",
+     "tests": [
+      {
+       "in": "G61MPV-36B-070",
+       "fields": {
+        "Series": "G61MPV 90%+ two-stage, variable-speed",
+        "Cabinet width": "17-1/2 in.",
+        "Heating input (nominal)": "70,000 BTU/h"
+       }
+      },
+      {
+       "in": "G71MPP-60D-135",
+       "fields": {
+        "Add-on cooling (blower size)": "about 5 tons",
+        "Heating input (nominal)": "135,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-furnace-g-old",
+     "label": "Lennox older G-series furnace (G14, G26..., e.g. G26Q3-100)",
+     "type": "Gas furnace",
+     "re": "^(?<series>G[A-Z]{0,2}\\d{1,2})(?<style>[DQR])(?<tons>[1-6])(?<input>1[0-5]0|125|[4-9]0|75|45|65)?",
+     "decode": {
+      "series": {
+       "label": "Series"
+      },
+      "tons": {
+       "label": "Air-conditioning blower size",
+       "kind": "number",
+       "unit": "tons"
+      },
+      "input": {
+       "label": "Heating input (nominal)",
+       "kind": "kbtu"
+      }
+     },
+     "confidence": "medium",
+     "source": "Lennox data-tag guide 'Lennox Data Tags' (https://inspectapedia.com/heat/Lennox_Data_Tags.pdf); model examples from Lennox G26 unit information",
+     "notes": "On these older names the digit after D/Q/R is the blower size in tons and the number after the dash is input in thousands of BTU/h; a trailing -N is an engineering change.",
+     "tests": [
+      {
+       "in": "G26Q3-100",
+       "fields": {
+        "Series": "G26",
+        "Air-conditioning blower size": "3 tons",
+        "Heating input (nominal)": "100,000 BTU/h"
+       }
+      },
+      {
+       "in": "G14Q3-80-19",
+       "fields": {
+        "Series": "G14",
+        "Heating input (nominal)": "80,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-outdoor-tier",
+     "label": "Lennox AC / heat pump, tier naming (SL25KCV, EL16XC1, ML13KC1, ML14XP1...)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^(?<tier>SL|EL|ML)(?<seer>\\d{2})(?<ref>[KX])(?<type>SL|[CPL])(?<stage>[12V])(?<region>[NSW])?(?<cap>0[1-6]\\d)(?<volt>2[0-9]{2}|4[0-9]{2})?",
+     "decode": {
+      "tier": {
+       "label": "Product tier",
+       "map": {
+        "SL": "Dave Lennox Signature Collection",
+        "EL": "Elite Series",
+        "ML": "Merit Series"
+       }
+      },
+      "seer": {
+       "label": "Nominal efficiency class",
+       "kind": "number",
+       "unit": "SEER/SEER2 class"
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "K": "R-454B",
+        "X": "R-410A"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "C": "Air conditioner",
+        "P": "Heat pump",
+        "L": "Cold-climate heat pump",
+        "SL": "Cold-climate heat pump, side discharge"
+       }
+      },
+      "stage": {
+       "label": "Compressor",
+       "map": {
+        "1": "Single-stage",
+        "2": "Two-stage",
+        "V": "Variable-capacity"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "018": "1.5 tons",
+        "024": "2 tons",
+        "030": "2.5 tons",
+        "036": "3 tons",
+        "041": "3.5 tons",
+        "042": "3.5 tons",
+        "047": "4 tons",
+        "048": "4 tons",
+        "059": "5 tons",
+        "060": "5 tons",
+        "018024": "1.5/2 tons"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "230": "208/230 V, 1-phase, 60 Hz",
+        "233": "208/230 V, 3-phase, 60 Hz",
+        "463": "460 V, 3-phase, 60 Hz",
+        "460": "460 V, 3-phase, 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Model Number Identification (Current Product) Form 210965, March 2025 - https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf; ML13KC1 product specifications Form 211057 (lennox.com); Lennox Small Splits model ID sheet 38Z30",
+     "tests": [
+      {
+       "in": "SL25KCV-036-230A-1",
+       "fields": {
+        "Unit type": "Air conditioner",
+        "Compressor": "Variable-capacity",
+        "Refrigerant": "R-454B",
+        "Cooling capacity": "3 tons",
+        "Voltage": "208/230 V, 1-phase, 60 Hz"
+       }
+      },
+      {
+       "in": "ML13KC1-036-230A01",
+       "fields": {
+        "Product tier": "Merit Series",
+        "Compressor": "Single-stage",
+        "Cooling capacity": "3 tons"
+       }
+      },
+      {
+       "in": "ML14XC1-060-230",
+       "fields": {
+        "Refrigerant": "R-410A",
+        "Cooling capacity": "5 tons"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-outdoor-xc-xp",
+     "label": "Lennox XC / XP series AC and heat pump (R-410A era, e.g. XC13, XC21, XP25)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^(?<fam>XC|XP)(?<seer>\\d{2})(?<region>N)?(?<cap>0[1-6]\\d)(?<volt>2[0-9]{2}|4[0-9]{2})?",
+     "decode": {
+      "fam": {
+       "label": "Unit type",
+       "map": {
+        "XC": "Air conditioner (R-410A)",
+        "XP": "Heat pump (R-410A)"
+       }
+      },
+      "seer": {
+       "label": "Series (nominal SEER class)"
+      },
+      "region": {
+       "label": "Regional standard",
+       "map": {
+        "N": "North region model"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "018": "1.5 tons",
+        "024": "2 tons",
+        "030": "2.5 tons",
+        "036": "3 tons",
+        "041": "3.5 tons",
+        "042": "3.5 tons",
+        "047": "4 tons",
+        "048": "4 tons",
+        "059": "5 tons",
+        "060": "5 tons",
+        "018024": "1.5/2 tons"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "230": "208/230 V, 1-phase, 60 Hz",
+        "233": "208/230 V, 3-phase, 60 Hz",
+        "463": "460 V, 3-phase, 60 Hz",
+        "460": "460 V, 3-phase, 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Industries, XC13 Installation & Service Procedure Corp. 0521-L9 (rev. Aug 2018), 'Typical Serial Number Identification' - https://www.lennox.com/dA/00a07dc5df/corp0521r.pdf; XC13N product specifications Bulletin 210839 (lennox.com)",
+     "tests": [
+      {
+       "in": "XC13-018-230-01",
+       "fields": {
+        "Unit type": "Air conditioner (R-410A)",
+        "Cooling capacity": "1.5 tons",
+        "Voltage": "208/230 V, 1-phase, 60 Hz"
+       }
+      },
+      {
+       "in": "XC13N024-230-2",
+       "fields": {
+        "Regional standard": "North region model",
+        "Cooling capacity": "2 tons"
+       }
+      },
+      {
+       "in": "XP25-036-230-01",
+       "fields": {
+        "Unit type": "Heat pump (R-410A)",
+        "Series (nominal SEER class)": "25",
+        "Cooling capacity": "3 tons"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-outdoor-acx-hpx",
+     "label": "Lennox Merit ACX / HPX series (13ACX, 14ACX, 14HPX, 16ACX...)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^(?<seer>1\\d)(?<fam>ACXS|HPXS|ACX|HPX)(?<cap>0[1-6]\\d)(?<volt>2[0-9]{2}|4[0-9]{2})?",
+     "decode": {
+      "seer": {
+       "label": "Nominal SEER",
+       "kind": "number",
+       "unit": "SEER"
+      },
+      "fam": {
+       "label": "Unit type",
+       "map": {
+        "ACX": "Air conditioner (R-410A)",
+        "ACXS": "Air conditioner (R-410A)",
+        "HPX": "Heat pump (R-410A)",
+        "HPXS": "Heat pump (R-410A)"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "018": "1.5 tons",
+        "024": "2 tons",
+        "030": "2.5 tons",
+        "036": "3 tons",
+        "041": "3.5 tons",
+        "042": "3.5 tons",
+        "047": "4 tons",
+        "048": "4 tons",
+        "059": "5 tons",
+        "060": "5 tons",
+        "018024": "1.5/2 tons"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "230": "208/230 V, 1-phase, 60 Hz",
+        "233": "208/230 V, 3-phase, 60 Hz",
+        "463": "460 V, 3-phase, 60 Hz",
+        "460": "460 V, 3-phase, 60 Hz"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "LennoxPros product listings (13ACX-036-230: Merit 13 SEER, 3 ton, 208/230 V 1-phase; 14ACXS036-230) and 14HPX installation procedure model list",
+     "tests": [
+      {
+       "in": "13ACX-036-230",
+       "fields": {
+        "Nominal SEER": "13 SEER",
+        "Unit type": "Air conditioner (R-410A)",
+        "Cooling capacity": "3 tons",
+        "Voltage": "208/230 V, 1-phase, 60 Hz"
+       }
+      },
+      {
+       "in": "14HPX-024-230-18",
+       "fields": {
+        "Unit type": "Heat pump (R-410A)",
+        "Cooling capacity": "2 tons"
+       }
+      },
+      {
+       "in": "14ACXS036-230",
+       "fields": {
+        "Cooling capacity": "3 tons"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-air-handler-cb",
+     "label": "Lennox CB air handler (CBX25UH, CBX32MV, CBA25UH, CBK45UHET...)",
+     "type": "Air handler",
+     "re": "^CB(?<ref>[XAK])(?<series>\\d{2})(?<cfg>UH|MV|M|DH)?(?<blower>[EPV])?(?<meter>T)?(?<cap>0[1-6]\\d(?:0[1-6]\\d)?)(?<volt>230|460|208)?",
+     "decode": {
+      "ref": {
+       "label": "Coil / refrigerant",
+       "map": {
+        "X": "R-410A",
+        "A": "Aluminum coil, R-410A",
+        "K": "Aluminum coil, R-454B"
+       }
+      },
+      "series": {
+       "label": "Series",
+       "map": {
+        "45": "Merit",
+        "47": "Elite",
+        "48": "Dave Lennox Signature"
+       }
+      },
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "UH": "Upflow / horizontal",
+        "M": "Multi-position",
+        "MV": "Multi-position, variable-speed"
+       }
+      },
+      "blower": {
+       "label": "Blower motor",
+       "map": {
+        "E": "Constant-torque (Power Saver)",
+        "P": "PSC",
+        "V": "Variable-speed"
+       }
+      },
+      "meter": {
+       "label": "Metering device",
+       "map": {
+        "T": "Factory check/expansion valve"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "018": "1.5 tons",
+        "024": "2 tons",
+        "030": "2.5 tons",
+        "036": "3 tons",
+        "041": "3.5 tons",
+        "042": "3.5 tons",
+        "047": "4 tons",
+        "048": "4 tons",
+        "059": "5 tons",
+        "060": "5 tons",
+        "018024": "1.5/2 tons"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "230": "208/230 V, 1-phase, 60 Hz",
+        "460": "460 V, 3-phase, 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox CBA25UH product specifications Form 211248 (https://www.lennox.com/dA/9697dce75a/ehb_cba25uh_2503.pdf); Lennox Model Number Identification (Current Product) Form 210965, March 2025 - https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf",
+     "tests": [
+      {
+       "in": "CBA25UH-030-230-61",
+       "fields": {
+        "Coil / refrigerant": "Aluminum coil, R-410A",
+        "Configuration": "Upflow / horizontal",
+        "Cooling capacity": "2.5 tons"
+       }
+      },
+      {
+       "in": "CBK45UHET-036-230A-71",
+       "fields": {
+        "Coil / refrigerant": "Aluminum coil, R-454B",
+        "Series": "Merit",
+        "Blower motor": "Constant-torque (Power Saver)",
+        "Cooling capacity": "3 tons",
+        "Voltage": "208/230 V, 1-phase, 60 Hz"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-coil-c",
+     "label": "Lennox indoor coil (C33, CX35, CH33, CK40...)",
+     "type": "Evaporator coil",
+     "re": "^(?<type>CH|CR|C)(?<ref>[XK])?(?<series>\\d{2})(?<cfg>[CHDU])?(?<meter>T)?(?<cap>1824|3036|5060|18|24|25|30|31|36|42|48|49|60)(?<width>[A-D])",
+     "decode": {
+      "type": {
+       "label": "Coil type",
+       "map": {
+        "C": "Indoor coil",
+        "CH": "Horizontal indoor coil"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "X": "R-410A",
+        "K": "R-454B"
+       }
+      },
+      "series": {
+       "label": "Series"
+      },
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "C": "Cased",
+        "H": "Horizontal",
+        "D": "Downflow",
+        "U": "Uncased"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "18": "1.5 tons",
+        "1824": "1.5/2 tons",
+        "24": "2 tons",
+        "25": "2 tons",
+        "30": "2.5 tons",
+        "31": "2.5 tons",
+        "3036": "2.5/3 tons",
+        "36": "3 tons",
+        "42": "3.5 tons",
+        "48": "4 tons (3.5/4 on CX35)",
+        "49": "4 tons",
+        "5060": "4/5 tons",
+        "60": "5 tons"
+       }
+      },
+      "width": {
+       "label": "Cabinet width (matches furnace letter)",
+       "map": {
+        "A": "14-1/2 in.",
+        "B": "17-1/2 in.",
+        "C": "21 in.",
+        "D": "24-1/2 in."
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox CX35 indoor coil product specifications (model number identification) and Lennox Model Number Identification (Current Product) Form 210965, March 2025 - https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf",
+     "tests": [
+      {
+       "in": "CX35-36A-6F-1",
+       "fields": {
+        "Refrigerant": "R-410A",
+        "Series": "35",
+        "Cooling capacity": "3 tons",
+        "Cabinet width (matches furnace letter)": "14-1/2 in."
+       }
+      },
+      {
+       "in": "CK40CT-36A-71",
+       "fields": {
+        "Refrigerant": "R-454B",
+        "Configuration": "Cased",
+        "Cooling capacity": "3 tons"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-minisplit-outdoor",
+     "label": "Lennox mini-split outdoor unit, 4th generation (MWLD, MWHD, MWPD, MMLD, MMPD)",
+     "type": "Ductless mini-split outdoor unit",
+     "re": "^M(?<match>[WM])(?<type>[LHP])(?<gen>D)(?<cap>0\\d{2})S?(?<ref>6)(?<circ>[SM])",
+     "decode": {
+      "match": {
+       "label": "Matching indoor units",
+       "map": {
+        "W": "Wall-mount only",
+        "M": "Mixed"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "L": "Cold-climate heat pump",
+        "H": "Standard heat pump",
+        "P": "Heat pump"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "009": "0.75 tons",
+        "012": "1 ton",
+        "015": "1.25 tons",
+        "018": "1.5 tons",
+        "020": "1.5 tons",
+        "024": "2 tons",
+        "030": "2.5 tons",
+        "036": "3 tons",
+        "048": "4 tons"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "6": "R-32"
+       }
+      },
+      "circ": {
+       "label": "Refrigerant circuits",
+       "map": {
+        "S": "Single",
+        "M": "Multiple"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Model Number Identification (Current Product) Form 210965, March 2025 - https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf",
+     "tests": [
+      {
+       "in": "MWLD036-S6S-1P",
+       "fields": {
+        "Unit type": "Cold-climate heat pump",
+        "Cooling capacity": "3 tons",
+        "Refrigerant": "R-32"
+       }
+      },
+      {
+       "in": "MMLD036-S6S-1P",
+       "fields": {
+        "Matching indoor units": "Mixed"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-minisplit-indoor",
+     "label": "Lennox mini-split indoor unit, 4th generation",
+     "type": "Ductless mini-split indoor unit",
+     "re": "^M(?<unit>1W|22|33|FM|WH|WM|WZ|MD|DD|M)(?<gen>D)(?<cap>0\\d{2})(?<zone>[SM])(?<ref>6)",
+     "decode": {
+      "unit": {
+       "label": "Indoor unit type",
+       "map": {
+        "1W": "One-way cassette",
+        "22": "Four-way cassette 2x2",
+        "33": "Four-way cassette 3x3",
+        "FM": "Floor console",
+        "WH": "Wall-mount, standard efficiency",
+        "WM": "Wall-mount, high efficiency",
+        "WZ": "Wall-mount with refrigerant detection",
+        "MD": "Concealed ducted, medium static",
+        "DD": "Concealed ducted, high static",
+        "M": "Multi-position ducted air handler"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "007": "0.5 tons",
+        "009": "0.75 tons",
+        "012": "1 ton",
+        "015": "1.25 tons",
+        "018": "1.5 tons",
+        "024": "2 tons",
+        "030": "2.5 tons",
+        "036": "3 tons",
+        "048": "4 tons"
+       }
+      },
+      "zone": {
+       "label": "Zone type",
+       "map": {
+        "S": "Single-zone",
+        "M": "Multi-zone"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "6": "R-32"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Model Number Identification (Current Product) Form 210965, March 2025 - https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf",
+     "notes": "On the ducted air handler (MMD) Lennox lists 012 as 1.5 tons and 018 as 1.75 tons.",
+     "tests": [
+      {
+       "in": "M1WD012S6-1P",
+       "fields": {
+        "Indoor unit type": "One-way cassette",
+        "Cooling capacity": "1 ton",
+        "Zone type": "Single-zone"
+       }
+      },
+      {
+       "in": "MMDD012S6-1P",
+       "fields": {
+        "Indoor unit type": "Concealed ducted, medium static"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "allied",
+   "name": "Allied Air (Armstrong, AirEase, Ducane, Concord, Magic-Pak)",
+   "aliases": [
+    "Allied Air",
+    "Allied",
+    "Armstrong Air",
+    "Armstrong",
+    "Ducane",
+    "AirEase",
+    "Air-Ease",
+    "Concord",
+    "Magic-Pak",
+    "MagicPak",
+    "Allied Air Enterprises"
+   ],
+   "link": "https://www.building-center.org/armstrong-air-hvac-age/",
+   "serial": [
+    {
+     "id": "allied-ppyym-1974",
+     "label": "Armstrong / Ducane / AirEase / Concord / Magic-Pak: 2 digits + year (2 digits) + month letter + sequence",
+     "re": "^(?<plant>\\d{2})(?<year>\\d{2})(?<month>[A-HJ-M])\\d{5,6}$",
+     "from": 1974,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "J": 9,
+        "K": 10,
+        "L": 11,
+        "M": 12
+       }
+      },
+      "plant": {
+       "label": "Plant code"
+      }
+     },
+     "confidence": "medium",
+     "source": "Energy Trust CPF Furnace Age (Armstrong 5899A05231 = 1999; Ducane 4603M12345); InspectAPedia Furnace Age table (Armstrong 5899A = Jan 1999; Ducane letter in position 5 = month A-M, no I); same layout as Lennox's documented serial format",
+     "notes": "Same layout as Lennox. Ducane units built before the Lennox purchase may use the all-digit week format instead.",
+     "tests": [
+      {
+       "in": "5899A05231",
+       "years": [
+        1999
+       ],
+       "month": 1
+      },
+      {
+       "in": "4607B20058",
+       "years": [
+        2007
+       ],
+       "month": 2
+      },
+      {
+       "in": "4601J19567",
+       "years": [
+        2001
+       ],
+       "month": 9
+      }
+     ]
+    },
+    {
+     "id": "allied-numeric-yyww",
+     "label": "Ducane / AirEase / Magic-Pak, 10 digits: last 4 digits = year + week",
+     "re": "^\\d{6}(?<year>\\d{2})(?<week>\\d{2})$",
+     "from": 1990,
+     "to": 2015,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "week": {}
+     },
+     "confidence": "medium",
+     "source": "InspectAPedia Furnace Age table (Ducane all-numeric: last 4 = year and week, ...9933 = week 33 of 1999); Energy Trust CPF Furnace Age (4140720320 = week 20 of 2003)",
+     "notes": "All-digit serial, so it can be confused with other brands; confirm the brand from the plate. Some Ducane combination units carry two date pairs.",
+     "tests": [
+      {
+       "in": "4140720320",
+       "years": [
+        2003
+       ],
+       "week": 20
+      },
+      {
+       "in": "4140720328",
+       "years": [
+        2003
+       ],
+       "week": 28
+      }
+     ]
+    },
+    {
+     "id": "allied-yym-pre1974",
+     "label": "Armstrong, before 1974: year (2 digits) + month digit + sequence",
+     "re": "^(?<year>[4-7]\\d)(?<month>1[0-2]|[1-9])\\d{0,6}$",
+     "from": 1940,
+     "to": 1974,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {}
+     },
+     "confidence": "low",
+     "source": "InspectAPedia Furnace Age table (Armstrong 743xxxx = March 1974); Energy Trust CPF Furnace Age (Armstrong before 1974: first two digits = year)",
+     "notes": "All-digit serial; a 1 followed by 0-2 is read as October-December.",
+     "tests": [
+      {
+       "in": "7431234",
+       "years": [
+        1974
+       ],
+       "month": 3
+      }
+     ]
+    },
+    {
+     "id": "allied-day-month-yearrev-1960s70s",
+     "label": "AirEase / Magic-Pak 1960s-70s: day (2) + month letter + year digits reversed + 2 letters + 3 digits",
+     "re": "^(?<day>0[1-9]|[12]\\d|3[01])(?<month>[A-HJ-M])(?<year>\\d{2})[A-Z]{2}\\d{3}$",
+     "from": 1960,
+     "to": 1979,
+     "decode": {
+      "year": {
+       "map": {
+        "06": 1960,
+        "16": 1961,
+        "26": 1962,
+        "36": 1963,
+        "46": 1964,
+        "56": 1965,
+        "66": 1966,
+        "76": 1967,
+        "86": 1968,
+        "96": 1969,
+        "07": 1970,
+        "17": 1971,
+        "27": 1972,
+        "37": 1973,
+        "47": 1974,
+        "57": 1975,
+        "67": 1976,
+        "77": 1977,
+        "87": 1978,
+        "97": 1979
+       }
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "J": 9,
+        "K": 10,
+        "L": 11,
+        "M": 12
+       }
+      }
+     },
+     "confidence": "low",
+     "source": "building-center.org AirEase / Magic-Pak pages (15A67 JA098 style, year read in reverse); PickHVAC Lennox page (09B56JK590 = 9 Feb 1965)",
+     "notes": "The two year digits are written in reverse order (67 means 1976). Sources disagree on which Lennox-family brands used it.",
+     "tests": [
+      {
+       "in": "15A67 JA098",
+       "years": [
+        1976
+       ],
+       "month": 1
+      },
+      {
+       "in": "09B56JK590",
+       "years": [
+        1965
+       ],
+       "month": 2
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "allied-split-scu-shp",
+     "label": "Allied Air split AC / heat pump (4SCU, 4SHP)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^(?<ref>4)(?<type>SCU|SHP)(?<seer>\\d{2})(?<tier>[A-Z]{2})(?<region>\\d)(?<cap>18|24|30|36|42|48|60)(?<volt>[A-Z])",
+     "decode": {
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "SCU": "Split air conditioner",
+        "SHP": "Split heat pump"
+       }
+      },
+      "seer": {
+       "label": "Nominal SEER",
+       "kind": "number",
+       "unit": "SEER"
+      },
+      "tier": {
+       "label": "Tier",
+       "map": {
+        "LB": "Louvered basic",
+        "LE": "Louvered",
+        "LS": "Louvered"
+       }
+      },
+      "region": {
+       "label": "Region",
+       "map": {
+        "1": "All regions"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "P": "208-230 V, 1-phase, 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Allied Air 4SCU13LB product specifications Form 4SCU13LB-100 (07/2021), Model Number Guide",
+     "tests": [
+      {
+       "in": "4SCU13LB124P-3A",
+       "fields": {
+        "Unit type": "Split air conditioner",
+        "Nominal SEER": "13 SEER",
+        "Cooling capacity": "2 ton (24,000 BTU/h)",
+        "Voltage": "208-230 V, 1-phase, 60 Hz"
+       }
+      },
+      {
+       "in": "4SCU13LB136P-3",
+       "fields": {
+        "Cooling capacity": "3 ton (36,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "allied-value-ac-hp",
+     "label": "Allied Air value-line split AC / heat pump (4AC, 4HP)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^(?<ref>4)(?<type>AC|HP)(?<seer>\\d{2})(?<tier>[A-Z]{1,2})(?<cap>18|24|30|36|42|48|60)(?<volt>[A-Z])",
+     "decode": {
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "AC": "Air conditioner",
+        "HP": "Heat pump"
+       }
+      },
+      "seer": {
+       "label": "Nominal SEER",
+       "kind": "number",
+       "unit": "SEER"
+      },
+      "tier": {
+       "label": "Tier",
+       "map": {
+        "L": "Louvered"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "P": "208-230 V, 1-phase, 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Allied Air 4HP15L and 4HP16L Omniguard spec sheets, Model Number Guide (major revision 50 = Omniguard)",
+     "tests": [
+      {
+       "in": "4HP15L24P-50A",
+       "fields": {
+        "Unit type": "Heat pump",
+        "Nominal SEER": "15 SEER",
+        "Cooling capacity": "2 ton (24,000 BTU/h)"
+       }
+      },
+      {
+       "in": "4HP16L36P-50A",
+       "fields": {
+        "Cooling capacity": "3 ton (36,000 BTU/h)",
+        "Voltage": "208-230 V, 1-phase, 60 Hz"
+       }
+      }
+     ]
+    },
+    {
+     "id": "allied-furnace-a",
+     "label": "Allied Air gas furnace (A80, A92, A95, A96, A97...)",
+     "type": "Gas furnace",
+     "re": "^A(?<afue>[89]\\d)(?<cfg>UH|DF|US|DS|U|D)?(?<stage>[12M])(?<blower>[EVP])(?<input>\\d{3})(?<width>[A-D])(?<cfm>\\d{2})(?<hx>S)?",
+     "decode": {
+      "afue": {
+       "label": "AFUE",
+       "kind": "number",
+       "unit": "%"
+      },
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "UH": "Upflow / horizontal",
+        "U": "Upflow / horizontal",
+        "US": "Upflow / horizontal, communicating",
+        "DF": "Downflow",
+        "D": "Downflow",
+        "DS": "Downflow, communicating"
+       }
+      },
+      "stage": {
+       "label": "Heating stages",
+       "map": {
+        "1": "Single-stage",
+        "2": "Two-stage",
+        "M": "Modulating"
+       }
+      },
+      "blower": {
+       "label": "Blower motor",
+       "map": {
+        "V": "Variable-speed",
+        "E": "Constant-torque ECM",
+        "P": "PSC"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14-1/2 in.",
+        "B": "17-1/2 in.",
+        "C": "21 in.",
+        "D": "24-1/2 in."
+       }
+      },
+      "cfm": {
+       "label": "Cooling airflow code",
+       "map": {
+        "08": "about 3 tons (800 CFM class)",
+        "12": "about 3 tons (1,200 CFM)",
+        "16": "about 4 tons (1,600 CFM)",
+        "20": "about 5 tons (2,000 CFM)"
+       }
+      },
+      "hx": {
+       "label": "Heat exchanger",
+       "map": {
+        "S": "Stainless steel"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Allied Air A97MV product specifications (nomenclature, via Hercules Industries spec library); model lists in Allied A96US2V (508250-01), A80UH1E (507330-03) and A97DSMV installation instructions",
+     "notes": "Input is the nominal size code in thousands of BTU/h; the rating plate gives the exact input.",
+     "tests": [
+      {
+       "in": "A97USMV110C20S-01",
+       "fields": {
+        "AFUE": "97 %",
+        "Configuration": "Upflow / horizontal, communicating",
+        "Heating stages": "Modulating",
+        "Heating input": "110,000 BTU/h",
+        "Cabinet width": "21 in.",
+        "Cooling airflow code": "about 5 tons (2,000 CFM)"
+       }
+      },
+      {
+       "in": "A96US2V090C16S",
+       "fields": {
+        "Heating stages": "Two-stage",
+        "Blower motor": "Variable-speed"
+       }
+      },
+      {
+       "in": "A80UH1E070B12",
+       "fields": {
+        "AFUE": "80 %",
+        "Configuration": "Upflow / horizontal",
+        "Blower motor": "Constant-torque ECM",
+        "Heating input": "70,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "york",
+   "name": "York / Johnson Controls (Coleman, Luxaire)",
+   "aliases": [
+    "York",
+    "Johnson Controls",
+    "JCI",
+    "Coleman",
+    "Coleman-Evcon",
+    "Evcon",
+    "Luxaire",
+    "Fraser-Johnston",
+    "Fraser Johnston",
+    "Champion",
+    "Guardian",
+    "Unitary Products",
+    "BHC Group"
+   ],
+   "link": "https://www.building-center.org/york-hvac-age",
+   "serial": [
+    {
+     "id": "york-2004-0x",
+     "label": "York / Coleman / Luxaire after Oct 2004 (years 2004-2009): plant letter + year tens digit + month letter + year ones digit + 6 digits",
+     "re": "^(?<plant>[A-Z])0(?<month>[A-HK-N])(?<year>\\d)\\d{6}$",
+     "from": 2004,
+     "to": 2009,
+     "decode": {
+      "year": {
+       "map": {
+        "4": 2004,
+        "5": 2005,
+        "6": 2006,
+        "7": 2007,
+        "8": 2008,
+        "9": 2009
+       }
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "K": 9,
+        "L": 10,
+        "M": 11,
+        "N": 12
+       }
+      },
+      "plant": {
+       "label": "Plant",
+       "map": {
+        "A": "Apodaca, Mexico",
+        "N": "Norman, Oklahoma",
+        "S": "Source1 parts & accessories",
+        "W": "Wichita, Kansas"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "YORK Serial Number Information sheet '10/04 SNI' (York/Unitary Products, Oct 2004) - https://us-ac.com/wp-content/uploads/Service-Tips-York-Serial-Numbers.pdf; cross-checked with building-center.org York and Evcon pages and InspectorsJournal thread (W0K5... = Sep 2005)",
+     "notes": "Year = 2nd and 4th characters together (e.g. 0 and 5 = 2005). Month letters skip I and J (K = September, N = December).",
+     "tests": [
+      {
+       "in": "N0L4123456",
+       "years": [
+        2004
+       ],
+       "month": 10,
+       "fields": {
+        "Plant": "Norman, Oklahoma"
+       }
+      },
+      {
+       "in": "W0K5896070",
+       "years": [
+        2005
+       ],
+       "month": 9,
+       "fields": {
+        "Plant": "Wichita, Kansas"
+       }
+      },
+      {
+       "in": "N0D6653823",
+       "years": [
+        2006
+       ],
+       "month": 4
+      }
+     ]
+    },
+    {
+     "id": "york-2004-1x",
+     "label": "York / Coleman / Luxaire after Oct 2004 (years 2010-2019): plant letter + year tens digit + month letter + year ones digit + 6 digits",
+     "re": "^(?<plant>[A-Z])1(?<month>[A-HK-N])(?<year>\\d)\\d{6}$",
+     "from": 2010,
+     "to": 2019,
+     "decode": {
+      "year": {
+       "map": {
+        "0": 2010,
+        "1": 2011,
+        "2": 2012,
+        "3": 2013,
+        "4": 2014,
+        "5": 2015,
+        "6": 2016,
+        "7": 2017,
+        "8": 2018,
+        "9": 2019
+       }
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "K": 9,
+        "L": 10,
+        "M": 11,
+        "N": 12
+       }
+      },
+      "plant": {
+       "label": "Plant",
+       "map": {
+        "A": "Apodaca, Mexico",
+        "N": "Norman, Oklahoma",
+        "S": "Source1 parts & accessories",
+        "W": "Wichita, Kansas"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "YORK Serial Number Information sheet '10/04 SNI' (York/Unitary Products, Oct 2004) - https://us-ac.com/wp-content/uploads/Service-Tips-York-Serial-Numbers.pdf; cross-checked with building-center.org York and Evcon pages and InspectorsJournal thread (W0K5... = Sep 2005)",
+     "notes": "Year = 2nd and 4th characters together (e.g. 0 and 5 = 2005). Month letters skip I and J (K = September, N = December). The test serial uses the York sheet's own layout with a 1x year (the sheet lists 10-14 = 2010-2014).",
+     "tests": [
+      {
+       "in": "W1B4123456",
+       "years": [
+        2014
+       ],
+       "month": 2
+      }
+     ]
+    },
+    {
+     "id": "york-2004-2x",
+     "label": "York / Coleman / Luxaire after Oct 2004 (years 2020-2029): plant letter + year tens digit + month letter + year ones digit + 6 digits",
+     "re": "^(?<plant>[A-Z])2(?<month>[A-HK-N])(?<year>\\d)\\d{6}$",
+     "from": 2020,
+     "to": 2029,
+     "decode": {
+      "year": {
+       "map": {
+        "0": 2020,
+        "1": 2021,
+        "2": 2022,
+        "3": 2023,
+        "4": 2024,
+        "5": 2025,
+        "6": 2026,
+        "7": 2027,
+        "8": 2028,
+        "9": 2029
+       }
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "K": 9,
+        "L": 10,
+        "M": 11,
+        "N": 12
+       }
+      },
+      "plant": {
+       "label": "Plant",
+       "map": {
+        "A": "Apodaca, Mexico",
+        "N": "Norman, Oklahoma",
+        "S": "Source1 parts & accessories",
+        "W": "Wichita, Kansas"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "YORK Serial Number Information sheet '10/04 SNI' (York/Unitary Products, Oct 2004) - https://us-ac.com/wp-content/uploads/Service-Tips-York-Serial-Numbers.pdf; cross-checked with building-center.org York and Evcon pages and InspectorsJournal thread (W0K5... = Sep 2005)",
+     "notes": "Year = 2nd and 4th characters together (e.g. 0 and 5 = 2005). Month letters skip I and J (K = September, N = December). The York sheet lists 24 = 2024 'etc.'; the test serial follows that layout.",
+     "tests": [
+      {
+       "in": "N2N4123456",
+       "years": [
+        2024
+       ],
+       "month": 12
+      }
+     ]
+    },
+    {
+     "id": "york-letter-1973-2004",
+     "label": "York / Luxaire / Fraser-Johnston / Coleman, 1973 to Oct 2004: plant + month + year letter + product-type letter + 6 digits",
+     "re": "^(?:\\([A-Z]\\))?(?<plant>[A-Z])(?<month>[A-HK-N])(?<year>[A-HJ-NP-TV-Y])(?<type>[MPSTYZ])\\d{6}$",
+     "from": 1973,
+     "to": 2004,
+     "decode": {
+      "year": {
+       "map": {
+        "A": 1992,
+        "B": 1993,
+        "C": [
+         1973,
+         1994
+        ],
+        "D": [
+         1974,
+         1995
+        ],
+        "E": [
+         1975,
+         1996
+        ],
+        "F": [
+         1976,
+         1997
+        ],
+        "G": [
+         1977,
+         1998
+        ],
+        "H": [
+         1978,
+         1999
+        ],
+        "J": [
+         1979,
+         2000
+        ],
+        "K": [
+         1980,
+         2001
+        ],
+        "L": [
+         1981,
+         2002
+        ],
+        "M": [
+         1982,
+         2003
+        ],
+        "N": [
+         1983,
+         2004
+        ],
+        "P": 1984,
+        "R": 1985,
+        "S": 1986,
+        "T": 1987,
+        "V": 1988,
+        "W": 1989,
+        "X": 1990,
+        "Y": 1991
+       }
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "K": 9,
+        "L": 10,
+        "M": 11,
+        "N": 12
+       }
+      },
+      "plant": {
+       "label": "Plant",
+       "map": {
+        "A": "Addison",
+        "B": "Blackville (Ducane)",
+        "C": "Canada",
+        "D": "Medina",
+        "E": "Elyria, Ohio",
+        "K": "Canada (Skymark)",
+        "M": "Madisonville",
+        "N": "Norman, Oklahoma",
+        "T": "Typhoon",
+        "U": "Cookeville (Tutco)",
+        "W": "Wichita, Kansas",
+        "X": "Monterrey, Mexico",
+        "Y": "York, Pennsylvania"
+       }
+      },
+      "type": {
+       "label": "Product type",
+       "map": {
+        "M": "Manufactured basic unit",
+        "P": "Purchased basic unit",
+        "S": "Manufactured low-side item",
+        "T": "Purchased low-side item",
+        "Y": "Manufactured accessory",
+        "Z": "Purchased accessory"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "YORK Serial Number Information sheet '10/04 SNI' (York/Unitary Products, Oct 2004) - https://us-ac.com/wp-content/uploads/Service-Tips-York-Serial-Numbers.pdf (page 2, production 1962 to 10/6/2004); cross-checked with PickHVAC York page and InspectAPedia Furnace Age table",
+     "notes": "Year letters repeat (C-N cover two years each, e.g. K = 1980 or 2001); judge by the unit's condition and model. A letter in brackets in front of the serial, e.g. (S), is not part of the date code.",
+     "tests": [
+      {
+       "in": "NABM123456",
+       "years": [
+        1993
+       ],
+       "month": 1,
+       "fields": {
+        "Plant": "Norman, Oklahoma",
+        "Product type": "Manufactured basic unit"
+       }
+      },
+      {
+       "in": "WAKM011379",
+       "years": [
+        1980,
+        2001
+       ],
+       "month": 1,
+       "fields": {
+        "Plant": "Wichita, Kansas"
+       }
+      },
+      {
+       "in": "EDDM129413",
+       "years": [
+        1974,
+        1995
+       ],
+       "month": 4,
+       "fields": {
+        "Plant": "Elyria, Ohio"
+       }
+      },
+      {
+       "in": "(S)EBHM062202",
+       "years": [
+        1978,
+        1999
+       ],
+       "month": 2
+      },
+      {
+       "in": "YHFM321456",
+       "years": [
+        1976,
+        1997
+       ],
+       "month": 8
+      }
+     ]
+    },
+    {
+     "id": "york-letter-1962-1972",
+     "label": "York, 1962 to 1972: plant + month + year letter + 'O' + 6 digits",
+     "re": "^(?<plant>[A-Z])(?<month>[A-HK-N])(?<year>[A-CMNPR-TV-X])[O0]\\d{6}$",
+     "from": 1962,
+     "to": 1973,
+     "decode": {
+      "year": {
+       "map": {
+        "M": 1962,
+        "N": 1963,
+        "P": 1964,
+        "R": 1965,
+        "S": 1966,
+        "T": 1967,
+        "V": 1968,
+        "W": 1969,
+        "X": 1970,
+        "A": 1971,
+        "B": 1972,
+        "C": 1973
+       }
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "K": 9,
+        "L": 10,
+        "M": 11,
+        "N": 12
+       }
+      },
+      "plant": {
+       "label": "Plant",
+       "map": {
+        "A": "Addison",
+        "B": "Blackville (Ducane)",
+        "C": "Canada",
+        "D": "Medina",
+        "E": "Elyria, Ohio",
+        "K": "Canada (Skymark)",
+        "M": "Madisonville",
+        "N": "Norman, Oklahoma",
+        "T": "Typhoon",
+        "U": "Cookeville (Tutco)",
+        "W": "Wichita, Kansas",
+        "X": "Monterrey, Mexico",
+        "Y": "York, Pennsylvania"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "YORK Serial Number Information sheet '10/04 SNI' (York/Unitary Products, Oct 2004) - https://us-ac.com/wp-content/uploads/Service-Tips-York-Serial-Numbers.pdf (two-letter year prefix table: MO = 1962 ... AO = 1971, BO = 1972, CO/CM = 1973)",
+     "notes": "Before 1973 the 4th character is the letter O instead of a product-type letter. Test serial follows the sheet's layout; no photographed plate was found.",
+     "tests": [
+      {
+       "in": "NAXO123456",
+       "years": [
+        1970
+       ],
+       "month": 1
+      },
+      {
+       "in": "YCMO123456",
+       "years": [
+        1962
+       ],
+       "month": 3
+      }
+     ]
+    },
+    {
+     "id": "coleman-evcon-mmyy-pre1992",
+     "label": "Coleman / Evcon before April 1992: month (2 digits) + year (2 digits) + 6 digits",
+     "re": "^(?<month>0[1-9]|1[0-2])(?<year>[6-9]\\d)\\d{6}$",
+     "from": 1965,
+     "to": 1992,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {}
+     },
+     "confidence": "medium",
+     "source": "InspectAPedia Furnace Age table (Coleman before April 1992: positions 1-2 month, 3-4 year, e.g. 0392 = March 1992); building-center.org Evcon page (0188123456 style, prior to 1992)",
+     "notes": "All-digit serial, so confirm the brand (Coleman / Evcon) from the plate.",
+     "tests": [
+      {
+       "in": "0188123456",
+       "years": [
+        1988
+       ],
+       "month": 1
+      },
+      {
+       "in": "0392123456",
+       "years": [
+        1992
+       ],
+       "month": 3
+      }
+     ]
+    },
+    {
+     "id": "coleman-evcon-yymm-1992",
+     "label": "Coleman / Evcon from April 1992: year (2 digits) + month (2 digits) + 5 digits",
+     "re": "^(?<year>9[2-9]|0[0-4])(?<month>0[1-9]|1[0-2])\\d{5}$",
+     "from": 1992,
+     "to": 2004,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {}
+     },
+     "confidence": "medium",
+     "source": "InspectAPedia Furnace Age table (Coleman from April 1992: positions 1-2 year, 3-4 month, e.g. 9204 = April 1992); building-center.org Evcon page (990697368 style)",
+     "notes": "End year is not documented; Coleman-branded units moved to York's letter format after the York purchase.",
+     "tests": [
+      {
+       "in": "990697368",
+       "years": [
+        1999
+       ],
+       "month": 6
+      },
+      {
+       "in": "920412345",
+       "years": [
+        1992
+       ],
+       "month": 4
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "york-split-r410a",
+     "label": "York / JCI split AC & heat pump, R-410A (YCD, YCE, YCG, YHE, YHG, YXV, YZV...)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^(?<brand>[YTXR])(?<type>[CHXZ])(?<series>[A-Z])(?<cap>18|24|30|35|36|42|48|60)(?<ref>B)(?<volt>[2-5])(?<gen>\\d)(?<opt>[SH])",
+     "decode": {
+      "brand": {
+       "label": "Brand code",
+       "map": {
+        "Y": "York",
+        "T": "Factory-branded (Coleman / Luxaire)",
+        "X": "Private brand",
+        "R": "OTC"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "C": "Air conditioner",
+        "H": "Heat pump",
+        "X": "Air conditioner (premium)",
+        "Z": "Heat pump (premium)"
+       }
+      },
+      "series": {
+       "label": "Series / efficiency",
+       "map": {
+        "D": "13 SEER, single-stage (US northern region)",
+        "E": "14 SEER, single-stage",
+        "G": "16 SEER, single-stage",
+        "V": "20 SEER, modulating"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "18": "1.5 tons",
+        "24": "2 tons",
+        "25": "2 tons",
+        "30": "2.5 tons",
+        "35": "3 tons",
+        "36": "3 tons",
+        "37": "3 tons",
+        "38": "3 tons",
+        "42": "3.5 tons",
+        "48": "4 tons",
+        "49": "4 tons",
+        "50": "5 tons",
+        "60": "5 tons",
+        "61": "5 tons"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "B": "R-410A"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "2": "208/230 V, 1-phase, 60 Hz",
+        "3": "208/230 V, 3-phase, 60 Hz",
+        "4": "460 V, 3-phase, 60 Hz",
+        "5": "575 V, 3-phase, 60 Hz"
+       }
+      },
+      "gen": {
+       "label": "Generation"
+      },
+      "opt": {
+       "label": "Factory option",
+       "map": {
+        "S": "Standard",
+        "H": "Hard-start kit"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "YORK technical guides 5581709-YTG-A-0818 (YCD), 5523949-YTG-B-1018 (YHE), 5599017-YTG-F-0520 (YHG), 5331855-YTG-D-0817 (YZV) nomenclature tables",
+     "tests": [
+      {
+       "in": "YCD36B22S",
+       "fields": {
+        "Brand code": "York",
+        "Unit type": "Air conditioner",
+        "Series / efficiency": "13 SEER, single-stage (US northern region)",
+        "Cooling capacity": "3 tons",
+        "Refrigerant": "R-410A",
+        "Voltage": "208/230 V, 1-phase, 60 Hz"
+       }
+      },
+      {
+       "in": "YHE35B21S",
+       "fields": {
+        "Unit type": "Heat pump",
+        "Series / efficiency": "14 SEER, single-stage",
+        "Cooling capacity": "3 tons"
+       }
+      },
+      {
+       "in": "YHG18B21S",
+       "fields": {
+        "Series / efficiency": "16 SEER, single-stage",
+        "Cooling capacity": "1.5 tons"
+       }
+      },
+      {
+       "in": "YZV36B21S",
+       "fields": {
+        "Unit type": "Heat pump (premium)",
+        "Series / efficiency": "20 SEER, modulating"
+       }
+      }
+     ]
+    },
+    {
+     "id": "york-split-seer2-r410a",
+     "label": "York SEER2 split AC & heat pump, R-410A (YC2D...)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^(?<brand>[YTXR])(?<type>[CHXZ])(?<series>\\d[A-Z])(?<cap>18|24|30|36|42|48|60)(?<stage>[STMV])(?<ref>B)(?<volt>[2-5])(?<gen>\\d)(?<opt>[SH])",
+     "decode": {
+      "brand": {
+       "label": "Brand code",
+       "map": {
+        "Y": "York",
+        "T": "Factory-branded (Coleman / Luxaire)",
+        "X": "Private brand",
+        "R": "OTC"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "C": "Air conditioner",
+        "H": "Heat pump",
+        "X": "Air conditioner (premium)",
+        "Z": "Heat pump (premium)"
+       }
+      },
+      "series": {
+       "label": "Series / efficiency",
+       "map": {
+        "2D": "13.4 SEER2 (US northern region)"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "18": "1.5 tons",
+        "24": "2 tons",
+        "25": "2 tons",
+        "30": "2.5 tons",
+        "35": "3 tons",
+        "36": "3 tons",
+        "37": "3 tons",
+        "38": "3 tons",
+        "42": "3.5 tons",
+        "48": "4 tons",
+        "49": "4 tons",
+        "50": "5 tons",
+        "60": "5 tons",
+        "61": "5 tons"
+       }
+      },
+      "stage": {
+       "label": "Compressor",
+       "map": {
+        "S": "Single-stage",
+        "T": "Two-stage",
+        "M": "Modulating",
+        "V": "Variable-capacity"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "B": "R-410A"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "2": "208/230 V, 1-phase, 60 Hz",
+        "3": "208/230 V, 3-phase, 60 Hz",
+        "4": "460 V, 3-phase, 60 Hz",
+        "5": "575 V, 3-phase, 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "YORK Technical Guide: LX Series YC2D 13.4 SEER2 split-system AC, Table 1 Nomenclature",
+     "tests": [
+      {
+       "in": "YC2D36SB21S",
+       "fields": {
+        "Unit type": "Air conditioner",
+        "Series / efficiency": "13.4 SEER2 (US northern region)",
+        "Cooling capacity": "3 tons",
+        "Compressor": "Single-stage"
+       }
+      }
+     ]
+    },
+    {
+     "id": "york-split-r454b",
+     "label": "York split AC & heat pump, R-454B (YC3, YH4, YCV...)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^(?<brand>[YXRT])(?<type>[CH])(?<series>[3-9VXZ])(?<cap>18|24|30|36|42|48|60)(?<ref>[DE])(?<volt>[2-5])(?<ctrl>[CBSW])(?<opt>[12])(?<gen>\\d)",
+     "decode": {
+      "brand": {
+       "label": "Brand code",
+       "map": {
+        "Y": "York",
+        "X": "Private brand",
+        "R": "OTC",
+        "T": "Factory-branded (Coleman / Luxaire)"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "C": "Air conditioner",
+        "H": "Heat pump"
+       }
+      },
+      "series": {
+       "label": "Efficiency",
+       "map": {
+        "3": "13.4 SEER2",
+        "4": "14.3 SEER2",
+        "5": "15.2 SEER2",
+        "6": "16 SEER2",
+        "7": "17 SEER2",
+        "8": "18 SEER2",
+        "9": "19 SEER2",
+        "V": "20/21 SEER2 (cold-climate)",
+        "X": "22/23 SEER2",
+        "Z": "24+ SEER2"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "18": "1.5 tons",
+        "24": "2 tons",
+        "25": "2 tons",
+        "30": "2.5 tons",
+        "35": "3 tons",
+        "36": "3 tons",
+        "37": "3 tons",
+        "38": "3 tons",
+        "42": "3.5 tons",
+        "48": "4 tons",
+        "49": "4 tons",
+        "50": "5 tons",
+        "60": "5 tons",
+        "61": "5 tons"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "E": "R-454B"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "2": "208/230 V, 1-phase, 60 Hz",
+        "3": "208/230 V, 3-phase, 60 Hz",
+        "4": "460 V, 3-phase, 60 Hz",
+        "5": "575 V, 3-phase, 60 Hz"
+       }
+      },
+      "ctrl": {
+       "label": "Controls",
+       "map": {
+        "C": "Communicating",
+        "B": "Wireless (communicating)",
+        "S": "Standard (24 V conventional)",
+        "W": "Wireless (conventional)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "YORK Technical Guide YH4 Series R-454B heat pump, 6552867-YTG-D-0226, Table 1 Nomenclature",
+     "tests": [
+      {
+       "in": "YH418E2S11A",
+       "fields": {
+        "Unit type": "Heat pump",
+        "Efficiency": "14.3 SEER2",
+        "Cooling capacity": "1.5 tons",
+        "Refrigerant": "R-454B",
+        "Controls": "Standard (24 V conventional)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "york-split-r410a-early",
+     "label": "York / Coleman / Luxaire split AC & heat pump, early R-410A (YCJF, YHJD, TCHE, THJD...)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^(?<brand>[YT])(?<type>[CH])(?<air>[A-Z])(?<series>[A-Z])(?<cap>18|24|30|36|42|48|60)(?<stage>[ST])(?<ref>4)(?<volt>[1-4])(?<conn>S)(?<gen>\\d)",
+     "decode": {
+      "brand": {
+       "label": "Brand code",
+       "map": {
+        "Y": "York",
+        "T": "Factory-branded (Coleman / Luxaire)"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "C": "Air conditioner",
+        "H": "Heat pump"
+       }
+      },
+      "air": {
+       "label": "Airflow",
+       "map": {
+        "H": "Horizontal discharge"
+       }
+      },
+      "series": {
+       "label": "Series code"
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "18": "1.5 tons",
+        "24": "2 tons",
+        "25": "2 tons",
+        "30": "2.5 tons",
+        "35": "3 tons",
+        "36": "3 tons",
+        "37": "3 tons",
+        "38": "3 tons",
+        "42": "3.5 tons",
+        "48": "4 tons",
+        "49": "4 tons",
+        "50": "5 tons",
+        "60": "5 tons",
+        "61": "5 tons"
+       }
+      },
+      "stage": {
+       "label": "Compressor",
+       "map": {
+        "S": "Single-stage",
+        "T": "Two-stage"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "208/230 V, 1-phase, 60 Hz"
+       }
+      },
+      "conn": {
+       "label": "Connections",
+       "map": {
+        "S": "Sweat"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Coleman technical guide TCHE24/36/48 (5371952-CTG-D-0320) nomenclature; York YCJF (413437-YTG-C-0908) and YHJD (397855-YTG-G-0509) model lists",
+     "notes": "The 3rd and 4th letters are an airflow / series code; only 'H' (horizontal discharge) is spelled out in the documents found.",
+     "tests": [
+      {
+       "in": "TCHE36S41S1A",
+       "fields": {
+        "Brand code": "Factory-branded (Coleman / Luxaire)",
+        "Airflow": "Horizontal discharge",
+        "Cooling capacity": "3 tons",
+        "Refrigerant": "R-410A",
+        "Voltage": "208/230 V, 1-phase, 60 Hz"
+       }
+      },
+      {
+       "in": "YCJF24S41S1",
+       "fields": {
+        "Brand code": "York",
+        "Unit type": "Air conditioner",
+        "Cooling capacity": "2 tons"
+       }
+      },
+      {
+       "in": "YHJD60S41S2",
+       "fields": {
+        "Unit type": "Heat pump",
+        "Cooling capacity": "5 tons"
+       }
+      }
+     ]
+    },
+    {
+     "id": "york-horizontal-discharge",
+     "label": "York horizontal-discharge AC / heat pump (HMCG2...)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^(?<cfg>H)(?<stage>[123MV])(?<type>[CH])(?<series>[A-Z]\\d)(?<volt>[2-4])(?<ref>[BD])(?<cap>18|24|30|36|42|48|60)(?<gen>\\d)(?<ctrl>[CBSW])",
+     "decode": {
+      "stage": {
+       "label": "Compressor",
+       "map": {
+        "1": "1-stage",
+        "2": "2-stage",
+        "3": "3-stage",
+        "M": "Modulating",
+        "V": "Variable-capacity"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "C": "Air conditioner",
+        "H": "Heat pump"
+       }
+      },
+      "series": {
+       "label": "Efficiency series",
+       "map": {
+        "G2": "16 SEER2"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "2": "208/230 V, 1-phase, 60 Hz",
+        "3": "208/230 V, 3-phase, 60 Hz",
+        "4": "460 V, 3-phase, 60 Hz",
+        "5": "575 V, 3-phase, 60 Hz"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "B": "R-410A",
+        "D": "R-454B"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "18": "1.5 tons",
+        "24": "2 tons",
+        "25": "2 tons",
+        "30": "2.5 tons",
+        "35": "3 tons",
+        "36": "3 tons",
+        "37": "3 tons",
+        "38": "3 tons",
+        "42": "3.5 tons",
+        "48": "4 tons",
+        "49": "4 tons",
+        "50": "5 tons",
+        "60": "5 tons",
+        "61": "5 tons"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "YORK Technical Guide HMCG2 Series 16 SEER2 horizontal-discharge modulating AC, Table 1 Nomenclature",
+     "tests": [
+      {
+       "in": "HMCG22B241S",
+       "fields": {
+        "Compressor": "Modulating",
+        "Unit type": "Air conditioner",
+        "Efficiency series": "16 SEER2",
+        "Refrigerant": "R-410A",
+        "Cooling capacity": "2 tons"
+       }
+      }
+     ]
+    },
+    {
+     "id": "york-furnace",
+     "label": "York / Coleman / Luxaire gas furnace (TM9V, TM9E, TM9Y, TG9S, TM8E, TG8S...)",
+     "type": "Gas furnace",
+     "re": "^(?<series>T[GMLP][89L][A-Z])(?<input>\\d{3})(?<cab>[A-D])(?<cfm>\\d{2})",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "TM9V": "96% AFUE, two-stage, variable-speed ECM",
+        "TM9E": "95% AFUE, single-stage, standard ECM",
+        "TM9Y": "96% AFUE, two-stage, standard ECM",
+        "TG9S": "95% AFUE, single-stage, PSC blower",
+        "TM8E": "80% AFUE, single-stage ECM",
+        "TG8S": "80% AFUE, single-stage, PSC blower",
+        "TGLS": "80% AFUE, single-stage, PSC (low-NOx version of TG8S)",
+        "*": "York-family gas furnace"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "cab": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14-1/2 in.",
+        "B": "17-1/2 in.",
+        "C": "21 in.",
+        "D": "24-1/2 in."
+       }
+      },
+      "cfm": {
+       "label": "Nominal cooling airflow",
+       "kind": "number",
+       "mult": 100,
+       "unit": "CFM"
+      }
+     },
+     "confidence": "medium",
+     "source": "YORK technical guides 5425616-YTG-E-0122 (TM9V), 5597963-YTG-D-1219 (TM9E), 5129602-BTG-G-1221 (TM9Y), 400991-YTG-I-0616 (TG9S), 363657-YTG-C-0708 (TG8S/TGLS) and Coleman 1104559-CTG-E-1016 (TM9E): series titles, input and cabinet/CFM tables",
+     "notes": "Field positions are read from the technical guides' model tables (input MBH, cabinet letter, nominal CFM); no letter-by-letter furnace nomenclature table was found. Coleman and Luxaire use the same model numbers.",
+     "tests": [
+      {
+       "in": "TM9V080C16MP12C",
+       "fields": {
+        "Series": "96% AFUE, two-stage, variable-speed ECM",
+        "Heating input": "80,000 BTU/h",
+        "Cabinet width": "21 in.",
+        "Nominal cooling airflow": "1600 CFM"
+       }
+      },
+      {
+       "in": "TM9E040A10MP11",
+       "fields": {
+        "Series": "95% AFUE, single-stage, standard ECM",
+        "Cabinet width": "14-1/2 in.",
+        "Nominal cooling airflow": "1000 CFM"
+       }
+      },
+      {
+       "in": "TG9S130D20MP11",
+       "fields": {
+        "Heating input": "130,000 BTU/h"
+       }
+      },
+      {
+       "in": "TG8S080B12MP11",
+       "fields": {
+        "Series": "80% AFUE, single-stage, PSC blower"
+       }
+      }
+     ]
+    },
+    {
+     "id": "york-air-handler",
+     "label": "York / JCI single-piece air handler (AE, AP, AV, AVC, AVV, AZ...)",
+     "type": "Air handler",
+     "re": "^A(?<motor>[PEVZ])(?<opt>[CV])?(?<cap>18|24|25|30|36|37|38|42|48|49|50|60|61)(?<width>[A-D])(?<txv>X|B[A-F]|E\\d)(?<volt>[1-4])(?<gen>\\d)",
+     "decode": {
+      "motor": {
+       "label": "Blower motor",
+       "map": {
+        "P": "Multi-position, PSC",
+        "E": "Multi-position, standard ECM",
+        "V": "Multi-position, variable-speed ECM",
+        "Z": "Compact upflow, standard ECM"
+       }
+      },
+      "opt": {
+       "label": "Options",
+       "map": {
+        "C": "Communications-ready",
+        "V": "Communicating and variable"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "18": "1.5 tons",
+        "24": "2 tons",
+        "25": "2 tons",
+        "30": "2.5 tons",
+        "35": "3 tons",
+        "36": "3 tons",
+        "37": "3 tons",
+        "38": "3 tons",
+        "42": "3.5 tons",
+        "48": "4 tons",
+        "49": "4 tons",
+        "50": "5 tons",
+        "60": "5 tons",
+        "61": "5 tons"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14.5 in.",
+        "B": "17.5 in.",
+        "C": "21 in.",
+        "D": "24.5 in."
+       }
+      },
+      "txv": {
+       "label": "Metering",
+       "map": {
+        "X": "No factory valve"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "115 V, 1-phase, 60 Hz",
+        "2": "208/230 V, 1-phase, 60 Hz",
+        "3": "208/230 V, 3-phase, 60 Hz",
+        "4": "460 V, 3-phase, 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "YORK technical guides for AE, AVC and AVV air handlers (nomenclature tables)",
+     "notes": "Metering codes BA-BF and E1-E9 are factory valve sizes.",
+     "tests": [
+      {
+       "in": "AE36BX21",
+       "fields": {
+        "Blower motor": "Multi-position, standard ECM",
+        "Cooling capacity": "3 tons",
+        "Cabinet width": "17.5 in.",
+        "Voltage": "208/230 V, 1-phase, 60 Hz"
+       }
+      },
+      {
+       "in": "AVC24BX21",
+       "fields": {
+        "Blower motor": "Multi-position, variable-speed ECM",
+        "Options": "Communications-ready",
+        "Cooling capacity": "2 tons"
+       }
+      },
+      {
+       "in": "AE48CBC21",
+       "fields": {
+        "Cooling capacity": "4 tons"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

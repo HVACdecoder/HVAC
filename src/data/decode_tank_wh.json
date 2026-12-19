@@ -1,0 +1,1799 @@
+{
+ "brands": [
+  {
+   "id": "aosmith",
+   "name": "A. O. Smith",
+   "aliases": [
+    "A.O. Smith",
+    "AO Smith",
+    "State",
+    "State Select",
+    "State Industries",
+    "Reliance",
+    "American",
+    "American Water Heater",
+    "American Proline",
+    "Proline",
+    "Mor-Flo",
+    "U.S. Craftmaster",
+    "US Craftmaster",
+    "Whirlpool",
+    "Kenmore",
+    "Apollo",
+    "Envirotemp",
+    "Premier Plus",
+    "Glascote",
+    "Permaglas"
+   ],
+   "link": "https://www.building-center.org/a-o-smith-water-heater-age/",
+   "notes": "Family covered: A. O. Smith; State Industries / Reliance (A. O. Smith-owned since 2001); American Water Heater and its trade names Mor-Flo, U.S. Craftmaster, Envirotemp, Premier Plus (A. O. Smith-owned since 2006); Whirlpool-branded tank heaters (made by American Water Heater, per Energy Trust decoder); Kenmore tank heaters made by State (Energy Trust and Inspector's Journal list Kenmore under State Industries) and Kenmore units in the 2011-2016 A. O. Smith recall. Kenmore heaters made by other makers (Rheem and others) are NOT covered here. Lochinvar is not aliased: older Lochinvar serials use a Bradford-White-style letter-year/letter-month code, and A. O. Smith only bought Lochinvar in 2011.",
+   "serial": [
+    {
+     "id": "aosmith-yyww-13digit",
+     "label": "A. O. Smith / State / American / Reliance - 13 digits, year + week (current)",
+     "re": "^(?<year>\\d{2})(?<week>\\d{2})\\d{9}$",
+     "from": 2008,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "week": {}
+     },
+     "confidence": "high",
+     "source": "A. O. Smith Service and Warranty Guide for Contracted Service Providers (Dec 2018 and July 2024), 'How to Read the Serial Number' (assets.hotwater.com/damroot/Original/10009/ServiceWarrantyGuide.pdf; university.hotwater.com ServiceWarrantyGuide_2024.pdf); CPSC recall 2018/2019, A. O. Smith ultra-low-NOx heaters (American, A. O. Smith, Kenmore, Reliance, State, U.S. Craftmaster, Whirlpool): first four serial digits = year + week, 1115-1631 = Apr 2011-Aug 2016; cross-checked against building-center.org",
+     "notes": "First two digits = year, next two = production week (up to 53). Used on all A. O. Smith family brands.",
+     "tests": [
+      {
+       "in": "1719106145074",
+       "years": [
+        2017
+       ],
+       "week": 19
+      },
+      {
+       "in": "1836111786352",
+       "years": [
+        2018
+       ],
+       "week": 36
+      },
+      {
+       "in": "1924115263020",
+       "years": [
+        2019
+       ],
+       "week": 24
+      }
+     ]
+    },
+    {
+     "id": "aosmith-yyww-letter-6",
+     "label": "A. O. Smith / State / American / Reliance - year + week + plant letter + 6 digits (2008 on)",
+     "re": "^(?<year>\\d{2})(?<week>\\d{2})(?<plant>[A-Z])\\d{6}$",
+     "from": 2006,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "week": {},
+      "plant": {
+       "label": "Plant letter"
+      }
+     },
+     "confidence": "high",
+     "source": "A. O. Smith Service and Warranty Guide for Contracted Service Providers (Dec 2018 and July 2024), 'How to Read the Serial Number' (assets.hotwater.com/damroot/Original/10009/ServiceWarrantyGuide.pdf; university.hotwater.com ServiceWarrantyGuide_2024.pdf); Energy Trust of Oregon 'Serial Number Decoder - Water Heater' (insider.energytrust.org CPF_Serial_Water_Heater.pdf) (11-character serial since about 2008, positions 1-2 year, 3-4 week, then a letter and six digits); cross-checked against building-center.org",
+     "tests": [
+      {
+       "in": "1210A002243",
+       "years": [
+        2012
+       ],
+       "week": 10
+      },
+      {
+       "in": "1631-M-000123",
+       "years": [
+        2016
+       ],
+       "week": 31
+      }
+     ]
+    },
+    {
+     "id": "aosmith-prefix-yyww",
+     "label": "A. O. Smith / State - leading letter + year + week + letter + 6 digits",
+     "re": "^(?<prefix>[A-Z])(?<year>\\d{2})(?<week>\\d{2})(?<plant>[A-Z])\\d{6}$",
+     "from": 2008,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "week": {},
+      "prefix": {
+       "label": "Prefix letter"
+      },
+      "plant": {
+       "label": "Plant letter"
+      }
+     },
+     "confidence": "low",
+     "source": "building-center.org A. O. Smith and State pages (example S1318F000046); same year+week principle as A. O. Smith Service and Warranty Guide for Contracted Service Providers (Dec 2018 and July 2024), 'How to Read the Serial Number' (assets.hotwater.com/damroot/Original/10009/ServiceWarrantyGuide.pdf; university.hotwater.com ServiceWarrantyGuide_2024.pdf)",
+     "notes": "Ignore the leading letter; digits 1-2 after it are the year and 3-4 the week. Only one secondary source shows this layout.",
+     "tests": [
+      {
+       "in": "S1318F000046",
+       "years": [
+        2013
+       ],
+       "week": 18
+      }
+     ]
+    },
+    {
+     "id": "aosmith-american-yyww-10digit",
+     "label": "American Water Heater / U.S. Craftmaster / Mor-Flo (and some A. O. Smith) - 10 digits, year + week",
+     "re": "^(?<year>\\d{2})(?<week>\\d{2})\\d{6}$",
+     "from": 1980,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "week": {}
+     },
+     "confidence": "medium",
+     "source": "Energy Trust of Oregon 'Serial Number Decoder - Water Heater' (insider.energytrust.org CPF_Serial_Water_Heater.pdf) (example 9746... = week 46 of 1997); The Inspector's Journal water heater serial decoder (2006); InterNACHI water heater dating chart (nachi.org/water-heater-dating-chart.htm) (8906... = week 6 of 1989); CPSC 2001 American Water Heater burner recall (serials starting 0124-0127, units sold June-Sept 2001); cross-checked against building-center.org",
+     "notes": "building-center.org reads the 3rd-4th digits of some older 10-digit American serials as a month; the Energy Trust, Inspector's Journal, InterNACHI and the 2001 CPSC recall all read them as a week. If digits 3-4 are 01-12, the month reading is also possible. John Wood / GSW and old Rheem serials can also be 10 plain digits: confirm the brand.",
+     "tests": [
+      {
+       "in": "9950123040",
+       "years": [
+        1999
+       ],
+       "week": 50
+      },
+      {
+       "in": "9746 123456",
+       "years": [
+        1997
+       ],
+       "week": 46
+      }
+     ]
+    },
+    {
+     "id": "state-month-letter-yy",
+     "label": "State / Reliance / A. O. Smith - month letter + 2-digit year (before about 2008)",
+     "re": "^(?<month>[A-HJ-M])(?<year>\\d{2})(?:[A-Z]\\d{6}|\\d{7,8})$",
+     "from": 1965,
+     "to": 2009,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "J": 9,
+        "K": 10,
+        "L": 11,
+        "M": 12
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "CPSC recall 2005 (A. O. Smith / State / Reliance / Apollo): table of serial prefixes by month, e.g. MA04/AA04/A04 = Jan 2004, J04 = Sep 2004, G05 = Jul 2005; Energy Trust of Oregon 'Serial Number Decoder - Water Heater' (insider.energytrust.org CPF_Serial_Water_Heater.pdf) (C05... = March 2005, letter I not used); The Inspector's Journal water heater serial decoder (2006); cross-checked against building-center.org",
+     "notes": "Month letters A-M with I skipped (A=Jan ... J=Sep ... M=Dec); the 2005 CPSC table confirms J = September. One chart (InterNACHI) reads J as October - that conflicts with the recall table.",
+     "tests": [
+      {
+       "in": "M07A009387",
+       "years": [
+        2007
+       ],
+       "month": 12
+      },
+      {
+       "in": "H765662231",
+       "years": [
+        1976
+       ],
+       "month": 8
+      },
+      {
+       "in": "B0112344567",
+       "years": [
+        2001
+       ],
+       "month": 2
+      }
+     ]
+    },
+    {
+     "id": "aosmith-plant-month-yy",
+     "label": "A. O. Smith / State - factory letter + month letter + 2-digit year (to mid-2000s)",
+     "re": "^(?<plant>[A-Z])(?<month>[A-HJ-M])(?<year>\\d{2})(?:[A-Z]\\d{6}|\\d{7}[A-Z]\\d{2})$",
+     "from": 1965,
+     "to": 2006,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "J": 9,
+        "K": 10,
+        "L": 11,
+        "M": 12
+       }
+      },
+      "plant": {
+       "label": "Factory letter"
+      }
+     },
+     "confidence": "medium",
+     "source": "CPSC recall 2005 (A. O. Smith / State / Reliance / Apollo): table of serial prefixes by month, e.g. MA04/AA04/A04 = Jan 2004, J04 = Sep 2004, G05 = Jul 2005 (MA04 / AA04 = Jan 2004 ... MF04 / AF04 = Jun 2004, single letter from Jul 2004); Energy Trust of Oregon 'Serial Number Decoder - Water Heater' (insider.energytrust.org CPF_Serial_Water_Heater.pdf) (*H06... = Aug 2006); The Inspector's Journal water heater serial decoder (2006); cross-checked against building-center.org",
+     "notes": "First letter is the factory, second is the month (I skipped), then the 2-digit year. State dropped the factory letter after June/July 2004.",
+     "tests": [
+      {
+       "in": "AF04A093001",
+       "years": [
+        2004
+       ],
+       "month": 6
+      },
+      {
+       "in": "GG03-1495366-S29",
+       "years": [
+        2003
+       ],
+       "month": 7
+      }
+     ]
+    },
+    {
+     "id": "aosmith-1970s",
+     "label": "A. O. Smith - 1970s style (letter + 2 digits, month letter, 2-digit year)",
+     "re": "^(?<code>[A-Z]\\d{2})(?<month>[A-HJ-M])(?<year>\\d{2})\\d{5,6}$",
+     "from": 1965,
+     "to": 1985,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "J": 9,
+        "K": 10,
+        "L": 11,
+        "M": 12
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "building-center.org A. O. Smith page (A20-H-78-015482, 1970s) and InspectAPedia A. O. Smith age page (pattern N69-C-YY-12345)",
+     "notes": "The month letter and year follow the first letter-and-two-digit group. Check the ANSI standard year on the plate to confirm the decade.",
+     "tests": [
+      {
+       "in": "A20-H-78-015482",
+       "years": [
+        1978
+       ],
+       "month": 8
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "aosmith-naeca3-atmospheric",
+     "label": "A. O. Smith ProMax atmospheric / ULN gas (NAECA III, 2015 on)",
+     "type": "Gas tank water heater, atmospheric vent",
+     "re": "^(?<warr>[GX])(?<name>[CU])(?<insinp>(?<ins>[BCGR])(?<inp>[HTXL]?))(?<gal>\\d{2})(?<opt>L?)(?:S\\d{2})?(?:\\d{2}(?<gas>\\d))?",
+     "decode": {
+      "warr": {
+       "label": "Warranty",
+       "map": {
+        "G": "6-year",
+        "X": "10-year"
+       }
+      },
+      "name": {
+       "label": "Series",
+       "map": {
+        "C": "ProMax",
+        "U": "ProMax Ultra Low NOx"
+       }
+      },
+      "ins": {
+       "label": "Insulation",
+       "map": {
+        "B": "1 in. foam + supplied blanket",
+        "C": "1 in. foam cavity",
+        "G": "1-1/2 in. foam cavity",
+        "R": "2 in. foam cavity"
+       }
+      },
+      "insinp": {
+       "label": "Input",
+       "map": {
+        "B": "40,000 BTU/h",
+        "C": "40,000 BTU/h",
+        "G": "40,000 BTU/h",
+        "R": "40,000 BTU/h",
+        "BH": "35,500 BTU/h",
+        "CH": "35,500 BTU/h",
+        "GH": "35,500 BTU/h",
+        "RH": "35,500 BTU/h",
+        "BT": "50,000 BTU/h",
+        "CT": "50,000 BTU/h",
+        "GT": "50,000 BTU/h",
+        "RT": "50,000 BTU/h",
+        "BX": "60,000 BTU/h",
+        "CX": "60,000 BTU/h",
+        "GX": "60,000 BTU/h",
+        "RX": "60,000 BTU/h",
+        "BL": "Standard input, lowboy/short",
+        "CL": "Standard input, lowboy/short",
+        "GL": "Standard input, lowboy/short",
+        "RL": "Standard input, lowboy/short"
+       }
+      },
+      "inp": {
+       "label": "Height",
+       "map": {
+        "L": "Short / lowboy"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "opt": {
+       "label": "Option",
+       "map": {
+        "L": "Side loop (recirculation) fittings"
+       }
+      },
+      "gas": {
+       "label": "Gas type",
+       "map": {
+        "0": "Natural gas",
+        "2": "Natural gas",
+        "4": "Natural gas",
+        "6": "Natural gas",
+        "8": "Natural gas",
+        "1": "Propane",
+        "3": "Propane",
+        "5": "Propane",
+        "7": "Propane",
+        "9": "Propane"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "A. O. Smith product notification AOSRG84030 (Mar 3 2015), 'New NAECA III Residential Gas Atmospheric Vent and Ultra Low NOx Model Nomenclature Key'; model list in A. O. Smith Builder Guide AOSRB80001",
+     "notes": "Series number after the model (400 / 401 etc.): even = natural gas, odd = propane. Older ProMax models (GCV, GCVL, GCVT ...) use an earlier scheme not decoded here.",
+     "tests": [
+      {
+       "in": "GCRT-50 400",
+       "fields": {
+        "Warranty": "6-year",
+        "Series": "ProMax",
+        "Input": "50,000 BTU/h",
+        "Capacity": "50 gal",
+        "Gas type": "Natural gas",
+        "Insulation": "2 in. foam cavity"
+       }
+      },
+      {
+       "in": "GCRT-50 401",
+       "fields": {
+        "Gas type": "Propane"
+       }
+      },
+      {
+       "in": "GCRL-40",
+       "fields": {
+        "Input": "Standard input, lowboy/short",
+        "Capacity": "40 gal"
+       }
+      },
+      {
+       "in": "GCRX-55",
+       "fields": {
+        "Input": "60,000 BTU/h",
+        "Capacity": "55 gal"
+       }
+      },
+      {
+       "in": "GCRH-40",
+       "fields": {
+        "Input": "35,500 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "aosmith-power-vent-gpv",
+     "label": "A. O. Smith power vent gas (GPVL / GPVT / GPVX)",
+     "type": "Gas tank water heater, power vent",
+     "re": "^GPV(?<inp>[LTX])(?<gal>\\d{2})(?<opt>L?)",
+     "decode": {
+      "inp": {
+       "label": "Input",
+       "map": {
+        "L": "40,000 BTU/h",
+        "T": "50,000 BTU/h",
+        "X": "High input (62,000 BTU/h on 50 gal, 76,000 on 75 gal)"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "opt": {
+       "label": "Option",
+       "map": {
+        "L": "Side connections"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "A. O. Smith Builder Guide AOSRB80001, power vent specification table (GPVL-40/50 40,000; GPVT-40/50 50,000; GPVX-50L 62,000; GPVX-75L 76,000; 'add L for side connect')",
+     "tests": [
+      {
+       "in": "GPVL-50",
+       "fields": {
+        "Input": "40,000 BTU/h",
+        "Capacity": "50 gal"
+       }
+      },
+      {
+       "in": "GPVT-40L",
+       "fields": {
+        "Input": "50,000 BTU/h",
+        "Option": "Side connections"
+       }
+      }
+     ]
+    },
+    {
+     "id": "aosmith-hi-eff-gas",
+     "label": "A. O. Smith power direct vent / Vertex condensing gas",
+     "type": "Gas tank water heater, power direct vent or condensing",
+     "re": "^(?<ser>GPD|GDH|GPH)[A-Z](?<gal>[3-7][05]|98)",
+     "decode": {
+      "ser": {
+       "label": "Series",
+       "map": {
+        "GPD": "Power direct vent",
+        "GDH": "Vertex high-efficiency condensing (100,000 BTU/h)",
+        "GPH": "Vertex high-efficiency condensing power vent (76,000 BTU/h)"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      }
+     },
+     "confidence": "medium",
+     "source": "A. O. Smith Builder Guide AOSRB80001 (GPDT-50, GPDX-50L/75L power direct vent; GDHE-50/75 Vertex 100,000 BTU/h; GPHE-50 76,000 BTU/h)",
+     "tests": [
+      {
+       "in": "GDHE-50",
+       "fields": {
+        "Capacity": "50 gal",
+        "Series": "Vertex high-efficiency condensing (100,000 BTU/h)"
+       }
+      },
+      {
+       "in": "GPDX-75L",
+       "fields": {
+        "Series": "Power direct vent",
+        "Capacity": "75 gal"
+       }
+      }
+     ],
+     "notes": "Gallon field limited to tank sizes (30-75, 98) so Goodman 'GPHM3..' packaged units do not match."
+    },
+    {
+     "id": "aosmith-electric-proline",
+     "label": "A. O. Smith ProLine residential electric (ENT / ENS / ENL; P = 10-year)",
+     "type": "Electric tank water heater",
+     "re": "^(?<warr>[EP])N(?<ht>[TSL])(?<blk>B?)(?<gal>\\d{2})",
+     "decode": {
+      "warr": {
+       "label": "Warranty",
+       "map": {
+        "E": "6-year tank and parts",
+        "P": "10-year tank and parts"
+       }
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short",
+        "L": "Lowboy"
+       }
+      },
+      "blk": {
+       "label": "Option",
+       "map": {
+        "B": "Ships with insulation blanket"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      }
+     },
+     "confidence": "high",
+     "source": "A. O. Smith Builder Guide AOSRB80001, electric table (Tall / Short / Lowboy model groups; 'For 10-year tank and 10-year parts warranty, change E to P'; B models ship with blanket); 4500 W standard elements",
+     "tests": [
+      {
+       "in": "ENT-50",
+       "fields": {
+        "Warranty": "6-year tank and parts",
+        "Height": "Tall",
+        "Capacity": "50 gal"
+       }
+      },
+      {
+       "in": "ENLB-40",
+       "fields": {
+        "Height": "Lowboy",
+        "Option": "Ships with insulation blanket"
+       }
+      },
+      {
+       "in": "PNT-30",
+       "fields": {
+        "Warranty": "10-year tank and parts"
+       }
+      }
+     ]
+    },
+    {
+     "id": "aosmith-hptu",
+     "label": "A. O. Smith Voltex hybrid heat pump (HPTU)",
+     "type": "Heat pump (hybrid electric) water heater",
+     "re": "^HPTU(?<gal>\\d{2})",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      }
+     },
+     "confidence": "medium",
+     "source": "A. O. Smith Builder Guide AOSRB80001 (Voltex HPTU-50N / 66N / 80N)",
+     "tests": [
+      {
+       "in": "HPTU-66N",
+       "fields": {
+        "Capacity": "66 gal"
+       }
+      }
+     ]
+    },
+    {
+     "id": "aosmith-2020-gas",
+     "label": "A. O. Smith / American newer gas (e.g. G6-T5040NV, GC6-PS4050)",
+     "type": "Gas tank water heater",
+     "re": "^G(?<line>[A-Z]?)(?<warr>6|8|10|12)(?<vent>P?)(?<ht>[TS])(?<gal>\\d{2})(?<inp>\\d{2})(?<gas>[NL]?)",
+     "decode": {
+      "warr": {
+       "label": "Warranty",
+       "kind": "number",
+       "unit": "years"
+      },
+      "vent": {
+       "label": "Vent",
+       "map": {
+        "P": "Power vent"
+       }
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "inp": {
+       "label": "Input",
+       "kind": "kbtu"
+      },
+      "gas": {
+       "label": "Gas type",
+       "map": {
+        "N": "Natural gas",
+        "L": "Propane"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "American Water Heater residential warranty 100287889 rev B (2018) - model example G6-T5040NV, digit after G = warranty code (6/8/10/12 yr); ENERGY STAR listings GC6-PS4050 (38 gal, 50,000 BTU/h, power vent) and GC6-PS5065 (49 gal, 65,000 BTU/h, power vent)",
+     "notes": "Capacity and input positions are confirmed from ENERGY STAR data for the power-vent examples; for other variants treat them as likely and check the plate. Warranty digit limited to the documented 6/8/10/12 codes (keeps Goodman 'GR9S80..' furnaces from matching).",
+     "tests": [
+      {
+       "in": "G6-T5040NV",
+       "fields": {
+        "Warranty": "6 years",
+        "Height": "Tall",
+        "Capacity": "50 gal",
+        "Input": "40,000 BTU/h",
+        "Gas type": "Natural gas"
+       }
+      },
+      {
+       "in": "GC6-PS4050",
+       "fields": {
+        "Vent": "Power vent",
+        "Height": "Short",
+        "Capacity": "40 gal",
+        "Input": "50,000 BTU/h"
+       }
+      },
+      {
+       "in": "GC6-PS5065",
+       "fields": {
+        "Input": "65,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "american-gas-legacy",
+     "label": "American Water Heater gas (G62 / G81 / G82 / PDVG62)",
+     "type": "Gas tank water heater",
+     "re": "^(?<vent>PDV)?G(?<ser>\\d{2})(?<gal>\\d{2})(?<ht>[TS])(?<inp>\\d{2})(?<gas>[NL]?)",
+     "decode": {
+      "vent": {
+       "label": "Vent",
+       "map": {
+        "PDV": "Power direct vent"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short"
+       }
+      },
+      "inp": {
+       "label": "Input",
+       "kind": "kbtu"
+      },
+      "gas": {
+       "label": "Gas type",
+       "map": {
+        "N": "Natural gas",
+        "L": "Propane"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "American Water Heater spec sheets NRGSS00116 (G82-40T40R, G81-50T40R, G82-40S40R ... 40,000 BTU/h) and NRGSS00508 (PDVG62-50T45-NV 45,000, PDVG62-50T62-NV 62,000, PDVG62-75T76-NV 76,000; 'for propane change N to L')",
+     "tests": [
+      {
+       "in": "G82-40T40R",
+       "fields": {
+        "Capacity": "40 gal",
+        "Height": "Tall",
+        "Input": "40,000 BTU/h"
+       }
+      },
+      {
+       "in": "PDVG62-50T62-NV",
+       "fields": {
+        "Vent": "Power direct vent",
+        "Capacity": "50 gal",
+        "Input": "62,000 BTU/h",
+        "Gas type": "Natural gas"
+       }
+      },
+      {
+       "in": "G82-40S40R",
+       "fields": {
+        "Height": "Short"
+       }
+      }
+     ]
+    },
+    {
+     "id": "state-gas",
+     "label": "State residential gas (GS6 / GSX)",
+     "type": "Gas tank water heater",
+     "re": "^G(?<warr>S6|SX|P6)(?<gal>\\d{2})(?<code>[A-Z])[A-Z]?[A-Z]?(?<ht>[TS])",
+     "decode": {
+      "warr": {
+       "label": "Warranty",
+       "map": {
+        "S6": "6-year tank and parts",
+        "SX": "10-year tank, 6-year parts",
+        "P6": "6-year (power vent line)"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "State spec sheets SRGSS00115, SRGSS03610, SRGSS00415 (GS6 40 BCT, GS6 50 RCT, GS6 40 BCS, GS6 40 YBFT ...; 'for 10-year tank ... change 6 to X'); ENERGY STAR listing GP6-40-*RPCS (power vent)",
+     "notes": "The letters between the gallons and T/S identify input and options; they are not decoded here.",
+     "tests": [
+      {
+       "in": "GS6 40 BCT",
+       "fields": {
+        "Warranty": "6-year tank and parts",
+        "Capacity": "40 gal",
+        "Height": "Tall"
+       }
+      },
+      {
+       "in": "GS6-40-YBFS",
+       "fields": {
+        "Height": "Short"
+       }
+      },
+      {
+       "in": "GSX 40 OCT",
+       "fields": {
+        "Warranty": "10-year tank, 6-year parts"
+       }
+      },
+      {
+       "in": "GS6 50 RCUTR",
+       "fields": {
+        "Capacity": "50 gal",
+        "Height": "Tall"
+       }
+      }
+     ]
+    },
+    {
+     "id": "state-electric",
+     "label": "State residential electric (EN6 / ESX)",
+     "type": "Electric tank water heater",
+     "re": "^E(?<warr>N6|SX)(?<gal>\\d{2})[A-Z]{2}[A-Z]?(?<ht>[TS])",
+     "decode": {
+      "warr": {
+       "label": "Warranty",
+       "map": {
+        "N6": "6-year tank and parts",
+        "SX": "10-year tank and parts"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "State ProLine electric spec sheet SRESS00117 (EN6 30 DOBS ...; 'for 10-year ... change N6 to SX', example ESX 40 DONT)",
+     "tests": [
+      {
+       "in": "EN6 30 DOBS",
+       "fields": {
+        "Warranty": "6-year tank and parts",
+        "Capacity": "30 gal",
+        "Height": "Short"
+       }
+      },
+      {
+       "in": "ESX 40 DONT",
+       "fields": {
+        "Warranty": "10-year tank and parts",
+        "Height": "Tall"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bradford-white",
+   "name": "Bradford White",
+   "aliases": [
+    "Bradford-White",
+    "Jetglas",
+    "Defender",
+    "Defender Safety System",
+    "eF Series",
+    "Bradford White Corporation"
+   ],
+   "link": "https://building-center.org/bradford-white-water-heater-age/",
+   "notes": "Year letter repeats every 20 years (I, O, Q, R, U, V not used); month letters A-M without I. Use the plate's ANSI/certification year, controls (ICON = 2013 on) or style to pick the cycle. Bradford White tankless units built by Rinnai or Bosch, and Aero-built oil-fired tanks, use their makers' serials and are not covered.",
+   "serial": [
+    {
+     "id": "bw-letters-7digit",
+     "label": "Bradford White - year letter + month letter + 7 digits (before Dec 2007)",
+     "re": "^(?<year>[A-HJ-NPSTW-Z])(?<month>[A-HJ-M])\\d{7}$",
+     "from": 1964,
+     "to": 2007,
+     "decode": {
+      "year": {
+       "map": {
+        "A": [
+         1964,
+         1984,
+         2004,
+         2024
+        ],
+        "B": [
+         1965,
+         1985,
+         2005,
+         2025
+        ],
+        "C": [
+         1966,
+         1986,
+         2006,
+         2026
+        ],
+        "D": [
+         1967,
+         1987,
+         2007,
+         2027
+        ],
+        "E": [
+         1968,
+         1988,
+         2008,
+         2028
+        ],
+        "F": [
+         1969,
+         1989,
+         2009,
+         2029
+        ],
+        "G": [
+         1970,
+         1990,
+         2010,
+         2030
+        ],
+        "H": [
+         1971,
+         1991,
+         2011,
+         2031
+        ],
+        "J": [
+         1972,
+         1992,
+         2012,
+         2032
+        ],
+        "K": [
+         1973,
+         1993,
+         2013,
+         2033
+        ],
+        "L": [
+         1974,
+         1994,
+         2014,
+         2034
+        ],
+        "M": [
+         1975,
+         1995,
+         2015,
+         2035
+        ],
+        "N": [
+         1976,
+         1996,
+         2016,
+         2036
+        ],
+        "P": [
+         1977,
+         1997,
+         2017,
+         2037
+        ],
+        "S": [
+         1978,
+         1998,
+         2018,
+         2038
+        ],
+        "T": [
+         1979,
+         1999,
+         2019,
+         2039
+        ],
+        "W": [
+         1980,
+         2000,
+         2020,
+         2040
+        ],
+        "X": [
+         1981,
+         2001,
+         2021,
+         2041
+        ],
+        "Y": [
+         1982,
+         2002,
+         2022,
+         2042
+        ],
+        "Z": [
+         1983,
+         2003,
+         2023,
+         2043
+        ]
+       }
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "J": 9,
+        "K": 10,
+        "L": 11,
+        "M": 12
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Bradford White service manuals 238-54711-00, 238-54464-00 ('Determining the Age of Your Water Heater', example JC16433183 = March 2012, rating plate serial XK48743746) and forthepro.bradfordwhite.com 'Determining the Age of a Water Heater'; Energy Trust of Oregon 'Serial Number Decoder - Water Heater' (insider.energytrust.org CPF_Serial_Water_Heater.pdf) and InterNACHI water heater dating chart (nachi.org/water-heater-dating-chart.htm) (A = 1964, 1984, 2004); CPSC 2002 Bradford White recall (serials YD... through YE1395234, sold Apr-May 2002); cross-checked against building-center.org",
+     "notes": "Seven-digit sequence = built before December 2007, so the year is one of the cycle years up to 2007. Bradford White's own table starts at 1984; the 1964 cycle comes from the inspection-industry charts.",
+     "tests": [
+      {
+       "in": "YE1395234",
+       "years": [
+        1982,
+        2002
+       ],
+       "month": 5
+      },
+      {
+       "in": "DG6322957",
+       "years": [
+        1967,
+        1987,
+        2007
+       ],
+       "month": 7
+      },
+      {
+       "in": "WC9876553",
+       "years": [
+        1980,
+        2000
+       ],
+       "month": 3
+      }
+     ]
+    },
+    {
+     "id": "bw-letters-8digit",
+     "label": "Bradford White - year letter + month letter + 8 digits (Dec 2007 on)",
+     "re": "^(?<year>[A-HJ-NPSTW-Z])(?<month>[A-HJ-M])\\d{8}$",
+     "from": 2007,
+     "to": 2027,
+     "decode": {
+      "year": {
+       "map": {
+        "A": [
+         1964,
+         1984,
+         2004,
+         2024
+        ],
+        "B": [
+         1965,
+         1985,
+         2005,
+         2025
+        ],
+        "C": [
+         1966,
+         1986,
+         2006,
+         2026
+        ],
+        "D": [
+         1967,
+         1987,
+         2007,
+         2027
+        ],
+        "E": [
+         1968,
+         1988,
+         2008,
+         2028
+        ],
+        "F": [
+         1969,
+         1989,
+         2009,
+         2029
+        ],
+        "G": [
+         1970,
+         1990,
+         2010,
+         2030
+        ],
+        "H": [
+         1971,
+         1991,
+         2011,
+         2031
+        ],
+        "J": [
+         1972,
+         1992,
+         2012,
+         2032
+        ],
+        "K": [
+         1973,
+         1993,
+         2013,
+         2033
+        ],
+        "L": [
+         1974,
+         1994,
+         2014,
+         2034
+        ],
+        "M": [
+         1975,
+         1995,
+         2015,
+         2035
+        ],
+        "N": [
+         1976,
+         1996,
+         2016,
+         2036
+        ],
+        "P": [
+         1977,
+         1997,
+         2017,
+         2037
+        ],
+        "S": [
+         1978,
+         1998,
+         2018,
+         2038
+        ],
+        "T": [
+         1979,
+         1999,
+         2019,
+         2039
+        ],
+        "W": [
+         1980,
+         2000,
+         2020,
+         2040
+        ],
+        "X": [
+         1981,
+         2001,
+         2021,
+         2041
+        ],
+        "Y": [
+         1982,
+         2002,
+         2022,
+         2042
+        ],
+        "Z": [
+         1983,
+         2003,
+         2023,
+         2043
+        ]
+       }
+      },
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "J": 9,
+        "K": 10,
+        "L": 11,
+        "M": 12
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Bradford White service manuals 238-54711-00, 238-54464-00 ('Determining the Age of Your Water Heater', example JC16433183 = March 2012, rating plate serial XK48743746) and forthepro.bradfordwhite.com 'Determining the Age of a Water Heater'",
+     "notes": "Eight-digit sequence = built December 2007 (DM) or later. Letters repeat in 2024 (A = 2004 or 2024); 'to' is set to 2027 - extend it when E (2028) comes round.",
+     "tests": [
+      {
+       "in": "JC16433183",
+       "years": [
+        2012
+       ],
+       "month": 3
+      },
+      {
+       "in": "XK48743746",
+       "years": [
+        2021
+       ],
+       "month": 10
+      }
+     ]
+    },
+    {
+     "id": "bw-oa-1997",
+     "label": "Bradford White - 'OA' serials (January 1997 computer error)",
+     "re": "^(?<year>O)(?<month>A)\\d{7}$",
+     "from": 1997,
+     "to": 1997,
+     "decode": {
+      "year": {
+       "map": {
+        "O": 1997
+       }
+      },
+      "month": {
+       "map": {
+        "A": 1
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Bradford White service manuals 238-54711-00, 238-54464-00 ('Determining the Age of Your Water Heater', example JC16433183 = March 2012, rating plate serial XK48743746) and forthepro.bradfordwhite.com 'Determining the Age of a Water Heater' ('Due to a computer error there were some OA serial water heaters ... built in January of 1997')",
+     "tests": [
+      {
+       "in": "OA8226825",
+       "years": [
+        1997
+       ],
+       "month": 1
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "bw-residential",
+     "label": "Bradford White residential gas / electric (RG, RE)",
+     "type": "Tank water heater",
+     "re": "^R(?<fuel>[GE])(?<tier>[123])(?<vent>PDV|PV|DV)?(?<gal>\\d{2,3})(?<ht>[TSLH])(?<warr>10|6)(?<gas>[NX]?)",
+     "decode": {
+      "fuel": {
+       "label": "Fuel",
+       "map": {
+        "G": "Gas",
+        "E": "Electric"
+       }
+      },
+      "vent": {
+       "label": "Vent",
+       "map": {
+        "PV": "Power vent",
+        "PDV": "Power direct vent",
+        "DV": "Direct vent"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ht": {
+       "label": "Height / input",
+       "map": {
+        "T": "Tall",
+        "S": "Short",
+        "L": "Lowboy",
+        "H": "High input"
+       }
+      },
+      "warr": {
+       "label": "Warranty",
+       "kind": "number",
+       "unit": "years"
+      },
+      "gas": {
+       "label": "Gas type",
+       "map": {
+        "N": "Natural gas",
+        "X": "Propane (LP)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Bradford White spec sheets 1101-G-0822 (Residential Atmospheric Vent: RG130T6N ... RG250L6N), RG2PV50S10X19 power vent sheet (RG2PV50H6N 65,000 BTU/h, RG1PV55H6N 78,000 ...), RE250S6 electric sheet; each says 'for propane change suffix N to X' and 'for 10 year models change 6 to 10'",
+     "notes": "Atmospheric gas unless PV / PDV / DV appears after the tier digit. The tier digit (1/2/3) is a product level and is not decoded. Atmospheric 40,000 BTU/h is typical for RG2 40-50 gal; check the plate for input.",
+     "tests": [
+      {
+       "in": "RG240T6N",
+       "fields": {
+        "Fuel": "Gas",
+        "Capacity": "40 gal",
+        "Height / input": "Tall",
+        "Warranty": "6 years",
+        "Gas type": "Natural gas"
+       }
+      },
+      {
+       "in": "RG2PV50H6N",
+       "fields": {
+        "Vent": "Power vent",
+        "Height / input": "High input"
+       }
+      },
+      {
+       "in": "RG2PV50S10X",
+       "fields": {
+        "Warranty": "10 years",
+        "Gas type": "Propane (LP)",
+        "Height / input": "Short"
+       }
+      },
+      {
+       "in": "RE250T6",
+       "fields": {
+        "Fuel": "Electric",
+        "Capacity": "50 gal",
+        "Height / input": "Tall"
+       }
+      },
+      {
+       "in": "RG2PDV40S10N",
+       "fields": {
+        "Vent": "Power direct vent",
+        "Capacity": "40 gal"
+       }
+      },
+      {
+       "in": "RG250L6N",
+       "fields": {
+        "Height / input": "Lowboy"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rheem",
+   "name": "Rheem",
+   "aliases": [
+    "Ruud",
+    "Rheem-Ruud",
+    "Richmond",
+    "GE",
+    "General Electric",
+    "Vanguard",
+    "Marathon",
+    "Professional",
+    "Performance",
+    "Performance Plus",
+    "Performance Platinum",
+    "Rheemglas",
+    "Fury",
+    "Paloma"
+   ],
+   "link": "https://www.building-center.org/rheem-water-heater-age/",
+   "notes": "Rheem (owned by Paloma since 1988) builds Rheem, Ruud, Richmond, Vanguard (Home Depot), retail GE-branded tank heaters (listed under Rheem by InterNACHI and Inspector's Journal) and Marathon (Rheem-owned; InterNACHI shows the same MMYY code). GE GeoSpring heat-pump heaters were not Rheem-made and are not covered.",
+   "serial": [
+    {
+     "id": "rheem-mmyy-plant-5",
+     "label": "Rheem / Ruud / Richmond - month + year + plant letter + 5 digits",
+     "re": "^(?<month>0[1-9]|1[0-2])(?<year>\\d{2})(?<plant>[A-Z])\\d{5}$",
+     "from": 1975,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {},
+      "plant": {
+       "label": "Plant / line code"
+      }
+     },
+     "confidence": "high",
+     "source": "Rheem 'How to Locate and Read your Rheem Water Heating Serial Numbers' (rheem.com): 10 characters = MM YY + plant letter + 5-digit sequence, example 12 09 D 01234; The Inspector's Journal water heater serial decoder (2006) (0794F..... = July 1994); cross-checked against building-center.org",
+     "tests": [
+      {
+       "in": "1209D01234",
+       "years": [
+        2009
+       ],
+       "month": 12
+      },
+      {
+       "in": "0794F12345",
+       "years": [
+        1994
+       ],
+       "month": 7
+      }
+     ]
+    },
+    {
+     "id": "rheem-prefix-mmyy",
+     "label": "Rheem / Ruud - letter prefix (R, RH, RHLN, RHNG ...) + month + year",
+     "re": "^(?<prefix>R[A-Z]{0,3})(?<month>0[1-9]|1[0-2])(?<year>\\d{2})(?:[A-Z]\\d{5,6}|\\d{6})$",
+     "from": 1975,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {},
+      "prefix": {
+       "label": "Prefix"
+      }
+     },
+     "confidence": "medium",
+     "source": "building-center.org Rheem water heater page (R0804B10488, RHLN0106534307, RHNG0804P000036) + the month-year order in Rheem 'How to Locate and Read your Rheem Water Heating Serial Numbers' (rheem.com): 10 characters = MM YY + plant letter + 5-digit sequence, example 12 09 D 01234",
+     "notes": "Skip the letter prefix; the next four digits are month then year.",
+     "tests": [
+      {
+       "in": "RHLN0106534307",
+       "years": [
+        2006
+       ],
+       "month": 1
+      },
+      {
+       "in": "R0804B10488",
+       "years": [
+        2004
+       ],
+       "month": 8
+      },
+      {
+       "in": "RHNG 0804 P000036",
+       "years": [
+        2004
+       ],
+       "month": 8
+      }
+     ]
+    },
+    {
+     "id": "rheem-numeric-mmyy",
+     "label": "Rheem / Ruud / Richmond - 10 plain digits, month + year (older)",
+     "re": "^(?<month>0[1-9]|1[0-2])(?<year>\\d{2})\\d{6}$",
+     "from": 1975,
+     "to": 2012,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {}
+     },
+     "confidence": "medium",
+     "source": "The Inspector's Journal water heater serial decoder (2006) (0794****** = July 1994); Energy Trust of Oregon 'Serial Number Decoder - Water Heater' (insider.energytrust.org CPF_Serial_Water_Heater.pdf); InterNACHI water heater dating chart (nachi.org/water-heater-dating-chart.htm) (0189... = Jan 1989)",
+     "notes": "Ten plain digits also occur on American Water Heater (year+week) and John Wood (year+month) units - confirm the brand on the plate. End year not documented.",
+     "tests": [
+      {
+       "in": "0794123456",
+       "years": [
+        1994
+       ],
+       "month": 7
+      }
+     ]
+    },
+    {
+     "id": "rheem-week-year",
+     "label": "Rheem - letter + week + year + 5 digits (newer, some units)",
+     "re": "^(?:R[A-Z]{0,3})?(?<plant>[A-Z])(?<week>\\d{2})(?<year>\\d{2})\\d{5}$",
+     "from": 2010,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "week": {},
+      "plant": {
+       "label": "Plant letter"
+      }
+     },
+     "confidence": "low",
+     "source": "building-center.org Rheem water heater page (A1415 11869 and RHUN M 18 14 01735, week then year)",
+     "notes": "Single secondary source. Rheem's own page describes only the MMYY layout; check the manufacture date printed on the plate.",
+     "tests": [
+      {
+       "in": "A141511869",
+       "years": [
+        2015
+       ],
+       "week": 14
+      },
+      {
+       "in": "RHUNM181401735",
+       "years": [
+        2014
+       ],
+       "week": 18
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "rheem-2019-gas",
+     "label": "Rheem Performance / Performance Plus / Platinum gas (XG / XP, 2019 on)",
+     "type": "Gas tank water heater",
+     "re": "^X(?<fuel>[GP])(?<gal>\\d{2})(?<ht>[TSM])(?<warr>\\d{2})(?<plat>[A-Z]{2})X?(?<inp>\\d{2})U",
+     "decode": {
+      "fuel": {
+       "label": "Fuel",
+       "map": {
+        "G": "Natural gas",
+        "P": "Propane"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short",
+        "M": "Medium"
+       }
+      },
+      "warr": {
+       "label": "Warranty",
+       "kind": "number",
+       "unit": "years"
+      },
+      "plat": {
+       "label": "Vent",
+       "map": {
+        "EC": "Atmospheric",
+        "TC": "Atmospheric",
+        "HE": "Atmospheric",
+        "TH": "Atmospheric",
+        "EN": "Atmospheric, ultra-low NOx",
+        "PN": "Power vent, ultra-low NOx",
+        "DM": "Powered damper"
+       }
+      },
+      "inp": {
+       "label": "Input",
+       "kind": "kbtu"
+      }
+     },
+     "confidence": "medium",
+     "source": "Rheem spec sheets (Home Depot hosted): Performance atmospheric (XG40T06EC36U1 = 40 gal tall, 36,000 BTU/h; XP50T06HE36U0 propane), Performance Plus ULN (XG50T09EN38U0, 9-yr), Power Vent ULN (XG50T06PN38U0), Platinum powered damper (XG40T12DM40U0, 12-yr)",
+     "notes": "Positions decoded by matching Rheem's own spec tables (fuel, gallons, height, warranty years, input in thousands of BTU/h).",
+     "tests": [
+      {
+       "in": "XG40T06EC36U1",
+       "fields": {
+        "Fuel": "Natural gas",
+        "Capacity": "40 gal",
+        "Height": "Tall",
+        "Warranty": "6 years",
+        "Vent": "Atmospheric",
+        "Input": "36,000 BTU/h"
+       }
+      },
+      {
+       "in": "XP50T06HE36U0",
+       "fields": {
+        "Fuel": "Propane",
+        "Input": "36,000 BTU/h"
+       }
+      },
+      {
+       "in": "XG50T06PN38U0",
+       "fields": {
+        "Vent": "Power vent, ultra-low NOx"
+       }
+      },
+      {
+       "in": "XG40T12DM40U0",
+       "fields": {
+        "Warranty": "12 years",
+        "Vent": "Powered damper"
+       }
+      },
+      {
+       "in": "XG50T06ECX58U0",
+       "fields": {
+        "Input": "58,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "rheem-2019-electric",
+     "label": "Rheem Performance electric (XE, 2019 on)",
+     "type": "Electric tank water heater",
+     "re": "^XE(?<gal>\\d{2})(?<ht>[TSM])(?<warr>\\d{2})[A-Z]{2}(?<kw>\\d{2})U",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short",
+        "M": "Medium"
+       }
+      },
+      "warr": {
+       "label": "Warranty",
+       "kind": "number",
+       "unit": "years"
+      },
+      "kw": {
+       "label": "Element wattage",
+       "kind": "number",
+       "mult": 100,
+       "unit": "W"
+      }
+     },
+     "confidence": "medium",
+     "source": "Rheem Performance with Demand Response electric spec sheet (XE50T06CG45U0, XE40M06CG38U0 ... 45 = 4500 W elements, 38 = 3800 W with lower recovery)",
+     "tests": [
+      {
+       "in": "XE50T06CG45U0",
+       "fields": {
+        "Capacity": "50 gal",
+        "Height": "Tall",
+        "Warranty": "6 years",
+        "Element wattage": "4500 W"
+       }
+      },
+      {
+       "in": "XE40M06CG38U0",
+       "fields": {
+        "Height": "Medium",
+        "Element wattage": "3800 W"
+       }
+      }
+     ]
+    },
+    {
+     "id": "rheem-professional-gas",
+     "label": "Rheem / Ruud Professional Classic gas (PROG)",
+     "type": "Gas tank water heater",
+     "re": "^PROG(?<gal>\\d{2})(?<ht>S?)(?<inp>\\d{2})(?<gas>[NPU])R[A-Z]\\d{2}(?<vent>DV|PV)?",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "S": "Short"
+       }
+      },
+      "inp": {
+       "label": "Input",
+       "kind": "kbtu"
+      },
+      "gas": {
+       "label": "Gas type",
+       "map": {
+        "N": "Natural gas",
+        "P": "Propane",
+        "U": "Natural gas, ultra-low NOx"
+       }
+      },
+      "vent": {
+       "label": "Vent",
+       "map": {
+        "DV": "Direct vent",
+        "PV": "Power vent"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Rheem Professional Classic atmospheric spec (form PROG RH N COMBO: PROG40-38N RH62 = 40 gal 38,000 BTU/h; PROG50S-40N RH61 short) and Professional Classic direct vent spec (PROG40-36N RH62 DV); Rheem product page PROG40-38U RH62 (ultra-low NOx)",
+     "notes": "No S = tall. Atmospheric unless DV / PV follows.",
+     "tests": [
+      {
+       "in": "PROG40-38N RH62",
+       "fields": {
+        "Capacity": "40 gal",
+        "Input": "38,000 BTU/h",
+        "Gas type": "Natural gas"
+       }
+      },
+      {
+       "in": "PROG50S-40N RH61",
+       "fields": {
+        "Height": "Short",
+        "Input": "40,000 BTU/h"
+       }
+      },
+      {
+       "in": "PROG50-33P RH60 DV",
+       "fields": {
+        "Gas type": "Propane",
+        "Vent": "Direct vent"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "john-wood",
+   "name": "John Wood / GSW",
+   "aliases": [
+    "John Wood",
+    "GSW",
+    "GSW Water Heating",
+    "Moffat",
+    "Superflue",
+    "Medal"
+   ],
+   "link": "https://building-center.org/john-wood-water-heater-age/",
+   "notes": "GSW (Canada) brands; A. O. Smith bought GSW and John Wood in 2006. Newer A. O. Smith-built John Wood units may carry A. O. Smith-style serials (see the aosmith rules). Giant (Giant Factories, Quebec) is a different maker and is not covered.",
+   "serial": [
+    {
+     "id": "jw-yymm-pre2008",
+     "label": "John Wood / GSW - optional letter + year + month (before 2008)",
+     "re": "^(?<prefix>[A-Z]?)(?<year>\\d{2})(?<month>0[1-9]|1[0-2])\\d{6}$",
+     "from": 1975,
+     "to": 2007,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {},
+      "prefix": {
+       "label": "Prefix letter"
+      }
+     },
+     "confidence": "high",
+     "source": "John Wood Water Heaters FAQ (johnwoodwaterheaters.com/faqs): ignore a leading letter; first two digits = year; next two = month before 2008, week after 2008; example U0106413635 = June 2001; InterNACHI water heater dating chart (nachi.org/water-heater-dating-chart.htm) (GSW 8901... = January 1989); cross-checked against building-center.org",
+     "tests": [
+      {
+       "in": "U0106413635",
+       "years": [
+        2001
+       ],
+       "month": 6
+      },
+      {
+       "in": "8711-127684",
+       "years": [
+        1987
+       ],
+       "month": 11
+      }
+     ]
+    },
+    {
+     "id": "jw-yyww-2008",
+     "label": "John Wood / GSW - optional letter + year + week (2008 on)",
+     "re": "^(?<prefix>[A-Z]?)(?<year>\\d{2})(?<week>\\d{2})\\d{6}$",
+     "from": 2008,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "week": {},
+      "prefix": {
+       "label": "Prefix letter"
+      }
+     },
+     "confidence": "high",
+     "source": "John Wood Water Heaters FAQ (johnwoodwaterheaters.com/faqs): ignore a leading letter; first two digits = year; next two = month before 2008, week after 2008; example U0106413635 = June 2001; cross-checked against building-center.org (U0928413635 = week 28 of 2009)",
+     "notes": "John Wood's FAQ does not say whether 2008 itself used month or week; 2008 serials are read as week here.",
+     "tests": [
+      {
+       "in": "U0928413635",
+       "years": [
+        2009
+       ],
+       "week": 28
+      }
+     ]
+    }
+   ],
+   "model": []
+  }
+ ]
+}

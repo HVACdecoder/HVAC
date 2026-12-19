@@ -1,0 +1,471 @@
+{
+  "brands": [
+    {
+      "id": "rinnai",
+      "name": "Rinnai",
+      "aliases": [],
+      "link": "https://building-center.org/rinnai-water-heater-age",
+      "serial": [
+        {
+          "id": "rinnai-letter-2009",
+          "label": "Rinnai tankless, 2009 to now (year letter + month letter)",
+          "re": "^(?<year>[A-HJ-PR-TW-Z])(?<month>[A-HJ-M])[A-Z]{2}\\d{6}$",
+          "from": 2009, "to": 2029,
+          "decode": {
+            "year": {"map": {"A": 2009, "B": 2010, "C": 2011, "D": 2012, "E": 2013, "F": 2014, "G": 2015, "H": 2016, "J": 2017, "K": 2018, "L": 2019, "M": 2020, "N": 2021, "O": 2022, "P": 2022, "R": 2023, "S": 2024, "T": 2025, "W": 2026, "X": 2027, "Y": 2028, "Z": 2029}},
+            "month": {"map": {"A": 1, "B": 2, "C": 3, "D": 4, "E": 5, "F": 6, "G": 7, "H": 8, "J": 9, "K": 10, "L": 11, "M": 12}}
+          },
+          "confidence": "medium",
+          "source": "Rinnai TB-179 (sample serial LM.BA-152112, media.rinnai.us); letter tables cross-checked with building-center.org and fastwaterheater.com",
+          "notes": "Printed like 'BL.CA-051306'. 1st letter = year (I, Q, U, V not used; O appeared on one 2022 model, P is the usual 2022 letter), 2nd letter = month A-M without I. Rinnai's own bulletin shows the layout but not the letter table, which comes from two secondary sources that agree.",
+          "tests": [
+            {"in": "BL.CA-051306", "years": [2010], "month": 11},
+            {"in": "LM.BA-152112", "years": [2019], "month": 12}
+          ]
+        },
+        {
+          "id": "rinnai-yymm-pre2009",
+          "label": "Rinnai tankless, about 1999-2008 (YYMM + 4-6 digit unit number)",
+          "re": "^(?<year>\\d{2})(?<month>0[1-9]|1[0-2])\\d{4,6}$",
+          "from": 1999, "to": 2008,
+          "decode": {"year": {"kind": "yy"}, "month": {}},
+          "confidence": "medium",
+          "source": "building-center.org Rinnai water heater page and fastwaterheater.com agree: two-digit year, period, two-digit month, dash, 6-digit unit number; building-center.org also shows all-digit 8- and 9-character examples (050706654, 05083453)",
+          "notes": "Printed like '04.03-102521' or all digits (050706654). All-digit serials also occur on other brands, so confirm the brand on the plate.",
+          "tests": [{"in": "04.03-102521", "years": [2004], "month": 3}, {"in": "050706654", "years": [2005], "month": 7}, {"in": "05083453", "years": [2005], "month": 8}]
+        }
+      ],
+      "model": [
+        {
+          "id": "rinnai-ru-rur-rx-re",
+          "label": "Rinnai RU / RUR / RX / RE tankless",
+          "type": "Tankless gas water heater",
+          "re": "^(?<series>RUR|RU|RX|RE)(?<cap>130|160|180|199)(?<loc>[IE])(?<fuel>[NP])?",
+          "decode": {
+            "series": {"label": "Series", "map": {"RU": "RU (SENSEI) condensing", "RUR": "RUR condensing, recirculation-capable with-pump version", "RX": "RX (SENSEI RX) condensing", "RE": "RE non-condensing"}},
+            "cap": {"label": "Max gas input", "kind": "kbtu"},
+            "loc": {"label": "Installation", "map": {"I": "Indoor (i = internal)", "E": "Outdoor (e = external)"}},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}}
+          },
+          "confidence": "high",
+          "source": "Rinnai N Series Residential Condensing Installation & Operation Manual 100000467 (RU130/160/180/199, i = indoor, e = outdoor); rinnai.us product pages RU199eN, RUR199eN, RX199iN, RE199eN",
+          "notes": "The 3-digit number is the maximum input in thousands of BTU/h. Last letter N/P = natural gas / propane per Rinnai model listings.",
+          "tests": [
+            {"in": "RU199iN", "fields": {"Series": "RU (SENSEI) condensing", "Max gas input": "199,000 BTU/h", "Installation": "Indoor (i = internal)", "Fuel": "Natural gas"}},
+            {"in": "RU130eP", "fields": {"Max gas input": "130,000 BTU/h", "Installation": "Outdoor (e = external)", "Fuel": "Propane (LP)"}},
+            {"in": "RE199eN", "fields": {"Series": "RE non-condensing", "Max gas input": "199,000 BTU/h"}},
+            {"in": "RUR199eN", "fields": {"Series": "RUR condensing, recirculation-capable with-pump version"}},
+            {"in": "RX199iN", "fields": {"Series": "RX (SENSEI RX) condensing"}}
+          ]
+        },
+        {
+          "id": "rinnai-value-v",
+          "label": "Rinnai Value Series (V53 / V65 / V75 / V94)",
+          "type": "Tankless gas water heater (Value Series)",
+          "re": "^(?=(?<gpm>V53D|V94X|V65|V75|V94))(?<model>V53D|V94X|V65|V75|V94)(?<loc>[IE])(?<fuel>[NP])?",
+          "decode": {
+            "model": {"label": "Max gas input", "map": {"V53D": "120,000 BTU/h", "V65": "150,000 BTU/h", "V75": "180,000 BTU/h", "V94X": "192,000 BTU/h", "V94": "199,000 BTU/h"}},
+            "gpm": {"label": "Max flow", "map": {"V53D": "5.3 GPM", "V65": "6.6 GPM", "V75": "7.5 GPM", "V94X": "9.8 GPM", "V94": "9.8 GPM"}},
+            "loc": {"label": "Installation", "map": {"I": "Indoor (i)", "E": "Outdoor (e)"}},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}}
+          },
+          "confidence": "high",
+          "source": "Rinnai Value Series Installation & Operation Manual 100000258; Rinnai V53De installation manual (REU-AM1620WD-US)",
+          "notes": "V53De is outdoor-only. The number is not always the GPM (V65 = 6.6 GPM).",
+          "tests": [
+            {"in": "V75iN", "fields": {"Max gas input": "180,000 BTU/h", "Max flow": "7.5 GPM", "Installation": "Indoor (i)", "Fuel": "Natural gas"}},
+            {"in": "V94XiP", "fields": {"Max gas input": "192,000 BTU/h", "Fuel": "Propane (LP)"}},
+            {"in": "V53DeN", "fields": {"Max gas input": "120,000 BTU/h", "Max flow": "5.3 GPM", "Installation": "Outdoor (e)"}}
+          ]
+        },
+        {
+          "id": "rinnai-reu-internal",
+          "label": "Rinnai internal REU- model code (rating plate)",
+          "type": "Tankless gas water heater",
+          "re": "^REU(?<code>N3237|N2934|N2530|N2024|VC2837|VC2737|VC2528|VC2025|AM1620)(?<loc>FF|W)",
+          "decode": {
+            "code": {"label": "Sold as", "map": {"N3237": "RU199 (condensing), 199,000 BTU/h", "N2934": "RU180 (condensing), 180,000 BTU/h", "N2530": "RU160 (condensing), 160,000 BTU/h", "N2024": "RU130 (condensing), 130,000 BTU/h", "VC2837": "V94, 199,000 BTU/h", "VC2737": "V94X, 192,000 BTU/h", "VC2528": "V75, 180,000 BTU/h", "VC2025": "V65, 150,000 BTU/h", "AM1620": "V53De, 120,000 BTU/h"}},
+            "loc": {"label": "Installation", "map": {"FF": "Indoor (FF)", "W": "Outdoor (W)"}}
+          },
+          "confidence": "high",
+          "source": "Rinnai manuals 100000467 (N series) and 100000258 (Value Series); V53De installation manual",
+          "tests": [
+            {"in": "REU-N3237FF-US", "fields": {"Sold as": "RU199 (condensing), 199,000 BTU/h", "Installation": "Indoor (FF)"}},
+            {"in": "REU-VC2528W-US", "fields": {"Sold as": "V75, 180,000 BTU/h", "Installation": "Outdoor (W)"}},
+            {"in": "REU-AM1620WD-US", "fields": {"Sold as": "V53De, 120,000 BTU/h"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "navien",
+      "name": "Navien",
+      "aliases": [],
+      "link": "https://www.building-center.org/navien-water-heater-age",
+      "serial": [
+        {
+          "id": "navien-yymdd",
+          "label": "Navien tankless / combi (code + YY M DD)",
+          "re": "^(?<product>\\d{4})[A-Z](?<year>\\d{2})(?<month>[1-9XYZ])(?<day>0[1-9]|[12]\\d|3[01])\\d{4,5}$",
+          "from": 2008, "to": 2035,
+          "decode": {
+            "year": {"kind": "yy"},
+            "month": {"map": {"1": 1, "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "X": 10, "Y": 11, "Z": 12}},
+            "product": {"label": "Product code", "map": {"7410": "NPE-180A", "7419": "NPE-180S", "6608": "NCB-180E"}}
+          },
+          "confidence": "high",
+          "source": "US CPSC Navien recall notices 2018 and 2019 (serial patterns 7410x18709xxxx etc.; '18709' = July 9 2018, X = October); building-center.org Navien page agrees",
+          "notes": "After the 4-digit product code and a letter: 2-digit year, 1-character month (1-9, X = Oct, Y = Nov, Z = Dec), 2-digit day. Product codes shown only where CPSC lists them.",
+          "tests": [
+            {"in": "7410A18709 1234", "years": [2018], "month": 7, "fields": {"Product code": "NPE-180A"}},
+            {"in": "9545J1152752044", "years": [2011], "month": 5},
+            {"in": "7414C14X1771143", "years": [2014], "month": 10}
+          ]
+        }
+      ],
+      "model": [
+        {
+          "id": "navien-npe",
+          "label": "Navien NPE / NPE-2 condensing tankless",
+          "type": "Condensing tankless gas water heater",
+          "re": "^NPE(?=(?<gpm>150|180|210|240))(?<size>150|180|210|240)(?<kind>[AS])(?<gen>2)?",
+          "decode": {
+            "size": {"label": "Max gas input", "map": {"150": "120,000 BTU/h", "180": "150,000 BTU/h", "210": "180,000 BTU/h", "240": "199,900 BTU/h"}},
+            "gpm": {"label": "Flow at 35°F rise", "map": {"150": "6.8 GPM", "180": "8.4 GPM", "210": "10.1 GPM", "240": "11.2 GPM"}},
+            "kind": {"label": "Version", "map": {"A": "A: built-in recirculation pump and buffer tank", "S": "S: standard, no recirculation pump"}},
+            "gen": {"label": "Generation", "map": {"2": "NPE-2 (second generation)"}}
+          },
+          "confidence": "high",
+          "source": "Navien NPE Installation Manual (specs, A vs S features); Navien NPE-2 User's Information Manual (A2 pump + buffer tank); navieninc.com NPE-180S2 page (NPE-2 inputs)",
+          "notes": "The size number is a class, not BTU/h. Flow figures are from the original NPE table; NPE-2 lists the same 8.4 GPM for the 180.",
+          "tests": [
+            {"in": "NPE-240A2", "fields": {"Max gas input": "199,900 BTU/h", "Flow at 35°F rise": "11.2 GPM", "Version": "A: built-in recirculation pump and buffer tank", "Generation": "NPE-2 (second generation)"}},
+            {"in": "NPE-180S", "fields": {"Max gas input": "150,000 BTU/h", "Version": "S: standard, no recirculation pump"}},
+            {"in": "NPE-150S2", "fields": {"Max gas input": "120,000 BTU/h"}}
+          ]
+        },
+        {
+          "id": "navien-ncb-e",
+          "label": "Navien NCB / NCB-E combi boiler",
+          "type": "Condensing combi boiler (space heat + tankless DHW)",
+          "re": "^NCB(?=(?<heat>180|210|240))(?<size>180|210|240)E?(?!\\d)",
+          "decode": {
+            "size": {"label": "Max DHW input", "map": {"180": "150,000 BTU/h", "210": "180,000 BTU/h", "240": "199,900 BTU/h"}},
+            "heat": {"label": "Max space-heating input", "map": {"180": "80,000 BTU/h", "210": "100,000 BTU/h", "240": "120,000 BTU/h"}}
+          },
+          "confidence": "high",
+          "source": "Navien NCB Installation & Operation Manual (NCB-180/210/240 specifications)",
+          "tests": [
+            {"in": "NCB-240E", "fields": {"Max DHW input": "199,900 BTU/h", "Max space-heating input": "120,000 BTU/h"}},
+            {"in": "NCB-180E", "fields": {"Max DHW input": "150,000 BTU/h", "Max space-heating input": "80,000 BTU/h"}}
+          ]
+        },
+        {
+          "id": "navien-ncb-h",
+          "label": "Navien NCB-H combi boiler",
+          "type": "Condensing combi boiler (space heat + tankless DHW)",
+          "re": "^NCB(?<dhw>190|240|250)(?<heat>060|080|110|130|150)H",
+          "decode": {
+            "dhw": {"label": "Max DHW input", "map": {"190": "160,000 BTU/h", "240": "199,900 BTU/h", "250": "210,000 BTU/h"}},
+            "heat": {"label": "Max space-heating input", "kind": "kbtu"}
+          },
+          "confidence": "high",
+          "source": "Navien NCB-H submittal sheet",
+          "notes": "The second number is the heating input in thousands of BTU/h; the first is a DHW class, not exact BTU/h.",
+          "tests": [
+            {"in": "NCB-240/130H", "fields": {"Max DHW input": "199,900 BTU/h", "Max space-heating input": "130,000 BTU/h"}},
+            {"in": "NCB-190/060H", "fields": {"Max DHW input": "160,000 BTU/h", "Max space-heating input": "60,000 BTU/h"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noritz",
+      "name": "Noritz",
+      "aliases": [],
+      "link": "https://building-center.org/noritz-water-heater-age/",
+      "serial": [
+        {
+          "id": "noritz-yyyymm",
+          "label": "Noritz tankless (YYYY.MM-serial, 12 digits)",
+          "re": "^(?<year>(?:19|20)\\d{2})(?<month>0[1-9]|1[0-2])\\d{6}$",
+          "from": 1995, "to": 2035,
+          "decode": {"year": {"kind": "yyyy"}, "month": {}},
+          "confidence": "medium",
+          "source": "Noritz tankless warranty card (serial is 12 digits); building-center.org Noritz page and fastwaterheater.com agree on 4-digit year then 2-digit month",
+          "notes": "Printed like '2005.06-004472'.",
+          "tests": [{"in": "2005.06-004472", "years": [2005], "month": 6}]
+        }
+      ],
+      "model": [
+        {
+          "id": "noritz-nrc-ez",
+          "label": "Noritz NRC / NRCR / EZ condensing tankless",
+          "type": "Condensing tankless gas water heater",
+          "re": "^(?<series>NRCR|NRC|EZ)(?=(?<gpm>111|98|92|711|71|661|66))(?<size>111|98|92|711|71|661|66)(?<vent>DVC|DV|SV|OD)(?<fuel>NG|LP)?",
+          "decode": {
+            "series": {"label": "Series", "map": {"NRC": "NRC high-efficiency condensing", "NRCR": "NRCR condensing", "EZ": "EZ condensing (high efficiency)"}},
+            "gpm": {"label": "Max flow (35°F rise)", "map": {"111": "11.1 GPM", "98": "9.8 GPM", "92": "9.2 GPM", "711": "7.1 GPM", "71": "7.1 GPM", "661": "6.6 GPM", "66": "6.6 GPM"}},
+            "size": {"label": "Max gas input", "map": {"111": "199,900 BTU/h", "98": "180,000 BTU/h (current literature; check plate on older units)", "92": "165,000 BTU/h", "711": "157,000 BTU/h", "661": "120,000 BTU/h", "66": "120,000 BTU/h"}},
+            "vent": {"label": "Venting / location", "map": {"DV": "Indoor, direct vent (PVC/CPVC/PP)", "DVC": "Indoor, concentric direct vent", "SV": "Indoor, single (power) vent, stainless", "OD": "Outdoor"}},
+            "fuel": {"label": "Fuel", "map": {"NG": "Natural gas", "LP": "Propane (LP)"}}
+          },
+          "confidence": "high",
+          "source": "Noritz product spread (noritz.com/assets/productpage-spread.pdf) and high-efficiency spread 2025; Noritz EZ98-DV catalog",
+          "notes": "The number is the max flow ×10. Input for 71 differs by series (NRC71 157,000; EZ71 160,000), so it is not shown.",
+          "tests": [
+            {"in": "NRC111-DV-NG", "fields": {"Series": "NRC high-efficiency condensing", "Max flow (35°F rise)": "11.1 GPM", "Max gas input": "199,900 BTU/h", "Venting / location": "Indoor, direct vent (PVC/CPVC/PP)", "Fuel": "Natural gas"}},
+            {"in": "NRC98-OD-LP", "fields": {"Max flow (35°F rise)": "9.8 GPM", "Venting / location": "Outdoor", "Fuel": "Propane (LP)"}},
+            {"in": "NRCR92DV", "fields": {"Series": "NRCR condensing", "Max gas input": "165,000 BTU/h"}},
+            {"in": "EZ111DV", "fields": {"Series": "EZ condensing (high efficiency)"}},
+            {"in": "NRC661-OD", "fields": {"Max gas input": "120,000 BTU/h", "Max flow (35°F rise)": "6.6 GPM"}}
+          ]
+        },
+        {
+          "id": "noritz-nr98",
+          "label": "Noritz NR98 non-condensing tankless",
+          "type": "Non-condensing tankless gas water heater",
+          "re": "^NR(?<size>98)(?<vent>DVC|SV|OD)(?<fuel>NG|LP)?",
+          "decode": {
+            "size": {"label": "Max flow / input", "map": {"98": "9.8 GPM, up to 199,900 BTU/h"}},
+            "vent": {"label": "Venting / location", "map": {"SV": "Indoor, power vent (standard vent)", "DVC": "Indoor, concentric direct vent", "OD": "Outdoor"}},
+            "fuel": {"label": "Fuel", "map": {"NG": "Natural gas", "LP": "Propane (LP)"}}
+          },
+          "confidence": "high",
+          "source": "Noritz NR98 specification sheet (84% thermal efficiency, about 12,000-199,900 BTU/h, 9.8 GPM)",
+          "tests": [{"in": "NR98-SV-LP", "fields": {"Max flow / input": "9.8 GPM, up to 199,900 BTU/h", "Venting / location": "Indoor, power vent (standard vent)", "Fuel": "Propane (LP)"}}]
+        }
+      ]
+    },
+    {
+      "id": "takagi",
+      "name": "Takagi",
+      "aliases": [],
+      "link": "https://www.building-center.org/takagi-water-heater-age/",
+      "serial": [
+        {
+          "id": "takagi-yyww-letter",
+          "label": "Takagi, about 2010 to now (YYWW + letter + 6 digits)",
+          "re": "^(?<year>\\d{2})(?<week>\\d{2})(?<line>[A-Z])\\d{6}$",
+          "from": 2010, "to": 2035,
+          "decode": {"year": {"kind": "yy"}, "week": {}},
+          "confidence": "medium",
+          "source": "building-center.org Takagi page (A.O. Smith-style YYWW serials after 2009); a second secondary source also gives year then week; same layout as A.O. Smith's documented 11-character format (Energy Trust CPF chart)",
+          "notes": "Takagi's North American business has been run by A.O. Smith through a joint venture since 2010 (A.O. Smith press release, June 2010). Serials from 2009 and earlier are sequential and carry no readable date.",
+          "tests": [{"in": "1544E000453", "years": [2015], "week": 44}]
+        },
+        {
+          "id": "takagi-yyww-13",
+          "label": "Takagi, 13-digit (YYWW + 9 digits)",
+          "re": "^(?<year>\\d{2})(?<week>\\d{2})\\d{9}$",
+          "from": 2010, "to": 2035,
+          "decode": {"year": {"kind": "yy"}, "week": {}},
+          "confidence": "low",
+          "source": "building-center.org Takagi page (13-digit example); A.O. Smith uses the same 13-digit YYWW layout",
+          "notes": "All-digit 13-character serials also appear on other brands; confirm the brand on the plate.",
+          "tests": [{"in": "1816104327281", "years": [2018], "week": 16}]
+        }
+      ],
+      "model": [
+        {
+          "id": "takagi-th3",
+          "label": "Takagi T-H3 family condensing tankless",
+          "type": "Condensing tankless gas water heater",
+          "re": "^T(?=(?<gpm>H3M|H3J|H3S|H3))(?<model>H3M|H3J|H3S|H3)(?<loc>DV|IN|OS)(?<fuel>NG|LP|N|P)?",
+          "decode": {
+            "model": {"label": "Max gas input", "map": {"H3M": "120,000 BTU/h", "H3J": "160,000 BTU/h", "H3S": "180,000 BTU/h", "H3": "199,000 BTU/h"}},
+            "gpm": {"label": "Max flow", "map": {"H3M": "6.6 GPM", "H3J": "6.6 GPM", "H3S": "8.0 GPM", "H3": "10.0 GPM"}},
+            "loc": {"label": "Installation", "map": {"DV": "Indoor (DV)", "IN": "Indoor (IN)", "OS": "Outdoor (OS)"}},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "NG": "Natural gas", "P": "Propane (LP)", "LP": "Propane (LP)"}}
+          },
+          "confidence": "high",
+          "source": "Takagi T-H3/T-H3S/T-H3J spec sheet; Takagi T-H3M spec sheet TRGSS01713; takagi.com T-H3-OS-P page",
+          "tests": [
+            {"in": "T-H3-DV-N", "fields": {"Max gas input": "199,000 BTU/h", "Max flow": "10.0 GPM", "Installation": "Indoor (DV)", "Fuel": "Natural gas"}},
+            {"in": "T-H3S-OS-P", "fields": {"Max gas input": "180,000 BTU/h", "Max flow": "8.0 GPM", "Installation": "Outdoor (OS)", "Fuel": "Propane (LP)"}},
+            {"in": "T-H3M-IN-N", "fields": {"Max gas input": "120,000 BTU/h"}},
+            {"in": "T-H3J-DV-P", "fields": {"Max gas input": "160,000 BTU/h"}}
+          ]
+        },
+        {
+          "id": "takagi-noncond",
+          "label": "Takagi T-KJr2 / T-K4 / T-D2 non-condensing tankless",
+          "type": "Non-condensing tankless gas water heater",
+          "re": "^T(?=(?<gpm>KJR2|K4|D2))(?<model>KJR2|K4|D2)(?<loc>IN|OS)(?<fuel>NG|LP)?",
+          "decode": {
+            "model": {"label": "Max gas input", "map": {"KJR2": "140,000 BTU/h", "K4": "190,000 BTU/h", "D2": "199,000 BTU/h"}},
+            "gpm": {"label": "Max flow", "map": {"KJR2": "6.6 GPM", "K4": "8 GPM", "D2": "10 GPM"}},
+            "loc": {"label": "Installation", "map": {"IN": "Indoor (IN)", "OS": "Outdoor (OS)"}},
+            "fuel": {"label": "Fuel", "map": {"NG": "Natural gas", "LP": "Propane (LP)"}}
+          },
+          "confidence": "high",
+          "source": "Takagi spec sheet TRGSS01613 (T-KJr2, T-K4, T-D2)",
+          "tests": [
+            {"in": "T-KJr2-IN-NG", "fields": {"Max gas input": "140,000 BTU/h", "Max flow": "6.6 GPM", "Installation": "Indoor (IN)", "Fuel": "Natural gas"}},
+            {"in": "T-D2-OS-LP", "fields": {"Max gas input": "199,000 BTU/h", "Installation": "Outdoor (OS)"}},
+            {"in": "T-K4-IN-LP", "fields": {"Max gas input": "190,000 BTU/h"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rheem",
+      "name": "Rheem",
+      "aliases": ["Ruud"],
+      "serial": [],
+      "model": [
+        {
+          "id": "rheem-rtgh-gen3",
+          "label": "Rheem RTGH condensing tankless (-3 generation)",
+          "type": "Condensing tankless gas water heater",
+          "re": "^RTGH(?=(?<gpm>68|84|90|95))(?<size>68|84|90|95)(?<vent>DV|X)(?<wifi>E)?L(?<fuel>[NP])3",
+          "decode": {
+            "size": {"label": "Max gas input", "map": {"68": "120,000 BTU/h", "84": "157,000 BTU/h", "90": "180,000 BTU/h", "95": "199,900 BTU/h"}},
+            "gpm": {"label": "Max flow (35°F rise)", "map": {"68": "6.6 GPM", "84": "8.4 GPM", "90": "9.0 GPM", "95": "9.5 GPM"}},
+            "vent": {"label": "Venting", "map": {"DV": "Direct vent (indoor)", "X": "Outdoor"}},
+            "wifi": {"label": "Wi-Fi", "map": {"E": "Built-in EcoNet Wi-Fi model"}},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}}
+          },
+          "confidence": "high",
+          "source": "Rheem RTGH-3 condensing tankless brochure (files.rheem.com) and RTG/RTGH brochure (N → P for propane); rheem.com RTGH-95DVELN-3 page (Wi-Fi)",
+          "tests": [
+            {"in": "RTGH-95DVLN-3", "fields": {"Max gas input": "199,900 BTU/h", "Max flow (35°F rise)": "9.5 GPM", "Venting": "Direct vent (indoor)", "Fuel": "Natural gas"}},
+            {"in": "RTGH-68DVLP-3", "fields": {"Max gas input": "120,000 BTU/h", "Max flow (35°F rise)": "6.6 GPM", "Fuel": "Propane (LP)"}},
+            {"in": "RTGH-95DVELN-3", "fields": {"Wi-Fi": "Built-in EcoNet Wi-Fi model"}}
+          ]
+        },
+        {
+          "id": "rheem-rtg-gen3",
+          "label": "Rheem RTG non-condensing tankless (-3 generation)",
+          "type": "Non-condensing tankless gas water heater",
+          "re": "^RTG(?=(?<gpm>70|84|95))(?<size>70|84|95)(?<vent>DV|X)(?<wifi>E)?L(?<fuel>[NP])3",
+          "decode": {
+            "size": {"label": "Max gas input", "map": {"70": "160,000 BTU/h", "84": "180,000 BTU/h", "95": "199,900 BTU/h"}},
+            "gpm": {"label": "Max flow (35°F rise)", "map": {"70": "7.0 GPM", "84": "8.4 GPM", "95": "9.5 GPM"}},
+            "vent": {"label": "Venting", "map": {"DV": "Direct vent (indoor)", "X": "Outdoor"}},
+            "wifi": {"label": "Wi-Fi", "map": {"E": "Built-in EcoNet Wi-Fi model"}},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}}
+          },
+          "confidence": "high",
+          "source": "Rheem RTG/RTGH brochure spec table",
+          "tests": [
+            {"in": "RTG-84XLN-3", "fields": {"Max gas input": "180,000 BTU/h", "Max flow (35°F rise)": "8.4 GPM", "Venting": "Outdoor", "Fuel": "Natural gas"}},
+            {"in": "RTG-70DVLP-3", "fields": {"Max gas input": "160,000 BTU/h", "Venting": "Direct vent (indoor)"}}
+          ]
+        },
+        {
+          "id": "rheem-rtg-any",
+          "label": "Rheem RTG / RTGH tankless (any generation)",
+          "type": "Tankless gas water heater",
+          "re": "^(?<series>RTGH|RTG)\\d{2}(?<vent>DV|X)E?L?(?<fuel>[NP])(?<gen>\\d)?",
+          "decode": {
+            "series": {"label": "Series", "map": {"RTGH": "RTGH condensing", "RTG": "RTG non-condensing"}},
+            "vent": {"label": "Venting", "map": {"DV": "Direct vent (indoor)", "X": "Outdoor"}},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}},
+            "gen": {"label": "Generation", "kind": "number"}
+          },
+          "confidence": "medium",
+          "source": "Rheem RTG/RTGH brochure (RTGH condensing, RTG non-condensing; N/P fuel)",
+          "notes": "Catch-all for earlier generations; capacity is only decoded by the -3 rules because inputs differ between series and generations.",
+          "tests": [
+            {"in": "RTGH-84XLP-1", "fields": {"Series": "RTGH condensing", "Venting": "Outdoor", "Fuel": "Propane (LP)", "Generation": "1"}},
+            {"in": "RTG-95DVLN-2", "fields": {"Series": "RTG non-condensing"}}
+          ]
+        },
+        {
+          "id": "rheem-rtex",
+          "label": "Rheem RTEX electric tankless",
+          "type": "Electric tankless water heater (240 V)",
+          "re": "^RTEX(?=(?<amps>18|24|27|36))(?<kw>18|24|27|36)(?!\\d)",
+          "decode": {
+            "kw": {"label": "Heating power", "kind": "number", "unit": "kW"},
+            "amps": {"label": "Total amps at 240 V", "map": {"18": "75 A (2 chambers)", "24": "100 A (3 chambers)", "27": "113 A (3 chambers)", "36": "150 A (4 chambers)"}}
+          },
+          "confidence": "high",
+          "source": "Rheem RTEX Series spec sheet",
+          "tests": [
+            {"in": "RTEX-18", "fields": {"Heating power": "18 kW", "Total amps at 240 V": "75 A (2 chambers)"}},
+            {"in": "RTEX-36", "fields": {"Heating power": "36 kW"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bosch",
+      "name": "Bosch",
+      "aliases": ["Buderus"],
+      "link": "https://building-center.org/bosch-water-heater-age/",
+      "serial": [
+        {
+          "id": "bosch-fd-2014-2019",
+          "label": "Bosch / Buderus date code, 2014-2019 (3 digits after first 4 characters)",
+          "re": "^[0-9A-Z]{4}(?<year>[4-9])(?<month>1[7-9]|20|5[3-9]|60)\\d{6,7}\\d{10}$",
+          "from": 2014, "to": 2019,
+          "decode": {
+            "year": {"kind": "y"},
+            "month": {"map": {"17": 1, "18": 2, "19": 3, "20": 4, "53": 5, "54": 6, "55": 7, "56": 8, "57": 9, "58": 10, "59": 11, "60": 12}}
+          },
+          "confidence": "high",
+          "source": "Bosch Home Comfort Serial Number Reference Guide (07.2026), section 2 and Table 1; building-center.org Bosch tankless example agrees",
+          "notes": "Rating-label serial like 399A-720-000031-8733942691. Code = last digit of year + a month number (Jan-Apr 17-20, May-Dec 53-60 in this decade).",
+          "tests": [
+            {"in": "399A-720-000031-8733942691", "years": [2017], "month": 4},
+            {"in": "8370-853-000213-7736502725", "years": [2018], "month": 5}
+          ]
+        },
+        {
+          "id": "bosch-fd-2020-2029",
+          "label": "Bosch / Buderus date code, 2020-2029",
+          "re": "^[0-9A-Z]{4}(?<year>\\d)(?<month>3[7-9]|40|7[3-9]|80)\\d{6,7}\\d{10}$",
+          "from": 2020, "to": 2029,
+          "decode": {
+            "year": {"kind": "y"},
+            "month": {"map": {"37": 1, "38": 2, "39": 3, "40": 4, "73": 5, "74": 6, "75": 7, "76": 8, "77": 9, "78": 10, "79": 11, "80": 12}}
+          },
+          "confidence": "high",
+          "source": "Bosch Home Comfort Serial Number Reference Guide (07.2026), section 2 and Table 1",
+          "notes": "Code = last digit of year + a month number (Jan-Apr 37-40, May-Dec 73-80 in this decade).",
+          "tests": [
+            {"in": "35201730001497738007220", "years": [2021], "month": 5},
+            {"in": "35201800000027738007319", "years": [2021], "month": 12},
+            {"in": "3520-278-0000289-7738007421", "years": [2022], "month": 10}
+          ]
+        },
+        {
+          "id": "bosch-fd-2010-2013",
+          "label": "Bosch / Buderus date code, 2010-2013",
+          "re": "^[0-9A-Z]{4}(?<year>[0-3])(?<month>0[1-9]|1[0-2])\\d{6,7}\\d{10}$",
+          "from": 2010, "to": 2013,
+          "decode": {"year": {"kind": "y"}, "month": {}},
+          "confidence": "high",
+          "source": "Bosch Home Comfort Serial Number Reference Guide (07.2026), Table 1 (2010-2013 codes are year digit + month 01-12)",
+          "notes": "Test serial uses the guide's documented layout with the table's code 305 (May 2013); no real 2010-2013 serial was published.",
+          "tests": [{"in": "3520-305-000149-7738007220", "years": [2013], "month": 5}]
+        }
+      ],
+      "model": [
+        {
+          "id": "bosch-greentherm-9000",
+          "label": "Bosch Greentherm 9000 (T9800 / T9900) condensing tankless",
+          "type": "Condensing tankless gas water heater",
+          "re": "^T(?<series>9800|9900)(?<wifi>I)?(?<loc>SEO|SE)(?=(?<gpm>160|199))(?<cap>160|199)",
+          "decode": {
+            "series": {"label": "Series", "map": {"9800": "Greentherm T9800", "9900": "Greentherm T9900"}},
+            "wifi": {"label": "Version", "map": {"I": "i: built-in Wi-Fi and recirculation pump"}},
+            "loc": {"label": "Installation", "map": {"SE": "Indoor (SE)", "SEO": "Outdoor (SE O)"}},
+            "cap": {"label": "Max gas input", "kind": "kbtu"},
+            "gpm": {"label": "Max flow (35°F rise)", "map": {"160": "9 GPM", "199": "11.2 GPM"}}
+          },
+          "confidence": "high",
+          "source": "Bosch Greentherm 9000 Series brochure (T9800 SE/SEO, T9900 SE, T9900i SE specs)",
+          "notes": "Ships natural gas with an LP conversion kit included, so fuel is not in the model number.",
+          "tests": [
+            {"in": "T9900 SE 199", "fields": {"Series": "Greentherm T9900", "Installation": "Indoor (SE)", "Max gas input": "199,000 BTU/h", "Max flow (35°F rise)": "11.2 GPM"}},
+            {"in": "T9800 SE O 160", "fields": {"Installation": "Outdoor (SE O)", "Max gas input": "160,000 BTU/h", "Max flow (35°F rise)": "9 GPM"}},
+            {"in": "T9900i SE 199", "fields": {"Version": "i: built-in Wi-Fi and recirculation pump"}}
+          ]
+        }
+      ]
+    }
+  ]
+}

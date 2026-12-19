@@ -1,0 +1,708 @@
+{
+ "generated": "2026-12-19",
+ "note": "Official manufacturer pages only. lookup=null means no public lookup found. by: serial | model+serial | serial+zip | account.",
+ "brands": [
+  {
+   "id": "carrier",
+   "name": "Carrier",
+   "family": "carrier",
+   "lookup": {
+    "url": "https://www.carrier.com/us/en/residential/homeowner-resources/warranty-lookup/",
+    "by": "serial",
+    "note": "Serial + original-purchaser Yes/No; pick model if serial matches several."
+   },
+   "register": {
+    "url": "https://productregistration.carrier.com/Public/Home?brand=carrier"
+   },
+   "policy": {
+    "url": "https://www.carrier.com/us/en/residential/warranty-hub/"
+   },
+   "phone": "1-800-227-7437",
+   "note": "Register within 90 days of install for enhanced coverage (per Carrier warranty page)."
+  },
+  {
+   "id": "bryant",
+   "name": "Bryant",
+   "family": "carrier",
+   "lookup": {
+    "url": "https://www.bryant.com/en/us/warranty-lookup/",
+    "by": "serial",
+    "note": "Serial + original-purchaser Yes/No."
+   },
+   "register": {
+    "url": "https://productregistration.bryant.com/Public/Home?brand=bryant"
+   },
+   "policy": {
+    "url": "https://www.bryant.com/en/us/current-owners/warranty-information/"
+   },
+   "phone": null
+  },
+  {
+   "id": "payne",
+   "name": "Payne",
+   "family": "carrier",
+   "lookup": null,
+   "register": {
+    "url": "https://productregistration.payne.com/"
+   },
+   "policy": {
+    "url": "https://www.payne.com/en/us/registration-warranty"
+   },
+   "phone": null,
+   "note": "No public warranty lookup found on payne.com; registration only."
+  },
+  {
+   "id": "icp",
+   "name": "ICP (International Comfort Products)",
+   "family": "carrier",
+   "lookup": null,
+   "register": {
+    "url": "https://productregistration2.icpusa.com"
+   },
+   "policy": null,
+   "phone": null,
+   "note": "ICP brands share one registration portal; no public serial lookup found on any ICP brand site. Ask dealer/distributor."
+  },
+  {
+   "id": "heil",
+   "name": "Heil",
+   "family": "icp",
+   "lookup": null,
+   "register": {
+    "url": "https://productregistration2.icpusa.com"
+   },
+   "policy": {
+    "url": "https://www.heil-hvac.com/en/us/product-registration-warranty"
+   },
+   "phone": null,
+   "note": "No public warranty lookup; registration via ICP portal."
+  },
+  {
+   "id": "tempstar",
+   "name": "Tempstar",
+   "family": "icp",
+   "lookup": null,
+   "register": {
+    "url": "https://productregistration2.icpusa.com"
+   },
+   "policy": {
+    "url": "https://www.tempstar.com/en/us/product-registration-warranty"
+   },
+   "phone": null,
+   "note": "No public warranty lookup; registration via ICP portal."
+  },
+  {
+   "id": "comfortmaker",
+   "name": "Comfortmaker",
+   "family": "icp",
+   "lookup": null,
+   "register": {
+    "url": "https://productregistration2.icpusa.com"
+   },
+   "policy": {
+    "url": "https://www.comfortmaker.com/en/us/product-registration-warranty"
+   },
+   "phone": null,
+   "note": "No public warranty lookup; registration via ICP portal."
+  },
+  {
+   "id": "arcoaire",
+   "name": "Arcoaire",
+   "family": "icp",
+   "lookup": null,
+   "register": {
+    "url": "https://productregistration2.icpusa.com"
+   },
+   "policy": {
+    "url": "https://www.arcoaire.com/en/us/product-registration-warranty"
+   },
+   "phone": null,
+   "note": "No public warranty lookup; registration via ICP portal."
+  },
+  {
+   "id": "day-night",
+   "name": "Day & Night",
+   "family": "icp",
+   "lookup": null,
+   "register": {
+    "url": "https://productregistration2.icpusa.com"
+   },
+   "policy": {
+    "url": "https://www.dayandnightcomfort.com/en/us/product-registration-warranty"
+   },
+   "phone": null,
+   "note": "No public warranty lookup; registration via ICP portal."
+  },
+  {
+   "id": "york",
+   "name": "York",
+   "family": "york",
+   "lookup": {
+    "url": "https://wtyprod.jci.com/jci/warranty/public/warrantyreg/index.html",
+    "by": "model+serial",
+    "note": "JCI public registration/lookup portal for registered units (also reached via UPGProductRegistration.com)."
+   },
+   "register": {
+    "url": "https://wtyprod.jci.com/jci/warranty/public/warrantyreg/index.html"
+   },
+   "policy": {
+    "url": "https://www.york.com/residential-equipment/warranty-and-registration/warranties"
+   },
+   "phone": null,
+   "note": "york.com residential pages may redirect to york.bosch-hcgroup.com (BHC Residential, Bosch-licensed)."
+  },
+  {
+   "id": "coleman",
+   "name": "Coleman",
+   "family": "york",
+   "lookup": {
+    "url": "https://wtyprod.jci.com/jci/warranty/public/warrantyreg/index.html",
+    "by": "model+serial",
+    "note": "Coleman page links this portal to look up registered products."
+   },
+   "register": {
+    "url": "https://wtyprod.jci.com/jci/warranty/public/warrantyreg/index.html"
+   },
+   "policy": {
+    "url": "https://www.colemanac.com/residential-equipment/warranty-and-registration/warranties"
+   },
+   "phone": null
+  },
+  {
+   "id": "luxaire",
+   "name": "Luxaire",
+   "family": "york",
+   "lookup": {
+    "url": "https://wtyprod.jci.com/jci/warranty/public/warrantyreg/index.html",
+    "by": "model+serial",
+    "note": "Same JCI portal as York/Coleman."
+   },
+   "register": {
+    "url": "https://wtyprod.jci.com/jci/warranty/public/warrantyreg/index.html"
+   },
+   "policy": {
+    "url": "https://www.luxaire.com/residential-equipment/warranty-and-registration/warranties"
+   },
+   "phone": null
+  },
+  {
+   "id": "champion",
+   "name": "Champion",
+   "family": "york",
+   "lookup": {
+    "url": "https://wtyprod.jci.com/jci/warranty/public/warrantyreg/index.html",
+    "by": "model+serial",
+    "note": "Same JCI portal as York/Coleman."
+   },
+   "register": {
+    "url": "https://wtyprod.jci.com/jci/warranty/public/warrantyreg/index.html"
+   },
+   "policy": {
+    "url": "https://www.championhomecomfort.com/residential-equipment/owner-resources/product-warranties-and-registration/hvac-warranties"
+   },
+   "phone": null
+  },
+  {
+   "id": "trane",
+   "name": "Trane",
+   "family": "trane",
+   "lookup": {
+    "url": "https://www.trane.com/residential/en/resources/warranty-and-registration/",
+    "by": "serial",
+    "note": "Lookup form on this page: serial (+ last name for full certificate)."
+   },
+   "register": {
+    "url": "https://www.trane.com/residential/en/resources/warranty-and-registration/"
+   },
+   "policy": {
+    "url": "https://www.trane.com/pdf/warranty-letter-for-5HCL5.pdf"
+   },
+   "phone": "1-855-956-5685",
+   "note": "Phone = Trane Warranty Specialists (registration, lookup, transfers). Policy URL is the outdoor-unit warranty PDF; furnace/air handler/coil PDFs on the same page."
+  },
+  {
+   "id": "american-standard",
+   "name": "American Standard",
+   "family": "trane",
+   "lookup": {
+    "url": "https://www.americanstandardair.com/resources/warranty-and-registration/",
+    "by": "serial",
+    "note": "Lookup form on this page: serial; last name optional (serial-only gives restricted report)."
+   },
+   "register": {
+    "url": "https://www.americanstandardair.com/resources/warranty-and-registration/"
+   },
+   "policy": {
+    "url": "https://www.americanstandardair.com/resources/warranty-and-registration/"
+   },
+   "phone": "1-833-986-3310"
+  },
+  {
+   "id": "ameristar",
+   "name": "Ameristar",
+   "family": "trane",
+   "lookup": null,
+   "register": null,
+   "policy": {
+    "url": "https://ameristarhvac.com/warranty/"
+   },
+   "phone": "1-844-997-4569",
+   "note": "Warranty documents page only; no lookup or registration form found. Phone is from ameristarhvac.com home page (label not confirmed)."
+  },
+  {
+   "id": "lennox",
+   "name": "Lennox",
+   "lookup": {
+    "url": "https://www.lennox.com/residential/owners/assistance/warranty/",
+    "by": "serial",
+    "note": "Serial search; certificate needs serial or registration # + last name."
+   },
+   "register": {
+    "url": "https://www.lennox.com/residential/owners/register-and-review/product-registration/"
+   },
+   "policy": {
+    "url": "https://www.lennox.com/residential/buyers-guide/why-buy-lennox/warranty/"
+   },
+   "phone": null
+  },
+  {
+   "id": "allied",
+   "name": "Allied Air",
+   "family": "allied",
+   "lookup": {
+    "url": "https://apps.alliedconnect.com/WarrantyPeriodLookup/ExtendedWarrantyLookup.aspx?Alias=ALD&USERSORG=AR01",
+    "by": "serial",
+    "note": "Shared Allied Air warranty-period lookup (linked from Armstrong/AirEase/Ducane pages); input fields not confirmed."
+   },
+   "register": {
+    "url": "https://www.alliedairregistration.com/html/ALDWelcome.htm"
+   },
+   "policy": {
+    "url": "https://s7d9.scene7.com/is/content/AlliedAir/ALLIEDEQUIPMENT_LIMITEDWARRANTYCERTIFICATE_RESIDENTIALpdf"
+   },
+   "phone": "1-800-448-5872",
+   "note": "Policy URL is Allied's residential limited-warranty certificate hosted on Scene7 (linked from brand sites)."
+  },
+  {
+   "id": "armstrong-air",
+   "name": "Armstrong Air",
+   "family": "allied",
+   "lookup": {
+    "url": "https://apps.alliedconnect.com/WarrantyPeriodLookup/ExtendedWarrantyLookup.aspx?Alias=ALD&USERSORG=AR01",
+    "by": "serial",
+    "note": "Allied Air shared lookup; fields not confirmed."
+   },
+   "register": {
+    "url": "https://www.alliedairregistration.com/html/ALDWelcome.htm"
+   },
+   "policy": {
+    "url": "https://www.armstrongair.com/owners/warranty-registration/"
+   },
+   "phone": "1-800-448-5872"
+  },
+  {
+   "id": "airease",
+   "name": "AirEase",
+   "family": "allied",
+   "lookup": {
+    "url": "https://apps.alliedconnect.com/WarrantyPeriodLookup/ExtendedWarrantyLookup.aspx?Alias=ALD&USERSORG=AR01",
+    "by": "serial",
+    "note": "Allied Air shared lookup; fields not confirmed."
+   },
+   "register": {
+    "url": "https://www.alliedairregistration.com/html/ALDWelcome.htm"
+   },
+   "policy": {
+    "url": "https://www.airease.com/support/warranty-registration"
+   },
+   "phone": "1-800-448-5872"
+  },
+  {
+   "id": "ducane",
+   "name": "Ducane",
+   "family": "allied",
+   "lookup": {
+    "url": "https://apps.alliedconnect.com/WarrantyPeriodLookup/ExtendedWarrantyLookup.aspx?Alias=ALD&USERSORG=AR01",
+    "by": "serial",
+    "note": "Allied Air shared lookup; fields not confirmed."
+   },
+   "register": {
+    "url": "https://www.alliedairregistration.com/html/ALDWelcome.htm"
+   },
+   "policy": {
+    "url": "https://www.ducanehvac.com/owner-support/warranty-registration/"
+   },
+   "phone": "1-800-448-5872",
+   "note": "Use ducanehvac.com (ducane.com now redirects to Weber grills)."
+  },
+  {
+   "id": "goodman",
+   "name": "Goodman",
+   "family": "goodman",
+   "lookup": {
+    "url": "https://warranty.goodmanmfg.com/entitlement/GenericEntitlementLookup.htm?site=Goodman",
+    "by": "model+serial",
+    "note": "Serial, model, last name (needed for full coverage), install type; zip optional."
+   },
+   "register": {
+    "url": "https://warranty.goodmanmfg.com/newregistration/"
+   },
+   "policy": {
+    "url": "https://www.goodmanmfg.com/warranty-information"
+   },
+   "phone": null
+  },
+  {
+   "id": "amana",
+   "name": "Amana (heating & cooling)",
+   "family": "goodman",
+   "lookup": {
+    "url": "https://warranty.goodmanmfg.com/entitlement/GenericEntitlementLookup.htm?site=Amana",
+    "by": "model+serial",
+    "note": "Same Goodman entitlement form."
+   },
+   "register": {
+    "url": "https://warranty.goodmanmfg.com/newregistration/"
+   },
+   "policy": {
+    "url": "https://www.amana-hac.com/warranty-information"
+   },
+   "phone": "1-855-502-3903"
+  },
+  {
+   "id": "daikin",
+   "name": "Daikin",
+   "family": "goodman",
+   "lookup": {
+    "url": "https://warranty.goodmanmfg.com/entitlement/GenericEntitlementLookup.htm?site=Daikin",
+    "by": "model+serial",
+    "note": "Goodman entitlement form; also reachable from daikincomfort.com/owner-support/warranty-lookup. Covers ducted and ductless (daikinac.com redirects to daikincomfort.com)."
+   },
+   "register": {
+    "url": "https://daikincomfort.com/my-daikin-systems/product-registration"
+   },
+   "policy": {
+    "url": "https://daikincomfort.com/my-daikin-systems/standard-warranty-information"
+   },
+   "phone": "1-866-588-6454",
+   "note": "Phone = Daikin homeowner support; tech support 1-855-324-5461."
+  },
+  {
+   "id": "rheem",
+   "name": "Rheem",
+   "family": "rheem",
+   "lookup": {
+    "url": "https://rheem.registermyunit.com/en-US/warranty/brand?brand=rheem",
+    "by": "serial",
+    "note": "Rheem verify/registration portal (HVAC and water heaters); serial required."
+   },
+   "register": {
+    "url": "https://rheem.registermyunit.com/en-US/warranty/brand?brand=rheem"
+   },
+   "policy": {
+    "url": "https://www.rheem.com/warranties/"
+   },
+   "phone": null
+  },
+  {
+   "id": "ruud",
+   "name": "Ruud",
+   "family": "rheem",
+   "lookup": {
+    "url": "https://www.ruud.com/verify/",
+    "by": "serial",
+    "note": "Serial only, no spaces."
+   },
+   "register": {
+    "url": "https://www.ruud.com/warranty/"
+   },
+   "policy": {
+    "url": "https://www.ruud.com/warranty/"
+   },
+   "phone": null
+  },
+  {
+   "id": "richmond",
+   "name": "Richmond",
+   "family": "rheem",
+   "lookup": {
+    "url": "https://richmond.registermyunit.com/en-US/warranty/brand?brand=richmond&verify=true",
+    "by": "serial",
+    "note": "Richmond verify link from richmondwaterheaters.com."
+   },
+   "register": {
+    "url": "https://richmond.registermyunit.com/en-US/warranty/wizard?brand=richmond"
+   },
+   "policy": null,
+   "phone": null
+  },
+  {
+   "id": "nordyne",
+   "name": "Nordyne / Nortek (Frigidaire, Gibson, Maytag, Westinghouse, Intertherm, Miller)",
+   "lookup": null,
+   "register": {
+    "url": "https://www.registermyunit.com/"
+   },
+   "policy": {
+    "url": "https://nordyne.com/customer-portal"
+   },
+   "phone": "1-800-422-4328",
+   "note": "Nordyne customer portal links registermyunit.com for Gibson, Maytag, Frigidaire registration; no lookup; Westinghouse/Intertherm/Miller not named there. eNORA portal is dealer login."
+  },
+  {
+   "id": "bosch",
+   "name": "Bosch",
+   "lookup": {
+    "url": "https://arc.bosch-homecomfort.us/",
+    "by": "serial",
+    "note": "Bosch 'warranty at-a-glance' / parts finder site."
+   },
+   "register": {
+    "url": "https://claims.bosch-homecomfort.us/ProductRegistration"
+   },
+   "policy": {
+    "url": "https://www.bosch-homecomfort.com/ca/en/residential/service-support/product-warranty-library/"
+   },
+   "phone": null,
+   "note": "Warranty library link is Bosch's CA page. Claims portal is distributor/rep only."
+  },
+  {
+   "id": "mitsubishi-electric",
+   "name": "Mitsubishi Electric",
+   "lookup": null,
+   "register": {
+    "url": "https://www.mitsubishicomfort.com/register-your-product"
+   },
+   "policy": {
+    "url": "https://www.mitsubishicomfort.com/warranty"
+   },
+   "phone": "1-800-433-4822",
+   "note": "No public lookup. Registration done through contractor portal (portal.mitsubishipro.com); 12-yr residential needs Diamond Contractor install + registration within 90 days."
+  },
+  {
+   "id": "fujitsu",
+   "name": "Fujitsu / AIRSTAGE",
+   "lookup": {
+    "url": "https://access.airstagehvac.com/en-US/warranty/lookup/serialnumber",
+    "by": "serial",
+    "note": "Serial lookup; site shows a human-verification step."
+   },
+   "register": {
+    "url": "https://access.airstagehvac.com/en-US/warranty/register"
+   },
+   "policy": {
+    "url": "https://www.airstagehvac.com/support/downloads/"
+   },
+   "phone": null,
+   "note": "Fujitsu US support now redirects to airstagehvac.com."
+  },
+  {
+   "id": "lg",
+   "name": "LG",
+   "lookup": null,
+   "register": {
+    "url": "https://lg-dfs-warranty.com/register"
+   },
+   "policy": {
+    "url": "https://lghvac.com/warranty-page"
+   },
+   "phone": null,
+   "note": "No public lookup. Registration host lg-dfs-warranty.com is linked from lghvac.com."
+  },
+  {
+   "id": "samsung",
+   "name": "Samsung",
+   "lookup": null,
+   "register": {
+    "url": "https://www.samsunghvac.com/product-registration"
+   },
+   "policy": null,
+   "phone": null,
+   "note": "No lookup or warranty document page found; support email customersupport@samsunghvac.com."
+  },
+  {
+   "id": "gree",
+   "name": "Gree",
+   "lookup": {
+    "url": "https://www.greecomfort.com/gree-warranty-registration-search/",
+    "by": "serial",
+    "note": "Registration search by serial."
+   },
+   "register": {
+    "url": "https://www.greecomfort.com/warranty-program#registration"
+   },
+   "policy": {
+    "url": "https://www.greecomfort.com/warranty-program"
+   },
+   "phone": "1-888-850-7928",
+   "note": "Extended warranty requires registration within 60 days of install."
+  },
+  {
+   "id": "midea",
+   "name": "Midea",
+   "family": "midea",
+   "lookup": null,
+   "register": {
+    "url": "https://www.midea.com/us/account#registerform"
+   },
+   "policy": {
+    "url": "https://www.midea.com/us/warranty"
+   },
+   "phone": null,
+   "note": "midea.com/us warranty page is general consumer-appliance; no HVAC-specific lookup found."
+  },
+  {
+   "id": "mrcool",
+   "name": "MRCOOL",
+   "family": "midea",
+   "lookup": null,
+   "register": {
+    "url": "https://www.mrcool.com/warranty-registration"
+   },
+   "policy": {
+    "url": "https://www.mrcool.com/warranty-information"
+   },
+   "phone": "1-270-366-0457",
+   "note": "Phone from support.mrcool.com."
+  },
+  {
+   "id": "panasonic",
+   "name": "Panasonic",
+   "lookup": null,
+   "register": {
+    "url": "https://shop.panasonic.com/pages/product-registration"
+   },
+   "policy": null,
+   "phone": null,
+   "note": "Gap: only Panasonic's general consumer registration found (from search, not opened); no US HVAC-specific warranty lookup located."
+  },
+  {
+   "id": "aosmith",
+   "name": "A. O. Smith",
+   "family": "aosmith",
+   "lookup": {
+    "url": "https://www.hotwater.com/support/warranty-verification.html",
+    "by": "serial",
+    "note": "Serial or reference number (check runs in eportal.hotwater.com)."
+   },
+   "register": {
+    "url": "https://www.hotwater.com/on/demandware.store/Sites-hotwater-Site/default/ProductRegistrationForm-Show"
+   },
+   "policy": {
+    "url": "https://www.hotwater.com/find-documents-and-videos?supportLiteraturePagetype=literaturePagetype"
+   },
+   "phone": null
+  },
+  {
+   "id": "state",
+   "name": "State",
+   "family": "aosmith",
+   "lookup": {
+    "url": "https://www.statewaterheaters.com/support/warranty-verification.html",
+    "by": "serial",
+    "note": "Serial or reference number."
+   },
+   "register": {
+    "url": "https://www.statewaterheaters.com/on/demandware.store/Sites-state-Site/default/ProductRegistrationForm-Show"
+   },
+   "policy": null,
+   "phone": null
+  },
+  {
+   "id": "american",
+   "name": "American Water Heaters",
+   "family": "aosmith",
+   "lookup": {
+    "url": "https://www.americanwaterheater.com/support/warranty-verification.html",
+    "by": "serial",
+    "note": "A. O. Smith-family verification page (serial or reference number)."
+   },
+   "register": {
+    "url": "https://www.americanwaterheater.com/on/demandware.store/Sites-american-Site/default/ProductRegistrationForm-Show"
+   },
+   "policy": null,
+   "phone": null
+  },
+  {
+   "id": "lochinvar",
+   "name": "Lochinvar",
+   "family": "aosmith",
+   "lookup": {
+    "url": "https://eportal.hotwater.com/Account/Login?ReturnUrl=%2f",
+    "by": "account",
+    "note": "ePortal login linked from lochinvar.com; dealer login required."
+   },
+   "register": null,
+   "policy": null,
+   "phone": "1-800-527-1953",
+   "note": "Phone = residential tank water heater tech service; contractor tech 800-722-2101."
+  },
+  {
+   "id": "bradford-white",
+   "name": "Bradford White",
+   "lookup": {
+    "url": "https://warrantycenter.bradfordwhite.com/",
+    "by": "serial",
+    "note": "Serial -> warranty length, expiration, manufacture date."
+   },
+   "register": {
+    "url": "https://warrantycenter.bradfordwhite.com/"
+   },
+   "policy": null,
+   "phone": "1-800-531-2111",
+   "note": "Warranty email warranty@bradfordwhite.com."
+  },
+  {
+   "id": "rinnai",
+   "name": "Rinnai",
+   "lookup": null,
+   "register": {
+    "url": "https://www.rinnai.us/support/registration"
+   },
+   "policy": {
+    "url": "https://www.rinnai.us/support/warranty"
+   },
+   "phone": "1-800-621-9419",
+   "note": "No public lookup. Register within 90 days to extend labor coverage."
+  },
+  {
+   "id": "navien",
+   "name": "Navien",
+   "lookup": null,
+   "register": {
+    "url": "https://www.navieninc.com/register"
+   },
+   "policy": {
+    "url": "https://www.navieninc.com/warranties"
+   },
+   "phone": "1-800-519-8794",
+   "note": "No online lookup; call Customer Care option 3 to check warranty (serial is 15-18 digits)."
+  },
+  {
+   "id": "noritz",
+   "name": "Noritz",
+   "lookup": null,
+   "register": {
+    "url": "https://noritz.com/warranty"
+   },
+   "policy": {
+    "url": "https://noritz.com/assets/warranty-card_2025.pdf"
+   },
+   "phone": "1-866-766-7489",
+   "note": "Registration needs model, gas type, serial; no lookup."
+  },
+  {
+   "id": "takagi",
+   "name": "Takagi",
+   "lookup": null,
+   "register": {
+    "url": "https://www.takagi.com/support/product-registration"
+   },
+   "policy": {
+    "url": "https://www.takagi.com/support/warranty"
+   },
+   "phone": null,
+   "note": "Registration page returned HTTP 500 when checked 2026-12-19."
+  }
+ ]
+}

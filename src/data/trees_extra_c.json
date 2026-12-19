@@ -1,0 +1,903 @@
+{
+ "trees": [
+  {
+   "id": "reversing-valve",
+   "title": "Heat pump: reversing valve problems",
+   "type": "ac_hp",
+   "summary": "Wrong mode, stuck mid-shift or leaking through: O/B setup, solenoid voltage and coil, defrost board output, tube temperatures and pressures.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "action": "Note the mode the thermostat is calling for. Run the unit at least 10 minutes with gauges on, and put clamp or probe thermometers on the four valve tubes.",
+     "next": "n2",
+     "hint": "Single tube on one side = discharge from the compressor. Center tube of the three = suction to the compressor. The outer two go to the indoor and outdoor coils.",
+     "warn": "The discharge tube can be well over 150°F. Use probes, not your hand."
+    },
+    "n2": {
+     "q": "Is the system doing the opposite of the call (cold air on a heat call, or warm air on a cool call)?",
+     "yes": "n3",
+     "no": "n10",
+     "hint": "Don't judge during defrost: in heat mode the unit briefly runs in cooling to melt ice."
+    },
+    "n3": {
+     "q": "Is the thermostat's O/B setting correct for this outdoor unit?",
+     "yes": "n3b",
+     "no": "n3a",
+     "hint": "Most brands energize the valve in cooling (O). Some, notably many Rheem/Ruud models, energize it in heating (B). Check the outdoor unit's manual."
+    },
+    "n3a": {
+     "end": "Set the thermostat's O/B (reversing valve) setting to match the outdoor unit. Run both heat and cool to confirm the change."
+    },
+    "n3b": {
+     "q": "In the mode that should leave the valve off, is the coil at 0 V?",
+     "yes": "n4",
+     "no": "n3c",
+     "hint": "O systems: 0 V in heat. B systems: 0 V in cool. A coil powered in both modes keeps the unit stuck in one mode.",
+     "warn": "Live test inside the outdoor unit: 240 V is on the contactor and capacitor. Use a CAT-rated meter and keep clear of the fan."
+    },
+    "n3c": {
+     "end": "The coil is powered when it shouldn't be. Check the thermostat's O/B output, an O/B conductor shorted to R in the cable, and a defrost board stuck in defrost or with its reversing valve output stuck on. Repair the wiring, or replace the stat or board."
+    },
+    "n4": {
+     "q": "In the mode that should energize the valve, is there 24 VAC across the solenoid coil leads?",
+     "yes": "n6",
+     "no": "n5",
+     "hint": "Measure at the coil leads, not just at the terminal strip. On many units the defrost board drives the coil from its own RV/O output.",
+     "warn": "Live test inside the outdoor unit: 240 V is on the contactor and capacitor. Use a CAT-rated meter and keep clear of the fan."
+    },
+    "n5": {
+     "q": "Is 24 VAC arriving on the O/B wire at the outdoor unit (O/B to C)?",
+     "yes": "n5a",
+     "no": "n5b"
+    },
+    "n5a": {
+     "end": "The signal arrives but doesn't reach the coil. Check the defrost board's reversing valve output and its plug, and the harness to the coil. Repair the wiring, or replace the board once its inputs (R, C, O/B) test good."
+    },
+    "n5b": {
+     "end": "No O/B signal. Check for O/B at the thermostat subbase, a broken or unlanded conductor, and splices at the indoor unit. Repair the wire or replace the thermostat."
+    },
+    "n6": {
+     "action": "Kill power and ohm the solenoid coil with one lead off. Reconnect it, restore power, and with the coil energized hold a steel screwdriver near the coil nut to feel the magnetic pull.",
+     "next": "n7",
+     "warn": "Kill power before pulling coil leads. The coil sits beside hot discharge tubing.",
+     "hint": "Never energize the coil while it's off the valve stem; it can burn out in seconds."
+    },
+    "n7": {
+     "q": "Is the coil neither open nor shorted (per the OEM's spec), and does it pull when energized?",
+     "yes": "n8",
+     "no": "n7a"
+    },
+    "n7a": {
+     "end": "Replace the solenoid coil with one of the same voltage. It slides off the pilot valve stem; the refrigerant circuit stays closed."
+    },
+    "n8": {
+     "action": "The coil is good. With the system running, switch the call between heat and cool a few times (allow the anti-short-cycle delay), or energize and de-energize the coil while the pressure difference is high.",
+     "next": "n9",
+     "hint": "The valve needs a strong difference between suction and discharge to shift. Listen for the rush of gas when it moves."
+    },
+    "n9": {
+     "q": "Does the valve shift, with the system now following the call?",
+     "yes": "n9a",
+     "no": "n9b"
+    },
+    "n9a": {
+     "end": "The valve was sticking and freed up. Confirm the charge (low charge weakens the force that shifts it) and look for contamination (recent burnout, moisture). Run several mode changes. If it sticks again, plan to replace it."
+    },
+    "n9b": {
+     "q": "Is the charge correct and the compressor pumping (clear pressure difference between suction and discharge)?",
+     "yes": "n20",
+     "no": "n9c"
+    },
+    "n9c": {
+     "end": "Without enough pressure difference the valve can't shift. Fix the charge or compressor problem first, then recheck the valve before condemning it."
+    },
+    "n10": {
+     "q": "With the compressor running, are suction and discharge pressures nearly equal, or the difference far below normal?",
+     "yes": "n11",
+     "no": "n16"
+    },
+    "n11": {
+     "action": "After 10+ minutes of run time, compare the suction tube leaving the valve (to the compressor) with the coil tube feeding it.",
+     "next": "n12",
+     "hint": "In cooling the indoor-coil tube should be cool. In heating the outdoor-coil tube should be cool. The suction outlet should be about the same temperature."
+    },
+    "n12": {
+     "q": "Is the suction tube to the compressor much warmer than the coil tube feeding the valve?",
+     "yes": "n13",
+     "no": "n14",
+     "hint": "A hot or warm suction outlet means discharge gas is leaking across the slide, as with a valve stuck mid-position."
+    },
+    "n13": {
+     "action": "Try to seat the valve: energize and de-energize the coil several times with the system running, in both modes.",
+     "next": "n13a"
+    },
+    "n13a": {
+     "q": "Do the pressures and tube temperatures now look normal?",
+     "yes": "n9a",
+     "no": "n20"
+    },
+    "n14": {
+     "end": "The valve isn't bypassing, so the compressor isn't pumping (internal valve or bypass failure). Confirm low amps against RLA and correct voltage at the terminals. On 3-phase scrolls, check rotation first. Then replace the compressor with a new filter-drier and a proper evacuation.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n16": {
+     "action": "Pressures are split. Compare the valve's suction outlet with the coil tube feeding it, and measure superheat at both points.",
+     "next": "n17"
+    },
+    "n17": {
+     "q": "Is the suction outlet several degrees warmer than the coil tube going into the valve?",
+     "yes": "n18",
+     "no": "n19",
+     "hint": "A few degrees from heat soak is normal. A clear jump in temperature and superheat across the valve means a partial leak-through."
+    },
+    "n18": {
+     "q": "Does cycling the coil a few times stop the leak-through?",
+     "yes": "n9a",
+     "no": "n20"
+    },
+    "n19": {
+     "q": "Is the complaint in heating mode?",
+     "yes": "n19a",
+     "no": "n19b"
+    },
+    "n19a": {
+     "end": "The valve isn't leaking through. Low heating capacity has another cause: a heavily iced outdoor coil (defrost tree), indoor airflow, the charge by the OEM's heating method, the metering device and check valves, and compressor amps."
+    },
+    "n19b": {
+     "goto": "ac-runs-no-cool",
+     "why": "The valve isn't leaking through. Go to 'Outdoor runs but no cooling' for charge, metering and compressor checks."
+    },
+    "n20": {
+     "end": "The reversing valve is stuck or leaking through internally: replace it. Recover the charge, protect the valve body with a wet rag or heat paste while brazing, flow nitrogen, replace the filter-drier, evacuate to 500 microns or less with a decay test, and weigh in the charge.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    }
+   }
+  },
+  {
+   "id": "oil-furnace-no-heat",
+   "title": "Oil furnace: no heat",
+   "type": "furnace",
+   "summary": "Power and call, primary lockout (reset limits), motor and pump, ignition, CAD cell, fuel supply, nozzle and filter, then combustion test and flue.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is power reaching the burner (breaker on, emergency switch at the stairs on, service switch on, 120 VAC at the primary control)?",
+     "yes": "n3",
+     "no": "n2"
+    },
+    "n2": {
+     "end": "Restore power at the emergency switch, breaker or service switch. If a breaker trips, find the short (burner motor, igniter, wiring) before resetting it again.",
+     "warn": "Kill power before working on burner wiring."
+    },
+    "n3": {
+     "q": "Is the oil primary control in lockout (reset button out, or lockout light on)?",
+     "yes": "n4",
+     "no": "n10"
+    },
+    "n4": {
+     "action": "Before pressing reset, ask how many times it has been reset. Look through the observation port for pooled oil or soaked refractory, and check the flue pipe for soot or smoke stains.",
+     "next": "n5",
+     "hint": "Many digital primaries go into a restricted lockout after a few tries and need a special reset sequence. Follow the control's manual.",
+     "warn": "Never keep resetting an oil primary. Each try sprays more unburned oil into the chamber, and it can ignite as a puff-back or fire."
+    },
+    "n5": {
+     "q": "Is there pooled oil, heavy soot or any sign of a puff-back?",
+     "yes": "n5a",
+     "no": "n6"
+    },
+    "n5a": {
+     "end": "Don't fire it. Shut the oil valve, clean out the oil and soaked refractory or target, find why it didn't light (ignition, nozzle, CAD cell), and repair. Clean soot from the heat exchanger and flue, then fire it and run a full combustion test before you leave.",
+     "warn": "A soaked chamber can flash or puff back. Keep the oil and power off until it's cleaned out."
+    },
+    "n6": {
+     "action": "Reset once and watch the sequence through the port: motor starts, ignition sparks, and flame is established within the control's trial time.",
+     "next": "n7",
+     "hint": "Trial for ignition is short, often 15 seconds or less."
+    },
+    "n7": {
+     "q": "Does the burner motor start?",
+     "yes": "n8",
+     "no": "n7a"
+    },
+    "n7a": {
+     "q": "Is there 120 VAC on the motor lead from the primary during the attempt?",
+     "yes": "n7b",
+     "no": "n7c"
+    },
+    "n7b": {
+     "end": "Kill power and try turning the motor and pump by hand at the coupling. Replace a seized pump, a stripped coupling or a failed motor. Reset the motor's manual overload if it has one, and find why it tripped.",
+     "warn": "Kill power before reaching into the burner."
+    },
+    "n7c": {
+     "end": "The primary isn't powering the motor. Check the limit circuit that feeds it (high limit, flue or spill switch) and the primary's input. If the inputs are good, replace the primary.",
+     "warn": "Never jumper or bypass a safety switch to keep the unit running."
+    },
+    "n8": {
+     "q": "Does flame light during the trial for ignition?",
+     "yes": "n8b",
+     "no": "n12"
+    },
+    "n8b": {
+     "q": "Does the control lock out or shut the burner down even though the flame looked good?",
+     "yes": "n9",
+     "no": "n8c"
+    },
+    "n8c": {
+     "action": "It lit and kept running after one reset, so the lockout was intermittent. Don't stop at the reset: check fuel delivery, the nozzle and the combustion.",
+     "next": "n14",
+     "hint": "Common intermittent causes: a partly plugged filter or nozzle, an air leak in the suction line, a dirty CAD cell, or water in the oil."
+    },
+    "n9": {
+     "action": "Test the CAD cell. With power off, pull the cell leads from the primary and measure ohms in the dark. Then reconnect, fire the burner, and read the cell in flame (many primaries show it through a diagnostic LED or tool).",
+     "next": "n9a",
+     "hint": "Typical: under about 1,600 Ω in flame and tens of thousands of ohms or more in the dark. Use the primary's spec."
+    },
+    "n9a": {
+     "q": "Is the CAD cell within spec (low resistance in flame, high in the dark)?",
+     "yes": "n9b",
+     "no": "n9c"
+    },
+    "n9b": {
+     "action": "The cell is good, so the flame may be weak or unstable. Check the fuel delivery next.",
+     "next": "n14"
+    },
+    "n9c": {
+     "end": "Clean the cell lens, check that it can see the flame, and check its holder and wires. A smoky, unstable flame also reads high, so check combustion too. Replace the cell if it still reads high. A dirty or misaimed cell is a common cause of lockout."
+    },
+    "n10": {
+     "q": "Does the burner start when you briefly jumper the primary's T–T terminals (thermostat wires removed)?",
+     "yes": "n10a",
+     "no": "n11"
+    },
+    "n10a": {
+     "end": "The fault is in the thermostat, its wire or a relay in the call circuit. Repair it, then remove the jumper."
+    },
+    "n11": {
+     "q": "Is the high limit, or a flue, spill or rollout switch, open?",
+     "yes": "n11a",
+     "no": "n11b"
+    },
+    "n11a": {
+     "end": "Find why it opened. Furnace: blower not running or a dirty filter. Boiler: low water, no circulation or a bad aquastat. Either one: a blocked flue or chimney, or overfiring. Replace a failed switch with the exact OEM part.",
+     "warn": "Never jumper or bypass a safety switch to keep the unit running."
+    },
+    "n11b": {
+     "end": "Power and call are present, safeties are closed and nothing starts: confirm line voltage in and out of the primary and its wiring, then replace the primary."
+    },
+    "n12": {
+     "q": "Is there ignition spark (visible through the port, or tested at the igniter)?",
+     "yes": "n14",
+     "no": "n13"
+    },
+    "n13": {
+     "end": "Kill power. Check the igniter output with a proper tester, the springs or contacts to the electrodes, cracked porcelain, and the electrode gap and position per the burner spec. Replace the igniter or electrodes.",
+     "warn": "Ignition output is roughly 10,000 V or more. Use an approved tester and stay clear."
+    },
+    "n14": {
+     "q": "With a gauge on the pump, is pump pressure at the burner's rated value, with a clean cutoff when the burner stops?",
+     "yes": "n17",
+     "no": "n15",
+     "hint": "Many residential burners run 100–150 psi or higher; the rating label governs."
+    },
+    "n15": {
+     "q": "Is there oil in the tank, with the valves open and the line clear?",
+     "yes": "n16",
+     "no": "n15a",
+     "hint": "Stick the tank; gauges stick. In cold weather, outdoor tanks and lines can gel or freeze."
+    },
+    "n15a": {
+     "end": "Out of oil or supply shut off. After the delivery, change the filter (sludge gets stirred up), check for water in the tank and bleed the pump. For gelling, use treated or winter-blend fuel and protect the line."
+    },
+    "n16": {
+     "action": "Change the oil filter and pump strainer, look for air leaks in the suction line (bubbles while bleeding), and bleed the pump until oil runs clear with no air.",
+     "next": "n16a",
+     "warn": "Bleed into a container and keep oily rags away from the burner. Close the bleeder before the trial for ignition."
+    },
+    "n16a": {
+     "q": "Does the pump now hold rated pressure and a clean cutoff?",
+     "yes": "n17",
+     "no": "n16b"
+    },
+    "n16b": {
+     "end": "Replace the oil pump (or a stripped coupling). On a two-pipe system the bypass plug must be in; on a one-pipe system it must be out."
+    },
+    "n17": {
+     "action": "Pressure is good. Power off and pull the drawer assembly. Replace the nozzle with the exact firing rate, spray angle and pattern on the rating plate, then set the electrodes and clean any carbon from the head.",
+     "next": "n18",
+     "warn": "Never fire the burner with the drawer assembly out."
+    },
+    "n18": {
+     "q": "After the nozzle and electrode service, does it light and hold flame?",
+     "yes": "n19",
+     "no": "n18a"
+    },
+    "n18a": {
+     "end": "Still no stable flame: recheck the air setting (too much air can blow it out), the CAD cell, pump cutoff and fuel quality (water or sludge). If the primary drops out with good flame and a good cell, replace the primary."
+    },
+    "n19": {
+     "action": "After about 10 minutes of firing, run a combustion test: over-fire and breech draft, smoke spot, O2 or CO2, stack temperature and CO.",
+     "next": "n20",
+     "hint": "Set air for zero or trace smoke first, then fine-tune to the OEM's numbers."
+    },
+    "n20": {
+     "q": "Are smoke, draft and CO all within the OEM's limits?",
+     "yes": "n21",
+     "no": "n20a"
+    },
+    "n20a": {
+     "q": "Is the draft too low or positive (spillage at the barometric damper, soot at the breech)?",
+     "yes": "n20b",
+     "no": "n20c"
+    },
+    "n20b": {
+     "end": "Fix the venting: clean the flue pipe and chimney base, check for a blocked or unlined chimney, and set the barometric damper. Don't leave it running with spillage.",
+     "warn": "Combustion problem: run a combustion/CO test and red-tag the appliance if unsafe."
+    },
+    "n20c": {
+     "end": "Adjust the air and retest. If smoke stays high, recheck the nozzle, pump pressure and head position, and look for soot or cracks in the heat exchanger. Clean the heat exchanger and flue.",
+     "warn": "Combustion problem: run a combustion/CO test and red-tag the appliance if unsafe."
+    },
+    "n21": {
+     "end": "The burner is firing correctly. On a furnace, confirm the blower starts on the fan control, temperature rise is in range, and the limit works. On a boiler, confirm the aquastat limit and circulation. Tell the customer that repeated resets cause puff-backs."
+    }
+   }
+  },
+  {
+   "id": "steam-boiler-no-heat",
+   "title": "Steam boiler: no heat or uneven heat",
+   "type": "boiler",
+   "summary": "Water level and LWCO first, then pressuretrol, burner, main and radiator vents, traps, wet returns, pitch, and surging or priming.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "action": "Read the sight glass, the pressure gauge and any lockout light before you touch anything. Note when water was last added.",
+     "next": "n2",
+     "warn": "Never add cold water to a hot steam boiler that is low or dry. Shut the burner off and let it cool first; cold water on a hot, dry section can crack it."
+    },
+    "n2": {
+     "q": "Is the water at the normal line in the sight glass (the OEM's mark, often about half to two-thirds of the glass)?",
+     "yes": "n2a",
+     "no": "n3",
+     "hint": "A glass that looks empty may be full. Open the gauge-glass blowdown briefly to see where the level really is.",
+     "warn": "Gauge-glass and LWCO blowdown water is scalding. Open the valve slowly and drain into a bucket."
+    },
+    "n2a": {
+     "q": "Is the complaint water loss or a leak (frequent fills, the feeder running often, water on the floor)?",
+     "yes": "n4f",
+     "no": "n6"
+    },
+    "n3": {
+     "q": "Is the level below the normal line, or not showing at all after a blowdown?",
+     "yes": "n4",
+     "no": "n5"
+    },
+    "n4": {
+     "q": "Is the boiler hot?",
+     "yes": "n4a",
+     "no": "n4b"
+    },
+    "n4a": {
+     "action": "Turn the burner off and let the boiler cool before adding any water. If it fired dry, inspect for cracked sections and leaks once it's cool and filled, before firing again.",
+     "next": "n4b"
+    },
+    "n4b": {
+     "action": "Fill slowly to the normal line. Then test the LWCO: blow down a float type (or use a probe type's test button) while firing. The burner must shut off, and an automatic feeder, if fitted, should feed.",
+     "next": "n4c",
+     "warn": "Never jumper or bypass a low-water cutoff. Blowdown water is scalding; drain it to a bucket."
+    },
+    "n4c": {
+     "q": "Did the LWCO shut the burner off when tested?",
+     "yes": "n4d",
+     "no": "n4e"
+    },
+    "n4e": {
+     "end": "The LWCO failed to stop the burner. Leave the boiler off. Clean a scaled probe and retest, or replace the LWCO.",
+     "warn": "A steam boiler that fires dry can crack or fail violently. Don't leave it in service without a working LWCO."
+    },
+    "n4d": {
+     "q": "Is the boiler losing water often (frequent manual fills, or the feeder's counter climbing)?",
+     "yes": "n4f",
+     "no": "n6"
+    },
+    "n4f": {
+     "action": "Find the water loss: main or radiator vents stuck open and spitting, leaking wet returns (often buried or behind walls), a leaking section or domestic coil, or the safety valve weeping. Fresh water brings oxygen and rusts the boiler; meter the feeder to track it. If the rooms are also cold or heat is uneven, continue with the burner and distribution checks.",
+     "next": "n6",
+     "warn": "Never cap or plug the safety valve."
+    },
+    "n5": {
+     "action": "The level is above the line. Drain down to the normal line, then look for a passing feeder valve or a leaking domestic coil (level rises with the feeder off). High water causes wet steam and banging.",
+     "next": "n6"
+    },
+    "n6": {
+     "q": "Does the burner fire on a heat call?",
+     "yes": "n8",
+     "no": "n7"
+    },
+    "n7": {
+     "q": "Is the pressuretrol (or vaporstat) open because pressure is at or above its cut-out?",
+     "yes": "n7a",
+     "no": "n7b",
+     "hint": "Most one-pipe homes run at 2 psi or less. Set cut-in near 0.5 psi with cut-out no higher than about 2 psi, per the control's manual."
+    },
+    "n7a": {
+     "action": "Check the gauge against a test gauge (stuck gauges are common), the settings, and the pigtail (siphon loop). A plugged pigtail lets pressure climb past the cut-out without the control seeing it. If the boiler reaches cut-out while rooms are cold, the steam isn't getting out: check venting and distribution next.",
+     "next": "n10",
+     "warn": "Never raise the pressuretrol to push heat out. Higher pressure makes uneven heat worse, and the safety valve is the last line of defense."
+    },
+    "n7b": {
+     "q": "Is the LWCO holding the burner off even with water in the glass (lockout light, time delay, or no power through it)?",
+     "yes": "n7l",
+     "no": "n7c",
+     "hint": "A scaled probe or a float chamber full of sludge can read low with water present."
+    },
+    "n7l": {
+     "end": "Clean the probe or blow down and clean the float chamber, then check its wiring and reset. If it still won't pass power with water present, replace it and test that it trips on low water.",
+     "warn": "Never jumper or bypass a low-water cutoff."
+    },
+    "n7c": {
+     "q": "The pressuretrol and LWCO are closed but the burner won't fire. Is it gas-fired?",
+     "yes": "n7g",
+     "no": "n7o"
+    },
+    "n7g": {
+     "end": "Gas burner: read any fault code, confirm the call at TT, check the high limit and the flue or spill switch, then work the ignition sequence: pilot or igniter, flame sensor or thermocouple, inlet and manifold pressure, gas valve. Replace the failed part and run a combustion test.",
+     "warn": "Never jumper or bypass a safety switch to keep the unit running. If you smell gas, shut the supply off and don't operate switches until the leak is fixed."
+    },
+    "n7o": {
+     "goto": "oil-furnace-no-heat",
+     "why": "The oil burner checks (primary, CAD cell, pump, nozzle, combustion) are the same on a boiler. Skip the blower steps."
+    },
+    "n8": {
+     "q": "Does steam reach the mains (main pipes get hot within several minutes of firing)?",
+     "yes": "n10",
+     "no": "n9"
+    },
+    "n9": {
+     "q": "Is the water level bouncing or surging in the glass while it fires?",
+     "yes": "n15",
+     "no": "n9a"
+    },
+    "n9a": {
+     "end": "The burner fires but no steam builds: check the firing rate and combustion (underfired), water lost to a leaking return, or heavy scale or soot. Run a combustion test.",
+     "warn": "Combustion problem: run a combustion/CO test and red-tag the appliance if unsafe."
+    },
+    "n10": {
+     "q": "Do the main vents at the ends of the steam mains hiss at start-up, then close tight when steam arrives?",
+     "yes": "n11",
+     "no": "n10a",
+     "hint": "Never hisses = stuck shut. Spits water or steam = stuck open."
+    },
+    "n10a": {
+     "end": "Replace failed main vents. Stuck shut: that main heats slowly or not at all. Stuck open: steam and water loss. Add main venting if the mains heat slowly; fast main venting makes the whole system heat more evenly."
+    },
+    "n11": {
+     "q": "Is it one-pipe steam (a single pipe to each radiator, with an air vent on the radiator)?",
+     "yes": "n12",
+     "no": "n13"
+    },
+    "n12": {
+     "q": "Do the cold radiators' vents hiss as steam approaches, with the radiator valve fully open and the radiator pitched back toward the valve?",
+     "yes": "n17",
+     "no": "n12a"
+    },
+    "n12a": {
+     "end": "Replace stuck radiator vents (size them for even heat), open the radiator valve fully (one-pipe valves must be all the way open or closed), and shim the radiator to pitch back to the valve. Retest."
+    },
+    "n13": {
+     "q": "Two-pipe: are the radiator traps working (return side of each radiator cool when the radiator is hot)?",
+     "yes": "n17",
+     "no": "n13a"
+    },
+    "n13a": {
+     "end": "Failed traps let steam into the returns, which blocks air and condensate and causes uneven heat and banging. Rebuild or replace the trap elements, and check the condensate or boiler-feed pump if fitted."
+    },
+    "n17": {
+     "q": "Are the wet returns (below the water line) and the Hartford loop clear?",
+     "yes": "n14",
+     "no": "n17a",
+     "hint": "Slow returns show as the level dropping while firing (LWCO trips), then the boiler flooding when it's off."
+    },
+    "n17a": {
+     "end": "Flush or replace clogged wet returns; they fill with sludge over time. Check the Hartford loop and equalizer against the OEM's piping drawing."
+    },
+    "n14": {
+     "q": "Is there banging (water hammer), or water spitting from vents?",
+     "yes": "n16",
+     "no": "n14a"
+    },
+    "n14a": {
+     "end": "Venting and returns check out. Confirm the thermostat is set up for steam (cycle rate), pipe insulation, boiler size against connected radiation (EDR), and the near-boiler piping. An undersized boiler or poor near-boiler piping can't fill the mains."
+    },
+    "n16": {
+     "q": "Is a main or runout sagging or pitched wrong, so water lies in it?",
+     "yes": "n16a",
+     "no": "n15"
+    },
+    "n16a": {
+     "end": "Re-pitch the piping so condensate drains: mains toward the return (about 1 in. per 20 ft is a common target), runouts back to the main. Support sags with hangers."
+    },
+    "n15": {
+     "action": "Check for surging and priming: oily or dirty water foams and carries water into the mains as wet steam. Watch the glass for bouncing, and look at water from the gauge-glass blowdown for an oil film or rust.",
+     "next": "n15a"
+    },
+    "n15a": {
+     "q": "Is the water oily or dirty, or was the boiler or piping recently replaced?",
+     "yes": "n15b",
+     "no": "n15c"
+    },
+    "n15b": {
+     "end": "Skim the boiler: raise the water slowly to the skim tapping and let it trickle out until clear (it can take several sessions), then drain, flush and refill to the line. Check with the OEM before using any chemical cleaner.",
+     "warn": "Skim water is hot. Run it through a hose to a drain and keep people clear."
+    },
+    "n15c": {
+     "end": "Clean water but still surging: check the near-boiler piping (header, equalizer, Hartford loop) against the OEM drawing, overfiring, and a water line set too high. Correct the piping or firing rate."
+    }
+   }
+  },
+  {
+   "id": "heat-strips-not-working",
+   "title": "Electric heat strips not working",
+   "type": "air_handler",
+   "summary": "W/E/AUX call, outdoor thermostat and lockouts, breakers, airflow, amp draw per element, then sequencers or relays, limits, fusible links and elements.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is there 24 VAC from the strip call (W, W1/W2, E or AUX) to C at the air handler?",
+     "yes": "n4",
+     "no": "n2",
+     "hint": "Heat pumps bring strips on with W2/AUX or E (emergency heat). A straight electric air handler uses W."
+    },
+    "n2": {
+     "q": "Does the thermostat show that it's calling for aux or emergency heat?",
+     "yes": "n2a",
+     "no": "n3"
+    },
+    "n2a": {
+     "end": "The stat is calling but no W arrives. Check the cable and splices (W2, E and AUX often share a conductor or a jumper at the board) and any outdoor thermostat or lockout relay wired in series with W."
+    },
+    "n3": {
+     "q": "Is a thermostat setting (aux lockout temperature, balance point, aux disabled) or an outdoor thermostat keeping the strips off?",
+     "yes": "n3a",
+     "no": "n3b"
+    },
+    "n3a": {
+     "end": "Adjust the lockout or balance point to suit the home and the heat pump's capacity, and explain it to the customer. For an outdoor thermostat, check its setpoint and contacts."
+    },
+    "n3b": {
+     "end": "No strip call is expected right now. Force one (emergency heat, or raise the setpoint several degrees) and start this tree again."
+    },
+    "n4": {
+     "q": "Are the heat-strip breakers on, with 240 VAC on the line side of the heat kit?",
+     "yes": "n6",
+     "no": "n5",
+     "hint": "Larger kits often have one or two double-pole breakers of their own, separate from the blower circuit.",
+     "warn": "Live 240 V test: use a CAT-rated meter and keep hands clear of terminals."
+    },
+    "n5": {
+     "q": "After resetting a tripped breaker once, does it hold, with voltage at the kit?",
+     "yes": "n6",
+     "no": "n5a",
+     "hint": "If the breaker is on but there is no voltage, check the breaker and the feeder back to the panel.",
+     "warn": "Don't keep resetting a breaker that trips. Find the short."
+    },
+    "n5a": {
+     "end": "Kill power. Check each element and lead to ground, and look for a melted terminal block or pinched wire. Replace the damaged part. Confirm the breaker and wire size against the kit's nameplate (MCA/MOCP).",
+     "warn": "Kill every circuit that feeds the air handler. Heat kits are often fed by more than one breaker."
+    },
+    "n6": {
+     "q": "Is the blower running on the heat call?",
+     "yes": "n7",
+     "no": "n6a",
+     "hint": "Most kits won't energize, or they trip limits, without airflow."
+    },
+    "n6a": {
+     "goto": "ah-no-airflow",
+     "why": "The strips need airflow. Fix the blower first."
+    },
+    "n7": {
+     "action": "Clamp each element's circuit on the heat call. Expected amps are roughly kW × 1000 ÷ volts per element.",
+     "next": "n8",
+     "hint": "Sequencers bring elements on one at a time, often 30 s or more apart. Wait at least 2 minutes after the call before judging. Example: a 5 kW element at 240 V draws about 21 A.",
+     "warn": "Live 240 V test: use a CAT-rated meter and keep hands clear of terminals."
+    },
+    "n8": {
+     "q": "Are all elements drawing current?",
+     "yes": "n8a",
+     "no": "n9"
+    },
+    "n8a": {
+     "q": "Is the temperature rise across the air handler within the OEM's range?",
+     "yes": "n8b",
+     "no": "n8c"
+    },
+    "n8b": {
+     "end": "The strips are working. If the house still can't keep up, check kit size against heat loss, staging (W2 called late), duct leakage and airflow at the registers."
+    },
+    "n8c": {
+     "end": "Amps are right but the rise is off. Too high: low airflow (filter, coil, blower speed), which will trip limits. Too low: blower speed too high or duct leakage. Correct the airflow and retest."
+    },
+    "n9": {
+     "q": "Is there 24 VAC on the sequencer or relay coil for the dead element?",
+     "yes": "n11",
+     "no": "n10"
+    },
+    "n10": {
+     "end": "No control signal to that stage. Check the W2 or second-stage wiring, the board's relay output, the W1–W2 jumper on the kit, and the staging settings. Repair the wiring or replace the board."
+    },
+    "n11": {
+     "q": "With the stage called, is there 240 VAC across that element's terminals?",
+     "yes": "n12",
+     "no": "n13",
+     "warn": "Live 240 V test: use a CAT-rated meter and keep hands clear of terminals."
+    },
+    "n12": {
+     "action": "Voltage is there but no current flows. Kill power, verify zero volts, and ohm the element with one lead off.",
+     "next": "n12a"
+    },
+    "n12a": {
+     "q": "Is the element open, or shorted to ground?",
+     "yes": "n12b",
+     "no": "n12c"
+    },
+    "n12b": {
+     "end": "Replace the element (or the kit if the element isn't sold separately), matching kW, voltage and the OEM part number. Low airflow and limit cycling shorten element life; check them."
+    },
+    "n12c": {
+     "end": "The element reads good. Look for a loose or burned terminal or crimp in that element's circuit, and repair it with high-temperature wire and terminals."
+    },
+    "n13": {
+     "action": "No voltage reaches the element. Kill power, verify zero volts, and ohm the automatic limit and the fusible link in that element's circuit. Both should read closed when cool.",
+     "next": "n14",
+     "warn": "Verify zero volts on every feed before touching the kit."
+    },
+    "n14": {
+     "q": "Is a limit or fusible link open?",
+     "yes": "n15",
+     "no": "n16"
+    },
+    "n15": {
+     "end": "Find why it opened before replacing it: dirty filter or coil, slow blower, closed registers, strips coming on before the blower, or a sequencer that won't drop out. Replace it with the exact OEM part and rating. An open fusible link means that element overheated.",
+     "warn": "Never bypass or jumper a limit or fusible link, and never use a higher-rated part."
+    },
+    "n16": {
+     "end": "The limit and link are closed, so the sequencer or relay isn't closing with 24 V on its coil. Replace it, and check its load terminals for heat damage."
+    }
+   }
+  },
+  {
+   "id": "electric-tankless-no-hot",
+   "title": "Electric tankless: no or not enough hot water",
+   "type": "tankless",
+   "summary": "Breakers per element, supply voltage, flow activation and inlet screen, thermal cutouts, elements, then sizing and service capacity.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "action": "Read the label: kW, voltage, number of heating chambers or elements, and number of breakers required. Ask whether there is no hot water at all, lukewarm water, or trouble only at high flow.",
+     "next": "n2"
+    },
+    "n2": {
+     "q": "Are all of the unit's breakers on?",
+     "yes": "n4",
+     "no": "n3",
+     "hint": "Whole-house units often need 2–4 double-pole breakers, one per element or chamber."
+    },
+    "n3": {
+     "q": "Does each breaker hold when reset once?",
+     "yes": "n4",
+     "no": "n3a",
+     "warn": "Don't keep resetting a breaker that trips."
+    },
+    "n3a": {
+     "end": "Kill all of the unit's breakers and verify zero volts. Check elements to ground, terminal blocks for heat damage, and lug torque. Replace a shorted element or chamber. Loose lugs and undersized wire cause burned terminals.",
+     "warn": "Kill every breaker that feeds the unit. It has several circuits."
+    },
+    "n4": {
+     "q": "Is full voltage (about 240 VAC, or 208 V where that's the service) at each circuit's input terminals?",
+     "yes": "n6",
+     "no": "n5",
+     "hint": "A 240 V element on 208 V puts out about a quarter less heat.",
+     "warn": "Live 240 V test: use a CAT-rated meter and keep hands clear of terminals."
+    },
+    "n5": {
+     "end": "A circuit has no voltage. Check its breaker, wire and connections back to the panel, and repair before going further."
+    },
+    "n6": {
+     "q": "With a hot tap open wide, does the display or flow indicator show flow?",
+     "yes": "n9",
+     "no": "n7",
+     "hint": "Most units need a minimum flow, often around 0.3–0.6 GPM, before they turn on."
+    },
+    "n7": {
+     "q": "Is the flow at the tap at least the unit's minimum activation flow (time a bucket fill)?",
+     "yes": "n8",
+     "no": "n7a"
+    },
+    "n7a": {
+     "action": "Shut the power and water off and relieve pressure, then clean the unit's inlet screen. Clean the fixture aerators and showerhead restrictors, and make sure the isolation valves are fully open.",
+     "next": "n7b",
+     "warn": "Turn off power and water before opening the inlet screen."
+    },
+    "n7b": {
+     "q": "Does flow now reach the minimum, with the unit turning on?",
+     "yes": "n9",
+     "no": "n7c"
+    },
+    "n7c": {
+     "end": "Flow is still too low: check for a faulty single-handle or thermostatic mixing valve, low house pressure, or a scaled unit. Repair the fixture or descale the unit per the OEM."
+    },
+    "n8": {
+     "end": "Flow is above the minimum but the unit doesn't see it. Clean or replace the flow sensor and check its plug at the board, per the OEM. Replace the board only after the sensor and wiring test good."
+    },
+    "n9": {
+     "q": "With water flowing, does every element circuit draw its rated amps?",
+     "yes": "n12",
+     "no": "n10",
+     "warn": "Live 240 V test: use a CAT-rated meter and keep hands clear of terminals.",
+     "hint": "Set it to maximum temperature and run a high flow so it calls for full power. Modulating units draw less at low demand."
+    },
+    "n10": {
+     "q": "Is the thermal cutout (high limit) on the dead chamber tripped or open?",
+     "yes": "n10a",
+     "no": "n11"
+    },
+    "n10a": {
+     "end": "Find the cause before resetting: air in the chamber (after a water shutoff, run hot water to purge air before restoring power), scale, or a stuck relay or triac. Reset once, and replace a cutout that won't stay closed.",
+     "warn": "Never bypass the thermal cutout. A dry-fired element can rupture the chamber, and runaway heat can scald."
+    },
+    "n11": {
+     "action": "Kill all breakers and verify zero volts. Ohm each element against the OEM's value, and check each element to ground.",
+     "next": "n11a"
+    },
+    "n11a": {
+     "q": "Is an element open or grounded?",
+     "yes": "n11b",
+     "no": "n11c"
+    },
+    "n11b": {
+     "end": "Replace the element or heating chamber per the OEM. Before restoring power, run hot water for a minute or more to purge all air so the new element doesn't dry-fire."
+    },
+    "n11c": {
+     "end": "The elements are good but aren't getting power. Test the relays or triacs and the board outputs against the OEM wiring diagram, and replace the failed part."
+    },
+    "n12": {
+     "q": "Is the water hot at low flow, but lukewarm at higher flow or with two taps open?",
+     "yes": "n13",
+     "no": "n14"
+    },
+    "n13": {
+     "action": "Measure the incoming water temperature and the flow at the tap. Work out the rise the unit can deliver at that flow.",
+     "next": "n13a",
+     "hint": "Rise (°F) ≈ kW × 6.8 ÷ GPM. Example: 18 kW at 2 GPM gives about a 61°F rise."
+    },
+    "n13a": {
+     "q": "Can the unit deliver the needed rise at that flow?",
+     "yes": "n14",
+     "no": "n13b"
+    },
+    "n13b": {
+     "end": "The unit is undersized for the demand or the incoming water (worse in winter). Reduce flow (low-flow fixtures), add a unit or upsize. Confirm the electrical service can carry a larger unit first."
+    },
+    "n14": {
+     "q": "Does voltage sag badly with all elements on, or do lights dim or the main breaker trip?",
+     "yes": "n14a",
+     "no": "n15",
+     "warn": "Live 240 V test: use a CAT-rated meter and keep hands clear of terminals."
+    },
+    "n14a": {
+     "end": "The service or feeder is undersized, or a connection is loose. Check the service against the unit's total amps (load calculation) and tighten or replace lugs. Never upsize a breaker beyond the wire's rating.",
+     "warn": "A service upgrade may need a licensed electrician and a permit."
+    },
+    "n15": {
+     "end": "Power and elements are good. Check the setpoint, the inlet and outlet sensor readings against actual temperatures (replace a sensor that's off), scale in the chambers, and mixing-valve crossover at the fixtures.",
+     "warn": "Don't set it above about 120°F without mixing valves at the fixtures; scald risk."
+    }
+   }
+  },
+  {
+   "id": "boiler-leak",
+   "title": "Hot-water boiler: leak or relief valve discharging",
+   "type": "boiler",
+   "summary": "Relief valve discharge vs. a real leak: system pressure, expansion tank, fill valve, domestic coil, fittings, then sections and heat exchanger.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "action": "Find where the water comes from. Dry the area, then watch the relief valve discharge pipe, fittings, circulator flanges, valves, the jacket and the floor under the boiler.",
+     "next": "n2",
+     "hint": "Condensate from a condensing boiler's trap or vent isn't a boiler-water leak. Check the trap and drain line first.",
+     "warn": "Kill power before reaching into the cabinet. Boiler water can be scalding."
+    },
+    "n2": {
+     "q": "Is water coming from the relief valve's discharge pipe?",
+     "yes": "n3",
+     "no": "n10",
+     "warn": "Stay clear of the discharge pipe outlet. Relief water can be scalding."
+    },
+    "n3": {
+     "q": "Is system pressure near or above the relief valve's rating when it discharges?",
+     "yes": "n5",
+     "no": "n4",
+     "hint": "Residential relief valves are often rated 30 psi. Read the gauge hot, and check a doubtful gauge with a test gauge at the drain."
+    },
+    "n4": {
+     "end": "It discharges below its rating, so the valve is weeping (debris or a worn seat). Replace it with one of the same pressure and BTU rating. Don't keep flipping the test lever.",
+     "warn": "Never cap, plug or raise the setting of a relief valve."
+    },
+    "n5": {
+     "q": "Does pressure climb a lot as the boiler heats (more than about 10 psi from cold to hot)?",
+     "yes": "n6",
+     "no": "n8"
+    },
+    "n6": {
+     "action": "With the boiler off and cool, check the expansion tank. Isolate it (or drop system pressure to zero if there's no isolation valve), drain its water side, and check the air charge at the Schrader valve.",
+     "next": "n7",
+     "hint": "The air charge should match cold fill pressure. Water at the Schrader valve means a failed bladder.",
+     "warn": "Relieve pressure before working on the tank."
+    },
+    "n7": {
+     "q": "Is the tank waterlogged or low on air charge?",
+     "yes": "n7a",
+     "no": "n8"
+    },
+    "n7a": {
+     "end": "Recharge or replace the expansion tank, sized for the system volume. On an old steel compression tank, drain it to restore the air cushion and check the tank fitting. Retest pressure hot.",
+     "warn": "Never cap, plug or raise the setting of a relief valve."
+    },
+    "n8": {
+     "q": "With the boiler cold, is fill pressure correct (often 12–15 psi residential, or enough to reach the top of the system), and does it stay there with the shutoff ahead of the fill valve closed?",
+     "yes": "n9",
+     "no": "n8a"
+    },
+    "n8a": {
+     "q": "Is the fill valve set too high, or does pressure creep up only while the shutoff ahead of it is open?",
+     "yes": "n8b",
+     "no": "n8c"
+    },
+    "n8b": {
+     "end": "Set the fill (pressure-reducing) valve to the right cold pressure. If pressure still creeps up past the setting, it's passing: rebuild or replace it. Keep the backflow preventer in place."
+    },
+    "n8c": {
+     "end": "Pressure rises even with the fill valve closed, so water is coming in another way, most often through a leaking domestic coil (tankless coil or indirect tank) under house pressure. Isolate the coil to confirm, then replace the coil or indirect tank.",
+     "warn": "Never cap, plug or raise the setting of a relief valve."
+    },
+    "n9": {
+     "end": "Pressure behaves normally but the relief valve still opened. Check boiler water temperature and the high limit (an overheating boiler builds pressure), and that the relief valve has the right rating. Replace a valve that won't reseat.",
+     "warn": "If the boiler is above its limit setting, shut it off now. Never cap, plug or raise the setting of a relief valve."
+    },
+    "n10": {
+     "q": "Is the leak at a fitting, valve, circulator flange or air vent outside the boiler jacket?",
+     "yes": "n11",
+     "no": "n12"
+    },
+    "n11": {
+     "end": "Isolate that section, relieve pressure and let it cool, then repair: re-gasket circulator flanges, replace leaking vents or valve packing, or remake the joint. Refill, purge air and check pressure.",
+     "warn": "Boiler water can be scalding. Let it cool and relieve pressure before opening anything."
+    },
+    "n12": {
+     "q": "Is the water coming from inside the jacket or under the boiler?",
+     "yes": "n13",
+     "no": "n16"
+    },
+    "n13": {
+     "action": "Kill power and gas, let it cool, remove the jacket panels and inspect: push nipples between sections (cast iron), the heat exchanger and its gaskets (condensing), tappings and the drain valve. Look for rust trails and white mineral stains.",
+     "next": "n14",
+     "warn": "Kill power and shut the gas before opening the jacket. Boiler water can be scalding. Let it cool and relieve pressure before opening anything."
+    },
+    "n14": {
+     "q": "Is a section, the heat exchanger or a casting cracked or seeping?",
+     "yes": "n15",
+     "no": "n14a"
+    },
+    "n14a": {
+     "end": "Leaks at gaskets, tappings or internal fittings: reseal or replace per the OEM. Water on the fire side of a non-condensing boiler can be flue gas condensing because return water is too cold; check the return temperature and piping."
+    },
+    "n15": {
+     "end": "A cracked section or leaking heat exchanger can't be reliably patched. Replace the section (if practical) or the heat exchanger or boiler. Don't use stop-leak without the OEM's approval. Shut it down until repaired if water reaches the burner or flue.",
+     "warn": "Water on the fire side can cause rollout, corrosion and CO. Run a combustion/CO test after the repair."
+    },
+    "n16": {
+     "end": "This isn't a boiler leak. Check radiator and baseboard piping, condensate lines, the water heater, an AC drain or a plumbing leak, and repair the source."
+    }
+   }
+  }
+ ]
+}

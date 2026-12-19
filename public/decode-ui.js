@@ -1,0 +1,1978 @@
+/* Decode tab: model / serial decoding, brand fallback, and rating-plate photo scan (on-device OCR). */
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ds = { model: '', serial: '', brand: '', img: null, status: '', ocrText: '', rot: 0, crops: {}, boxes: {}, alt: {}, busy: false };
+let LIB = null, libLoading = null, worker = null, WARR = null;
+fetch('tools/warranty.json').then(r => r.json()).then(d => { WARR = d; }).catch(() => {});
+
+function loadLib() {
+  if (LIB) return Promise.resolve(LIB);
+  return libLoading ||= fetch('decoders.json').then(r => r.json()).then(d => (LIB = d)).catch(() => (LIB = { brands: [] }));
+}
+
+const allNames = () => (LIB?.brands || []).flatMap(b => [[b.name, b.id], ...(b.aliases || []).map(a => [a, b.id])]);
+
+// ---------- rating plate text -> brand / model / serial ----------
+function parsePlate(text) {
+  const T = text.toUpperCase().replace(/[|]/g, 'I');
+  const lines = T.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const out = {};
+  const grab = (labelRe) => {
+    for (let i = 0; i < lines.length; i++) {
+      const m = lines[i].match(labelRe);
+      if (!m) continue;
+      const rest = lines[i].slice(m.index + m[0].length).replace(/^[\s:#.\-=]+/, '');
+      const tok = rest.match(/^[A-Z0-9][A-Z0-9\-\/.]{4,}/);
+      if (tok) return tok[0];
+      const nxt = (lines[i + 1] || '').match(/^[A-Z0-9][A-Z0-9\-\/.]{4,}/);
+      if (nxt) return nxt[0];
+    }
+    return '';
+  };
+  out.model = grab(/\b(MODEL\s*(NO\.?|NUMBER|#)?|MOD\.?\s*(NO\.?|#)|M\/N|M\.N\.?)/);
+  out.serial = grab(/\b(SERIAL\s*(NO\.?|NUMBER|#)?|SER\.?\s*(NO\.?|#)|S\/N|S\.N\.?)/);
+  // brand: longest name or alias found as a word
+  let best = null;
+  for (const [n, id] of allNames()) {
+    const re = new RegExp('(^|[^A-Z])' + n.toUpperCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Z]|$)');
+    if (re.test(T) && (!best || n.length > best[0].length)) best = [n, id];
+  }
+  if (best) out.brand = best[1];
+  return out;
+}
+
+// ---------- OCR ----------
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+// One reader (Tesseract worker) is shared by all scans and kept loaded. A scan that is cancelled or replaced stops
+// at its next step, so at most the one read already in progress finishes in the background (stopping the worker
+// mid-job makes the library throw, and reloading it costs more than finishing that one read).
+let progressFn = null;
+function makeWorker(main) {
+  return (async () => {
+    if (!self.Tesseract) await loadScript('ocr/tesseract.min.js');
+    const abs = p => new URL(p, location.href).href;
+    const w = await Tesseract.createWorker('eng', 1, {
+      workerPath: abs('ocr/worker-wrap.js'), workerBlobURL: false, corePath: abs('ocr/'), langPath: abs('ocr'), gzip: true, cacheMethod: 'none',
+      logger: m => main && progressFn && m.progress != null && progressFn(m.status, m.progress)
+    });
+    // send the reader's own diagnostic chatter ("Estimating resolution…") to nowhere instead of the console
+    try { await w.setParameters({ debug_file: '/dev/null' }); } catch (e) {}
+    w.jobs = 0;
+    return w;
+  })();
+}
+let mainReady = false;
+function getWorker() { return worker ||= makeWorker(true).then(w => { mainReady = true; return w; }, e => { worker = null; mainReady = false; throw e; }); }
+// A second reader lets two small, independent reads (the model line and the serial line, the date…) run at the same
+// time on phones with more than one core. It is only made once the first is ready, and only with enough memory.
+let worker2 = null, worker2Ready = null;
+// (each reader holds its own copy of the language model and working memory, roughly 40–80 MB)
+const canSecond = () => (navigator.hardwareConcurrency || 2) >= 2 && (navigator.deviceMemory || 4) >= 3;
+function warmSecond() {
+  if (worker2 || !canSecond()) return;
+  worker2 = makeWorker(false).then(w => (worker2Ready = w), e => { worker2 = null; worker2Ready = null; return null; });
+}
+// Load the reader before it's needed, so a scan starts reading at once: the first reader when the app has sat idle a
+// moment after start, and both when the Decode tab is opened (the second only once the first is ready).
+let warmed = false;
+function warmReader(second) {
+  const c = navigator.connection;
+  if ((navigator.deviceMemory && navigator.deviceMemory < 2) || (c && c.saveData)) return;
+  const idle = f => self.requestIdleCallback ? requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 1500);
+  if (!warmed) { warmed = true; loadLib(); }
+  getWorker().then(() => { if (second) idle(() => warmSecond()); }).catch(() => { warmed = false; });
+}
+setTimeout(() => { self.requestIdleCallback ? requestIdleCallback(() => warmReader(false), { timeout: 8000 }) : warmReader(false); }, 2500);
+// Only used when the reader failed: throw it away (after any job it is running) so the next scan starts clean.
+let inflight = null;
+function stopWorker() {
+  const p = worker, p2 = worker2, job = inflight; worker = null; worker2 = null; worker2Ready = null; inflight = null; warmed = false; mainReady = false;
+  if (p) p.then(w => (job ? job.catch(() => {}) : null)).then(() => p).then(w => w.terminate()).catch(() => {});
+  if (p2) p2.then(w => w && setTimeout(() => w.terminate(), 3000)).catch(() => {});
+}
+// The reader library turns a canvas into a PNG on this (main) thread and decodes it again inside the reader. A plain
+// 8-bit gray PGM is ~6× cheaper both ways (and a quarter of the size to hand over). Gray is what every read wants anyway.
+function pgmOf(canvas) {
+  if (canvas && canvas.pgm) return canvas.pgm;
+  if (!canvas || !canvas.getContext || !self.Blob) return canvas;
+  const W = canvas.width, H = canvas.height, hdr = `P5\n${W} ${H}\n255\n`;
+  let p;
+  try { p = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data; } catch (e) { return canvas; }
+  const out = new Uint8ClampedArray(hdr.length + W * H);
+  for (let i = 0; i < hdr.length; i++) out[i] = hdr.charCodeAt(i);
+  for (let i = 0, j = hdr.length; i < p.length; i += 4, j++) out[j] = (p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10;
+  return new Blob([out], { type: 'image/x-portable-graymap' });
+}
+const rec = (w, img, opts, out) => {
+  const j = w.recognize(pgmOf(img), opts, out); inflight = j; w.jobs = (w.jobs || 0) + 1;
+  const done = () => { w.jobs--; }; j.then(done, done); return j;
+};
+// Run independent reads on the free readers (one, or two when the second is loaded). Each task gets a reader and
+// runs to the end on it; the first error (a cancelled scan) stops the rest from starting.
+async function runAll(tasks) {
+  const ws = [await getWorker()];
+  if (worker2Ready && tasks.length > 1) ws.push(worker2Ready); else if (tasks.length > 1) warmSecond();
+  const out = new Array(tasks.length); let i = 0, err = null;
+  await Promise.all(ws.map(async w => {
+    while (!err && i < tasks.length) { const k = i++; try { out[k] = await tasks[k](w); } catch (e) { err = err || e; } }
+  }));
+  if (err) throw err;
+  return out;
+}
+// Every scan gets a number. Anything that starts a new scan, cancels or clears bumps it; a scan that finds
+// its number is no longer current stops at its next step and never touches the form.
+let scanId = 0;
+const STALE = new Error('stale');
+function cancelScan() {
+  scanId++;
+  ds.busy = false; ds.refining = false;
+  progressFn = null;
+}
+async function decodeImage(file) {
+  try { return await createImageBitmap(file); } catch (e) {}
+  // Fallback: let the browser's own image loader try (handles some formats createImageBitmap rejects)
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image(); img.decoding = 'async'; img.src = url;
+    await img.decode();
+    return img;
+  } catch (e) {
+    const type = file.type || (file.name || '').split('.').pop() || 'unknown';
+    const err = new Error('photo'); err.detail = type; err.heic = /hei[cf]/i.test((file.type || '') + ' ' + (file.name || '')); throw err;
+  } finally { setTimeout(() => URL.revokeObjectURL(url), 30000); }
+}
+async function prepImage(file, rot) {
+  const bmp = await decodeImage(file);
+  bmp.width = bmp.width || bmp.naturalWidth; bmp.height = bmp.height || bmp.naturalHeight;
+  const ow = bmp.width, oh = bmp.height;
+  const scale = Math.min(1, 4000 / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+  const sw = rot % 180 ? h : w, sh = rot % 180 ? w : h;
+  let color;
+  // a decoded photo that needs no turning or shrinking is used as it is (no 12-megapixel copy); every later step only
+  // draws parts of it
+  if (!rot && scale === 1 && self.ImageBitmap && bmp instanceof ImageBitmap) color = bmp;
+  else {
+    color = document.createElement('canvas'); color.width = sw; color.height = sh;
+    const x = color.getContext('2d');
+    x.translate(sw / 2, sh / 2); x.rotate(rot * Math.PI / 180); x.drawImage(bmp, -w / 2, -h / 2, w, h);
+    if (bmp.close) try { bmp.close(); } catch (e) {}
+  }
+  // The first read uses a ~2200 px copy. Grayscale + contrast stretch helps on faded or shiny plates; the darkest and
+  // brightest spots of the small copy are never more extreme than the full photo's, so when the small copy already
+  // spans (nearly) black to white the full photo does too, the stretch changes nothing, and no full-size gray copy
+  // is made (the reader turns colour into the same gray itself). That saves two passes over a 12-megapixel photo.
+  const f = Math.max(1, Math.max(sw, sh) / 2200);
+  const small = document.createElement('canvas'); small.width = Math.round(sw / f); small.height = Math.round(sh / f);
+  const gs = small.getContext('2d', { willReadFrequently: true }); gs.imageSmoothingQuality = 'high'; gs.drawImage(color, 0, 0, small.width, small.height);
+  const id = gs.getImageData(0, 0, small.width, small.height), p = id.data;
+  // the gray copy for the first read is made here too (as the PGM the reader is handed — see pgmOf)
+  const hdr = `P5\n${small.width} ${small.height}\n255\n`, pg = new Uint8ClampedArray(hdr.length + small.width * small.height);
+  for (let i = 0; i < hdr.length; i++) pg[i] = hdr.charCodeAt(i);
+  let lo = 255, hi = 0;
+  for (let i = 0, j = hdr.length; i < p.length; i += 4, j++) { const g = (p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10; pg[j] = g; if (g < lo) lo = g; if (g > hi) hi = g; }
+  const stretch = (hi - lo) < 236;
+  if (stretch) {
+    // faded photo: stretch the small copy, and the full-size copy too (only then)
+    const k = 255 / Math.max(1, hi - lo);
+    for (let i = 0, j = hdr.length; i < p.length; i += 4, j++) { const g = (pg[j] - lo) * k; pg[j] = g; p[i] = p[i + 1] = p[i + 2] = g; }
+    gs.putImageData(id, 0, 0);
+  }
+  if (self.Blob) small.pgm = new Blob([pg], { type: 'image/x-portable-graymap' });
+  let gray = null;
+  const getGray = () => {
+    if (!stretch) return color;
+    if (gray) return gray;
+    gray = document.createElement('canvas'); gray.width = sw; gray.height = sh;
+    const gx = gray.getContext('2d', { willReadFrequently: true }); gx.drawImage(color, 0, 0);
+    const d = gx.getImageData(0, 0, sw, sh), q = d.data;
+    let lo2 = 255, hi2 = 0;
+    for (let i = 0; i < q.length; i += 4) { const g = (q[i] * 3 + q[i + 1] * 6 + q[i + 2]) / 10; q[i] = g; if (g < lo2) lo2 = g; if (g > hi2) hi2 = g; }
+    const k2 = 255 / Math.max(1, hi2 - lo2);
+    for (let i = 0; i < q.length; i += 4) { const g = (q[i] - lo2) * k2; q[i] = q[i + 1] = q[i + 2] = g; }
+    gx.putImageData(d, 0, 0);
+    return gray;
+  };
+  return { getGray, color, small, f, w, h, ow, oh, stretch };
+}
+// Move a box between two quarter-turn rotations of the same photo (w × h = the unrotated, scaled size).
+function rotPt(x, y, rot, w, h) { return rot === 90 ? [h - y, x] : rot === 180 ? [w - x, h - y] : rot === 270 ? [y, w - x] : [x, y]; }
+function unrotPt(X, Y, rot, w, h) { return rot === 90 ? [Y, h - X] : rot === 180 ? [w - X, h - Y] : rot === 270 ? [w - Y, X] : [X, Y]; }
+function rotBox(bb, from, to, w, h) {
+  if (!bb || from === to) return bb;
+  const pts = [[bb.x0, bb.y0], [bb.x1, bb.y1]].map(([x, y]) => rotPt(...unrotPt(x, y, from, w, h), to, w, h));
+  return { x0: Math.min(pts[0][0], pts[1][0]), y0: Math.min(pts[0][1], pts[1][1]), x1: Math.max(pts[0][0], pts[1][0]), y1: Math.max(pts[0][1], pts[1][1]) };
+}
+
+// ---------- where on the photo each number was read ----------
+const normT = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+function linesOf(data) {
+  const out = [];
+  for (const b of data.blocks || []) for (const p of b.paragraphs || []) for (const l of p.lines || []) out.push({ t: l.text || '', n: normT(l.text), bb: l.bbox });
+  return out;
+}
+function boxFor(lines, value, labelRe) {
+  const v = normT(value); if (!v) return null;
+  let i = lines.findIndex(l => l.n.includes(v));
+  if (i < 0) i = lines.findIndex(l => v.length > 5 && l.n.includes(v.slice(0, Math.ceil(v.length * 0.7))));
+  if (i < 0) return null;
+  let bb = { ...lines[i].bb };
+  // include the label line just above when the value sits on its own line
+  if (i > 0 && labelRe.test(lines[i - 1].t.toUpperCase()) && !labelRe.test(lines[i].t.toUpperCase())) {
+    const a = lines[i - 1].bb; bb = { x0: Math.min(a.x0, bb.x0), y0: a.y0, x1: Math.max(a.x1, bb.x1), y1: bb.y1 };
+  }
+  return bb;
+}
+// ---------- smarter plate reading: label position + format check ----------
+function wordsOf(data) {
+  const out = [];
+  for (const b of data.blocks || []) for (const p of b.paragraphs || []) for (const l of p.lines || []) for (const w of l.words || [])
+    out.push({ t: (w.text || '').toUpperCase().replace(/^[^A-Z0-9#]+/, ''), n: normT(w.text), bb: w.bbox });
+  return out;
+}
+const hasDigit = t => /\d/.test(t);
+const LABEL_WORD = /^(NO|NUMBER|N0|#|:|\.|MOD|MODEL|SER|SERIAL|S\/N|M\/N)$/;
+// Real plate labels only — "SERVICE FACTS", "SERIES", "MODULE" must never count as SERIAL/MODEL.
+// The reader often drops or swaps a letter of the label itself ("SERALNO.", "SRALN0.", "[MOD"), so allow that.
+const MODEL_LABEL = /^(M[O0]DE[L1I]|M[O0]D[.#:,]*$|M[O0]D[.,]?N[O0]|M[\/.]N)/, SERIAL_LABEL = /^([S5]E?R[I1L]?A[L1I]|SER[.#:,]*$|SER[.,]?N[O0]|S[\/.]N)/;
+function rightOf(words, i) {
+  const a = words[i].bb, h = a.y1 - a.y0, cy = (a.y0 + a.y1) / 2;
+  return words.filter((w, j) => j !== i && w.bb.x0 >= a.x1 - h * 0.3 && Math.abs((w.bb.y0 + w.bb.y1) / 2 - cy) < h * 0.6 && w.bb.x0 - a.x1 < h * 14)
+    .sort((x, y) => x.bb.x0 - y.bb.x0);
+}
+function fitsRule(kind, v, brand) {
+  if (!LIB || !v) return 0;
+  const bs = LIB.brands.filter(b => !brand || b.id === brand);
+  let best = 0;
+  for (const b of bs) for (const r of b[kind] || []) {
+    const x = kind === 'model' ? HVACDecoder.applyModel(r, v) : HVACDecoder.applySerial(r, v);
+    if (x) best = Math.max(best, kind === 'model' ? 1 + x.fields.length / 10 : 1 + (x.score || 0) / 10);
+  }
+  return best;
+}
+// Try fixing common reader mix-ups so the text fits one of the brand's real formats.
+const CONF = { A: '4', O: '09', Q: '0', D: '0', I: '1', L: '1', S: '5', B: '8', Z: '2', G: '6', T: '7', '4': 'A', '0': 'O9', '9': '0', '1': 'IL', '5': 'S', '8': 'B', '2': 'Z', '6': 'G', '7': 'T' };
+function fieldsFit(kind, v, brand) {
+  let best = 0;
+  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b[kind] || []) {
+    const x = kind === 'model' ? HVACDecoder.applyModel(r, v) : HVACDecoder.applySerial(r, v);
+    if (x) best = Math.max(best, kind === 'model' ? x.fields.length + r.re.length / 100 : 1 + (x.score || 0) / 10);
+  }
+  return best;
+}
+const fixMemo = new Map();
+function fixConfusions(kind, v, brand, hints, pd) {
+  if (!LIB || !v || v.length > 22) return { v, fixed: false };
+  hints = (hints || []).map(h => HVACDecoder.clean(typeof h === 'string' ? h : h && h.v)).filter(h => h && h !== v);
+  const key = [kind, v, brand || '', pd ? pd.y : '', hints.join(',')].join('|');
+  if (fixMemo.has(key)) return fixMemo.get(key);
+  const agree = x => { let n = 0; for (const h of hints) for (let i = 0; i < Math.min(h.length, x.length); i++) if (h[i] === x[i] && v[i] !== x[i]) n++; return n * 0.6; };
+  const fitOnly = x => fieldsFit(kind, x, brand) + (kind === 'serial' ? dateFit(x, brand, pd) : 0);
+  const base = fitOnly(v);
+  // A number that already fits a format is only changed for one that fits clearly better by itself — never just
+  // because another (possibly worse) read of the same number agrees with the change.
+  const ok = f => !(base > 0 && f <= base + 0.3);
+  let best = { v, sc: base, n: 0 };
+  // If the reader saw real zeros as '0' elsewhere in this number, a letter 'O' is a different glyph — more likely 9 or 6 than 0.
+  const alts = i => (v[i] === 'O' && /0/.test(v) ? '960' : (CONF[v[i]] || '')).split('');
+  for (let i = 0; i < v.length; i++) for (const a of alts(i)) {
+    const v1 = v.slice(0, i) + a + v.slice(i + 1), f1 = fitOnly(v1), s1 = f1 + agree(v1) - alts(i).indexOf(a) * 0.01;
+    if (ok(f1) && s1 > best.sc + 0.3) best = { v: v1, sc: s1, n: 1 };
+    for (let j = i + 1; j < v.length; j++) { const aj = (v1[j] === 'O' && /0/.test(v) ? '960' : (CONF[v1[j]] || '')).split(''); for (const b of aj) {
+      const v2 = v1.slice(0, j) + b + v1.slice(j + 1), f2 = fitOnly(v2), s2 = f2 + agree(v2) - aj.indexOf(b) * 0.01;
+      if (ok(f2) && s2 > best.sc + 0.3 && (best.n !== 1 || s2 > best.sc + 0.5)) best = { v: v2, sc: s2, n: 2 };
+    } }
+  }
+  const out = { v: best.v, fixed: best.v !== v, from: v };
+  if (fixMemo.size > 4000) fixMemo.clear();
+  fixMemo.set(key, out);
+  return out;
+}
+function plateRead(data, text) {
+  const words = wordsOf(data), basic = parsePlate(text), out = { brand: basic.brand, boxes: {} };
+  {
+    const T = text.toUpperCase().replace(/\s+/g, ' ');
+    const m = T.match(/(?:MFR|MFG|MANUFACTURED?|DATE OF MFR|MFD)[^0-9]{0,14}?(\b[01]?\d)\s*[\/\-.]\s*((?:19|20)?\d{2})\b/) || T.match(/\bDATE[:\s]+([01]?\d)\s*[\/\-]\s*((?:19|20)\d{2})\b/);
+    const m2 = m || T.match(/(?:^|[^0-9\/.])([01]?\d)\s?\/\s?((?:19|20)\d{2})(?![0-9\/])/);
+    if (m2) { const mo = +m2[1], y = m2[2].length === 2 ? 2000 + +m2[2] : +m2[2]; if (mo >= 1 && mo <= 12 && y > 1960 && y <= new Date().getFullYear() + 1) out.plateDate = { mo, y, loose: !m }; }
+  }
+  const dateFits = v => { if (!out.plateDate || !LIB) return 0; for (const b of LIB.brands.filter(b => !out.brand || b.id === out.brand)) for (const r of b.serial || []) { const x = HVACDecoder.applySerial(r, v); if (x && x.years && x.years.includes(out.plateDate.y)) return 6; } return 0; };
+  for (const [kind, labelRe] of [['model', MODEL_LABEL], ['serial', SERIAL_LABEL]]) {
+    const cands = [];
+    // 1) the word to the right of the label on the same line
+    words.forEach((w, i) => {
+      if (!labelRe.test(w.t)) return;
+      const right = rightOf(words, i).filter(x => !LABEL_WORD.test(x.n) && x.n.length >= 1);
+      const k0 = right.findIndex(x => hasDigit(x.n) || x.n.length >= 4);
+      if (k0 < 0) return;
+      // join pieces of one number that the reader split ("23252" + "K4CCF")
+      const h = w.bb.y1 - w.bb.y0; let joined = '', last = null;
+      for (let k = k0; k < right.length && k < k0 + 4; k++) {
+        const x = right[k];
+        if (last && x.bb.x0 - last.bb.x1 > h * 0.9) break;
+        joined += x.n; last = x;
+        if (joined.length >= 4) cands.push({ v: joined, bb: { x0: w.bb.x0, y0: Math.min(w.bb.y0, x.bb.y0), x1: x.bb.x1, y1: Math.max(w.bb.y1, x.bb.y1) }, sc: hasDigit(joined) ? 5 + (k - k0) * 0.2 : 1 });
+      }
+    });
+    // 2) the reading-order guess, if it has digits
+    if (basic[kind] && hasDigit(basic[kind])) cands.push({ v: HVACDecoder.clean(basic[kind]), sc: 3 });
+    // 3) any word on the plate that fits a known format for this brand
+    for (const w of words) if (w.n.length >= 6 && hasDigit(w.n) && /[A-Z]/.test(w.n + (kind === 'serial' ? 'A' : ''))) {
+      const f = fitsRule(kind, w.n, out.brand);
+      if (f) cands.push({ v: w.n, bb: w.bb, sc: 1 + f });
+    }
+    for (const c of cands) {
+      let f = fitsRule(kind, c.v, out.brand);
+      if (!f && /O/.test(c.v)) { const alt = c.v.replace(/O/g, '0'); const f2 = fitsRule(kind, alt, out.brand); if (f2) { c.v = alt; f = f2; } }
+      c.sc += f ? 4 + f : 0;
+      if (kind === 'serial') c.sc += dateFits(c.v);
+    }
+    cands.sort((a, b) => b.sc - a.sc);
+    if (cands[0]) { out[kind] = cands[0].v; out.boxes[kind] = cands[0].bb || null; }
+  }
+  // don't let the same text be both
+  if (out.model && out.model === out.serial) out.serial = '';
+  return out;
+}
+const MODEL_RE = /MODEL|M\/N|MOD\b/, SERIAL_RE = /SERIAL|S\/N|SER\b/;
+// ---------- where exactly a number sits on the photo ----------
+// Characters the reader mixes up count as the same when lining a value up with the words it read.
+const CANON = { O: '0', Q: '0', D: '0', I: '1', L: '1', S: '5', B: '8', Z: '2', G: '6', A: '4' };
+const canon = s => s.replace(/[OQDILSBZGA]/g, c => CANON[c]);
+function editDist(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function lcs(a, b) { // longest common substring → [length, start in a, start in b]
+  let best = [0, 0, 0]; const row = new Array(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) {
+    let diag = 0;
+    for (let j = 1; j <= b.length; j++) { const t = row[j]; row[j] = a[i - 1] === b[j - 1] ? diag + 1 : 0; if (row[j] > best[0]) best = [row[j], i - row[j], j - row[j]]; diag = t; }
+  }
+  return best;
+}
+// Box around the value's own characters, built from the word boxes of any reading pass (best pass first).
+// Words that hold only part of the value ("23252" + "K4CCF") are joined; a word that also holds the label
+// ("NO.4TWL…") is trimmed to the value's share of its width.
+function valueBox(passes, v) {
+  const cv = canon(normT(v)); if (cv.length < 3) return null;
+  let best = null; const all = [];
+  passes.forEach((words, pi) => {
+    const hits = [];
+    for (const w of words || []) {
+      if (!w || !w.n || !w.bb) continue;
+      const cw = canon(w.n), [L, iw, iv] = lcs(cw, cv);
+      if (L < 3 && !(L >= 2 && L === cv.length)) continue;
+      const W = w.bb.x1 - w.bb.x0;
+      // a word that is the whole number with a character or two misread, or one added or lost: its own box is exact
+      // (a word two or more shorter is usually cut off, so it is lined up character by character below instead),
+      // while slicing it by character count would cut off an end
+      if (Math.abs(cw.length - cv.length) <= 1 && L >= cv.length * 0.6 && cv.length >= 6) { hits.push({ L: cv.length, iv: 0, x0: w.bb.x0, x1: w.bb.x1, y0: w.bb.y0, y1: w.bb.y1 }); continue; }
+      hits.push({ L, iv, x0: w.bb.x0 + W * iw / cw.length, x1: w.bb.x0 + W * (iw + L) / cw.length, y0: w.bb.y0, y1: w.bb.y1 });
+    }
+    hits.sort((a, b) => b.L - a.L);
+    for (const an of hits.slice(0, 4)) {
+      const h = an.y1 - an.y0, cy = (an.y0 + an.y1) / 2, pitch = (an.x1 - an.x0) / an.L;
+      const ok = hits.filter(x => {
+        if (x === an) return true;
+        if (Math.abs((x.y0 + x.y1) / 2 - cy) > h * 0.6) return false;
+        if (x.iv >= an.iv + an.L) { const gap = x.x0 - an.x1, chars = x.iv - an.iv - an.L; return gap > -h * 0.5 && gap < pitch * (chars + 1.5) + h; }
+        if (x.iv + x.L <= an.iv) { const gap = an.x0 - x.x1, chars = an.iv - x.iv - x.L; return gap > -h * 0.5 && gap < pitch * (chars + 1.5) + h; }
+        return false;
+      });
+      const covered = new Set(); for (const x of ok) for (let i = x.iv; i < x.iv + x.L; i++) covered.add(i);
+      if (covered.size < Math.min(cv.length, Math.max(3, Math.ceil(cv.length * 0.5)))) continue;
+      const a = Math.min(...ok.map(x => x.iv)), b = Math.max(...ok.map(x => x.iv + x.L));
+      // top/bottom from the middle piece, so one tall, noisy word box can't stretch the close-up over the next line
+      const med = arr => arr.sort((p, q) => p - q)[arr.length >> 1];
+      const bb = { x0: Math.min(...ok.map(x => x.x0)), x1: Math.max(...ok.map(x => x.x1)), y0: med(ok.map(x => x.y0)), y1: med(ok.map(x => x.y1)) };
+      const cw = (bb.x1 - bb.x0) / Math.max(1, b - a);
+      bb.x0 -= cw * a; bb.x1 += cw * (cv.length - b);       // stretch over characters no pass lined up
+      // most characters lined up wins; on a tie the tighter (shorter) box, then the earlier pass
+      const sc = covered.size / cv.length, hh = bb.y1 - bb.y0;
+      all.push({ sc, hh, bb });
+      if (!best || sc > best.sc + 1e-6 || (Math.abs(sc - best.sc) < 1e-6 && hh < best.hh * 0.92)) best = { sc, hh, bb };
+    }
+  });
+  if (!best) return null;
+  // One pass may box the number together with part of the next line (tall box). Keep the best box's ends, but take
+  // its top and bottom from the tightest box of the same number that sits on the same spot.
+  const b0 = best.bb, cy0 = (b0.y0 + b0.y1) / 2;
+  const tight = all.filter(o => o.sc >= 0.5 && o.hh < best.hh * 0.85 && o.bb.y0 <= cy0 + best.hh * 0.3 && o.bb.y1 >= cy0 - best.hh * 0.3 &&
+    Math.min(o.bb.x1, b0.x1) - Math.max(o.bb.x0, b0.x0) > (b0.x1 - b0.x0) * 0.5).sort((p, q) => p.hh - q.hh)[0];
+  return tight ? { x0: b0.x0, x1: b0.x1, y0: tight.bb.y0, y1: tight.bb.y1 } : b0;
+}
+// A close-up is only worth showing if the box looks like a line of characters.
+function goodBox(bb, W, H) {
+  if (!bb) return false;
+  const w = bb.x1 - bb.x0, h = bb.y1 - bb.y0;
+  return h >= 6 && w >= h * 1.2 && h < H * 0.2 && w < W * 0.95 && bb.x1 > 0 && bb.y1 > 0 && bb.x0 < W && bb.y0 < H;
+}
+// Tight close-up: the value plus a little margin, enlarged so letters are at least ~56 px tall in the image
+// (28 px on a 2× phone screen) instead of shrinking a wide strip to fit.
+function cropURL(color, bb) {
+  const h = Math.max(6, bb.y1 - bb.y0), padX = h * 0.35, padY = h * 0.4;
+  const x0 = Math.max(0, bb.x0 - padX), y0 = Math.max(0, bb.y0 - padY), x1 = Math.min(color.width, bb.x1 + padX), y1 = Math.min(color.height, bb.y1 + padY);
+  let sc = Math.min(4, Math.max(1, 56 / h));
+  if ((x1 - x0) * sc > 2400) sc = Math.max(0.5, 2400 / (x1 - x0));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round((x1 - x0) * sc)); c.height = Math.max(1, Math.round((y1 - y0) * sc));
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(color, x0, y0, x1 - x0, y1 - y0, 0, 0, c.width, c.height);
+  // text height as a share of the crop, so the page can size it to stay readable
+  return { url: c.toDataURL('image/jpeg', 0.9), aspect: c.width / c.height, textShare: h / (y1 - y0) };
+}
+let photoBlobURL = null;
+async function photoURL(color) {
+  if (!color.toBlob) { const c = document.createElement('canvas'); c.width = color.width; c.height = color.height; c.getContext('2d').drawImage(color, 0, 0); color = c; }
+  const blob = await new Promise(r => { try { color.toBlob(r, 'image/jpeg', 0.88); } catch (e) { r(null); } });
+  if (photoBlobURL) { const old = photoBlobURL; setTimeout(() => URL.revokeObjectURL(old), 60000); }
+  photoBlobURL = blob ? URL.createObjectURL(blob) : color.toDataURL('image/jpeg', 0.88);
+  return photoBlobURL;
+}
+// Outlines for the read numbers, drawn over the photo (percent of the photo, so they scale with any zoom).
+function outlines() {
+  if (!ds.photoW) return '';
+  return ['model', 'serial'].map(k => {
+    const bb = ds.boxes && ds.boxes[k]; if (!bb) return '';
+    const p = 8;
+    return `<i class="bx bx-${k}" style="left:${((bb.x0 - p) / ds.photoW * 100).toFixed(3)}%;top:${((bb.y0 - p) / ds.photoH * 100).toFixed(3)}%;width:${((bb.x1 - bb.x0 + 2 * p) / ds.photoW * 100).toFixed(3)}%;height:${((bb.y1 - bb.y0 + 2 * p) / ds.photoH * 100).toFixed(3)}%"></i>`;
+  }).join('');
+}
+
+// ---------- full-photo zoom viewer ----------
+// Normal mode: drag (one finger) moves, pinch zooms. "Point to Model / Serial" mode: one finger draws a box over the
+// number (or taps it), two fingers still zoom and move. The app then reads just that spot.
+let zv = null, pointSeq = 0;
+const KIND_NAME = { model: 'model', serial: 'serial' };
+const zvHint = () => zv.point ? `Drag a box over the ${KIND_NAME[zv.point]} number, or tap it. Two fingers zoom and move.` : 'Pinch or use + / − to zoom, drag to move';
+function openZoom(focus, point) {
+  if (!ds.photo) return;
+  closeZoom();
+  const o = document.createElement('div'); o.className = 'zv'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Rating plate photo');
+  o.innerHTML = `<div class="zv-bar"><button class="zv-b" data-zv="close" aria-label="Close">✕</button><span class="zv-hint" aria-live="polite"></span></div>
+   <div class="zv-scroll"><div class="zv-pic"><img alt="Rating plate photo with the read numbers outlined" draggable="false">${outlines()}<i class="zv-sel" hidden></i></div></div>
+   <div class="zv-sheet" hidden></div>
+   <div class="zv-ctl"><button class="zv-b" data-zv="out" aria-label="Zoom out">−</button><button class="zv-b" data-zv="fit">Fit</button><button class="zv-b" data-zv="in" aria-label="Zoom in">+</button>
+   ${ds.boxes.model ? '<button class="zv-b zv-m" data-zv="model">Model</button>' : ''}${ds.boxes.serial ? '<button class="zv-b zv-s" data-zv="serial">Serial</button>' : ''}</div>
+   <div class="zv-ctl zv-ctl2">${ds.canvas ? '<button class="zv-b zv-pt zv-m" data-zv="pt-model" aria-pressed="false">Point to Model</button><button class="zv-b zv-pt zv-s" data-zv="pt-serial" aria-pressed="false">Point to Serial</button>' : ''}</div>`;
+  document.body.appendChild(o);
+  const sc = o.querySelector('.zv-scroll'), pic = o.querySelector('.zv-pic'), img = o.querySelector('img');
+  zv = { o, sc, pic, img, z: 1, W: ds.photoW, H: ds.photoH, point: null, sel: o.querySelector('.zv-sel'), sheet: o.querySelector('.zv-sheet'), hint: o.querySelector('.zv-hint') };
+  zv.hint.textContent = zvHint();
+  img.onload = () => { if (zv && zv.img === img) { focus && ds.boxes[focus] ? zoomTo(ds.boxes[focus]) : setZoom(fitZ()); } };
+  img.src = ds.photo;
+  if (point) setPoint(point);
+  const imgPt = (cx, cy) => { const r = pic.getBoundingClientRect(); return [(cx - r.left) / zv.z, (cy - r.top) / zv.z]; };
+  // pinch (both modes) — the point under the fingers stays under them, so two fingers also move the photo
+  let p0 = null, dr = null;
+  sc.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      if (dr) { dr = null; if (!zv.reading) showSel(null); }
+      const [a, b] = e.touches, cx = (a.clientX + b.clientX) / 2, cy = (a.clientY + b.clientY) / 2;
+      p0 = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: zv.z, i: imgPt(cx, cy) };
+    } else if (e.touches.length === 1 && zv.point && !zv.reading) {
+      const t = e.touches[0]; dr = { sx: t.clientX, sy: t.clientY, a: imgPt(t.clientX, t.clientY) };
+    }
+  }, { passive: true });
+  sc.addEventListener('touchmove', e => {
+    if (p0 && e.touches.length === 2) {
+      e.preventDefault();
+      const [a, b] = e.touches, r = sc.getBoundingClientRect();
+      zoomAt(p0.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / p0.d, p0.i[0], p0.i[1], (a.clientX + b.clientX) / 2 - r.left, (a.clientY + b.clientY) / 2 - r.top);
+    } else if (dr && e.touches.length === 1) {
+      e.preventDefault();
+      const t = e.touches[0]; dr.ex = t.clientX; dr.ey = t.clientY; showSel(boxOf(dr.a, imgPt(t.clientX, t.clientY)));
+    }
+  }, { passive: false });
+  const endDraw = (x, y) => {
+    const d = dr; dr = null; if (!d || !zv) return;
+    const moved = Math.hypot(x - d.sx, y - d.sy);
+    const bb = moved < 12 ? tapBox(d.a[0], d.a[1]) : boxOf(d.a, imgPt(x, y));
+    if (!bb || bb.x1 - bb.x0 < 6 || bb.y1 - bb.y0 < 4) { showSel(null); return; }
+    showSel(bb); runPoint(zv.point, bb);
+  };
+  sc.addEventListener('touchend', e => {
+    if (e.touches.length < 2) p0 = null;
+    if (dr && e.touches.length === 0) { const t = e.changedTouches[0]; endDraw(t.clientX, t.clientY); }
+  });
+  sc.addEventListener('touchcancel', () => { p0 = null; dr = null; });
+  // mouse: drag moves the photo, or draws the box in point mode
+  let d0 = null;
+  sc.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    if (zv.point) { if (!zv.reading) { dr = { sx: e.clientX, sy: e.clientY, a: imgPt(e.clientX, e.clientY), mouse: true }; sc.setPointerCapture(e.pointerId); } return; }
+    d0 = { x: e.clientX, y: e.clientY, l: sc.scrollLeft, t: sc.scrollTop }; sc.setPointerCapture(e.pointerId);
+  });
+  sc.addEventListener('pointermove', e => {
+    if (dr && dr.mouse) showSel(boxOf(dr.a, imgPt(e.clientX, e.clientY)));
+    else if (d0) { sc.scrollLeft = d0.l - (e.clientX - d0.x); sc.scrollTop = d0.t - (e.clientY - d0.y); }
+  });
+  sc.addEventListener('pointerup', e => { d0 = null; if (dr && dr.mouse) endDraw(e.clientX, e.clientY); });
+  sc.addEventListener('wheel', e => { if (e.ctrlKey) { e.preventDefault(); setZoom(zv.z * (e.deltaY < 0 ? 1.15 : 0.87), e.clientX, e.clientY); } }, { passive: false });
+}
+const fitZ = () => Math.min(zv.sc.clientWidth / zv.W, zv.sc.clientHeight / zv.H);
+// zoom to z keeping photo point (ix, iy) at (ax, ay) inside the scroll area
+function zoomAt(z, ix, iy, ax, ay) {
+  const { sc, pic } = zv;
+  z = Math.max(fitZ() * 0.5, Math.min(6, z));
+  zv.z = z; pic.style.width = zv.W * z + 'px'; pic.style.height = zv.H * z + 'px';
+  sc.scrollLeft = ix * z + pic.offsetLeft - ax; sc.scrollTop = iy * z + pic.offsetTop - ay;
+}
+function setZoom(z, cx, cy) {
+  const { sc, pic } = zv, r = sc.getBoundingClientRect();
+  const ax = (cx ?? r.left + r.width / 2) - r.left, ay = (cy ?? r.top + r.height / 2) - r.top;
+  // photo point under the anchor (the picture may be centred with a margin when smaller than the screen)
+  zoomAt(z, (sc.scrollLeft + ax - pic.offsetLeft) / zv.z, (sc.scrollTop + ay - pic.offsetTop) / zv.z, ax, ay);
+}
+// Zoom so the number fills the screen width (letters end up big enough to read), centred on it.
+function zoomTo(bb) {
+  // the number may run sideways on a rotated photo: pad its short side more than its long side
+  const { sc } = zv, w = bb.x1 - bb.x0, h = bb.y1 - bb.y0, t = Math.min(w, h);
+  const bw = w + (w >= h ? t * 1.6 : t * 4), bh = h + (h > w ? t * 1.6 : t * 4);
+  setZoom(Math.min(sc.clientWidth / bw, sc.clientHeight / bh, 6));
+  sc.scrollLeft = (bb.x0 + bb.x1) / 2 * zv.z + zv.pic.offsetLeft - sc.clientWidth / 2;
+  sc.scrollTop = (bb.y0 + bb.y1) / 2 * zv.z + zv.pic.offsetTop - sc.clientHeight / 2;
+}
+function closeZoom() { if (zv) { pointSeq++; zv.o.remove(); zv = null; return true; } return false; }
+window.closePlateZoom = closeZoom;
+function setPoint(kind) {
+  if (!zv) return;
+  zv.point = kind || null;
+  zv.o.classList.toggle('zv-pointing', !!kind);
+  zv.o.querySelectorAll('[data-zv^="pt-"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.zv === 'pt-' + kind)));
+  zv.hint.textContent = zvHint();
+  if (!kind) { pointSeq++; zv.reading = false; showSel(null); sheet(''); }
+}
+const boxOf = (a, b) => ({ x0: Math.max(0, Math.min(a[0], b[0])), y0: Math.max(0, Math.min(a[1], b[1])), x1: Math.min(zv.W, Math.max(a[0], b[0])), y1: Math.min(zv.H, Math.max(a[1], b[1])) });
+function showSel(bb) {
+  if (!zv) return;
+  const el = zv.sel; el.hidden = !bb; if (!bb) return;
+  el.className = 'zv-sel zv-sel-' + (zv.point || 'model');
+  Object.assign(el.style, { left: bb.x0 / zv.W * 100 + '%', top: bb.y0 / zv.H * 100 + '%', width: (bb.x1 - bb.x0) / zv.W * 100 + '%', height: (bb.y1 - bb.y0) / zv.H * 100 + '%' });
+}
+// after the result sheet opens (the photo area gets shorter), scroll so the picked box is still in view
+function keepSelVisible() {
+  if (!zv || zv.sel.hidden || !zv.res) return;
+  const b = zv.res.bb, sc = zv.sc;
+  sc.scrollTop = (b.y0 + b.y1) / 2 * zv.z + zv.pic.offsetTop - sc.clientHeight / 2;
+  sc.scrollLeft = (b.x0 + b.x1) / 2 * zv.z + zv.pic.offsetLeft - sc.clientWidth / 2;
+}
+function sheet(html) { if (!zv) return; zv.sheet.hidden = !html; zv.sheet.innerHTML = html || ''; }
+// A tap: grow it to the line of text around that spot, using where the reader found words during the scan.
+function tapBox(x, y) {
+  const ws = (ds.words || []).filter(w => w.bb && w.bb.y1 - w.bb.y0 > 4);
+  let hit = null, bestD = Infinity;
+  for (const w of ws) {
+    const h = w.bb.y1 - w.bb.y0, dx = Math.max(0, w.bb.x0 - x, x - w.bb.x1), dy = Math.max(0, w.bb.y0 - y, y - w.bb.y1);
+    const d = dx + dy * 2;
+    if (dx < h * 1.5 && dy < h * 0.6 && d < bestD) { bestD = d; hit = w; }
+  }
+  if (!hit) {
+    // nothing read there: a strip around the tap, sized to what's on screen
+    const vw = zv.sc.clientWidth / zv.z, hh = Math.max(14, vw * 0.06);
+    return { x0: Math.max(0, x - vw * 0.35), x1: Math.min(zv.W, x + vw * 0.35), y0: Math.max(0, y - hh / 2), y1: Math.min(zv.H, y + hh / 2) };
+  }
+  const h = hit.bb.y1 - hit.bb.y0, cy = (hit.bb.y0 + hit.bb.y1) / 2;
+  const line = ws.filter(w => Math.abs((w.bb.y0 + w.bb.y1) / 2 - cy) < h * 0.6 && (w.bb.y1 - w.bb.y0) < h * 1.7 && (w.bb.y1 - w.bb.y0) > h * 0.5).sort((a, b) => a.bb.x0 - b.bb.x0);
+  const isLabel = w => MODEL_LABEL.test(w.t) || SERIAL_LABEL.test(w.t) || /^(N[O0]\.?|#)$/.test(w.t);
+  let bb = { ...hit.bb };
+  // tapped the label: the number is to its right
+  const grow = dir => {
+    for (let moved = true; moved;) {
+      moved = false;
+      for (const w of line) {
+        const gap = dir > 0 ? w.bb.x0 - bb.x1 : bb.x0 - w.bb.x1;
+        if (gap < h * 1.1 && (dir > 0 ? w.bb.x1 > bb.x1 : w.bb.x0 < bb.x0) && !(dir < 0 && isLabel(w)) && !STOP_WORD.test(normT(w.t)) && (bb.x1 - bb.x0) < h * 24) {
+          bb = { x0: Math.min(bb.x0, w.bb.x0), x1: Math.max(bb.x1, w.bb.x1), y0: Math.min(bb.y0, w.bb.y0), y1: Math.max(bb.y1, w.bb.y1) }; moved = true;
+        }
+      }
+    }
+  };
+  if (isLabel(hit)) { bb = { x0: hit.bb.x1, x1: hit.bb.x1 + h * 0.5, y0: hit.bb.y0, y1: hit.bb.y1 }; grow(1); }
+  else { grow(-1); grow(1); }
+  return { x0: Math.max(0, bb.x0 - h * 0.2), x1: Math.min(zv.W, bb.x1 + h * 0.2), y0: Math.max(0, bb.y0 - h * 0.1), y1: Math.min(zv.H, bb.y1 + h * 0.1) };
+}
+// Focused read of a spot the person pointed to: three sizes, a black-and-white copy, and ±3° tilts.
+const POINT_JOBS = [[56, 0, false], [80, 0, false], [110, 0, false], [72, 0, true], [80, -3, false], [80, 3, false]];
+// Stronger settings for "Re-check it": more sizes and tilts, and a wider cut in case an end of the number was clipped.
+const RECHECK_JOBS = [[48, 0, false], [64, 0, false], [80, 0, false], [110, 0, false], [140, 0, false], [64, 0, true], [96, 0, true], [80, -2, false], [80, 2, false], [80, -4, false], [80, 4, false]];
+function pickFromSpot(kind, rs, bb, more) {
+  const reads = [...(more || [])];
+  for (const r of rs) { const vs = valuesIn(r.text, kind, ds.brand, ds.plateDate); if (vs[0]) reads.push({ v: vs[0].raw, w: confW(r.conf), src: 'spot' }); }
+  const ch = chooseValue(kind, reads, ds.brand, ds.plateDate);
+  const texts = rs.map(r => `${r.th}px${r.angle ? ' ' + r.angle + '°' : ''}${r.bw ? ' b/w' : ''}: ${r.text} (${r.conf})`);
+  if (!ch) return { v: '', alts: [], texts };
+  const box0 = valueBox([rs.flatMap(r => r.words), ds.words || []], ch.v);
+  const box = goodBox(box0, ds.canvas.width, ds.canvas.height) ? box0 : bb;
+  return { v: ch.v, alts: ch.alts, box, crop: cropURL(ds.canvas, box), texts, fixedFrom: ch.fixedFrom };
+}
+// A box drawn by hand is loose and may take in part of the next line. Read the box as a block first, then keep
+// the one line in it that holds the best-looking number (what the scan already read there counts too).
+async function lineInBox(w, kind, bb) {
+  const inside = (ds.words || []).filter(x => { const cx = (x.bb.x0 + x.bb.x1) / 2, cy = (x.bb.y0 + x.bb.y1) / 2; return cx > bb.x0 && cx < bb.x1 && cy > bb.y0 && cy < bb.y1 && x.bb.y1 - x.bb.y0 < (bb.y1 - bb.y0) * 1.1; });
+  const hs = inside.map(x => x.bb.y1 - x.bb.y0).sort((a, b) => a - b);
+  const th = hs.length ? hs[hs.length >> 1] : Math.min(bb.y1 - bb.y0, (bb.x1 - bb.x0) / 6);
+  // block read of the whole box at ~48 px letters
+  const s = Math.min(6, Math.max(0.25, 48 / Math.max(6, th))), x0 = bb.x0, y0 = bb.y0;
+  const c = document.createElement('canvas'); c.width = Math.max(8, Math.round((bb.x1 - bb.x0) * s)); c.height = Math.max(8, Math.round((bb.y1 - bb.y0) * s));
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(ds.canvas, bb.x0, bb.y0, bb.x1 - bb.x0, bb.y1 - bb.y0, 0, 0, c.width, c.height);
+  const r = (await rec(w, c, { tessedit_pageseg_mode: '6', tessedit_char_whitelist: SPOT_LIST + './# ' }, { text: true, blocks: true })).data;
+  const lines = [];
+  for (const b of r.blocks || []) for (const pp of b.paragraphs || []) for (const l of pp.lines || []) {
+    const q = l.bbox; lines.push({ text: (l.text || '').toUpperCase().trim(), conf: l.confidence, bb: { x0: q.x0 / s + x0, y0: q.y0 / s + y0, x1: q.x1 / s + x0, y1: q.y1 / s + y0 } });
+  }
+  // lines from the scan's own word boxes too
+  const byLine = [];
+  for (const x of inside.sort((a, b) => a.bb.y0 - b.bb.y0)) {
+    const cy = (x.bb.y0 + x.bb.y1) / 2, L = byLine.find(o => Math.abs(o.cy - cy) < th * 0.6);
+    if (L) { L.t.push(x); } else byLine.push({ cy, t: [x] });
+  }
+  for (const L of byLine) { const t = L.t.sort((a, b) => a.bb.x0 - b.bb.x0); lines.push({ text: t.map(x => x.t).join(' '), conf: 50, bb: { x0: Math.min(...t.map(x => x.bb.x0)), x1: Math.max(...t.map(x => x.bb.x1)), y0: Math.min(...t.map(x => x.bb.y0)), y1: Math.max(...t.map(x => x.bb.y1)) } }); }
+  let best = null;
+  for (const L of lines) {
+    const v = valuesIn(L.text, kind, ds.brand, ds.plateDate)[0]; if (!v) continue;
+    const sc = v.sc + Math.min(v.v.length, 14) / 10;
+    if (!best || sc > best.sc) best = { sc, L, v };
+  }
+  if (!best) return { box: bb, reads: [] };
+  const lb = best.L.bb, lh = lb.y1 - lb.y0;
+  // keep the person's left and right ends (they may have cut off a label on purpose), the line's top and bottom
+  const box = { x0: Math.max(bb.x0, lb.x0 - lh * 0.3), x1: Math.min(bb.x1, lb.x1 + lh * 0.3), y0: Math.max(bb.y0, lb.y0 - lh * 0.12), y1: Math.min(bb.y1, lb.y1 + lh * 0.12) };
+  const reads = lines.map(L => valuesIn(L.text, kind, ds.brand, ds.plateDate)[0]).filter(Boolean).filter(v => v.sc >= 10 || v === best.v).map(v => ({ v: v.raw, w: 0.6, src: 'block' }));
+  return { box: box.x1 - box.x0 > 4 && box.y1 - box.y0 > 4 ? box : bb, reads };
+}
+async function runPoint(kind, bb) {
+  if (!zv || !kind) return;
+  if (!ds.canvas) { sheet('<p class="zv-msg">This photo can’t be read again here — scan it again first.</p>'); return; }
+  if (ds.busy) { sheet('<p class="zv-msg">Wait for the scan to finish, then try again.</p>'); return; }
+  const my = ++pointSeq; zv.reading = true;
+  sheet(`<p class="zv-msg" role="status">Reading the ${kind}…</p>`);
+  try {
+    const w = await getWorker();
+    const ln = await lineInBox(w, kind, bb);
+    if (!zv || my !== pointSeq) return;
+    showSel(ln.box);
+    const rs = await readSpot(w, ds.canvas, ln.box, { jobs: POINT_JOBS });
+    if (!zv || my !== pointSeq) return;
+    const res = pickFromSpot(kind, rs, ln.box, ln.reads);
+    bb = ln.box;
+    zv.res = { kind, bb, ...res };
+    if (!res.v) {
+      sheet(`<p class="zv-msg"><b>Couldn’t read a number there.</b> Zoom in more and drag a box around just the ${kind} number.</p><div class="zv-row"><button class="zv-b" data-zv="again">Try again</button></div>`);
+    } else {
+      sheet(`<div class="zv-res"><img class="zv-res-img" src="${esc(res.crop.url)}" alt="Close-up of the spot you picked">
+        <label class="zv-res-l">${kind === 'model' ? 'Model' : 'Serial'} read here<input id="zv-val" value="${esc(res.v)}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+        ${res.fixedFrom ? `<p class="zv-msg">Read as ${esc(res.fixedFrom)} — corrected to fit a known ${kind} format.</p>` : ''}
+        <div class="zv-row"><button class="zv-b zv-use" data-zv="use">Use this ${kind}</button><button class="zv-b" data-zv="again">Try again</button></div>
+        ${res.alts.length ? `<div class="zv-alts"><span class="zv-msg">Other reads (tap to put in the box):</span>${res.alts.slice(0, 3).map(a => `<button class="zv-b zv-alt" data-zv-alt="${esc(a)}">${esc(a)}</button>`).join('')}</div>` : ''}</div>`);
+      keepSelVisible();
+    }
+  } catch (e) {
+    if (zv && my === pointSeq) sheet(`<p class="zv-msg">The reader couldn’t run (${esc(String(e && e.message || e).slice(0, 80))}). Type the number in instead.</p>`);
+  } finally { if (zv && my === pointSeq) zv.reading = false; }
+}
+// Put a value the person confirmed into its field, with its close-up.
+function setField(kind, v, box, crop, how, extra) {
+  v = HVACDecoder.clean(v).slice(0, 30); if (!v) return;
+  (ds.userFixes ||= []).push({ field: kind, how, from: ds[kind] || '', to: v, box: box ? roundBox(box) : null, time: new Date().toISOString(), ...(extra || {}) });
+  ds[kind] = v; if (ds.alt) delete ds.alt[kind];
+  if (box && crop) { ds.boxes[kind] = box; ds.crops[kind] = crop; }
+  ds.status = `${kind === 'model' ? 'Model' : 'Serial'} set to ${v} from ${how === 'point' ? 'the spot you pointed to' : 'the re-check'}. ` + String(ds.status || '').replace(/^(Model|Serial) set to .*?(re-check|pointed to)\. /, '');
+  draw();
+}
+const roundBox = b => b && { x0: Math.round(b.x0), y0: Math.round(b.y0), x1: Math.round(b.x1), y1: Math.round(b.y1) };
+document.addEventListener('click', e => {
+  const alt = e.target.closest('[data-zv-alt]');
+  if (alt && zv) { const i = zv.o.querySelector('#zv-val'); if (i) i.value = alt.dataset.zvAlt; return; }
+  const b = e.target.closest('[data-zv]'); if (!b || !zv) return;
+  const a = b.dataset.zv;
+  if (a === 'close') closeZoom(); else if (a === 'in') setZoom(zv.z * 1.4); else if (a === 'out') setZoom(zv.z / 1.4); else if (a === 'fit') setZoom(fitZ());
+  else if (a === 'pt-model' || a === 'pt-serial') { const k = a.slice(3); setPoint(zv.point === k ? null : k); }
+  else if (a === 'again') { pointSeq++; zv.reading = false; showSel(null); sheet(''); }
+  else if (a === 'use') {
+    const r = zv.res, i = zv.o.querySelector('#zv-val'); if (!r) return;
+    const v = i ? i.value : r.v, same = HVACDecoder.clean(v) === r.v;
+    setField(r.kind, v, same ? r.box : r.bb, same ? r.crop : cropURL(ds.canvas, r.bb), 'point', { read: r.v, alts: r.alts, reads: r.texts });
+    closeZoom();
+  }
+  else if (ds.boxes[a]) zoomTo(ds.boxes[a]);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && zv) { if (zv.point) setPoint(null); else closeZoom(); } });
+
+// ---------- scan progress ----------
+const STEP_LABEL = ['', 'reading the whole photo', 'reading the plate close up', 'checking the model and serial'];
+function progText() {
+  if (ds.loading) return `Step 1 of 3 · loading the reader${ds.pct ? ' ' + ds.pct + '%' : ''}${ds.firstLoad ? ' (first scan only)' : ''}`;
+  return `Step ${ds.step} of 3 · ${STEP_LABEL[ds.step]} ${ds.pct || 0}%`;
+}
+let progT = 0;
+function showProgress(status, p) {
+  // the reader reports progress many times a second; the page is only updated every 150 ms
+  const now = performance.now(); if (p > 0 && p < 1 && now - progT < 150 && status === 'recognizing text') return; progT = now;
+  ds.loading = status !== 'recognizing text';
+  const frac = !ds.loading && ds.step === 3 && ds.sub ? (ds.sub.i + p) / ds.sub.n : p;
+  ds.pct = Math.round(frac * 100);
+  // never moves backwards (steps can be skipped, and two reads can run at once)
+  ds.overall = ds.loading ? Math.max(0.02, ds.overall || 0) : Math.max(ds.overall || 0, Math.min(1, (ds.step - 1 + frac) / 3));
+  const el = document.getElementById('ocr-st'); if (el) el.textContent = progText();
+  const bar = document.getElementById('ocr-bar'); if (bar) bar.value = ds.overall;
+}
+function setStep(n, sub) { ds.step = n; ds.sub = sub || null; ds.pct = 0; showProgress('recognizing text', 0); }
+
+// How well a value fits this brand's formats (and, for a serial, the date printed on the plate).
+function dateFit(v, brand, pd) {
+  if (!pd || !LIB || !v) return 0;
+  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b.serial || []) { const x = HVACDecoder.applySerial(r, v); if (x && x.years && x.years.includes(pd.y)) return 6; }
+  return 0;
+}
+// How much ordinary plate wording the reader made out: a sideways or upside-down read finds little of it.
+const PLATE_WORDS = /\b(MODEL|MOD|SERIAL|VOLTS?|PHASE|PH|HZ|MINIMUM|CIRCUIT|AMPACITY|MAX|FUSE|BREAKER|REFRIGERANT|CHARGE|RLA|LRA|FLA|FACTORY|DESIGN|PRESSURE|PSIG|MOTOR|COMPRESSOR|FAN|OUTDOOR|AMPS?|HACR|LBS|OZ|USA)\b/g;
+const readQuality = t => new Set(String(t || '').toUpperCase().match(PLATE_WORDS) || []).size;
+const valueScore = (k, v, brand, pd) => v ? fitsRule(k, v, brand) + (k === 'serial' ? dateFit(v, brand, pd) : 0) : -1;
+
+// ---------- charging info: refrigerant and target subcooling ----------
+// Every pass's text is searched and the candidates are voted. A subcooling target looks like "10 °F SC (TXV)"; the
+// reader turns the degree sign into a digit or letter ("10 3F SC", "10 7F SC", "100 °F SC", "10 FSC"), so the number
+// is the one *before* that, and a candidate scores by how much of the pattern around it was read. Nothing is taken
+// from "SCCR", "3.63 kg", amps or other numbers that aren't right before °F SC.
+const SC_RE = /(^|[^0-9A-Z.,\/])([0-9][0-9OIL]{0,2}|[IL][0-9O])(?![0-9.,])(\s*)([°º*'"]|[0-9](?=\s*F)|[O](?=\s*F))?(\s*)(F)?(\s*)SC(?![A-Z])/g;
+function scCands(text, w, src) {
+  const out = [];
+  for (const line of String(text || '').toUpperCase().split(/\n+/)) {
+    SC_RE.lastIndex = 0;
+    let m;
+    while ((m = SC_RE.exec(line))) {
+      let n = m[2].replace(/O/g, '0').replace(/[IL]/g, '1');
+      const deg = m[4] || '', F = !!m[6];
+      let sc = 1 + (F ? 2 : 0) + (/[°º*]/.test(deg) ? 1.5 : deg ? 0.7 : 0);
+      if (!F && !deg) sc -= 0.8;                       // a bare "12 SC": weak
+      // degree sign read as a trailing digit glued to the number ("100 °F", "107F SC")
+      if (n.length === 3) { if (+n <= 25) continue; sc -= n.endsWith('0') ? 0.3 : 0.8; n = n.slice(0, 2); }
+      const v = +n;
+      if (!(v >= 3 && v <= 25)) continue;
+      const after = line.slice(m.index + m[0].length, m.index + m[0].length + 30);
+      if (/^\W{0,3}(\(?\s*T[XK]V|TXV)/.test(after)) sc += 3;            // (TXV) right after
+      else if (/^\s{0,2}[([{]\s*[A-Z0-9]{1,3}\s*[)\]}]?/.test(after)) sc += 1.5;   // "(DV)", "(TN": the TXV in brackets, misread
+      if (/OR\s*SEE|CHART|LITERATURE/.test(after)) sc += 1;
+      sc += v >= 5 && v <= 20 ? 2 : 0;
+      out.push({ v, sc: sc * (w || 1), src });
+    }
+  }
+  return out;
+}
+const REF_RE = /(?:\b(HFC|HFO|HCFC|R)[\s\-–—:.]{0,4}|(REFRIGERANT|REFRIG\.?)[\s:]{0,3})(4[1IL][0O][A4R]?|4[5S][4A][B8]|32\b|22\b|407C|134A|404A|422D)(?![0-9])/g;
+function refCands(text, w, src) {
+  const out = [];
+  for (const line of String(text || '').toUpperCase().split(/\n+/)) {
+    REF_RE.lastIndex = 0; let m;
+    while ((m = REF_RE.exec(line))) {
+      let t = m[3];
+      if (/^4[1IL][0O]/.test(t)) t = '410A'; else if (/^4[5S][4A][B8]$/.test(t)) t = '454B';
+      let sc = (m[1] ? 2 : 1) + (m[3] === t ? 1 : 0) + (/REFRIG/.test(line) ? 0.5 : 0) + (m[1] === 'HFC' || m[1] === 'R' ? 0.5 : 0);
+      out.push({ v: 'R-' + t, sc: sc * (w || 1), src });
+    }
+    // a bare 410A / 454B (no prefix read)
+    for (const b of line.matchAll(/(?:^|[^0-9A-Z])(410A|454B)(?![0-9A-Z])/g)) out.push({ v: 'R-' + b[1], sc: 0.6 * (w || 1), src });
+  }
+  return out;
+}
+// texts: [{ t, w, src }] → best { refrig, scTarget }, with the candidates for the report
+function chargeInfo(texts) {
+  const vote = list => { const by = new Map(); for (const c of list) by.set(c.v, (by.get(c.v) || 0) + c.sc); return [...by.entries()].sort((a, b) => b[1] - a[1]); };
+  const sc = [], rf = [];
+  for (const x of texts) { sc.push(...scCands(x.t, x.w, x.src)); rf.push(...refCands(x.t, x.w, x.src)); }
+  const sv = vote(sc), rv = vote(rf);
+  // one weak read of a bare "N SC" alone isn't enough
+  const scTarget = sv[0] && sv[0][1] >= 2.5 ? sv[0][0] : null;
+  return { refrig: rv[0] ? rv[0][0] : null, scTarget, scCands: sc, refCands: rf };
+}
+
+// ---------- focused reads of one number ----------
+// Crop a box from the photo, enlarge it so its letters are about `th` px tall (the reader's sweet spot), tilt it a
+// little if asked, and stretch the contrast of just that patch (glare elsewhere on the plate doesn't flatten it).
+function otsu(hist, n) {
+  let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i];
+  let sB = 0, wB = 0, best = 0, thr = 128;
+  for (let i = 0; i < 256; i++) { wB += hist[i]; if (!wB) continue; const wF = n - wB; if (!wF) break; sB += i * hist[i];
+    const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) * (mB - mF); if (v > best) { best = v; thr = i; } }
+  return thr;
+}
+function cropForRead(src, bb, th, angle, bin, clean) {
+  const h = Math.max(6, bb.y1 - bb.y0), padX = h * 0.6, padY = h * 0.45;
+  const x0 = Math.max(0, bb.x0 - padX), y0 = Math.max(0, bb.y0 - padY), x1 = Math.min(src.width, bb.x1 + padX), y1 = Math.min(src.height, bb.y1 + padY);
+  let s = Math.min(8, Math.max(0.25, th / h));
+  if ((x1 - x0) * s > 4200) s = 4200 / (x1 - x0);
+  const cw = Math.max(8, Math.round((x1 - x0) * s)), ch = Math.max(8, Math.round((y1 - y0) * s));
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch); g.imageSmoothingQuality = 'high';
+  if (angle) { g.translate(cw / 2, ch / 2); g.rotate(angle * Math.PI / 180); g.translate(-cw / 2, -ch / 2); }
+  g.drawImage(src, x0, y0, x1 - x0, y1 - y0, 0, 0, cw, ch);
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  const id = g.getImageData(0, 0, cw, ch), p = id.data, hist = new Uint32Array(256), n = cw * ch;
+  for (let i = 0; i < p.length; i += 4) { const v = (p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10 | 0; p[i] = v; hist[v]++; }
+  let lo = 0, hi = 255, acc = 0;
+  for (; lo < 254 && (acc += hist[lo]) < n * 0.02; lo++);
+  acc = 0; for (; hi > lo + 1 && (acc += hist[hi]) < n * 0.02; hi--);
+  const k = 255 / Math.max(1, hi - lo), h2 = new Uint32Array(256);
+  for (let i = 0; i < p.length; i += 4) { const v = Math.max(0, Math.min(255, (p[i] - lo) * k)) | 0; p[i] = v; h2[v]++; }
+  const t = bin ? otsu(h2, n) : -1;
+  for (let i = 0; i < p.length; i += 4) { const v = t >= 0 ? (p[i] > t ? 255 : 0) : p[i]; p[i] = p[i + 1] = p[i + 2] = v; }
+  // "clean": paint the margin above and below the line with the plate's own background, so slivers of the lines
+  // above and below can't turn into extra characters (an "A" between K and 4)
+  if (clean && !angle) {
+    let acc2 = 0, bg = 255; for (let v = 0; v < 256; v++) { acc2 += (t >= 0 ? 0 : h2[v]); if (acc2 >= n / 2) { bg = v; break; } }
+    if (t >= 0) { let dark = 0; for (let i = 0; i < p.length; i += 4) if (!p[i]) dark++; bg = dark > n / 2 ? 0 : 255; }
+    const top = Math.max(0, Math.round((bb.y0 - h * 0.12 - y0) * s)), bot = Math.min(ch, Math.round((bb.y1 + h * 0.12 - y0) * s));
+    for (let y = 0; y < ch; y++) if (y < top || y >= bot) for (let x = 0, i = y * cw * 4; x < cw; x++, i += 4) p[i] = p[i + 1] = p[i + 2] = bg;
+  }
+  g.putImageData(id, 0, 0);
+  return { c, s, x0, y0 };
+}
+// Fit a box's top and bottom to the ink of its line: word boxes from big or single-line reads are often a little
+// high or low (or take in a sliver of the next line), and the close reads are sensitive to that. The band of rows
+// with ink that holds the box's middle row is kept; the ends of the box are left alone.
+function tightenBox(src, bb) {
+  const h = bb.y1 - bb.y0; if (!(h > 6)) return bb;
+  const x0 = Math.max(0, Math.round(bb.x0)), x1 = Math.min(src.width, Math.round(bb.x1));
+  const y0 = Math.max(0, Math.round(bb.y0 - h * 0.4)), y1 = Math.min(src.height, Math.round(bb.y1 + h * 0.4));
+  const w = x1 - x0, hh = y1 - y0; if (w < 8 || hh < 8) return bb;
+  const s = Math.min(1, 400 / w), cw = Math.max(4, Math.round(w * s)), ch = Math.max(4, Math.round(hh * s));
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(src, x0, y0, w, hh, 0, 0, cw, ch);
+  const p = g.getImageData(0, 0, cw, ch).data, hist = new Uint32Array(256), gray = new Uint8Array(cw * ch);
+  for (let i = 0, j = 0; i < p.length; i += 4, j++) { const v = (p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10 | 0; gray[j] = v; hist[v]++; }
+  const t = otsu(hist, cw * ch), rows = new Float32Array(ch);
+  for (let y = 0; y < ch; y++) { let n = 0; for (let x = 0; x < cw; x++) if (gray[y * cw + x] <= t) n++; rows[y] = n / cw; }
+  const peak = Math.max(...rows);
+  if (!(peak > 0.04)) return bb;
+  const on = y => rows[y] > Math.max(0.02, peak * 0.12);
+  // the band of ink that holds the box's middle row, or failing that the nearest one (a box a little off its line)
+  let mid = Math.round(((bb.y0 + bb.y1) / 2 - y0) * s);
+  for (let d = 0; d < h * 0.5 * s && !on(mid); d++) { if (mid + d < ch && on(mid + d)) { mid += d; break; } if (mid - d >= 0 && on(mid - d)) { mid -= d; break; } }
+  if (!on(mid)) return bb;
+  let a = mid, b = mid;
+  while (a > 0 && on(a - 1)) a--;
+  while (b < ch - 1 && on(b + 1)) b++;
+  const ny0 = y0 + a / s, ny1 = y0 + (b + 1) / s;
+  // only accept a band of believable height (a merged run of two lines, or a thin rule, keeps the old box)
+  return ny1 - ny0 > h * 0.55 && ny1 - ny0 < h * 1.35 ? { ...bb, y0: ny0, y1: ny1 } : bb;
+}
+// Sizes (letter height, px) × plain / black-and-white for the automatic close reads. Tested across 1600–4032 px
+// photos: reads at 56–110 px tall letters agree far more often than smaller ones.
+const CLOSE_JOBS = [[56, 0, false], [72, 0, false], [110, 0, false], [64, 0, true]];
+// how much one read counts, from the reader's own confidence (0–100)
+const confW = c => Math.max(0.3, Math.min(1.2, (c || 0) / 75));
+const SPOT_LIST = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+// Read one box several ways (sizes × small tilts × plain/black-and-white). Word boxes of the untilted reads are
+// mapped back onto the photo so close-ups can be cut from them.
+async function readSpot(w, src, bb, { heights = [56], angles = [0], bin = [false], jobs = null, live, onStep, clean = false } = {}) {
+  const out = [];
+  if (!jobs) { jobs = []; for (const th of heights) for (const a of angles) for (const b of bin) jobs.push([th, a, b]); }
+  for (let ji = 0; ji < jobs.length; ji++) {
+    const [th, a, b] = jobs[ji];
+    onStep && onStep(ji, jobs.length);
+    const { c, s, x0, y0 } = cropForRead(src, bb, th, a, b, clean);
+    const r = (await rec(w, c, { tessedit_pageseg_mode: '7', tessedit_char_whitelist: SPOT_LIST }, { text: true, blocks: true })).data;
+    live && live();
+    const words = [], syms = [];
+    for (const bl of r.blocks || []) for (const pp of bl.paragraphs || []) for (const l of pp.lines || []) for (const ww of l.words || []) for (const sy of ww.symbols || []) syms.push({ c: String(sy.text || '').toUpperCase(), conf: sy.confidence || 0 });
+    if (!a) for (const bl of r.blocks || []) for (const pp of bl.paragraphs || []) for (const l of pp.lines || []) for (const ww of l.words || []) {
+      const q = ww.bbox, wb = { x0: q.x0 / s + x0, y0: q.y0 / s + y0, x1: q.x1 / s + x0, y1: q.y1 / s + y0 };
+      // a word box that also takes in a neighboring line would make a tall, blurry close-up: skip it
+      if (wb.y1 - wb.y0 <= (bb.y1 - bb.y0) * 1.3) words.push({ t: (ww.text || '').toUpperCase(), n: normT(ww.text), bb: wb });
+    }
+    // the reader's overall confidence often comes back 0 for a clean single line: use its letters' average then
+    const sconf = syms.length ? syms.reduce((t, x) => t + x.conf, 0) / syms.length : 0;
+    out.push({ text: (r.text || '').toUpperCase().trim(), conf: Math.round(r.confidence || sconf || 0), words, syms, th, angle: a, bw: b });
+  }
+  return out;
+}
+// One character too many (the reader saw "K4" as "KA4"): if the read fits no format but does with one character left
+// out, leave out the character the reader itself was least sure of. Changes top in place.
+function dropExtra(k, top, r, brand, pd) {
+  if (!r.syms || valueScore(k, top.v, brand, pd) > 0) return;
+  const all = r.syms.map(x => x.c).join(''), off = all.indexOf(top.raw);
+  if (off < 0 || r.syms.length !== all.length) return;
+  let best = null;
+  for (let i = 0; i < top.raw.length; i++) {
+    const v = top.raw.slice(0, i) + top.raw.slice(i + 1), cf = r.syms[off + i].conf;
+    if (valueScore(k, v, brand, pd) > 0 && (!best || cf < best.cf)) best = { v, cf, c: top.raw[i] };
+  }
+  if (best) { top.dropped = `${best.c}@${best.cf.toFixed(0)} from ${top.raw}`; top.raw = top.v = best.v; }
+}
+// The likely model / serial values in a line of read text, best first. Label words are skipped, pieces the reader
+// split apart ("23252 K4CCF") are tried joined, and reading stops at the next field (VOLTS, PH, HZ…).
+const STOP_WORD = /^(V[O0]LTS?|V[O0]LTAGE|PH|PHASE|HZ|AMPS?|MFR|MFG|DATE|RLA|FLA|LRA)$/;
+function valuesIn(text, kind, brand, pd) {
+  let toks = String(text || '').toUpperCase().split(/\s+/).map(normT).filter(Boolean);
+  // drop everything up to the last label word; trim a label glued to the value ("SERIALNO23252K4CCF")
+  let start = 0;
+  toks.forEach((t, i) => { if (MODEL_LABEL.test(t) || SERIAL_LABEL.test(t) || /^(N[O0]|NUMBER)$/.test(t)) start = i + 1; });
+  toks = toks.slice(start).map(t => { const u = t.replace(/^(M[O0]DE[L1I]|[S5]E?R[I1L]?A[L1I])(N[O0]|NUMBER)?|^(M[O0]D|SER)N[O0]/, ''); return u.length >= 4 ? u : t; });
+  const stop = toks.findIndex(t => STOP_WORD.test(t));
+  if (stop >= 0) toks = toks.slice(0, stop);
+  const seen = new Map();
+  for (let i = 0; i < toks.length && i < 6; i++) {
+    let v = '';
+    for (let j = i; j < toks.length && j < i + 3; j++) {
+      v += toks[j];
+      if (v.length < 5 || v.length > 22 || !hasDigit(v) || seen.has(v)) continue;
+      const fx = fixConfusions(kind, v, brand, [], pd), f = valueScore(kind, fx.v, brand, pd);
+      seen.set(v, { v: fx.v, raw: v, sc: (f > 0 ? 10 + f : 0) - i * 0.3 - (j - i) * 0.4 + Math.min(v.length, 14) / 40 });
+    }
+  }
+  return [...seen.values()].sort((a, b) => b.sc - a.sc);
+}
+// Pick the value from every read of it. Reads that agree (allowing the usual O/0, A/4, S/5… mix-ups) back each
+// other up; a value that fits the brand's format (and, for a serial, the printed date) wins; then each character
+// is taken from the majority of the agreeing reads.
+function chooseValue(kind, reads, brand, pd, avoid) {
+  const av = avoid ? canon(HVACDecoder.clean(avoid)) : null;
+  const rs = reads.map(r => ({ ...r, v: HVACDecoder.clean(r.v || '') }))
+    .filter(r => r.v.length >= 5 && r.v.length <= 22 && hasDigit(r.v) && canon(r.v) !== av);
+  if (!rs.length) return null;
+  const cands = new Map();
+  for (const r of rs) {
+    const fx = fixConfusions(kind, r.v, brand, rs.filter(x => x !== r).map(x => x.v), pd);
+    for (const v of new Set([r.v, fx.v])) if (!cands.has(v)) cands.set(v, { v, from: v !== r.v ? r.v : null });
+  }
+  const score = c => {
+    const cc = canon(c.v);
+    c.sup = rs.filter(r => r.v.length === c.v.length && canon(r.v) === cc);
+    c.support = c.sup.reduce((s, r) => s + (r.w || 1), 0);
+    c.exact = rs.filter(r => r.v === c.v).reduce((s, r) => s + (r.w || 1), 0);
+    c.fit = fitsRule(kind, c.v, brand);
+    c.sc = (c.fit ? 4 + c.fit : 0) + (kind === 'serial' ? dateFit(c.v, brand, pd) : 0) + c.support * 0.8 + c.exact * 0.5;
+    return c;
+  };
+  const list = [...cands.values()].map(score).sort((a, b) => b.sc - a.sc);
+  let best = list[0];
+  // character vote among the reads that agree with the winner
+  if (best.sup.length >= 2) {
+    let voted = '';
+    for (let i = 0; i < best.v.length; i++) {
+      const tally = {};
+      for (const r of best.sup) tally[r.v[i]] = (tally[r.v[i]] || 0) + (r.w || 1);
+      tally[best.v[i]] = (tally[best.v[i]] || 0) + 0.01;
+      voted += Object.entries(tally).sort((a, b) => b[1] - a[1])[0][0];
+    }
+    if (voted !== best.v) {
+      const vc = score({ v: voted, from: best.v });
+      if (vc.fit >= best.fit && (kind !== 'serial' || dateFit(voted, brand, pd) >= dateFit(best.v, brand, pd))) { list.unshift(vc); best = vc; }
+    }
+  }
+  // alternatives: other values worth offering — when the winner fits a known format, only others that also fit
+  const alts = [];
+  for (const c of list) if (c.v !== best.v && !alts.includes(c.v) && alts.length < 4 && (!best.fit || c.fit)) alts.push(c.v);
+  const exactRead = rs.some(r => r.v === best.v);
+  // the most-backed raw read, for the "corrected from …" note
+  const rawTop = !exactRead ? (best.sup.slice().sort((a, b) => (b.w || 1) - (a.w || 1))[0] || {}).v || best.from : null;
+  return { v: best.v, alts, fixedFrom: exactRead ? null : rawTop, fit: best.fit, support: best.support };
+}
+
+// The printed date: dates read more than once and from the date area itself count most; one that agrees with the
+// date coded in the serial (same year, month within one) breaks ties between misreads like 6 vs 8.
+function pickDate(cands, ser) {
+  if (!cands.length) return null;
+  const sMonth = ser && (ser.month || (ser.week ? Math.min(12, Math.floor((ser.week - 1) / 4.35) + 1) : 0));
+  const by = new Map();
+  for (const c of cands) { const k = c.y * 100 + c.mo; const o = by.get(k) || { mo: c.mo, y: c.y, sc: 0, loose: true }; o.sc += c.pri; o.loose = o.loose && c.pri < 2; by.set(k, o); }
+  for (const o of by.values()) if (ser && ser.years && ser.years.includes(o.y)) o.sc += 1 + (sMonth && Math.abs(sMonth - o.mo) <= 1 ? 2.5 : 0) + (sMonth === o.mo ? 0.5 : 0);
+  const best = [...by.values()].sort((a, b) => b.sc - a.sc)[0];
+  return { mo: best.mo, y: best.y, loose: best.loose };
+}
+// A big read (whole photo, plate close-up) asks the reader for its plain tab-separated word list instead of the full
+// block tree (which carries every letter and its alternatives): far less to hand back to the page. The tree the rest
+// of the code walks (blocks → paragraphs → lines → words, with boxes) is rebuilt from it.
+function treeFromTSV(tsv) {
+  const lines = [], byKey = new Map();
+  for (const row of String(tsv || '').split('\n')) {
+    const c = row.split('\t'); if (c.length < 12) continue;
+    const lv = +c[0]; if (lv !== 4 && lv !== 5) continue;
+    const key = c[2] + '.' + c[3] + '.' + c[4], x = +c[6], y = +c[7], bbox = { x0: x, y0: y, x1: x + +c[8], y1: y + +c[9] };
+    if (lv === 4) { const l = { text: '', bbox, words: [] }; byKey.set(key, l); lines.push(l); }
+    else { const l = byKey.get(key); const t = c.slice(11).join('\t'); if (l && t.trim()) l.words.push({ text: t, bbox, confidence: +c[10] }); }
+  }
+  for (const l of lines) l.text = l.words.map(w => w.text).join(' ') + '\n';
+  return [{ paragraphs: [{ lines: lines.filter(l => l.words.length) }] }];
+}
+async function bigRead(w, img, opts) {
+  const r = await rec(w, img, opts, { text: true, tsv: true });
+  if (r.data.tsv == null) return r;      // (older reader: fall back to whatever came back)
+  return { data: { text: r.data.text || '', blocks: treeFromTSV(r.data.tsv) } };
+}
+// A month/year printed on the plate agrees with the date coded in the serial (same year, month within one).
+function dateAgrees(pd, ser) {
+  if (!pd || !ser || !ser.years || !ser.years.includes(pd.y)) return false;
+  const sMonth = ser.month || (ser.week ? Math.min(12, Math.floor((ser.week - 1) / 4.35) + 1) : 0);
+  return !sMonth || Math.abs(sMonth - pd.mo) <= 1;
+}
+// The scan reads only as much as it needs, cheapest first:
+//   1. the whole photo (small copy) → where the labels are, and a first read of everything;
+//   2. if both labels were found: the model line, the serial line and the date area, enlarged (two at a time on
+//      phones with a second reader). When two different reads agree exactly on numbers that fit the brand's formats
+//      (and the serial agrees with the printed date) the result is shown right away;
+//   3. otherwise the plate close-up, the lines again from its labels, and each number cut tight and read at up to
+//      four sizes — stopping a number as soon as two of those close reads agree;
+//   4. the subcooling target and a second date read (only when needed) finish in the background ("Checking details…")
+//      and can update only the date and the charging info, never the model or serial.
+async function scan(file, opts = {}) {
+  cancelScan();                                   // a new photo or a rotation replaces any scan still running
+  const my = scanId, live = () => { if (my !== scanId) throw STALE; };
+  // Rotating re-reads the same photo: remember the current read so a worse rotated read can't replace it.
+  const prev = opts.rotate && ds.photo ? { q: ds.readQ || 0, model: ds.model, serial: ds.serial, crops: { ...ds.crops }, boxes: { ...ds.boxes }, rot: ds.photoRot || 0,
+    brand: ds.brandSrc === 'plate' ? ds.brand : '', plateDate: ds.plateDate, refrig: ds.refrig, scTarget: ds.scTarget } : null;
+  ds.file = file; ds.busy = true; ds.refining = false; ds.alt = {}; ds.ocrText = ''; ds.status = ''; ds.firstLoad = !worker; ds.readAlts = {};
+  ds.step = 1; ds.pct = 0; ds.overall = 0; ds.loading = !mainReady; ds.sub = null;
+  if (!prev) { ds.crops = {}; ds.boxes = {}; ds.photo = null; ds.photoW = 0; ds.plateDate = null; ds.refrig = null; ds.scTarget = null; ds.canvas = null; ds.words = []; ds.trace = null; ds.userFixes = []; try { ds.img = URL.createObjectURL(file); } catch (e) { ds.img = null; } }
+  progressFn = (s, p) => { if (my === scanId && ds.busy) showProgress(s, p); };
+  // time spent in each step (ms), kept with the read for tuning and in error reports
+  const t0 = performance.now(), perf = ds.perf = { steps: {}, reads: 0, path: '' };
+  const T = async (name, p) => { const t = performance.now(); try { return await p; } finally { perf.steps[name] = (perf.steps[name] || 0) + Math.round(performance.now() - t); } };
+  draw();
+  try {
+    const wP = getWorker(); wP.catch(() => {});      // loads (if it isn't already) while the photo is being prepared
+    const { getGray, color, small, f: sf, w: W0, h: H0, ow, oh, stretch } = await T('prepare photo', prepImage(file, ds.rot)); live();
+    const w = await T('load reader', wP); live();
+    const W = color.width, H = color.height;
+    const trace = { image: { w: W, h: H, original: { w: ow, h: oh } }, rotation: ds.rot, passes: [], reads: null, perf };
+    setStep(1);
+    let { data } = await T('1 whole photo', bigRead(w, small, { tessedit_do_invert: '0' })); live(); perf.reads++;
+    // first pass ran on a smaller copy: put its word boxes back in full-size coordinates
+    for (const b of data.blocks || []) for (const pp of b.paragraphs || []) for (const l of pp.lines || []) for (const ww of [l, ...(l.words || [])]) {
+      const q = ww.bbox; ww.bbox = { x0: q.x0 * sf, y0: q.y0 * sf, x1: q.x1 * sf, y1: q.y1 * sf };
+    }
+    const words1 = wordsOf(data), text1 = data.text || '';
+    ds.ocrText = text1;
+    await loadLib(); live();
+    let got = plateRead(data, ds.ocrText);
+    const passLog = (name, r, extra) => trace.passes.push({ name, model: r.model || '', serial: r.serial || '', brand: r.brand || '', plateDate: r.plateDate || null, ...extra });
+    passLog('whole photo', got, { scale: +(1 / sf).toFixed(3), text: text1 });
+    // every read of each number, with how much to trust it; the final value is voted from these
+    const reads = { model: [], serial: [] };
+    const addRead = (k, v, wt, src) => { v = HVACDecoder.clean(v || ''); if (!v) return null; const r = { v, w: wt, src }; reads[k].push(r); return r; };
+    addRead('model', got.model, 1, 'whole photo'); addRead('serial', got.serial, 1, 'whole photo');
+    let all2 = [];
+    const extraW = [], lineBox = {}, dateCands = [], texts = [{ t: text1, w: 1, src: 'whole photo' }];
+    if (got.plateDate) dateCands.push({ ...got.plateDate, pri: got.plateDate.loose ? 1 : 2, src: 'whole photo' });
+    // progress through step 3 counts finished reads
+    let done3 = 0, total3 = 1;
+    const tick3 = () => { done3++; setStep(3, { i: Math.min(done3, total3 - 0.01), n: Math.max(total3, done3 + 1) }); };
+
+    // --- one labelled line (model or serial), enlarged, letters and digits only ---
+    const weakBox = {}; let lineOrd = 0;
+    const lineJob = (k, lab, labeled) => { const ord = lineOrd++; return async wk => {
+      const mine = [];
+      const lh = lab.bb.y1 - lab.bb.y0;
+      const bx0 = Math.max(0, lab.bb.x0 - lh), bx1 = Math.min(W, lab.bb.x1 + lh * 22);
+      const by0 = Math.max(0, lab.bb.y0 - lh * 0.7), by1 = Math.min(H, lab.bb.y1 + lh * 0.7);
+      const s3 = Math.min(5, Math.max(0.4, 64 / Math.max(6, lh)));
+      const line = document.createElement('canvas'); line.width = Math.round((bx1 - bx0) * s3); line.height = Math.round((by1 - by0) * s3);
+      const g3 = line.getContext('2d'); g3.imageSmoothingQuality = 'high'; g3.drawImage(getGray(), bx0, by0, bx1 - bx0, by1 - by0, 0, 0, line.width, line.height);
+      live();
+      // single-line mode and a letters/digits whitelist for this read only (they don't stick to the reader)
+      const r3 = (await rec(wk, line, { tessedit_pageseg_mode: '7', tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./# :' }, { text: true, blocks: true })).data; live();
+      perf.reads++; tick3();
+      for (const bl of r3.blocks || []) for (const pp of bl.paragraphs || []) for (const l of pp.lines || []) for (const ww of l.words || []) {
+        const q = ww.bbox, wb = { x0: q.x0 / s3 + bx0, y0: q.y0 / s3 + by0, x1: q.x1 / s3 + bx0, y1: q.y1 / s3 + by0 };
+        // A single-line read often boxes a word over the whole strip's height: its ends are right, but take its top and
+        // bottom from the label's line then (a little taller, since the number may be printed larger than its label).
+        if (wb.y1 - wb.y0 > lh * 1.4) { wb.y0 = Math.max(wb.y0, lab.bb.y0 - lh * 0.2); wb.y1 = Math.min(wb.y1, lab.bb.y1 + lh * 0.2); }
+        const xw = { t: (ww.text || '').toUpperCase(), n: normT(ww.text), bb: wb }; extraW.push(xw); mine.push(xw);
+      }
+      const t3 = (r3.text || '').toUpperCase().trim();
+      texts.push({ t: t3, w: 0.7, src: k + ' line' });
+      ds.ocrText = `${k} line${labeled ? '' : ' (next to the ' + (k === 'model' ? 'serial' : 'model') + ' line)'}: ${t3}\n` + ds.ocrText;
+      const vals = valuesIn(t3, k, got.brand, got.plateDate);
+      const top = vals[0];
+      trace.passes.push({ name: k + ' line' + (labeled ? '' : ' (neighbor)'), anchor: lab.t + ' ' + JSON.stringify(roundBox(lab.bb)), scale: +s3.toFixed(3), text: t3, [k]: top ? top.v : '', raw: top ? top.raw : '' });
+      if (!top || (!labeled && top.sc < 10)) {
+        // nothing that fits a format: still remember where the likeliest value sits, for the close reads
+        const vw = top && top.raw.length >= 5 && mine.find(x => x.n.includes(top.raw.slice(0, 5)));
+        // (the guess with the best-looking value wins, then the earlier-planned spot — not whichever read finished first)
+        if (vw) { const c = { bb: { ...vw.bb }, sc: top.sc, ord }; const o = weakBox[k]; if (!o || c.sc > o.sc + 1e-9 || (Math.abs(c.sc - o.sc) < 1e-9 && c.ord < o.ord)) weakBox[k] = c; }
+        return;
+      }
+      const rr = addRead(k, top.raw, 1, k + ' line');
+      if (top.v !== top.raw) { addRead(k, top.v, 0.5, k + ' line (format fix)'); if (rr) Object.defineProperty(rr, 'fixedTo', { value: HVACDecoder.clean(top.v) }); }
+      if (labeled) lineBox[k] = { x0: lab.bb.x1 + lh * 0.3, y0: lab.bb.y0, x1: Math.min(bx1, lab.bb.x1 + lh * (1 + top.v.length * 0.8)), y1: lab.bb.y1 };
+      else lineBox[k] = lineBox[k] || { x0: lab.bb.x0, y0: lab.bb.y0, x1: Math.min(bx1, lab.bb.x0 + lh * (1 + top.v.length * 0.8)), y1: lab.bb.y1 };
+    }; };
+    // --- printed manufacture date: the area around "DATE"/"MFR"/"MFG"; every date seen is a candidate ---
+    // the date label — or, when the label itself wasn't read, a date (even a cut-off one, "6/202") seen on the plate
+    const dateWord = () => {
+      const pool = [...extraW, ...all2, ...words1], dws = pool.filter(x => /^(DATE|MFR|MFG|MFD)/.test(x.t));
+      return dws.find(x => /^DATE/.test(x.t)) || dws[0] || pool.find(x => /^[01]?\d\/(19|20)\d{0,2}$/.test(x.t));
+    };
+    const dateSizes = new Set();
+    const parseDate = (td, src) => {
+      const md = td.match(/(?:^|[^0-9])([01]?\d)\s*[\/\-.]\s*((?:19|20)\d{2}|\d{2})(?![0-9])/);
+      if (!md) return null;
+      const mo = +md[1], y = md[2].length === 2 ? 2000 + +md[2] : +md[2];
+      if (!(y > 1960 && y <= new Date().getFullYear() + 1)) return null;
+      // a month of "0" is a blurred 6, 8 or 9: offer those weakly and let the serial's own date choose
+      if (md[1] === '0') { for (const m of [6, 8, 9]) dateCands.push({ mo: m, y, pri: 1, src: src + ' (0 read)' }); return { mo: 0, y }; }
+      if (!(mo >= 1 && mo <= 12)) return null;
+      const dd = { mo, y, pri: 3, src }; dateCands.push(dd); return dd;
+    };
+    const dateJob = (dw, tgt) => async wk => {
+      dateSizes.add(tgt);
+      // the label may span two lines ("MFR" over "DATE"), with the date beside either one
+      const dh = dw.bb.y1 - dw.bb.y0, dx0 = Math.max(0, dw.bb.x0 - dh), dx1 = Math.min(W, dw.bb.x1 + dh * 9), dy0 = Math.max(0, dw.bb.y0 - dh * 1.8), dy1 = Math.min(H, dw.bb.y1 + dh * 2.2);
+      const sd = Math.min(6, Math.max(0.4, tgt / Math.max(6, dh)));
+      const dc = document.createElement('canvas'); dc.width = Math.round((dx1 - dx0) * sd); dc.height = Math.round((dy1 - dy0) * sd);
+      const gd = dc.getContext('2d'); gd.imageSmoothingQuality = 'high'; gd.drawImage(getGray(), dx0, dy0, dx1 - dx0, dy1 - dy0, 0, 0, dc.width, dc.height);
+      live();
+      const td = ((await rec(wk, dc, { tessedit_pageseg_mode: '6', tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/-. ' })).data.text || '').toUpperCase(); live();
+      perf.reads++; if (ds.busy) tick3();
+      const dd = parseDate(td, 'date area');
+      texts.push({ t: td, w: 0.7, src: 'date area' });
+      ds.ocrText = 'date area: ' + td.trim().replace(/\s+/g, ' ') + '\n' + ds.ocrText;
+      trace.passes.push({ name: 'date area', size: tgt, text: td.trim(), plateDate: dd });
+    };
+    // --- is the read already solid? two different reads agree exactly, the value fits a known format, and the
+    // serial agrees with the printed date when the plate has one ---
+    const srcKey = s => String(s).replace(/ \(format fix\)$/, '');
+    const agreeing = (k, v) => new Set(reads[k].filter(r => r.v === v).map(r => srcKey(r.src))).size;
+    const current = () => {
+      const pd = pickDate(dateCands, null), m = chooseValue('model', reads.model, got.brand, pd);
+      return { pd, m, s: chooseValue('serial', reads.serial, got.brand, pd, m && m.v) };
+    };
+    const solidK = (k, c, pd) => !!c && c.fit > 0 && agreeing(k, c.v) >= 2 && (k !== 'serial' || !pd || dateFit(c.v, got.brand, pd) > 0);
+    const isSolid = () => { const c = current(); return { model: solidK('model', c.m, c.pd), serial: solidK('serial', c.s, c.pd) }; };
+
+    // a label the reader couldn't make out at all: the model and serial sit on neighboring lines on almost every
+    // plate, so read the lines just above and below the label it did find and keep only a value that fits a format
+    const neighbors = (lab, pool) => {
+      if (!lab) return [];
+      const lh = lab.bb.y1 - lab.bb.y0, out = [];
+      for (const dir of [-1, 1]) {
+        const near = pool.filter(x => x !== lab && Math.abs(x.bb.x0 - lab.bb.x0) < lh * 3 && x.bb.y1 - x.bb.y0 < lh * 1.8 && x.bb.y1 - x.bb.y0 > lh * 0.5)
+          .map(x => ({ x, d: ((x.bb.y0 + x.bb.y1) / 2 - (lab.bb.y0 + lab.bb.y1) / 2) * dir })).filter(o => o.d > lh * 0.6 && o.d < lh * 3.2)
+          .sort((a, b) => a.d - b.d);
+        if (near[0]) out.push(near[0].x);
+      }
+      return out;
+    };
+    // the line reads for the numbers not yet settled, from one pass's labels; anchors already read are skipped
+    const readAnchors = [];
+    const sameSpot = (a, b) => { const h = a.bb.y1 - a.bb.y0; return Math.abs(a.bb.y0 - b.bb.y0) < h * 0.5 && Math.abs(a.bb.x0 - b.bb.x0) < h * 1.5; };
+    const linePlan = (pool, skip, again) => {
+      const labs = { model: pool.find(x => MODEL_LABEL.test(x.t)), serial: pool.find(x => SERIAL_LABEL.test(x.t)) }, jobs = [];
+      // typical word height in this read: a label box twice that tall swallowed the line above or below it
+      const hs = pool.filter(x => x.n.length >= 3).map(x => x.bb.y1 - x.bb.y0).sort((p, q) => p - q), typ = hs[hs.length >> 1] || 0;
+      const add = (k, a, labeled) => {
+        if (!again && readAnchors.some(o => o.k === k && sameSpot(o.a, a))) return;
+        const h = a.bb.y1 - a.bb.y0;
+        if (labeled && typ && h > typ * 1.45) {
+          // read both halves as lines next to the label; only a value that fits a known format will count
+          for (const [y0, y1] of [[a.bb.y0, a.bb.y0 + h / 2], [a.bb.y0 + h / 2, a.bb.y1]]) { const half = { ...a, bb: { ...a.bb, y0, y1 } }; readAnchors.push({ k, a: half }); jobs.push(lineJob(k, half, false)); }
+          return;
+        }
+        readAnchors.push({ k, a }); jobs.push(lineJob(k, a, labeled));
+      };
+      for (const k of ['model', 'serial']) {
+        if (skip[k]) continue;
+        if (labs[k]) add(k, labs[k], true);
+        else for (const nb of neighbors(labs[k === 'model' ? 'serial' : 'model'], pool)) add(k, nb, false);
+      }
+      return jobs;
+    };
+    // Second, closer read of the whole plate: crop to the plate (found from its labels), letters ~40 px tall.
+    let p2done = false;
+    const plateClose = async () => {
+      if (p2done) return; p2done = true;
+      const PLATE_LAB = /^(VOLTS|AMPACITY|MINIMUM|PHASE|PH|HZ|RLA|FLA|LRA|CIRCUIT|FUSE|BREAKER|REFRIGERANT|CHARGE|MFR|MFG|DATE)/;
+      let ws = words1.filter(w => MODEL_LABEL.test(w.t) || SERIAL_LABEL.test(w.t) || PLATE_LAB.test(w.t));
+      if (ws.length) {
+        // letter size from the typical label (median — one tall, merged word box must not shrink the whole read)
+        const med = a => a.slice().sort((p, q) => p - q)[a.length >> 1];
+        const h = Math.max(8, med(ws.map(w => w.bb.y1 - w.bb.y0))), cyM = med(ws.map(w => (w.bb.y0 + w.bb.y1) / 2));
+        ws = ws.filter(w => Math.abs((w.bb.y0 + w.bb.y1) / 2 - cyM) < h * 28);     // drop strays (e.g. on a warning sticker)
+        const x0 = Math.max(0, Math.min(...ws.map(w => w.bb.x0)) - h * 6), x1 = Math.min(W, Math.max(...ws.map(w => w.bb.x1)) + h * 14);
+        const y0 = Math.max(0, Math.min(...ws.map(w => w.bb.y0)) - h * 6), y1 = Math.min(H, Math.max(...ws.map(w => w.bb.y1)) + h * 4);
+        let sc = Math.min(3, Math.max(0.3, 40 / h));
+        if ((x1 - x0) * (y1 - y0) * sc * sc > 16e6) sc = Math.sqrt(16e6 / ((x1 - x0) * (y1 - y0)));
+        const roi = document.createElement('canvas'); roi.width = Math.round((x1 - x0) * sc); roi.height = Math.round((y1 - y0) * sc);
+        const g = roi.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(getGray(), x0, y0, x1 - x0, y1 - y0, 0, 0, roi.width, roi.height);
+        if (ds.busy) setStep(2);
+        const r2 = (await T(ds.busy ? '2 plate close-up' : '5 plate close-up (background)', bigRead(w, roi, { tessedit_do_invert: '0' }))).data; live(); perf.reads++;
+        // map word boxes back to the full photo
+        for (const b of r2.blocks || []) for (const pp of b.paragraphs || []) for (const l of pp.lines || []) for (const ww of [l, ...(l.words || [])]) {
+          const q = ww.bbox; ww.bbox = { x0: q.x0 / sc + x0, y0: q.y0 / sc + y0, x1: q.x1 / sc + x0, y1: q.y1 / sc + y0 };
+        }
+        const got2 = plateRead(r2, r2.text || '');
+        passLog('plate close-up', got2, { scale: +sc.toFixed(3), roi: { x0: Math.round(x0), y0: Math.round(y0), x1: Math.round(x1), y1: Math.round(y1) }, text: r2.text || '' });
+        addRead('model', got2.model, 1, 'plate close-up'); addRead('serial', got2.serial, 1, 'plate close-up');
+        got.brand = got.brand || got2.brand;
+        if (got2.plateDate) dateCands.push({ ...got2.plateDate, pri: got2.plateDate.loose ? 1 : 2, src: 'plate close-up' });
+        texts.push({ t: r2.text || '', w: 1, src: 'plate close-up' });
+        ds.ocrText = (r2.text || '') + '\n— first pass —\n' + ds.ocrText;
+        all2 = wordsOf(r2);
+        data = { blocks: [...(r2.blocks || []), ...(data.blocks || [])] };
+      }
+    };
+    perf.path = 'whole photo + lines';
+    // Lines and date from the whole-photo read's labels
+    let solid = { model: false, serial: false };
+    {
+      const jobs = linePlan(words1, solid), dw = dateWord();
+      if (dw) jobs.push(dateJob(dw, 64));
+      total3 = jobs.length + 6;
+      if (jobs.length) {
+        setStep(3, { i: 0, n: total3 });
+        try { await T('3 model + serial lines, date', runAll(jobs)); } catch (e) { if (e === STALE) throw e; }
+        live();
+      }
+      solid = isSolid();
+    }
+    // Second, closer read of the whole plate — only when a number still has no read that fits a known format
+    // (labels not found, or the lines didn't give one): crop to the plate (found from its labels), letters ~40 px tall.
+    const cur0 = current();
+    if (!(cur0.m && cur0.m.fit > 0) || !(cur0.s && cur0.s.fit > 0)) {
+      perf.path = 'plate close-up';
+      try {
+        await plateClose();
+        // the lines again, from the close-up's labels (only spots not read yet), and the date if it wasn't found
+        solid = isSolid();
+        const jobs = all2.length ? linePlan(all2, solid) : [];
+        const dw = dateWord();
+        if (dw && !dateSizes.size) jobs.push(dateJob(dw, 64));
+        total3 = done3 + jobs.length + 6;
+        if (jobs.length) { setStep(3, { i: done3, n: total3 }); await T('3 lines again, date', runAll(jobs)); }
+      } catch (e2) { if (e2 === STALE) throw e2; /* otherwise keep what was read so far */ }
+      live();
+    }
+    got.plateDate = pickDate(dateCands, null);
+    // Fourth read, for a number not yet settled: cut tight from the photo and read at up to four sizes. It stops as
+    // soon as two of its close reads agree on a value that fits a known format (and the printed date).
+    solid = isSolid();
+    if (!(solid.model && solid.serial)) {
+      const brand0 = got.brand, pd0 = got.plateDate;
+      const pre = { model: chooseValue('model', reads.model, brand0, pd0) };
+      pre.serial = chooseValue('serial', reads.serial, brand0, pd0, pre.model && pre.model.v);
+      const closeJob = (k, bb) => async wk => {
+        const tops = [];
+        for (const job of CLOSE_JOBS) {
+          live();
+          const [r] = await readSpot(wk, color, bb, { jobs: [job], live, clean: true });
+          perf.reads++; tick3();
+          extraW.push(...r.words);
+          const top = valuesIn(r.text, k, brand0, pd0)[0];
+          if (top) dropExtra(k, top, r, brand0, pd0);
+          ds.ocrText = `${k} close read (${r.th}px): ${r.text}\n` + ds.ocrText;
+          trace.passes.push({ name: k + ' close read', size: r.th, text: r.text, conf: r.conf, [k]: top ? top.v : '', raw: top ? top.raw : '', ...(top && top.dropped ? { dropped: top.dropped } : {}) });
+          if (top) { addRead(k, top.raw, confW(r.conf), k + ' close read'); tops.push(top); }
+          const c = chooseValue(k, reads[k], brand0, pd0, k === 'serial' && pre.model ? pre.model.v : null);
+          if (c && c.fit > 0 && tops.filter(t => t.v === c.v || t.raw === c.v).length >= 2 && (k !== 'serial' || !pd0 || dateFit(c.v, brand0, pd0) > 0)) break;
+        }
+      };
+      const jobs4 = [];
+      for (const k of ['model', 'serial']) {
+        // where to cut: the chosen value's own characters if it fits a known format; else the line read's spot; else
+        // wherever the unfitting value (or a line read's best guess at it) was seen
+        const vb = pre[k] && valueBox([all2, extraW, words1], pre[k].v);
+        const bb0 = (pre[k] && pre[k].fit > 0 && vb) || lineBox[k] || vb || (weakBox[k] && weakBox[k].bb), bb = goodBox(bb0, W, H) ? tightenBox(color, bb0) : bb0;
+        trace['box4' + k] = { bb: roundBox(bb), from: bb0 === vb ? 'value' : bb0 === lineBox[k] ? 'line' : 'line guess', v: pre[k] && pre[k].v };
+        if (!solid[k] && goodBox(bb, W, H)) jobs4.push(closeJob(k, bb));
+      }
+      perf.path += jobs4.length ? ' + close reads' : '';
+      try { if (jobs4.length) await T('4 close reads', runAll(jobs4)); } catch (e3) { if (e3 === STALE) throw e3; }
+      live();
+    }
+    // Still split between look-alike characters (K4CCF vs KACCF read about equally often), or a number with no
+    // read that fits? Then the whole-plate close-up gets a say before anything is shown.
+    const contested = k => {
+      const c = current()[k === 'model' ? 'm' : 's'];
+      if (!c) return true;
+      // reads that say the same number, and near-misses of it (a character or two different, added or dropped)
+      // (counted, not weighted: the reader's own confidence is often 0 even for a clean read)
+      let same = 0, other = 0;
+      for (const r of reads[k]) { if (r.fixedTo === c.v) continue; if (r.v === c.v) same++; else if (Math.abs(r.v.length - c.v.length) <= 1 && editDist(r.v, c.v) <= 2) other++; }
+      (trace.contest ||= {})[k] = [c.v, same, other];
+      return !c.fit || other >= same * 0.5;
+    };
+    if (!p2done && (contested('model') || contested('serial'))) {
+      perf.path += ' + plate close-up (split vote)';
+      try {
+        await plateClose(); live();
+        // the lines again from the close-up's own labels (a slightly different cut reads differently), for split numbers
+        const sk = { model: !contested('model'), serial: !contested('serial') };
+        const jobs = all2.length ? linePlan(all2, sk, true) : [];
+        if (jobs.length) await T('3 lines again, date', runAll(jobs));
+      }
+      catch (e4) { if (e4 === STALE) throw e4; }
+      live();
+    }
+    // Every real model and serial number contains digits (chooseValue drops the rest: "FACTS", "SERIES"…).
+    const pick = { model: chooseValue('model', reads.model, got.brand, pickDate(dateCands, null)) };
+    pick.serial = chooseValue('serial', reads.serial, got.brand, pickDate(dateCands, null), pick.model && pick.model.v);
+    got.model = pick.model ? pick.model.v : ''; got.serial = pick.serial ? pick.serial.v : '';
+    const serDec = got.serial && HVACDecoder.decode(LIB, { serial: got.serial, brand: got.brand || '' }).serials[0];
+    got.plateDate = pickDate(dateCands, serDec);
+    trace.dates = dateCands;
+    let fixNote = '';
+    const raw = {};
+    for (const k of ['model', 'serial']) {
+      const pk = pick[k]; raw[k] = pk && pk.fixedFrom || got[k];
+      ds.readAlts[k] = pk ? pk.alts : [];
+      if (pk && pk.fixedFrom && pk.fixedFrom !== pk.v) fixNote += `Corrected the ${k} from ${pk.fixedFrom} to ${pk.v} to fit ${k === 'model' ? 'a known model format' : 'a known serial format'}. `;
+    }
+    trace.reads = reads; trace.fixNote = fixNote; trace.picked = { model: got.model, serial: got.serial, brand: got.brand || '', plateDate: got.plateDate || null };
+    // Close-ups come from the value's own characters (closest read first), never from a guess.
+    const passes = [all2, extraW, words1], lines = linesOf(data);
+    const boxes = {}, crops = {};
+    for (const [k, re] of [['model', MODEL_RE], ['serial', SERIAL_RE]]) {
+      if (!got[k]) continue;
+      const cands = [valueBox(passes, got[k]), raw[k] && raw[k] !== got[k] ? valueBox(passes, raw[k]) : null, lineBox[k], boxFor(lines, got[k], re)];
+      boxes[k] = cands.find(bb => goodBox(bb, W, H)) || null;
+      if (boxes[k]) crops[k] = cropURL(color, boxes[k]);
+    }
+    let { refrig, scTarget } = chargeInfo(texts);
+    let note = fixNote;
+    // how much ordinary plate wording the whole-photo read made out (the same read every time, so rotations compare fairly)
+    const q1 = readQuality(text1);
+    // A rotated read only replaces a number when it fits the brand's formats (and the printed date) better.
+    if (prev) {
+      const brand = got.brand || prev.brand || ds.brand, pd = got.plateDate || prev.plateDate;
+      const worseRead = q1 < prev.q * 0.8;
+      const kept = [], changed = [];
+      for (const k of ['model', 'serial']) {
+        if (!prev[k]) continue;
+        const oldBox = rotBox(prev.boxes[k], prev.rot, ds.rot, W0, H0);
+        if (!got[k] || got[k] === prev[k]) { if (!got[k]) { got[k] = prev[k]; boxes[k] = oldBox; crops[k] = prev.crops[k]; } continue; }
+        const sNew = valueScore(k, got[k], brand, pd), sOld = valueScore(k, prev[k], brand, pd);
+        // replace only when the new number fits better and this way up didn't read the plate worse overall
+        // (or the old number fit nothing at all)
+        if ((sNew > sOld && (!worseRead || sOld <= 0)) || (sOld <= 0 && sNew === sOld && !worseRead)) { changed.push(k); continue; }
+        ds.alt[k] = { v: got[k], box: boxes[k], crop: crops[k] };
+        got[k] = prev[k]; boxes[k] = oldBox; crops[k] = prev.crops[k]; kept.push(k);
+      }
+      got.brand = got.brand || prev.brand; got.plateDate = got.plateDate || prev.plateDate;
+      refrig = refrig || prev.refrig; scTarget = scTarget || prev.scTarget;
+      note = (changed.length ? `The rotated read changed the ${changed.join(' and ')}. ` : '') +
+        (kept.length ? `Kept the earlier read of the ${kept.join(' and ')} — it fits ${got.brand ? 'this brand’s' : 'a known'} format${got.plateDate ? ' and the printed date' : ''} at least as well, from a clearer read. ` : '') +
+        (!changed.length && !kept.length && (prev.model || prev.serial) ? 'The rotated read found nothing better. ' : '') + (changed.length || !(prev.model || prev.serial) ? fixNote : '');
+    }
+    // the viewer shows the picked file itself when it wasn't turned (same picture and shape — the outlines are placed in
+    // percent of the photo, so a shrunk read still lines up); only a rotated read is re-encoded
+    const photo = !prev && !ds.rot && ds.img && /^image\/(jpeg|png|webp|gif|bmp)$/.test(file.type || '') ? ds.img : await T('photo for viewer', photoURL(color)); live();
+    ds.boxes = boxes; ds.crops = crops; ds.plateDate = got.plateDate ? { mo: got.plateDate.mo, y: got.plateDate.y } : null; ds.refrig = refrig; ds.scTarget = scTarget;
+    ds.readQ = prev ? Math.max(prev.q, q1) : q1;
+    ds.photo = photo; ds.photoW = W; ds.photoH = H; ds.photoRot = ds.rot; ds.img = photo;
+    // kept for focused re-reads (Point to it / Re-check) and for read-error reports
+    ds.canvas = color; ds.words = [...all2, ...extraW, ...words1];
+    trace.final = { model: got.model || '', serial: got.serial || '', brand: got.brand || '', plateDate: ds.plateDate, refrig, scTarget, note: note.trim() };
+    trace.boxes = boxes;
+    if (prev && ds.trace) trace.earlier = ds.trace.earlier || { passes: ds.trace.passes, final: ds.trace.final, rotation: ds.trace.rotation };
+    ds.trace = trace;   // the same object: the background step below adds to it
+    if (got.model) ds.model = got.model;
+    if (got.serial) ds.serial = got.serial;
+    ds.scanned = { model: ds.model, serial: ds.serial };
+    if (got.brand) { ds.brand = got.brand; ds.brandSrc = 'plate'; }
+    // ---- Background refinement: charging info (subcooling target, refrigerant) and, when the date area's first read
+    // found nothing or disagrees with the serial's own date, a second, larger date read. Only the date and the
+    // charging info can change from here on — never the model or serial.
+    // Where a line is: an anchor word, and the words on the same line within `left`/`right` letter heights of it.
+    const lineAt = (kinds) => {
+      const pool = [...all2, ...words1, ...extraW].filter(x => x.bb && x.bb.y1 - x.bb.y0 > 4);
+      const sameLine = (x, o) => { const h = x.bb.y1 - x.bb.y0; return Math.abs((o.bb.y0 + o.bb.y1) / 2 - (x.bb.y0 + x.bb.y1) / 2) < h * 0.6 && (o.bb.y1 - o.bb.y0) < h * 2.2; };
+      for (const { re, left, right, needNum } of kinds) for (const x of pool) {
+        if (!re.test(x.t)) continue;
+        const h = x.bb.y1 - x.bb.y0;
+        const near = pool.filter(o => sameLine(x, o) && o.bb.x0 > x.bb.x0 - h * left && o.bb.x1 < x.bb.x1 + h * right);
+        if (needNum && !/\d/.test(x.t) && !near.some(o => o !== x && o.bb.x1 <= x.bb.x0 + h && /\d/.test(o.n))) continue;   // "SC" needs a number before it
+        // top and bottom from the typical word (one box that swallowed the next line must not make it two lines tall)
+        const med = arr => arr.sort((p, q) => p - q)[arr.length >> 1], ok = near.filter(o => (o.bb.y1 - o.bb.y0) < h * 1.5);
+        const bb = { x0: Math.min(...near.map(o => o.bb.x0)) - h * 0.8, x1: Math.max(...near.map(o => o.bb.x1)) + h * 0.8, y0: med(ok.map(o => o.bb.y0)), y1: med(ok.map(o => o.bb.y1)) };
+        return { x0: Math.max(0, bb.x0), x1: Math.min(W, bb.x1), y0: bb.y0, y1: bb.y1 };
+      }
+      return null;
+    };
+    const SC_AT = [{ re: /^\d{0,3}°?F?SC$/, left: 6, right: 8, needNum: true }, { re: /^T[XK]V\)?$/, left: 10, right: 3 }, { re: /^CHART|^LITERAT|TERATURE$/, left: 18, right: 1 }];
+    const REF_AT = [{ re: /^(HFC|HCFC|HFO|REFRIG)|^R-?4[1IL][0O]|^4[1IL][0O]A$/, left: 3, right: 14 }];
+    // A focused single-line read of one spot. Word boxes from the big reads often take in half of the next line, so
+    // after the box itself, bands about half its height are read from its middle outwards, until one gives a clear answer.
+    const lineRead = (name, bb, enough) => async wk => {
+      (trace.lineBoxes ||= {})[name] = roundBox(bb);
+      const h = bb.y1 - bb.y0;
+      for (const [off, hh, th] of [[0, 1, 64], [0, 0.55, 40], [0.15, 0.55, 40], [-0.15, 0.55, 40], [0.3, 0.55, 40], [0.45, 0.55, 40], [-0.3, 0.55, 40]]) {
+        const b2 = { x0: bb.x0, x1: bb.x1, y0: Math.max(0, bb.y0 + off * h), y1: Math.min(H, bb.y0 + (off + hh) * h) };
+        const { c } = cropForRead(color, b2, th, 0, false); live();
+        const r = (await rec(wk, c, { tessedit_pageseg_mode: '7' }, { text: true })).data; live(); perf.reads++;
+        const t = (r.text || '').toUpperCase().trim();
+        texts.push({ t, w: 1.5, src: name });
+        ds.ocrText = `${name} (${off}/${hh}): ${t}\n` + ds.ocrText;
+        trace.passes.push({ name, band: [off, hh], size: th, text: t });
+        if (enough(t)) break;
+      }
+    };
+    const strongSC = () => scCands(texts.map(x => x.t).join('\n'), 1, '').some(c => c.sc >= 8);
+    const strongRef = () => refCands(texts.map(x => x.t).join('\n'), 1, '').some(c => c.sc >= 3);
+    const dw = dateWord(), fromArea = dateCands.some(c => c.src === 'date area');
+    const needDate = dw && !dateSizes.has(96) && (!fromArea || !dateAgrees(got.plateDate, serDec));
+    const noDate = !dateCands.length && !dw;     // no date and no date label seen yet: the close-up may find one
+    const background = async () => {
+      let scB = strongSC() ? null : lineAt(SC_AT), refB = strongRef() ? null : lineAt(REF_AT);
+      // the whole-plate close-up wasn't needed for the numbers, but its words help find (and read) these lines
+      if (((!strongSC() && !scB) || (!strongRef() && !refB) || (needDate && !fromArea) || noDate) && !p2done) {
+        await plateClose(); live();
+        ds.words = [...all2, ...extraW, ...words1];
+        if (!strongSC()) scB = lineAt(SC_AT);
+        if (!strongRef()) refB = lineAt(REF_AT);
+      }
+      const jobs = [];
+      if (scB && !strongSC()) jobs.push(lineRead('subcooling line', scB, t => scCands(t, 1, '').some(c => c.sc >= 8)));
+      if (refB && !strongRef()) jobs.push(lineRead('refrigerant line', refB, t => refCands(t, 1, '').some(c => c.sc >= 3)));
+      const dw2 = dateWord();
+      if (needDate || (noDate && dw2)) {
+        // the close-up may have found the "DATE" word itself (or found it somewhere else): read there first
+        const d = dw2 && (!dw || !sameSpot(dw2, dw)) ? dw2 : dw;
+        jobs.push(async wk => {
+          if (d !== dw) { const n0 = dateCands.length; await dateJob(d, 64)(wk); if (dateCands.length > n0) return; }
+          // the label's own line (and, for "MFR" over "DATE", the line below), read as single lines
+          const dh = d.bb.y1 - d.bb.y0;
+          for (const dy of /^DATE/.test(d.t) ? [0] : [0, 1.15]) {
+            const bb = { x0: Math.max(0, d.bb.x0 - dh * 0.3), x1: Math.min(W, d.bb.x1 + dh * 6), y0: d.bb.y0 + dh * dy, y1: Math.min(H, d.bb.y1 + dh * dy) };
+            let hit = null;
+            await lineRead('date line', bb, t => !!(hit = parseDate(t, 'date line')))(wk);
+            if (hit) break;
+          }
+        });
+      }
+      if (jobs.length) await runAll(jobs);
+    };
+    const refineNeeded = needDate || noDate || !strongSC() || !strongRef();
+    ds.busy = false; ds.refining = refineNeeded; progressFn = null;
+    ds.status = got.model || got.serial ? note + 'Check the numbers below against the close-ups — the reader can confuse O/0, I/1, S/5, A/4 and B/8.'
+      : 'Couldn\'t find MODEL or SERIAL labels. Try a closer, straighter photo, tap Rotate, use “Point to it” on the photo, or type the numbers in.';
+    perf.toResult = Math.round(performance.now() - t0);
+    draw();
+    // bring the filled-in numbers and their close-ups into view
+    const mf = document.getElementById('dec-model');
+    if (mf && (got.model || got.serial)) { const r = mf.closest('div').getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.5) scrollBy({ top: r.top - 12, behavior: 'smooth' }); }
+    const finishCharge = () => {
+      const ci = chargeInfo(texts);
+      trace.charge = { sc: ci.scCands, refrig: ci.refCands };
+      const pd = pickDate(dateCands, serDec);
+      ds.plateDate = pd ? { mo: pd.mo, y: pd.y } : (prev && prev.plateDate) || null;
+      ds.refrig = ci.refrig || (prev && prev.refrig) || null;
+      ds.scTarget = ci.scTarget || (prev && prev.scTarget) || null;
+      trace.final = { ...trace.final, plateDate: ds.plateDate, refrig: ds.refrig, scTarget: ds.scTarget };
+      trace.dates = dateCands;
+    };
+    if (refineNeeded && (got.model || got.serial || dw)) {
+      try { await T('5 details (background)', background()); live(); }
+      catch (e) { if (e === STALE || my !== scanId) return; }
+      if (my !== scanId) return;
+      finishCharge();
+      ds.refining = false; perf.total = Math.round(performance.now() - t0);
+      draw();
+    } else { finishCharge(); ds.refining = false; perf.total = perf.toResult; if (refineNeeded) draw(); }
+  } catch (e) {
+    if (e === STALE || my !== scanId) return;     // cancelled or replaced: leave the form alone
+    ds.busy = false; ds.refining = false; progressFn = null;
+    if (e && e.message === 'photo') ds.status = e.heic ? `Couldn’t open that photo (${e.detail}). HEIC/HEIF photos may not open here — take a new photo, or set the camera to save JPEG.`
+      : 'This photo file looks damaged or isn’t a picture this phone can open — try another photo.';
+    else { ds.status = 'The text reader couldn’t load, so you’ll need to type the numbers in. Details: ' + String(e && (e.message || e) || 'unknown').slice(0, 160); stopWorker(); }
+    draw();
+  }
+}
+
+// ---------- colour-coded segments ----------
+// Clearly different hues by default — no two kinds share a colour family (user can still change them).
+const DEF_COLORS = { year: '#e4002b', date: '#ff8a00', plant: '#8d6e63', brand: '#a0522d', type: '#1f6fff', series: '#d63384',
+  capacity: '#1e9e48', efficiency: '#00a3a3', electrical: '#e0b000', refrigerant: '#7cb800', fuel: '#ff6f61', airflow: '#8e44ad',
+  feature: '#5d6d7e', revision: '#9aa0a6', other: '#c0c4c8' };
+function loadColors() { let c = {}; try { c = JSON.parse(localStorage.getItem('hvac-colors') || '{}'); } catch (e) {} return { ...DEF_COLORS, ...c }; }
+function applyColors() { const c = loadColors(), r = document.documentElement.style; for (const k in c) r.setProperty('--c-' + k, c[k]); }
+applyColors();
+// Each run of characters carries its position (data-a … data-b, 0-based, end exclusive) so a table row can
+// point at it. Neighbouring runs of the same kind get a gap and a different shade so they read as separate parts.
+function segHTML(str, spans) {
+  const cat = new Array(str.length).fill(null), grp = new Array(str.length).fill(null);
+  for (const sp of [...(spans || [])].sort((a, b) => (b.end - b.start) - (a.end - a.start)))
+    for (let i = sp.start; i < sp.end; i++) { cat[i] = sp.cat; grp[i] = sp.group; }
+  let h = '', i = 0, prevCat = null, alt = false;
+  while (i < str.length) {
+    let j = i; while (j < str.length && cat[j] === cat[i] && grp[j] === grp[i]) j++;
+    const t = esc(str.slice(i, j));
+    if (cat[i]) { alt = cat[i] === prevCat ? !alt : false; h += `<span class="seg seg-${cat[i]}${alt ? ' seg-alt' : ''}" data-a="${i}" data-b="${j}">${t}</span>`; }
+    else h += `<span class="seg-none">${t}</span>`;
+    prevCat = cat[i]; i = j;
+  }
+  return `<div class="segs" aria-hidden="true">${h}</div>`;
+}
+const posText = sp => sp ? (sp.end - sp.start > 1 ? `chars ${sp.start + 1}–${sp.end}` : `char ${sp.start + 1}`) : '';
+// sp = the characters this row was decoded from; tapping the row outlines them in the number above
+const row = (label, value, cat, sp) => `<tr class="${cat ? 'r-' + cat : ''}"${sp ? ` data-a="${sp.start}" data-b="${sp.end}" tabindex="0"` : ''}><th><span class="dot"></span>${esc(label)}${sp ? `<span class="pos">${posText(sp)}</span>` : ''}</th><td>${esc(value)}</td></tr>`;
+const spanOf = (spans, g) => (spans || []).find(x => x.group === g) || null;
+function markSeg(el) {
+  const card = el.closest('.dec-card'); if (!card) return;
+  const was = el.classList.contains('on');
+  card.querySelectorAll('.on').forEach(x => x.classList.remove('on'));
+  if (was) return;
+  const a = +el.dataset.a, b = +el.dataset.b;
+  card.querySelectorAll('[data-a]').forEach(x => { if (+x.dataset.a < b && +x.dataset.b > a) x.classList.add('on'); });
+}
+function colorsPanel() {
+  const c = loadColors(), names = Object.fromEntries(HVACDecoder.CATS);
+  const p = document.createElement('div'); p.className = 'off-panel'; p.id = 'off-panel'; p.setAttribute('role', 'dialog');
+  p.innerHTML = `<div class="off-card"><h3>Highlight colors</h3><p class="meta">Each kind of information keeps the same color for every brand and model.</p>
+   <div class="col-grid">${Object.keys(DEF_COLORS).map(k => `<label class="col-row"><input type="color" data-col="${k}" value="${esc(c[k])}"><span class="seg seg-${k}">${esc(names[k] || k)}</span></label>`).join('')}</div>
+   <button class="chip" id="col-reset">Reset to defaults</button> <button class="go" data-off-close="1">Done</button></div>`;
+  document.body.appendChild(p);
+  p.addEventListener('click', e => { if (e.target === p) p.remove(); });   // tap the dimmed backdrop to close
+  p.addEventListener('input', e => { const k = e.target.dataset.col; if (!k) return; const cur = loadColors(); cur[k] = e.target.value; try { localStorage.setItem('hvac-colors', JSON.stringify(cur)); } catch (x) {} applyColors(); });
+  p.querySelector('#col-reset').onclick = () => { try { localStorage.removeItem('hvac-colors'); } catch (x) {} applyColors(); p.querySelectorAll('[data-col]').forEach(i => { i.value = DEF_COLORS[i.dataset.col]; }); };
+}
+
+// ---------- "Report read error": re-check, point to it, or send a report ----------
+const rp = { what: null, mode: null, recheck: null, sendState: '', json: '', queueN: 0, confirmDel: false, withPhoto: false };
+const repCfg = () => { const c = window.HVAC_REPORT || {}; return { url: String(c.url || '').trim(), key: String(c.key || '') }; };
+const getRepEmail = () => { try { return localStorage.getItem('hvac-report-email') || ''; } catch (e) { return ''; } };
+const kindsOf = w => w === 'both' ? ['model', 'serial'] : w ? [w] : [];
+function openReport() {
+  Object.assign(rp, { what: null, mode: null, recheck: null, sendState: '', json: '', confirmDel: false });
+  document.getElementById('off-panel')?.remove();
+  const p = document.createElement('div'); p.className = 'off-panel'; p.id = 'off-panel'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Report a read error');
+  p.innerHTML = '<div class="off-card rep-card"></div>';
+  document.body.appendChild(p);
+  p.addEventListener('click', e => { if (e.target === p) p.remove(); });
+  repDraw(); refreshQueueCount();
+}
+function repDraw() {
+  const card = document.querySelector('#off-panel .rep-card'); if (!card) return;
+  const ks = kindsOf(rp.what), cfg = repCfg(), native = !!(window.HVACNative && HVACNative.shareReport) || !!(navigator.share && navigator.canShare);
+  const pick = ['model', 'serial', 'both'].map(k => `<button class="chip" data-rep-what="${k}" aria-pressed="${rp.what === k}">${k === 'both' ? 'Both' : k === 'model' ? 'Model' : 'Serial'}</button>`).join('');
+  let body = '';
+  if (rp.what) {
+    const opt = (m, t, d, dis) => `<button class="rep-opt" data-rep-mode="${m}" aria-pressed="${rp.mode === m}"${dis ? ' disabled' : ''}><b>${t}</b><span>${d}</span></button>`;
+    body += `<div class="rep-opts">
+      ${opt('recheck', 'Re-check it', ds.canvas ? 'Read it again more carefully and pick the right one' : 'Needs a scanned photo', !ds.canvas)}
+      ${opt('point', 'Point to it on the photo', ds.canvas ? 'Zoom in and drag a box over the number' : 'Needs a scanned photo', !ds.canvas)}
+      ${opt('send', 'Send a report', 'Sends the photo and what the app read, so the reader can be fixed')}</div>`;
+  }
+  if (rp.what && rp.mode === 'recheck') body += recheckHTML(ks);
+  if (rp.what && rp.mode === 'send') {
+    const corr = ks.map(k => `<label class="off-lab">Correct ${k}<input class="rep-in" data-rep-fix="${k}" value="${esc(ds[k] || '')}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type the ${k} as printed"></label>`).join('');
+    body += `<div class="rep-send"><p class="meta">First type the ${ks.join(' and ')} the way ${ks.length > 1 ? 'they are' : 'it is'} printed on the plate, so the report shows what the app should have read.</p>${corr}`;
+    if (cfg.url) body += `<p class="rep-note">Sends the photo and readings to the app developer's Google Drive.</p>
+      <button class="go" id="rep-submit"${rp.sendState === 'sending' ? ' disabled' : ''}>${rp.sendState === 'sending' ? 'Sending…' : 'Submit report'}</button>`;
+    else body += '<p class="meta">In-app reports aren’t set up yet.</p>';
+    if (rp.sendState && rp.sendState !== 'sending') body += `<p class="rep-msg" role="status">${esc(rp.sendState)}</p>`;
+    body += `<div class="rep-other"><h4>${native ? (cfg.url ? 'Or send by email or another app' : 'Send by email or another app') : (cfg.url ? 'Or copy the report' : 'Copy the report')}</h4>
+      ${native ? `<label class="off-lab">Send reports to<input type="email" id="rep-email" value="${esc(getRepEmail())}" placeholder="Email address (optional)" autocomplete="email" inputmode="email"></label>
+      <p class="rep-note">The photo and readings are shared only with the app you pick.</p>` : '<p class="meta">Copy it, then paste it into an email or message. Nothing is sent from here.</p>'}
+      ${native ? '<button class="chip rep-wide" id="rep-share">Send by email / other app</button>'
+        : `<button class="chip rep-wide" id="rep-copyshow">Show report to copy</button>
+           ${rp.json ? `<label class="rep-chk"><input type="checkbox" id="rep-withphoto"${rp.withPhoto ? ' checked' : ''}> Include the photo (makes it much longer)</label>
+           <textarea class="rep-json" id="rep-json" readonly aria-label="Report text">${esc(rp.json)}</textarea><button class="chip rep-wide" id="rep-copy">Copy</button>` : ''}`}
+      </div></div>`;
+  }
+  if (rp.queueN) body += `<div class="rep-queue"><span>${rp.queueN} report${rp.queueN === 1 ? '' : 's'} waiting to send</span>${rp.confirmDel
+    ? `<button class="chip" id="rep-qdel-yes">Delete ${rp.queueN === 1 ? 'it' : 'them'}</button><button class="chip" id="rep-qdel-no">Keep</button>`
+    : `${cfg.url ? '<button class="chip" id="rep-qsend">Send now</button>' : ''}<button class="chip" id="rep-qdel">Delete</button>`}</div>`;
+  card.innerHTML = `<h3>Report a read error</h3><p class="rep-q">What was wrong?</p><div class="chips rep-pick" role="group" aria-label="What was wrong">${pick}</div>${body}
+    <button class="go rep-done" data-off-close="1">Done</button>`;
+}
+function recheckHTML(ks) {
+  const r = rp.recheck;
+  if (!r) return '';
+  return ks.map(k => {
+    const x = r[k];
+    if (!x) return '';
+    if (x.busy) return `<div class="rep-rc"><p class="meta" role="status">Re-checking the ${k}…</p></div>`;
+    if (x.err) return `<div class="rep-rc"><p><b>${k === 'model' ? 'Model' : 'Serial'}:</b> ${esc(x.err)}</p><button class="chip" data-rep-point="${k}">Point to it on the photo</button></div>`;
+    const opts = [x.v, ...x.alts].filter((v, i, a) => v && a.indexOf(v) === i).slice(0, 5);
+    return `<div class="rep-rc"><p><b>${k === 'model' ? 'Model' : 'Serial'}</b> — pick the one that matches the plate:</p>
+      ${x.crop ? `<img class="rep-crop" src="${esc(x.crop.url)}" alt="Close-up of the ${k} on the photo">` : ''}
+      <div class="rep-alts">${opts.map(v => `<button class="rep-alt" data-rep-use="${k}" data-v="${esc(v)}" aria-pressed="${v === ds[k]}">${esc(v)}${v === ds[k] ? ' <span>(current)</span>' : ''}</button>`).join('')}</div>
+      <p class="meta">None right? <button class="linkbtn" data-rep-point="${k}">Point to it on the photo</button> or type it in the field.</p></div>`;
+  }).join('');
+}
+async function runRecheck(ks) {
+  rp.recheck = {};
+  for (const k of ks) rp.recheck[k] = { busy: true };
+  repDraw();
+  for (const k of ks) {
+    const bb = ds.boxes && ds.boxes[k];
+    if (!bb || !ds.canvas) { rp.recheck[k] = { err: 'the app didn’t find where this number is on the photo.' }; repDraw(); continue; }
+    if (ds.busy) { rp.recheck[k] = { err: 'a scan is still running — try again when it’s done.' }; repDraw(); continue; }
+    try {
+      const w = await getWorker(), h = bb.y1 - bb.y0;
+      const wide = { x0: Math.max(0, bb.x0 - h * 1.5), x1: Math.min(ds.canvas.width, bb.x1 + h * 1.5), y0: bb.y0, y1: bb.y1 };
+      const rs = [...await readSpot(w, ds.canvas, bb, { jobs: RECHECK_JOBS }), ...await readSpot(w, ds.canvas, wide, { jobs: RECHECK_JOBS.slice(1, 5) })];
+      const res = pickFromSpot(k, rs, bb);
+      // also offer what the original scan weighed up
+      const alts = [...res.alts, ...((ds.readAlts && ds.readAlts[k]) || [])].filter(v => v !== res.v);
+      rp.recheck[k] = res.v ? { ...res, alts, crop: res.crop || ds.crops[k] } : { err: 'couldn’t read a number at that spot.' };
+      (ds.userFixes ||= []).push({ field: k, how: 'recheck-read', read: res.v, alts, reads: res.texts, time: new Date().toISOString() });
+    } catch (e) { rp.recheck[k] = { err: 'the reader couldn’t run: ' + String(e && e.message || e).slice(0, 80) }; }
+    repDraw();
+  }
+}
+// ----- building the report -----
+function jpegOf(canvas, max, q) {
+  const s = Math.min(1, max / Math.max(canvas.width, canvas.height));
+  const c = document.createElement('canvas'); c.width = Math.round(canvas.width * s); c.height = Math.round(canvas.height * s);
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(canvas, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', q).replace(/^data:[^,]*,/, '');
+}
+const repId = () => { const a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-'; let r = ''; const n = new Uint8Array(12); (self.crypto || {}).getRandomValues ? crypto.getRandomValues(n) : n.forEach((_, i) => { n[i] = Math.random() * 256; }); n.forEach(x => { r += a[x & 63]; }); return Date.now().toString(36) + '-' + r; };
+function buildReport(withPhoto) {
+  const t = ds.trace || {}, fin = t.final || {}, MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const id = repId(), wrong = kindsOf(rp.what);
+  const brand = LIB && LIB.brands.find(b => b.id === ds.brand);
+  const read = { model: (ds.scanned && ds.scanned.model) || fin.model || '', serial: (ds.scanned && ds.scanned.serial) || fin.serial || '', brand: fin.brand || '', plateDate: fin.plateDate || null };
+  const closeups = {};
+  for (const k of ['model', 'serial']) if (ds.crops && ds.crops[k]) closeups[k] = { box: roundBox(ds.boxes[k]), jpegBase64: ds.crops[k].url.replace(/^data:[^,]*,/, '') };
+  const rep = {
+    id, type: 'plate-read-error', appVersion: window.HVAC_VERSION || 'dev', time: new Date().toISOString(),
+    device: { userAgent: navigator.userAgent, screen: `${screen.width}x${screen.height}@${devicePixelRatio || 1}` },
+    wrong, read, corrected: { model: ds.model || '', serial: ds.serial || '' }, brand: ds.brand || '', brandName: brand ? brand.name : '',
+    brandSource: ds.brandSrc || '', plateDateShown: ds.plateDate ? `${MONTHS[ds.plateDate.mo - 1]} ${ds.plateDate.y}` : '',
+    fixNote: t.fixNote || '', status: ds.status || '',
+    image: t.image ? { ...t.image, rotation: ds.photoRot || 0 } : null, boxes: Object.fromEntries(Object.entries(ds.boxes || {}).map(([k, b]) => [k, roundBox(b)])),
+    passes: t.passes || [], reads: t.reads || null, dateCandidates: t.dates || [], earlier: t.earlier || null,
+    userFixes: ds.userFixes || [], ocrText: ds.ocrText || '', closeups,
+    // charging info as read (subcooling target / refrigerant candidates) and how long each step took
+    charging: { refrigerant: ds.refrig || null, scTarget: ds.scTarget || null, candidates: t.charge || null }, timing: t.perf || null
+  };
+  const jpeg = ds.canvas ? jpegOf(ds.canvas, 2000, 0.85) : '';
+  const jsonText = JSON.stringify(rep, null, 1);
+  const subject = `Plate read error (${wrong.join(' + ') || 'unspecified'}) — ${rep.brandName || 'unknown brand'} ${rep.corrected.model || read.model}`.trim();
+  const bodyText = [`HVAC app read-error report ${id}`, `App ${rep.appVersion} · ${rep.time}`, `Wrong: ${wrong.join(', ')}`,
+    `App read  — model: ${read.model || '(none)'}  serial: ${read.serial || '(none)'}`, `Should be — model: ${rep.corrected.model || '(blank)'}  serial: ${rep.corrected.serial || '(blank)'}`,
+    `Brand: ${rep.brandName || '(none)'}  Plate date: ${rep.plateDateShown || '(none)'}`, ...(rep.fixNote ? [`Note: ${rep.fixNote}`] : []), '', jpeg ? 'Details are in the attached JSON; the plate photo is attached as a JPEG.' : 'Details are in the attached JSON.'].join('\n');
+  return { id, rep, jsonText, jpeg, subject, bodyText, withPhoto: withPhoto ? JSON.stringify({ ...rep, photoJpegBase64: jpeg }, null, 1) : null };
+}
+// ----- delivery: in-app submit (native or fetch), with an offline queue in IndexedDB -----
+const pendingNative = {};
+const prevOnNative = window.onNativeReport;
+window.onNativeReport = (id, ok, message) => {
+  const f = pendingNative[id]; if (f) { delete pendingNative[id]; f({ ok: !!ok, msg: message || '' }); }
+  else if (typeof prevOnNative === 'function') prevOnNative(id, ok, message);
+};
+function deliver(r) {
+  const { url, key } = repCfg();
+  if (!url) return Promise.resolve({ ok: false, msg: 'not set up' });
+  if (window.HVACNative && HVACNative.postReport) {
+    return new Promise(res => {
+      pendingNative[r.id] = res;
+      // If the phone never answers (app paused, network stack hung), treat it as not sent so it stays queued.
+      setTimeout(() => { if (pendingNative[r.id] === res) { delete pendingNative[r.id]; res({ ok: false, msg: 'No answer — will retry' }); } }, 150000);
+      try { HVACNative.postReport(url, key, r.id, r.json, r.jpeg || ''); } catch (e) { delete pendingNative[r.id]; res({ ok: false, msg: String(e && e.message || e) }); }
+    });
+  }
+  if (navigator.onLine === false) return Promise.resolve({ ok: false, msg: 'offline' });
+  return fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key, id: r.id, json: r.json, jpeg: r.jpeg || '' }) })
+    .then(res => (res.type === 'opaque' || res.ok) ? { ok: true } : { ok: false, msg: 'HTTP ' + res.status }, e => ({ ok: false, msg: String(e && e.message || e) }));
+}
+let dbP = null;
+function repDB() {
+  return dbP ||= new Promise((res, rej) => {
+    if (!self.indexedDB) return rej(new Error('no storage'));
+    const q = indexedDB.open('hvac-reports', 1);
+    q.onupgradeneeded = () => { if (!q.result.objectStoreNames.contains('queue')) q.result.createObjectStore('queue', { keyPath: 'id' }); };
+    q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+  }).catch(e => { dbP = null; throw e; });
+}
+const tx = (mode, fn) => repDB().then(db => new Promise((res, rej) => { const t = db.transaction('queue', mode), st = t.objectStore('queue'); const out = fn(st); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); }));
+const qAll = () => tx('readonly', st => st.getAll());
+async function enqueue(r) {
+  await tx('readwrite', st => st.put({ id: r.id, t: Date.now(), json: r.json, jpeg: r.jpeg || '' }));
+  const all = (await qAll()).sort((a, b) => a.t - b.t);
+  if (all.length > 20) await tx('readwrite', st => { for (const x of all.slice(0, all.length - 20)) st.delete(x.id); });
+}
+async function refreshQueueCount() {
+  try { rp.queueN = (await qAll()).length; } catch (e) { rp.queueN = 0; }
+  if (document.querySelector('#off-panel .rep-card')) repDraw();
+}
+let draining = false;
+async function drainQueue() {
+  if (draining || !repCfg().url) return;
+  draining = true;
+  try {
+    for (;;) {
+      const all = (await qAll()).sort((a, b) => a.t - b.t); if (!all.length) break;
+      const r = all[0], res = await deliver(r);
+      if (!res.ok) break;
+      await tx('readwrite', st => st.delete(r.id));
+    }
+  } catch (e) {} finally { draining = false; refreshQueueCount(); }
+}
+addEventListener('online', () => drainQueue());
+setTimeout(drainQueue, 4000);
+async function submitReport() {
+  const b = buildReport(false);
+  rp.sendState = 'sending'; repDraw();
+  const r = { id: b.id, json: b.jsonText, jpeg: b.jpeg };
+  const res = await deliver(r);
+  if (res.ok) { rp.sendState = 'Sent — thank you. This helps fix the reader.'; drainQueue(); }
+  else {
+    try { await enqueue(r); rp.sendState = 'Saved — will send when you’re online.'; }
+    catch (e) { rp.sendState = 'Couldn’t send or save the report (' + (res.msg || 'no connection') + '). Try “Send by email / other app” instead.'; }
+  }
+  await refreshQueueCount(); repDraw();
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#off-panel .rep-card')) return;
+  const t = e.target.closest('button,[data-rep-what]'); if (!t) return;
+  if (t.dataset.repWhat) { rp.what = t.dataset.repWhat; rp.recheck = null; rp.json = ''; rp.sendState = ''; if (rp.mode === 'recheck') runRecheck(kindsOf(rp.what)); else repDraw(); return; }
+  if (t.dataset.repMode) {
+    rp.mode = t.dataset.repMode; rp.json = ''; rp.sendState = '';
+    if (rp.mode === 'recheck') { runRecheck(kindsOf(rp.what)); return; }
+    if (rp.mode === 'point') { document.getElementById('off-panel')?.remove(); openZoom(kindsOf(rp.what)[0], kindsOf(rp.what)[0]); return; }
+    repDraw(); return;
+  }
+  if (t.dataset.repPoint) { document.getElementById('off-panel')?.remove(); openZoom(t.dataset.repPoint, t.dataset.repPoint); return; }
+  if (t.dataset.repUse) {
+    const k = t.dataset.repUse, x = rp.recheck && rp.recheck[k], v = t.dataset.v;
+    const box = x && x.v === v ? x.box : ds.boxes[k], crop = x && x.v === v ? x.crop : ds.crops[k];
+    setField(k, v, box, crop, 'recheck'); repDraw(); return;
+  }
+  if (t.id === 'rep-submit') { submitReport(); return; }
+  if (t.id === 'rep-share') {
+    const b = buildReport(false);
+    if (window.HVACNative && HVACNative.shareReport) {
+      try { HVACNative.shareReport(getRepEmail(), b.subject, b.bodyText, b.jsonText, b.jpeg); rp.sendState = 'Opened the share sheet — pick your email or another app to send it.'; }
+      catch (err) { rp.sendState = 'Couldn’t open the share sheet: ' + String(err && err.message || err).slice(0, 80); }
+      repDraw(); return;
+    }
+    // Website: system share sheet with the report file and plate photo
+    const files = [new File([b.jsonText], 'read-error-report.json', { type: 'application/json' })];
+    if (b.jpeg) { try { const bin = atob(String(b.jpeg).replace(/^data:[^,]*,/, '')), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); files.push(new File([u], 'plate.jpg', { type: 'image/jpeg' })); } catch (e) {} }
+    const em = getRepEmail(), text = (em ? 'To: ' + em + '\n\n' : '') + b.bodyText;
+    const data = navigator.canShare({ files }) ? { title: b.subject, text, files } : { title: b.subject, text: text + '\n\n' + b.jsonText };
+    navigator.share(data).then(() => { rp.sendState = 'Shared.'; repDraw(); }, err => { if (err && err.name !== 'AbortError') { rp.sendState = 'Couldn’t open the share sheet — use Copy instead.'; repDraw(); } });
+    return;
+  }
+  if (t.id === 'rep-copyshow') { const b = buildReport(rp.withPhoto); rp.json = b.withPhoto || b.jsonText; repDraw(); document.getElementById('rep-json')?.focus(); return; }
+  if (t.id === 'rep-copy') {
+    const ta = document.getElementById('rep-json'); if (!ta) return;
+    const done = ok => { t.textContent = ok ? 'Copied' : 'Select the text and copy it'; setTimeout(() => { if (t.isConnected) t.textContent = 'Copy'; }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(() => done(true), () => { ta.select(); done(document.execCommand && document.execCommand('copy')); });
+    else { ta.select(); done(document.execCommand && document.execCommand('copy')); }
+    return;
+  }
+  if (t.id === 'rep-qsend') { drainQueue(); return; }
+  if (t.id === 'rep-qdel') { rp.confirmDel = true; repDraw(); return; }
+  if (t.id === 'rep-qdel-no') { rp.confirmDel = false; repDraw(); return; }
+  if (t.id === 'rep-qdel-yes') { rp.confirmDel = false; tx('readwrite', st => st.clear()).catch(() => {}).then(refreshQueueCount); return; }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'rep-email') { try { localStorage.setItem('hvac-report-email', e.target.value.trim()); } catch (x) {} }
+  if (e.target.dataset && e.target.dataset.repFix) {
+    const k = e.target.dataset.repFix; ds[k] = e.target.value; rp.json = '';
+    const f = document.getElementById('dec-' + k); if (f) f.value = ds[k];
+    clearTimeout(ds.t); ds.t = setTimeout(draw, 250);
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'rep-withphoto') { rp.withPhoto = e.target.checked; const b = buildReport(rp.withPhoto); rp.json = b.withPhoto || b.jsonText; repDraw(); }
+});
+
+// ---------- results ----------
+const manMemo = new Map();
+function results() {
+  if (!LIB) return '<p class="empty">Loading decoder…</p>';
+  if (!ds.model && !ds.serial) return '<p class="meta">Type or scan a model or serial number. Brand is detected automatically when the format is distinctive; otherwise pick it above.</p>';
+  let r = HVACDecoder.decode(LIB, ds);
+  // OCR-friendly retry: swap common misreads if nothing matched
+  if (!r.serials.length && ds.serial && /[OIL]/.test(HVACDecoder.clean(ds.serial))) {
+    const alt = HVACDecoder.clean(ds.serial).replace(/O/g, '0').replace(/[IL]/g, '1');
+    const r2 = HVACDecoder.decode(LIB, { ...ds, serial: alt });
+    if (r2.serials.length) { r = { ...r, serials: r2.serials, ambiguous: r2.ambiguous, fixed: alt }; }
+  }
+  const h = [];
+  const top = r.serials[0];
+  const brandId = ds.brand || r.models[0]?.brand.id || (!r.ambiguous && top?.brand.id) || '';
+  const brand = LIB.brands.find(b => b.id === brandId);
+  if (brand) {
+    h.push(`<div class="dec-brand"><span class="meta">${ds.brand ? (ds.brandSrc === 'plate' ? 'Brand (read from plate)' : 'Brand (picked)') : 'Detected brand'}</span><h2>${esc(brand.name)}</h2>${brand.aliases?.length ? `<p class="meta">Also sold as ${esc(brand.aliases.join(', '))}</p>` : ''}</div>`);
+  }
+  if (r.fixed) h.push(`<div class="box">Read the serial as <b>${esc(r.fixed)}</b> (swapped O→0, I/L→1).</div>`);
+  // serial / date
+  if (ds.serial) {
+    const ser = brandId ? r.serials.filter(s => s.brand.id === brandId) : r.serials;
+    if (!ser.length && HVACDecoder.clean(ds.serial).length < 6) {
+      h.push(`<div class="box"><b>This serial looks too short.</b> Enter all of its characters — most serial numbers are 8 to 13 long.</div>`);
+    } else if (!ser.length) {
+      h.push(`<div class="box"><b>No date found in this serial${brand ? ' for ' + esc(brand.name) : ''}.</b> ${brand ? 'This format isn\'t in the library yet, or this brand doesn\'t encode the date in the serial.' : 'Pick the brand above to narrow it down.'}</div>`);
+    } else {
+      if (!brandId && r.ambiguous) h.push(`<div class="box warn">This serial fits more than one brand's format. Pick the brand above to be sure — candidates are listed below.</div>`);
+      const shown = brandId ? ser.slice(0, 3) : ser.slice(0, 6);
+      for (const s of shown) {
+        const age = s.years?.length === 1 ? new Date().getFullYear() - s.years[0] : null;
+        h.push(`<div class="dec-card"><span class="meta">${brandId ? (shown.length > 1 && !shown.every(x => x.date === shown[0].date) ? 'If this is a ' + esc(s.rule.cat === 'water' ? 'water heater' : 'furnace / AC / heat pump') : 'Manufactured') : esc(s.brand.name) + ' format'}</span>
+        <div class="dec-date">${esc(s.date || 'Date not encoded')}</div>
+        ${segHTML(r.fixed || r.serial, s.spans)}
+        <table class="dec-t">${s.years ? row('Year', s.years.join(' or '), 'year', spanOf(s.spans, 'year')) : ''}${s.month ? row('Month', ['January','February','March','April','May','June','July','August','September','October','November','December'][s.month - 1], 'date', spanOf(s.spans, 'month')) : ''}${s.week ? row('Week', String(s.week), 'date', spanOf(s.spans, 'week')) : ''}${s.day ? row('Day', String(s.day), 'date', spanOf(s.spans, 'day')) : ''}${s.fields.map(f => row(f.label, f.value, f.cat, spanOf(s.spans, f.group))).join('')}</table>
+        ${ds.plateDate ? `<p class="meta">Plate’s printed date: <b>${['January','February','March','April','May','June','July','August','September','October','November','December'][ds.plateDate.mo - 1]} ${ds.plateDate.y}</b>${s.years && !s.years.includes(ds.plateDate.y) ? ' — <b>doesn’t match the serial; trust the plate</b>' : ' ✓ matches'}</p>` : ''}
+        ${age != null ? `<p class="dec-age">About ${age} year${age === 1 ? '' : 's'} old</p>` : ''}
+        ${s.years?.length > 1 ? '<p class="meta">The year repeats in this format — use the equipment\'s style or the model to pick the right decade.</p>' : ''}
+        <p class="meta">Format: ${esc(s.rule.label || s.rule.id)}${s.rule.confidence === 'low' ? ' · less certain' : ''}</p>
+        ${s.rule.notes ? `<p class="meta">${esc(s.rule.notes)}</p>` : ''}</div>`);
+        if (brandId && (shown.length < 2 || shown.every(x => x.date === shown[0].date))) break;
+      }
+    }
+  }
+  // model
+  if (ds.model) {
+    const ms = brandId ? r.models.filter(m => m.brand.id === brandId) : r.models;
+    if (!ms.length) h.push(`<div class="box"><b>Model number not recognised${brand ? ' for ' + esc(brand.name) : ''}.</b> The nomenclature for this line isn't in the library yet.</div>`);
+    else {
+      const m = ms[0];
+      h.push(`<div class="dec-card"><span class="meta">Model number</span><h3>${esc(m.rule.type || m.rule.label)}</h3>
+      ${segHTML(r.model, m.spans)}
+      <table class="dec-t">${m.fields.map(f => row(f.label, f.value, f.cat, spanOf(m.spans, f.group))).join('')}</table>
+      <p class="meta">${esc(m.rule.label)}</p>${m.rule.notes ? `<p class="meta">${esc(m.rule.notes)}</p>` : ''}</div>`);
+    }
+  }
+  if (ds.model && window.findManuals) {
+    // (searching the manual list takes a noticeable moment on a phone; the page is redrawn often while typing and scanning)
+    const key = HVACDecoder.clean(ds.model);
+    let mans = manMemo.get(key);
+    if (!mans) { mans = window.findManuals(ds.model).slice(0, 12); if (!window.manualsLoaded || window.manualsLoaded()) { if (manMemo.size > 50) manMemo.clear(); manMemo.set(key, mans); } }
+    if (mans.length) h.push(`<h3>Manuals for this model</h3><div class="links">${mans.map(window.manLink).join('')}</div>`);
+  }
+  if (ds.refrig || ds.scTarget) {
+    h.push(`<div class="dec-card"><span class="meta">Charging info on the plate</span><table class="dec-t">${ds.refrig ? row('Refrigerant', ds.refrig, 'refrigerant') : ''}${ds.scTarget ? row('Target subcooling', ds.scTarget + ' °F', 'efficiency') : ''}</table><button class="go" id="dec-charge">Open charging tool with these</button></div>`);
+  }
+  // Error codes + test / diagnostic modes for this exact unit
+  if (window.HVACUnit && (ds.model || r.model)) {
+    if (!ds.unitWait) { ds.unitWait = 1; window.HVACUnit.onReady(() => draw()); }
+    try { h.push(window.HVACUnit.html({ brandId: brandId || brand?.id, model: ds.model || r.model })); } catch (e) {}
+  }
+  // Recall check (official CPSC notices bundled with the app)
+  if (window.HVACRecalls && !window.HVACRecalls.ready && window.HVACRecalls.onReady && !ds.recWait) { ds.recWait = 1; window.HVACRecalls.onReady(() => draw()); }
+  if (window.HVACRecalls && (ds.model || ds.serial)) {
+    try {
+      const top1 = (brandId ? r.serials.filter(x => x.brand.id === brandId) : r.serials)[0];
+      const hits = window.HVACRecalls.check({ brand: brandId, model: r.model, serial: r.serial, year: top1?.years?.length === 1 ? top1.years[0] : null, month: top1?.month || null }) || [];
+      const strong = hits.filter(x => /^model/.test(x.match)), weak = hits.filter(x => !/^model/.test(x.match));
+      const item = x => `<p><a href="${esc(x.recall.url)}" rel="noopener">${esc(x.recall.title)}</a> (${esc(x.recall.date)})<br><span class="meta">${esc(x.recall.hazard || '')} Remedy: ${esc(x.recall.remedy || 'see notice')}</span>${x.recall.notes ? `<br><span class="meta">${esc(x.recall.notes)}</span>` : ''}</p>`;
+      if (strong.length) h.push(`<div class="box warn"><b>${strong.some(x => x.certainty === 'likely') ? 'This unit appears to be under a safety recall' : 'Possible recall — check the details'}</b>${strong.slice(0, 4).map(item).join('')}<p class="meta">Confirm on the recall notice using the full model and serial before telling the customer.</p></div>`);
+      if (weak.length) h.push(`<details class="box"><summary><b>${weak.length} brand-wide notice${weak.length === 1 ? '' : 's'} worth checking</b> <span class="meta">— they don't list models, so they may not apply to this unit</span></summary>${weak.slice(0, 6).map(item).join('')}</details>`);
+      if (!hits.length && window.HVACRecalls.ready) h.push('<p class="meta">No matching recall in the bundled CPSC list.</p>');
+    } catch (e) {}
+  }
+  if (brand && WARR) {
+    const fam = WARR.brands.filter(x => x.id === brand.id || x.family === brand.id || (brand.aliases || []).some(a => a.toLowerCase() === (x.name || '').toLowerCase()));
+    const seen = new Set(), links = [];
+    for (const wb of fam) {
+      for (const [kind, label] of [['lookup', 'Check warranty'], ['register', 'Register'], ['policy', 'Warranty terms']]) {
+        const o = wb[kind]; if (!o || !o.url || seen.has(o.url + kind)) continue; seen.add(o.url + kind);
+        links.push(`<a href="${esc(o.url)}" rel="noopener">${label}: ${esc(wb.name)}${kind === 'lookup' && o.by ? ` <span class="meta">(by ${esc(o.by)})</span>` : ''}</a>${o.note ? `<span class="meta">${esc(o.note)}</span>` : ''}`);
+      }
+      if (wb.phone) links.push(`<span class="meta">${esc(wb.name)} warranty phone: ${esc(wb.phone)}</span>`);
+    }
+    if (links.length) h.push(`<div class="dec-links"><h3>Warranty</h3>${links.slice(0, 10).join('')}</div>`);
+  }
+  if (brand) {
+    h.push(`<div class="dec-links">${window.hasBrand && window.hasBrand(brand.id) ? `<button class="go" data-codes="${esc(brand.id)}">${esc(brand.name)} error codes</button>` : ''}
+    ${brand.link ? `<a href="${esc(brand.link)}" rel="noopener">Double-check on Building-Center.org</a>` : ''}</div>`);
+  }
+  h.push('<p class="meta">Dates come from published serial formats and can be wrong for rebuilt units or unusual plants. Confirm with the manufacturer when it matters (warranty, recalls).</p>');
+  return h.join('');
+}
+
+function draw() {
+  const v = document.getElementById('view');
+  if (!v || !document.getElementById('dec-res')) return;
+  document.getElementById('dec-res').innerHTML = results();
+  const st = document.getElementById('dec-scan');
+  const thumb = ds.img ? `<button class="dec-imgbtn" data-zoom="all" aria-label="View whole photo"${ds.photo ? '' : ' disabled'}><span class="dec-pic"><img src="${esc(ds.img)}" alt="Rating plate photo" class="dec-img">${ds.photo && ds.img === ds.photo ? outlines() : ''}</span></button>` : '';
+  if (ds.busy) {
+    st.innerHTML = `${thumb}<div class="dec-prog"><p id="ocr-st" class="meta" role="status">${esc(progText())}</p><progress id="ocr-bar" max="1" value="${ds.overall || 0}" aria-label="Scan progress"></progress><button class="chip" id="dec-cancel">Cancel</button></div>`;
+  } else {
+    const alts = Object.entries(ds.alt || {}).filter(([k]) => ds.alt[k] && ds.alt[k].v !== ds[k]);
+    st.innerHTML = ds.status ? `${thumb}${ds.photo ? '<button class="chip" data-zoom="all">View whole photo · zoom</button> ' : ''}<p id="ocr-st" class="meta">${esc(ds.status)}</p>${ds.refining ? '<p class="meta dec-refine" role="status"><span class="dec-spin" aria-hidden="true"></span>Checking details… (date and charging info may still update)</p>' : ''}${alts.map(([k, a]) => `<button class="chip" data-use-alt="${k}">Use the rotated read of the ${k}: ${esc(a.v)}</button> `).join('')}${ds.file ? '<button class="chip" id="dec-rot">Rotate and read again</button>' : ''}${ds.ocrText ? `<details><summary class="meta">Text the reader saw</summary><pre class="dec-pre">${esc(ds.ocrText)}</pre></details>` : ''}` : '';
+  }
+  for (const k of ['model', 'serial']) {
+    const el = document.getElementById('dec-' + k); if (el && document.activeElement !== el) el.value = ds[k];
+    const cz = document.getElementById('crop-' + k);
+    const c = ds.crops && ds.crops[k];
+    // letters 26–46 px tall on screen (the crop image itself has them ≥ 56 px): a very long number gets a crop wider than the box (it scrolls sideways), a short one isn't blown up
+    if (cz) cz.innerHTML = c ? `<button class="dec-crop" data-zoom="${k}" aria-label="Zoom into the ${k} number on the photo"><span class="dec-crop-in"><img src="${esc(c.url)}" alt="Close-up of the ${k} number on the plate" style="width:clamp(${Math.round(26 / c.textShare * c.aspect)}px, 100%, ${Math.round(46 / c.textShare * c.aspect)}px)"></span><span class="dec-crop-tip">Tap to zoom</span></button>`
+      : (ds.photo && !ds.busy && !ds.boxes?.[k] ? `<p class="meta">${ds[k] ? `Couldn’t find the ${k} on the photo.` : `No ${k} read.`} <button class="linkbtn" data-point="${k}">Point to it on the photo</button></p>` : '');
+  }
+  const rb = document.getElementById('dec-report'); if (rb) rb.hidden = !(ds.photo || ds.trace) || ds.busy;
+  const sel = document.getElementById('dec-brand'); if (sel) sel.value = ds.brand;
+}
+
+window.redrawDecode = () => draw();
+window.__hvacDecodeState = () => ds;   // for tests and diagnostics
+window.__hvacT = {   // internals for the test scripts
+  getWorker, prepImage, rec, wordsOf, plateRead, loadLib, MODEL_LABEL, SERIAL_LABEL, chargeInfo, readSpot, cropForRead };
+// Brand picker: short names while closed (so the box isn't cut off), names with "also sold as" while picking.
+function brandLabels(long) {
+  const sel = document.getElementById('dec-brand'); if (!sel || !LIB) return;
+  for (const o of sel.options) { const b = o.value && LIB.brands.find(x => x.id === o.value); if (b) o.text = b.name + (long && b.aliases?.length ? ' (' + b.aliases.slice(0, 3).join(', ') + ')' : ''); }
+}
+window.renderDecode = function (view) {
+  view.innerHTML = `<h2>Decode a unit</h2>
+  <p class="meta">Photograph the rating plate, pick a photo you already took, or type the model and serial number.</p>
+  <div class="dec-scanrow">
+    <label class="dec-scanbtn"><input type="file" id="dec-file" accept="image/*" capture="environment" hidden>Take photo</label>
+    <label class="dec-scanbtn dec-alt"><input type="file" id="dec-file2" accept="image/*" hidden>Choose saved photo</label>
+  </div>
+  <div id="dec-scan"></div>
+  <div class="dec-form">
+    <div><label>Model number<input id="dec-model" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 24ACC636A003"></label><div id="crop-model"></div></div>
+    <div><label>Serial number<input id="dec-serial" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 0512E12345"></label><div id="crop-serial"></div></div>
+    <label>Brand<select id="dec-brand"><option value="">Auto-detect</option></select></label>
+    <div class="dec-btns"><button class="chip" id="dec-clear">Clear</button><button class="chip" id="dec-colors">Colors</button><button class="chip dec-rep" id="dec-report" hidden>Report read error</button></div>
+  </div>
+  <div id="dec-res" aria-live="polite"></div>`;
+  loadLib().then(() => {
+    const sel = document.getElementById('dec-brand');
+    if (sel && sel.options.length === 1) {
+      for (const b of [...LIB.brands].sort((a, b) => a.name.localeCompare(b.name))) sel.add(new Option(b.name, b.id));
+      const long = () => brandLabels(true), short = () => brandLabels(false);
+      sel.addEventListener('pointerdown', long); sel.addEventListener('keydown', long);
+      sel.addEventListener('blur', short); sel.addEventListener('change', short);
+    }
+    draw();
+  });
+  draw();
+  // get the reader ready while the photo is being taken
+  setTimeout(() => warmReader(true), 300);
+};
+
+document.addEventListener('input', e => {
+  if (e.target.id === 'dec-model' || e.target.id === 'dec-serial') { const k = e.target.id.slice(4); ds[k] = e.target.value; if (ds.alt) delete ds.alt[k]; clearTimeout(ds.t); ds.t = setTimeout(draw, 150); }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'dec-brand') { ds.brand = e.target.value; ds.brandSrc = 'picked'; draw(); }
+  if ((e.target.id === 'dec-file' || e.target.id === 'dec-file2') && e.target.files[0]) { ds.rot = 0; scan(e.target.files[0]); e.target.value = ''; }
+});
+document.addEventListener('click', e => {
+  // tap a table row or a colored part of the number: outline the matching characters / rows
+  const mk = e.target.closest('.dec-card [data-a]'); if (mk) { markSeg(mk); return; }
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'dec-clear') { cancelScan(); Object.assign(ds, { refrig: null, scTarget: null, model: '', serial: '', brand: '', img: null, status: '', ocrText: '', file: null, photo: null, photoW: 0, crops: {}, boxes: {}, plateDate: null, alt: {}, busy: false, canvas: null, words: [], trace: null, scanned: null, userFixes: [], readAlts: {} }); draw(); }
+  if (t.id === 'dec-cancel') { cancelScan(); ds.status = ds.photo ? 'Scan cancelled — kept the earlier read.' : 'Scan cancelled. Pick the photo again, or type the numbers in.'; if (!ds.photo) { ds.img = null; ds.ocrText = ''; } draw(); }
+  if (t.id === 'dec-colors') colorsPanel();
+  if (t.id === 'dec-report') openReport();
+  if (t.dataset.point && ds.photo) openZoom(t.dataset.point, t.dataset.point);
+  if (t.id === 'dec-charge') {
+    try { if (ds.refrig) localStorage.setItem('pt.ref', JSON.stringify(ds.refrig)); if (ds.scTarget) localStorage.setItem('pt.scTarget', JSON.stringify(ds.scTarget)); } catch (x) {}
+    window.openTool && window.openTool('pt-chart');
+  }
+  if (t.dataset.zoom) openZoom(t.dataset.zoom === 'all' ? null : t.dataset.zoom);
+  if (t.dataset.useAlt) { const k = t.dataset.useAlt, a = ds.alt && ds.alt[k]; if (a) { ds[k] = a.v; ds.boxes[k] = a.box; ds.crops[k] = a.crop; delete ds.alt[k]; ds.status = `Using the rotated read of the ${k}. ` + ds.status.replace(/^.*?(Check the numbers)/, '$1'); draw(); } }
+  if (t.id === 'dec-rot' && ds.file && !ds.busy) { ds.rot = (ds.rot + 90) % 360; scan(ds.file, { rotate: true }); }
+  if (t.dataset.codes) window.openBrand && window.openBrand(t.dataset.codes);
+});
+document.addEventListener('keydown', e => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.dec-t tr[data-a]')) { e.preventDefault(); markSeg(e.target); }
+});
+}

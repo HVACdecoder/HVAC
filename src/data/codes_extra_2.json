@@ -1,0 +1,3439 @@
+{
+ "brands": [
+  {
+   "id": "goodman",
+   "name": "Goodman",
+   "family": [
+    "Amana",
+    "Daikin"
+   ],
+   "equipment": [
+    {
+     "id": "x2-goodman-gmvc96-ba",
+     "type": "furnace",
+     "name": "GMVC96 / AMVC96 BA & BB revision – 3-digit 7-segment display (variable-speed 2-stage)",
+     "models": [
+      "GMVC96*BA",
+      "AMVC96*BA",
+      "GCVC96*BA",
+      "ACVC96*BA",
+      "GMVC96*BB",
+      "AMVC96*BB",
+      "GCVC96*BB",
+      "ACVC96*BB"
+     ],
+     "codeDisplay": "3-character 7-segment display on the integrated control; active fault alternates with status. Last 6 faults in menu L6F.",
+     "codes": [
+      {
+       "code": "IdL",
+       "title": "Idle",
+       "meaning": "Normal standby; no call from the thermostat.",
+       "causes": [],
+       "checks": [
+        "None needed"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "None (blank display)",
+       "title": "No display",
+       "meaning": "Control has no power or is dead.",
+       "causes": [
+        "No 115 V or 24 V",
+        "Door switch open",
+        "Blown fuse / tripped breaker",
+        "Failed control"
+       ],
+       "checks": [
+        "Verify 115 V and 24 V at the control",
+        "Check door switch, breaker and board fuse",
+        "Replace control only after power is confirmed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EE0",
+       "title": "Ignition lockout (3 retries)",
+       "meaning": "Flame never proved, or flame was lost, on all ignition tries; control locks out.",
+       "causes": [
+        "No gas / low gas pressure",
+        "Weak or misaligned igniter",
+        "Dirty or poorly connected flame sensor",
+        "Restricted vent or intake",
+        "Pressure switch opening"
+       ],
+       "checks": [
+        "Confirm gas supply and manifold pressure",
+        "Inspect igniter and sensor, clean sensor",
+        "Check flue/intake for blockage and proper length",
+        "Verify inducer performance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE1",
+       "title": "Low-stage pressure switch stuck closed",
+       "meaning": "Low-fire pressure switch reads closed before the inducer starts.",
+       "causes": [
+        "Welded switch contacts",
+        "Short in switch wiring"
+       ],
+       "checks": [
+        "Check switch continuity with inducer off",
+        "Inspect wiring for shorts"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE2",
+       "title": "Low-stage pressure switch open",
+       "meaning": "Inducer runs but the low-fire pressure switch never closes.",
+       "causes": [
+        "Blocked, pinched or misrouted hose",
+        "Blocked vent/intake or drain",
+        "Weak inducer",
+        "Faulty switch or loose wiring"
+       ],
+       "checks": [
+        "Inspect hose and drain trap",
+        "Check vent/intake for blockage",
+        "Measure inducer draft vs switch setpoint",
+        "Check wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE3",
+       "title": "Primary limit open",
+       "meaning": "Main high limit circuit is open; blower runs, burners off.",
+       "causes": [
+        "Dirty filter or restricted ducts",
+        "Low blower speed / failed blower",
+        "Loose limit wiring"
+       ],
+       "checks": [
+        "Check filter, ducts and static pressure",
+        "Measure temperature rise vs rating plate",
+        "Verify limit continuity with power off"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EE4",
+       "title": "Flame with no call for heat",
+       "meaning": "Flame signal present while the gas valve should be off; inducer and blower run.",
+       "causes": [
+        "Gas valve slow to close or leaking",
+        "Flame sensor circuit shorted to ground",
+        "Lingering flame"
+       ],
+       "checks": [
+        "Look for flame after the call ends",
+        "Check sensor wire for shorts",
+        "Verify gas valve closes fully"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EE5",
+       "title": "Open fuse",
+       "meaning": "Low-voltage fuse on the control is blown; all operation stops.",
+       "causes": [
+        "Short in 24 V wiring (field or internal)"
+       ],
+       "checks": [
+        "Find and repair the short before replacing the 3 A fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE6",
+       "title": "Low flame signal",
+       "meaning": "Furnace runs but flame-sense current is weak.",
+       "causes": [
+        "Dirty/oxidized sensor",
+        "Sensor out of the flame",
+        "Lazy flame from wrong gas pressure or air supply"
+       ],
+       "checks": [
+        "Clean and position sensor",
+        "Check intake piping",
+        "Compare gas pressure to rating plate"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EE7",
+       "title": "Igniter circuit problem",
+       "meaning": "Control detects a fault in the igniter circuit.",
+       "causes": [
+        "Loose or miswired igniter",
+        "Shorted igniter",
+        "Poor furnace ground",
+        "Igniter relay on control failed"
+       ],
+       "checks": [
+        "Check igniter wiring and resistance",
+        "Verify ground",
+        "Check igniter output from control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE8",
+       "title": "High-stage pressure switch stuck closed",
+       "meaning": "High-fire switch is closed at the start of the heat cycle; furnace runs low stage only.",
+       "causes": [
+        "Sticking switch contacts",
+        "Short in switch wiring"
+       ],
+       "checks": [
+        "Check high-fire switch continuity with inducer off",
+        "Inspect wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EE9",
+       "title": "High-stage pressure switch open",
+       "meaning": "High-fire switch does not close; furnace runs low stage only.",
+       "causes": [
+        "Blocked/pinched hose",
+        "Restricted vent, intake or drain",
+        "Weak inducer",
+        "Faulty switch"
+       ],
+       "checks": [
+        "Inspect hose, vent and drain",
+        "Measure inducer draft on high speed",
+        "Check wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EEA",
+       "title": "Reversed polarity / poor ground",
+       "meaning": "115 V hot and neutral reversed, or poor unit ground.",
+       "causes": [
+        "Line and neutral swapped",
+        "Bad ground"
+       ],
+       "checks": [
+        "Verify hot-to-ground 115 V, neutral-to-ground ~0 V",
+        "Correct wiring and ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEb",
+       "title": "Gas valve not energized when it should be",
+       "meaning": "External gas valve fault: board calls but valve is not powered.",
+       "causes": [
+        "Miswired or open gas valve circuit",
+        "Gas valve relay on control stuck open"
+       ],
+       "checks": [
+        "Check gas valve wiring and voltage at valve",
+        "Replace control if relay output is missing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEC",
+       "title": "Gas valve energized when it should not be",
+       "meaning": "Internal gas valve fault: voltage at valve with no call.",
+       "causes": [
+        "Miswired or shorted valve wiring",
+        "Gas valve relay on control stuck closed"
+       ],
+       "checks": [
+        "Check valve circuit wiring",
+        "Replace control if relay is stuck"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EEd",
+       "title": "Auxiliary limit open",
+       "meaning": "Aux limit in the blower compartment opened.",
+       "causes": [
+        "Power lost during a heat cycle",
+        "Dirty filter / restricted ducts",
+        "Blower too slow or failed",
+        "Loose limit wiring"
+       ],
+       "checks": [
+        "Check filter, ducts and blower speed",
+        "Verify aux limit continuity with power off"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EEF",
+       "title": "Condensate (aux) switch open",
+       "meaning": "Auxiliary/condensate float switch is open.",
+       "causes": [
+        "High water level in coil pan",
+        "Plugged drain or trap"
+       ],
+       "checks": [
+        "Clear evaporator drain, trap and piping",
+        "Verify float switch resets"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E10",
+       "title": "Grounding fault",
+       "meaning": "Control does not see a proper neutral/ground.",
+       "causes": [
+        "Poor neutral connection",
+        "Missing ground"
+       ],
+       "checks": [
+        "Verify neutral and ground wiring to the furnace and continuity to ground source"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E11",
+       "title": "Rollout switch open",
+       "meaning": "Flame rollout switch has opened.",
+       "causes": [
+        "Gas pressure too high",
+        "Misaligned burners",
+        "Restricted heat exchanger or vent"
+       ],
+       "checks": [
+        "Check gas pressure and burner alignment",
+        "Look for vent/heat exchanger restriction before resetting the rollout"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Ed0",
+       "title": "No shared data",
+       "meaning": "Control has no model data set loaded.",
+       "causes": [
+        "New/replacement control not configured"
+       ],
+       "checks": [
+        "Load the shared data set (CoolCloud HVAC app or memory card per model)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Ed1",
+       "title": "Invalid shared data",
+       "meaning": "Shared data set rejected or invalid for this furnace.",
+       "causes": [
+        "Wrong model data"
+       ],
+       "checks": [
+        "Reload the correct data set for the model"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb0",
+       "title": "Blower motor not running",
+       "meaning": "Circulator motor is not running when it should be.",
+       "causes": [
+        "Loose motor power leads",
+        "Open inductor (3/4 and 1 HP models)",
+        "Failed motor"
+       ],
+       "checks": [
+        "Check motor power wiring and inductor continuity",
+        "Test/replace motor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb1",
+       "title": "Blower communication lost",
+       "meaning": "Control lost communication with the blower motor.",
+       "causes": [
+        "Loose motor control leads",
+        "Failed motor",
+        "Failed control"
+       ],
+       "checks": [
+        "Check communication harness",
+        "Test motor and control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb2",
+       "title": "Blower HP mismatch",
+       "meaning": "Motor horsepower does not match the shared data set.",
+       "causes": [
+        "Wrong replacement motor",
+        "Wrong data set"
+       ],
+       "checks": [
+        "Verify motor HP vs model spec",
+        "Reload correct data set"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb3",
+       "title": "Blower in limiting mode",
+       "meaning": "Motor is limiting on power, temperature or speed; airflow below target.",
+       "causes": [
+        "Dirty filter",
+        "Restrictive/undersized ducts",
+        "High ambient temperature"
+       ],
+       "checks": [
+        "Check filter, registers and static pressure",
+        "Correct duct restrictions"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Eb4",
+       "title": "Blower lost rotor control / high current",
+       "meaning": "Motor senses lost rotor control or overcurrent.",
+       "causes": [
+        "Sudden load change or blockage",
+        "Mechanical binding"
+       ],
+       "checks": [
+        "Check filters, grilles and duct blockages",
+        "Check wheel and motor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb5",
+       "title": "Blower failed to start (10 tries)",
+       "meaning": "Motor failed to start 10 times in a row.",
+       "causes": [
+        "Obstructed wheel",
+        "Seized bearings",
+        "Failed motor"
+       ],
+       "checks": [
+        "Check for obstruction; spin wheel by hand with power off",
+        "Replace motor/wheel if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb6",
+       "title": "Blower over/under voltage or over-temp",
+       "meaning": "Motor shut down on line voltage outside range or power module overheating.",
+       "causes": [
+        "High or low line voltage",
+        "High ambient temperature"
+       ],
+       "checks": [
+        "Measure line voltage vs rating plate"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb7",
+       "title": "Blower missing data / failed 40 starts",
+       "meaning": "Motor lacks needed parameters or failed to start 40 times.",
+       "causes": [
+        "Control data problem",
+        "Locked rotor"
+       ],
+       "checks": [
+        "Verify data set on control",
+        "Check for locked rotor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb9",
+       "title": "Low airflow",
+       "meaning": "Delivered airflow lower than demanded; may limit to low stage.",
+       "causes": [
+        "Dirty filter",
+        "Restrictive/undersized ducts"
+       ],
+       "checks": [
+        "Check filter, registers and ductwork"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GMVC96/AMVC96 BA Service & Troubleshooting (RS6612014R3)",
+       "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612014R3.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "GMVC96/AMVC96 BB Service & Troubleshooting (RS6612023R2)",
+       "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612023R2.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612014R3.pdf (troubleshooting table pp. 60-63, codes printed as 7-segment graphics)",
+      "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612023R2.pdf (troubleshooting table pp. 40-46, text)"
+     ],
+     "notes": "Older GMVC96 (pre-BA, RS6612010) used the 2-character ComfortNet display (E0, E1 ... d0, b0) – see goodman-furnace-comfortnet-pcbkf. BB manual references the CoolCloud HVAC app for data loading; BA uses a memory card. Polarity code reads 'EEA' on the 7-segment display."
+    },
+    {
+     "id": "x2-goodman-gmvm97-ba",
+     "type": "furnace",
+     "name": "GMVM97 / AMVM97 BA revision modulating furnaces – alarm code table",
+     "models": [
+      "GMVM97*BA",
+      "AMVM97*BA",
+      "GCVM97*BA",
+      "ACVM97*BA"
+     ],
+     "codeDisplay": "3-character 7-segment display; active alarm alternates with status, stored alarms in Last 6 Faults (L6F).",
+     "codes": [
+      {
+       "code": "IdL",
+       "title": "Idle",
+       "meaning": "Normal standby; no call from the thermostat.",
+       "causes": [],
+       "checks": [
+        "None needed"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "None (blank display)",
+       "title": "No display",
+       "meaning": "Control has no power or is dead.",
+       "causes": [
+        "No 115 V or 24 V",
+        "Door switch open",
+        "Blown fuse / tripped breaker",
+        "Failed control"
+       ],
+       "checks": [
+        "Verify 115 V and 24 V at the control",
+        "Check door switch, breaker and board fuse",
+        "Replace control only after power is confirmed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EEE",
+       "title": "Internal control fault",
+       "meaning": "Integrated control has an internal failure.",
+       "causes": [
+        "Failed control"
+       ],
+       "checks": [
+        "Cycle power; replace control if it returns"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE0",
+       "title": "Ignition lockout (3 retries)",
+       "meaning": "Flame never proved, or flame was lost, on all ignition tries; control locks out.",
+       "causes": [
+        "No gas / low gas pressure",
+        "Weak or misaligned igniter",
+        "Dirty or poorly connected flame sensor",
+        "Restricted vent or intake",
+        "Pressure switch opening"
+       ],
+       "checks": [
+        "Confirm gas supply and manifold pressure",
+        "Inspect igniter and sensor, clean sensor",
+        "Check flue/intake for blockage and proper length",
+        "Verify inducer performance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE1",
+       "title": "Low-stage pressure switch stuck closed",
+       "meaning": "Low-fire pressure switch reads closed before the inducer starts.",
+       "causes": [
+        "Welded switch contacts",
+        "Short in switch wiring"
+       ],
+       "checks": [
+        "Check switch continuity with inducer off",
+        "Inspect wiring for shorts"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE2",
+       "title": "Low-stage pressure switch open",
+       "meaning": "Inducer runs but the low-fire pressure switch never closes.",
+       "causes": [
+        "Blocked, pinched or misrouted hose",
+        "Blocked vent/intake or drain",
+        "Weak inducer",
+        "Faulty switch or loose wiring"
+       ],
+       "checks": [
+        "Inspect hose and drain trap",
+        "Check vent/intake for blockage",
+        "Measure inducer draft vs switch setpoint",
+        "Check wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE3",
+       "title": "Primary limit open",
+       "meaning": "Main high limit circuit is open; blower runs, burners off.",
+       "causes": [
+        "Dirty filter or restricted ducts",
+        "Low blower speed / failed blower",
+        "Loose limit wiring"
+       ],
+       "checks": [
+        "Check filter, ducts and static pressure",
+        "Measure temperature rise vs rating plate",
+        "Verify limit continuity with power off"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EE4",
+       "title": "Flame with no call for heat",
+       "meaning": "Flame signal present while the gas valve should be off; inducer and blower run.",
+       "causes": [
+        "Gas valve slow to close or leaking",
+        "Flame sensor circuit shorted to ground",
+        "Lingering flame"
+       ],
+       "checks": [
+        "Look for flame after the call ends",
+        "Check sensor wire for shorts",
+        "Verify gas valve closes fully"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EE5",
+       "title": "Open fuse",
+       "meaning": "Low-voltage fuse on the control is blown; all operation stops.",
+       "causes": [
+        "Short in 24 V wiring (field or internal)"
+       ],
+       "checks": [
+        "Find and repair the short before replacing the 3 A fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE6",
+       "title": "Low flame signal",
+       "meaning": "Furnace runs but flame-sense current is weak.",
+       "causes": [
+        "Dirty/oxidized sensor",
+        "Sensor out of the flame",
+        "Lazy flame from wrong gas pressure or air supply"
+       ],
+       "checks": [
+        "Clean and position sensor",
+        "Check intake piping",
+        "Compare gas pressure to rating plate"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EE7",
+       "title": "Igniter circuit problem",
+       "meaning": "Control detects a fault in the igniter circuit.",
+       "causes": [
+        "Loose or miswired igniter",
+        "Shorted igniter",
+        "Poor furnace ground",
+        "Igniter relay on control failed"
+       ],
+       "checks": [
+        "Check igniter wiring and resistance",
+        "Verify ground",
+        "Check igniter output from control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE8",
+       "title": "High-stage pressure switch stuck closed",
+       "meaning": "High-fire switch is closed at the start of the heat cycle; furnace runs low stage only.",
+       "causes": [
+        "Sticking switch contacts",
+        "Short in switch wiring"
+       ],
+       "checks": [
+        "Check high-fire switch continuity with inducer off",
+        "Inspect wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EE9",
+       "title": "High-stage pressure switch open",
+       "meaning": "High-fire switch does not close; furnace runs low stage only.",
+       "causes": [
+        "Blocked/pinched hose",
+        "Restricted vent, intake or drain",
+        "Weak inducer",
+        "Faulty switch"
+       ],
+       "checks": [
+        "Inspect hose, vent and drain",
+        "Measure inducer draft on high speed",
+        "Check wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EEA",
+       "title": "Reversed polarity / poor ground",
+       "meaning": "115 V hot and neutral reversed, or poor unit ground.",
+       "causes": [
+        "Line and neutral swapped",
+        "Bad ground"
+       ],
+       "checks": [
+        "Verify hot-to-ground 115 V, neutral-to-ground ~0 V",
+        "Correct wiring and ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEb",
+       "title": "Gas valve not energized when it should be",
+       "meaning": "External gas valve fault: board calls but valve is not powered.",
+       "causes": [
+        "Miswired or open gas valve circuit",
+        "Gas valve relay on control stuck open"
+       ],
+       "checks": [
+        "Check gas valve wiring and voltage at valve",
+        "Replace control if relay output is missing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEC",
+       "title": "Gas valve energized when it should not be",
+       "meaning": "Internal gas valve fault: voltage at valve with no call.",
+       "causes": [
+        "Miswired or shorted valve wiring",
+        "Gas valve relay on control stuck closed"
+       ],
+       "checks": [
+        "Check valve circuit wiring",
+        "Replace control if relay is stuck"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EEd",
+       "title": "Auxiliary limit open",
+       "meaning": "Aux limit in the blower compartment opened.",
+       "causes": [
+        "Power lost during a heat cycle",
+        "Dirty filter / restricted ducts",
+        "Blower too slow or failed",
+        "Loose limit wiring"
+       ],
+       "checks": [
+        "Check filter, ducts and blower speed",
+        "Verify aux limit continuity with power off"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EEF",
+       "title": "Condensate (aux) switch open",
+       "meaning": "Auxiliary/condensate float switch is open.",
+       "causes": [
+        "High water level in coil pan",
+        "Plugged drain or trap"
+       ],
+       "checks": [
+        "Clear evaporator drain, trap and piping",
+        "Verify float switch resets"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E10",
+       "title": "Grounding fault",
+       "meaning": "Control does not see a proper neutral/ground.",
+       "causes": [
+        "Poor neutral connection",
+        "Missing ground"
+       ],
+       "checks": [
+        "Verify neutral and ground wiring to the furnace and continuity to ground source"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E11",
+       "title": "Rollout switch open",
+       "meaning": "Flame rollout switch has opened.",
+       "causes": [
+        "Gas pressure too high",
+        "Misaligned burners",
+        "Restricted heat exchanger or vent"
+       ],
+       "checks": [
+        "Check gas pressure and burner alignment",
+        "Look for vent/heat exchanger restriction before resetting the rollout"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E12",
+       "title": "Redundant relay open",
+       "meaning": "Redundant gas valve relay is open when it should be closed.",
+       "causes": [
+        "Control relay failure",
+        "Wiring fault in gas valve circuit"
+       ],
+       "checks": [
+        "Check gas valve circuit wiring",
+        "Replace control if fault persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E13",
+       "title": "Redundant relay stuck closed",
+       "meaning": "Redundant gas valve relay is closed when it should be open.",
+       "causes": [
+        "Control relay welded"
+       ],
+       "checks": [
+        "Replace control"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Ed0",
+       "title": "No shared data",
+       "meaning": "Control has no model data set loaded.",
+       "causes": [
+        "New/replacement control not configured"
+       ],
+       "checks": [
+        "Load the shared data set (CoolCloud HVAC app or memory card per model)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Ed1",
+       "title": "Invalid shared data",
+       "meaning": "Shared data set rejected or invalid for this furnace.",
+       "causes": [
+        "Wrong model data"
+       ],
+       "checks": [
+        "Reload the correct data set for the model"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Ed4",
+       "title": "Invalid external shared data",
+       "meaning": "Shared data from an external source (app) is not valid.",
+       "causes": [
+        "Wrong or corrupt data file"
+       ],
+       "checks": [
+        "Reload correct data set with the CoolCloud HVAC app"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Ed5",
+       "title": "Invalid downloaded firmware",
+       "meaning": "Firmware downloaded to the control is not valid.",
+       "causes": [
+        "Interrupted or wrong download"
+       ],
+       "checks": [
+        "Repeat the download; replace control if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Ed6",
+       "title": "Unrecognized data ID",
+       "meaning": "Control does not recognise the data ID.",
+       "causes": [
+        "Data set for a different model"
+       ],
+       "checks": [
+        "Load the data set for this exact model"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb0",
+       "title": "Blower motor not running",
+       "meaning": "Circulator motor is not running when it should be.",
+       "causes": [
+        "Loose motor power leads",
+        "Open inductor (3/4 and 1 HP models)",
+        "Failed motor"
+       ],
+       "checks": [
+        "Check motor power wiring and inductor continuity",
+        "Test/replace motor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb1",
+       "title": "Blower communication lost",
+       "meaning": "Control lost communication with the blower motor.",
+       "causes": [
+        "Loose motor control leads",
+        "Failed motor",
+        "Failed control"
+       ],
+       "checks": [
+        "Check communication harness",
+        "Test motor and control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb2",
+       "title": "Blower HP mismatch",
+       "meaning": "Motor horsepower does not match the shared data set.",
+       "causes": [
+        "Wrong replacement motor",
+        "Wrong data set"
+       ],
+       "checks": [
+        "Verify motor HP vs model spec",
+        "Reload correct data set"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb3",
+       "title": "Blower in limiting mode",
+       "meaning": "Motor is limiting on power, temperature or speed; airflow below target.",
+       "causes": [
+        "Dirty filter",
+        "Restrictive/undersized ducts",
+        "High ambient temperature"
+       ],
+       "checks": [
+        "Check filter, registers and static pressure",
+        "Correct duct restrictions"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Eb4",
+       "title": "Blower lost rotor control / high current",
+       "meaning": "Motor senses lost rotor control or overcurrent.",
+       "causes": [
+        "Sudden load change or blockage",
+        "Mechanical binding"
+       ],
+       "checks": [
+        "Check filters, grilles and duct blockages",
+        "Check wheel and motor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb5",
+       "title": "Blower failed to start (10 tries)",
+       "meaning": "Motor failed to start 10 times in a row.",
+       "causes": [
+        "Obstructed wheel",
+        "Seized bearings",
+        "Failed motor"
+       ],
+       "checks": [
+        "Check for obstruction; spin wheel by hand with power off",
+        "Replace motor/wheel if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb6",
+       "title": "Blower over/under voltage or over-temp",
+       "meaning": "Motor shut down on line voltage outside range or power module overheating.",
+       "causes": [
+        "High or low line voltage",
+        "High ambient temperature"
+       ],
+       "checks": [
+        "Measure line voltage vs rating plate"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb7",
+       "title": "Blower missing data / failed 40 starts",
+       "meaning": "Motor lacks needed parameters or failed to start 40 times.",
+       "causes": [
+        "Control data problem",
+        "Locked rotor"
+       ],
+       "checks": [
+        "Verify data set on control",
+        "Check for locked rotor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eb9",
+       "title": "Low airflow",
+       "meaning": "Delivered airflow lower than demanded; may limit to low stage.",
+       "causes": [
+        "Dirty filter",
+        "Restrictive/undersized ducts"
+       ],
+       "checks": [
+        "Check filter, registers and ductwork"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EC1",
+       "title": "Network communication alarm",
+       "meaning": "Communication fault on the furnace network.",
+       "causes": [
+        "Loose/damaged comm wiring"
+       ],
+       "checks": [
+        "Check communicating wiring and connectors"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EC2",
+       "title": "E-module communication alarm",
+       "meaning": "Control lost communication with the E-module.",
+       "causes": [
+        "Loose E-module harness",
+        "Failed module"
+       ],
+       "checks": [
+        "Check E-module connection; replace if faulty"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EC3",
+       "title": "Bluetooth module communication alarm",
+       "meaning": "Control lost communication with the Bluetooth module.",
+       "causes": [
+        "Loose module connection",
+        "Failed module"
+       ],
+       "checks": [
+        "Reseat/replace Bluetooth module"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ECF",
+       "title": "Gas valve stepper motor comm error",
+       "meaning": "Control cannot communicate with the modulating gas valve stepper motor (troubleshooting table also lists 'no power to gas valve').",
+       "causes": [
+        "Stepper harness loose",
+        "No power to gas valve",
+        "Failed valve/stepper"
+       ],
+       "checks": [
+        "Check stepper harness and voltage to the gas valve",
+        "Replace valve or control as indicated"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GMVM97/AMVM97 BA Service Instructions (RS6612015R9)",
+       "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612015R9.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612015R9.pdf (Alarm Code Definition Table p. 43, 7-segment graphics; troubleshooting table pp. 47-51)"
+     ],
+     "notes": "In the R9 text layer the polarity code appears as 'EEr' and lockout as 'EED'; the 7-segment graphics on p. 43 show EEA and EE0. ECF: the alarm table calls it a gas valve stepper motor comm error, while the troubleshooting table lists 'no power to gas valve' – check both."
+    },
+    {
+     "id": "x2-goodman-gmec96-tricolor",
+     "type": "furnace",
+     "name": "GMEC96 / AMEC96 two-stage multi-speed ECM – green/amber/red LED control",
+     "models": [
+      "GMEC96",
+      "AMEC96",
+      "GCEC96",
+      "ACEC96"
+     ],
+     "codeDisplay": "Three LEDs: green = cooling/fan status, amber = heat status/warnings, red = faults. Press LAST ERROR button 1/5–5 s to replay up to 5 stored faults (2 green flashes = none); hold 5–10 s to clear.",
+     "codes": [
+      {
+       "code": "Green solid",
+       "title": "Standby",
+       "meaning": "Waiting for a call.",
+       "causes": [],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Green rapid flash",
+       "title": "Fan only",
+       "meaning": "Call for fan (G).",
+       "causes": [],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Green 1 flash",
+       "title": "Low-stage cooling",
+       "meaning": "Normal operation with Ylo + G.",
+       "causes": [],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Green 2 flashes",
+       "title": "High/single-stage cooling",
+       "meaning": "Normal operation with Y + G.",
+       "causes": [],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Amber 1 flash",
+       "title": "Low-stage heat",
+       "meaning": "Normal operation with W1.",
+       "causes": [],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Amber 2 flashes",
+       "title": "High-stage heat",
+       "meaning": "Normal operation with high or single-stage heat call.",
+       "causes": [],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Amber 3 flashes",
+       "title": "W2 without W1",
+       "meaning": "Second-stage heat call present with no first-stage call.",
+       "causes": [
+        "Thermostat or wiring fault"
+       ],
+       "checks": [
+        "Check thermostat setup and W1/W2 wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Amber 4 flashes",
+       "title": "Y without G",
+       "meaning": "Cooling call (Y or Ylo) present without G.",
+       "causes": [
+        "Thermostat or wiring fault"
+       ],
+       "checks": [
+        "Check thermostat setup and G wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Amber rapid flash",
+       "title": "Low flame signal",
+       "meaning": "Flame-sense current is low.",
+       "causes": [
+        "Dirty sensor",
+        "Poor flame or gas pressure",
+        "Bad sensor wire"
+       ],
+       "checks": [
+        "Clean sensor, check gas pressure and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Red 1 flash",
+       "title": "Flame with no call",
+       "meaning": "Flame sensed when none should be present.",
+       "causes": [
+        "Gas valve stuck open",
+        "Valve miswired",
+        "Shorted flame rod or wire"
+       ],
+       "checks": [
+        "Check valve closes; check sensor wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Red 2 flashes",
+       "title": "Pressure switch stuck closed",
+       "meaning": "Pressure switch closed with inducer off.",
+       "causes": [
+        "Faulty switch",
+        "Shorted wires",
+        "Inducer relay stuck closed"
+       ],
+       "checks": [
+        "Check switch continuity with inducer off"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 3 flashes",
+       "title": "Low-fire pressure switch open",
+       "meaning": "Low-fire switch does not close.",
+       "causes": [
+        "Faulty switch, tubing or wiring",
+        "Inducer relay failed",
+        "Vent restriction / excess length"
+       ],
+       "checks": [
+        "Inspect tubing, vent and inducer draft"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 4 flashes",
+       "title": "Limit circuit open",
+       "meaning": "Main limit, aux limit or rollout circuit is open.",
+       "causes": [
+        "High temperature rise / static",
+        "Gas pressure, burner alignment",
+        "Limit wiring"
+       ],
+       "checks": [
+        "Check rise, static, gas pressure and limit wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Red 5 flashes",
+       "title": "Limit/rollout open 15 min or fuse",
+       "meaning": "Limit or rollout open for 15 minutes, open fuse, or rollout switch tripped.",
+       "causes": [
+        "Same as 4 flashes",
+        "Blown board fuse"
+       ],
+       "checks": [
+        "Check fuse and limit/rollout circuit"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Red 6 flashes",
+       "title": "Pressure switch cycle lockout",
+       "meaning": "Pressure switch opened 5 times in one heat call.",
+       "causes": [
+        "Vent restriction",
+        "Leaking switch tubing"
+       ],
+       "checks": [
+        "Check venting and tubing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 7 flashes",
+       "title": "Lockout – ignition retries",
+       "meaning": "Flame not proven during trial for ignition, retries exhausted.",
+       "causes": [
+        "Gas pressure / valve",
+        "Front cover pressure switch",
+        "Flame rod"
+       ],
+       "checks": [
+        "Check gas, valve, igniter and flame rod"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 8 flashes",
+       "title": "Lockout – flame recycles",
+       "meaning": "Flame lost after proving too many times.",
+       "causes": [
+        "Gas pressure / valve",
+        "Front cover pressure switch",
+        "Flame rod"
+       ],
+       "checks": [
+        "Check gas pressure and flame sensing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 9 flashes",
+       "title": "Grounding or reversed polarity",
+       "meaning": "Improper ground or reversed 115 V polarity.",
+       "causes": [
+        "Hot/neutral swapped",
+        "Poor ground"
+       ],
+       "checks": [
+        "Hot to ground 115 V, neutral to ground 0 V"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 10 flashes",
+       "title": "Gas valve current with no call",
+       "meaning": "Gas valve current detected without a heat call.",
+       "causes": [
+        "Short feeding valve",
+        "Control fault"
+       ],
+       "checks": [
+        "Check valve wiring; replace control if wiring is correct"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Red 11 flashes",
+       "title": "Limit open over 5 min (blower)",
+       "meaning": "Limit circuit open more than 5 minutes, inducer running – often a blower failure.",
+       "causes": [
+        "Blower not running",
+        "Restricted airflow"
+       ],
+       "checks": [
+        "Reset power and check indoor blower operation"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Red 12 flashes",
+       "title": "Igniter relay failure",
+       "meaning": "Control igniter relay does not energize igniter.",
+       "causes": [
+        "Control failure"
+       ],
+       "checks": [
+        "Replace control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red solid",
+       "title": "Control internal fault",
+       "meaning": "Internal gas valve, micro or frequency check failure.",
+       "causes": [
+        "Failed control"
+       ],
+       "checks": [
+        "Replace control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red rapid flash",
+       "title": "Twinning error",
+       "meaning": "Twinning fault.",
+       "causes": [
+        "Twinning wiring"
+       ],
+       "checks": [
+        "Correct twinning wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Red 3 double flashes",
+       "title": "Second-stage pressure switch open",
+       "meaning": "High-fire pressure switch does not close.",
+       "causes": [
+        "Switch/tubing fault",
+        "Inducer not pulling enough draft"
+       ],
+       "checks": [
+        "Verify switch, tubing and inducer draft"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GMEC96/AMEC96 Service & Troubleshooting (RS6612013R10)",
+       "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612013R10.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612013R10.pdf (troubleshooting table pp. 58-59; wiring diagram LED legend p. 61)"
+     ],
+     "notes": "Lockout auto-resets after 1 hour, or reset by interrupting power or thermostat 1–20 s. Earlier GMEC96 control revisions may differ – confirm with the label on the unit."
+    },
+    {
+     "id": "x2-goodman-gmss9-red-led",
+     "type": "furnace",
+     "name": "GMSS92 / GMSS96 / AMSS9 single-stage – red diagnostic LED",
+     "models": [
+      "GMSS92",
+      "GMSS96",
+      "GCSS92",
+      "GCSS96",
+      "AMSS92",
+      "AMSS96",
+      "ACSS92",
+      "ACSS96",
+      "VMSS9",
+      "VCSS9"
+     ],
+     "codeDisplay": "Single red LED flash code (repeats). Code stops if power is interrupted at the disconnect or door switch.",
+     "codes": [
+      {
+       "code": "Steady on",
+       "title": "Normal",
+       "meaning": "Control powered, normal operation.",
+       "causes": [],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Off",
+       "title": "No power / control fault",
+       "meaning": "No 115 V or 24 V, blown fuse, or failed control.",
+       "causes": [
+        "Disconnect/door switch open",
+        "Blown fuse or breaker",
+        "Failed control"
+       ],
+       "checks": [
+        "Verify power, fuse and door switch"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1 flash",
+       "title": "Ignition lockout",
+       "meaning": "Too many ignition retries (3).",
+       "causes": [
+        "No gas",
+        "Front cover pressure switch open",
+        "Bad igniter/sensor",
+        "Venting problem"
+       ],
+       "checks": [
+        "Check gas, igniter, sensor and venting"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2 flashes",
+       "title": "Pressure switch stuck closed",
+       "meaning": "Switch closed with inducer off.",
+       "causes": [
+        "Sticking contacts",
+        "Shorted wiring"
+       ],
+       "checks": [
+        "Check switch with inducer off"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3 flashes",
+       "title": "Pressure switch stuck open",
+       "meaning": "Inducer runs, switch does not close.",
+       "causes": [
+        "Blocked hose/vent/drain",
+        "Weak inducer",
+        "Faulty switch"
+       ],
+       "checks": [
+        "Inspect hose, vent, drain and inducer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4 flashes",
+       "title": "Limit open",
+       "meaning": "Primary or auxiliary limit open.",
+       "causes": [
+        "Dirty filter / ducts",
+        "Low blower speed",
+        "Faulty limit"
+       ],
+       "checks": [
+        "Check airflow, rise and limit continuity"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "5 flashes",
+       "title": "Flame with no call",
+       "meaning": "Flame sensed without gas valve call.",
+       "causes": [
+        "Shorted sensor circuit",
+        "Leaking valve"
+       ],
+       "checks": [
+        "Check sensor wiring and valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "6 flashes",
+       "title": "Rollout or control fuse open",
+       "meaning": "Rollout circuit open or board fuse blown.",
+       "causes": [
+        "Flame rollout / blocked vent",
+        "Misaligned burners",
+        "Short in thermostat wiring"
+       ],
+       "checks": [
+        "Find rollout cause before reset; check fuse and 24 V wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "7 flashes",
+       "title": "Low flame signal",
+       "meaning": "Weak flame-sense current.",
+       "causes": [
+        "Dirty sensor",
+        "Lazy flame"
+       ],
+       "checks": [
+        "Clean/position sensor; check gas pressure"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "8 flashes",
+       "title": "Igniter or grounding",
+       "meaning": "Check igniter or improper grounding.",
+       "causes": [
+        "Igniter fault",
+        "Poor ground"
+       ],
+       "checks": [
+        "Check igniter circuit and ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Continuous/rapid flash",
+       "title": "Reversed polarity",
+       "meaning": "115 V (or 24 V transformer leads) reversed.",
+       "causes": [
+        "Line/neutral swapped",
+        "Orange/gray transformer wires swapped",
+        "Poor ground"
+       ],
+       "checks": [
+        "Correct polarity and ground"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GMSS9/AMSS9 Service Instructions (RS6612012R8)",
+       "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612012R8.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612012R8.pdf (troubleshooting pp. 44-45; wiring diagram LED legend pp. 60-61)"
+     ],
+     "notes": "Same scheme as goodman-furnace-red-led-legacy. The troubleshooting table lists codes 1-7 and C; the wiring diagram legend adds 8 flashes (igniter/grounding). Lockout auto-resets after one hour."
+    },
+    {
+     "id": "x2-goodman-9s-9c-3digit-full",
+     "type": "furnace",
+     "name": "GM9S / AM9S / GR9S80 single-stage and GM9C80 two-stage – full 3-digit code list",
+     "models": [
+      "GM9S92",
+      "GM9S96",
+      "GC9S96",
+      "AM9S92",
+      "AM9S96",
+      "AC9S96",
+      "VM9S96",
+      "VC9S96",
+      "GR9S80",
+      "GD9S80",
+      "AR9S80",
+      "AD9S80",
+      "VR9S80",
+      "VD9S80",
+      "GM9C80",
+      "GC9C80",
+      "AM9C80",
+      "AC9C80"
+     ],
+     "codeDisplay": "3-character 7-segment display. View stored faults: press Left/Right to L6F, press center; hold center 5–30 s to clear (display flashes - - - three times).",
+     "codes": [
+      {
+       "code": "IdL",
+       "title": "Idle",
+       "meaning": "Normal standby; no call from the thermostat.",
+       "causes": [],
+       "checks": [
+        "None needed"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "None (blank display)",
+       "title": "No display",
+       "meaning": "Control has no power or is dead.",
+       "causes": [
+        "No 115 V or 24 V",
+        "Door switch open",
+        "Blown fuse / tripped breaker",
+        "Failed control"
+       ],
+       "checks": [
+        "Verify 115 V and 24 V at the control",
+        "Check door switch, breaker and board fuse",
+        "Replace control only after power is confirmed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EE0",
+       "title": "Ignition lockout (3 retries)",
+       "meaning": "Flame never proved, or flame was lost, on all ignition tries; control locks out.",
+       "causes": [
+        "No gas / low gas pressure",
+        "Weak or misaligned igniter",
+        "Dirty or poorly connected flame sensor",
+        "Restricted vent or intake",
+        "Pressure switch opening"
+       ],
+       "checks": [
+        "Confirm gas supply and manifold pressure",
+        "Inspect igniter and sensor, clean sensor",
+        "Check flue/intake for blockage and proper length",
+        "Verify inducer performance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE1",
+       "title": "Low-stage pressure switch stuck closed",
+       "meaning": "Low-fire pressure switch reads closed before the inducer starts.",
+       "causes": [
+        "Welded switch contacts",
+        "Short in switch wiring"
+       ],
+       "checks": [
+        "Check switch continuity with inducer off",
+        "Inspect wiring for shorts"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE2",
+       "title": "Low-stage pressure switch open",
+       "meaning": "Inducer runs but the low-fire pressure switch never closes.",
+       "causes": [
+        "Blocked, pinched or misrouted hose",
+        "Blocked vent/intake or drain",
+        "Weak inducer",
+        "Faulty switch or loose wiring"
+       ],
+       "checks": [
+        "Inspect hose and drain trap",
+        "Check vent/intake for blockage",
+        "Measure inducer draft vs switch setpoint",
+        "Check wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE3",
+       "title": "Primary limit open",
+       "meaning": "Main high limit circuit is open; blower runs, burners off.",
+       "causes": [
+        "Dirty filter or restricted ducts",
+        "Low blower speed / failed blower",
+        "Loose limit wiring"
+       ],
+       "checks": [
+        "Check filter, ducts and static pressure",
+        "Measure temperature rise vs rating plate",
+        "Verify limit continuity with power off"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EE4",
+       "title": "Flame with no call for heat",
+       "meaning": "Flame signal present while the gas valve should be off; inducer and blower run.",
+       "causes": [
+        "Gas valve slow to close or leaking",
+        "Flame sensor circuit shorted to ground",
+        "Lingering flame"
+       ],
+       "checks": [
+        "Look for flame after the call ends",
+        "Check sensor wire for shorts",
+        "Verify gas valve closes fully"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EE5",
+       "title": "Open fuse",
+       "meaning": "Low-voltage fuse on the control is blown; all operation stops.",
+       "causes": [
+        "Short in 24 V wiring (field or internal)"
+       ],
+       "checks": [
+        "Find and repair the short before replacing the 3 A fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE6",
+       "title": "Low flame signal",
+       "meaning": "Furnace runs but flame-sense current is weak.",
+       "causes": [
+        "Dirty/oxidized sensor",
+        "Sensor out of the flame",
+        "Lazy flame from wrong gas pressure or air supply"
+       ],
+       "checks": [
+        "Clean and position sensor",
+        "Check intake piping",
+        "Compare gas pressure to rating plate"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EEL",
+       "title": "Igniter circuit problem",
+       "meaning": "Igniter circuit fault (same fault description as EE7 in other Goodman manuals).",
+       "causes": [
+        "Miswired or shorted igniter",
+        "Poor ground",
+        "Igniter relay on control failed"
+       ],
+       "checks": [
+        "Check igniter wiring and resistance",
+        "Verify ground",
+        "Check igniter output from control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE8",
+       "title": "High-stage pressure switch stuck closed",
+       "meaning": "High-fire switch is closed at the start of the heat cycle; furnace runs low stage only.",
+       "causes": [
+        "Sticking switch contacts",
+        "Short in switch wiring"
+       ],
+       "checks": [
+        "Check high-fire switch continuity with inducer off",
+        "Inspect wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EE9",
+       "title": "High-stage pressure switch open",
+       "meaning": "High-fire switch does not close; furnace runs low stage only.",
+       "causes": [
+        "Blocked/pinched hose",
+        "Restricted vent, intake or drain",
+        "Weak inducer",
+        "Faulty switch"
+       ],
+       "checks": [
+        "Inspect hose, vent and drain",
+        "Measure inducer draft on high speed",
+        "Check wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EEA",
+       "title": "Reversed polarity / poor ground",
+       "meaning": "115 V hot and neutral reversed, or poor unit ground.",
+       "causes": [
+        "Line and neutral swapped",
+        "Bad ground"
+       ],
+       "checks": [
+        "Verify hot-to-ground 115 V, neutral-to-ground ~0 V",
+        "Correct wiring and ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEb",
+       "title": "Gas valve not energized when it should be",
+       "meaning": "External gas valve fault: board calls but valve is not powered.",
+       "causes": [
+        "Miswired or open gas valve circuit",
+        "Gas valve relay on control stuck open"
+       ],
+       "checks": [
+        "Check gas valve wiring and voltage at valve",
+        "Replace control if relay output is missing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEC",
+       "title": "Gas valve energized when it should not be",
+       "meaning": "Internal gas valve fault: voltage at valve with no call.",
+       "causes": [
+        "Miswired or shorted valve wiring",
+        "Gas valve relay on control stuck closed"
+       ],
+       "checks": [
+        "Check valve circuit wiring",
+        "Replace control if relay is stuck"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E10",
+       "title": "Grounding fault",
+       "meaning": "Control does not see a proper neutral/ground.",
+       "causes": [
+        "Poor neutral connection",
+        "Missing ground"
+       ],
+       "checks": [
+        "Verify neutral and ground wiring to the furnace and continuity to ground source"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E11",
+       "title": "Rollout switch open",
+       "meaning": "Flame rollout switch has opened.",
+       "causes": [
+        "Gas pressure too high",
+        "Misaligned burners",
+        "Restricted heat exchanger or vent"
+       ],
+       "checks": [
+        "Check gas pressure and burner alignment",
+        "Look for vent/heat exchanger restriction before resetting the rollout"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EEn",
+       "title": "Igniter open",
+       "meaning": "Igniter circuit is open.",
+       "causes": [
+        "Loose or broken igniter wiring",
+        "Failed igniter"
+       ],
+       "checks": [
+        "Check wiring from control to igniter",
+        "Measure igniter resistance; replace if open"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEJ",
+       "title": "Inducer relay error",
+       "meaning": "Inducer relay on the control has failed.",
+       "causes": [
+        "Failed relay on control"
+       ],
+       "checks": [
+        "Replace control (manual says do not replace other parts for this code)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEH",
+       "title": "Twinning error",
+       "meaning": "Twinning function not working between two furnaces.",
+       "causes": [
+        "Missing/miswired twinning wire",
+        "Transformer phasing",
+        "Failed control"
+       ],
+       "checks": [
+        "Check twinning wiring and that both furnaces share the same 120 V supply phase",
+        "Replace control if wiring is correct"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EEE",
+       "title": "Internal control fault",
+       "meaning": "Control has detected an internal failure (IRQ loss).",
+       "causes": [
+        "Failed control",
+        "Wiring damage/miswire can also trigger"
+       ],
+       "checks": [
+        "Inspect 120 V/24 V wiring for damage",
+        "Replace control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EbL",
+       "title": "Blower current too low",
+       "meaning": "Blower draws very little current after heat-on delay; hard lockout.",
+       "causes": [
+        "Loose motor wiring",
+        "Burnt/failed motor"
+       ],
+       "checks": [
+        "Check motor wiring; verify motor runs and draws current"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EbU",
+       "title": "Blower current too high",
+       "meaning": "Blower draws too much current during inducer pre-purge; hard lockout.",
+       "causes": [
+        "Miswired/reversed motor power",
+        "Line voltage problem"
+       ],
+       "checks": [
+        "Verify motor wiring at control and line voltage"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EAF",
+       "title": "R-32 sensor communication lost",
+       "meaning": "Furnace lost the R-32 leak sensor and is in mitigation (fan only).",
+       "causes": [
+        "Not paired with R-32 cooling unit",
+        "Loose/damaged sensor wire",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check sensor wiring; replace sensor if needed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EAL",
+       "title": "R-32 leak detected",
+       "meaning": "Refrigerant sensor detected a leak; heat off, fan runs.",
+       "causes": [
+        "Refrigerant leak at indoor coil"
+       ],
+       "checks": [
+        "Leak-check the indoor coil; unit resumes after leak clears plus 5 min"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EAS",
+       "title": "R-32 sensor fault",
+       "meaning": "Refrigerant sensor reports a fault; mitigation mode.",
+       "causes": [
+        "Failed sensor"
+       ],
+       "checks": [
+        "Investigate/replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EAr",
+       "title": "A2L relay fault",
+       "meaning": "Control found a problem with its internal A2L relay; mitigation mode.",
+       "causes": [
+        "Control relay fault",
+        "Wiring on alarm terminal"
+       ],
+       "checks": [
+        "Cycle power; replace control if it persists"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GM9S92/96 Service & Troubleshooting (RS6612022R1)",
+       "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612022R1.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "GR9S80 Service & Troubleshooting (RS6621301)",
+       "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621301.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "GM9C80 Service & Troubleshooting (RS6621007R2)",
+       "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621007R2.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612022R1.pdf (pp. 29-30, 7-segment graphics)",
+      "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621007R2.pdf (pp. 33-34)",
+      "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621301.pdf (pp. 34-35)"
+     ],
+     "notes": "Supersedes the partial list in goodman-furnace-3digit-single-two-stage. EE8/EE9 apply to two-stage GM9C80 only. EbL, EbU and the EA* R-32 codes appear in the GR9S80 (RS6621301) table only – they apply to R-32 builds. In these manuals the igniter-circuit code is printed 'EEL' (7-segment graphic, clearly L), whereas other Goodman boards use EE7."
+    },
+    {
+     "id": "x2-daikin-dr96tn-dr9xsn-full",
+     "type": "furnace",
+     "name": "Daikin DR96TN / DD96TN two-stage and DR92SN / DR96SN single-stage (R-32 era, 9-speed ECM) – full code list",
+     "models": [
+      "DR96TN",
+      "DD96TN",
+      "DR92SN",
+      "DR96SN",
+      "DD96SN"
+     ],
+     "codeDisplay": "3-character 7-segment display; Err menu shows active alarm, F10 menu stores last 10 faults (press center to view; hold 5–30 s to clear).",
+     "codes": [
+      {
+       "code": "IdL",
+       "title": "Idle",
+       "meaning": "Normal standby; no call from the thermostat.",
+       "causes": [],
+       "checks": [
+        "None needed"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "None (blank display)",
+       "title": "No display",
+       "meaning": "Control has no power or is dead.",
+       "causes": [
+        "No 115 V or 24 V",
+        "Door switch open",
+        "Blown fuse / tripped breaker",
+        "Failed control"
+       ],
+       "checks": [
+        "Verify 115 V and 24 V at the control",
+        "Check door switch, breaker and board fuse",
+        "Replace control only after power is confirmed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EbL",
+       "title": "Blower current too low",
+       "meaning": "Blower draws very little current after heat-on delay; hard lockout.",
+       "causes": [
+        "Loose motor wiring",
+        "Motor L1 not on CIRC-H terminal",
+        "Wrong heat speed tap",
+        "Failed motor"
+       ],
+       "checks": [
+        "Check motor wiring and CIRC-H connection",
+        "Verify speed tap, volts and amps"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EbU",
+       "title": "Blower current too high",
+       "meaning": "Blower draws too much current during inducer pre-purge; hard lockout.",
+       "causes": [
+        "Motor power wiring reversed on control"
+       ],
+       "checks": [
+        "Check motor wiring and board connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Ed8",
+       "title": "Invalid call – check ODS",
+       "meaning": "Thermostat call not valid for the outdoor unit setting.",
+       "causes": [
+        "ODS (outdoor unit) or tonnage setting wrong"
+       ],
+       "checks": [
+        "Set ODS and tonnage to match the outdoor unit"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EE0",
+       "title": "Ignition lockout (3 retries)",
+       "meaning": "Flame never proved, or flame was lost, on all ignition tries; control locks out.",
+       "causes": [
+        "No gas / low gas pressure",
+        "Weak or misaligned igniter",
+        "Dirty or poorly connected flame sensor",
+        "Restricted vent or intake",
+        "Pressure switch opening"
+       ],
+       "checks": [
+        "Confirm gas supply and manifold pressure",
+        "Inspect igniter and sensor, clean sensor",
+        "Check flue/intake for blockage and proper length",
+        "Verify inducer performance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE1",
+       "title": "Low-stage pressure switch stuck closed",
+       "meaning": "Low-fire pressure switch reads closed before the inducer starts.",
+       "causes": [
+        "Welded switch contacts",
+        "Short in switch wiring"
+       ],
+       "checks": [
+        "Check switch continuity with inducer off",
+        "Inspect wiring for shorts"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE2",
+       "title": "Low-stage pressure switch open",
+       "meaning": "Inducer runs but the low-fire pressure switch never closes.",
+       "causes": [
+        "Blocked, pinched or misrouted hose",
+        "Blocked vent/intake or drain",
+        "Weak inducer",
+        "Faulty switch or loose wiring"
+       ],
+       "checks": [
+        "Inspect hose and drain trap",
+        "Check vent/intake for blockage",
+        "Measure inducer draft vs switch setpoint",
+        "Check wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE3",
+       "title": "Primary limit open",
+       "meaning": "Main high limit circuit is open; blower runs, burners off.",
+       "causes": [
+        "Dirty filter or restricted ducts",
+        "Low blower speed / failed blower",
+        "Loose limit wiring"
+       ],
+       "checks": [
+        "Check filter, ducts and static pressure",
+        "Measure temperature rise vs rating plate",
+        "Verify limit continuity with power off"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EE4",
+       "title": "Flame with no call for heat",
+       "meaning": "Flame signal present while the gas valve should be off; inducer and blower run.",
+       "causes": [
+        "Gas valve slow to close or leaking",
+        "Flame sensor circuit shorted to ground",
+        "Lingering flame"
+       ],
+       "checks": [
+        "Look for flame after the call ends",
+        "Check sensor wire for shorts",
+        "Verify gas valve closes fully"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EE5",
+       "title": "Open fuse",
+       "meaning": "Low-voltage fuse on the control is blown; all operation stops.",
+       "causes": [
+        "Short in 24 V wiring (field or internal)"
+       ],
+       "checks": [
+        "Find and repair the short before replacing the 3 A fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE6",
+       "title": "Low flame signal",
+       "meaning": "Furnace runs but flame-sense current is weak.",
+       "causes": [
+        "Dirty/oxidized sensor",
+        "Sensor out of the flame",
+        "Lazy flame from wrong gas pressure or air supply"
+       ],
+       "checks": [
+        "Clean and position sensor",
+        "Check intake piping",
+        "Compare gas pressure to rating plate"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EE7",
+       "title": "Igniter circuit problem",
+       "meaning": "Control detects a fault in the igniter circuit.",
+       "causes": [
+        "Loose or miswired igniter",
+        "Shorted igniter",
+        "Poor furnace ground",
+        "Igniter relay on control failed"
+       ],
+       "checks": [
+        "Check igniter wiring and resistance",
+        "Verify ground",
+        "Check igniter output from control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE8",
+       "title": "High-stage pressure switch stuck closed",
+       "meaning": "High-fire switch is closed at the start of the heat cycle; furnace runs low stage only.",
+       "causes": [
+        "Sticking switch contacts",
+        "Short in switch wiring"
+       ],
+       "checks": [
+        "Check high-fire switch continuity with inducer off",
+        "Inspect wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EE9",
+       "title": "High-stage pressure switch open",
+       "meaning": "High-fire switch does not close; furnace runs low stage only.",
+       "causes": [
+        "Blocked/pinched hose",
+        "Restricted vent, intake or drain",
+        "Weak inducer",
+        "Faulty switch"
+       ],
+       "checks": [
+        "Inspect hose, vent and drain",
+        "Measure inducer draft on high speed",
+        "Check wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E10",
+       "title": "Grounding fault",
+       "meaning": "Control does not see a proper neutral/ground.",
+       "causes": [
+        "Poor neutral connection",
+        "Missing ground"
+       ],
+       "checks": [
+        "Verify neutral and ground wiring to the furnace and continuity to ground source"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E11",
+       "title": "Rollout switch open",
+       "meaning": "Flame rollout switch has opened.",
+       "causes": [
+        "Gas pressure too high",
+        "Misaligned burners",
+        "Restricted heat exchanger or vent"
+       ],
+       "checks": [
+        "Check gas pressure and burner alignment",
+        "Look for vent/heat exchanger restriction before resetting the rollout"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EEA",
+       "title": "Reversed polarity / poor ground",
+       "meaning": "115 V hot and neutral reversed, or poor unit ground.",
+       "causes": [
+        "Line and neutral swapped",
+        "Bad ground"
+       ],
+       "checks": [
+        "Verify hot-to-ground 115 V, neutral-to-ground ~0 V",
+        "Correct wiring and ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEb",
+       "title": "Gas valve not energized when it should be",
+       "meaning": "External gas valve fault: board calls but valve is not powered.",
+       "causes": [
+        "Miswired or open gas valve circuit",
+        "Gas valve relay on control stuck open"
+       ],
+       "checks": [
+        "Check gas valve wiring and voltage at valve",
+        "Replace control if relay output is missing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEC",
+       "title": "Gas valve energized when it should not be",
+       "meaning": "Internal gas valve fault: voltage at valve with no call.",
+       "causes": [
+        "Miswired or shorted valve wiring",
+        "Gas valve relay on control stuck closed"
+       ],
+       "checks": [
+        "Check valve circuit wiring",
+        "Replace control if relay is stuck"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EEE",
+       "title": "Internal control fault",
+       "meaning": "Control has detected an internal failure (IRQ loss).",
+       "causes": [
+        "Failed control",
+        "Wiring damage/miswire can also trigger"
+       ],
+       "checks": [
+        "Inspect 120 V/24 V wiring for damage",
+        "Replace control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEH",
+       "title": "Twinning error",
+       "meaning": "Twinning function not working between two furnaces.",
+       "causes": [
+        "Missing/miswired twinning wire",
+        "Transformer phasing",
+        "Failed control"
+       ],
+       "checks": [
+        "Check twinning wiring and that both furnaces share the same 120 V supply phase",
+        "Replace control if wiring is correct"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EEJ",
+       "title": "Inducer relay error",
+       "meaning": "Inducer relay on the control has failed.",
+       "causes": [
+        "Failed relay on control"
+       ],
+       "checks": [
+        "Replace control (manual says do not replace other parts for this code)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEL",
+       "title": "Igniter circuit problem",
+       "meaning": "Igniter circuit fault (same fault description as EE7 in other Goodman manuals).",
+       "causes": [
+        "Miswired or shorted igniter",
+        "Poor ground",
+        "Igniter relay on control failed"
+       ],
+       "checks": [
+        "Check igniter wiring and resistance",
+        "Verify ground",
+        "Check igniter output from control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EEn",
+       "title": "Igniter open",
+       "meaning": "Igniter circuit is open.",
+       "causes": [
+        "Loose or broken igniter wiring",
+        "Failed igniter"
+       ],
+       "checks": [
+        "Check wiring from control to igniter",
+        "Measure igniter resistance; replace if open"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EAF",
+       "title": "R-32 sensor communication lost",
+       "meaning": "Furnace lost the R-32 leak sensor; heat off, fan runs.",
+       "causes": [
+        "Not paired with R-32 cooling unit",
+        "Loose/damaged sensor wire"
+       ],
+       "checks": [
+        "Check sensor wiring; replace sensor if needed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EAL",
+       "title": "R-32 leak detected",
+       "meaning": "Refrigerant leak detected; mitigation mode.",
+       "causes": [
+        "Refrigerant leak at indoor coil"
+       ],
+       "checks": [
+        "Leak-check the coil; operation resumes after leak clears plus 5 min"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "EAS",
+       "title": "R-32 sensor fault",
+       "meaning": "Refrigerant sensor fault; mitigation mode.",
+       "causes": [
+        "Failed sensor"
+       ],
+       "checks": [
+        "Investigate/replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EAr",
+       "title": "A2L relay fault",
+       "meaning": "Internal A2L relay issue; mitigation mode.",
+       "causes": [
+        "Wiring on ALARM terminal",
+        "Control relay fault"
+       ],
+       "checks": [
+        "Disconnect ALARM terminal wiring and cycle power; if the code clears, repair that wiring, otherwise replace control"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "DR96TN/DD96TN Service Instructions (RSD6612304R1)",
+       "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612304R1.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "DR92SN/DR96SN/DD96SN Service Instructions (RSD6612301R1)",
+       "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612301R1.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612304R1.pdf (pp. 23-27)",
+      "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612301R1.pdf (code list in troubleshooting section)"
+     ],
+     "notes": "These are multi-speed (9-tap) ECM furnaces, not the variable-speed Eb0–Eb9 blower codes in goodman-furnace-3digit-comfortbridge. EE8/EE9 apply to DR96TN/DD96TN only. RSD6612304R1 lists both EE7 (p. 26) and EEL (p. 27) with the same igniter-circuit description. EE4 and EEA descriptions for the SN models were not readable in text and were taken from the TN manual."
+    }
+   ]
+  },
+  {
+   "id": "trane",
+   "name": "Trane",
+   "family": [
+    "American Standard"
+   ],
+   "equipment": [
+    {
+     "id": "x2-trane-s9x2-s9x1-s9b1",
+     "type": "furnace",
+     "name": "S9X2 / S9X1 / S9B1 condensing furnaces – 7-segment IFC error codes",
+     "models": [
+      "S9X2",
+      "S9X1",
+      "S9B1"
+     ],
+     "codeDisplay": "3-character 7-segment display on the IFC; active error flashes alternately with status (err menu), last six in L6F. Codes shown like E3_1.",
+     "codes": [
+      {
+       "code": "E01",
+       "title": "Internal control failure",
+       "meaning": "Loss of IRQ or other internal IFC failure.",
+       "causes": [
+        "Failed IFC"
+       ],
+       "checks": [
+        "Cycle power; replace IFC if it returns"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2_1",
+       "title": "Ignition retries exceeded",
+       "meaning": "Flame never sensed; 1-hour lockout after 3 tries.",
+       "causes": [
+        "No gas / low pressure",
+        "Igniter position",
+        "Dirty sensor or burners",
+        "Poor ground"
+       ],
+       "checks": [
+        "Check inlet/manifold pressure, igniter and flame current (needs ≥0.5 µA)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2_2",
+       "title": "Flame recycles exceeded",
+       "meaning": "Flame sensed then lost; 1-hour lockout after 10 times.",
+       "causes": [
+        "Dirty sensor",
+        "Poor ground",
+        "Wind or vent problem",
+        "Condensate problem"
+       ],
+       "checks": [
+        "Check flame current, venting and gas pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2_3",
+       "title": "1st-stage gas valve not energized",
+       "meaning": "Valve not powered when it should be, 10 times in one call.",
+       "causes": [
+        "Wiring to gas valve",
+        "IFC fault"
+       ],
+       "checks": [
+        "Check 24 V at MVL/valve; replace IFC if output missing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_1",
+       "title": "1st-stage pressure switch shorted",
+       "meaning": "PS1 closed when it should be open.",
+       "causes": [
+        "Welded contacts",
+        "Wiring short"
+       ],
+       "checks": [
+        "Check PS1 continuity with inducer off; check wiring and tubing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_2",
+       "title": "1st-stage pressure switch open",
+       "meaning": "PS1 open when it should be closed.",
+       "causes": [
+        "Blocked vent/tubing",
+        "Inducer problem",
+        "Condensate backup"
+       ],
+       "checks": [
+        "Check venting, tubing, drain and inducer before replacing switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_3",
+       "title": "2nd-stage pressure switch shorted",
+       "meaning": "PS2 closed when it should be open (two-stage models).",
+       "causes": [
+        "Welded contacts",
+        "Wiring short"
+       ],
+       "checks": [
+        "Check PS2 with inducer off"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_4",
+       "title": "2nd-stage pressure switch open",
+       "meaning": "PS2 open when it should be closed (two-stage models).",
+       "causes": [
+        "Venting restriction",
+        "Weak inducer on high"
+       ],
+       "checks": [
+        "Check venting, tubing and inducer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E04",
+       "title": "Open limit",
+       "meaning": "Main limit, flame rollout or reverse-airflow limit open.",
+       "causes": [
+        "Restricted airflow / high rise",
+        "Blower not running",
+        "Over-firing / wrong orifices",
+        "Flue blockage (rollout)"
+       ],
+       "checks": [
+        "Check filter, static, rise and gas pressure; find rollout cause before resetting; never leave limits jumpered"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E05",
+       "title": "Flame with no call",
+       "meaning": "Flame sensed when it should not be present.",
+       "causes": [
+        "Gas valve leaking/slow to close",
+        "Debris in valve",
+        "Sensor wire shorted"
+       ],
+       "checks": [
+        "Check for flame with no call; inspect valve and sensor wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E6_1",
+       "title": "Reversed polarity",
+       "meaning": "Incoming line voltage polarity reversed.",
+       "causes": [
+        "Hot/neutral swapped"
+       ],
+       "checks": [
+        "Correct 120 V wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E6_2",
+       "title": "Bad ground",
+       "meaning": "Ground connection not sensed.",
+       "causes": [
+        "Missing/poor ground"
+       ],
+       "checks": [
+        "Check all ground connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E6_3",
+       "title": "Igniter relay / igniter open",
+       "meaning": "Igniter relay failed (stuck) or igniter circuit open/shorted.",
+       "causes": [
+        "Failed igniter",
+        "Wiring",
+        "IFC relay"
+       ],
+       "checks": [
+        "Check igniter resistance and wiring; replace IFC if relay fault"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E7_1",
+       "title": "Gas valve energized when it should be off",
+       "meaning": "24 V present at 1st-stage valve (MVL) with no call.",
+       "causes": [
+        "Miswiring",
+        "IFC relay stuck"
+       ],
+       "checks": [
+        "Remove heat call and check for voltage at valve; correct wiring or replace IFC"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E08",
+       "title": "Low flame current",
+       "meaning": "Flame current low but still enough to run.",
+       "causes": [
+        "Dirty sensor",
+        "Poor ground",
+        "Low gas pressure"
+       ],
+       "checks": [
+        "Clean sensor; check ground and gas pressure"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E11",
+       "title": "Gas valve relay / 2nd-stage valve fault",
+       "meaning": "1st-stage valve not energized when it should be, or valve relays stuck, or 2nd-stage valve energized/not energized incorrectly.",
+       "causes": [
+        "Valve wiring",
+        "IFC relay failure"
+       ],
+       "checks": [
+        "Check valve wiring and voltages; replace IFC if relays fail"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E12",
+       "title": "Open fuse",
+       "meaning": "Onboard 5 A fuse open or missing.",
+       "causes": [
+        "Shorted field or unit 24 V wiring",
+        "Accessory overload"
+       ],
+       "checks": [
+        "Measure 24 V amp draw; fix short before replacing fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E09",
+       "title": "Inducer limit or condensate switch open",
+       "meaning": "Inducer limit or condensate pressure switch is open.",
+       "causes": [
+        "Plugged condensate drain/trap",
+        "Improper vent installation"
+       ],
+       "checks": [
+        "Clear condensate system; verify vent within limits"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E14 / E18",
+       "title": "Start-up error (S9X2)",
+       "meaning": "Reported on some S9X2 at initial start-up; manual says not a valid fault.",
+       "causes": [
+        "Start-up glitch"
+       ],
+       "checks": [
+        "Cycle power; replace IFC only if it does not clear"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "S9B1/S9X1/S9X2 Installation, Operation & Maintenance (FNR-SVX002C-EN)",
+       "url": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX002C-EN_11212026.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX002C-EN_11212026.pdf (Table 43 pp. 97-98; E14/E18 flowchart p. 111)"
+     ],
+     "notes": "E3_3, E3_4 and 2nd-stage parts of E11 do not apply to single-stage S9X1/S9B1."
+    },
+    {
+     "id": "x2-trane-s8x2-s8x1",
+     "type": "furnace",
+     "name": "S8X2 / S8X1 80% furnaces – 7-segment IFC error codes",
+     "models": [
+      "S8X2",
+      "S8X1"
+     ],
+     "codeDisplay": "3-character 7-segment display on the IFC; err menu shows active alarms, L6F last six. Codes shown like E3_1.",
+     "codes": [
+      {
+       "code": "E01",
+       "title": "Internal control failure",
+       "meaning": "Loss of IRQ or other internal IFC failure.",
+       "causes": [
+        "Failed IFC"
+       ],
+       "checks": [
+        "Cycle power; replace IFC if it returns"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2_1",
+       "title": "Ignition retries exceeded",
+       "meaning": "Flame never sensed; 1-hour lockout after 3 tries.",
+       "causes": [
+        "No gas / low pressure",
+        "Igniter position",
+        "Dirty sensor or burners",
+        "Poor ground"
+       ],
+       "checks": [
+        "Check inlet/manifold pressure, igniter and flame current (needs ≥0.5 µA)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2_2",
+       "title": "Flame recycles exceeded",
+       "meaning": "Flame sensed then lost; 1-hour lockout after 10 times.",
+       "causes": [
+        "Dirty sensor",
+        "Poor ground",
+        "Wind or vent problem",
+        "Condensate problem"
+       ],
+       "checks": [
+        "Check flame current, venting and gas pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2_3",
+       "title": "1st-stage gas valve not energized",
+       "meaning": "Valve not powered when it should be, 10 times in one call.",
+       "causes": [
+        "Wiring to gas valve",
+        "IFC fault"
+       ],
+       "checks": [
+        "Check 24 V at MVL/valve; replace IFC if output missing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_1",
+       "title": "1st-stage pressure switch shorted",
+       "meaning": "PS1 closed when it should be open.",
+       "causes": [
+        "Welded contacts",
+        "Wiring short"
+       ],
+       "checks": [
+        "Check PS1 continuity with inducer off; check wiring and tubing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_2",
+       "title": "1st-stage pressure switch open",
+       "meaning": "PS1 open when it should be closed.",
+       "causes": [
+        "Blocked vent/tubing",
+        "Inducer problem",
+        "Condensate backup"
+       ],
+       "checks": [
+        "Check venting, tubing, drain and inducer before replacing switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_3",
+       "title": "2nd-stage pressure switch shorted",
+       "meaning": "PS2 closed when it should be open (two-stage models).",
+       "causes": [
+        "Welded contacts",
+        "Wiring short"
+       ],
+       "checks": [
+        "Check PS2 with inducer off"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_4",
+       "title": "2nd-stage pressure switch open",
+       "meaning": "PS2 open when it should be closed (two-stage models).",
+       "causes": [
+        "Venting restriction",
+        "Weak inducer on high"
+       ],
+       "checks": [
+        "Check venting, tubing and inducer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E04",
+       "title": "Open limit",
+       "meaning": "Main limit, flame rollout or reverse-airflow limit open.",
+       "causes": [
+        "Restricted airflow / high rise",
+        "Blower not running",
+        "Over-firing / wrong orifices",
+        "Flue blockage (rollout)"
+       ],
+       "checks": [
+        "Check filter, static, rise and gas pressure; find rollout cause before resetting; never leave limits jumpered"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E05",
+       "title": "Flame with no call",
+       "meaning": "Flame sensed when it should not be present.",
+       "causes": [
+        "Gas valve leaking/slow to close",
+        "Debris in valve",
+        "Sensor wire shorted"
+       ],
+       "checks": [
+        "Check for flame with no call; inspect valve and sensor wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E6_1",
+       "title": "Reversed polarity",
+       "meaning": "Incoming line voltage polarity reversed.",
+       "causes": [
+        "Hot/neutral swapped"
+       ],
+       "checks": [
+        "Correct 120 V wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E6_2",
+       "title": "Bad ground",
+       "meaning": "Ground connection not sensed.",
+       "causes": [
+        "Missing/poor ground"
+       ],
+       "checks": [
+        "Check all ground connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E6_3",
+       "title": "Igniter relay / igniter open",
+       "meaning": "Igniter relay failed (stuck) or igniter circuit open/shorted.",
+       "causes": [
+        "Failed igniter",
+        "Wiring",
+        "IFC relay"
+       ],
+       "checks": [
+        "Check igniter resistance and wiring; replace IFC if relay fault"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E7_1",
+       "title": "Gas valve energized when it should be off",
+       "meaning": "24 V present at 1st-stage valve (MVL) with no call.",
+       "causes": [
+        "Miswiring",
+        "IFC relay stuck"
+       ],
+       "checks": [
+        "Remove heat call and check for voltage at valve; correct wiring or replace IFC"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E08",
+       "title": "Low flame current",
+       "meaning": "Flame current low but still enough to run.",
+       "causes": [
+        "Dirty sensor",
+        "Poor ground",
+        "Low gas pressure"
+       ],
+       "checks": [
+        "Clean sensor; check ground and gas pressure"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E11",
+       "title": "Gas valve relay / 2nd-stage valve fault",
+       "meaning": "1st-stage valve not energized when it should be, or valve relays stuck, or 2nd-stage valve energized/not energized incorrectly.",
+       "causes": [
+        "Valve wiring",
+        "IFC relay failure"
+       ],
+       "checks": [
+        "Check valve wiring and voltages; replace IFC if relays fail"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E12",
+       "title": "Open fuse",
+       "meaning": "Onboard 5 A fuse open or missing.",
+       "causes": [
+        "Shorted field or unit 24 V wiring",
+        "Accessory overload"
+       ],
+       "checks": [
+        "Measure 24 V amp draw; fix short before replacing fuse"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "S8X1/S8X2 Installation, Operation & Maintenance (FNR-SVX008A-EN)",
+       "url": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX008A-EN_10312026.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX008A-EN_10312026.pdf (Table 34 pp. 60-61)"
+     ],
+     "notes": "E3_3, E3_4 and 2nd-stage parts of E11 do not apply to single-stage S8X1. No E09 on these non-condensing units."
+    },
+    {
+     "id": "x2-trane-s9v2-vs-full",
+     "type": "furnace",
+     "name": "S9V2-VS two-stage variable-speed – full 7-segment fault list",
+     "models": [
+      "S9V2"
+     ],
+     "codeDisplay": "3-character 7-segment display; active error E*.* (shown like E3_1 or E04) alternates with system mode. L6F menu holds last 6 faults (hold Option 5 s to clear).",
+     "codes": [
+      {
+       "code": "E01",
+       "title": "Internal control failure",
+       "meaning": "Loss of IRQ or other internal IFC failure.",
+       "causes": [
+        "Failed IFC"
+       ],
+       "checks": [
+        "Cycle power; replace IFC if it returns"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2_1",
+       "title": "Ignition retries exceeded",
+       "meaning": "Flame never sensed; 1-hour lockout after 3 tries.",
+       "causes": [
+        "No gas / low pressure",
+        "Igniter position",
+        "Dirty sensor or burners",
+        "Poor ground"
+       ],
+       "checks": [
+        "Check inlet/manifold pressure, igniter and flame current (needs ≥0.5 µA)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2_2",
+       "title": "Flame recycles exceeded",
+       "meaning": "Flame sensed then lost; 1-hour lockout after 10 times.",
+       "causes": [
+        "Dirty sensor",
+        "Poor ground",
+        "Wind or vent problem",
+        "Condensate problem"
+       ],
+       "checks": [
+        "Check flame current, venting and gas pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2_3",
+       "title": "1st-stage gas valve not energized",
+       "meaning": "Valve not powered when it should be, 10 times in one call.",
+       "causes": [
+        "Wiring to gas valve",
+        "IFC fault"
+       ],
+       "checks": [
+        "Check 24 V at MVL/valve; replace IFC if output missing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_1",
+       "title": "1st-stage pressure switch shorted",
+       "meaning": "PS1 closed when it should be open.",
+       "causes": [
+        "Welded contacts",
+        "Wiring short"
+       ],
+       "checks": [
+        "Check PS1 continuity with inducer off; check wiring and tubing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_2",
+       "title": "1st-stage pressure switch open",
+       "meaning": "PS1 open when it should be closed.",
+       "causes": [
+        "Blocked vent/tubing",
+        "Inducer problem",
+        "Condensate backup"
+       ],
+       "checks": [
+        "Check venting, tubing, drain and inducer before replacing switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_3",
+       "title": "2nd-stage pressure switch shorted",
+       "meaning": "PS2 closed when it should be open (two-stage models).",
+       "causes": [
+        "Welded contacts",
+        "Wiring short"
+       ],
+       "checks": [
+        "Check PS2 with inducer off"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3_4",
+       "title": "2nd-stage pressure switch open",
+       "meaning": "PS2 open when it should be closed (two-stage models).",
+       "causes": [
+        "Venting restriction",
+        "Weak inducer on high"
+       ],
+       "checks": [
+        "Check venting, tubing and inducer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E04",
+       "title": "Open limit",
+       "meaning": "Main limit, flame rollout or reverse-airflow limit open.",
+       "causes": [
+        "Restricted airflow / high rise",
+        "Blower not running",
+        "Over-firing / wrong orifices",
+        "Flue blockage (rollout)"
+       ],
+       "checks": [
+        "Check filter, static, rise and gas pressure; find rollout cause before resetting; never leave limits jumpered"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E05",
+       "title": "Flame with no call",
+       "meaning": "Flame sensed when it should not be present.",
+       "causes": [
+        "Gas valve leaking/slow to close",
+        "Debris in valve",
+        "Sensor wire shorted"
+       ],
+       "checks": [
+        "Check for flame with no call; inspect valve and sensor wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E6_1",
+       "title": "Reversed polarity",
+       "meaning": "Incoming line voltage polarity reversed.",
+       "causes": [
+        "Hot/neutral swapped"
+       ],
+       "checks": [
+        "Correct 120 V wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E6_2",
+       "title": "Bad ground",
+       "meaning": "Ground connection not sensed.",
+       "causes": [
+        "Missing/poor ground"
+       ],
+       "checks": [
+        "Check all ground connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E6_3",
+       "title": "Igniter relay / igniter open",
+       "meaning": "Igniter relay failed (stuck) or igniter circuit open/shorted.",
+       "causes": [
+        "Failed igniter",
+        "Wiring",
+        "IFC relay"
+       ],
+       "checks": [
+        "Check igniter resistance and wiring; replace IFC if relay fault"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E7_1",
+       "title": "Gas valve energized when it should be off",
+       "meaning": "24 V present at 1st-stage valve (MVL) with no call.",
+       "causes": [
+        "Miswiring",
+        "IFC relay stuck"
+       ],
+       "checks": [
+        "Remove heat call and check for voltage at valve; correct wiring or replace IFC"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E08",
+       "title": "Low flame current",
+       "meaning": "Flame current low but still enough to run.",
+       "causes": [
+        "Dirty sensor",
+        "Poor ground",
+        "Low gas pressure"
+       ],
+       "checks": [
+        "Clean sensor; check ground and gas pressure"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E11",
+       "title": "Gas valve relay / 2nd-stage valve fault",
+       "meaning": "1st-stage valve not energized when it should be, or valve relays stuck, or 2nd-stage valve energized/not energized incorrectly.",
+       "causes": [
+        "Valve wiring",
+        "IFC relay failure"
+       ],
+       "checks": [
+        "Check valve wiring and voltages; replace IFC if relays fail"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E12",
+       "title": "Open fuse",
+       "meaning": "Onboard 5 A fuse open or missing.",
+       "causes": [
+        "Shorted field or unit 24 V wiring",
+        "Accessory overload"
+       ],
+       "checks": [
+        "Measure 24 V amp draw; fix short before replacing fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2_4",
+       "title": "High-limit output not sensed",
+       "meaning": "High limit output relay (HLO) not closed when it should be, 10 times.",
+       "causes": [
+        "IFC relay",
+        "Limit wiring"
+       ],
+       "checks": [
+        "Check 24 V at HLO; replace IFC per flowchart"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E7_2",
+       "title": "Redundant HLO relay closed",
+       "meaning": "Internal error: redundant HLO relay closed when it should not be.",
+       "causes": [
+        "IFC failure"
+       ],
+       "checks": [
+        "Replace IFC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E09",
+       "title": "Condensate switch or inducer limit open",
+       "meaning": "Condensate pressure switch open (drain not flowing) or inducer limit open (venting problem).",
+       "causes": [
+        "Plugged drain/trap",
+        "Improper vent installation"
+       ],
+       "checks": [
+        "Clear condensate; verify vent length/terminations; let inducer limit cool"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E10",
+       "title": "Inducer/blower micro comm error",
+       "meaning": "Internal error between the inducer and blower micro-processors.",
+       "causes": [
+        "IFC failure"
+       ],
+       "checks": [
+        "Replace IFC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E13",
+       "title": "Blower motor ID mismatch",
+       "meaning": "Blower HP or OEM ID does not match the personality module.",
+       "causes": [
+        "Wrong personality module",
+        "Wrong replacement motor"
+       ],
+       "checks": [
+        "Verify PM matches nameplate; verify motor HP"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E14",
+       "title": "Personality module unreadable",
+       "meaning": "Personality module missing or cannot be read.",
+       "causes": [
+        "PM not installed/seated",
+        "PM not programmed",
+        "IFC fault"
+       ],
+       "checks": [
+        "Install/seat PM; replace if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E15",
+       "title": "Personality module data corrupted",
+       "meaning": "PM and IFC information corrupted.",
+       "causes": [
+        "Corrupt PM",
+        "Faulty IFC"
+       ],
+       "checks": [
+        "Replace PM or IFC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E17",
+       "title": "No return signal from blower",
+       "meaning": "IFC gets no reply from the blower motor.",
+       "causes": [
+        "Comm connector not seated",
+        "Motor wiring",
+        "Failed motor"
+       ],
+       "checks": [
+        "Seat 4-pin and 12-pin connectors; check continuity; replace motor if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E18",
+       "title": "IFC does not see own message",
+       "meaning": "IFC does not see its own send message on the motor bus.",
+       "causes": [
+        "Harness fault",
+        "IFC fault"
+       ],
+       "checks": [
+        "Unplug motor comm, recheck; verify harness; replace IFC"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "S9V2 Installation, Operation & Maintenance (FNR-SVX001D-EN)",
+       "url": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX001D-EN_11212026.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX001D-EN_11212026.pdf (status/menu pp. 80-82; fault-code flowcharts pp. 83-94)"
+     ],
+     "notes": "Fault numbers taken from the flowchart headings (1, 2.1–2.4, 3.1–3.4, 4, 5, 6.1–6.3, 7.1–7.2, 8–15, 17, 18); display format per the manual's examples (E3_1, E04). No fault 16 is listed. Complements trane-furnace-s9v2-vs, which only had status codes."
+    }
+   ]
+  },
+  {
+   "id": "lennox",
+   "name": "Lennox",
+   "family": [
+    "Ducane",
+    "Armstrong Air",
+    "Concord"
+   ],
+   "equipment": [
+    {
+     "id": "x2-lennox-ahc-missing",
+     "type": "air_handler",
+     "name": "Air handler AHC 7-segment control – codes missing from lennox-ahc-7seg",
+     "models": [
+      "Lennox air handler AHC control (document 508662-01)"
+     ],
+     "codeDisplay": "7-segment display; Error Code Recall mode lists last 10 codes (E000 = none).",
+     "codes": [
+      {
+       "code": "E132",
+       "title": "Control software corrupted",
+       "meaning": "Air-handler control software is corrupted.",
+       "causes": [
+        "Control memory fault"
+       ],
+       "checks": [
+        "Replace the air-handler control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E201",
+       "title": "Blower motor communication lost",
+       "meaning": "System lost communication with the indoor blower motor.",
+       "causes": [
+        "Loose motor wiring",
+        "No power to motor",
+        "Failed motor"
+       ],
+       "checks": [
+        "Check motor power and communication wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E295",
+       "title": "Blower motor overheating",
+       "meaning": "Indoor blower motor is over temperature.",
+       "causes": [
+        "Worn bearings",
+        "High amp draw / restriction"
+       ],
+       "checks": [
+        "Check bearings and amp draw; replace motor if needed"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Air Handler Control 7-Segment Display & Configuration Guide 508662-01",
+       "url": "https://www.lennox.com/dA/c634162810/508662-01.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.lennox.com/dA/c634162810/508662-01.pdf (page 1, read from image)"
+     ],
+     "notes": "Adds the three codes left out of lennox-ahc-7seg. E201 and E295 for furnaces are already in lennox-furnace-7seg-vs."
+    }
+   ]
+  }
+ ]
+}

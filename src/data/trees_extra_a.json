@@ -1,0 +1,1399 @@
+{
+ "trees": [
+  {
+   "id": "airflow-weak",
+   "title": "Weak airflow at the registers",
+   "type": "general",
+   "summary": "Split blower vs. restriction vs. leakage: filter, frozen coil, static pressure, coil drop, speed settings, duct leaks, dampers.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is the indoor blower actually running during the call?",
+     "yes": "n3",
+     "no": "n2",
+     "hint": "Listen at the cabinet and feel for air at a register close to the unit."
+    },
+    "n2": {
+     "goto": "furnace-blower",
+     "why": "Blower is not running; diagnose the blower circuit first."
+    },
+    "n3": {
+     "q": "Is the weak airflow at every register in the house (not just a few rooms)?",
+     "yes": "n4",
+     "no": "n20"
+    },
+    "n4": {
+     "q": "Is the filter clean, the correct size, and sealed in its rack with no gaps for air to bypass?",
+     "yes": "n6",
+     "no": "n5",
+     "hint": "A 1-inch MERV 11\u201313 filter can choke a system sized for a basic filter. Check the filter's pressure drop if in doubt."
+    },
+    "n5": {
+     "end": "Replace the filter with the correct size and seal the rack/door. If the customer wants high-MERV filtration, move to a 4\u20135 inch media cabinet so the pressure drop stays low. Recheck airflow."
+    },
+    "n6": {
+     "q": "Is there frost or ice on the suction line, indoor coil or at the service valve?",
+     "yes": "n7",
+     "no": "n8"
+    },
+    "n7": {
+     "goto": "ac-frozen-coil",
+     "why": "A frozen coil blocks airflow; clear it and find the cause."
+    },
+    "n8": {
+     "action": "Drill test ports and measure total external static pressure (TESP): return side between filter and blower, supply side above the coil. Add the two readings ignoring sign.",
+     "next": "n9",
+     "hint": "Most residential equipment is rated at 0.5 in. w.c.; many fan tables run to 0.8\u20131.0. Plug the test ports when done."
+    },
+    "n9": {
+     "q": "Is TESP above the equipment's rated external static?",
+     "yes": "n10",
+     "no": "n15"
+    },
+    "n10": {
+     "q": "Is most of the pressure drop on the return side (return reading more negative than roughly \u20130.2 to \u20130.3 in. w.c. after the filter)?",
+     "yes": "n11",
+     "no": "n12"
+    },
+    "n11": {
+     "end": "Return is restrictive. Check for blocked or closed return grilles, a single small return, crushed return flex, or an undersized filter grille. Add return area or a second return; keep filter-grille face velocity around 300 FPM or less. Recheck TESP."
+    },
+    "n12": {
+     "q": "Is the pressure drop across the indoor coil higher than the manufacturer's wet-coil value for this airflow (commonly above ~0.3 in. w.c.)?",
+     "yes": "n13",
+     "no": "n14",
+     "hint": "Measure between the cabinet outlet below the coil and the supply plenum above it."
+    },
+    "n13": {
+     "end": "Indoor coil is loaded. With power off, inspect the entering face, clean with an approved non-acid coil cleaner and flush, comb fins, and clear the drain. Fix the cause: filter bypass, missing filter, or return leaks pulling in dust.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n14": {
+     "end": "Restriction is on the supply side: closed or partly closed trunk dampers, crushed or kinked flex, undersized trunk, an electronic air cleaner or other accessory in the supply, or too many sharp fittings. Correct the restriction and recheck TESP and airflow."
+    },
+    "n15": {
+     "q": "Is the blower set for the right airflow for this tonnage (about 350\u2013400 CFM per ton in cooling) per the fan table at the measured static?",
+     "yes": "n17",
+     "no": "n16",
+     "hint": "PSC: check the speed tap wire on COOL. ECM/X13: check the tap terminal. Variable-speed: check DIP switches or the board/thermostat airflow profile and the tonnage setting."
+    },
+    "n16": {
+     "end": "Correct the speed tap or ECM/variable-speed settings to match tonnage. Afterward confirm temperature rise in heat is within the nameplate range and the coil does not run below freezing in cooling.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n17": {
+     "q": "Is the blower wheel clean and the motor reaching normal speed (wheel tight on shaft, PSC capacitor within rating, motor amps reasonable)?",
+     "yes": "n18",
+     "no": "n17a"
+    },
+    "n17a": {
+     "end": "Pull and clean the blower wheel, tighten the set screw on the flat of the shaft, replace a capacitor that tests weak, and replace a motor or ECM module that won't reach speed.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n18": {
+     "action": "Inspect the ductwork you can reach: plenum seams, trunk-to-plenum joints, takeoffs, boots, panned returns, and every flex connection in the attic, crawlspace or garage.",
+     "next": "n19"
+    },
+    "n19": {
+     "q": "Did you find disconnected, torn or heavily leaking ductwork?",
+     "yes": "n19a",
+     "no": "n19b"
+    },
+    "n19a": {
+     "end": "Reconnect with an inner tie and outer tie on flex, seal joints with mastic or UL 181 tape, and repair torn jackets. Retest airflow; recommend a duct leakage test if the system has a lot of duct in unconditioned space."
+    },
+    "n19b": {
+     "action": "Measure total system airflow (flow plate, flow hood at all registers, or temperature-rise method on a furnace) and compare with the target CFM.",
+     "next": "n19c"
+    },
+    "n19c": {
+     "q": "Is the measured total airflow close to the target?",
+     "yes": "n19d",
+     "no": "n19e"
+    },
+    "n19d": {
+     "goto": "uneven-temps",
+     "why": "Total airflow is fine; the complaint is distribution between rooms."
+    },
+    "n19e": {
+     "end": "Low static, correct speed setting and still low delivered air points to hidden leakage (inside walls, chases, or building cavities used as returns) or a weak blower. Perform a duct leakage test and verify blower performance against the fan table."
+    },
+    "n20": {
+     "q": "Are any manual balancing dampers or zone dampers on the weak runs closed or partly closed?",
+     "yes": "n21",
+     "no": "n22",
+     "hint": "Look for damper handles near the takeoffs on the trunk."
+    },
+    "n21": {
+     "q": "Is this a zoned system with motorized dampers?",
+     "yes": "n21a",
+     "no": "n21b"
+    },
+    "n21a": {
+     "goto": "zoning-issues",
+     "why": "A motorized damper may not be opening."
+    },
+    "n21b": {
+     "end": "Open and rebalance the manual dampers, then mark the final positions on the duct so they don't get moved again."
+    },
+    "n22": {
+     "action": "Check the weak registers for furniture, rugs or closed louvers. Then follow the run back: crushed or kinked flex, long sagging runs, a disconnected boot, or a takeoff that's lifted off the trunk.",
+     "next": "n23"
+    },
+    "n23": {
+     "q": "Did you find a physical problem on the weak run?",
+     "yes": "n23a",
+     "no": "n23b"
+    },
+    "n23a": {
+     "end": "Repair it: reconnect and seal, pull flex tight and support it every 4\u20135 feet, replace crushed sections, and use a proper takeoff. Recheck register airflow."
+    },
+    "n23b": {
+     "goto": "uneven-temps",
+     "why": "Weak runs have no obvious defect; treat as a distribution/design problem."
+    }
+   }
+  },
+  {
+   "id": "uneven-temps",
+   "title": "Uneven temperatures / hot or cold rooms",
+   "type": "general",
+   "summary": "Decide whether it's capacity, controls, airflow to the room, room pressure, duct losses or the room's own load.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is the whole house uncomfortable (not just certain rooms or floors)?",
+     "yes": "n2",
+     "no": "n4"
+    },
+    "n2": {
+     "q": "Is the equipment failing to reach the thermostat setpoint?",
+     "yes": "n2a",
+     "no": "n3"
+    },
+    "n2a": {
+     "q": "Is the system in cooling mode?",
+     "yes": "n2b",
+     "no": "n2c"
+    },
+    "n2b": {
+     "goto": "ac-runs-no-cool",
+     "why": "Whole house warm in cooling; check capacity."
+    },
+    "n2c": {
+     "q": "Is the heat source a heat pump?",
+     "yes": "n2d",
+     "no": "n2e"
+    },
+    "n2d": {
+     "goto": "hp-not-heating",
+     "why": "Whole house cold on heat pump heat."
+    },
+    "n2e": {
+     "goto": "furnace-no-heat",
+     "why": "Whole house cold on furnace heat."
+    },
+    "n3": {
+     "q": "Does the thermostat read within about 2\u00b0F of a calibrated thermometer placed beside it?",
+     "yes": "n3b",
+     "no": "n3a"
+    },
+    "n3a": {
+     "goto": "thermostat-wrong-temp",
+     "why": "The thermostat may be satisfied while the house is not."
+    },
+    "n3b": {
+     "q": "In cooling, is indoor relative humidity above about 55%?",
+     "yes": "n3c",
+     "no": "n3d",
+     "hint": "A house at 75\u00b0F and 65% RH feels warmer than 75\u00b0F at 45%."
+    },
+    "n3c": {
+     "goto": "humidity-high",
+     "why": "High humidity is making the house feel warm."
+    },
+    "n3d": {
+     "end": "Equipment and thermostat are doing their job. Look at stratification (try continuous low-speed fan on ECM blowers), setpoint expectations, and envelope issues such as missing insulation or air leaks."
+    },
+    "n4": {
+     "q": "Is the difference mainly between floors (upstairs hot, downstairs cold or the reverse)?",
+     "yes": "n5",
+     "no": "n8"
+    },
+    "n5": {
+     "q": "Is the house zoned with motorized dampers?",
+     "yes": "n5a",
+     "no": "n6"
+    },
+    "n5a": {
+     "goto": "zoning-issues",
+     "why": "Floor-to-floor imbalance on a zoned system."
+    },
+    "n6": {
+     "action": "Measure supply air temperature and airflow at the upstairs registers and confirm the upper floor has return paths.",
+     "next": "n7",
+     "hint": "Upper floors need more airflow in cooling and less in heating; a single central return downstairs often starves upstairs."
+    },
+    "n7": {
+     "q": "Does the upper floor have its own return(s) or transfer grilles from each closed room?",
+     "yes": "n7b",
+     "no": "n7a"
+    },
+    "n7a": {
+     "end": "Add returns to the upper floor (high-wall returns help in cooling). Without them, upstairs supply air can't move and the floor stays hot."
+    },
+    "n7b": {
+     "end": "Rebalance seasonally with trunk dampers, use continuous low-speed fan to mix air, and check attic duct insulation and attic ventilation. If the imbalance is large, recommend zoning or a separate system for the upper floor."
+    },
+    "n8": {
+     "q": "Is the problem room on a long run, at the end of a trunk, or the last takeoff?",
+     "yes": "n9",
+     "no": "n11"
+    },
+    "n9": {
+     "action": "Measure airflow at the room's register(s) with a flow hood and compare with the room's design CFM (from a load calc, or by its share of the floor area).",
+     "next": "n10"
+    },
+    "n10": {
+     "q": "Is the room's airflow well below its design CFM?",
+     "yes": "n10a",
+     "no": "n11"
+    },
+    "n10a": {
+     "goto": "airflow-weak",
+     "why": "The room isn't getting enough air."
+    },
+    "n11": {
+     "q": "Does the room temperature get noticeably worse when its door is closed?",
+     "yes": "n12",
+     "no": "n13"
+    },
+    "n12": {
+     "end": "The room has no return path and pressurizes, which chokes its supply. Add a transfer grille, jumper duct, or a dedicated return, or undercut the door. Aim for under about 3 Pa difference between the room and the hall with the door closed and the blower running."
+    },
+    "n13": {
+     "q": "Does the room have a high load (large west or south glass, a room over the garage, bonus room with knee walls, poor insulation)?",
+     "yes": "n13a",
+     "no": "n14"
+    },
+    "n13a": {
+     "end": "The room's load exceeds what its duct can deliver. Options: upsize the run, add a second supply, improve insulation/windows, or add a ductless head for that room."
+    },
+    "n14": {
+     "action": "Measure the air temperature at the room's register and at the supply plenum during the same cycle.",
+     "next": "n15"
+    },
+    "n15": {
+     "q": "Is the register more than about 3\u20135\u00b0F warmer (cooling) or colder (heating) than the plenum?",
+     "yes": "n15a",
+     "no": "n15b"
+    },
+    "n15a": {
+     "end": "The run is losing heat through the duct wall or leaking. Check for a disconnect, missing or wet insulation, or a run lying on a hot attic deck. Seal and insulate (R-8 in attics where code requires)."
+    },
+    "n15b": {
+     "end": "Airflow and delivered temperature are fine. The thermostat's location may not represent this room; consider a remote sensor/averaging or a room-specific solution."
+    }
+   }
+  },
+  {
+   "id": "humidity-high",
+   "title": "High indoor humidity / clammy house",
+   "type": "general",
+   "summary": "Check fan mode, airflow per ton, run time/sizing, evaporator temperature and charge, then outside-moisture sources and dehumidification.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is it cooling season with the AC running?",
+     "yes": "n2",
+     "no": "n20",
+     "hint": "Measure indoor RH with a calibrated meter; above ~55\u201360% is a complaint-level reading."
+    },
+    "n2": {
+     "q": "Does the system reach the thermostat setpoint?",
+     "yes": "n3",
+     "no": "n2a"
+    },
+    "n2a": {
+     "goto": "ac-runs-no-cool",
+     "why": "System isn't keeping up; fix capacity first."
+    },
+    "n3": {
+     "q": "Is the indoor fan set to ON (continuous) instead of AUTO?",
+     "yes": "n4",
+     "no": "n5"
+    },
+    "n4": {
+     "end": "With continuous fan, water on the coil re-evaporates back into the house after each cycle. Set the fan to AUTO, or use a thermostat with a dehumidify fan-off delay."
+    },
+    "n5": {
+     "action": "Determine the cooling airflow: measured static on the fan table, a flow plate, or a temperature split check.",
+     "next": "n6"
+    },
+    "n6": {
+     "q": "Is the airflow above about 400 CFM per ton, or set to a high/'dry climate' profile?",
+     "yes": "n7",
+     "no": "n8"
+    },
+    "n7": {
+     "end": "Reduce cooling airflow to roughly 350 CFM/ton, or enable dehumidify mode (variable-speed DEHUM input or thermostat dehumidify output). Confirm the coil stays above freezing and recheck superheat/subcooling after the change.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n8": {
+     "q": "Is the system short cycling \u2014 run cycles under about 10 minutes on a warm day?",
+     "yes": "n9",
+     "no": "n10"
+    },
+    "n9": {
+     "end": "Oversized equipment satisfies temperature before it removes moisture. Short-term: lower airflow, enable dehumidify, and widen the thermostat cycle rate. Long-term: two-stage/variable-capacity or a dedicated dehumidifier; size replacements with a load calculation."
+    },
+    "n10": {
+     "action": "Check the refrigerant circuit: suction saturation (evaporator) temperature, superheat for fixed metering, subcooling for TXV/EEV, against the manufacturer's targets.",
+     "next": "n11"
+    },
+    "n11": {
+     "q": "Is the evaporator saturation temperature higher than about 45\u00b0F?",
+     "yes": "n12",
+     "no": "n13",
+     "hint": "A coil needs to run roughly in the low-40s \u00b0F to pull good moisture."
+    },
+    "n12": {
+     "q": "Do superheat/subcooling readings point to a low charge?",
+     "yes": "n12a",
+     "no": "n12b"
+    },
+    "n12a": {
+     "end": "Low charge. Leak-search before adding refrigerant, repair, evacuate if opened, and weigh in or charge to the manufacturer's target.",
+     "warn": "A2L system (R-454B, R-32)? Use an A2L-rated recovery machine, vacuum pump and leak detector, keep ignition sources away, and follow the OEM's purge and brazing steps."
+    },
+    "n12b": {
+     "end": "Charge looks right but the coil is warm: verify the indoor coil matches the outdoor unit, the TXV bulb is tight and insulated on the suction line, and airflow isn't high. A mismatched or oversized coil dehumidifies poorly."
+    },
+    "n13": {
+     "q": "Is there an obvious outside moisture source (ventilation system, open crawlspace, leaky return duct in crawl/attic, unvented bath/kitchen fans, humidifier left on)?",
+     "yes": "n14",
+     "no": "n17"
+    },
+    "n14": {
+     "q": "Is a whole-house humidifier installed and still active?",
+     "yes": "n14a",
+     "no": "n15"
+    },
+    "n14a": {
+     "end": "Turn the humidifier off for the cooling season: close its water supply and the bypass damper. Check the solenoid isn't leaking through when de-energized."
+    },
+    "n15": {
+     "q": "Are there return duct leaks or a panned return in a crawlspace, attic or garage?",
+     "yes": "n15a",
+     "no": "n16"
+    },
+    "n15a": {
+     "end": "Seal return leaks with mastic. A return leak in a humid crawlspace or attic brings outdoor moisture straight into the system."
+    },
+    "n16": {
+     "end": "Check mechanical ventilation (fresh-air damper, ERV/HRV) runs at the design rate and not more; an ERV or a ventilating dehumidifier handles humid outdoor air better than a plain fresh-air damper. Make sure bath and kitchen fans vent outdoors, and address crawlspace moisture (vapor barrier, encapsulation)."
+    },
+    "n17": {
+     "q": "Is condensate draining freely (no standing water in the pan or a wet coil after shutdown)?",
+     "yes": "n18",
+     "no": "n17a"
+    },
+    "n17a": {
+     "goto": "ac-water-leak",
+     "why": "Standing condensate re-evaporates into the airstream."
+    },
+    "n18": {
+     "end": "The latent load is more than the AC can handle at its current setup. Recommend a whole-house dehumidifier ducted to the system (setpoint around 50%), or variable-speed equipment with active dehumidification."
+    },
+    "n20": {
+     "q": "Is it heating season (condensation on windows, damp feel)?",
+     "yes": "n21",
+     "no": "n22"
+    },
+    "n21": {
+     "q": "Is a humidifier installed?",
+     "yes": "n21a",
+     "no": "n21b"
+    },
+    "n21a": {
+     "end": "Lower the humidistat to suit outdoor temperature (lower outdoors = lower indoor RH target) or install an outdoor-reset humidistat. Check the humidifier only runs during a heat call."
+    },
+    "n21b": {
+     "end": "Find the moisture source: occupants, drying clothes, unvented gas appliances, wet basement/crawl, or a house too tight without ventilation. Add or verify mechanical ventilation and exhaust fans.",
+     "warn": "Unvented or spilling combustion appliances add moisture AND carbon monoxide. CO-test every combustion appliance."
+    },
+    "n22": {
+     "end": "Shoulder season with little cooling load: the AC won't run long enough to dehumidify. Recommend a dedicated dehumidifier or equipment with a dehumidify mode, and control ventilation rates."
+    }
+   }
+  },
+  {
+   "id": "humidity-low",
+   "title": "Low indoor humidity / dry air in winter",
+   "type": "general",
+   "summary": "Confirm RH vs. a target for the outdoor temperature, then walk the humidifier: control, 24 V, water, pad/damper, supply temp and capacity.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "action": "Measure indoor RH and temperature with a calibrated meter and note the outdoor temperature.",
+     "next": "n2",
+     "hint": "Rough winter targets: ~40% above 20\u00b0F outside, ~35% at 10\u201320\u00b0F, ~30% at 0\u201310\u00b0F, ~25% below 0\u00b0F. Higher risks window condensation."
+    },
+    "n2": {
+     "q": "Is indoor RH below the target for the current outdoor temperature?",
+     "yes": "n3",
+     "no": "n2a"
+    },
+    "n2a": {
+     "end": "RH is where it should be. Raising it further risks condensation and mold in walls and on windows. Recommend saline sprays, room comfort steps, or air sealing instead."
+    },
+    "n3": {
+     "q": "Is a whole-house humidifier installed?",
+     "yes": "n5",
+     "no": "n4"
+    },
+    "n4": {
+     "q": "Is the house leaky or over-ventilated (drafty, fireplace use, exhaust fans or ventilation running constantly)?",
+     "yes": "n4a",
+     "no": "n4b"
+    },
+    "n4a": {
+     "end": "Infiltration is replacing moist indoor air with dry outdoor air. Recommend air sealing, verify ventilation rates against design, and consider an ERV, which retains some moisture."
+    },
+    "n4b": {
+     "end": "Recommend a humidifier sized for the house's volume and tightness: bypass or fan-powered for furnaces, steam for heat pumps or large/leaky homes."
+    },
+    "n5": {
+     "q": "Is the humidistat set above the current RH so it's calling?",
+     "yes": "n7",
+     "no": "n6"
+    },
+    "n6": {
+     "end": "Raise the setpoint to the target for the outdoor temperature, or configure the thermostat/outdoor-reset control. Verify the outdoor sensor if equipped."
+    },
+    "n7": {
+     "q": "With the humidistat calling and the system heating, is there 24 VAC at the humidifier's solenoid valve (or steam unit's call input)?",
+     "yes": "n9",
+     "no": "n8",
+     "hint": "Many installs power the solenoid only through a HUM terminal or an airflow/sail switch, so the blower must be running."
+    },
+    "n8": {
+     "end": "Control circuit problem: check the HUM terminal output, the airflow (sail or pressure) switch, the humidifier transformer, and wiring to the humidistat. Repair the open."
+    },
+    "n9": {
+     "q": "Is water reaching the pad or distribution tray (or filling the steam canister)?",
+     "yes": "n11",
+     "no": "n10"
+    },
+    "n10": {
+     "end": "Check the supply valve is open, clean the inlet strainer and orifice, and test the solenoid coil resistance with power off. Replace a failed solenoid. On steam units, check fill valve and conductivity/water type settings.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n11": {
+     "q": "Is it a steam humidifier?",
+     "yes": "n15",
+     "no": "n12"
+    },
+    "n12": {
+     "q": "Is the evaporator pad clean and not crusted with scale?",
+     "yes": "n13",
+     "no": "n12a"
+    },
+    "n12a": {
+     "end": "Replace the pad (at least yearly in hard water areas) and clean the tray and drain."
+    },
+    "n13": {
+     "q": "For a bypass unit, is the damper set to the winter/open position with the bypass duct connected? (Answer yes for fan-powered units.)",
+     "yes": "n14",
+     "no": "n13a"
+    },
+    "n13a": {
+     "end": "Open the damper and reconnect/seal the bypass duct."
+    },
+    "n14": {
+     "q": "Is supply air temperature warm enough for evaporation (typically 120\u00b0F+ from a furnace)?",
+     "yes": "n15",
+     "no": "n14a"
+    },
+    "n14a": {
+     "end": "Evaporative humidifiers do poorly with low supply temperatures (heat pumps, low-fire on modulating furnaces). Recommend a steam humidifier."
+    },
+    "n15": {
+     "q": "Is the humidifier's rated output (gallons per day) adequate for the house size and tightness?",
+     "yes": "n16",
+     "no": "n15a"
+    },
+    "n15a": {
+     "end": "Undersized: upgrade to a higher-output model or steam unit."
+    },
+    "n16": {
+     "end": "Humidifier is operating. Give it 24\u201348 hours to raise RH, check for continuous drain flow wasting water, and recheck. If still low, reduce infiltration and recheck ventilation rates."
+    }
+   }
+  },
+  {
+   "id": "high-energy-bills",
+   "title": "High energy bills",
+   "type": "general",
+   "summary": "Rule out usage/rates, then find long run times, aux heat, short cycling, stuck contactors, duct losses, dirty coils and controls.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Does the bill increase line up with a rate change, extreme weather, or a change in occupancy/usage?",
+     "yes": "n1a",
+     "no": "n2",
+     "hint": "Compare usage (kWh/therms) per degree-day, not dollars."
+    },
+    "n1a": {
+     "end": "Increase is explained by rates, weather or usage. Review thermostat schedule and other household loads with the customer; continue below only if usage per degree-day is up."
+    },
+    "n2": {
+     "q": "Does the system run nearly nonstop and still struggle to hold setpoint?",
+     "yes": "n3",
+     "no": "n10"
+    },
+    "n3": {
+     "q": "Is it a heat pump in heating mode?",
+     "yes": "n4",
+     "no": "n7"
+    },
+    "n4": {
+     "q": "Are the auxiliary or emergency heat strips running often or constantly (aux indicator on, strip amp draw present)?",
+     "yes": "n5",
+     "no": "n6"
+    },
+    "n5": {
+     "q": "Is the thermostat in EM HEAT, or configured with aggressive aux staging (no outdoor lockout, short aux delay)?",
+     "yes": "n5a",
+     "no": "n5b"
+    },
+    "n5a": {
+     "end": "Return to normal HEAT mode, set aux lockout/balance point (commonly 30\u201340\u00b0F) and longer aux delay, and limit large setbacks with heat pumps."
+    },
+    "n5b": {
+     "goto": "hp-not-heating",
+     "why": "Strips are carrying the load because the heat pump isn't."
+    },
+    "n6": {
+     "q": "Is the outdoor coil iced or the unit frequently in defrost?",
+     "yes": "n6a",
+     "no": "n6b"
+    },
+    "n6a": {
+     "goto": "hp-defrost",
+     "why": "Defrost problems cut heat pump capacity and add strip heat."
+    },
+    "n6b": {
+     "goto": "hp-not-heating",
+     "why": "Heat pump running long with low output."
+    },
+    "n7": {
+     "q": "Is the system in cooling mode?",
+     "yes": "n8",
+     "no": "n9"
+    },
+    "n8": {
+     "q": "Is the outdoor coil clean and the head pressure normal for the outdoor temperature?",
+     "yes": "n8a",
+     "no": "n8b"
+    },
+    "n8a": {
+     "goto": "ac-runs-no-cool",
+     "why": "Capacity is low; check charge, metering and airflow."
+    },
+    "n8b": {
+     "goto": "ac-high-head",
+     "why": "Dirty coil or high head raises power draw."
+    },
+    "n9": {
+     "end": "Furnace running long: check filter and airflow, temperature rise, firing rate (clock the meter) and manifold pressure, and duct losses in unconditioned space. Perform a combustion analysis.",
+     "warn": "Run a CO/combustion test after any gas pressure or firing rate change."
+    },
+    "n10": {
+     "q": "Is the system short cycling (many short runs per hour)?",
+     "yes": "n11",
+     "no": "n12"
+    },
+    "n11": {
+     "q": "Is it a gas furnace?",
+     "yes": "n11a",
+     "no": "n11b"
+    },
+    "n11a": {
+     "goto": "furnace-short-cycle",
+     "why": "Furnace cycling on safeties or controls."
+    },
+    "n11b": {
+     "end": "AC/heat pump short cycling: check thermostat cycle rate and location, pressure switch lockouts (read fault history), and oversizing. Each start costs efficiency and wear."
+    },
+    "n12": {
+     "q": "Is the thermostat configured correctly (equipment type, fan AUTO, sensible setbacks, no conflicting schedules)?",
+     "yes": "n13",
+     "no": "n12a"
+    },
+    "n12a": {
+     "end": "Correct the configuration. Continuous fan, large setbacks on heat pumps and wrong equipment type all raise usage."
+    },
+    "n13": {
+     "action": "With the system satisfied, measure current draw on the outdoor and indoor units.",
+     "next": "n14",
+     "hint": "A crankcase heater drawing ~20\u201360 W is normal; compressor, fan or strip current with no call is not."
+    },
+    "n14": {
+     "q": "Is the compressor, outdoor fan, or heat strip running with no call?",
+     "yes": "n14a",
+     "no": "n15"
+    },
+    "n14a": {
+     "end": "A welded contactor or stuck sequencer/relay is running load with no call. Replace it and find the cause (pitted contacts, shorted thermostat wire).",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n15": {
+     "action": "Inspect ducts in attic, crawlspace or garage for disconnects, leaks and missing insulation; compare plenum vs. far-register temperatures.",
+     "next": "n16"
+    },
+    "n16": {
+     "q": "Are the ducts leaking, disconnected or poorly insulated?",
+     "yes": "n16a",
+     "no": "n17"
+    },
+    "n16a": {
+     "end": "Seal with mastic, reconnect and insulate. Recommend a duct leakage test; leaky attic ducts can waste a large share of system output."
+    },
+    "n17": {
+     "q": "Are the filter and indoor coil clean, and airflow roughly 350\u2013450 CFM/ton?",
+     "yes": "n17b",
+     "no": "n17a"
+    },
+    "n17a": {
+     "goto": "airflow-weak",
+     "why": "Restricted airflow reduces efficiency."
+    },
+    "n18": {
+     "end": "Equipment appears healthy. Verify charge against targets, then look at the building (insulation, air sealing, windows) and other loads (water heater, dehumidifier, pool equipment). Recommend an energy audit with a blower door test."
+    },
+    "n17b": {
+     "q": "Is the outdoor coil clean and unobstructed?",
+     "yes": "n18",
+     "no": "n17c"
+    },
+    "n17c": {
+     "end": "Kill power and clean the outdoor coil (rinse from the inside out) and clear debris or shrubs. A dirty condenser raises head pressure and power draw. Recheck amps and pressures.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    }
+   }
+  },
+  {
+   "id": "noise-indoor",
+   "title": "Indoor unit / duct noise",
+   "type": "general",
+   "summary": "Classify the sound by when it happens (blower, burner, refrigerant, controls) and what it sounds like.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Does the noise occur only while the indoor blower is running?",
+     "yes": "n2",
+     "no": "n12"
+    },
+    "n2": {
+     "q": "Is it a whistle or rushing-air sound?",
+     "yes": "n3",
+     "no": "n6"
+    },
+    "n3": {
+     "q": "Is it at specific registers or grilles?",
+     "yes": "n3a",
+     "no": "n4"
+    },
+    "n3a": {
+     "end": "High face velocity at that grille: open its damper, check the register isn't undersized or closed, and consider a larger grille or second register."
+    },
+    "n4": {
+     "action": "Measure total external static pressure.",
+     "next": "n5"
+    },
+    "n5": {
+     "q": "Is TESP above the equipment rating?",
+     "yes": "n5a",
+     "no": "n5b"
+    },
+    "n5a": {
+     "goto": "airflow-weak",
+     "why": "High static causes air noise and reduces airflow."
+    },
+    "n5b": {
+     "end": "Air leaking through gaps whistles: seal cabinet panel gaps, the filter slot (add a filter door), and duct connections at the plenum."
+    },
+    "n6": {
+     "q": "Is it a squeal, grinding or bearing-type noise from the blower?",
+     "yes": "n7",
+     "no": "n8"
+    },
+    "n7": {
+     "end": "Check for shaft end play and rough bearings, a wheel rubbing the housing, or worn motor mounts. Replace a motor with worn bearings, re-center a rubbing wheel and replace mounts as needed (belt on belt-drive units).",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n8": {
+     "q": "Is it a rattle or vibration?",
+     "yes": "n9",
+     "no": "n10"
+    },
+    "n9": {
+     "end": "Tighten panels and screws, check the wheel set screw, clean a dirty (out of balance) wheel, replace isolation grommets, and isolate ductwork touching framing.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n10": {
+     "q": "Is it a boom or pop from the ductwork at blower start/stop?",
+     "yes": "n10a",
+     "no": "n11"
+    },
+    "n10a": {
+     "end": "Duct 'oil-canning' from high static flexing flat panels. Reduce static (bigger return, open dampers), cross-break or stiffen large flat panels, and use a soft-start/ramp blower profile if available."
+    },
+    "n11": {
+     "end": "Hum or buzz: check the blower motor voltage, a chattering relay from low 24 V, the transformer, or a variable-speed motor set to a high profile. Lower the speed if airflow allows."
+    },
+    "n12": {
+     "q": "Is the noise tied to burner operation on a furnace?",
+     "yes": "n13",
+     "no": "n17"
+    },
+    "n13": {
+     "q": "Is it a boom or bang when the burners light?",
+     "yes": "n14",
+     "no": "n15"
+    },
+    "n14": {
+     "end": "Delayed ignition. Shut the furnace down. Inspect burners and crossovers for rust/debris, ignitor or spark position, flame sensor and gas pressure. Correct and verify smooth light-off.",
+     "warn": "Delayed ignition can crack the heat exchanger and blow out flue joints. Inspect the heat exchanger and CO-test before returning to service."
+    },
+    "n15": {
+     "q": "Is it a ticking or popping as the furnace or ducts heat and cool?",
+     "yes": "n15a",
+     "no": "n16"
+    },
+    "n15a": {
+     "end": "Thermal expansion. Usually harmless; reduce with duct hangers, isolation at the plenum and checking temperature rise isn't excessive."
+    },
+    "n16": {
+     "q": "Is it repeated clicking with no ignition?",
+     "yes": "n16a",
+     "no": "n16b"
+    },
+    "n16a": {
+     "goto": "furnace-ignitor",
+     "why": "Repeated clicking without lighting."
+    },
+    "n16b": {
+     "end": "Loud roaring or whooshing flame: check manifold pressure, orifice size for the fuel (NG vs. LP) and burner alignment. Perform combustion analysis.",
+     "warn": "Run a CO/combustion test after any gas adjustment."
+    },
+    "n17": {
+     "q": "Is it gurgling, bubbling or hissing from the coil, lines or drain?",
+     "yes": "n18",
+     "no": "n19"
+    },
+    "n18": {
+     "end": "Gurgling from the drain usually means a dry or missing trap or a poorly vented drain; prime or install a proper trap. Bubbling at the metering device can mean low charge (check subcooling). A brief hiss after shutdown is normal equalizing; a constant hiss calls for a leak check."
+    },
+    "n19": {
+     "q": "Is it clicking or chattering from the control board, relays or thermostat?",
+     "yes": "n19a",
+     "no": "n19b"
+    },
+    "n19a": {
+     "end": "Measure 24 V under load. Low voltage or an overloaded transformer makes relays chatter; check VA load, loose connections and failing relays."
+    },
+    "n19b": {
+     "end": "Isolate other sources: condensate pump, humidifier solenoid, zone damper motors, water heater or plumbing. Switch each off one at a time."
+    }
+   }
+  },
+  {
+   "id": "noise-outdoor",
+   "title": "AC / heat pump: outdoor unit noise",
+   "type": "ac_hp",
+   "summary": "Identify the source: fan, compressor, contactor, panels/tubing or defrost, running vs. idle.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Does the noise happen while the unit is running?",
+     "yes": "n2",
+     "no": "n15"
+    },
+    "n2": {
+     "q": "Is there a loud hum or buzz with the compressor or fan not turning?",
+     "yes": "n3",
+     "no": "n5"
+    },
+    "n3": {
+     "q": "Is it the condenser fan motor humming without turning?",
+     "yes": "n3a",
+     "no": "n4"
+    },
+    "n3a": {
+     "end": "With power off and capacitor discharged, spin the blade by hand. If it turns freely, test and replace the run capacitor; if it's stiff or seized, replace the motor and capacitor.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n4": {
+     "goto": "ac-compressor-wont-start",
+     "why": "Compressor humming without starting."
+    },
+    "n5": {
+     "q": "Is the noise coming from the condenser fan (scraping, grinding, ticking)?",
+     "yes": "n6",
+     "no": "n8"
+    },
+    "n6": {
+     "q": "Is the blade hitting something (debris, a bent blade, sagging motor mount, the shroud)?",
+     "yes": "n6a",
+     "no": "n7"
+    },
+    "n6a": {
+     "end": "Remove debris, replace a bent blade (don't straighten it), and re-set blade height and mount so it clears the shroud.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n7": {
+     "end": "Bearing failure: check shaft side play and listen for rumble as it coasts. Replace the motor and its capacitor.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n8": {
+     "q": "Is it a rattle or buzz from panels, the top grille, or refrigerant tubing?",
+     "yes": "n9",
+     "no": "n10"
+    },
+    "n9": {
+     "end": "Tighten panels, re-seat grommets, and separate tubing that touches the cabinet or other lines \u2014 rubbing tubing eventually wears through and leaks. Level the pad."
+    },
+    "n10": {
+     "q": "Is it knocking, clanking or grinding from the compressor itself?",
+     "yes": "n11",
+     "no": "n12"
+    },
+    "n11": {
+     "q": "Is superheat very low or zero (liquid returning to the compressor)?",
+     "yes": "n11a",
+     "no": "n11b"
+    },
+    "n11a": {
+     "end": "Liquid floodback: check for overcharge, low indoor airflow, or a stuck-open TXV. Correct it before the compressor is damaged.",
+     "warn": "Repeated floodback destroys valves and bearings; don't leave the unit running in this condition."
+    },
+    "n11b": {
+     "end": "Likely internal mechanical damage (loose mounts inside, worn bearings). Check amps and pressures; if the compressor is drawing high or pumping poorly, plan replacement. On 3-phase scrolls, confirm correct rotation."
+    },
+    "n12": {
+     "q": "Is it a high-pitched whistle, scream or shriek?",
+     "yes": "n13",
+     "no": "n14"
+    },
+    "n13": {
+     "end": "Check for a restriction (temperature drop or frost at the filter drier or a kinked line), and for a scroll running in reverse on 3-phase (loud, no pressure difference). Correct phase rotation or the restriction; a high-pressure condition also causes unusual compressor noise."
+    },
+    "n14": {
+     "q": "Is it a heat pump and the noise a whoosh/hiss when it enters or leaves defrost?",
+     "yes": "n14a",
+     "no": "n14b"
+    },
+    "n14a": {
+     "q": "Does defrost finish and the unit return to normal heating?",
+     "yes": "n14c",
+     "no": "n14d"
+    },
+    "n14c": {
+     "end": "Normal reversing valve shift and steam release during defrost. A soft-start defrost or compressor delay setting (if available) can quiet it."
+    },
+    "n14d": {
+     "goto": "hp-defrost",
+     "why": "Defrost not completing normally."
+    },
+    "n14b": {
+     "end": "Buzz from the contactor: pitted contacts or a coil chattering on low 24 V. Measure control voltage and replace the contactor if worn.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n15": {
+     "q": "Is there a hum or buzz while the unit should be off?",
+     "yes": "n16",
+     "no": "n17"
+    },
+    "n16": {
+     "q": "Is the contactor pulled in, or the compressor/fan running with no call?",
+     "yes": "n16a",
+     "no": "n16b"
+    },
+    "n16a": {
+     "end": "Welded or stuck contactor, or a shorted Y wire keeping the coil energized. Replace the contactor and check the thermostat wire run for damage.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n16b": {
+     "end": "A faint hum from the crankcase heater, transformer, or a single-pole contactor (one leg always live) is normal. Treat all terminals as live.",
+     "warn": "Single-pole contactors leave the compressor energized on one leg even with no call."
+    },
+    "n17": {
+     "end": "Ticking or creaking at rest is usually metal expansion or ice falling after defrost. Check for animals, debris or loose items in the cabinet."
+    }
+   }
+  },
+  {
+   "id": "odor-smell",
+   "title": "Odors and smells from the system",
+   "type": "general",
+   "summary": "Gas smell = evacuate first. Then combustion/CO, burning/electrical, musty/dirty sock, sweet/refrigerant, dead animal.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is there a natural gas or propane smell (rotten egg / sulfur)?",
+     "yes": "n2",
+     "no": "n3"
+    },
+    "n2": {
+     "end": "STOP. Don't operate switches, phones, flames or the equipment in the area. Get everyone out, leave the door open behind you, and call the gas utility or 911 from outside. Do not return until the utility clears the building.",
+     "warn": "Gas leak: life safety comes before any diagnosis."
+    },
+    "n3": {
+     "q": "Is a CO alarm going off, or is there an exhaust/combustion smell (sharp, acrid, like car exhaust)?",
+     "yes": "n4",
+     "no": "n10"
+    },
+    "n4": {
+     "action": "Ventilate and move occupants outside if an alarm is sounding or anyone has headache, nausea or dizziness. Measure ambient CO with a calibrated analyzer as you enter.",
+     "next": "n5",
+     "warn": "CO symptoms need medical attention. Call 911 if anyone is ill."
+    },
+    "n5": {
+     "q": "Is ambient CO in the living space above about 9 ppm?",
+     "yes": "n6",
+     "no": "n7"
+    },
+    "n6": {
+     "end": "Shut off all combustion appliances. Inspect venting, heat exchangers, draft and combustion air on each, and red-tag per local policy until repaired. Re-test the space before leaving.",
+     "warn": "Never leave an appliance in service that is producing or spilling CO."
+    },
+    "n7": {
+     "action": "Test each combustion appliance: draft at the vent, spillage test under worst-case depressurization (exhaust fans and dryer on, doors set worst-case), and air-free flue CO.",
+     "next": "n8"
+    },
+    "n8": {
+     "q": "Did any appliance spill or have flue CO above the manufacturer's limit?",
+     "yes": "n9",
+     "no": "n8a"
+    },
+    "n8a": {
+     "end": "No appliance source found. Check for attached-garage vehicles, generators, fireplaces, grills, or neighbors' equipment. Recommend CO alarms on every level and near sleeping areas."
+    },
+    "n9": {
+     "end": "Do not operate that appliance. Look for a disconnected, blocked or undersized vent, a cracked heat exchanger, over-firing or wrong gas pressure, and lack of combustion air. Red-tag until repaired and re-tested.",
+     "warn": "Never bypass a draft, rollout or pressure safety to keep an appliance running."
+    },
+    "n10": {
+     "q": "Is it a burning, hot-plastic or electrical smell?",
+     "yes": "n11",
+     "no": "n16"
+    },
+    "n11": {
+     "q": "Is it the first heating start of the season and the smell fades within an hour?",
+     "yes": "n11a",
+     "no": "n12"
+    },
+    "n11a": {
+     "end": "Dust burning off the heat exchanger or strips is normal. Replace the filter. If it doesn't fade, continue checking."
+    },
+    "n12": {
+     "action": "Kill power and inspect for heat damage: blower motor, wiring lugs, control board, capacitor, contactor, heat strips and their connections.",
+     "next": "n13",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n13": {
+     "q": "Did you find melted or discolored wiring, a scorched board, or an overheating motor?",
+     "yes": "n13a",
+     "no": "n14"
+    },
+    "n13a": {
+     "end": "Repair the damage and find the cause: loose connections, undersized wire, a motor overheating from a bad capacitor or bearings, or low airflow over heaters."
+    },
+    "n14": {
+     "q": "Are electric heat strips installed and does the smell occur when they run?",
+     "yes": "n14a",
+     "no": "n15"
+    },
+    "n14a": {
+     "end": "Check strips for debris or broken elements, confirm sequencers stage properly, and verify airflow across the strips. Low airflow overheats strips and cycles their limits."
+    },
+    "n15": {
+     "end": "Look for foreign objects on the heat exchanger or strips, plastic near the flue, or an overheating condensate pump. If smoke is visible, treat as a fire: shut down and evacuate.",
+     "warn": "Visible smoke or heat: shut down and call the fire department."
+    },
+    "n16": {
+     "q": "Is it a musty, moldy or 'dirty sock' smell?",
+     "yes": "n17",
+     "no": "n21"
+    },
+    "n17": {
+     "q": "Does it occur mainly at heat pump defrost or at the start of a cooling or heating cycle?",
+     "yes": "n17a",
+     "no": "n18"
+    },
+    "n17a": {
+     "end": "'Dirty sock' odor from microbial growth on the indoor coil. Clean the coil with an approved cleaner, keep the drain clear, and consider UV lights on the coil."
+    },
+    "n18": {
+     "q": "Is there standing water in the drain pan or a clogged trap?",
+     "yes": "n18a",
+     "no": "n19"
+    },
+    "n18a": {
+     "goto": "ac-water-leak",
+     "why": "Standing condensate feeds growth."
+    },
+    "n19": {
+     "q": "Is there visible growth on the coil, blower wheel, or duct liner/insulation?",
+     "yes": "n19a",
+     "no": "n20"
+    },
+    "n19a": {
+     "end": "Clean the coil and blower wheel; replace wet or contaminated fiberglass liner rather than trying to clean it. Fix the moisture cause and recommend professional remediation for widespread growth."
+    },
+    "n20": {
+     "q": "Are there return leaks or a panned return in a damp crawlspace or basement?",
+     "yes": "n20a",
+     "no": "n20b"
+    },
+    "n20a": {
+     "end": "Seal the return. It is drawing damp, musty air into the system."
+    },
+    "n20b": {
+     "goto": "humidity-high",
+     "why": "Persistent high humidity drives musty odors."
+    },
+    "n21": {
+     "q": "Is it a sweet, chemical or ether-like smell?",
+     "yes": "n22",
+     "no": "n23"
+    },
+    "n22": {
+     "end": "Possible refrigerant/oil leak (or a chemical stored near the return). Check for oil stains and leak-test with an electronic detector or bubbles. Ventilate enclosed spaces.",
+     "warn": "Refrigerant displaces oxygen in closed rooms; A2L refrigerants are mildly flammable \u2014 ventilate and remove ignition sources."
+    },
+    "n23": {
+     "q": "Is it a rotting or dead-animal smell?",
+     "yes": "n23a",
+     "no": "n24"
+    },
+    "n23a": {
+     "end": "Inspect the return plenum, return ducts, crawlspace and attic runs for a dead rodent or bird. Remove with gloves/respirator, sanitize, replace the filter, and seal entry points."
+    },
+    "n24": {
+     "q": "Is it a sewer smell?",
+     "yes": "n24a",
+     "no": "n24b"
+    },
+    "n24a": {
+     "end": "Check for a dry floor drain trap near the unit, or a condensate line tied to the sewer without a proper trap/air gap. Prime traps and correct the drain connection."
+    },
+    "n24b": {
+     "end": "Isolate the source by running fan-only, then heat, then cool. Check chemicals stored near the return, new duct material or paint, and outside air intakes near trash or exhaust."
+    }
+   }
+  },
+  {
+   "id": "thermostat-wrong-temp",
+   "title": "Thermostat: wrong temperature / won't hold setpoint",
+   "type": "thermostat",
+   "summary": "Check accuracy vs. a reference, location and drafts, sensor setup, configuration, cycling and power stability.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Is the thermostat display powered and responsive?",
+     "yes": "n2",
+     "no": "n1a"
+    },
+    "n1a": {
+     "goto": "tstat-blank",
+     "why": "No display or power."
+    },
+    "n2": {
+     "action": "Set a calibrated thermometer next to the thermostat and wait about 15 minutes without handling either.",
+     "next": "n3"
+    },
+    "n3": {
+     "q": "Does the thermostat reading differ from the reference by more than about 2\u00b0F?",
+     "yes": "n4",
+     "no": "n10"
+    },
+    "n4": {
+     "q": "Is the thermostat in direct sun, near a supply register, lamp, TV, kitchen, or on an exterior wall?",
+     "yes": "n4a",
+     "no": "n5"
+    },
+    "n4a": {
+     "end": "Relocate the thermostat to an interior wall about 5 feet up in a main living area, or add a remote sensor in a representative spot."
+    },
+    "n5": {
+     "q": "Is air drafting out of the wall through the wire hole behind the thermostat?",
+     "yes": "n5a",
+     "no": "n6"
+    },
+    "n5a": {
+     "end": "Seal the wire hole with putty or foam; air from the wall cavity skews the sensor."
+    },
+    "n6": {
+     "q": "Is a remote or wireless room sensor being used for control?",
+     "yes": "n7",
+     "no": "n8"
+    },
+    "n7": {
+     "end": "Check the sensor location, battery, wiring and which sensors are included in averaging. Confirm the thermostat is using the intended sensor."
+    },
+    "n8": {
+     "q": "Does the thermostat have a temperature offset/calibration setting?",
+     "yes": "n8a",
+     "no": "n8b"
+    },
+    "n8a": {
+     "end": "Apply an offset to match the reference, then recheck after a full cycle."
+    },
+    "n8b": {
+     "end": "Replace the thermostat."
+    },
+    "n10": {
+     "q": "Does the room overshoot or undershoot the setpoint by more than about 2\u00b0F?",
+     "yes": "n11",
+     "no": "n16"
+    },
+    "n11": {
+     "q": "Is the thermostat configured for the actual equipment (gas/electric heat, heat pump with correct O/B, stages, cycle rate)?",
+     "yes": "n12",
+     "no": "n11a"
+    },
+    "n11a": {
+     "end": "Correct the installer settings. Wrong O/B, wrong equipment type or wrong stages cause overshoot and swings."
+    },
+    "n12": {
+     "q": "Is it a mechanical thermostat with an adjustable heat anticipator?",
+     "yes": "n12a",
+     "no": "n13"
+    },
+    "n12a": {
+     "end": "Measure the W-circuit current and set the anticipator to match. Too high a setting runs long and overshoots; too low short-cycles."
+    },
+    "n13": {
+     "q": "Does the equipment shut off before reaching setpoint?",
+     "yes": "n13a",
+     "no": "n14"
+    },
+    "n13a": {
+     "q": "Is it a gas furnace?",
+     "yes": "n13b",
+     "no": "n13c"
+    },
+    "n13b": {
+     "goto": "furnace-short-cycle",
+     "why": "Furnace stopping before setpoint."
+    },
+    "n13c": {
+     "end": "Check thermostat cycle rate/differential, then the equipment's fault history for pressure switch or limit trips. Oversized equipment also cycles short."
+    },
+    "n14": {
+     "q": "Does the equipment run continuously without reaching setpoint?",
+     "yes": "n15",
+     "no": "n16"
+    },
+    "n15": {
+     "q": "Is it in cooling mode?",
+     "yes": "n15a",
+     "no": "n15b"
+    },
+    "n15a": {
+     "goto": "ac-runs-no-cool",
+     "why": "Running but not reaching setpoint in cooling."
+    },
+    "n15b": {
+     "q": "Is the heat source a heat pump?",
+     "yes": "n15c",
+     "no": "n15d"
+    },
+    "n15c": {
+     "goto": "hp-not-heating",
+     "why": "Running but not reaching setpoint on heat pump heat."
+    },
+    "n15d": {
+     "goto": "furnace-no-heat",
+     "why": "Furnace not producing enough heat."
+    },
+    "n16": {
+     "q": "Does the thermostat reboot, lose settings, or act erratically?",
+     "yes": "n17",
+     "no": "n18"
+    },
+    "n17": {
+     "end": "Power problem: check batteries, the C wire, and power-stealing on systems with no C. Measure R\u2013C under load (should hold roughly 24\u201328 VAC). Add a C wire or adapter if needed."
+    },
+    "n18": {
+     "q": "Are schedules, holds, or smart features (early start, eco/away, geofencing) changing the setpoint unexpectedly?",
+     "yes": "n18a",
+     "no": "n18b"
+    },
+    "n18a": {
+     "end": "Review the schedule and smart features with the customer and adjust or disable them."
+    },
+    "n18b": {
+     "goto": "uneven-temps",
+     "why": "Thermostat is accurate and in control; the complaint is likely room-to-room."
+    }
+   }
+  },
+  {
+   "id": "zoning-issues",
+   "title": "Zoned system problems",
+   "type": "general",
+   "summary": "Check panel power, zone calls, damper drive, equipment call, airflow per zone, bypass/static, LAT limits and changeover settings.",
+   "start": "n1",
+   "nodes": {
+    "n1": {
+     "q": "Does the zone panel have power (status LEDs lit, 24 VAC on its transformer terminals)?",
+     "yes": "n3",
+     "no": "n2"
+    },
+    "n2": {
+     "end": "Check the zone panel's transformer, fuse/breaker and supply wiring. Repair the open and confirm 24 VAC before going further.",
+     "warn": "Kill power at the disconnect and verify it is off before touching motors, capacitors or wiring."
+    },
+    "n3": {
+     "q": "Is the complaint one zone not getting conditioned air while others do?",
+     "yes": "n4",
+     "no": "n12"
+    },
+    "n4": {
+     "q": "Does that zone's thermostat show a call, and does the panel's zone call LED light?",
+     "yes": "n6",
+     "no": "n5"
+    },
+    "n5": {
+     "end": "Check the zone thermostat wiring to the panel (not directly to the equipment), its configuration and power. Repair the wire or thermostat setup."
+    },
+    "n6": {
+     "q": "Does that zone's damper drive open (actuator moves, position indicator shows open)?",
+     "yes": "n8",
+     "no": "n7",
+     "hint": "Know the damper type: power-open/power-close, or power-one-way with spring return. Wiring must match."
+    },
+    "n7": {
+     "q": "Is 24 VAC present at the damper actuator terminals for the open command?",
+     "yes": "n7a",
+     "no": "n7b"
+    },
+    "n7a": {
+     "end": "Failed actuator, slipping shaft coupling, or a blade bound in the duct. Replace the actuator or free the blade."
+    },
+    "n7b": {
+     "end": "Panel output or damper wiring fault. Check terminals and wire continuity; replace the panel if its output is dead."
+    },
+    "n8": {
+     "q": "Is the equipment running when that zone calls?",
+     "yes": "n10",
+     "no": "n9"
+    },
+    "n9": {
+     "q": "Is the panel sending a call to the equipment (24 V on W or Y at the equipment terminals)?",
+     "yes": "n9a",
+     "no": "n9d",
+     "hint": "Panels often have time delays and purge periods; wait them out."
+    },
+    "n9a": {
+     "q": "Is the call for cooling?",
+     "yes": "n9b",
+     "no": "n9c"
+    },
+    "n9b": {
+     "goto": "ac-outdoor-not-running",
+     "why": "Panel is calling but cooling isn't running."
+    },
+    "n9c": {
+     "goto": "furnace-no-heat",
+     "why": "Panel is calling but heat isn't running."
+    },
+    "n9d": {
+     "end": "Panel isn't passing the call. Check its settings (heat/cool mode, HP setup, minimum off timers), equipment-output wiring and replace the panel if outputs are dead."
+    },
+    "n10": {
+     "q": "Is there airflow at that zone's registers?",
+     "yes": "n11",
+     "no": "n10a"
+    },
+    "n10a": {
+     "end": "Damper is open but air isn't arriving: check for a disconnected or crushed duct downstream, a blade stuck closed while the actuator turns, or a manual damper closed."
+    },
+    "n11": {
+     "goto": "uneven-temps",
+     "why": "Zone gets air but can't satisfy; check its airflow vs. load."
+    },
+    "n12": {
+     "q": "Does the equipment trip limits, freeze the coil, or short cycle when only one or two small zones call?",
+     "yes": "n13",
+     "no": "n18"
+    },
+    "n13": {
+     "action": "Measure total external static pressure with only the smallest zone calling.",
+     "next": "n14"
+    },
+    "n14": {
+     "q": "Is static above the equipment's rating?",
+     "yes": "n15",
+     "no": "n17"
+    },
+    "n15": {
+     "q": "Is there a bypass damper, and is it working and adjusted?",
+     "yes": "n16",
+     "no": "n15a"
+    },
+    "n15a": {
+     "end": "If a bypass is installed but stuck or mis-set, repair and adjust it. Otherwise excess air needs a place to go: use minimum damper positions or a dump zone, reduce blower speed for small-zone calls on staged/variable equipment, or add a correctly sized bypass. Small zones on single-stage equipment are a design limit."
+    },
+    "n16": {
+     "end": "A bypass lowers return air temperature in cooling (coil freezing) and raises it in heat (limit trips). Make sure the panel's leaving-air sensor limits are set, and favor variable-speed blowers and staged equipment over large bypass flow.",
+     "warn": "Never jumper the furnace limit or panel LAT safety to stop nuisance trips."
+    },
+    "n17": {
+     "q": "Is the panel's leaving/discharge-air temperature sensor installed and its limits set?",
+     "yes": "n17a",
+     "no": "n17d"
+    },
+    "n17a": {
+     "q": "Do the trips happen in heating?",
+     "yes": "n17b",
+     "no": "n17c"
+    },
+    "n17b": {
+     "goto": "furnace-limit-rollout",
+     "why": "Limit trips despite proper static and LAT settings."
+    },
+    "n17c": {
+     "goto": "ac-frozen-coil",
+     "why": "Coil freezing despite proper static and LAT settings."
+    },
+    "n17d": {
+     "end": "Install and wire the discharge air sensor in the supply plenum per the panel instructions and set heat/cool limits so the panel stages down or pauses before equipment safeties trip."
+    },
+    "n18": {
+     "q": "Are zones getting air when they shouldn't (dampers not closing)?",
+     "yes": "n19",
+     "no": "n20"
+    },
+    "n19": {
+     "end": "Check for a failed actuator stuck open, a damper wired for the wrong type (power-open vs. spring-close), or the panel in purge/fan-only mode. Correct wiring or replace the actuator."
+    },
+    "n20": {
+     "q": "Do opposite calls conflict (one zone heating while another wants cooling) and the system ping-pongs?",
+     "yes": "n20a",
+     "no": "n20b"
+    },
+    "n20a": {
+     "end": "Set the panel's changeover rules: priority zone, minimum run time before changeover, and purge time. Explain to the customer that only one mode runs at a time."
+    },
+    "n20b": {
+     "end": "Review the panel's staging, timers and heat pump settings (O/B, aux), then rule out an equipment fault using the matching tree."
+    }
+   }
+  }
+ ]
+}

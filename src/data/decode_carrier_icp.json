@@ -1,0 +1,2000 @@
+{
+ "brands": [
+  {
+   "id": "carrier",
+   "name": "Carrier",
+   "aliases": [
+    "Bryant",
+    "Payne",
+    "BDP",
+    "Day & Night",
+    "Day and Night",
+    "Carrier Corporation",
+    "Weathermaker",
+    "Infinity",
+    "Evolution",
+    "Performance",
+    "Comfort"
+   ],
+   "link": "https://www.building-center.org/carrier-hvac-age",
+   "serial": [
+    {
+     "id": "carrier-wwyy-plant",
+     "label": "Carrier / Bryant / Payne / Day & Night, week-year + plant letter (about 1980 to now)",
+     "re": "^(?<week>\\d{2})(?<year>\\d{2})(?<plant>[AEGX])\\d{5}$",
+     "from": 1980,
+     "to": 2029,
+     "decode": {
+      "week": {},
+      "year": {
+       "kind": "yy"
+      },
+      "plant": {
+       "label": "Plant",
+       "map": {
+        "A": "Indianapolis, IN",
+        "E": "Collierville, TN",
+        "X": "Monterrey, Mexico",
+        "G": "ETP, Texas (per 48TC literature)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Carrier 48TC product data 'Serial Number Format' (pos 1-2 week, 3-4 year, 5 site, 6-10 sequence; example 4808G12345); Bryant split-system product data serial identification (A = Indianapolis, E = Collierville); Carrier 25VNA service manual (X = Monterrey); Carrier 24VNA9-08PD ('serial number beginning with 0115E')",
+     "notes": "Weeks are Carrier fiscal weeks. Same 10-character layout is used on furnaces, splits, fan coils and rooftops. Lennox and some other brands use similar-looking serials, so confirm the brand on the plate.",
+     "tests": [
+      {
+       "in": "4808G12345",
+       "years": [
+        2008
+       ],
+       "week": 48,
+       "fields": {
+        "Plant": "ETP, Texas (per 48TC literature)"
+       }
+      },
+      {
+       "in": "0115E00001",
+       "years": [
+        2015
+       ],
+       "week": 1,
+       "fields": {
+        "Plant": "Collierville, TN"
+       }
+      },
+      {
+       "in": "4006A17330",
+       "years": [
+        2006
+       ],
+       "week": 40,
+       "fields": {
+        "Plant": "Indianapolis, IN"
+       }
+      },
+      {
+       "in": "3188A12345",
+       "years": [
+        1988
+       ],
+       "week": 31
+      }
+     ]
+    },
+    {
+     "id": "carrier-wwyy-other-plant",
+     "label": "Carrier / Bryant / Payne week-year serial with an unlisted plant letter",
+     "re": "^(?<week>\\d{2})(?<year>\\d{2})(?<plant>[B-DFHJ-WYZ])\\d{5}$",
+     "from": 1980,
+     "to": 2029,
+     "decode": {
+      "week": {},
+      "year": {
+       "kind": "yy"
+      },
+      "plant": {
+       "label": "Plant code"
+      }
+     },
+     "confidence": "medium",
+     "source": "Same layout as carrier-wwyy-plant (Carrier 48TC / Bryant product data); plant letter not in any Carrier table found",
+     "notes": "Rheem/Ruud use the same 4 digits + letter + 5 digits shape (month-year), so confirm the brand on the plate.",
+     "tests": [
+      {
+       "in": "2512M00123",
+       "years": [
+        2012
+       ],
+       "week": 25,
+       "fields": {
+        "Plant code": "M"
+       }
+      }
+     ]
+    },
+    {
+     "id": "carrier-month-letter-1970s",
+     "label": "Carrier, month letter + 1-digit year (1970s)",
+     "re": "^(?<month>[A-HJ-M])(?<year>\\d)\\d{5}$",
+     "from": 1970,
+     "to": 1979,
+     "decode": {
+      "month": {
+       "map": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4,
+        "E": 5,
+        "F": 6,
+        "G": 7,
+        "H": 8,
+        "J": 9,
+        "K": 10,
+        "L": 11,
+        "M": 12
+       }
+      },
+      "year": {
+       "kind": "y"
+      }
+     },
+     "confidence": "medium",
+     "source": "Energy Trust of Oregon CPF Age Information (A1 = Jan 1971, I skipped); GPI furnace age chart (A-M month letters, C4 = March 1974); cross-checked building-center.org",
+     "notes": "Year is a single digit; this rule assumes the 1970s. One source dates the start to 1969.",
+     "tests": [
+      {
+       "in": "A167890",
+       "years": [
+        1971
+       ],
+       "month": 1
+      },
+      {
+       "in": "C412345",
+       "years": [
+        1974
+       ],
+       "month": 3
+      }
+     ]
+    },
+    {
+     "id": "carrier-bryant-week-yearletter-1960s",
+     "label": "Carrier / Bryant, week + year letter (1960 to 1979)",
+     "re": "^(?<week>\\d{1,2})(?<year>[A-HJ-NPR-Y])\\d{5,6}$",
+     "from": 1960,
+     "to": 1979,
+     "decode": {
+      "week": {},
+      "year": {
+       "map": {
+        "L": 1960,
+        "M": 1961,
+        "N": 1962,
+        "P": 1963,
+        "R": 1964,
+        "S": 1965,
+        "T": 1966,
+        "U": 1967,
+        "V": 1968,
+        "W": 1969,
+        "X": 1970,
+        "Y": 1971,
+        "A": 1972,
+        "B": 1973,
+        "C": 1974,
+        "D": 1975,
+        "E": 1976,
+        "F": 1977,
+        "G": 1978,
+        "H": 1979
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Energy Trust of Oregon CPF Age Information (Bryant: week then year letter, R = 1964, S = 1965, T = 1966); GPI furnace age chart (27R... = week 27 of 1964); cross-checked building-center.org (L = 1960 ... H = 1979; O, Q, Z not used)",
+     "notes": "Year letters run L=1960 through Y=1971, then A=1972 through H=1979 (I, O, Q, Z skipped).",
+     "tests": [
+      {
+       "in": "46U152456",
+       "years": [
+        1967
+       ],
+       "week": 46
+      },
+      {
+       "in": "2W13270",
+       "years": [
+        1969
+       ],
+       "week": 2
+      },
+      {
+       "in": "27R123456",
+       "years": [
+        1964
+       ],
+       "week": 27
+      }
+     ]
+    },
+    {
+     "id": "bdp-yymm-numeric-1980s",
+     "label": "Bryant / Day & Night / Payne (BDP), 9-digit year-month (1980s)",
+     "re": "^(?<year>8\\d)(?<month>0[1-9]|1[0-2])\\d{5}$",
+     "from": 1980,
+     "to": 1989,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "month": {}
+     },
+     "confidence": "low",
+     "source": "building-center.org Carrier and Day & Night age pages (all-numeric 9-character style, year then month)",
+     "notes": "Only one secondary source; all-digit serials from other brands can look the same.",
+     "tests": [
+      {
+       "in": "850304091",
+       "years": [
+        1985
+       ],
+       "month": 3
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "carrier-split-24-25",
+     "label": "Carrier split AC (24) / heat pump (25), 13-digit nomenclature",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^(?<prod>2[45])(?<fam>[A-Z])(?<tier>[A-Z])(?<major>[A-Z])(?<seer>\\d)(?<cap>18|24|30|36|37|42|48|60|61|13|25|49)(?<var>[A-Z])[0-9A-Z]{2}(?<volt>[13569])",
+     "decode": {
+      "prod": {
+       "label": "Product",
+       "map": {
+        "24": "Air conditioner",
+        "25": "Heat pump"
+       }
+      },
+      "fam": {
+       "label": "Product family",
+       "map": {
+        "A": "Residential AC",
+        "H": "Residential heat pump",
+        "V": "Variable-speed (Infinity)"
+       }
+      },
+      "tier": {
+       "label": "Tier",
+       "map": {
+        "B": "Comfort / Base",
+        "C": "Performance",
+        "P": "Performance",
+        "N": "Infinity"
+       }
+      },
+      "seer": {
+       "label": "Nominal SEER",
+       "map": {
+        "0": "20 (nominal)",
+        "3": "13",
+        "4": "14",
+        "5": "15",
+        "6": "16",
+        "7": "17",
+        "8": "18",
+        "9": "19"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "18": "1.5 ton (18,000 BTU/h)",
+        "24": "2 ton (24,000 BTU/h)",
+        "30": "2.5 ton (30,000 BTU/h)",
+        "36": "3 ton (36,000 BTU/h)",
+        "37": "3 ton (36,000 BTU/h) \u2014 size code 37",
+        "42": "3.5 ton (42,000 BTU/h)",
+        "48": "4 ton (48,000 BTU/h)",
+        "60": "5 ton (60,000 BTU/h)",
+        "61": "5 ton (60,000 BTU/h) \u2014 size code 61",
+        "13": "1 ton (12,000 BTU/h) \u2014 size code 13 (small variable-speed)",
+        "25": "2 ton (24,000 BTU/h) \u2014 size code 25",
+        "49": "4 ton (48,000 BTU/h) \u2014 size code 49"
+       }
+      },
+      "var": {
+       "label": "Variation",
+       "map": {
+        "A": "Standard",
+        "B": "Design variation",
+        "W": "Standard grille"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "575-3-60",
+        "3": "208/230-1-60",
+        "5": "208/230-3-60",
+        "6": "460-3-60",
+        "7": "230-1-50",
+        "9": "400-3-50"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Carrier product data nomenclature: 24ACC6-8PD, 24ABC6-7PD, 24ANB6-8PD, 24ABB3-2PD, 24APA5-3PD, 25HCC5-6PD, 24VNA9-08PD, 25HNA9-3PD (https://www.shareddocs.com/hvac/docs/)",
+     "notes": "Voltage digit 3 = 208/230-1 appears in these PDs; 5/6/1 follow Carrier's convention in 38CKC and 48/50 literature.",
+     "tests": [
+      {
+       "in": "24ACC636A003",
+       "fields": {
+        "Product": "Air conditioner",
+        "Tier": "Performance",
+        "Nominal SEER": "16",
+        "Cooling capacity": "3 ton (36,000 BTU/h)",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "25HCC536A003",
+       "fields": {
+        "Product": "Heat pump",
+        "Nominal SEER": "15"
+       }
+      },
+      {
+       "in": "24VNA936A003",
+       "fields": {
+        "Product family": "Variable-speed (Infinity)",
+        "Tier": "Infinity",
+        "Nominal SEER": "19"
+       }
+      },
+      {
+       "in": "24ABB336A003",
+       "fields": {
+        "Tier": "Comfort / Base",
+        "Nominal SEER": "13"
+       }
+      }
+     ]
+    },
+    {
+     "id": "carrier-38-legacy",
+     "label": "Carrier 38-series split condensing unit / heat pump (R-22 era)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^38(?<series>[A-Z]{3})(?<cap>0(?:18|24|30|36|42|47|48|60))(?<volt>[35679])",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "TRA": "38TRA air conditioner",
+        "CKC": "38CKC 10 SEER air conditioner",
+        "YKC": "38YKC heat pump",
+        "TUA": "38TUA 50 Hz air conditioner",
+        "*": "38-series split outdoor unit"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "018": "1.5 ton (18,000 BTU/h)",
+        "024": "2 ton (24,000 BTU/h)",
+        "030": "2.5 ton (30,000 BTU/h)",
+        "036": "3 ton (36,000 BTU/h)",
+        "037": "3 ton (36,000 BTU/h) \u2014 size code 037",
+        "042": "3.5 ton (42,000 BTU/h)",
+        "048": "4 ton (48,000 BTU/h)",
+        "060": "5 ton (60,000 BTU/h)",
+        "061": "5 ton (60,000 BTU/h) \u2014 size code 061",
+        "047": "4 ton (48,000 BTU/h) \u2014 size code 047"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "575-3-60",
+        "3": "208/230-1-60",
+        "5": "208/230-3-60",
+        "6": "460-3-60",
+        "7": "230-1-50",
+        "9": "400-3-50"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Carrier product data 38TRA-2PD, 38CKC-8PD, 38YKC-2PD, 38TUA-C2PD (model number nomenclature)",
+     "tests": [
+      {
+       "in": "38TRA0183011",
+       "fields": {
+        "Cooling capacity": "1.5 ton (18,000 BTU/h)",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "38CKC0485311",
+       "fields": {
+        "Voltage": "208/230-3-60",
+        "Series": "38CKC 10 SEER air conditioner"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bryant-1xx-2xx",
+     "label": "Bryant split AC (1xx) / heat pump (2xx)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^(?<fam>[12])(?<tier>[0128])(?<seer>\\d)(?<major>[A-C])(?<volt>[A-Z])(?<var>[A-Z])(?<cap>0(?:18|24|30|36|37|42|48|60|61))",
+     "decode": {
+      "fam": {
+       "label": "Product",
+       "map": {
+        "1": "Air conditioner",
+        "2": "Heat pump"
+       }
+      },
+      "tier": {
+       "label": "Tier",
+       "map": {
+        "0": "Legacy",
+        "1": "Legacy",
+        "2": "Preferred",
+        "8": "Evolution"
+       }
+      },
+      "seer": {
+       "label": "Nominal SEER",
+       "map": {
+        "0": "20 (nominal)",
+        "3": "13",
+        "4": "14",
+        "5": "15",
+        "6": "16",
+        "7": "17",
+        "8": "18",
+        "9": "19"
+       }
+      },
+      "major": {
+       "label": "Refrigerant / major series",
+       "map": {
+        "A": "Puron (R-410A), series A",
+        "B": "Puron (R-410A), series B"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "N": "208/230-1-60"
+       }
+      },
+      "var": {
+       "label": "Variation",
+       "map": {
+        "A": "Standard / dense grille",
+        "H": "High HSPF"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "018": "1.5 ton (18,000 BTU/h)",
+        "024": "2 ton (24,000 BTU/h)",
+        "030": "2.5 ton (30,000 BTU/h)",
+        "036": "3 ton (36,000 BTU/h)",
+        "037": "3 ton (36,000 BTU/h) \u2014 size code 037",
+        "042": "3.5 ton (42,000 BTU/h)",
+        "048": "4 ton (48,000 BTU/h)",
+        "060": "5 ton (60,000 BTU/h)",
+        "061": "5 ton (60,000 BTU/h) \u2014 size code 061"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Bryant product data nomenclature: PDS106ANA-02, PDS128B-08 (126B), PDS180A-03, PDS285BNH-01",
+     "notes": "126B literature labels tier 2 'Legacy' in the table but sells it as Preferred; 1 is the older Legacy tier digit.",
+     "tests": [
+      {
+       "in": "180ANA024000A",
+       "fields": {
+        "Product": "Air conditioner",
+        "Tier": "Evolution",
+        "Nominal SEER": "20 (nominal)",
+        "Cooling capacity": "2 ton (24,000 BTU/h)"
+       }
+      },
+      {
+       "in": "285BNH036000A",
+       "fields": {
+        "Product": "Heat pump",
+        "Variation": "High HSPF",
+        "Nominal SEER": "15"
+       }
+      },
+      {
+       "in": "106ANA036000",
+       "fields": {
+        "Tier": "Legacy",
+        "Voltage": "208/230-1-60"
+       }
+      }
+     ]
+    },
+    {
+     "id": "payne-carrier-base-split",
+     "label": "Payne / base-line split AC & heat pump (PA/PH, CA, BA)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^(?<brand>[BCP])(?<type>[AH])(?<seer>1[3-9])(?<volt>[A-Z])(?<ref>[AB])(?<cap>0(?:18|24|30|36|37|42|48|60|61))",
+     "decode": {
+      "type": {
+       "label": "Product",
+       "map": {
+        "A": "Air conditioner",
+        "H": "Heat pump"
+       }
+      },
+      "seer": {
+       "label": "Nominal SEER"
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "N": "208/230-1-60"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "A": "Puron (R-410A)",
+        "B": "R-410A"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "018": "1.5 ton (18,000 BTU/h)",
+        "024": "2 ton (24,000 BTU/h)",
+        "030": "2.5 ton (30,000 BTU/h)",
+        "036": "3 ton (36,000 BTU/h)",
+        "037": "3 ton (36,000 BTU/h) \u2014 size code 037",
+        "042": "3.5 ton (42,000 BTU/h)",
+        "048": "4 ton (48,000 BTU/h)",
+        "060": "5 ton (60,000 BTU/h)",
+        "061": "5 ton (60,000 BTU/h) \u2014 size code 061"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Product data nomenclature: SS-PH15NB-06 (Payne heat pump), PDSBA15NA-03, CA14NA-04PD",
+     "tests": [
+      {
+       "in": "PH15NB036000AAAA",
+       "fields": {
+        "Product": "Heat pump",
+        "Nominal SEER": "15",
+        "Cooling capacity": "3 ton (36,000 BTU/h)"
+       }
+      },
+      {
+       "in": "CA14NA018000",
+       "fields": {
+        "Product": "Air conditioner",
+        "Cooling capacity": "1.5 ton (18,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "carrier-furnace-58-59-current",
+     "label": "Carrier / Bryant-platform gas furnace, 58xx/59xx current nomenclature",
+     "type": "Gas furnace",
+     "re": "^(?<fam>5[89])(?<stages>[MST])(?<tier>[BCENPU])(?<effy>\\d)(?<major>[A-C])(?<input>\\d{3})(?<motor>[CESV])(?<width>14|17|21|24)(?:(?:(?<volt>[12])\\d)?(?<cfm>08|10|12|14|16|18|20|22))?",
+     "decode": {
+      "fam": {
+       "label": "Furnace family",
+       "map": {
+        "58": "80% AFUE non-condensing",
+        "59": "90%+ AFUE condensing"
+       }
+      },
+      "stages": {
+       "label": "Heating stages",
+       "map": {
+        "S": "Single-stage",
+        "T": "Two-stage",
+        "M": "Modulating"
+       }
+      },
+      "tier": {
+       "label": "Tier",
+       "map": {
+        "B": "Base",
+        "C": "Comfort",
+        "P": "Performance",
+        "N": "Infinity",
+        "U": "Ultra-low NOx",
+        "E": "Export"
+       }
+      },
+      "effy": {
+       "label": "Min. AFUE / NOx",
+       "map": {
+        "0": "80%, standard NOx",
+        "1": "80%, low NOx",
+        "2": "92%",
+        "3": "93%",
+        "5": "95%",
+        "6": "96%",
+        "7": "97%",
+        "8": "98%"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "motor": {
+       "label": "Blower motor",
+       "map": {
+        "C": "Communicating variable-speed constant-airflow ECM",
+        "E": "Fixed-speed constant-torque ECM ('energy efficient')",
+        "V": "Variable-speed constant-torque ECM",
+        "S": "Standard"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "14": "14-3/16 in. (14.2)",
+        "17": "17-1/2 in.",
+        "21": "21 in.",
+        "24": "24-1/2 in."
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "115 V / 60 Hz",
+        "2": "230 V / 50 Hz"
+       }
+      },
+      "cfm": {
+       "label": "Max cooling airflow",
+       "map": {
+        "08": "800 CFM (2 ton)",
+        "10": "1,000 CFM (2.5 ton)",
+        "12": "1,200 CFM (3 ton)",
+        "14": "1,400 CFM (3.5 ton)",
+        "16": "1,600 CFM (4 ton)",
+        "18": "1,800 CFM (4.5 ton)",
+        "20": "2,000 CFM (5 ton)",
+        "22": "2,200 CFM (5+ ton)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Carrier product data 58SC0A-05PD, 59SC5A-12PD, 59SP5A-16PD (model number nomenclature)",
+     "tests": [
+      {
+       "in": "59SC5A060S17--14",
+       "fields": {
+        "Furnace family": "90%+ AFUE condensing",
+        "Heating stages": "Single-stage",
+        "Tier": "Comfort",
+        "Min. AFUE / NOx": "95%",
+        "Heating input": "60,000 BTU/h",
+        "Cabinet width": "17-1/2 in.",
+        "Max cooling airflow": "1,400 CFM (3.5 ton)"
+       }
+      },
+      {
+       "in": "59MN7B060E171116",
+       "fields": {
+        "Heating stages": "Modulating",
+        "Tier": "Infinity",
+        "Voltage": "115 V / 60 Hz",
+        "Max cooling airflow": "1,600 CFM (4 ton)"
+       }
+      },
+      {
+       "in": "59TN6A060V17--14",
+       "fields": {
+        "Heating stages": "Two-stage",
+        "Blower motor": "Variable-speed constant-torque ECM"
+       }
+      }
+     ]
+    },
+    {
+     "id": "carrier-furnace-58-legacy",
+     "label": "Carrier 58-series gas furnace, older nomenclature (e.g. 58STA, 58WAV)",
+     "type": "Gas furnace (80% AFUE)",
+     "re": "^58(?<series>[A-Z]{3})(?<input>045|070|090|110|135|155|040|060|080|100|120)(?:1[0-5]0)?(?<cfm>08|10|12|14|16|20|22)?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "STA": "58STA 4-way multipoise",
+        "STX": "58STX low-NOx 4-way multipoise",
+        "*": "58-series furnace"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "map": {
+        "026": "26,000 BTU/h",
+        "030": "30,000 BTU/h",
+        "040": "40,000 BTU/h",
+        "045": "44,000 BTU/h (code 045)",
+        "060": "60,000 BTU/h",
+        "070": "66,000 BTU/h (code 070)",
+        "080": "80,000 BTU/h",
+        "090": "88,000 BTU/h (code 090)",
+        "100": "100,000 BTU/h",
+        "110": "110,000 BTU/h",
+        "120": "120,000 BTU/h",
+        "135": "132,000 BTU/h (code 135)",
+        "140": "140,000 BTU/h",
+        "155": "154,000 BTU/h (code 155)"
+       }
+      },
+      "cfm": {
+       "label": "Max cooling airflow",
+       "map": {
+        "08": "800 CFM (2 ton)",
+        "10": "1,000 CFM (2.5 ton)",
+        "12": "1,200 CFM (3 ton)",
+        "14": "1,400 CFM (3.5 ton)",
+        "16": "1,600 CFM (4 ton)",
+        "18": "1,800 CFM (4.5 ton)",
+        "20": "2,000 CFM (5 ton)",
+        "22": "2,200 CFM (5+ ton)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Carrier 58ST-8PD model number nomenclature (input codes 045=44,000 ... 155=154,000; 08-22 airflow)",
+     "notes": "Middle 3-digit group, when present, is the series number.",
+     "tests": [
+      {
+       "in": "58STA04510008",
+       "fields": {
+        "Heating input": "44,000 BTU/h (code 045)",
+        "Max cooling airflow": "800 CFM (2 ton)",
+        "Series": "58STA 4-way multipoise"
+       }
+      },
+      {
+       "in": "58STA090",
+       "fields": {
+        "Heating input": "88,000 BTU/h (code 090)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bryant-furnace-current",
+     "label": "Bryant gas furnace, current nomenclature (e.g. 926TB, 915SB, 912SB, 80% 8xx)",
+     "type": "Gas furnace",
+     "re": "^(?<series>[89]\\d{2}[A-Z]{2})(?<cool>18|24|30|36|42|48|60|66)(?<input>\\d{3})(?<motor>[A-Z])(?<width>14|17|21|24)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "*": "Bryant furnace"
+       }
+      },
+      "cool": {
+       "label": "Cooling airflow size",
+       "map": {
+        "18": "1.5 ton",
+        "24": "2 ton",
+        "30": "2.5 ton",
+        "36": "3 ton",
+        "42": "3.5 ton",
+        "48": "4 ton",
+        "60": "5 ton",
+        "66": "5.5 ton"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "motor": {
+       "label": "Blower motor",
+       "map": {
+        "V": "Variable-speed ECM",
+        "E": "ECM",
+        "C": "Communicating ECM"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "14": "14-3/16 in. (14.2)",
+        "17": "17-1/2 in.",
+        "21": "21 in.",
+        "24": "24-1/2 in."
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Bryant 926TB product data (PDS926TB-05) heating capacity table sizes 30040V14 ... 66120V24",
+     "notes": "First digit 9 = condensing (90%+), 8 = 80% non-condensing; 'xxxxxx' size code reads cooling-size + input.",
+     "tests": [
+      {
+       "in": "926TB36060V14",
+       "fields": {
+        "Cooling airflow size": "3 ton",
+        "Heating input": "60,000 BTU/h",
+        "Blower motor": "Variable-speed ECM",
+        "Cabinet width": "14-3/16 in. (14.2)"
+       }
+      },
+      {
+       "in": "926TB66120V24",
+       "fields": {
+        "Heating input": "120,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bryant-furnace-3xx",
+     "label": "Bryant gas furnace, 1990s-2000s nomenclature (e.g. 315AAV, 340MAV, 355AAV)",
+     "type": "Gas furnace",
+     "re": "^(?<series>3\\d{2}[A-Z]{3})(?<cool>0(?:24|30|36|42|48|60|66))(?<input>0[2-9]\\d|1[0-5]\\d)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "*": "Bryant furnace"
+       }
+      },
+      "cool": {
+       "label": "Cooling airflow size",
+       "map": {
+        "024": "2 ton",
+        "030": "2.5 ton",
+        "036": "3 ton",
+        "042": "3.5 ton",
+        "048": "4 ton",
+        "060": "5 ton",
+        "066": "5.5 ton"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      }
+     },
+     "confidence": "medium",
+     "source": "Bryant 355AAV product data unit sizes 042040 ... 060120 (input in BTUH); Bryant 315AAV066155 spec sheet",
+     "tests": [
+      {
+       "in": "355AAV042080",
+       "fields": {
+        "Cooling airflow size": "3.5 ton",
+        "Heating input": "80,000 BTU/h"
+       }
+      },
+      {
+       "in": "315AAV066155",
+       "fields": {
+        "Heating input": "155,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "carrier-fancoil-sizecode",
+     "label": "Carrier / Bryant fan coil, multi-capacity size code (FV4, FE4A/FE5A)",
+     "type": "Fan coil / air handler",
+     "re": "^F(?<type>[VE])(?<pos>[45])(?<series>[A-C])(?<volt>N)(?<cab>[BF])(?<size>00[2-6])",
+     "decode": {
+      "type": {
+       "label": "Type",
+       "map": {
+        "V": "Variable-speed fan coil (Puron)",
+        "E": "Evolution/Infinity communicating variable-speed fan coil"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "N": "208/230-1-60"
+       }
+      },
+      "cab": {
+       "label": "Cabinet",
+       "map": {
+        "B": "Modular",
+        "F": "Single piece"
+       }
+      },
+      "size": {
+       "label": "Capacity range",
+       "map": {
+        "002": "18,000-36,000 BTU/h (1.5-3 ton)",
+        "003": "24,000-42,000 BTU/h (2-3.5 ton)",
+        "004": "24,000-42,000 BTU/h (2-3.5 ton)",
+        "005": "30,000-48,000 BTU/h (2.5-4 ton)",
+        "006": "30,000-60,000 BTU/h (2.5/3-5 ton)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Carrier product data PDSFV4C-05, FV4A-4PD, PDSFE4A.18.3",
+     "tests": [
+      {
+       "in": "FV4CNB003000",
+       "fields": {
+        "Cabinet": "Modular",
+        "Capacity range": "24,000-42,000 BTU/h (2-3.5 ton)"
+       }
+      },
+      {
+       "in": "FE4ANF002000",
+       "fields": {
+        "Type": "Evolution/Infinity communicating variable-speed fan coil",
+        "Cabinet": "Single piece"
+       }
+      }
+     ]
+    },
+    {
+     "id": "carrier-fancoil-fe4b",
+     "label": "Carrier / Bryant FE4B communicating fan coil",
+     "type": "Fan coil / air handler",
+     "re": "^FE4(?<series>[B-Z])(?<volt>N)(?<cab>[BX])(?<width>[BCD])(?<cap>24|36|48|60)(?<coil>[LCT])?",
+     "decode": {
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "N": "208/230-1-60"
+       }
+      },
+      "cab": {
+       "label": "Cabinet",
+       "map": {
+        "B": "Modular",
+        "X": "Single piece"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "B": "17-5/8 in.",
+        "C": "21-1/8 in.",
+        "D": "24-11/16 in."
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "coil": {
+       "label": "Coil",
+       "map": {
+        "L": "Aluminum"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Carrier/Bryant FE4B product data (PDSFE4-02, FE4-02PD)",
+     "tests": [
+      {
+       "in": "FE4BNBC36L00",
+       "fields": {
+        "Cabinet width": "21-1/8 in.",
+        "Cooling capacity": "3 ton (36,000 BTU/h)",
+        "Coil": "Aluminum"
+       }
+      }
+     ]
+    },
+    {
+     "id": "carrier-fancoil-fx-fb",
+     "label": "Carrier / Bryant fan coil FX4 / FB4 (3-digit capacity)",
+     "type": "Fan coil / air handler",
+     "re": "^F(?<type>[XB])4(?<series>[A-Z])(?<volt>N)(?<cab>[BF])(?<cap>0(?:18|24|30|36|37|42|48|60|61))",
+     "decode": {
+      "type": {
+       "label": "Type",
+       "map": {
+        "X": "FX4 multi-speed ECM fan coil",
+        "B": "FB4 PSC fan coil"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "N": "208/230-1-60"
+       }
+      },
+      "cab": {
+       "label": "Cabinet",
+       "map": {
+        "B": "Modular",
+        "F": "Single piece"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "018": "1.5 ton (18,000 BTU/h)",
+        "024": "2 ton (24,000 BTU/h)",
+        "030": "2.5 ton (30,000 BTU/h)",
+        "036": "3 ton (36,000 BTU/h)",
+        "037": "3 ton (36,000 BTU/h) \u2014 size code 037",
+        "042": "3.5 ton (42,000 BTU/h)",
+        "048": "4 ton (48,000 BTU/h)",
+        "060": "5 ton (60,000 BTU/h)",
+        "061": "5 ton (60,000 BTU/h) \u2014 size code 061"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Bryant FX4D product data / spec sheet FX4DNF061L00; Carrier FB4C literature (same F-type layout as FV4C-05PD)",
+     "tests": [
+      {
+       "in": "FX4DNF037L00",
+       "fields": {
+        "Cooling capacity": "3 ton (36,000 BTU/h) \u2014 size code 037"
+       }
+      },
+      {
+       "in": "FB4CNF036",
+       "fields": {
+        "Type": "FB4 PSC fan coil"
+       }
+      }
+     ]
+    },
+    {
+     "id": "carrier-fancoil-fcm",
+     "label": "Carrier / Bryant FCM fan coil",
+     "type": "Fan coil / air handler",
+     "re": "^FCM(?<width>[BCD])4(?<meter>[BX])(?<cap>24|36|48|60)(?<coil>[LC])",
+     "decode": {
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "B": "17 in.",
+        "C": "21 in.",
+        "D": "24 in."
+       }
+      },
+      "meter": {
+       "label": "Configuration",
+       "map": {
+        "B": "Modular (2-piece), TXV",
+        "X": "Single piece, TXV"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "coil": {
+       "label": "Coil",
+       "map": {
+        "L": "Aluminum",
+        "C": "Copper"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Carrier FCM-56-02PD model number nomenclature",
+     "tests": [
+      {
+       "in": "FCMB4X24L0BA",
+       "fields": {
+        "Cooling capacity": "2 ton (24,000 BTU/h)",
+        "Configuration": "Single piece, TXV"
+       }
+      }
+     ]
+    },
+    {
+     "id": "carrier-evap-coil",
+     "label": "Carrier / Bryant evaporator coil (CNPV, CNPH, CAPVU, CAPMP, CSPH)",
+     "type": "Evaporator coil",
+     "re": "^C(?<type>[NAS])(?<ref>[PR])(?<cfg>[VHM])(?<finish>[PUH])(?<cap>18|24|25|30|31|36|37|42|43|48|49|60|61)(?<width>1[247]|2[14])(?<var>A)?(?<tube>[CLT])?",
+     "decode": {
+      "type": {
+       "label": "Coil type",
+       "map": {
+        "N": "N-coil",
+        "A": "A-coil",
+        "S": "Slab coil"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "P": "Puron (R-410A) TXV",
+        "R": "R-22 TXV"
+       }
+      },
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "V": "Upflow / downflow",
+        "H": "Horizontal"
+       }
+      },
+      "finish": {
+       "label": "Cabinet",
+       "map": {
+        "P": "Painted (cased)",
+        "U": "Uncased"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "18": "1.5 ton (18,000 BTU/h)",
+        "24": "2 ton (24,000 BTU/h)",
+        "30": "2.5 ton (30,000 BTU/h)",
+        "36": "3 ton (36,000 BTU/h)",
+        "37": "3 ton (36,000 BTU/h) \u2014 size code 37",
+        "42": "3.5 ton (42,000 BTU/h)",
+        "48": "4 ton (48,000 BTU/h)",
+        "60": "5 ton (60,000 BTU/h)",
+        "61": "5 ton (60,000 BTU/h) \u2014 size code 61",
+        "25": "2 ton (24,000 BTU/h) \u2014 size code 25",
+        "31": "2.5 ton (30,000 BTU/h) \u2014 size code 31",
+        "43": "3.5 ton (42,000 BTU/h) \u2014 size code 43",
+        "49": "4 ton (48,000 BTU/h) \u2014 size code 49"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "12": "12 in. (slab)",
+        "14": "14 in.",
+        "17": "17 in.",
+        "21": "21 in.",
+        "24": "24 in."
+       }
+      },
+      "tube": {
+       "label": "Tubing",
+       "map": {
+        "C": "Copper",
+        "L": "Aluminum",
+        "T": "Tin-plated copper"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Carrier product data CAPVU-04PD, CNPH-06PD, CSPH-06PD (model number nomenclature)",
+     "tests": [
+      {
+       "in": "CAPVU1814ALA",
+       "fields": {
+        "Coil type": "A-coil",
+        "Cabinet": "Uncased",
+        "Cooling capacity": "1.5 ton (18,000 BTU/h)",
+        "Tubing": "Aluminum"
+       }
+      },
+      {
+       "in": "CNPHP2417ACA",
+       "fields": {
+        "Coil type": "N-coil",
+        "Configuration": "Horizontal",
+        "Tubing": "Copper"
+       }
+      },
+      {
+       "in": "CNPVP3617ALA",
+       "fields": {
+        "Configuration": "Upflow / downflow",
+        "Cooling capacity": "3 ton (36,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "carrier-rooftop-48-50",
+     "label": "Carrier 48/50 packaged rooftop (TC, HC, etc.)",
+     "type": "Packaged rooftop unit",
+     "re": "^(?<fam>48|50)(?<series>[A-Z]{2})(?<heat>[A-Z])?(?<refrig>[A-E])(?<tons>0[4-9]|1[24])[A-Z0-9][0-9A-Z][A-Z](?<volt>[1356])",
+     "decode": {
+      "fam": {
+       "label": "Unit type",
+       "map": {
+        "48": "Packaged rooftop, gas heat / electric cooling",
+        "50": "Packaged rooftop, electric cooling (electric heat optional)"
+       }
+      },
+      "series": {
+       "label": "Series",
+       "map": {
+        "TC": "48/50TC (entry tier)",
+        "HC": "50HC high efficiency",
+        "*": "WeatherMaker / rooftop series"
+       }
+      },
+      "heat": {
+       "label": "Heat size",
+       "map": {
+        "D": "Low heat",
+        "E": "Medium heat",
+        "F": "High heat",
+        "S": "Low heat, stainless",
+        "R": "Medium heat, stainless",
+        "T": "High heat, stainless"
+       }
+      },
+      "refrig": {
+       "label": "Cooling stages",
+       "map": {
+        "A": "Single-stage",
+        "B": "Single-stage with Humidi-MiZer",
+        "D": "Two-stage",
+        "E": "Two-stage with Humidi-MiZer"
+       }
+      },
+      "tons": {
+       "label": "Cooling capacity",
+       "map": {
+        "04": "3 ton",
+        "05": "4 ton",
+        "06": "5 ton",
+        "07": "6 ton",
+        "08": "7.5 ton",
+        "09": "8.5 ton",
+        "12": "10 ton",
+        "14": "12.5 ton"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "575-3-60",
+        "3": "208/230-1-60",
+        "5": "208/230-3-60",
+        "6": "460-3-60"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Carrier 50HC-11PD and 48TC product data model number nomenclature",
+     "notes": "Dashes in the heat-size position are removed during cleaning; the rule allows that position to be missing.",
+     "tests": [
+      {
+       "in": "50HC--D08A3A5--0A0A0",
+       "fields": {
+        "Unit type": "Packaged rooftop, electric cooling (electric heat optional)",
+        "Cooling stages": "Two-stage",
+        "Cooling capacity": "7.5 ton",
+        "Voltage": "208/230-3-60"
+       }
+      },
+      {
+       "in": "48TCDD08A1A5--0A0A0",
+       "fields": {
+        "Heat size": "Low heat",
+        "Cooling capacity": "7.5 ton"
+       }
+      }
+     ]
+    },
+    {
+     "id": "carrier-res-packaged-50n",
+     "label": "Carrier residential packaged unit 50N_ (R-454B)",
+     "type": "Packaged AC / heat pump",
+     "re": "^(?<fam>50)(?<series>N[A-Z]B)(?<cap>0(?:24|30|36|42|48|60))(?<volt>[3])?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "NHB": "50NHB packaged heat pump",
+        "NPB": "50NPB packaged air conditioner",
+        "*": "Residential packaged unit"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "018": "1.5 ton (18,000 BTU/h)",
+        "024": "2 ton (24,000 BTU/h)",
+        "030": "2.5 ton (30,000 BTU/h)",
+        "036": "3 ton (36,000 BTU/h)",
+        "037": "3 ton (36,000 BTU/h) \u2014 size code 037",
+        "042": "3.5 ton (42,000 BTU/h)",
+        "048": "4 ton (48,000 BTU/h)",
+        "060": "5 ton (60,000 BTU/h)",
+        "061": "5 ton (60,000 BTU/h) \u2014 size code 061"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "3": "208/230-1-60"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Carrier 50NHB-02PD and 50NPB-03PD ordering numbers (50NHB024---3 etc.)",
+     "tests": [
+      {
+       "in": "50NHB024---3",
+       "fields": {
+        "Series": "50NHB packaged heat pump",
+        "Cooling capacity": "2 ton (24,000 BTU/h)",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "50NPB060---30",
+       "fields": {
+        "Cooling capacity": "5 ton (60,000 BTU/h)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "icp",
+   "name": "ICP (International Comfort Products)",
+   "aliases": [
+    "International Comfort Products",
+    "ICP",
+    "ICP Commercial",
+    "Heil",
+    "Heil-Quaker",
+    "Tempstar",
+    "Comfortmaker",
+    "Arcoaire",
+    "Day & Night",
+    "Day and Night",
+    "KeepRite",
+    "Keeprite",
+    "Airquest",
+    "Inter-City Products"
+   ],
+   "link": "https://building-center.org/tempstar-hvac-age/",
+   "serial": [
+    {
+     "id": "icp-plant-yyww",
+     "label": "ICP brands (Heil, Tempstar, Comfortmaker, Arcoaire, KeepRite, Day & Night, Airquest), plant letter + year + week",
+     "re": "^(?<plant>[A-Z])(?<year>\\d{2})(?<week>\\d{2})\\d{5}$",
+     "from": 1986,
+     "to": 2029,
+     "decode": {
+      "plant": {
+       "label": "Plant code"
+      },
+      "year": {
+       "kind": "yy"
+      },
+      "week": {}
+     },
+     "confidence": "medium",
+     "source": "GPI furnace age chart (ICP/Heil/Tempstar/Comfortmaker/Arcoaire/KeepRite/Airquest: R883512345 = 1988 week 35); InspectAPedia furnace age (L943321238 = 1994 week 33); intrysys ICP lookup (cites ICP Operating Letter #705); cross-checked building-center.org",
+     "notes": "Year comes BEFORE week (opposite of Carrier). Plant letters are not decoded (no manufacturer table found). Some other brands also use letter + 9 digits.",
+     "tests": [
+      {
+       "in": "L943321238",
+       "years": [
+        1994
+       ],
+       "week": 33,
+       "fields": {
+        "Plant code": "L"
+       }
+      },
+      {
+       "in": "R883512345",
+       "years": [
+        1988
+       ],
+       "week": 35
+      },
+      {
+       "in": "G051650885",
+       "years": [
+        2005
+       ],
+       "week": 16
+      },
+      {
+       "in": "E072514528",
+       "years": [
+        2007
+       ],
+       "week": 25
+      }
+     ]
+    },
+    {
+     "id": "icp-yyww-letter-1990s",
+     "label": "ICP / Tempstar 1990s, year + week + letter",
+     "re": "^(?<year>9\\d)(?<week>\\d{2})(?<line>[A-Z])\\d{5}$",
+     "from": 1990,
+     "to": 1999,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "week": {}
+     },
+     "confidence": "low",
+     "source": "building-center.org Tempstar age page (style 9414B39332 = 1994 week 14); intrysys ICP lookup (secondary references)",
+     "notes": "Looks like a Carrier serial with the pairs swapped; a Carrier serial can never start with 90-99, so the two do not collide.",
+     "tests": [
+      {
+       "in": "9414B39332",
+       "years": [
+        1994
+       ],
+       "week": 14
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "icp-split-outdoor",
+     "label": "ICP split AC / heat pump (N4A5, H4A6, N4H4, N5H9V, ...)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^(?<brand>[A-Z])(?<ref>[245])(?<type>[AH])(?<seer>\\d)(?<design>[STV])?(?<cap>18|24|30|36|42|48|60)(?<feat>[AGC])(?<volt>[KHLS])",
+     "decode": {
+      "brand": {
+       "label": "Brand line",
+       "map": {
+        "N": "Entry line (any ICP brand)",
+        "H": "Mainline (Heil / ICP Commercial; also printed on Arcoaire sheets)",
+        "C": "Mainline (Comfortmaker)",
+        "*": "ICP brand prefix"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "2": "R-22",
+        "4": "R-410A",
+        "5": "R-454B"
+       }
+      },
+      "type": {
+       "label": "Product",
+       "map": {
+        "A": "Air conditioner",
+        "H": "Heat pump"
+       }
+      },
+      "seer": {
+       "label": "Nominal efficiency",
+       "map": {
+        "3": "13 SEER",
+        "4": "14 SEER",
+        "5": "15 SEER",
+        "6": "16 SEER",
+        "7": "17 SEER",
+        "8": "18 SEER",
+        "9": "19 SEER / SEER2"
+       }
+      },
+      "design": {
+       "label": "Compressor design",
+       "map": {
+        "V": "Variable speed",
+        "S": "Single stage",
+        "T": "Two stage"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "feat": {
+       "label": "Grille / features",
+       "map": {
+        "A": "Standard grille",
+        "G": "Coil guard grille",
+        "C": "Coastal"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "K": "208/230-1-60",
+        "H": "208/230-3-60",
+        "L": "460-3-60",
+        "S": "575-3-60"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "ICP product specifications 'Outdoor unit model number identification guide' (shareddocs 1011: 42111625004 Heil N4A5, 42141625001 Comfortmaker, 42131625002 Arcoaire, 42171510100 ICP Commercial N4A3, 42111626002 N4A6) and N5H9V-11-02PD (R-454B)",
+     "notes": "S/T design letters on newer models are by analogy with V (documented); confirm on the product data.",
+     "tests": [
+      {
+       "in": "N4A518GKC100",
+       "fields": {
+        "Brand line": "Entry line (any ICP brand)",
+        "Refrigerant": "R-410A",
+        "Product": "Air conditioner",
+        "Nominal efficiency": "15 SEER",
+        "Cooling capacity": "1.5 ton (18,000 BTU/h)",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "N5H9V24AKAAA",
+       "fields": {
+        "Refrigerant": "R-454B",
+        "Product": "Heat pump",
+        "Compressor design": "Variable speed",
+        "Cooling capacity": "2 ton (24,000 BTU/h)"
+       }
+      },
+      {
+       "in": "N4A318AHB100",
+       "fields": {
+        "Voltage": "208/230-3-60",
+        "Nominal efficiency": "13 SEER"
+       }
+      }
+     ]
+    },
+    {
+     "id": "icp-furnace-2010s",
+     "label": "ICP gas furnace (N8MSN, N9MSE, G9MXE, F9MV ...)",
+     "type": "Gas furnace",
+     "re": "^(?<brand>[A-Z])(?<eff>[89])(?<pos>M)(?<type>[AVXST])(?<feat>[BCETNL])(?<input>\\d{3})(?<width>14|17|21|24)(?<cfm>08|10|12|14|16|20|22)",
+     "decode": {
+      "brand": {
+       "label": "Brand line",
+       "map": {
+        "N": "Entry line (any ICP brand)",
+        "F": "Mainline",
+        "G": "Mainline",
+        "*": "ICP brand prefix"
+       }
+      },
+      "eff": {
+       "label": "Efficiency",
+       "map": {
+        "8": "80% AFUE",
+        "9": "90%+ AFUE"
+       }
+      },
+      "pos": {
+       "label": "Position",
+       "map": {
+        "M": "Multiposition"
+       }
+      },
+      "type": {
+       "label": "Type",
+       "map": {
+        "A": "Modulating, variable-speed ECM",
+        "V": "Variable-speed ECM",
+        "X": "ECM blower (speed select)",
+        "S": "Single-stage",
+        "T": "Two-stage"
+       }
+      },
+      "feat": {
+       "label": "Feature",
+       "map": {
+        "B": "Base AFUE",
+        "C": "Communicating",
+        "E": "Extra AFUE",
+        "T": "Two-stage",
+        "N": "Standard NOx",
+        "L": "Low NOx"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "map": {
+        "026": "26,000 BTU/h",
+        "030": "30,000 BTU/h",
+        "040": "40,000 BTU/h",
+        "045": "44,000 BTU/h (code 045)",
+        "060": "60,000 BTU/h",
+        "070": "66,000 BTU/h (code 070)",
+        "080": "80,000 BTU/h",
+        "090": "88,000 BTU/h (code 090)",
+        "100": "100,000 BTU/h",
+        "110": "110,000 BTU/h",
+        "120": "120,000 BTU/h",
+        "135": "132,000 BTU/h (code 135)",
+        "140": "140,000 BTU/h",
+        "155": "154,000 BTU/h (code 155)"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "14": "14-3/16 in. (14.2)",
+        "17": "17-1/2 in.",
+        "21": "21 in.",
+        "24": "24-1/2 in."
+       }
+      },
+      "cfm": {
+       "label": "Max cooling airflow",
+       "map": {
+        "08": "800 CFM (2 ton)",
+        "10": "1,000 CFM (2.5 ton)",
+        "12": "1,200 CFM (3 ton)",
+        "14": "1,400 CFM (3.5 ton)",
+        "16": "1,600 CFM (4 ton)",
+        "18": "1,800 CFM (4.5 ton)",
+        "20": "2,000 CFM (5 ton)",
+        "22": "2,200 CFM (5+ ton)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "ICP furnace product specifications 'Model number identification guide' (shareddocs 1011: 44111140206 N8MSN/N8MSL, 44031440300 N9MSE, 44071441301 N9MSB, 44071431200 G9MXE)",
+     "tests": [
+      {
+       "in": "N8MSL0451412A1",
+       "fields": {
+        "Efficiency": "80% AFUE",
+        "Feature": "Low NOx",
+        "Heating input": "44,000 BTU/h (code 045)",
+        "Cabinet width": "14-3/16 in. (14.2)",
+        "Max cooling airflow": "1,200 CFM (3 ton)"
+       }
+      },
+      {
+       "in": "G9MXE0601714A1",
+       "fields": {
+        "Brand line": "Mainline",
+        "Efficiency": "90%+ AFUE",
+        "Type": "ECM blower (speed select)",
+        "Heating input": "60,000 BTU/h"
+       }
+      },
+      {
+       "in": "N9MSB0601714C1",
+       "fields": {
+        "Feature": "Base AFUE"
+       }
+      }
+     ]
+    },
+    {
+     "id": "icp-furnace-afue2",
+     "label": "ICP gas furnace, 2-digit AFUE family (N96MSN, N80ESN, F97CMN, G96VTN ...)",
+     "type": "Gas furnace",
+     "re": "^(?<brand>[A-Z])(?<afue>80|9[2-8])(?<f1>[A-Z])(?<f2>[A-Z])(?<nox>[NL])(?<input>\\d{3})(?<width>14|17|21|24)(?<cfm>08|10|12|14|16|20|22)",
+     "decode": {
+      "brand": {
+       "label": "Brand line",
+       "map": {
+        "N": "Entry line (any ICP brand)",
+        "F": "Mainline",
+        "G": "Mainline",
+        "*": "ICP brand prefix"
+       }
+      },
+      "afue": {
+       "label": "AFUE class",
+       "kind": "number",
+       "unit": "%"
+      },
+      "nox": {
+       "label": "NOx",
+       "map": {
+        "N": "Standard NOx",
+        "L": "Low NOx"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "14": "14-3/16 in. (14.2)",
+        "17": "17-1/2 in.",
+        "21": "21 in.",
+        "24": "24-1/2 in."
+       }
+      },
+      "cfm": {
+       "label": "Max cooling airflow",
+       "map": {
+        "08": "800 CFM (2 ton)",
+        "10": "1,000 CFM (2.5 ton)",
+        "12": "1,200 CFM (3 ton)",
+        "14": "1,400 CFM (3.5 ton)",
+        "16": "1,600 CFM (4 ton)",
+        "18": "1,800 CFM (4.5 ton)",
+        "20": "2,000 CFM (5 ton)",
+        "22": "2,200 CFM (5+ ton)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "ICP N96MSN-03SI 'Model nomenclature' (model, heating size, width, cooling airflow; example N96MSN 026 14 10); N/L NOx letter per ICP N8MSN/N8MSL identification guide",
+     "tests": [
+      {
+       "in": "N96MSN0261410",
+       "fields": {
+        "AFUE class": "96 %",
+        "Heating input": "26,000 BTU/h",
+        "Cabinet width": "14-3/16 in. (14.2)",
+        "Max cooling airflow": "1,000 CFM (2.5 ton)"
+       }
+      },
+      {
+       "in": "N80ESL0301410A",
+       "fields": {
+        "AFUE class": "80 %",
+        "NOx": "Low NOx"
+       }
+      }
+     ]
+    },
+    {
+     "id": "icp-fancoil",
+     "label": "ICP fan coil (FXM4X, FVM4X)",
+     "type": "Fan coil / air handler",
+     "re": "^F(?<motor>[XV])(?<pos>M)4(?<meter>X)(?<cap>1800|2400|3000|3500|3600|4200|4800|6000)(?<coil>[AB][LT]?)?",
+     "decode": {
+      "motor": {
+       "label": "Motor",
+       "map": {
+        "X": "ECM (speed select)",
+        "V": "Variable-speed ECM"
+       }
+      },
+      "pos": {
+       "label": "Installation",
+       "map": {
+        "M": "Multiposition"
+       }
+      },
+      "meter": {
+       "label": "Metering",
+       "map": {
+        "X": "TXV"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "1800": "1.5 ton (18,000 BTU/h)",
+        "2400": "2 ton (24,000 BTU/h)",
+        "3000": "2.5 ton (30,000 BTU/h)",
+        "3500": "3 ton (36,000 BTU/h) \u2014 size code 3500",
+        "3600": "3 ton (36,000 BTU/h)",
+        "4200": "3.5 ton (42,000 BTU/h)",
+        "4800": "4 ton (48,000 BTU/h)",
+        "6000": "5 ton (60,000 BTU/h)"
+       }
+      },
+      "coil": {
+       "label": "Coil",
+       "map": {
+        "A": "Copper tube / aluminum fin",
+        "AL": "Aluminum tube / aluminum fin",
+        "AT": "Tin-coated copper / aluminum fin",
+        "B": "Copper tube / aluminum fin",
+        "BL": "Aluminum tube / aluminum fin",
+        "BT": "Tin-coated copper / aluminum fin"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "ICP product specifications 'Fan coil model number identification guide' (shareddocs 1011: 49671540204 FXM4X, 49671510402 FVM4X)",
+     "tests": [
+      {
+       "in": "FXM4X1800AL",
+       "fields": {
+        "Motor": "ECM (speed select)",
+        "Cooling capacity": "1.5 ton (18,000 BTU/h)",
+        "Coil": "Aluminum tube / aluminum fin"
+       }
+      },
+      {
+       "in": "FVM4X2400BL",
+       "fields": {
+        "Motor": "Variable-speed ECM",
+        "Cooling capacity": "2 ton (24,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "icp-ehk-heater",
+     "label": "ICP electric heater kit (EHK)",
+     "type": "Electric heat kit",
+     "re": "^EHK(?<kw>05|07|09|10|15|18|20|25|30)(?<sales>[A-Z])(?<volt>KC|HC|K|H)",
+     "decode": {
+      "kw": {
+       "label": "Heat",
+       "kind": "number",
+       "unit": "kW"
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "K": "208/230-1-60",
+        "H": "208/230-3-60",
+        "KC": "208/230, single phase, field-convertible to 3-phase",
+        "HC": "208/230, 3-phase, field-convertible to single phase"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "ICP FVM4X/FXM4X product specifications 'Electric heater model number identification guide'",
+     "tests": [
+      {
+       "in": "EHK05AKN1",
+       "fields": {
+        "Heat": "5 kW",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "EHK15AHCN1",
+       "fields": {
+        "Heat": "15 kW",
+        "Voltage": "208/230, 3-phase, field-convertible to single phase"
+       }
+      }
+     ]
+    },
+    {
+     "id": "icp-evap-coil",
+     "label": "ICP evaporator coil (ENH4X, EVM4X, ...)",
+     "type": "Evaporator coil",
+     "re": "^E(?<type>[ANV])(?<cfg>[AHM])4(?<meter>X)(?<cap>18|24|30|36|42|48|60)(?<tube>[ACLMT])(?<width>14|17|21|24)",
+     "decode": {
+      "type": {
+       "label": "Coil type",
+       "map": {
+        "N": "N-coil",
+        "V": "V-coil",
+        "A": "A-coil"
+       }
+      },
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "H": "Horizontal",
+        "M": "Multi-poise"
+       }
+      },
+      "meter": {
+       "label": "Metering",
+       "map": {
+        "X": "TXV"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "tube": {
+       "label": "Tubing",
+       "map": {
+        "C": "Copper",
+        "L": "Aluminum",
+        "M": "Microchannel"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "14": "14 in.",
+        "17": "17 in.",
+        "21": "21 in.",
+        "24": "24 in."
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "ICP/Carrier product data ENH4X-31-01PD and EVM4X-31-01PD (model number nomenclature)",
+     "tests": [
+      {
+       "in": "ENH4X24L17A",
+       "fields": {
+        "Coil type": "N-coil",
+        "Configuration": "Horizontal",
+        "Cooling capacity": "2 ton (24,000 BTU/h)",
+        "Tubing": "Aluminum"
+       }
+      },
+      {
+       "in": "EVM4X36M17A",
+       "fields": {
+        "Coil type": "V-coil",
+        "Configuration": "Multi-poise",
+        "Tubing": "Microchannel"
+       }
+      }
+     ]
+    },
+    {
+     "id": "icp-res-packaged",
+     "label": "ICP residential packaged unit (PGR5, PGD4, PDD4, ...)",
+     "type": "Packaged unit",
+     "re": "^P(?<type>[ADGH])(?<line>[A-Z])(?<eff>\\d)(?<cap>24|30|36|42|48|60)(?<heat>040|060|090|115|130)?(?<volt>[KHLS])",
+     "decode": {
+      "type": {
+       "label": "Product",
+       "map": {
+        "G": "Gas heat / electric cooling",
+        "D": "Dual fuel (heat pump + gas heat)"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "heat": {
+       "label": "Gas heat input",
+       "map": {
+        "040": "40,000 BTU/h",
+        "060": "60,000 BTU/h",
+        "090": "90,000 BTU/h",
+        "115": "115,000 BTU/h",
+        "130": "130,000 BTU/h nominal (127,000 on single phase)"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "K": "208/230-1-60",
+        "H": "208/230-3-60",
+        "L": "460-3-60",
+        "S": "575-3-60"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "ICP product data ordering tables PGR5-41-03PD, PGD4-21-15PD, PDD4-21-06PD; voltage letters per ICP RGS product specifications",
+     "notes": "Third/fourth characters are the series (e.g. R5, D4); A/H types not confirmed from a nomenclature page.",
+     "tests": [
+      {
+       "in": "PGR524040K000K",
+       "fields": {
+        "Product": "Gas heat / electric cooling",
+        "Cooling capacity": "2 ton (24,000 BTU/h)",
+        "Gas heat input": "40,000 BTU/h",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "PDD436090K**1K",
+       "fields": {
+        "Product": "Dual fuel (heat pump + gas heat)",
+        "Cooling capacity": "3 ton (36,000 BTU/h)"
+       }
+      },
+      {
+       "in": "PGD436060L**0K",
+       "fields": {
+        "Voltage": "460-3-60"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

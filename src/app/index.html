@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HVAC field codes</title>
+<meta name="claude:search" content="An HVAC field reference app for technicians: look up furnace, AC, heat pump, ductless and water heater error codes by brand, model or code, decode model and serial numbers from a rating-plate photo, use field calculators, and open manufacturer manuals. Big search bar on a blue band, code cards with causes and checks, works on a phone. Like a fault-code lookup or service handbook.">
+<meta name="theme-color" content="#1546b8">
+<script>try{const t=localStorage.getItem('hvac-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HVAC Codes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* Theme colors. Plain values only (no light-dark()), so older Android WebViews get the right colors too:
+   light by default, dark when the phone is in dark mode (unless the user picked Light), or when the user picked Dark.
+   --edge is the border for inputs, selects, chips and other controls: at least 3:1 against the page and card in both themes. */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5b606b;--line:#e3e5ea;--edge:#858b97;--card:#f4f5f8;--blue:#1546b8;--blue2:#1546b8;--red:#d7262e;--red2:#c01f27;--amber:#9a5b00;--warn-bg:#ffe9c2;--alert-bg:#fdecec}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0f12;--ink:#eef0f4;--mute:#a3a9b6;--line:#262a33;--edge:#6c7280;--card:#171a20;--blue2:#6f9bff;--red2:#ff6b70;--amber:#ffb547;--warn-bg:#4a3410;--alert-bg:#3a1416}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0f12;--ink:#eef0f4;--mute:#a3a9b6;--line:#262a33;--edge:#6c7280;--card:#171a20;--blue2:#6f9bff;--red2:#ff6b70;--amber:#ffb547;--warn-bg:#4a3410;--alert-bg:#3a1416}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:var(--blue2)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--blue);color:#fff;padding:18px 0 0}
+header .wrap{position:relative}
+.theme-btn{position:absolute;top:2px;right:16px;background:rgb(255 255 255/.15);color:#fff;border:2px solid rgb(255 255 255/.5);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;min-height:44px;display:flex;align-items:center;gap:6px}
+.theme-btn::before{content:'';width:14px;height:14px;border-radius:50%;background:linear-gradient(90deg,#fff 50%,transparent 50%);border:2px solid #fff}
+header h1{padding-right:96px;font-size:clamp(30px,7vw,46px);font-weight:800;display:flex;align-items:center;gap:12px}
+header h1 svg{flex:none}
+header p{margin:6px 0 14px;opacity:.85;font-size:15px}
+#q{width:100%;font-size:18px;padding:14px 16px;border-radius:12px;border:0;background:#fff;color:#111;min-height:52px}
+nav{display:flex;gap:4px;margin-top:14px}
+nav button{flex:1 1 auto;letter-spacing:-.02em;font-size:14px!important;padding-inline:2px!important;background:none;border:0;color:#fff;opacity:.75;padding:12px 4px;font-weight:700;font-size:15px;border-bottom:4px solid transparent;min-height:48px}
+nav button[aria-selected=true]{opacity:1;border-color:var(--red)}
+/* small phones: the library counts live in Tools → About; keep the header short so answers sit higher */
+@media(max-width:480px){#stats{display:none}header{padding-top:12px}header h1{font-size:clamp(26px,7vw,34px);padding-bottom:10px}header h1 svg{width:32px;height:32px}nav{margin-top:10px}}
+</style>
+<header>
+ <div class="wrap">
+  <button id="theme" class="theme-btn" aria-label="Theme">Auto</button>
+  <h1><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 20 L30 11" stroke="#d7262e" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="20" r="3.5" fill="#fff"/><path d="M8 27h24" stroke="#fff" stroke-width="2" opacity=".6"/></svg>HVAC field codes</h1>
+  <p id="stats">Loading code library…</p>
+  <input id="q" type="search" placeholder="Code, brand or model" autocomplete="off" enterkeyhint="search" aria-label="Search codes">
+  <nav role="tablist">
+   <button role="tab" data-v="codes" aria-selected="false">Codes</button>
+   <button role="tab" data-v="decode" aria-selected="true">Decode</button>
+   <button role="tab" data-v="manuals" aria-selected="false">Manuals</button>
+   <button role="tab" data-v="tools" aria-selected="false">Tools</button>
+  </nav>
+ </div>
+</header>
+
+<style>
+main{padding:18px 0 40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-inline:-16px;padding-inline:16px}.chips.scroll::-webkit-scrollbar{display:none}.chips.scroll .chip{flex:none}
+.chip{border:2px solid var(--edge);background:var(--bg);border-radius:999px;padding:9px 14px;font-weight:600;font-size:15px;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:10px}
+.row{display:flex;gap:14px;align-items:center;width:100%;text-align:start;background:var(--card);border:0;border-radius:12px;padding:14px;min-height:56px}
+.row .big{font-stretch:112%;font-weight:800;font-size:24px;min-width:3.4em;color:var(--blue2);overflow-wrap:anywhere}
+.row .t{font-weight:700}
+.row .s{color:var(--mute);font-size:14px}
+.sev{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;margin-inline-start:6px;vertical-align:1px}
+.sev-safety,.sev-lockout{background:var(--red);color:#fff}
+.sev-warning{background:var(--warn-bg);color:var(--amber)}
+.sev-info{background:var(--line);color:var(--mute)}
+h2{font-size:clamp(24px,5vw,32px);font-weight:800;margin:4px 0 6px}
+h3{font-size:18px;margin:20px 0 8px;overflow-wrap:anywhere}
+.back{background:none;border:0;color:var(--blue2);font-weight:700;padding:10px 0;min-height:44px}
+.meta{color:var(--mute);font-size:14px}
+ul.b{margin:0;padding-inline-start:20px}ul.b li{margin:4px 0}
+.box{background:var(--card);border-radius:12px;padding:14px 16px;margin:10px 0}
+.box.warn{background:var(--alert-bg);border-inline-start:5px solid var(--red)}
+.empty{color:var(--mute);padding:20px 0}
+.kind{display:inline-block;font-size:12px;font-weight:800;border-radius:5px;padding:1px 6px;margin-inline-end:4px;background:var(--line);color:var(--ink);vertical-align:1px}.kind-service_facts{background:var(--red);color:#fff}.kind-service{background:var(--blue);color:#fff}.kind-parts{background:#1e9e48;color:#fff}
+.man-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+.man-row a{flex:1;border:0!important}
+.off-btn,.off-del{flex:none;border:2px solid var(--edge);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px;min-height:44px}
+.off-saved{border-color:var(--blue2);color:var(--blue2)}
+.off-row{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+.off-open{flex:1;text-align:start;background:none;border:0;padding:10px 0;font-weight:600;color:var(--blue2)}
+.off-lab{display:grid;gap:4px;font-weight:700;font-size:14px;margin:10px 0}.off-lab input,.off-lab select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:2px solid var(--edge);background:var(--bg);color:var(--ink);min-height:46px}
+.off-import{margin:10px 0;display:inline-flex;align-items:center}
+.off-panel{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:end center;z-index:50;padding:12px}
+.off-card{background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:16px;padding:18px;max-width:560px;width:100%;max-height:calc(100vh - 24px);overflow:auto}
+.off-card .off-open-pdf{display:flex;align-items:center;justify-content:center;text-decoration:none;margin:6px 0;font-size:18px;min-height:52px;background:var(--bg);color:var(--blue2);border:3px solid var(--blue2)}
+.off-card ol{padding-inline-start:20px}.off-card li{margin:8px 0}
+.off-pick{display:flex;justify-content:center;align-items:center;cursor:pointer;margin-top:8px}
+#off-toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:600;z-index:60;max-width:92vw}
+.links a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600;overflow-wrap:anywhere}
+.code-hero{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.code-hero .big{font-stretch:125%;font-weight:800;font-size:clamp(44px,12vw,72px);color:var(--red2);line-height:1}
+.star{background:none;border:2px solid var(--edge);border-radius:10px;padding:8px 12px;font-weight:700;min-height:44px}
+.star[aria-pressed=true]{border-color:var(--red);color:var(--red2)}
+</style>
+<main class="wrap" id="view" aria-live="polite"></main>
+
+<style>
+.start-here{margin:6px 0 16px;background:var(--blue);color:#fff;font-size:19px;text-align:start;padding:16px}
+.tree-q{font-size:clamp(20px,4.5vw,26px);font-weight:700;line-height:1.25;margin:10px 0}
+.tree-act{font-size:19px;font-weight:600;line-height:1.35}
+.yn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0}
+.yn button,.go{border:0;border-radius:12px;padding:16px;font-weight:800;font-size:20px;min-height:60px;color:#fff}
+.yes{background:var(--blue)}.no{background:var(--red)}.go{background:var(--ink);color:var(--bg);width:100%}
+.trail{display:grid;gap:4px;margin-top:22px;font-size:14px;color:var(--mute)}
+.trail div{border-inline-start:3px solid var(--line);padding-inline-start:10px}
+.end{border:3px solid var(--blue);border-radius:14px;padding:16px;margin:12px 0;font-size:19px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:13px}
+</style>
+<style>
+.dec-scanrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:12px 0}
+.dec-scanrow .dec-scanbtn{margin:0;font-size:17px;padding:14px 10px}
+.dec-alt{background:var(--bg)!important;color:var(--blue2)!important;border:3px solid var(--blue2)}
+.dec-scanbtn{text-align:center;line-height:1.2}
+.dec-alt::before{display:none}
+.dec-scanbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff;border-radius:14px;padding:16px;font-weight:800;font-size:19px;min-height:60px;margin:12px 0;cursor:pointer}
+.dec-scanbtn::before{content:"";width:26px;height:20px;border:3px solid #fff;border-radius:5px;box-shadow:inset 0 0 0 4px var(--blue),inset 0 0 0 9px #fff}
+.dec-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end;margin:8px 0 16px}
+.dec-form label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.dec-form input,.dec-form select{font:inherit;font-size:17px;padding:12px;border-radius:10px;border:2px solid var(--edge);background:var(--bg);color:var(--ink);min-height:48px;text-transform:uppercase;width:100%}
+.dec-form select{text-transform:none}
+@media(max-width:520px){.dec-form{grid-template-columns:minmax(0,1fr)}}
+.dec-img{max-width:100%;max-height:120px;border-radius:10px;display:block}
+.dec-imgbtn{padding:0;border:0;background:none;display:block;margin-bottom:6px}
+.dec-pic{position:relative;display:inline-block;vertical-align:top}
+.dec-pic .dec-img{display:block}
+.bx{position:absolute;border:2px solid;border-radius:4px;pointer-events:none;box-shadow:0 0 0 1px rgb(255 255 255/.7)}
+.bx-model{border-color:#1f6fff}.bx-serial{border-color:#e4002b}
+.zv .bx{border-width:3px}
+.dec-prog{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin:4px 0 10px}
+.dec-prog p{margin:0}
+.dec-prog progress{grid-column:1;width:100%;height:10px;accent-color:var(--blue2)}
+.dec-prog .chip{grid-row:1/3;grid-column:2}
+.dec-refine{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
+.dec-spin{width:14px;height:14px;flex:none;border:2px solid var(--blue2);border-right-color:transparent;border-radius:50%;animation:decspin .8s linear infinite}
+@keyframes decspin{to{transform:rotate(360deg)}}
+.dec-crop{display:block;width:100%;padding:0;border:2px solid var(--edge);border-radius:10px;overflow:hidden;background:#000;margin-top:6px;text-align:start}
+.dec-crop-in{display:block;overflow-x:auto;overscroll-behavior-x:contain}
+.dec-crop img{display:block;height:auto;max-width:none;margin-inline:auto}
+.dec-crop-tip{display:block;text-align:end;background:rgb(0 0 0/.75);color:#fff;font-size:12px;font-weight:700;padding:4px 10px}
+.linkbtn{background:none;border:0;color:var(--blue2);font-weight:700;text-decoration:underline;padding:10px 0;min-height:44px}
+.zv{position:fixed;inset:0;background:#000;z-index:70;display:flex;flex-direction:column}
+.zv-bar{display:flex;align-items:center;gap:10px;padding:8px;color:#fff;font-size:14px}
+.zv-scroll{flex:1;overflow:auto;touch-action:pan-x pan-y;cursor:grab;display:flex;position:relative}
+.zv-pic{position:relative;flex:none;margin:auto}
+.zv-pic img{display:block;width:100%;height:100%;max-width:none;user-select:none;-webkit-user-select:none}
+.zv-ctl{display:flex;gap:6px;justify-content:center;padding:10px 6px;flex-wrap:nowrap}
+.zv-b{min-width:48px;min-height:48px;border-radius:12px;border:2px solid #fff;background:rgb(255 255 255/.12);color:#fff;font-size:18px;font-weight:800;padding:0 10px}
+.zv-m{border-color:#1f6fff}.zv-s{border-color:#e4002b}
+/* point-to-it mode: one finger draws a box, two fingers zoom and move */
+.zv-hint{flex:1;line-height:1.3}
+.zv-ctl2{padding-top:0}.zv-ctl2 .zv-b{flex:1;max-width:220px;font-size:16px}
+.zv-pt[aria-pressed=true]{color:#000;background:#fff}
+.zv-pointing .zv-scroll{touch-action:none;cursor:crosshair}
+.zv-pointing .zv-bar{background:#1f3a7a}
+.zv-sel{position:absolute;border:3px dashed #fff;border-radius:4px;background:rgb(255 255 255/.12);box-shadow:0 0 0 1px #000;pointer-events:none}
+.zv-sel-model{border-color:#5d9bff}.zv-sel-serial{border-color:#ff5a6e}
+.zv-sheet{background:#15171c;color:#fff;border-top:1px solid #444;padding:10px 12px;max-height:46vh;overflow:auto}
+.zv-msg{margin:4px 0;font-size:15px;color:#e8eaee}
+.zv-res-img{display:block;max-width:100%;max-height:70px;margin:0 auto 8px;border-radius:8px;background:#000}
+.zv-res-l{display:grid;gap:4px;font-weight:700;font-size:14px}
+.zv-res-l input{font:inherit;font-size:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:10px;border-radius:10px;border:2px solid #9aa0a6;background:#000;color:#fff;min-height:48px;width:100%}
+.zv-alts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.zv-alt{font-size:16px;letter-spacing:.03em}
+.zv-row{display:flex;gap:8px;margin-top:8px}.zv-row .zv-b{flex:1;font-size:16px}
+.zv-use{background:#fff;color:#000}
+/* report a read error */
+.dec-btns{flex-wrap:wrap}
+.rep-card h3{margin:0 0 4px}.rep-card h4{margin:14px 0 4px;font-size:16px}
+.rep-q{font-weight:700;margin:8px 0 6px}
+.rep-pick .chip{min-width:84px}
+.rep-opts{display:grid;gap:8px;margin:6px 0 10px}
+.rep-opt{display:grid;gap:2px;text-align:start;border:2px solid var(--edge);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:56px;font:inherit}
+.rep-opt span{color:var(--mute);font-size:14px}
+.rep-opt[aria-pressed=true]{border-color:var(--blue2);box-shadow:inset 0 0 0 1px var(--blue2)}
+.rep-opt:disabled{opacity:.55}
+.rep-rc{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}
+.rep-rc p{margin:4px 0}
+.rep-crop{display:block;max-width:100%;max-height:80px;border-radius:8px;margin:6px 0;background:#000}
+.rep-alts{display:grid;gap:6px}
+.rep-alt{min-height:48px;border:2px solid var(--edge);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-size:18px;font-weight:700;letter-spacing:.04em;text-align:start;padding:8px 12px}
+.rep-alt span{font-size:13px;font-weight:600;color:var(--mute);letter-spacing:0}
+.rep-alt[aria-pressed=true]{border-color:var(--blue2)}
+.rep-in{text-transform:uppercase}
+.rep-note{font-size:14px;background:var(--card);border-inline-start:4px solid var(--blue2);padding:8px 10px;border-radius:6px}
+.rep-msg{font-weight:700}
+.rep-other{border-top:1px solid var(--line);margin-top:12px}
+.rep-wide{width:100%}
+.rep-chk{display:flex;gap:8px;align-items:center;min-height:44px;font-size:14px}
+.rep-chk input{width:22px;height:22px}
+.rep-json{width:100%;min-height:160px;font:12px/1.35 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:8px;margin:6px 0}
+.rep-queue{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:8px 10px;background:var(--warn-bg);border-radius:10px;font-weight:600}
+.rep-queue span{flex:1 1 100%}
+.rep-done{margin-top:12px}
+.dec-pre{white-space:pre-wrap;font-size:13px;background:var(--card);padding:10px;border-radius:8px}
+.dec-brand{margin:6px 0 4px}
+.dec-card{background:var(--card);border-radius:14px;padding:16px;margin:10px 0}
+.dec-date{font-stretch:112%;font-weight:800;font-size:clamp(30px,8vw,44px);line-height:1.05;color:var(--red2);margin:4px 0}
+.dec-age{font-weight:700;margin:2px 0 8px}
+.dec-t{border-collapse:collapse;width:100%;margin:8px 0}
+.segs{font:800 clamp(22px,6.5vw,32px)/1.5 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;margin:8px 0 4px;overflow-wrap:anywhere}
+.seg{border-radius:4px;padding:0 1px;margin:0 1px;border-bottom:4px solid var(--cc);background:color-mix(in srgb,var(--cc) 22%,transparent)}
+.seg-none{color:var(--mute);margin:0 1px}
+.seg+.seg{margin-inline-start:4px}
+.seg-alt{background:color-mix(in srgb,var(--cc) 45%,transparent);border-bottom-style:double;border-bottom-width:6px}
+.seg[data-a]{cursor:pointer}
+.seg.on{outline:3px solid var(--ink);outline-offset:2px;border-radius:4px}
+.dec-t tr[data-a]{cursor:pointer}
+.dec-t tr.on th,.dec-t tr.on td{box-shadow:inset 0 -3px 0 var(--cc,var(--ink));background:color-mix(in srgb,var(--cc,var(--ink)) 16%,transparent)}
+.dec-t tr.on th{padding-inline-start:6px}
+.dec-t .pos{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-inline-start:20px;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--cc,transparent);margin-inline-end:8px;vertical-align:-1px}
+.dec-t tr[class^=r-] th{color:var(--ink)}
+.dec-btns{display:flex;gap:8px}
+.col-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0}
+.col-row{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.col-row input{flex:none;width:44px;height:44px;border:0;padding:0;background:none}
+.seg-year,.r-year{--cc:var(--c-year)}
+.seg-feature,.r-feature{--cc:var(--c-feature)}
+.seg-series,.r-series{--cc:var(--c-series)}
+.seg-brand,.r-brand{--cc:var(--c-brand)}
+.seg-date,.r-date{--cc:var(--c-date)}
+.seg-plant,.r-plant{--cc:var(--c-plant)}
+.seg-capacity,.r-capacity{--cc:var(--c-capacity)}
+.seg-efficiency,.r-efficiency{--cc:var(--c-efficiency)}
+.seg-electrical,.r-electrical{--cc:var(--c-electrical)}
+.seg-type,.r-type{--cc:var(--c-type)}
+.seg-refrigerant,.r-refrigerant{--cc:var(--c-refrigerant)}
+.seg-fuel,.r-fuel{--cc:var(--c-fuel)}
+.seg-airflow,.r-airflow{--cc:var(--c-airflow)}
+.seg-revision,.r-revision{--cc:var(--c-revision)}
+.seg-other,.r-other{--cc:var(--c-other)}
+
+.dec-t th{text-align:start;font-weight:600;color:var(--mute);padding:6px 10px 6px 0;width:40%;vertical-align:top;font-size:15px}
+.dec-t td{padding:6px 0;font-weight:700;border-bottom:1px solid var(--line)}
+.dec-links{display:grid;gap:10px;margin:14px 0}
+.dec-links a{font-weight:700;padding:12px 0}
+details summary.meta{padding:12px 0;cursor:pointer}
+#tool-host input[type=checkbox]{width:28px;height:28px}
+</style>
+<footer class="wrap">
+ <p>For qualified HVAC technicians. Code meanings vary by board revision — always confirm against the label on the unit and the manufacturer's current literature. Never bypass a safety control. Not affiliated with or endorsed by any manufacturer; brand names belong to their owners. Plate scanning runs on your phone; photos are not uploaded. Saved manuals are downloaded from the manufacturer by you and stay on this phone. Text recognition by Tesseract.js (Apache 2.0). PDF.js (Apache 2.0). Archivo font (SIL OFL).</p>
+ <p id="built"></p>
+</footer>
+
+<script src="decoder.js"></script>
+<script>
+{
+const TYPES={furnace:'Gas furnaces',ac_hp:'AC & heat pumps',air_handler:'Air handlers',ductless:'Ductless',water_heater:'Water heaters',tankless:'Tankless',thermostat:'Thermostats',boiler:'Boilers',packaged:'Packaged units',general:'General / comfort'};
+const $=s=>document.querySelector(s), view=$('#view'), q=$('#q');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').toLowerCase().replace(/[\s\-_.]+/g,'');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let D={brands:[],trees:[]}, recs=[], eqById={}, brandById={};
+let st={mk:null,tab:'decode',type:null,brand:null,eq:null,rec:null,tree:null,path:[],mtype:null};
+let favs=store.get('hvac-favs',[]);
+
+const themeBtn=$('#theme'),THEMES=['auto','light','dark'],TL={auto:'Auto',light:'Light',dark:'Dark'};
+const applyTheme=t=>{if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;themeBtn.textContent=TL[t];themeBtn.setAttribute('aria-label','Theme: '+TL[t]+'. Tap to change.');store.set('hvac-theme-v',t);try{localStorage.setItem('hvac-theme',t)}catch(e){}};
+applyTheme(store.get('hvac-theme-v','auto'));
+themeBtn.onclick=()=>{const c=store.get('hvac-theme-v','auto');applyTheme(THEMES[(THEMES.indexOf(c)+1)%3])};
+const setTab=t=>{if(t!==st.tab&&typeof tabQ!=='undefined'){tabQ[st.tab]=q.value;q.value=tabQ[t]||''}st.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===t));if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);render()};
+// each tab keeps its own search text, so a Troubleshoot search doesn't follow you to Codes
+const tabQ={};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{st.eq=st.rec=st.tree=null;st.eqFrom=null;st.path=[];setTab(b.dataset.v)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(['codes','decode','manuals','tools'].includes(h)&&h!==st.tab)setTab(h)});
+
+function index(){
+ recs=[];eqById={};brandById={};
+ for(const b of D.brands){brandById[b.id]=b;
+  for(const e of b.equipment||[]){e._b=b;eqById[e.id]=e;
+   const base=[b.name,...(b.family||[]),e.name,...(e.models||[])].join(' ');
+   for(const c of e.codes||[]){recs.push({c,e,b,key:c.code+'|'+e.id,nc:norm(c.code),hay:(base+' '+c.code+' '+c.title+' '+(c.meaning||'')).toLowerCase(),hayN:norm(base)})}}}
+}
+function search(text){
+ const toks=text.toLowerCase().split(/\s+/).filter(Boolean);if(!toks.length)return[];
+ const out=[];
+ for(const r of recs){let sc=0,ok=true;
+  for(const t of toks){const nt=norm(t);
+   if(r.nc===nt)sc+=100;else if(r.nc.startsWith(nt)&&nt.length>0)sc+=40;
+   else if(r.hay.includes(t)||r.hayN.includes(nt))sc+=10;else{ok=false;break}}
+  if(ok)out.push([sc,r])}
+ return out.sort((a,b)=>b[0]-a[0]).slice(0,80).map(x=>x[1]);
+}
+let M=null;
+const cleanM=x=>String(x||'').toUpperCase().replace(/[\s\-\/.]+/g,'');
+const KL={install:'Install',service:'Service',service_facts:'Service facts',parts:'Parts',wiring:'Wiring',product_data:'Product data',owner:'Owner'};
+const manLink=m=>`<div class="man-row"><a href="${esc(m.u)}" rel="noopener"><span class="kind kind-${esc(m.k)}">${esc(KL[m.k]||m.k)}</span> ${esc(m.ti)}${m.d?`<br><span class="meta">${esc(m.d)}</span>`:''}</a>${window.OfflineDocs?OfflineDocs.button(m):''}</div>`;
+window.manualByUrl=u=>{const m=M&&M.find(x=>x.u===u);if(m)return{...m,kl:KL[m.k]||m.k};
+ for(const e of Object.values(eqById))for(const x of e.manuals||[])if(x.url===u)return{u,ti:x.title,k:'service',kl:'Literature',bn:e._b.name,s:e.name};return null};
+// literature link on code pages, with the same "Save offline" button as the Manuals tab
+const litLink=m=>{const o={u:m.url,ti:m.title};const btn=window.OfflineDocs?OfflineDocs.button(o):'';return btn?`<div class="man-row"><a href="${esc(m.url)}" rel="noopener">${esc(m.title)}</a>${btn}</div>`:`<a href="${esc(m.url)}" rel="noopener">${esc(m.title)}</a>`};
+function findManuals(text,kind){
+ const mine=(window.OfflineDocs?OfflineDocs.mine():[]).map(m=>({b:'',bn:'My PDF',s:'Added by me',p:m.p||[],t:'',k:m.k,ti:m.ti,d:'',u:m.u}));
+ const M2=mine.concat(M);
+ const c=cleanM(text), toks=text.toLowerCase().split(/\s+/).filter(Boolean);
+ if(!c)return M2.filter(m=>!kind||m.k===kind);
+ const out=[];
+ for(const m of M2){if(kind&&m.k!==kind)continue;let sc=0;
+  for(const p of m.p){if(c.startsWith(p))sc=Math.max(sc,50+p.length);else if(c.length>=3&&p.startsWith(c))sc=Math.max(sc,30)}
+  if(!sc){const hay=(m.bn+' '+m.b+' '+m.s+' '+m.ti+' '+m.d).toLowerCase();if(toks.every(t=>hay.includes(t)||cleanM(hay).includes(cleanM(t))))sc=10}
+  if(sc)out.push([sc,m])}
+ const ord={service_facts:0,service:1,install:2,parts:3,wiring:4,product_data:5,owner:6};
+ return out.sort((a,b)=>b[0]-a[0]||ord[a[1].k]-ord[b[1].k]).map(x=>x[1]);
+}
+window.findManuals=(model)=>M?findManuals(model,null).filter(m=>m.p.some(p=>cleanM(model).startsWith(p))):[];
+window.manualsLoaded=()=>M!==null;
+window.manLink=manLink;
+const sev=s=>s?`<span class="sev sev-${esc(s)}">${esc(s)}</span>`:'';
+const codeRow=r=>`<button class="row" data-rec="${esc(r.key)}"><span class="big">${esc(r.c.code)}</span><span><span class="t">${esc(r.c.title)}</span>${sev(r.c.severity)}<br><span class="s">${esc(r.b.name)} · ${esc(r.e.name)}</span></span></button>`;
+const chips=(items,cur,attr,cls)=>`<div class="chips${cls?' '+cls:''}">${items.map(([k,l])=>`<button class="chip" ${attr}="${esc(k)}" aria-pressed="${k===cur}">${esc(l)}</button>`).join('')}</div>`;
+const typesPresent=()=>Object.keys(TYPES).filter(t=>D.brands.some(b=>(b.equipment||[]).some(e=>e.type===t)));
+
+function render(){
+ q.hidden=st.tab==='decode'||st.tab==='tools'||(st.tab==='troubleshoot'&&!!st.tree);
+ if(st.tab==='decode')return window.renderDecode&&window.renderDecode(view);
+ if(st.tab==='tools')return renderTools();
+ const h=[], text=q.value.trim();
+ if(st.tab==='codes'){
+  if(st.rec){const r=recs.find(x=>x.key===st.rec);if(r)return renderCode(r)}
+  if(text){const res=search(text);
+   h.push(`<h2>${res.length?res.length+(res.length===80?'+':'')+(res.length===1?' match':' matches'):'No matches'}</h2>`);
+   h.push(res.length?`<div class="list">${res.map(codeRow).join('')}</div>`:`<p class="empty">Try just the code (e.g. 33), or a brand plus code (e.g. "lennox e228"). Blink codes: type the flash count, like 3 or 31.</p>`);
+  } else if(st.eq){const e=eqById[st.eq];
+   h.push(`<button class="back" data-back="eq">← ${esc(e._b.name)}</button><h2>${esc(e.name)}</h2><p class="meta">${esc(e._b.name)}${e.models?.length?' · '+esc(e.models.join(', ')):''}</p>`);
+   if(e.codeDisplay)h.push(`<div class="box"><b>How codes show:</b> ${esc(e.codeDisplay)}</div>`);
+   if(e.notes)h.push(`<div class="box">${esc(e.notes)}</div>`);
+   h.push(`<div class="list">${(e.codes||[]).map(c=>codeRow({c,e,b:e._b,key:c.code+'|'+e.id})).join('')}</div>`);
+   if(e.manuals?.length)h.push(`<h3>Manufacturer literature</h3><div class="links">${e.manuals.map(litLink).join('')}</div>`);
+  } else if(st.brand){const b=brandById[st.brand];
+   h.push(`<button class="back" data-back="brand">← All brands</button><h2>${esc(b.name)}</h2>${b.family?.length?`<p class="meta">Also sold as ${esc(b.family.join(', '))}</p>`:''}`);
+   h.push(`<div class="list">${b.equipment.filter(e=>!st.type||e.type===st.type).map(e=>`<button class="row" data-eq="${esc(e.id)}"><span><span class="t">${esc(e.name)}</span><br><span class="s">${esc(TYPES[e.type]||e.type)} · ${(e.codes||[]).length} codes${e.models?.length?' · '+esc(e.models.slice(0,4).join(', ')):''}</span></span></button>`).join('')}</div>`);
+  } else {
+   const fv=favs.map(k=>recs.find(r=>r.key===k)).filter(Boolean);
+   if(fv.length)h.push(`<h3>Saved codes</h3><div class="list">${fv.map(codeRow).join('')}</div>`);
+   h.push(`<h3>Browse by equipment</h3>`+chips([[null,'All'],...typesPresent().map(t=>[t,TYPES[t]])],st.type,'data-type'));
+   const bs=D.brands.filter(b=>!st.type||b.equipment.some(e=>e.type===st.type)).sort((a,b)=>a.name.localeCompare(b.name));
+   h.push(`<div class="list">${bs.map(b=>{const eqs=b.equipment.filter(e=>!st.type||e.type===st.type),n=eqs.reduce((s,e)=>s+(e.codes||[]).length,0);return`<button class="row" data-brand="${esc(b.id)}"><span><span class="t">${esc(b.name)}</span><br><span class="s">${b.family?.length?esc(b.family.join(', '))+' · ':''}${n} codes</span></span></button>`}).join('')}</div>`);
+  }
+ } else if(st.tab==='troubleshoot'){
+  if(st.tree)return renderTree();
+  const sh=D.trees.find(t=>t.id==='start-here');
+  const ts=D.trees.filter(t=>t.id!=='start-here'&&(!st.type||t.type===st.type));
+  h.push(`<h2>Troubleshooting</h2><p class="meta">Yes/no walk-throughs. Kill power and gas before handling parts.</p>${sh&&!text?`<button class="go start-here" data-tree="start-here">${esc(sh.title)}</button>`:''}`+chips([[null,'All'],...[...new Set(D.trees.filter(t=>t.id!=='start-here').map(t=>t.type))].map(t=>[t,TYPES[t]||'Thermostats & controls'])],st.type,'data-type'));
+  h.push(`<div class="list">${ts.filter(t=>!text||(t.title+' '+t.summary).toLowerCase().includes(text.toLowerCase())).map(t=>`<button class="row" data-tree="${esc(t.id)}"><span><span class="t">${esc(t.title)}</span><br><span class="s">${esc(t.summary||'')}</span></span></button>`).join('')||'<p class="empty">No troubleshooting trees match.</p>'}</div>`);
+ } else {
+  const KN={install:'Install',service:'Service manual',service_facts:'Service facts',parts:'Parts',wiring:'Wiring',product_data:'Product data',owner:'Owner'};
+  h.push(text?'<h2>Manuals</h2>':`<h2>Manuals</h2><p class="meta">Type a model number, series or brand above. Links open the manufacturer's own PDFs.</p>`);
+  h.push(chips([[null,'All'],...Object.entries(KN)],st.mk,'data-mk','scroll'));
+  // with a search typed, results come first and the saved list moves below them
+  if(window.OfflineDocs&&!text)h.push(OfflineDocs.savedSection());
+  if(!M){h.push('<p class="empty">Loading manual library…</p>')}
+  else{
+   const found=findManuals(text,st.mk), byB={};
+   if(!text){
+    const cnt={};for(const m of M)cnt[m.bn||m.b]=(cnt[m.bn||m.b]||0)+1;
+    h.push(`<p class="meta">${M.length.toLocaleString()} documents. Start typing a model number, e.g. 4TWL9036, 59TN6, ML180, MSZ-GL.</p><div class="chips">${Object.entries(cnt).sort().map(([n,c])=>`<button class="chip" data-mq="${esc(n)}">${esc(n)} · ${c}</button>`).join('')}</div>`);
+   } else if(!found.length) h.push('<p class="empty">No manuals match. Try fewer characters of the model number (the series part, like 4TWL or GMVC96).</p>');
+   else {
+    for(const m of found.slice(0,300)){(byB[(m.bn||m.b)+' '+m.s]??=[]).push(m)}
+    h.push(`<p class="meta">${found.length} document${found.length===1?'':'s'}${found.length>300?' (showing 300)':''}</p>`);
+    for(const [g,ms] of Object.entries(byB))h.push(`<h3>${esc(g)}</h3><div class="links">${ms.map(manLink).join('')}</div>`);
+   }
+  }
+  if(window.OfflineDocs&&text)h.push(OfflineDocs.savedSection());
+ }
+ view.innerHTML=h.join('');
+}
+function renderTools(){
+ const T=(window.HVACTools||[]).slice().sort((a,b)=>(a.order||99)-(b.order||99));
+ const t=st.tool&&T.find(x=>x.id===st.tool);
+ if(t){view.innerHTML=`<button class="back" data-back="tool">← All tools</button><h2>${esc(t.title)}</h2><div id="tool-host"></div>`;
+  const host=document.getElementById('tool-host');
+  try{t.render(host,{esc,store})}catch(e){host.innerHTML='<p class="empty">This tool hit a problem: '+esc(e.message)+'</p>'}
+  keepToolInputs(host,t.id);
+  return}
+ view.innerHTML=`<h2>Tools</h2><p class="meta">Everything here works with no signal.</p><div class="list">${T.map(x=>`<button class="row" data-tool="${esc(x.id)}"><span><span class="t">${esc(x.title)}</span><br><span class="s">${esc(x.summary||'')}</span></span></button>`).join('')||'<p class="empty">Tools are loading…</p>'}</div>`;
+}
+// Readings typed into a tool survive leaving and reopening it (until the app is closed): saved per tool in
+// sessionStorage, put back once the tool has drawn its fields, with an input event so it recalculates.
+function keepToolInputs(host,id){
+ const K='hvac-tool-'+id,keyOf=i=>i.dataset.f||i.dataset.k||i.id;
+ let saved={};try{saved=JSON.parse(sessionStorage.getItem(K)||'{}')}catch(e){}
+ const done=new Set();let restoring=false;
+ const fields=()=>[...host.querySelectorAll('input[type=text],input[type=number],input:not([type])')].filter(i=>!i.readOnly&&keyOf(i));
+ const restore=()=>{for(const k of Object.keys(saved)){if(done.has(k))continue;const i=fields().find(x=>keyOf(x)===k);if(!i)continue;done.add(k);
+   if(saved[k]!==''&&i.value!==saved[k]){i.value=saved[k];restoring=true;try{i.dispatchEvent(new Event('input',{bubbles:true}))}finally{restoring=false}}}};
+ restore();
+ const mo=new MutationObserver(()=>{if(!host.isConnected){mo.disconnect();return}restore()});mo.observe(host,{childList:true,subtree:true});
+ setTimeout(()=>mo.disconnect(),5000);
+ host.addEventListener('input',()=>{if(restoring)return;const o={};for(const i of fields())o[keyOf(i)]=i.value;saved=o;try{sessionStorage.setItem(K,JSON.stringify(o))}catch(e){}});
+}
+function renderCode(r){const{c,e,b}=r,f=favs.includes(r.key);
+ view.innerHTML=`<button class="back" data-back="rec">← Back</button>
+ <div class="code-hero"><span class="big">${esc(c.code)}</span><h2>${esc(c.title)}${sev(c.severity)}</h2></div>
+ <p class="meta">${esc(b.name)} · ${esc(e.name)}${e.models?.length?'<br>Models: '+esc(e.models.join(', ')):''}</p>
+ ${e.codeDisplay?`<p class="meta">Shown as: ${esc(e.codeDisplay)}</p>`:''}
+ <button class="star" data-fav="${esc(r.key)}" aria-pressed="${f}">${f?'★ Saved':'☆ Save code'}</button>
+ ${c.meaning?`<div class="box">${esc(c.meaning)}</div>`:''}
+ ${c.severity==='safety'?`<div class="box warn">Safety-related fault. Find and fix the cause — never jumper or bypass the safety to keep the unit running.</div>`:''}
+ ${c.causes?.length?`<h3>Likely causes</h3><ul class="b">${c.causes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${c.checks?.length?`<h3>What to check</h3><ul class="b">${c.checks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${e.notes?`<div class="box">${esc(e.notes)}</div>`:''}
+ ${e.manuals?.length?`<h3>Manufacturer literature</h3><div class="links">${e.manuals.map(litLink).join('')}</div>`:''}
+ <p class="meta" style="margin-top:18px"><button class="back" data-eq="${esc(e.id)}">All ${esc(b.name)} codes for this equipment →</button></p>`;
+ scrollTo(0,0);
+}
+function renderTree(){const t=D.trees.find(x=>x.id===st.tree);if(!t){st.tree=null;return render()}
+ if(!st.path.length)st.path=[t.start];
+ const id=st.path.at(-1),n=t.nodes[id]||{end:'This step is missing. Go back one step.'};
+ let body='';
+ if(n.goto){const to=D.trees.find(x=>x.id===n.goto);
+  body=`<p class="meta">Next walk-through</p><p class="tree-q">${esc(to?to.title:n.goto)}</p>${n.why?`<p class="meta">${esc(n.why)}</p>`:''}${n.warn?`<div class="box warn">${esc(n.warn)}</div>`:''}<button class="go" data-goto="${esc(n.goto)}">Continue</button>`}
+ else if(n.q)body=`${n.warn?`<div class="box warn">${esc(n.warn)}</div>`:''}<p class="tree-q">${esc(n.q)}</p>${n.hint?`<p class="meta">${esc(n.hint)}</p>`:''}<div class="yn"><button class="yes" data-go="${esc(n.yes)}" data-a="Yes">Yes</button><button class="no" data-go="${esc(n.no)}" data-a="No">No</button></div>`;
+ else if(n.action)body=`<p class="tree-act">${esc(n.action)}</p>${n.hint?`<p class="meta">${esc(n.hint)}</p>`:''}${n.warn?`<div class="box warn">${esc(n.warn)}</div>`:''}<button class="go" data-go="${esc(n.next)}" data-a="Done">Done — next step</button>`;
+ else body=`<div class="end">${esc(n.end)}</div>${n.warn?`<div class="box warn">${esc(n.warn)}</div>`:''}<button class="go" data-restart="1">Start over</button>`;
+ const stack=st.stack||[];
+ const crumbs=stack.length?`<p class="meta">${stack.map(f=>esc(D.trees.find(x=>x.id===f.tree)?.title||'')).join(' → ')} →</p>`:'';
+ const lines=[];for(const f of stack)f.path.slice(0,-1).forEach((p,i)=>{const x=D.trees.find(y=>y.id===f.tree)?.nodes[p];lines.push([x,f.ans?.[i]])});
+ st.path.slice(0,-1).forEach((p,i)=>lines.push([t.nodes[p],st.ans?.[i]]));
+ const trail=lines.map(([x,a])=>`<div>${esc(x?.q||x?.action||'')} — <b>${esc(a||'')}</b></div>`).join('');
+ const canUndo=st.path.length>1||stack.length;
+ view.innerHTML=`<button class="back" data-back="tree">← All walk-throughs</button>${crumbs}<h2>${esc(t.title)}</h2><p class="meta">Step ${lines.length+stack.length+1}</p>${body}
+ ${canUndo?`<button class="back" data-undo="1">↶ Previous step</button>`:''}${trail?`<div class="trail">${trail}</div>`:''}`;
+}
+function treeUndo(){if(st.path.length>1){st.path.pop();return true}const f=(st.stack||[]).pop();if(f){st.tree=f.tree;st.path=f.path;st.ans=f.ans;return true}return false}
+// Going back restores where you were: the brand list's scroll position, and the code (and search) you came from.
+let brandListY=0;
+function backFromEq(){const f=st.eqFrom;st.eq=null;st.eqFrom=null;if(f){st.rec=f.rec;q.value=f.q;st.brand=f.brand}render()}
+function backFromBrand(){st.brand=null;st.eq=null;render();requestAnimationFrame(()=>scrollTo(0,brandListY))}
+view.addEventListener('click',ev=>{const el=ev.target.closest('button');if(!el)return;const d=el.dataset;
+ if(d.rec){st.rec=d.rec;render()}
+ else if(d.brand){brandListY=scrollY;st.brand=d.brand;render();scrollTo(0,0)}
+ else if(d.eq){const e=eqById[d.eq];st.eqFrom=st.rec?{rec:st.rec,q:q.value,brand:st.brand}:null;if(e)st.brand=e._b.id;st.eq=d.eq;st.rec=null;q.value='';render();scrollTo(0,0)}
+ else if('type' in d){st.type=d.type||null;render()}
+ else if('mk' in d){st.mk=d.mk||null;render()}
+ else if(d.mq){q.value=d.mq;render()}
+ else if(d.tree){st.tree=d.tree;st.path=[];st.ans=[];st.stack=[];render();scrollTo(0,0)}
+ else if(d.goto){(st.stack??=[]).push({tree:st.tree,path:[...st.path],ans:[...(st.ans||[])]});st.tree=d.goto;st.path=[];st.ans=[];render();scrollTo(0,0)}
+ else if(d.go){st.ans=st.ans||[];st.ans[st.path.length-1]=d.a;st.path.push(d.go);render();scrollTo(0,0)}
+ else if(d.undo){treeUndo();render()}
+ else if(d.restart){const f=(st.stack||[])[0];if(f){st.tree=f.tree}st.stack=[];st.path=[];st.ans=[];render()}
+ else if(d.fav){favs=favs.includes(d.fav)?favs.filter(k=>k!==d.fav):[d.fav,...favs].slice(0,50);store.set('hvac-favs',favs);render()}
+ else if(d.back==='rec'){st.rec=null;render()}
+ else if(d.back==='eq'){backFromEq()}
+ else if(d.back==='brand'){backFromBrand()}
+ else if(d.tool){st.tool=d.tool;render();scrollTo(0,0)}
+ else if(d.back==='tool'){st.tool=null;render()}
+ else if(d.back==='tree'){st.tree=null;st.path=[];st.stack=[];render()}
+});
+window.HVACBack=()=>{if(window.closePlateZoom&&closePlateZoom())return true;const p=document.getElementById('off-panel');if(p){p.remove();return true}
+ if(window.PDFView&&PDFView.isOpen&&PDFView.isOpen()){PDFView.close();return true}
+ if(st.rec){st.rec=null;render();return true} if(st.eq){backFromEq();return true} if(st.brand){backFromBrand();return true}
+ if(st.tree){if(!treeUndo()){st.tree=null;st.path=[];st.stack=[]}render();return true}
+ if(st.tab==='tools'&&st.tool){st.tool=null;render();return true}
+ if(q.value&&st.tab!=='decode'){q.value='';render();return true} if(st.tab!=='decode'){setTab('decode');return true} return false};
+window.rerender=()=>{if(st.tab==='manuals'||st.tab==='decode'&&false)render();else if(st.tab==='decode')window.redrawDecode&&window.redrawDecode()};
+window.openTool=id=>{st.tool=id;setTab('tools');scrollTo(0,0)};
+window.openBrand=id=>{if(!brandById[id])return false;st.brand=id;st.eq=null;st.rec=null;q.value='';setTab('codes');scrollTo(0,0);return true};window.hasBrand=id=>!!brandById[id];window.openEq=(b,e)=>{if(!brandById[b])return false;st.brand=b;st.eq=e;st.rec=null;q.value='';setTab('codes');scrollTo(0,0);return true};
+let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{st.rec=null;render()},120)});
+
+const h0=location.hash.slice(1);if(['codes','decode','manuals','tools'].includes(h0)){st.tab=h0;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===h0))}
+view.innerHTML='<p class="empty">Loading…</p>';
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;D.brands=D.brands||[];D.trees=D.trees||[];window.HVAC_DATA=D;index();
+ const ne=D.brands.reduce((s,b)=>s+b.equipment.length,0);
+ $('#stats').textContent=`${recs.length.toLocaleString()} codes · ${D.brands.length} brands · ${ne} equipment lines`;
+ if(D.built)$('#built').textContent='Library updated '+D.built+'.';
+ render();fetch('manuals.json').then(r=>r.json()).then(x=>{M=x.manuals||[];if(st.tab==='manuals')render()}).catch(()=>{M=[]})}).catch(()=>{view.innerHTML='<p class="empty">The code library couldn\'t load. Check your connection and reopen the app.</p>'});
+/* service worker, install and offline status: pwa.js */
+}
+</script>
+<script>window.HVAC_VERSION=window.HVAC_VERSION||'1.2.0';
+/* in-app read-error reports: set url (and key) to turn on "Submit report"; empty url = share/copy only */
+window.HVAC_REPORT=window.HVAC_REPORT||{url:'',key:''};</script>
+<script src="decode-ui.js"></script>
+<script src="offline.js"></script>
+<script src="pdfview.js"></script>
+<script src="tools/pt.js"></script>
+<script src="tools/calcs.js"></script>
+<script src="tools/recalls.js"></script>
+<script src="tools/recall-tool.js"></script>
+<script src="tools/about.js"></script>
+<script src="unitinfo.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
