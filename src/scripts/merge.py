@@ -150,6 +150,19 @@ for m in lib:
 for m in lib:
     if m["d"].upper().startswith("RS6200006") or "RS6200006" in m["u"].upper():
         m["p"] = sorted(set(m["p"]) | {"GSX13", "GSX14", "GSX16", "GSZ13", "GSZ14", "GSZ16", "ASX13", "ASX14", "ASX16", "ASZ13", "ASZ14", "ASZ16"})
+# Gap-audit fixes: add model prefixes to documents already in the library (data/manuals_gaps_*.json "tags")
+_base = lambda u: u.split("?")[0]
+_byu = {}
+for m in lib: _byu.setdefault(_base(m["u"]), []).append(m)
+_tagged = 0
+for path in sorted(glob.glob(os.path.join(ROOT, "data", "manuals_gaps_*.json"))):
+    try: d = json.load(open(path))
+    except Exception: continue
+    for t in d.get("tags", []):
+        add = {clean(x) for x in t.get("add_prefixes", []) if len(clean(x)) >= 3}
+        for m in _byu.get(_base(t.get("u", "")), []):
+            if add - set(m["p"]): m["p"] = sorted(set(m["p"]) | add); _tagged += 1
+print("gap tags applied:", _tagged)
 json.dump({"manuals": lib}, open(os.path.join(ROOT, "app", "manuals.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 from collections import Counter
 print(f"manuals={len(lib)} rejected={rejected} by kind={dict(Counter(x['k'] for x in lib))}")
