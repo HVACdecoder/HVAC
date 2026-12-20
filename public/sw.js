@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "ada4b725f5df";
+const VERSION = "4456e65ed576";
 const PRECACHE = [
-  ["./", "70c6f1d706626c18", 48001],
+  ["./", "8454422034b4c375", 54309],
   ["./about-tab.js", "9a8aa29daef67426", 9316],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
@@ -23,6 +23,7 @@ const PRECACHE = [
   ["./barcode/LICENSE-zxing-wasm.txt", "8eec0f8ef302d4df", 1249],
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
+  ["./camera.js", "2053fdfab4fa9130", 34367],
   ["./data.json", "f47b779ba1db66a1", 1681658],
   ["./decode-ui.js", "c944817a56356905", 237944],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
@@ -62,7 +63,7 @@ const PRECACHE = [
   ["./tools/geo-us.json", "eeef93e994f8825f", 1879032],
   ["./tools/parts-branches.json", "8dc32c8bc304fb81", 1377411],
   ["./tools/parts-regional.json", "a0c95076ed0f5fed", 47498],
-  ["./tools/parts-sources.json", "7a868b3afdaa7336", 125723],
+  ["./tools/parts-sources.json", "7b441e0fe60955ee", 125702],
   ["./tools/pt-data.json", "5bf00616a3be2a8a", 42090],
   ["./tools/pt.js", "ea1e69ff724ce1cf", 36261],
   ["./tools/recall-tool.js", "6f05e270678eaa1e", 3069],
