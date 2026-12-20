@@ -687,6 +687,1157 @@
    ]
   },
   {
+   "id": "honeywell",
+   "name": "Honeywell Home / Resideo",
+   "family": [
+    "Honeywell",
+    "Resideo",
+    "Lyric"
+   ],
+   "equipment": [
+    {
+     "id": "honeywell-tseries-wifi-alerts",
+     "type": "thermostat",
+     "name": "T6 Pro Smart / Lyric T6 Pro Wi-Fi, T5/T5+ and FocusPRO S200 \u2013 alert numbers",
+     "models": [
+      "TH6320WF2003",
+      "TH6220WF2006",
+      "RCHT8610WF",
+      "RCHT8612WF",
+      "RTH8800WF",
+      "TH2110WF",
+      "TH2320WF",
+      "Lyric T6 Pro",
+      "T5+",
+      "FocusPRO S200"
+     ],
+     "codeDisplay": "Alert symbol and alert number in the clock area; details under Menu > Alerts",
+     "codes": [
+      {
+       "code": "164",
+       "title": "Heat pump needs service / fault",
+       "meaning": "The heat pump is energizing the thermostat's L terminal to report a fault.",
+       "causes": [
+        "Outdoor unit lockout or fault",
+        "L wire signal from heat pump control"
+       ],
+       "checks": [
+        "Check the outdoor unit's own fault code/LED",
+        "Verify L terminal wiring and that C is connected"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "170",
+       "title": "Internal memory error",
+       "meaning": "The thermostat memory has an error.",
+       "causes": [
+        "Thermostat internal fault"
+       ],
+       "checks": [
+        "Power-cycle; if it persists replace the thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "171",
+       "title": "Set the date and time",
+       "meaning": "Date/time are not set; schedules need them.",
+       "causes": [
+        "Power loss",
+        "New install"
+       ],
+       "checks": [
+        "Set date and time in the menu"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "173",
+       "title": "Thermostat temperature sensor error",
+       "meaning": "The built-in temperature sensor has failed.",
+       "causes": [
+        "Internal sensor fault"
+       ],
+       "checks": [
+        "Replace the thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "177",
+       "title": "Wired indoor sensor error",
+       "meaning": "Wired remote indoor sensor is open or shorted.",
+       "causes": [
+        "Sensor not connected",
+        "Shorted/broken sensor wires"
+       ],
+       "checks": [
+        "Check sensor wiring and resistance; verify sensor ISU setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "178",
+       "title": "Wired outdoor sensor error",
+       "meaning": "Wired outdoor sensor is open or shorted.",
+       "causes": [
+        "Sensor not connected",
+        "Shorted/broken sensor wires"
+       ],
+       "checks": [
+        "Check sensor wiring and resistance; verify outdoor-sensor ISU setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "168",
+       "title": "Wi-Fi radio error",
+       "meaning": "Wireless features are unavailable because the Wi-Fi radio failed.",
+       "causes": [
+        "Radio fault"
+       ],
+       "checks": [
+        "Pull the thermostat off the wallplate or cycle power at the breaker for 1 minute; replace if it persists"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "175",
+       "title": "AC power resumed",
+       "meaning": "Power came back after an outage.",
+       "causes": [
+        "Power interruption"
+       ],
+       "checks": [
+        "None; check why power was lost if repeated"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "210",
+       "title": "Register online for outdoor temperature",
+       "meaning": "The setup needs internet outdoor temperature but the thermostat isn't registered.",
+       "causes": [
+        "Not registered in the app"
+       ],
+       "checks": [
+        "Register the thermostat in the app"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "388",
+       "title": "Register online",
+       "meaning": "Online registration is needed for remote access/outdoor temperature.",
+       "causes": [
+        "Not registered"
+       ],
+       "checks": [
+        "Register the thermostat in the app"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "399",
+       "title": "No internet connection",
+       "meaning": "The thermostat lost its internet connection.",
+       "causes": [
+        "Router/ISP outage"
+       ],
+       "checks": [
+        "Check router and internet service"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "400",
+       "title": "No Wi-Fi signal",
+       "meaning": "The thermostat lost the Wi-Fi signal.",
+       "causes": [
+        "Router off or out of range"
+       ],
+       "checks": [
+        "Check router; reconnect via app"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "508",
+       "title": "Wi-Fi not configured",
+       "meaning": "Wi-Fi has not been set up.",
+       "causes": [
+        "New install"
+       ],
+       "checks": [
+        "Connect to Wi-Fi with the app"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "181",
+       "title": "Reminder: Air filter 1",
+       "meaning": "Maintenance reminder timer for air filter 1 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "182",
+       "title": "Reminder: Air filter 2",
+       "meaning": "Maintenance reminder timer for air filter 2 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "183",
+       "title": "Reminder: Humidifier tank / water filter",
+       "meaning": "Maintenance reminder timer for humidifier tank / water filter has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "184",
+       "title": "Reminder: Humidifier pad",
+       "meaning": "Maintenance reminder timer for humidifier pad has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "185",
+       "title": "Reminder: Dehumidifier filter",
+       "meaning": "Maintenance reminder timer for dehumidifier filter has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "186",
+       "title": "Reminder: Ventilator core",
+       "meaning": "Maintenance reminder timer for ventilator core has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "187",
+       "title": "Reminder: Ventilator filter",
+       "meaning": "Maintenance reminder timer for ventilator filter has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "188",
+       "title": "Reminder: UV bulb 1",
+       "meaning": "Maintenance reminder timer for uv bulb 1 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "189",
+       "title": "Reminder: UV bulb 2",
+       "meaning": "Maintenance reminder timer for uv bulb 2 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "602",
+       "title": "Internal humidity sensor error",
+       "meaning": "The built-in humidity sensor has an error.",
+       "causes": [
+        "Sensor fault"
+       ],
+       "checks": [
+        "Power-cycle; replace thermostat if it persists"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "607",
+       "title": "Wi-Fi network error",
+       "meaning": "Wi-Fi network error.",
+       "causes": [
+        "Network problem"
+       ],
+       "checks": [
+        "Check router; re-join network"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://digitalassets.resideo.com/damroot/Original/10018/33-00392EFS.pdf",
+      "https://digitalassets.resideo.com/damroot/Original/10003/33-00410EFS.pdf",
+      "https://digitalassets.resideo.com/damroot/Original/10007/33-00694EFS.pdf"
+     ],
+     "notes": "Numbers 164\u2013189 are shared across Honeywell T-series; 602/607 are listed for FocusPRO S200."
+    },
+    {
+     "id": "honeywell-tseries-programmable-alerts",
+     "type": "thermostat",
+     "name": "T3/T4/T6 Pro, FocusPRO N100/P200 (non-Wi-Fi) \u2013 alert numbers",
+     "models": [
+      "TH6320U",
+      "TH6220U",
+      "TH6210U",
+      "TH4110U",
+      "TH4210U",
+      "TH3110U",
+      "TH3210U",
+      "TH1110U",
+      "TH1210U",
+      "TH1320U",
+      "TH2110U",
+      "TH2210U",
+      "TH2320U",
+      "T6 Pro",
+      "T4 Pro",
+      "T3 Pro",
+      "FocusPRO N100",
+      "FocusPRO P200"
+     ],
+     "codeDisplay": "Alert number on the display (with alert icon); see Menu > Alerts",
+     "codes": [
+      {
+       "code": "164",
+       "title": "Heat pump needs service / fault",
+       "meaning": "The heat pump is energizing the thermostat's L terminal to report a fault.",
+       "causes": [
+        "Outdoor unit lockout or fault",
+        "L wire signal from heat pump control"
+       ],
+       "checks": [
+        "Check the outdoor unit's own fault code/LED",
+        "Verify L terminal wiring and that C is connected"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "170",
+       "title": "Internal memory error",
+       "meaning": "The thermostat memory has an error.",
+       "causes": [
+        "Thermostat internal fault"
+       ],
+       "checks": [
+        "Power-cycle; if it persists replace the thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "171",
+       "title": "Set the date and time",
+       "meaning": "Date/time are not set; schedules need them.",
+       "causes": [
+        "Power loss",
+        "New install"
+       ],
+       "checks": [
+        "Set date and time in the menu"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "173",
+       "title": "Thermostat temperature sensor error",
+       "meaning": "The built-in temperature sensor has failed.",
+       "causes": [
+        "Internal sensor fault"
+       ],
+       "checks": [
+        "Replace the thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "177",
+       "title": "Wired indoor sensor error",
+       "meaning": "Wired remote indoor sensor is open or shorted.",
+       "causes": [
+        "Sensor not connected",
+        "Shorted/broken sensor wires"
+       ],
+       "checks": [
+        "Check sensor wiring and resistance; verify sensor ISU setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "178",
+       "title": "Wired outdoor sensor error",
+       "meaning": "Wired outdoor sensor is open or shorted.",
+       "causes": [
+        "Sensor not connected",
+        "Shorted/broken sensor wires"
+       ],
+       "checks": [
+        "Check sensor wiring and resistance; verify outdoor-sensor ISU setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "181",
+       "title": "Reminder: Air filter 1",
+       "meaning": "Maintenance reminder timer for air filter 1 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "182",
+       "title": "Reminder: Air filter 2",
+       "meaning": "Maintenance reminder timer for air filter 2 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "183",
+       "title": "Reminder: Humidifier tank / water filter",
+       "meaning": "Maintenance reminder timer for humidifier tank / water filter has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "184",
+       "title": "Reminder: Humidifier pad",
+       "meaning": "Maintenance reminder timer for humidifier pad has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "185",
+       "title": "Reminder: Dehumidifier filter",
+       "meaning": "Maintenance reminder timer for dehumidifier filter has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "186",
+       "title": "Reminder: Ventilator core",
+       "meaning": "Maintenance reminder timer for ventilator core has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "187",
+       "title": "Reminder: Ventilator filter",
+       "meaning": "Maintenance reminder timer for ventilator filter has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "188",
+       "title": "Reminder: UV bulb 1",
+       "meaning": "Maintenance reminder timer for uv bulb 1 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "189",
+       "title": "Reminder: UV bulb 2",
+       "meaning": "Maintenance reminder timer for uv bulb 2 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "405",
+       "title": "Battery low",
+       "meaning": "Batteries are low.",
+       "causes": [
+        "Weak batteries"
+       ],
+       "checks": [
+        "Set system Off and replace batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "407",
+       "title": "Battery critical",
+       "meaning": "Batteries are critically low; the thermostat cannot control the system.",
+       "causes": [
+        "Dead batteries"
+       ],
+       "checks": [
+        "Replace batteries immediately; consider a C wire"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://digitalassets.resideo.com/damroot/Original/10005/33-00681EFS.pdf",
+      "https://digitalassets.resideo.com/damroot/Original/10014/33-00521EFS.pdf",
+      "https://digitalassets.resideo.com/damroot/Original/10014/33-00537EFS.pdf"
+     ],
+     "notes": "Not every model shows every number (e.g. T3 Pro lists 170, 173, 405, 407; 164/177/178 need an L wire or sensors)."
+    },
+    {
+     "id": "honeywell-t6-zwave-alerts",
+     "type": "thermostat",
+     "name": "T6 Pro Z-Wave (TH6320ZW) \u2013 alert numbers",
+     "models": [
+      "TH6320ZW2003",
+      "TH6320ZW2007",
+      "TH6320ZW"
+     ],
+     "codeDisplay": "Alert number on the display; details in Menu > Alerts",
+     "codes": [
+      {
+       "code": "164",
+       "title": "Heat pump needs service / fault",
+       "meaning": "The heat pump is energizing the thermostat's L terminal to report a fault.",
+       "causes": [
+        "Outdoor unit lockout or fault",
+        "L wire signal from heat pump control"
+       ],
+       "checks": [
+        "Check the outdoor unit's own fault code/LED",
+        "Verify L terminal wiring and that C is connected"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "170",
+       "title": "Internal memory error",
+       "meaning": "The thermostat memory has an error.",
+       "causes": [
+        "Thermostat internal fault"
+       ],
+       "checks": [
+        "Power-cycle; if it persists replace the thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "171",
+       "title": "Set the date and time",
+       "meaning": "Date/time are not set; schedules need them.",
+       "causes": [
+        "Power loss",
+        "New install"
+       ],
+       "checks": [
+        "Set date and time in the menu"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "173",
+       "title": "Thermostat temperature sensor error",
+       "meaning": "The built-in temperature sensor has failed.",
+       "causes": [
+        "Internal sensor fault"
+       ],
+       "checks": [
+        "Replace the thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "177",
+       "title": "Wired indoor sensor error",
+       "meaning": "Wired remote indoor sensor is open or shorted.",
+       "causes": [
+        "Sensor not connected",
+        "Shorted/broken sensor wires"
+       ],
+       "checks": [
+        "Check sensor wiring and resistance; verify sensor ISU setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "178",
+       "title": "Wired outdoor sensor error",
+       "meaning": "Wired outdoor sensor is open or shorted.",
+       "causes": [
+        "Sensor not connected",
+        "Shorted/broken sensor wires"
+       ],
+       "checks": [
+        "Check sensor wiring and resistance; verify outdoor-sensor ISU setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "181",
+       "title": "Reminder: Air filter 1",
+       "meaning": "Maintenance reminder timer for air filter 1 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "182",
+       "title": "Reminder: Air filter 2",
+       "meaning": "Maintenance reminder timer for air filter 2 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "184",
+       "title": "Reminder: Humidifier pad",
+       "meaning": "Maintenance reminder timer for humidifier pad has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "185",
+       "title": "Reminder: Dehumidifier filter",
+       "meaning": "Maintenance reminder timer for dehumidifier filter has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "187",
+       "title": "Reminder: Ventilator filter",
+       "meaning": "Maintenance reminder timer for ventilator filter has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "188",
+       "title": "Reminder: UV bulb 1",
+       "meaning": "Maintenance reminder timer for uv bulb 1 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "189",
+       "title": "Reminder: UV bulb 2",
+       "meaning": "Maintenance reminder timer for uv bulb 2 has expired.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Do the maintenance, then dismiss/reset the reminder on the thermostat"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "405",
+       "title": "Battery low",
+       "meaning": "Batteries are low.",
+       "causes": [
+        "Weak batteries"
+       ],
+       "checks": [
+        "Set system Off and replace batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "407",
+       "title": "Battery critical",
+       "meaning": "Batteries are critically low; the thermostat cannot control the system.",
+       "causes": [
+        "Dead batteries"
+       ],
+       "checks": [
+        "Replace batteries immediately; consider a C wire"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "252",
+       "title": "AC power lost",
+       "meaning": "No AC (24 V) power is detected.",
+       "causes": [
+        "Breaker/switch off",
+        "Blown fuse",
+        "C wire open"
+       ],
+       "checks": [
+        "Check breaker, furnace door switch and fuse; verify 24 VAC R\u2013C"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "546",
+       "title": "Z-Wave not configured",
+       "meaning": "Z-Wave has not been included in a network.",
+       "causes": [
+        "Not included"
+       ],
+       "checks": [
+        "Include the thermostat in the Z-Wave network"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "547",
+       "title": "Z-Wave radio error",
+       "meaning": "The Z-Wave module is not working.",
+       "causes": [
+        "Module fault"
+       ],
+       "checks": [
+        "Replace the thermostat"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://digitalassets.resideo.com/damroot/Original/10017/33-00588EFS.pdf"
+     ]
+    },
+    {
+     "id": "honeywell-t6-hydronic-alerts",
+     "type": "thermostat",
+     "name": "T6 Pro Hydronic (TH6100AF) \u2013 alert numbers",
+     "models": [
+      "TH6100AF2004",
+      "TH6100AF"
+     ],
+     "codeDisplay": "Alert number on the display",
+     "codes": [
+      {
+       "code": "170",
+       "title": "Internal memory error",
+       "meaning": "The thermostat memory has an error.",
+       "causes": [
+        "Thermostat internal fault"
+       ],
+       "checks": [
+        "Power-cycle; if it persists replace the thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "171",
+       "title": "Set the date and time",
+       "meaning": "Date/time are not set; schedules need them.",
+       "causes": [
+        "Power loss",
+        "New install"
+       ],
+       "checks": [
+        "Set date and time in the menu"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "173",
+       "title": "Thermostat temperature sensor error",
+       "meaning": "The built-in temperature sensor has failed.",
+       "causes": [
+        "Internal sensor fault"
+       ],
+       "checks": [
+        "Replace the thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "177",
+       "title": "Wired indoor sensor error",
+       "meaning": "Wired remote indoor sensor is open or shorted.",
+       "causes": [
+        "Sensor not connected",
+        "Shorted/broken sensor wires"
+       ],
+       "checks": [
+        "Check sensor wiring and resistance; verify sensor ISU setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "252",
+       "title": "AC power lost",
+       "meaning": "No AC (24 V) power is detected.",
+       "causes": [
+        "Breaker/switch off",
+        "Blown fuse",
+        "C wire open"
+       ],
+       "checks": [
+        "Check breaker, furnace door switch and fuse; verify 24 VAC R\u2013C"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "405",
+       "title": "Battery low",
+       "meaning": "Batteries are low.",
+       "causes": [
+        "Weak batteries"
+       ],
+       "checks": [
+        "Set system Off and replace batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "407",
+       "title": "Battery critical",
+       "meaning": "Batteries are critically low; the thermostat cannot control the system.",
+       "causes": [
+        "Dead batteries"
+       ],
+       "checks": [
+        "Replace batteries immediately; consider a C wire"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "514",
+       "title": "Floor temperature sensor failure",
+       "meaning": "Wired floor sensor is open or shorted; in AF mode the thermostat ignores floor limits.",
+       "causes": [
+        "Sensor not connected",
+        "Shorted/broken wires"
+       ],
+       "checks": [
+        "Check floor sensor wiring and resistance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "535",
+       "title": "High floor temperature",
+       "meaning": "Measured floor temperature is above the maximum floor limit.",
+       "causes": [
+        "Water/electric floor too hot",
+        "Limit set too low"
+       ],
+       "checks": [
+        "Check mixing/supply temperature and the floor limit setting"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "536",
+       "title": "Freeze protection",
+       "meaning": "Measured temperature is below the freeze-protection limit.",
+       "causes": [
+        "No heat",
+        "Heating source off"
+       ],
+       "checks": [
+        "Check boiler/heat source operation"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://digitalassets.resideo.com/damroot/Original/10014/33-00340EFS.pdf"
+     ]
+    },
+    {
+     "id": "honeywell-wifi-e-codes",
+     "type": "thermostat",
+     "name": "FocusPRO Wi-Fi (TH6320WF1005) and RTH6580WF Wi-Fi \u2013 Wi-Fi setup error codes",
+     "models": [
+      "TH6320WF1005",
+      "RTH6580WF",
+      "RTH6500WF",
+      "TH6320WF1"
+     ],
+     "codeDisplay": "E-code on the display during/after Wi-Fi setup",
+     "codes": [
+      {
+       "code": "E01",
+       "title": "Router lost power during Wi-Fi setup",
+       "meaning": "The router lost power during Wi-Fi setup.",
+       "causes": [
+        "Router off"
+       ],
+       "checks": [
+        "Make sure the router has power, then repeat setup"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E02",
+       "title": "Invalid Wi-Fi password",
+       "meaning": "Wrong Wi-Fi password; shows 30 s then returns to Wi-Fi setup.",
+       "causes": [
+        "Wrong password"
+       ],
+       "checks": [
+        "Re-enter the password"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E42",
+       "title": "Router not giving an IP address",
+       "meaning": "The router is not issuing an IP address to the thermostat.",
+       "causes": [
+        "DHCP issue",
+        "Router settings"
+       ],
+       "checks": [
+        "Wait up to 30 min; pull thermostat off the wallplate 10 s; check router DHCP"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E43",
+       "title": "No internet connection",
+       "meaning": "Thermostat can't reach the Total Connect Comfort service.",
+       "causes": [
+        "Internet down"
+       ],
+       "checks": [
+        "Check internet cable/router; reboot router"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E99",
+       "title": "General error",
+       "meaning": "General Wi-Fi/thermostat error.",
+       "causes": [
+        "Unknown"
+       ],
+       "checks": [
+        "Remove thermostat from wallplate 10 s and reconnect"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://digitalassets.resideo.com/damroot/Original/10014/69-2736EFS.pdf",
+      "https://digitalassets.resideo.com/damroot/Original/10005/33-00130EF.pdf"
+     ]
+    },
+    {
+     "id": "honeywell-redlink-eim-e1",
+     "type": "thermostat",
+     "name": "RedLINK wireless FocusPRO/VisionPRO/Prestige with EIM \u2013 E1 error codes",
+     "models": [
+      "TH6320R",
+      "TH5320R",
+      "YTH6320R",
+      "TH8320R",
+      "TH8321R",
+      "THX9421R",
+      "YTHX9421R",
+      "THM5421R",
+      "THM5320R",
+      "REM5000R",
+      "Portable Comfort Control"
+     ],
+     "codeDisplay": "'E1' plus a number on the thermostat, remote or Portable Comfort Control; EIM 'Connected' light: green flashing = setup, green = OK, red = communication problem",
+     "codes": [
+      {
+       "code": "E1 23",
+       "title": "EIM has no dual-fuel capability",
+       "meaning": "The EIM doesn't support dual fuel but backup heat is set to fossil fuel.",
+       "causes": [
+        "Wrong EIM model",
+        "Setup function 4 wrong"
+       ],
+       "checks": [
+        "Replace EIM for fossil-fuel backup or set backup heat to electric"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E1 29",
+       "title": "Incompatible wireless device",
+       "meaning": "An incompatible device was linked.",
+       "causes": [
+        "Wrong device type"
+       ],
+       "checks": [
+        "Use a compatible RedLINK device"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E1 30",
+       "title": "Invalid zone number",
+       "meaning": "Zone number must be 0 for non-zoned EIM systems.",
+       "causes": [
+        "Wrong zone setting"
+       ],
+       "checks": [
+        "Set zone number to 0"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E1 33",
+       "title": "Check return air sensor wiring",
+       "meaning": "Return air sensor wiring fault.",
+       "causes": [
+        "Open/shorted sensor"
+       ],
+       "checks": [
+        "Check sensor wiring; if removing permanently, clear by holding EIM CONNECT 10 s (flashes orange) then re-link devices"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E1 34",
+       "title": "Low wireless signal",
+       "meaning": "RF signal too weak.",
+       "causes": [
+        "Device too far or obstructed"
+       ],
+       "checks": [
+        "Move the device and retry"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E1 38",
+       "title": "Linking failed",
+       "meaning": "Device must be 2+ ft from the EIM with the EIM in wireless setup (Connected light flashing).",
+       "causes": [
+        "EIM not in setup mode",
+        "Too close"
+       ],
+       "checks": [
+        "Press CONNECT on EIM and keep devices 2+ ft apart"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E1 53",
+       "title": "No outdoor temperature/humidity",
+       "meaning": "Thermostat isn't receiving outdoor data needed for dual fuel or lockouts.",
+       "causes": [
+        "Outdoor sensor not linked",
+        "Dead lithium batteries"
+       ],
+       "checks": [
+        "Link the outdoor sensor; install 2 fresh AA lithium batteries"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://digitalassets.resideo.com/damroot/Original/10005/69-2091EFS.pdf",
+      "https://digitalassets.resideo.com/damroot/Original/10005/69-2490.pdf"
+     ]
+    }
+   ]
+  },
+  {
    "id": "google-nest",
    "name": "Google Nest",
    "family": [

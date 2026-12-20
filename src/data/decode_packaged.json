@@ -1,0 +1,402 @@
+{
+ "brands": [
+  {
+   "id": "york",
+   "name": "York / Johnson Controls (Coleman, Luxaire)",
+   "aliases": [
+    "Coleman",
+    "Luxaire"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "york-sunpro-zj-zf",
+     "label": "York Sun Pro / Sunline ZJ / ZF packaged rooftop (R-410A)",
+     "type": "Packaged rooftop unit",
+     "re": "^Z(?<series>[FJ])(?<cap>037|049|061|078|090|102|120|150)(?:(?<gas>[NSPQ])(?<mbh>06|08|12|16|18|24)|(?<elec>E)(?<kw>03|06|09|15|18|20|24|36|54)|(?<cool>C)00)(?<blower>[A-Z])(?<gen>[1-3])?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "F": "Standard efficiency (Sun Pro ZF)",
+        "J": "High efficiency (Sun Pro ZJ)"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "037": "3 ton",
+        "049": "4 ton",
+        "061": "5 ton",
+        "078": "6.5 ton",
+        "090": "7.5 ton",
+        "102": "8.5 ton",
+        "120": "10 ton",
+        "150": "12.5 ton"
+       }
+      },
+      "gas": {
+       "label": "Heat type",
+       "map": {
+        "C": "Cooling only",
+        "E": "Electric heat",
+        "N": "2-stage gas, aluminized steel",
+        "S": "2-stage gas, stainless steel",
+        "P": "2-stage low-NOx gas, aluminized",
+        "Q": "2-stage low-NOx gas, stainless"
+       }
+      },
+      "mbh": {
+       "label": "Gas heat input",
+       "kind": "kbtu",
+       "mult": 10
+      },
+      "elec": {
+       "label": "Heat type",
+       "map": {
+        "E": "Electric heat"
+       }
+      },
+      "kw": {
+       "label": "Electric heat kW",
+       "kind": "number",
+       "unit": "kW"
+      },
+      "cool": {
+       "label": "Heat type",
+       "map": {
+        "C": "Cooling only"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/ogbky9s9EiSWUCh95gnGhA/content (3-5 ton ZJ nomenclature); https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/0Ob03TE20JbkGij1mew6xQ/content (6.5-12.5 ton nomenclature)",
+     "tests": [
+      {
+       "in": "ZJ037C00A2A1AAA1A3",
+       "fields": {
+        "Series": "High efficiency (Sun Pro ZJ)",
+        "Cooling capacity": "3 ton",
+        "Heat type": "Cooling only"
+       }
+      },
+      {
+       "in": "ZF090N18B2A1AAA1A3",
+       "fields": {
+        "Series": "Standard efficiency (Sun Pro ZF)",
+        "Cooling capacity": "7.5 ton",
+        "Heat type": "2-stage gas, aluminized steel",
+        "Gas heat input": "180,000 BTU/h"
+       }
+      },
+      {
+       "in": "ZJ061E15B2A1AAA1A3",
+       "fields": {
+        "Cooling capacity": "5 ton",
+        "Electric heat kW": "15 kW"
+       }
+      }
+     ]
+    },
+    {
+     "id": "york-res-pack-pg5",
+     "label": "York / Coleman / Luxaire residential packaged unit (PG/PD/PC/PH, R-454B)",
+     "type": "Packaged unit (residential)",
+     "re": "^(?<type>P[GDCH])(?<eff>[35])(?<ref>E)(?<cap>24|30|36|42|48|60)(?<heat>[LUN])(?<inp>05|06|07|10|12|00)(?<ctrl>[CBSW])(?<volt>[234])(?<gen>[1-4])(?<style>[A-D])?",
+     "decode": {
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "PG": "Packaged AC with gas heat",
+        "PD": "Packaged heat pump with gas heat (dual fuel)",
+        "PC": "Packaged AC, optional electric heat",
+        "PH": "Packaged heat pump, optional electric heat"
+       }
+      },
+      "eff": {
+       "label": "Efficiency",
+       "map": {
+        "3": "13.4 SEER2",
+        "5": "15.2 SEER2"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "E": "R-454B"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "heat": {
+       "label": "Heat type / NOx",
+       "map": {
+        "L": "Low NOx gas (<40 ng/J)",
+        "U": "Ultra-low NOx gas (<14 ng/J)",
+        "N": "Electric heat"
+       }
+      },
+      "inp": {
+       "label": "Gas heat input",
+       "map": {
+        "05": "50,000 BTU/h",
+        "06": "65,000 BTU/h",
+        "07": "75,000 BTU/h",
+        "10": "100,000 BTU/h",
+        "12": "125,000 BTU/h",
+        "00": "None (electric heat)"
+       }
+      },
+      "ctrl": {
+       "label": "Control type",
+       "map": {
+        "C": "Communicating",
+        "B": "Wireless, communicating",
+        "S": "Standard (conventional)",
+        "W": "Wireless, conventional"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "2": "208/230-1-60",
+        "3": "208/230-3-60",
+        "4": "460-3-60"
+       }
+      },
+      "gen": {
+       "label": "Generation",
+       "map": {
+        "1": "1st",
+        "2": "2nd",
+        "3": "3rd",
+        "4": "4th"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://www.yorknow.com/pub/media/documentation/pg5_1_230_installguide.pdf (Table 8 Model nomenclature, Table 9 example)",
+     "tests": [
+      {
+       "in": "PG5E24L05S21A",
+       "fields": {
+        "Unit type": "Packaged AC with gas heat",
+        "Efficiency": "15.2 SEER2",
+        "Refrigerant": "R-454B",
+        "Cooling capacity": "2 ton (24,000 BTU/h)",
+        "Gas heat input": "50,000 BTU/h",
+        "Voltage": "208/230-1-60"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trane",
+   "name": "Trane / American Standard",
+   "aliases": [
+    "American Standard"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "trane-precedent-rtu",
+     "label": "Trane Precedent packaged rooftop 3-10 ton (T/Y S/H C)",
+     "type": "Packaged rooftop unit",
+     "re": "^(?<type>[TY])(?<eff>[SH])(?<air>C)(?<cap>036|037|048|060|067|072|074|090|092|102|120)(?<design>[A-Z])(?<volt>[134W])(?<ctrl>[ER])(?<heat>[0A-HJKNPLMXYZ])",
+     "decode": {
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "T": "DX cooling (electric heat optional)",
+        "Y": "DX cooling with gas heat"
+       }
+      },
+      "eff": {
+       "label": "Efficiency",
+       "map": {
+        "S": "Standard efficiency",
+        "H": "High efficiency"
+       }
+      },
+      "air": {
+       "label": "Airflow",
+       "map": {
+        "C": "Convertible"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "036": "3 ton",
+        "037": "3 ton",
+        "048": "4 ton",
+        "060": "5 ton",
+        "067": "5 ton (high eff.)",
+        "072": "6 ton",
+        "074": "6 ton, dual compressor",
+        "090": "7.5 ton, single compressor",
+        "092": "7.5 ton, dual compressor",
+        "102": "8.5 ton",
+        "120": "10 ton"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "208/230-1-60",
+        "3": "208-230-3-60",
+        "4": "460-3-60",
+        "W": "575-3-60"
+       }
+      },
+      "ctrl": {
+       "label": "Unit controls",
+       "map": {
+        "E": "Electromechanical",
+        "R": "ReliaTel microprocessor"
+       }
+      },
+      "heat": {
+       "label": "Heat (gas: L/M/H, X/Y/Z stainless; electric: kW letter)",
+       "map": {
+        "0": "No electric heat",
+        "A": "5 kW (1-ph)",
+        "B": "6 kW (3-ph)",
+        "C": "9 kW (3-ph)",
+        "D": "10 kW (1-ph)",
+        "E": "12 kW (3-ph)",
+        "F": "14 kW (1-ph)",
+        "G": "18 kW",
+        "J": "23 kW (3-ph)",
+        "K": "27 kW (3-ph)",
+        "N": "36 kW (3-ph)",
+        "P": "54 kW (3-ph)",
+        "L": "Low gas heat",
+        "M": "Medium gas heat",
+        "H": "High gas heat",
+        "X": "Low gas heat, stainless HX",
+        "Y": "Medium gas heat, stainless HX",
+        "Z": "High gas heat, stainless HX"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/RT-SVX21AD-EN_06172022.pdf (Model Number Descriptions - 3 to 10 Tons)",
+     "notes": "Digit 10 letters mean electric kW on T models and gas heat size on Y models; 'E' and 'H' are read as on T or Y units respectively in the manual.",
+     "tests": [
+      {
+       "in": "YSC060E3RMA",
+       "fields": {
+        "Unit type": "DX cooling with gas heat",
+        "Cooling capacity": "5 ton",
+        "Voltage": "208-230-3-60",
+        "Unit controls": "ReliaTel microprocessor",
+        "Heat (gas: L/M/H, X/Y/Z stainless; electric: kW letter)": "Medium gas heat"
+       }
+      },
+      {
+       "in": "THC120E4R0A",
+       "fields": {
+        "Efficiency": "High efficiency",
+        "Cooling capacity": "10 ton",
+        "Voltage": "460-3-60"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carrier",
+   "name": "Carrier",
+   "aliases": [
+    "Bryant",
+    "Payne"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "carrier-48tc-15-25",
+     "label": "Carrier WeatherMaker 48TC 15-25 ton rooftop",
+     "type": "Packaged rooftop unit (gas heat)",
+     "re": "^(?<fam>48)(?<series>TC)(?<heat>[DEFSRT])(?<refrig>D)(?<tons>17|20|24|28)(?<sensor>[A-H])(?<fan>[1-7])(?<coil>[GHJKLTUVWX])(?<volt>[156])",
+     "decode": {
+      "fam": {
+       "label": "Unit type",
+       "map": {
+        "48": "Gas heat packaged rooftop"
+       }
+      },
+      "series": {
+       "label": "Series",
+       "map": {
+        "TC": "WeatherMaker 48TC"
+       }
+      },
+      "heat": {
+       "label": "Gas heat size",
+       "map": {
+        "D": "Low",
+        "E": "Medium",
+        "F": "High",
+        "S": "Low, stainless",
+        "R": "Medium, stainless",
+        "T": "High, stainless"
+       }
+      },
+      "refrig": {
+       "label": "Refrigerant system",
+       "map": {
+        "D": "2-stage cooling, Novation condenser coil"
+       }
+      },
+      "tons": {
+       "label": "Cooling capacity",
+       "map": {
+        "17": "15 ton",
+        "20": "17.5 ton",
+        "24": "20 ton",
+        "28": "25 ton"
+       }
+      },
+      "fan": {
+       "label": "Indoor fan",
+       "map": {
+        "1": "Standard static, vertical",
+        "2": "Medium static, vertical",
+        "3": "High static, vertical",
+        "5": "Standard static, horizontal",
+        "6": "Medium static, horizontal",
+        "7": "High static, horizontal"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "575-3-60",
+        "5": "208/230-3-60",
+        "6": "460-3-60"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/08/48TC-04SM.pdf (Appendix I Model Number Significance)",
+     "tests": [
+      {
+       "in": "48TCDD24A1G6-0A0A0",
+       "fields": {
+        "Cooling capacity": "20 ton",
+        "Gas heat size": "Low",
+        "Voltage": "460-3-60"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

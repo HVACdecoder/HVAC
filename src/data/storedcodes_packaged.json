@@ -1,0 +1,157 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "carrier-rtu-igc"
+   ],
+   "prefixes": [],
+   "status": "current-only",
+   "where": "IGC board LED (control box viewport)",
+   "how": [
+    "Leave unit power ON - do not open the disconnect first.",
+    "Look at the IGC LED through the viewport: all active codes flash in numeric order with a 3-second pause."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/08/48TC-04SM.pdf (Burner Ignition; Table 14 notes)",
+   "notes": "Any power interruption resets the IGC and erases the fault history."
+  },
+  {
+   "equipmentIds": [
+    "carrier-pkg-a2l-dissipation",
+    "icp-pkg-a2l-dissipation"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "where": "Dissipation board (DSB) amber LED",
+   "how": [
+    "Remove the control access panel.",
+    "Press and hold the DSB TEST button 5-29 seconds, then release - the stored flash codes are shown.",
+    "(1-4 s starts a 60 s dissipation test instead; 30 s or more gives code 6.)"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/48NL-01SI.pdf (Test Button, Table 3)",
+   "clear": [
+    "Press the TEST button 3 times quickly to clear the flash code history."
+   ],
+   "notes": "Number of stored codes is not stated."
+  },
+  {
+   "equipmentIds": [
+    "trane-pkg-res-a2l-mcb"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "where": "Mitigation control board green LED (amber on)",
+   "how": [
+    "With no active alarm, count the green LED flashes: 4 = a refrigerant leak was detected earlier.",
+    "Board software V7.1 and earlier: 5 = past sensor communication error, 6 = past sensor error. V9.1 and later: 5, 6 or 7 = past sensor communication or sensor error.",
+    "Software version is printed on the board label."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX004D-EN_04182026.pdf (Tables 18-19 MCB diagnostic codes)",
+   "notes": "Shows that a past event happened; no list or clear procedure is given."
+  },
+  {
+   "equipmentIds": [
+    "trane-rtu-reliatel-ign",
+    "trane-rtu-reliatel-status",
+    "trane-rtu-reliatel-economizer"
+   ],
+   "prefixes": [],
+   "status": "current-only",
+   "where": "Zone sensor LEDs, RTRM J6 voltages, IGN LED",
+   "how": [
+    "Before turning the disconnect off, check the phase monitor LED (green) and RTRM Liteport LED.",
+    "Read the zone sensor System/Heat/Cool/Service LEDs, or measure Vdc from J6-6 to J6-7 (heat), J6-8 (cool), J6-9 (system), J6-10 (service) - alternating 32/0.75 Vdc = failure.",
+    "Read the IGN LED flash code for heating failures."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/RT-SVX21AD-EN_06172022.pdf (System Status Checkout Procedure)",
+   "clear": [
+    "Mode switch at zone sensor OFF ~30 s then back on, or cycle unit power (this erases the diagnostics)."
+   ],
+   "notes": "All RTRM diagnostics are lost when main power is turned off."
+  },
+  {
+   "equipmentIds": [
+    "lennox-rtu-m3-prodigy2"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "where": "M3 unit controller display",
+   "how": [
+    "Active alarms: the first two show on the main status screen with alarm code, alarming value and time stamp; press BACK to dismiss the screen (alarm stays active).",
+    "All active alarms: DATA > ADVANCED STATUS > CURRENT ALARMS.",
+    "Stored alarms: DATA > HISTORY > ALARMS."
+   ],
+   "source": "https://www.lennox.com/dA/2b19b90e67/1069914%7E507241-07b.pdf (Alarm Status Display; Table 4 Menu Interface - DATA)",
+   "clear": [
+    "DATA > HISTORY > CLEAR ALARM HISTORY = YES."
+   ],
+   "notes": "Alarm codes 40 and 41 are displayed but not stored. Number kept is not stated."
+  },
+  {
+   "equipmentIds": [
+    "goodman-pkg-pcbag127",
+    "daikin-pkg-dp-ignition"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "where": "Ignition control red LED",
+   "how": [
+    "Make sure there are no thermostat calls (standby).",
+    "Press the FAULT RECALL button 2-4 seconds and release when the LED goes off.",
+    "The LED then flashes the last 5 fault codes, most recent first."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6300017.pdf (PCBAG127 control board - fault recall)",
+   "count": 5,
+   "clear": [
+    "Hold FAULT RECALL 5 seconds or more to erase the memory."
+   ],
+   "notes": "Holding the button 4 s or longer erases the memory - release early to only read it. Daikin DP single-stage units use PCBAG123 (no recall)."
+  },
+  {
+   "equipmentIds": [
+    "goodman-pkg-pcbag123"
+   ],
+   "prefixes": [],
+   "status": "current-only",
+   "where": "Ignition control red LED",
+   "how": [
+    "Remove the control box access panel and count the LED flashes while the fault is active."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6300012R9.pdf (Fault Recall - two-stage models only)",
+   "notes": "The fault recall button is only on two-stage (PCBAG127) boards; single-stage PCBAG123 boards show the active fault only."
+  },
+  {
+   "equipmentIds": [
+    "rheem-pkg-comfort-alert"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "where": "Comfort Alert module yellow ALERT LED",
+   "how": [
+    "Cycle 24 VAC power to the module.",
+    "For 1 minute after power-up the ALERT LED shows the last flash code that occurred before power was removed."
+   ],
+   "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/GE_Package/IO/92-21916-30-09_RRNL_RRPL_RRRL.pdf (Comfort Alert system)",
+   "count": 1,
+   "notes": "If the thermostat L terminal is connected, a compatible thermostat shows CHECK SYSTEM at the same flash rate."
+  },
+  {
+   "equipmentIds": [
+    "york-pkg-res-dsi"
+   ],
+   "prefixes": [
+    "PG5"
+   ],
+   "status": "last-n",
+   "where": "Main control board status LED",
+   "how": [
+    "Make sure there are no active thermostat calls or faults (the board ignores the button otherwise).",
+    "Press and hold SW5 (last error button) for 0.2-5 seconds - stored codes display; 2 green flashes = none stored."
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/pg5_1_230_installguide.pdf (Displaying and clearing stored fault codes)",
+   "clear": [
+    "Hold SW5 longer than 5 seconds."
+   ],
+   "notes": "Codes are kept for 30 days. Documented for PG5; the older PCG4 manual does not describe this button."
+  }
+ ]
+}

@@ -1,0 +1,673 @@
+{
+ "match": [
+  {
+   "equipmentId": "generac-hsb-evolution",
+   "prefixes": [
+    "G00605",
+    "G00623",
+    "G00624",
+    "G00646",
+    "G00655",
+    "G00672",
+    "G00700",
+    "G00701",
+    "G00702",
+    "G00703",
+    "G00704",
+    "G00705",
+    "G00706",
+    "G00707",
+    "G00708",
+    "G00709",
+    "G00710",
+    "G00711",
+    "G00712",
+    "G00713",
+    "G00714",
+    "G00715",
+    "G00716",
+    "G00717",
+    "G00718",
+    "G00719",
+    "G00721"
+   ],
+   "source": "Generac PDP manual lookup: G0062420 (0J9943 2013 Evolution manual), G0064610/G0067210/G0065530 (0K5801), G0070391/G0070432 (10000006551), G0071720/G0072100 (A0001846499/A0000973303); G00700–G00719 range inferred"
+  },
+  {
+   "equipmentId": "generac-hsb-nextgen",
+   "prefixes": [
+    "G00726"
+   ],
+   "source": "https://manfilemode-generacsoa.generac.com/api/manualfiles/G0072600/A0004332577/0"
+  },
+  {
+   "equipmentId": "generac-hsb-nexus",
+   "prefixes": [
+    "G00587",
+    "G00588"
+   ],
+   "source": "https://productmanuals.generac.com/api/manualfiles/G0058721/0J7632/0 (manual listed for G0058721)"
+  },
+  {
+   "equipmentId": "generac-hsb-led-panel",
+   "prefixes": [
+    "00524",
+    "00528",
+    "00529",
+    "00532",
+    "00540",
+    "00541",
+    "00542",
+    "00547",
+    "G00524",
+    "G00528",
+    "G00541",
+    "G00547"
+   ],
+   "source": "https://productmanuals.generac.com/api/manualfiles/0054090/0G4869/0 (models 0052400–0054750); 0F9421 Guardian HSB manual (0052410–0052840)"
+  },
+  {
+   "equipmentId": "generac-liquid-r200",
+   "prefixes": [
+    "005397",
+    "005403",
+    "005485",
+    "005262",
+    "G005262",
+    "005483",
+    "G005483"
+   ],
+   "source": "https://productmanuals.generac.com/api/manualfiles/G0052620/0F9784/0; Generac parts docs listing R-200/R-200A/R-200B for these model IDs"
+  },
+  {
+   "equipmentId": "generac-liquid-evolution",
+   "prefixes": [
+    "RG022",
+    "RG025",
+    "RG027",
+    "RG030",
+    "RG032",
+    "RG038",
+    "RG048",
+    "RG060"
+   ],
+   "source": "https://productmanuals.generac.com/api/manualfiles/RG02224ANAX/0K8185/0"
+  },
+  {
+   "equipmentId": "kohler-rdc2-aircooled",
+   "prefixes": [
+    "8RESV",
+    "10RESV",
+    "12RESV",
+    "14RESA",
+    "20RESA",
+    "20RESB",
+    "20RESC",
+    "20RESD",
+    "14RCA",
+    "18RCA",
+    "20RCA",
+    "26RCA"
+   ],
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp7092.pdf; tp6804.pdf; tp6880.pdf"
+  },
+  {
+   "equipmentId": "kohler-rdc2-liquid",
+   "prefixes": [
+    "24RCL",
+    "30RCL",
+    "38RCL",
+    "48RCL",
+    "60RCL"
+   ],
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp7102.pdf; tp6905.pdf"
+  },
+  {
+   "equipmentId": "kohler-adc-res",
+   "prefixes": [
+    "85RES",
+    "12RESL",
+    "12RESN",
+    "12RESM",
+    "12RESH",
+    "17RES",
+    "18RES",
+    "12TRES",
+    "18TRES",
+    "15RESA",
+    "30RESA",
+    "15REYG",
+    "30REYG"
+   ],
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp6515.pdf; tp6517.pdf; tp6726.pdf"
+  },
+  {
+   "equipmentId": "kohler-ats-rdt",
+   "prefixes": [
+    "RDT"
+   ],
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp7192.pdf"
+  },
+  {
+   "equipmentId": "briggs-hsb-gc1030",
+   "prefixes": [
+    "040740",
+    "040746",
+    "040756",
+    "040780",
+    "040786",
+    "040800",
+    "040806"
+   ],
+   "source": "https://energy.briggsandstratton.com/en-us/support/esqr/service-troubleshooting-technician-support"
+  },
+  {
+   "equipmentId": "champion-hsb-axis-flex",
+   "prefixes": [
+    "100515",
+    "100304",
+    "201391",
+    "201249",
+    "201202",
+    "201244"
+   ],
+   "source": "https://www.championpowerequipment.com/wp-content/uploads/2021/01/HSB-aXis-combined-IM-english.pdf"
+  },
+  {
+   "equipmentId": "cummins-quietconnect-c-n6h",
+   "prefixes": [
+    "C13N6H",
+    "C17N6H",
+    "C20N6H"
+   ],
+   "source": "https://channelone.cummins.com/sites/default/files/2018-03/C13-C20N6H%20Connect%20Cloud%20Installation%20manual.pdf"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "generac-hsb-evolution"
+   ],
+   "prefixes": [],
+   "name": "Manual run (no-load test)",
+   "purpose": "Start and run the generator from the controller to check starting and running without waiting for an outage.",
+   "steps": [
+    "Make sure the generator main breaker (MLCB) is set as needed — transfer only occurs if utility is lost",
+    "Press MANUAL; the engine cranks and starts",
+    "Check for smooth running, leaks and abnormal noise",
+    "Press OFF to stop (unit shuts down; press AUTO to return to standby)"
+   ],
+   "exit": "Press OFF, then AUTO",
+   "warnings": [
+    "Never start the generator under load — open the MLCB first after a fault",
+    "Unit can start automatically in AUTO; set OFF and follow lock-out before working on it"
+   ],
+   "source": "https://productmanuals.generac.com/api/manualfiles/G0070432/10000006551/0 (Operation — AUTO/OFF/MANUAL)"
+  },
+  {
+   "equipmentIds": [
+    "generac-hsb-evolution"
+   ],
+   "prefixes": [],
+   "name": "Set exercise schedule / Quiet-Test",
+   "purpose": "Set the weekly/biweekly/monthly exercise and choose low-speed Quiet-Test exercise.",
+   "steps": [
+    "Press ESC until the main MENU shows",
+    "Scroll to EDIT and press ENTER",
+    "Scroll to Exercise Time, press ENTER",
+    "Choose frequency (Weekly / Biweekly / Monthly), ENTER",
+    "Quiet Test Mode? choose YES or NO, ENTER",
+    "Set hour, minute and day (day of month 1–28 for monthly), ENTER after each",
+    "Leave the unit in AUTO — exercise only runs in AUTO"
+   ],
+   "exit": "Press ESC back to home",
+   "warnings": [
+    "Exercise time is lost when the battery or 7.5 A fuse is removed and must be reset",
+    "Timer does not follow daylight saving time"
+   ],
+   "source": "https://productmanuals.generac.com/api/manualfiles/G0070432/10000006551/0 (Menu map / Setting the Exercise Timer)"
+  },
+  {
+   "equipmentIds": [
+    "generac-hsb-evolution",
+    "generac-hsb-nexus",
+    "generac-liquid-evolution"
+   ],
+   "prefixes": [],
+   "name": "Clear an alarm",
+   "purpose": "Reset a latched shutdown alarm after the cause is corrected.",
+   "steps": [
+    "Fix the cause first (oil, fuel, shutdown switch set to I/closed, etc.)",
+    "Evolution/Sync: press OFF, then ENTER (follow display), then AUTO",
+    "Nexus with rocker switch: switch to OFF, press ENTER twice, back to AUTO; without rocker: OFF then ENTER twice",
+    "Liquid-cooled Evolution: on the alarm screen press OFF then ENTER",
+    "If it returns, leave the code displayed for the dealer"
+   ],
+   "exit": "Unit returns to AUTO/Ready to Run",
+   "warnings": [
+    "Never clear an alarm without correcting the cause",
+    "Open the MLCB before restarting after an overload or during an outage"
+   ],
+   "source": "https://support.generac.com/articles/Knowledge/How-Do-I-Clear-an-Error-On-My-Home-Standby-Generator"
+  },
+  {
+   "equipmentIds": [
+    "generac-hsb-nextgen"
+   ],
+   "prefixes": [
+    "G00726"
+   ],
+   "name": "SERVICE mode",
+   "purpose": "Suspends Mobile Link notifications and remote start/stop so the unit can be serviced or diagnosed; allows parameter edits from Field Pro.",
+   "steps": [
+    "Press SERVICE (blue LED lights with the mode color)",
+    "Select OFF, AUTO or MANUAL as needed while in SERVICE",
+    "Connect Generac Field Pro to view status, codes and edit settings",
+    "Press SERVICE again when finished"
+   ],
+   "exit": "Press SERVICE again",
+   "warnings": [
+    "Remote start/stop is blocked while in SERVICE",
+    "Unit can start automatically in AUTO; set OFF and follow lock-out before working on it"
+   ],
+   "source": "https://manfilemode-generacsoa.generac.com/api/manualfiles/G0072600/A0004332577/0 (Using the AUTO/OFF/MANUAL/SERVICE buttons)"
+  },
+  {
+   "equipmentIds": [
+    "generac-hsb-nextgen"
+   ],
+   "prefixes": [
+    "G00726"
+   ],
+   "name": "Exercise Now / Exercise Now with Transfer",
+   "purpose": "Run an immediate exercise from the app, with or without transferring the house to generator power.",
+   "steps": [
+    "Open Field Pro (installer) or Mobile Link (owner)",
+    "Choose Exercise Now (no transfer) or Exercise Now with Transfer",
+    "Unit runs per the exercise settings (5–20 min; Quiet-Test speed if enabled)"
+   ],
+   "exit": "Ends automatically at the set exercise length",
+   "warnings": [
+    "With transfer, the house briefly loses power during transfer"
+   ],
+   "source": "https://manfilemode-generacsoa.generac.com/api/manualfiles/G0072600/A0004332577/0 (Exercise Operation in Apps)"
+  },
+  {
+   "equipmentIds": [
+    "generac-hsb-nextgen"
+   ],
+   "prefixes": [
+    "G00726"
+   ],
+   "name": "Clear an alarm (LED-only keypad)",
+   "purpose": "Reset an active alarm on the LED-only keypad.",
+   "steps": [
+    "Correct the cause",
+    "Hold OFF at least 3 seconds — red OFF LED goes solid when cleared",
+    "Press AUTO"
+   ],
+   "exit": "AUTO LED solid green",
+   "warnings": [
+    "Contact an IASD if the alarm repeats"
+   ],
+   "source": "https://manfilemode-generacsoa.generac.com/api/manualfiles/G0072600/A0004332577/0 (Quick Reference Guide)"
+  },
+  {
+   "equipmentIds": [
+    "generac-hsb-led-panel"
+   ],
+   "prefixes": [],
+   "name": "Set exercise time (LED panel)",
+   "purpose": "Sets the weekly 12-minute exercise to the current day and time.",
+   "steps": [
+    "Set AUTO/OFF/MANUAL switch to AUTO",
+    "Press and hold Set Exercise (Set Exercise Time) for several seconds",
+    "Red LEDs flash ~10 s then stop; unit starts and runs ~12 minutes",
+    "It will repeat at that day/time weekly"
+   ],
+   "exit": "Automatic after ~12 min",
+   "warnings": [
+    "Seasonal time changes shift the exercise time",
+    "Battery or fuse removal erases the setting (all red LEDs flash)"
+   ],
+   "source": "https://productmanuals.generac.com/api/manualfiles/0054090/0G4869/0"
+  },
+  {
+   "equipmentIds": [
+    "generac-liquid-r200"
+   ],
+   "prefixes": [],
+   "name": "Set exercise / select exercise speed (R-200)",
+   "purpose": "Set the weekly exercise and choose normal (3600 rpm) or low-speed (1800 rpm) exercise.",
+   "steps": [
+    "DIP switch 3 ON = normal exercise, OFF = low-speed exercise (set with power off)",
+    "Place AUTO/OFF/MANUAL in AUTO",
+    "Hold Set Exercise Time 5 s; all five red LEDs flash 10 s",
+    "Engine starts and runs its 12-minute exercise, then repeats weekly"
+   ],
+   "exit": "Automatic",
+   "warnings": [
+    "Five flashing red LEDs = exercise not set (battery power was lost)",
+    "DIP 2 must be OFF for ATS mode"
+   ],
+   "source": "https://productmanuals.generac.com/api/manualfiles/G0052620/0F9784/0"
+  },
+  {
+   "equipmentIds": [
+    "generac-hsb-evolution",
+    "generac-hsb-nexus",
+    "generac-hsb-led-panel",
+    "generac-hsb-nextgen"
+   ],
+   "prefixes": [],
+   "name": "Automatic operation check (simulated outage)",
+   "purpose": "Verify start, transfer, retransfer and cool-down with a Generac ATS.",
+   "steps": [
+    "Generator in AUTO, MLCB ON",
+    "At the transfer switch, set the utility service disconnect breaker to OFF (shutting off a subpanel main does NOT simulate an outage)",
+    "Engine should crank after ~5 s, then transfer after the warm-up delay",
+    "Let it run through the sequence",
+    "Turn the utility breaker back ON: retransfer after ~15 s, shutdown ~1 min later"
+   ],
+   "exit": "Restore utility breaker",
+   "warnings": [
+    "Transfer switch and generator terminals are live; licensed electrician / qualified tech only",
+    "Timer values vary by model and dealer settings"
+   ],
+   "source": "https://productmanuals.generac.com/api/manualfiles/G0070432/10000009569/0 (Checking Automatic Operation)"
+  },
+  {
+   "equipmentIds": [
+    "generac-hsb-evolution",
+    "generac-hsb-nextgen"
+   ],
+   "prefixes": [],
+   "name": "SACM load-shed test",
+   "purpose": "Check that the Smart A/C Module sheds and restores managed loads.",
+   "steps": [
+    "Utility on to the ATS; managed loads powered and all SACM LEDs lit",
+    "Press TEST on the SACM",
+    "Verify all managed loads drop",
+    "After 5 min A/C 1 returns (LED on), then A/C 2, 3, 4 each 15 s apart"
+   ],
+   "exit": "Automatic",
+   "warnings": [
+    "Transfer switch and generator terminals are live; licensed electrician / qualified tech only"
+   ],
+   "source": "https://productmanuals.generac.com/api/manualfiles/G0070432/10000009569/0 (Testing the SACM)"
+  },
+  {
+   "equipmentIds": [
+    "generac-liquid-evolution"
+   ],
+   "prefixes": [],
+   "name": "Manual run / exercise settings (liquid-cooled Evolution)",
+   "purpose": "Run the unit locally and view/adjust user exercise and timers.",
+   "steps": [
+    "Press MANUAL to start; OFF to stop",
+    "ESC to main menu > EDIT for date/time, exercise settings, start-up delay, warm-up time (no password)",
+    "Exercise duration change needs the dealer password"
+   ],
+   "exit": "OFF, then AUTO",
+   "warnings": [
+    "Unit can start automatically in AUTO; set OFF and follow lock-out before working on it"
+   ],
+   "source": "https://productmanuals.generac.com/api/manualfiles/RG02224ANAX/0K8185/0 (Menu Navigation / Programmable Timers)"
+  },
+  {
+   "equipmentIds": [
+    "kohler-rdc2-aircooled",
+    "kohler-rdc2-liquid"
+   ],
+   "prefixes": [],
+   "name": "Local run (RUN button)",
+   "purpose": "Start the generator from the RDC2 controller for a test run.",
+   "steps": [
+    "Press RUN — starts immediately (start delay ignored)",
+    "Check operation",
+    "Run at no load at least 2 minutes for cooldown, then press OFF",
+    "Press AUTO to return to standby"
+   ],
+   "exit": "OFF then AUTO",
+   "warnings": [
+    "Remote/ATS start commands are ignored unless in AUTO"
+   ],
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp7092.pdf (2.3.1 Local Starting and Stopping)"
+  },
+  {
+   "equipmentIds": [
+    "kohler-rdc2-aircooled",
+    "kohler-rdc2-liquid"
+   ],
+   "prefixes": [],
+   "name": "Exercise modes & setting the exerciser",
+   "purpose": "Set the 20-minute exercise; Unloaded Cycle exercise includes full-speed system diagnostics (battery, comms, speed, voltage/frequency, oil pressure).",
+   "steps": [
+    "Press AUTO, then Select for the main menu",
+    "Down arrow to Genset System, Select",
+    "Down to Next Exercise; press and HOLD Select to edit",
+    "Select/arrows to set hour, minute, date; Select to save each",
+    "Set Exercise Mode: Unloaded Cycle (recommended), Unloaded Full, or Loaded Full (RXT required)",
+    "Set frequency Weekly or Bi-Weekly; Return"
+   ],
+   "exit": "Return to main menu / AUTO",
+   "warnings": [
+    "Loaded exercise drops building power up to 10 s during transfer",
+    "26RCA: optional 90 s EcoExercise"
+   ],
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp7092.pdf (2.4 / 3.6)"
+  },
+  {
+   "equipmentIds": [
+    "kohler-rdc2-aircooled",
+    "kohler-rdc2-liquid"
+   ],
+   "prefixes": [],
+   "name": "Load control output test",
+   "purpose": "Cycles the load-management relays in priority order to check load shedding.",
+   "steps": [
+    "Main menu > Load Control menu",
+    "Select Test Outputs",
+    "Watch relays/loads cycle in priority order"
+   ],
+   "exit": "Return",
+   "warnings": [
+    "Loads switch off and on during the test"
+   ],
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp7092.pdf (3.20 Load Control Menus)"
+  },
+  {
+   "equipmentIds": [
+    "kohler-rdc2-aircooled"
+   ],
+   "prefixes": [
+    "14RESAL",
+    "20RESAL",
+    "20RESCL"
+   ],
+   "name": "DC2: start an exercise (sets weekly exercise)",
+   "purpose": "On DC2 controllers the EXERCISE button starts an exercise now and sets that time weekly.",
+   "steps": [
+    "Press AUTO (AUTO LED on, utility present)",
+    "Press EXERCISE for an unloaded exercise; press again within 5 s for loaded (RXT)",
+    "After 5 s the crank cycles start; runs 20 min and stops",
+    "Repeats same time every 7 days"
+   ],
+   "exit": "Automatic after 20 min",
+   "warnings": [
+    "Changing frequency/mode needs SiteTech"
+   ],
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp6804.pdf (Appendix B DC2)"
+  },
+  {
+   "equipmentIds": [
+    "kohler-ats-rdt"
+   ],
+   "prefixes": [
+    "RDT"
+   ],
+   "name": "ATS test (loaded / unloaded)",
+   "purpose": "Starts the generator from the RDT ATS, optionally transferring load.",
+   "steps": [
+    "Verify Utility Available and Utility Position LEDs lit; generator in AUTO",
+    "Unloaded: hold TEST 3–5 s (GEN Position LED flashes)",
+    "Loaded: hold TEST 6 s (GEN Source and Position LEDs flash)",
+    "Verify engine starts and GEN Available flashes; loaded test transfers load",
+    "Hold TEST 2 s to end; load returns to utility, engine cools down and stops"
+   ],
+   "exit": "Hold TEST 2 s",
+   "warnings": [
+    "Close enclosure door before energizing",
+    "If the generator fails during test the ATS returns to utility"
+   ],
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp7192.pdf (2.8 Operation Test)"
+  },
+  {
+   "equipmentIds": [
+    "kohler-ats-rdt"
+   ],
+   "prefixes": [
+    "RDT"
+   ],
+   "name": "Set / clear ATS exerciser",
+   "purpose": "Set a 20-minute weekly exercise from the RDT controller.",
+   "steps": [
+    "Hold EXERCISE ~3 s for unloaded (GEN Available flashes) or 6+ s for loaded (GEN Available + Position flash)",
+    "Exercise runs now and repeats same day/time weekly",
+    "Hold EXERCISE 2 s to end a run early",
+    "Clear exercise: hold EXERCISE and TEST together 6 s (also resets controller)"
+   ],
+   "exit": "Automatic after 20 min",
+   "warnings": [
+    "If both the generator controller and RDT have exercises set, the ATS setting wins — clear one"
+   ],
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp7192.pdf (2.9 Exerciser Setup)"
+  },
+  {
+   "equipmentIds": [
+    "kohler-adc-res"
+   ],
+   "prefixes": [],
+   "name": "Local run / reset (master switch)",
+   "purpose": "Run the generator locally and reset after a fault.",
+   "steps": [
+    "Move master switch to RUN to start (3 start attempts)",
+    "Run at no load 2 min, then OFF/RESET",
+    "To reset after a fault: correct cause, OFF/RESET, disconnect load, then AUTO"
+   ],
+   "exit": "Master switch to AUTO",
+   "warnings": [
+    "Unit can start automatically in AUTO; set OFF and follow lock-out before working on it"
+   ],
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp6726.pdf (2.4 Operation)"
+  },
+  {
+   "equipmentIds": [
+    "briggs-hsb-gc1030"
+   ],
+   "prefixes": [],
+   "name": "Manual mode start/stop and alarm clear",
+   "purpose": "Run the generator from the GC-1030 controller and clear alarms.",
+   "steps": [
+    "Press STOP/CONFIG to enter Manual mode",
+    "Press (and hold) START/SELECT to crank and start",
+    "Press STOP/CONFIG to stop",
+    "Clear an alarm: press up and down arrows together",
+    "Press AUTO/MANUAL to return to AUTO (LED on)"
+   ],
+   "exit": "AUTO/MANUAL to AUTO",
+   "warnings": [
+    "Verify the 15 A controller fuse is installed",
+    "Unit can start automatically in AUTO; set OFF and follow lock-out before working on it"
+   ],
+   "source": "https://briggs.widen.net/s/xsnrghhwkj/80138689_a_lo (Check the Controller for Error Messages)"
+  },
+  {
+   "equipmentIds": [
+    "briggs-hsb-gc1030"
+   ],
+   "prefixes": [],
+   "name": "Simulated outage test",
+   "purpose": "Verify automatic start, transfer, retransfer and cooldown.",
+   "steps": [
+    "Confirm AUTO, no faults, generator breaker closed",
+    "Open the utility breaker in the ATS",
+    "Expect engine start ~6 s, transfer in 20–50 s",
+    "Run at least 5 minutes",
+    "Close the utility breaker: retransfer after ~10 s, then 5-minute cooldown"
+   ],
+   "exit": "Close utility breaker",
+   "warnings": [
+    "Transfer switch and generator terminals are live; licensed electrician / qualified tech only"
+   ],
+   "source": "https://energy.briggsandstratton.com/en-us/support/esqr/service-troubleshooting-technician-support"
+  },
+  {
+   "equipmentIds": [
+    "champion-hsb-axis-flex"
+   ],
+   "prefixes": [
+    "100515",
+    "100304"
+   ],
+   "name": "HSB test under load (aXis ATS TEST button)",
+   "purpose": "Runs the generator under house load for 15 minutes to check voltage, frequency and fuel pressure.",
+   "steps": [
+    "Remove ATS dead front",
+    "Make sure DIP switch #9 (TEST WITH LOAD) is ON",
+    "Press TEST in the ATS — engine starts and the ATS transfers",
+    "With load on: voltage must be over 216 V and frequency over 58 Hz at ATS generator lugs",
+    "Check gas pressure with a manometer if fitted",
+    "Test ends after 15 min; or press TEST again to stop; unit cools down and returns to standby"
+   ],
+   "exit": "Automatic after 15 min or press TEST again",
+   "warnings": [
+    "Transfer switch and generator terminals are live; licensed electrician / qualified tech only"
+   ],
+   "source": "https://www.championpowerequipment.com/wp-content/uploads/2021/01/HSB-aXis-combined-IM-english.pdf (HSB Tests Under Load)"
+  },
+  {
+   "equipmentIds": [
+    "champion-hsb-axis-flex"
+   ],
+   "prefixes": [],
+   "name": "Checking automatic operation",
+   "purpose": "Simulate a utility outage with the Champion ATS.",
+   "steps": [
+    "Turn the ATS utility-side breaker OFF",
+    "Engine starts and the ATS transfers",
+    "Let it complete a cycle (about 7 minutes)",
+    "Turn the utility breaker back ON; unit cools down and returns to standby"
+   ],
+   "exit": "Utility breaker ON",
+   "warnings": [
+    "Transfer switch and generator terminals are live; licensed electrician / qualified tech only"
+   ],
+   "source": "https://www.championpowerequipment.com/wp-content/uploads/2021/01/HSB-aXis-combined-IM-english.pdf (Checking Automatic Operation)"
+  },
+  {
+   "equipmentIds": [
+    "cummins-quietconnect-c-n6h"
+   ],
+   "prefixes": [],
+   "name": "Exercise setup / Exercise Now / Crank Exercise",
+   "purpose": "Set the scheduled exercise, optionally alternating with a crank-only exercise, and start an exercise immediately.",
+   "steps": [
+    "Set the date and time first (exercise uses them)",
+    "Main screen > Menu > Exercise, Enter",
+    "Enable or disable Crank Exercise (cranks without starting to check systems), Next",
+    "Set exercise time 1–20 minutes, Next",
+    "Set frequency (Weekly, Bimonthly, Monthly, Never), Next",
+    "Set day and time, Next to highlight Exercise Now",
+    "Press either arrow to start Exercise Now (ATS does not transfer)",
+    "Press Back to save and return"
+   ],
+   "exit": "Runs for the set time, then stops",
+   "warnings": [
+    "Exercise settings are lost if battery power is lost or the control enters sleep mode (30 min with no AC)"
+   ],
+   "source": "https://channelone.cummins.com/sites/default/files/2018-03/C13-C20N6H%20Connect%20Cloud%20Installation%20manual.pdf (Exercise setup)"
+  }
+ ],
+ "none": []
+}

@@ -153,6 +153,19 @@
    ],
    "notes": "Status is lost when the call for heat ends or power is cut - read it before cycling the thermostat.",
    "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-0845.pdf (Status LED, p.14)"
+  },
+  {
+   "equipmentIds": [
+    "htp-uft-boiler"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Boiler display - Installer Mode, History screen",
+   "how": [
+    "Enter Installer Mode on the display.",
+    "Open the History screen to see the last ten faults."
+   ],
+   "source": "https://www.htproducts.com/literature/lp-542.pdf (Diagnostics, p.60)"
   }
  ]
 }

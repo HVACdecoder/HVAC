@@ -272,6 +272,63 @@
      ]
     }
    ]
+  },
+  {
+   "id": "htp",
+   "name": "HTP",
+   "aliases": [
+    "Heat Transfer Products",
+    "HTP Inc"
+   ],
+   "model": [
+    {
+     "id": "htp-uft",
+     "label": "HTP UFT Universal Fire Tube boiler",
+     "type": "Gas condensing boiler",
+     "re": "^(?<series>UFT)(?<size>80|100|120|140|175|199)(?<mount>[WF])(?<lp>LP)?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "UFT": "UFT Universal Fire Tube boiler"
+       }
+      },
+      "size": {
+       "label": "Size"
+      },
+      "mount": {
+       "label": "Mounting",
+       "map": {
+        "W": "Wall mount",
+        "F": "Floor model"
+       }
+      },
+      "lp": {
+       "label": "Gas type",
+       "map": {
+        "LP": "Propane (LP)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "https://www.htproducts.com/literature/lp-542.pdf (models UFT-80 to 199; F = floor, W = wall, LP = propane)",
+     "tests": [
+      {
+       "in": "UFT-80W",
+       "fields": {
+        "Mounting": "Wall mount",
+        "Size": "80"
+       }
+      },
+      {
+       "in": "UFT-199F-LP",
+       "fields": {
+        "Gas type": "Propane (LP)"
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,192 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "generac-hsb-evolution"
+   ],
+   "status": "last-n",
+   "count": 50,
+   "where": "Controller LCD — HISTORY > Alarm Log (also Mobile Link if connected)",
+   "how": [
+    "Press ESC until the main MENU shows",
+    "Scroll to HISTORY, press ENTER",
+    "Select Alarm Log, press ENTER",
+    "Use the arrows to step 1–50; each entry shows date/time, and the error code and alarm message alternate every 5 s",
+    "Run Log (last 50 runs) is in the same menu"
+   ],
+   "notes": "Evolution 2.0 / Sync 3.0 menu map: last 50 logs each for Alarm, Run and Maintenance. Warnings are logged too.",
+   "source": "https://productmanuals.generac.com/api/manualfiles/G0070432/10000006551/0 (Evolution 2.0/Sync 3.0 menu map, Note 1–3)"
+  },
+  {
+   "equipmentIds": [
+    "generac-hsb-nexus"
+   ],
+   "status": "full-history",
+   "where": "Controller LCD — HISTORY > ALARM LOG",
+   "how": [
+    "Press ESC repeatedly to reach the main menu (HISTORY / STATUS / EDIT / DEBUG)",
+    "Use the arrow keys to HISTORY, press ENTER",
+    "Choose ALARM LOG (RUN LOG also available)",
+    "Scroll entries with the arrow keys"
+   ],
+   "notes": "Manual says the alarm log records each alarm occurrence; warnings and maintenance alerts are logged as well. Count not stated.",
+   "source": "https://productmanuals.generac.com/api/manualfiles/G0058721/0J7632/0 (3.6 Protection Systems; Appendix Menu System)"
+  },
+  {
+   "equipmentIds": [
+    "generac-liquid-evolution"
+   ],
+   "status": "last-n",
+   "count": 50,
+   "where": "Controller LCD — SUB-MENUS > HISTORY > Alarm Log",
+   "how": [
+    "Press ESC to the main menu",
+    "Select SUB-MENUS, then HISTORY",
+    "Open Alarm Log and scroll 1–50 (Run Log also there)"
+   ],
+   "notes": "Alarm log holds the last 50 alarm events; run log the last 50 operational events.",
+   "source": "https://productmanuals.generac.com/api/manualfiles/RG02224ANAX/0K8185/0 (Menu Navigation — HISTORY)"
+  },
+  {
+   "equipmentIds": [
+    "generac-hsb-nextgen"
+   ],
+   "status": "full-history",
+   "where": "Mobile Link / Generac Field Pro apps",
+   "how": [
+    "Connect with Field Pro (dealer) or open Mobile Link",
+    "View the alarm/warning history and current codes in the app"
+   ],
+   "notes": "No on-board display; LEDs show only the active state. App history depth not stated in the owner's manual — treat count as unknown.",
+   "source": "https://manfilemode-generacsoa.generac.com/api/manualfiles/G0072600/A0004332577/0 (Quick Reference Guide — 'check app for alarms')"
+  },
+  {
+   "equipmentIds": [
+    "generac-hsb-led-panel"
+   ],
+   "status": "current-only",
+   "where": "Front-panel LEDs",
+   "how": [
+    "Read which LED is lit or flashing before touching the switch",
+    "Moving AUTO/OFF/MANUAL to OFF clears the latched LED — record it first"
+   ],
+   "notes": "LED panel shows only the active latched fault; nothing is kept after reset.",
+   "source": "https://productmanuals.generac.com/api/manualfiles/0054090/0G4869/0 (Protection Systems)"
+  },
+  {
+   "equipmentIds": [
+    "generac-liquid-r200"
+   ],
+   "status": "current-only",
+   "where": "R-200 front-panel LEDs",
+   "how": [
+    "Record which LEDs are ON or FLASHING (the manual provides a log on the back cover)",
+    "Then set AUTO/OFF/MANUAL to OFF to cancel the latched fault"
+   ],
+   "notes": "Latched fault LED clears when switched to OFF; no stored history.",
+   "source": "https://productmanuals.generac.com/api/manualfiles/G0052620/0F9784/0 (Alarm Cancel)"
+  },
+  {
+   "equipmentIds": [
+    "kohler-rdc2-aircooled",
+    "kohler-rdc2-liquid"
+   ],
+   "status": "last-n",
+   "count": 1000,
+   "where": "RDC2 LCD — Event Log (and OnCue Plus)",
+   "how": [
+    "Press Select to enter the main menu",
+    "Down arrow to Event Log, press Select — most recent event shows",
+    "Down/up arrows to step through events (1 = newest)",
+    "Each shows date/time, number, W/S/I (warning/shutdown/info), engine hours and event name",
+    "Press Select to exit"
+   ],
+   "notes": "Up to 1000 faults and notices. Date/time are not stored for notices (I). 'Advanced Diagnostic Active' appears here after an exercise shutdown/restart.",
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp7092.pdf (3.21 Event Log)"
+  },
+  {
+   "equipmentIds": [
+    "kohler-rdc2-aircooled"
+   ],
+   "prefixes": [
+    "14RESAL",
+    "20RESAL",
+    "20RESCL"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "DC2 LCD (RESAL/RESCL built before 2019)",
+   "how": [
+    "Press OFF — controller must be OFF",
+    "Press and hold OFF until the first event appears",
+    "Press OFF to step to the next event (1 = newest)",
+    "Hold OFF or press AUTO to exit"
+   ],
+   "clear": [
+    "Faults: press OFF to clear the active message (log entries remain)"
+   ],
+   "notes": "Up to 10 faults/notices with event number, W/S/I and engine hours. Reset maintenance timer: hold OFF and AUTO together.",
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp6804.pdf (Appendix B — Event Log)"
+  },
+  {
+   "equipmentIds": [
+    "briggs-hsb-gc1030"
+   ],
+   "status": "last-n",
+   "count": 100,
+   "where": "GC-1030 controller display — event log",
+   "how": [
+    "Press STOP/CONFIG to enter Manual mode",
+    "Press and hold STOP/CONFIG, then press STOP/CONFIG again for Configuration (Read Mode)",
+    "Press and hold the up and down arrows together to open the event log"
+   ],
+   "clear": [
+    "Active alarm: press up and down arrows together"
+   ],
+   "notes": "Repair manual: up to 100 events; Briggs support page says about 100–150 depending on firmware.",
+   "source": "https://briggs.widen.net/s/xsnrghhwkj/80138689_a_lo (Check the Controller for Error Messages)"
+  },
+  {
+   "equipmentIds": [
+    "champion-hsb-axis-flex"
+   ],
+   "status": "current-only",
+   "where": "Controller fault icons and exterior LED",
+   "how": [
+    "Note which fault icon is lit before resetting",
+    "Reset with OFF (then AUTO) only after correcting the cause"
+   ],
+   "notes": "The installation manual describes only active fault icons; no fault history is documented.",
+   "source": "https://www.championpowerequipment.com/wp-content/uploads/2021/01/HSB-aXis-combined-IM-english.pdf (Fault Protection / Fault Code Reset)"
+  },
+  {
+   "equipmentIds": [
+    "kohler-ats-rdt"
+   ],
+   "status": "current-only",
+   "where": "RDT controller LEDs",
+   "how": [
+    "Observe the flash pattern (see code list)",
+    "Reset: hold Exercise and Test about 3 s"
+   ],
+   "notes": "Faults show only as LED flashing; common-fault output stays closed until reset.",
+   "source": "https://resources.kohler.com/power/kohler/residential/pdf/tp7192.pdf (3.3 Faults / 3.4 Resetting)"
+  },
+  {
+   "equipmentIds": [
+    "cummins-quietconnect-c-n6h"
+   ],
+   "status": "full-history",
+   "where": "Generator display — Menu > Fault Log (Event Log separate)",
+   "how": [
+    "From the Main screen select Menu",
+    "Arrow to Fault Log, press Enter",
+    "Scroll with the up/down double-arrows; each screen shows a fault description, fault code number, engine hours and date/time",
+    "'No Stored Faults' means the log is empty",
+    "Press Back to exit (Menu > Event Log shows events)"
+   ],
+   "notes": "Number of stored faults is not stated.",
+   "source": "https://channelone.cummins.com/sites/default/files/2018-03/C13-C20N6H%20Connect%20Cloud%20Installation%20manual.pdf (5.6 Event Log / 5.7 Fault Log)"
+  }
+ ]
+}

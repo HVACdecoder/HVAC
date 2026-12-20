@@ -1,5 +1,394 @@
 {
- "match": [],
- "modes": [],
+ "match": [
+  {
+   "equipmentId": "nest-learning-gen1",
+   "prefixes": [
+    "T100577"
+   ],
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentId": "nest-learning-gen2",
+   "prefixes": [
+    "T200577"
+   ],
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentId": "nest-learning-gen3",
+   "prefixes": [
+    "T3007ES",
+    "T3008US",
+    "T3017US",
+    "T3018US",
+    "T3019US",
+    "T3032US"
+   ],
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentId": "nest-thermostat-e",
+   "prefixes": [
+    "T4000ES",
+    "T4001ES"
+   ],
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentId": "nest-thermostat-2020",
+   "prefixes": [
+    "G4CVZ",
+    "GA01334"
+   ],
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentId": "nest-all-test-wifi",
+   "prefixes": [
+    "T100577",
+    "T200577",
+    "T3007ES",
+    "T3008US",
+    "T3017US",
+    "T3018US",
+    "T3019US",
+    "T3032US",
+    "T4000ES",
+    "T4001ES",
+    "G4CVZ",
+    "GA01334"
+   ],
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentId": "ecobee-wifi-alerts",
+   "prefixes": [
+    "EBSTATE6",
+    "EBSTATE5",
+    "EBSTATE2",
+    "EBSTATE401",
+    "EBSTATE3LT",
+    "EBSTATE3",
+    "EBSTATESI",
+    "EBSMARTSI"
+   ],
+   "source": "ecobee model numbers"
+  },
+  {
+   "equipmentId": "honeywell-tseries-wifi-alerts",
+   "prefixes": [
+    "TH6320WF2",
+    "TH6220WF2",
+    "RCHT8610WF",
+    "RCHT8612WF",
+    "RTH8800WF",
+    "TH2110WF",
+    "TH2320WF"
+   ],
+   "source": "https://digitalassets.resideo.com/damroot/Original/10018/33-00392EFS.pdf"
+  },
+  {
+   "equipmentId": "honeywell-tseries-programmable-alerts",
+   "prefixes": [
+    "TH6320U",
+    "TH6220U",
+    "TH6210U",
+    "TH4110U",
+    "TH4210U",
+    "TH3110U",
+    "TH3210U",
+    "TH1110U",
+    "TH1210U",
+    "TH1320U",
+    "TH2110U",
+    "TH2210U",
+    "TH2320U"
+   ],
+   "source": "https://digitalassets.resideo.com/damroot/Original/10011/33-00181EFS.pdf"
+  },
+  {
+   "equipmentId": "honeywell-t6-zwave-alerts",
+   "prefixes": [
+    "TH6320ZW"
+   ],
+   "source": "https://digitalassets.resideo.com/damroot/Original/10018/33-00587EFS.pdf"
+  },
+  {
+   "equipmentId": "honeywell-t6-hydronic-alerts",
+   "prefixes": [
+    "TH6100AF"
+   ],
+   "source": "https://digitalassets.resideo.com/damroot/Original/10014/33-00340EFS.pdf"
+  },
+  {
+   "equipmentId": "honeywell-wifi-e-codes",
+   "prefixes": [
+    "TH6320WF1",
+    "RTH6580WF",
+    "RTH6500WF"
+   ],
+   "source": "https://digitalassets.resideo.com/damroot/Original/10010/69-2738EFS.pdf"
+  },
+  {
+   "equipmentId": "honeywell-redlink-eim-e1",
+   "prefixes": [
+    "TH6320R",
+    "TH5320R",
+    "YTH6320R",
+    "YTH5320R",
+    "TH8320R",
+    "TH8321R",
+    "TH8110R",
+    "YTH8321R",
+    "THX9421R",
+    "YTHX9421R",
+    "THM5421R"
+   ],
+   "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2091EFS.pdf"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "nest-learning-gen1",
+    "nest-learning-gen2",
+    "nest-learning-gen3",
+    "nest-thermostat-e",
+    "nest-all-test-wifi"
+   ],
+   "prefixes": [],
+   "name": "System Test (Settings > Equipment)",
+   "purpose": "Runs heating, cooling and fan from the thermostat to confirm wiring and equipment response; problems show as T-codes.",
+   "steps": [
+    "Press the ring/display to open Quick View, choose Settings",
+    "Go to Equipment (shows detected wires), select Continue",
+    "Select Test, then pick Heating, Cooling or Fan",
+    "Check what the thermostat tells you to look for at vents/radiators; use Continue Testing for slow systems (radiant can take 30 min+)",
+    "Select Done if it works, or Troubleshoot if a T-code appears"
+   ],
+   "exit": "Select Done; the test stops on its own after about 35 minutes",
+   "warnings": [
+    "The thermostat may block a heating or cooling test in very hot or cold weather to protect equipment"
+   ],
+   "source": "https://support.google.com/googlenest/answer/9225726"
+  },
+  {
+   "equipmentIds": [
+    "nest-learning-gen4",
+    "nest-thermostat-2020",
+    "nest-all-test-wifi"
+   ],
+   "prefixes": [],
+   "name": "Mode test from the Google Home app",
+   "purpose": "Checks heating, cooling or fan by calling each from the app (these models have no on-device System Test menu after setup).",
+   "steps": [
+    "Open the Google Home app and tap the thermostat",
+    "Tap Mode and pick Cool, Heat or Fan",
+    "For heat raise the target until it turns orange; for cool lower it until blue",
+    "Wait about 5 minutes and check supply air (radiant can take 30 min+)",
+    "If a help code appears, look it up"
+   ],
+   "exit": "Set the mode/temperature back",
+   "warnings": [
+    "The thermostat may block a test in very hot or cold weather"
+   ],
+   "source": "https://support.google.com/googlenest/answer/9225726"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-tseries-wifi-alerts"
+   ],
+   "prefixes": [
+    "TH6320WF2",
+    "TH6220WF2"
+   ],
+   "name": "System Test (Advanced Menu)",
+   "purpose": "Energizes each heat, cool and fan stage from the thermostat to verify wiring and equipment.",
+   "steps": [
+    "Press and hold Menu for 5 seconds to open the Advanced Menu",
+    "Scroll to SYSTEM TEST and touch Select",
+    "Choose the test type (Heat, Cool, Fan\u2026) and touch Select",
+    "Use the arrows to turn each stage on/off; the clock counts run time and Heat On/Cool On shows",
+    "Touch Done/Back when finished"
+   ],
+   "exit": "Touch Done/Back",
+   "warnings": [
+    "Minimum compressor off-time protection is bypassed during the test \u2013 avoid cycling the compressor quickly"
+   ],
+   "source": "https://digitalassets.resideo.com/damroot/Original/10018/33-00392EFS.pdf"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-tseries-programmable-alerts"
+   ],
+   "prefixes": [
+    "TH6320U",
+    "TH6220U",
+    "TH6210U"
+   ],
+   "name": "Installer System Test (T6 Pro)",
+   "purpose": "Turns heat, cool, fan and emergency heat stages on one at a time.",
+   "steps": [
+    "Press and hold the CENTER and + (up) buttons about 3 seconds to open the advanced menu",
+    "Go to TEST and press Select",
+    "Pick Heat, Cool, Fan, Em Heat (or Ver for version) and press Select",
+    "Press up to add stages one at a time, down to turn them off (0 = all off, 1\u20133 = stages)",
+    "Press Home to exit"
+   ],
+   "exit": "Press Home",
+   "warnings": [
+    "Minimum compressor off-time protection is bypassed during the test \u2013 avoid cycling the compressor quickly"
+   ],
+   "source": "https://digitalassets.resideo.com/damroot/Original/10011/33-00181EFS.pdf"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-tseries-programmable-alerts"
+   ],
+   "prefixes": [
+    "TH4110U",
+    "TH4210U"
+   ],
+   "name": "Installer System Test (T4 Pro)",
+   "purpose": "Turns heat, cool, fan (and Em Heat on TH4210U) on/off from the thermostat.",
+   "steps": [
+    "Press and hold the CENTER and + buttons about 3 seconds to open the advanced menu",
+    "Go to TEST and press Select",
+    "Choose Heat, Cool, Fan or Em. Heat (TH4210U) and press Select",
+    "Press up to turn on, down to turn off",
+    "Press Home to exit"
+   ],
+   "exit": "Press Home",
+   "warnings": [
+    "Minimum compressor off-time protection is bypassed during the test \u2013 avoid cycling the compressor quickly"
+   ],
+   "source": "https://digitalassets.resideo.com/damroot/Original/10011/33-00187EFS.pdf"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-tseries-programmable-alerts"
+   ],
+   "prefixes": [
+    "TH1110U",
+    "TH1210U",
+    "TH1320U",
+    "TH2110U",
+    "TH2210U",
+    "TH2320U",
+    "TH2110WF",
+    "TH2320WF"
+   ],
+   "name": "Installer Test (FocusPRO N100/P200/S200)",
+   "purpose": "Calls heat, cool, Em heat and fan stages from the installer menu.",
+   "steps": [
+    "Press and hold the bottom-left button and the Up arrow for 5 seconds to open the INSTALLER MENU",
+    "Scroll to TEST and press SELECT",
+    "Press up to call the displayed mode; press again for stage 2 on multi-stage equipment",
+    "Press NEXT to move to the next mode (Heat, Cool, Em Heat, Fan)",
+    "Press EXIT when done"
+   ],
+   "exit": "Press EXIT",
+   "warnings": [
+    "Minimum compressor off-time protection is bypassed during the test \u2013 avoid cycling the compressor quickly"
+   ],
+   "source": "https://digitalassets.resideo.com/damroot/Original/10007/33-00680EFS.pdf"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-wifi-e-codes"
+   ],
+   "prefixes": [
+    "TH6320WF1",
+    "TH6110D",
+    "TH6220D",
+    "TH6320U"
+   ],
+   "name": "Installer System Test (FocusPRO 6000 / Wi-Fi TH6000)",
+   "purpose": "Runs heating, emergency heat, cooling and fan tests by test number.",
+   "steps": [
+    "Enter the installer system test: press and hold the up and down buttons until the display changes",
+    "Test number shows on the left, status on the right",
+    "Press up/down to turn the system on/off (0 = off, 1\u20133 = stages)",
+    "Press NEXT to advance to the next test (10 heat, 20 em heat, \u2026)",
+    "Press DONE to end the test"
+   ],
+   "exit": "Press DONE",
+   "warnings": [
+    "Minimum compressor off-time protection is bypassed during the test \u2013 avoid cycling the compressor quickly"
+   ],
+   "source": "https://digitalassets.resideo.com/damroot/Original/10011/69-1920EFS.pdf"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-redlink-eim-e1"
+   ],
+   "prefixes": [
+    "TH8110R",
+    "TH8320R",
+    "TH8321R",
+    "YTH8321R",
+    "TH8321WF"
+   ],
+   "name": "Installer Test \u2013 Equipment Test (VisionPRO 8000 RedLINK / Wi-Fi)",
+   "purpose": "Manually calls heat, Em heat, cool, fan, hum, dehum, ventilation, economizer; shows run time and Delta T with discharge/return sensors.",
+   "steps": [
+    "Press MENU, scroll to Installer Options and press SELECT",
+    "Enter the password = thermostat date code (on the back, or Menu > Dealer Information)",
+    "Scroll to Installer Test, select Equipment Test (or Wireless Test for signal strength)",
+    "Pick the equipment and use the arrows to turn it on/off; Back to test the next item",
+    "With discharge/return sensors, read Run Time, Discharge, Return and Delta T (updates every 30 s)"
+   ],
+   "exit": "Press Back/Done; the test times out after 30 minutes with no key press",
+   "warnings": [
+    "Minimum compressor off time is bypassed during the Equipment Test \u2013 avoid cycling the compressor quickly"
+   ],
+   "source": "https://digitalassets.resideo.com/damroot/Original/10014/68-0312.pdf"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-redlink-eim-e1"
+   ],
+   "prefixes": [
+    "THX9421R",
+    "YTHX9421R",
+    "THX9321"
+   ],
+   "name": "Installer Test (Prestige IAQ / Prestige 2.0)",
+   "purpose": "Quickly checks heat, cool, fan and thermostat operation; with EIM sensors shows Delta T for each stage.",
+   "steps": [
+    "Open Installer Options (Menu > Installer Options, enter the date-code password)",
+    "Press INSTALLER TEST",
+    "Turn each stage on and watch the equipment (and Delta T if discharge/return sensors are on the EIM)",
+    "Use SET UP DIAGNOSTICS to set Delta T limits from the test readings"
+   ],
+   "exit": "Back out of Installer Options",
+   "warnings": [
+    "Minimum off timers are ignored during the test \u2013 avoid rapid compressor cycling"
+   ],
+   "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2490.pdf"
+  },
+  {
+   "equipmentIds": [],
+   "prefixes": [
+    "TH8110U",
+    "TH8320U",
+    "TH8321U"
+   ],
+   "name": "Installer System Test (VisionPRO TH8000, non-RedLINK)",
+   "purpose": "Runs cooling, fan, heating and emergency heat by test number.",
+   "steps": [
+    "Press SYSTEM, then press and hold the two blank buttons until the display changes (installer setup)",
+    "Press the down arrow repeatedly until 'Test' appears",
+    "Use the left arrows to select the test number (1 cool, 2 fan, 3 heat, 4 em heat)",
+    "Use the right arrows to change status (0 off, 1\u20133 stages)",
+    "Press DONE to end testing"
+   ],
+   "exit": "Press DONE",
+   "warnings": [
+    "Minimum compressor off-time protection is bypassed during the test \u2013 avoid cycling the compressor quickly"
+   ],
+   "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2693.pdf"
+  }
+ ],
  "none": []
 }

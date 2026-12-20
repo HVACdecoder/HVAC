@@ -40,6 +40,12 @@ BRANDMAP = [
   (r'^(norton|coorstek ?/ ?norton|norton/ ?st\. ?gobain|saint-gobain|st\. gobain)$', 'Norton'),
   (r'^(icm|icm controls)$', 'ICM Controls'),
   (r'^(weil[- ]mclain)$', 'Weil-McLain'),
+  (r'^(cutler[- ]hammer)$', 'Cutler-Hammer'),
+  (r'^(itt general|itt general controls)$', 'ITT General Controls'),
+  (r'^(wayne comb\.?|wayne combustion|wayne home equip.*)$', 'Wayne'),
+  (r'^(dayton|dayton / w\.w\. grainger|grainger)$', 'Grainger/Dayton'),
+  (r'^(whirlpool|whirlpool corp\.?)$', 'Whirlpool'),
+  (r'^(nortek global hvac formerly nordyne)$', 'Nordyne'),
 ]
 def brand_norm(b):
     b = re.sub(r'\s+', ' ', (b or '').strip())
@@ -114,7 +120,7 @@ def add(oems, oem_brand, ptype, ubrand, upart, note, src, models=None, guess=Tru
         o = clean_part(o)
         if not o or key(o) == key(upart): continue
         b = guess_brand(o, oem_brand) if guess else oem_brand
-        ROWS.append((o, brand_norm(b), ptype, ubrand, upart, note, src, models or []))
+        ROWS.append((o, brand_norm(b) or 'Not stated', ptype, ubrand, upart, note, src, models or []))
 
 # ================================================================ 1. White-Rodgers furnace controls reference guide (R-4952-3)
 FRG_TYPE = {}
@@ -326,7 +332,10 @@ for o, b, pt, ub, up, note, src, models in ROWS:
     if not it:
         it = items[k] = {'oem': o, 'oemBrand': b, 'part': pt, 'universal': []}
     elif it['oemBrand'] != b and b and b not in it['oemBrand'].split(' / '):
-        if len(it['oemBrand'].split(' / ')) < 3: it['oemBrand'] += ' / ' + b
+        CTRL = ('White-Rodgers', 'Honeywell/Resideo', 'Robertshaw')
+        if it['oemBrand'] in CTRL and b not in CTRL: it['oemBrand'] = b   # equipment brand beats control maker label
+        elif b in CTRL: pass
+        elif len(it['oemBrand'].split(' / ')) < 2: it['oemBrand'] += ' / ' + b
     if models:
         ms = it.setdefault('oemModels', [])
         for m in models:

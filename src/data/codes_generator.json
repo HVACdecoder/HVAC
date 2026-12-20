@@ -1,0 +1,3667 @@
+{
+ "brands": [
+  {
+   "id": "generac",
+   "name": "Generac",
+   "family": [
+    "Guardian",
+    "Honeywell (Generac-built)",
+    "Siemens (Generac-built)",
+    "Eaton (Generac-built)",
+    "Centurion",
+    "Carrier/Bryant home standby (Generac-built)",
+    "Ingersoll Rand (Generac-built)"
+   ],
+   "equipment": [
+    {
+     "id": "generac-hsb-evolution",
+     "type": "generator",
+     "name": "Air-cooled home standby — Evolution 1.0/2.0 & Sync controller (2012/13–2023)",
+     "models": [
+      "Guardian 9–26 kW air-cooled (2013–2023)",
+      "CorePower",
+      "Synergy 20 kW (Sync 2.0)",
+      "PWRview / Wi-Fi models",
+      "Honeywell, Siemens, Eaton, Centurion and other Generac-built air-cooled units with Evolution",
+      "G0062420",
+      "G0064610",
+      "G0067210",
+      "G0065530",
+      "G0070391",
+      "G0070432",
+      "G0071720",
+      "G0072100",
+      "G0060550"
+     ],
+     "codeDisplay": "LCD shows alarm/warning text; the numeric error code alternates with the message in the alarm log and in Mobile Link. Red LED = alarm (shutdown), yellow = warning/maintenance.",
+     "codes": [
+      {
+       "code": "1100",
+       "title": "Overcrank (1100–1101)",
+       "meaning": "Engine did not start within the full crank cycle. Sub-codes 1100 and 1101 are both reported as Overcrank.",
+       "causes": [
+        "Closed fuel valve or low fuel pressure",
+        "Wrong NG/LP selection or jet orientation",
+        "Iced or clogged air filter",
+        "Weak battery",
+        "Ignition/starter or installation problem"
+       ],
+       "checks": [
+        "Confirm fuel shutoff valve is open and gas supply/LP level adequate (LP above ~30%)",
+        "Confirm controller fuel selection (NG/LP) matches the fuel and fuel-jet/orifice setting",
+        "Check air filter (dirt or ice) and that intake/exhaust are clear",
+        "Clear alarm and try MANUAL start with no load; if it won't start or runs rough, diagnose fuel pressure (static and running) and ignition"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1200",
+       "title": "Overspeed (1200–1207)",
+       "meaning": "Controller saw engine speed above the overspeed limit and shut down. Sub-codes 1200–1207 are all Overspeed.",
+       "causes": [
+        "Lean fuel condition or sudden load change",
+        "Sticking throttle/stepper or governor fault",
+        "RPM sensing or controller fault",
+        "Wrong fuel setting or pressure",
+        "Firmware/configuration issue"
+       ],
+       "checks": [
+        "Confirm fuel shutoff valve is open and gas supply/LP level adequate (LP above ~30%)",
+        "Confirm controller fuel selection (NG/LP) matches the fuel and fuel-jet/orifice setting",
+        "Check air filter (dirt or ice) and that intake/exhaust are clear",
+        "Note any large load switching off just before the trip",
+        "Clear alarm, remove loads, restart in MANUAL; if it repeats, check throttle/stepper motor and speed sensing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1300",
+       "title": "Low oil pressure",
+       "meaning": "Oil pressure switch reported low pressure while running.",
+       "causes": [
+        "Low oil level from consumption or leak",
+        "Faulty oil pressure switch or wiring",
+        "Oil pump/engine fault"
+       ],
+       "checks": [
+        "Let cool 30 min, check dipstick and top up (do not overfill)",
+        "Check for leaks at filter, drain and fill caps",
+        "If level is correct and alarm repeats, verify actual oil pressure with a gauge and test the switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1400",
+       "title": "High temperature (1400–1401)",
+       "meaning": "Engine/oil over-temperature shutdown. Sub-codes 1400 and 1401 are both High Temp.",
+       "causes": [
+        "Blocked intake/exhaust louvers, vegetation, snow",
+        "Low oil level",
+        "Low fuel pressure (running lean/hot)",
+        "Continuous run over 24 h without the required shutdown",
+        "Extreme ambient heat"
+       ],
+       "checks": [
+        "Keep 3 ft clearance front and sides; clear louvers and rear",
+        "Check oil level and fuel pressure",
+        "Let cool 30 min, clear and restart; if it returns check cooling airflow and temp switch/sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1500",
+       "title": "RPM sense loss (1500–1522)",
+       "meaning": "Controller did not see a valid RPM signal during cranking, or lost it while running. Generac groups 1500, 1501, 1505, 1511, 1515 and up to 1521/1522 as RPM Sense Loss; owner troubleshooting is the same for all.",
+       "causes": [
+        "Weak/bad battery or poor connections",
+        "Fuel problem (valve, NG/LP setting, low LP)",
+        "Overload or sudden load change",
+        "Dirty or iced air filter / missed maintenance"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables",
+        "Confirm fuel shutoff valve is open and gas supply/LP level adequate (LP above ~30%)",
+        "Confirm controller fuel selection (NG/LP) matches the fuel and fuel-jet/orifice setting",
+        "Check air filter (dirt or ice) and that intake/exhaust are clear",
+        "Let a new battery charge 24 h",
+        "If shutdown happens under load, reduce load/check load managers",
+        "Then check fuel pressure and speed-sensing circuit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1600",
+       "title": "Underspeed (1600–1603)",
+       "meaning": "Engine speed stayed too low. Sub-codes 1600–1603 all mean Underspeed.",
+       "causes": [
+        "Overload or large motor starting surge",
+        "Fuel supply problem (valve, low LP, NG grid demand, undersized pipe, regulator)",
+        "Dirty/iced air filter",
+        "Missed maintenance"
+       ],
+       "checks": [
+        "Run with no load to see if it persists",
+        "Shed non-essential loads; verify load managers",
+        "Check fuel valve, fuel selection, LP level and running fuel pressure",
+        "Clear and restart in MANUAL with no load"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1800",
+       "title": "Overvoltage",
+       "meaning": "Generator output voltage went above the overvoltage limit and the unit shut down.",
+       "causes": [
+        "Voltage regulation/excitation fault",
+        "Controller fault",
+        "Sudden loss of large load"
+       ],
+       "checks": [
+        "Clear and restart with no load; if it repeats, have output voltage and regulator/field circuit checked"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1900",
+       "title": "Undervoltage (1900–1906)",
+       "meaning": "Generator is not producing proper voltage (sustained low or sudden loss). Sub-codes 1900–1906 are all Undervoltage; Generac notes 1902 can appear when the gas grid is heavily loaded in extreme weather.",
+       "causes": [
+        "Fuel selection or supply problem (low LP, NG demand)",
+        "Frozen moisture/snow in air filter",
+        "Alternator/excitation, brush/slip ring, firmware or circuit fault"
+       ],
+       "checks": [
+        "Confirm NG/LP setting, LP level and fuel pressure",
+        "Check air filter and clear snow",
+        "Clear and restart in MANUAL with no load; if it persists, test excitation/field circuit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2098",
+       "title": "Transfer wire warning",
+       "meaning": "Controller sensed a possible miswire of the transfer-switch control/sensing wires (Generac also calls this a wiring error).",
+       "causes": [
+        "Customer-connection wires crossed between AC sense (N1, N2, T1) and DC control (194, 23, 0)"
+       ],
+       "checks": [
+        "Power down and inspect the customer connection terminal block for crossed wires"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2099",
+       "title": "Wiring error",
+       "meaning": "Controller detected AC and DC customer-connection wires crossed (for example N1 on 194 or 23 on T1). It does not say which wires.",
+       "causes": [
+        "Miswired N1/N2/T1 versus 194/23/0 at generator or transfer switch"
+       ],
+       "checks": [
+        "With power removed, verify each interconnect wire lands on the matching terminal at both ends",
+        "Do not run until corrected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2100",
+       "title": "Overload — remove load (2100–2103)",
+       "meaning": "Connected load exceeded the generator's rating. Sub-codes 2100–2103 are all Overload Remove Load.",
+       "causes": [
+        "Too many loads or large motor start",
+        "Load manager / lockout not working or set wrong"
+       ],
+       "checks": [
+        "Shed non-essential loads; check load managers (SMM/Load Manager) and SACM lockout",
+        "Open generator breaker, clear alarm, start in AUTO, let warm 1–2 min, then close breakers"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2299",
+       "title": "Undervoltage due to overload",
+       "meaning": "Output voltage collapsed because of overload ('Low Volts Remove Load').",
+       "causes": [
+        "Excess load or motor-start surge"
+       ],
+       "checks": [
+        "Remove loads and restart; verify load management settings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2399",
+       "title": "Stepper overcurrent",
+       "meaning": "Current to the throttle stepper motor was too high.",
+       "causes": [
+        "Stepper motor or wiring fault",
+        "Binding throttle"
+       ],
+       "checks": [
+        "Inspect stepper/throttle linkage and harness; contact dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2400",
+       "title": "Fuse problem",
+       "meaning": "Controller reported a problem with the 7.5 A control fuse circuit (shown on older firmware only, 1.11 and earlier).",
+       "causes": [
+        "Blown or missing 7.5 A fuse",
+        "Short in DC control wiring"
+       ],
+       "checks": [
+        "Check/replace the 7.5 A fuse with the same rating; if it blows again, find the short"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2750",
+       "title": "Low battery",
+       "meaning": "Battery charge is below an acceptable level (warning).",
+       "causes": [
+        "Discharged or aged battery",
+        "Charger problem",
+        "Loose/corroded terminals"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables",
+        "Check charger output"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2760",
+       "title": "Battery problem",
+       "meaning": "At the end of a charge cycle the battery was above 16 V or accepting more charge current than allowed.",
+       "causes": [
+        "Battery charging circuit fault",
+        "Defective battery"
+       ],
+       "checks": [
+        "Clear and restart; if it repeats, check charger output and battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2770",
+       "title": "Charger warning",
+       "meaning": "Battery is not charging properly.",
+       "causes": [
+        "Failed battery",
+        "Charger fault"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables",
+        "Verify charger output"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2780",
+       "title": "Charger missing AC",
+       "meaning": "Battery charger has no 120/240 VAC supply so the battery isn't charging.",
+       "causes": [
+        "T1/neutral charger supply open (breaker off in transfer switch/panel)",
+        "Wiring fault"
+       ],
+       "checks": [
+        "Verify the T1 charger supply breaker is on and voltage reaches the generator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2800",
+       "title": "Auxiliary shutdown / emergency stop",
+       "meaning": "Generator was stopped by the auxiliary or emergency shutdown switch.",
+       "causes": [
+        "External shutdown switch on back of enclosure set to O (open)",
+        "Internal shutdown switch open (13 kW and larger)"
+       ],
+       "checks": [
+        "Set external switch to I (closed), check internal switch, then clear the alarm (OFF, ENTER) and select AUTO"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "CTRL FAULT",
+       "title": "Controller fault",
+       "meaning": "Internal controller alarm (no number shown on some firmware).",
+       "causes": [
+        "Controller hardware or firmware fault"
+       ],
+       "checks": [
+        "Record firmware version; contact dealer — controller may need reflash or replacement"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "MODEL ID",
+       "title": "Model identification (harness resistor) problem",
+       "meaning": "Controller cannot read the model-ID resistor in the harness.",
+       "causes": [
+        "Harness resistor missing, damaged or wrong"
+       ],
+       "checks": [
+        "Inspect/repair the model-ID resistor connection in the harness"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "SCHED A",
+       "title": "Service Schedule A / B / Inspect Battery",
+       "meaning": "Maintenance reminder — the generator reached a maintenance interval (yellow LED).",
+       "causes": [
+        "Normal maintenance interval reached"
+       ],
+       "checks": [
+        "Perform the scheduled maintenance, then reset it in the MAINT menu (or Mobile Link)"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "EXERCISE SET ERROR",
+       "title": "Exercise set error",
+       "meaning": "Exercise schedule is not set or was lost (e.g. after battery/fuse removal).",
+       "causes": [
+        "Battery or 7.5 A fuse disconnected",
+        "Date/time not set"
+       ],
+       "checks": [
+        "Set date/time and exercise time in the EDIT menu"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Owner's manual, 9–22 kW air-cooled, Evolution 2.0 (Generac)",
+       "url": "https://productmanuals.generac.com/api/manualfiles/G0070432/10000006551/0",
+       "kind": "owner"
+      },
+      {
+       "title": "Owner's manual, 10–24 kW air-cooled, Evolution (Generac)",
+       "url": "https://productmanuals.generac.com/api/manualfiles/G0072100/A0000973303/0",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://support.generac.com/articles/Knowledge/Where-can-I-find-a-list-of-error-codes-for-my-generator",
+      "https://support.generac.com/articles/Knowledge/What-Error-Codes-Do-I-Need-to-Call-a-Dealer-For",
+      "https://support.generac.com/articles/Knowledge/What-Does-It-Mean-When-My-Generator-Displays-an-Error-Code-Overcrank-Code-1100",
+      "https://support.generac.com/articles/Knowledge/What-Does-It-Mean-When-My-Generator-Displays-an-Error-Code-Overspeed-Code-1200-1205",
+      "https://support.generac.com/articles/Knowledge/What-Does-It-Mean-When-My-Generator-Displays-an-Error-Code-RPM-Sense-Loss-Code-1501-1505-1511-1515",
+      "https://support.generac.com/articles/Knowledge/What-Does-It-Mean-When-My-Generator-Displays-an-Error-Code-Underspeed-Code-1600",
+      "https://support.generac.com/articles/Knowledge/What-Does-It-Mean-When-My-Generator-Displays-an-Error-Code-Undervoltage-Code-1900",
+      "https://support.generac.com/articles/Knowledge/What-Does-It-Mean-When-My-Generator-Displays-an-Error-Code-High-Temp-Code-1400",
+      "https://support.generac.com/articles/Knowledge/What-Does-It-Mean-When-My-Generator-Displays-an-Error-Code-Low-Oil-Pressure-Code-1300",
+      "https://support.generac.com/articles/Knowledge/What-does-it-mean-when-my-generator-displays-an-alarm-Overload-Remove-Load-error-codes-2100-2103",
+      "https://support.generac.com/s/article/What-Does-It-Mean-When-My-Generator-Displays-an-Error-Code-Wiring-Error-Code-2099",
+      "https://support.generac.com/s/article/What-does-it-mean-when-my-generator-displays-an-alarm-Battery-Problem-Error-Code",
+      "https://support.generac.com/articles/Knowledge/How-Do-I-Clear-an-Error-On-My-Home-Standby-Generator",
+      "https://productmanuals.generac.com/api/manualfiles/G0070432/10000006551/0",
+      "Generac owner's manual 0L6629 (9–22 kW, Evolution/Sync 2.0 menu map)"
+     ],
+     "notes": "Numbers and sub-code ranges are from Generac's support articles; Generac does not publish what each individual sub-code (e.g. 1501 vs 1505) means outside dealer diagnostic manuals. Also applies to Honeywell/Siemens/Eaton/Centurion-branded air-cooled units built by Generac with the Evolution controller. Clear: OFF, then ENTER (follow display prompt), then AUTO."
+    },
+    {
+     "id": "generac-hsb-nextgen",
+     "type": "generator",
+     "name": "Air-cooled home standby — next-generation (Power Zone-type, app-configured) 10–28 kW (2024+)",
+     "models": [
+      "Guardian 10–28 kW next generation (Field Pro / Mobile Link, LED-only keypad)",
+      "G0072600"
+     ],
+     "codeDisplay": "No LCD: external/keypad LEDs (red = alarm, yellow = warning/maintenance, green = auto, blue = service mode); numeric codes shown in Mobile Link and Field Pro apps.",
+     "codes": [
+      {
+       "code": "502",
+       "title": "Missing configuration (502/504/505)",
+       "meaning": "Controller is missing required setup data: parameter group, fuel type or a valid serial number (502, 504, 505).",
+       "causes": [
+        "Unit not commissioned / configuration incomplete in Field Pro",
+        "Controller replaced without configuration"
+       ],
+       "checks": [
+        "Commission/configure the unit in the Generac Field Pro app"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1000",
+       "title": "Controller fault (1000–1006)",
+       "meaning": "Internal controller alarm.",
+       "causes": [
+        "Controller hardware/firmware fault"
+       ],
+       "checks": [
+        "Update firmware via Field Pro; contact IASD if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1100",
+       "title": "Overcrank",
+       "meaning": "Engine did not start after the five crank attempts.",
+       "causes": [
+        "Fuel valve closed / low fuel pressure",
+        "Wrong fuel configuration",
+        "Battery or starting problem"
+       ],
+       "checks": [
+        "Confirm fuel shutoff valve is open and gas supply/LP level adequate (LP above ~30%)",
+        "Confirm controller fuel selection (NG/LP) matches the fuel and fuel-jet/orifice setting",
+        "Check air filter (dirt or ice) and that intake/exhaust are clear",
+        "Clear and try MANUAL start with no load"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1200",
+       "title": "Overspeed (1200–1208)",
+       "meaning": "Engine overspeed shutdown.",
+       "causes": [
+        "Fuel/throttle control fault",
+        "Sudden load loss"
+       ],
+       "checks": [
+        "Contact IASD; check throttle/ECM data"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1522",
+       "title": "RPM sensor alarm (no crank)",
+       "meaning": "No RPM signal when cranking was commanded — often the engine didn't turn over.",
+       "causes": [
+        "Weak or failed battery",
+        "Starter or connection fault"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables",
+        "Check battery condition in Mobile Link / Field Pro"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1600",
+       "title": "Underspeed",
+       "meaning": "Engine speed too low.",
+       "causes": [
+        "Overload",
+        "Fuel supply problem"
+       ],
+       "checks": [
+        "Remove loads, verify fuel; contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1800",
+       "title": "Overvoltage (1800–1801)",
+       "meaning": "Output overvoltage.",
+       "causes": [
+        "Voltage regulation fault"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1900",
+       "title": "Undervoltage (1900–1907)",
+       "meaning": "Output undervoltage. The controller may first run a 'cleaning cycle' (extended warm-up) before declaring Under Voltage.",
+       "causes": [
+        "Frost/dust on internal electrical connections",
+        "Fuel problem",
+        "Alternator/excitation fault"
+       ],
+       "checks": [
+        "Allow the cleaning cycle; clear and retry; contact IASD if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2070",
+       "title": "Keypad missing",
+       "meaning": "Controller does not recognize the keypad.",
+       "causes": [
+        "Keypad cable/connection or keypad fault"
+       ],
+       "checks": [
+        "Check keypad ribbon/connector; contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2075",
+       "title": "External LED not recognized",
+       "meaning": "Controller can't detect the external LED indicator connection.",
+       "causes": [
+        "LED harness disconnected or failed"
+       ],
+       "checks": [
+        "Check external LED connection"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2090",
+       "title": "Model data sync failure (2090/2095/2120/2125)",
+       "meaning": "A model setting (model ID, fuel type, serial number or run hours) did not sync with the controller.",
+       "causes": [
+        "Configuration/firmware mismatch"
+       ],
+       "checks": [
+        "Reconnect with Field Pro and re-sync/update configuration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2094",
+       "title": "Wiring error (2094–2099)",
+       "meaning": "Sensing wires to the remote shutdown switch or transfer switch are miswired.",
+       "causes": [
+        "Crossed AC sense and DC control wires at customer connection"
+       ],
+       "checks": [
+        "Power down and verify interconnect wiring at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2100",
+       "title": "Overload — remove load",
+       "meaning": "Load exceeded generator rating.",
+       "causes": [
+        "Excess load or motor start"
+       ],
+       "checks": [
+        "Shed loads, hold OFF 3 s to clear, AUTO, close breakers after warm-up"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2115",
+       "title": "AVR PWM overload",
+       "meaning": "Voltage regulator drive reached its overload limit.",
+       "causes": [
+        "Overload",
+        "Excitation fault"
+       ],
+       "checks": [
+        "Reduce load; contact IASD if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2116",
+       "title": "Generator / phase kW overload (2116–2117)",
+       "meaning": "Total or per-phase kW overload (3-phase models).",
+       "causes": [
+        "Excess or unbalanced load"
+       ],
+       "checks": [
+        "Reduce/balance load"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2126",
+       "title": "Low oil level",
+       "meaning": "Oil level sensor reports low oil (warning).",
+       "causes": [
+        "Oil consumption or leak"
+       ],
+       "checks": [
+        "Let cool, check and top up oil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2670",
+       "title": "CANbus error",
+       "meaning": "Communication lost between controller and engine control (CAN).",
+       "causes": [
+        "CAN wiring/connector fault",
+        "ECM or controller fault"
+       ],
+       "checks": [
+        "Inspect CAN harness and connectors; contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2750",
+       "title": "Low battery",
+       "meaning": "Battery voltage low (warning).",
+       "causes": [
+        "Discharged/aged battery",
+        "Charger issue"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2751",
+       "title": "Very low battery",
+       "meaning": "Battery voltage very low; unit may not start.",
+       "causes": [
+        "Dead or failed battery",
+        "No charging"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables",
+        "Check charger AC supply"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2760",
+       "title": "Battery not charging properly",
+       "meaning": "Charging abnormal (battery problem).",
+       "causes": [
+        "Charger or battery fault"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2770",
+       "title": "Charger warning",
+       "meaning": "Battery not charging properly.",
+       "causes": [
+        "Charger or battery fault"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2780",
+       "title": "Charger missing AC",
+       "meaning": "Charger has no AC supply.",
+       "causes": [
+        "T1 supply breaker off / open circuit"
+       ],
+       "checks": [
+        "Verify T1 supply to generator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2790",
+       "title": "Internal controller warning (SEEPROM)",
+       "meaning": "Controller memory write-limit warning.",
+       "causes": [
+        "Controller internal issue"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2800",
+       "title": "Emergency shutdown switch",
+       "meaning": "Unit emergency shutdown switch activated.",
+       "causes": [
+        "Shutdown switch on unit opened"
+       ],
+       "checks": [
+        "Reset switch; hold OFF 3 s to clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2801",
+       "title": "Remote emergency shutdown",
+       "meaning": "Remote emergency shutdown input activated.",
+       "causes": [
+        "Remote E-stop open"
+       ],
+       "checks": [
+        "Set remote/generator shutdown switch to closed (I); hold OFF 3 s to clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3000",
+       "title": "ECU faulted",
+       "meaning": "Engine control unit reported an engine alarm.",
+       "causes": [
+        "Engine sensor/actuator fault"
+       ],
+       "checks": [
+        "Read ECU fault detail with Field Pro; contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3100",
+       "title": "Throttle valve position (3100–3117)",
+       "meaning": "Electronic throttle position fault (alarm or warning).",
+       "causes": [
+        "Throttle body or sensor/wiring fault"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3200",
+       "title": "Fuel delivery pressure (3200–3217)",
+       "meaning": "Engine fuel delivery pressure abnormal; 3217 = low fuel pressure.",
+       "causes": [
+        "Low supply pressure, closed valve, undersized pipe, regulator"
+       ],
+       "checks": [
+        "Confirm fuel shutoff valve is open and gas supply/LP level adequate (LP above ~30%)",
+        "Confirm controller fuel selection (NG/LP) matches the fuel and fuel-jet/orifice setting",
+        "Check air filter (dirt or ice) and that intake/exhaust are clear",
+        "Measure static and running fuel pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3301",
+       "title": "Oil pressure (3301–3304)",
+       "meaning": "Engine oil pressure low or abnormal.",
+       "causes": [
+        "Low oil",
+        "Sensor fault"
+       ],
+       "checks": [
+        "Check oil level; contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3400",
+       "title": "Intake manifold pressure (3400–3417)",
+       "meaning": "Intake manifold #1 pressure sensor fault/out of range.",
+       "causes": [
+        "MAP sensor or wiring",
+        "Vacuum leak"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3500",
+       "title": "Intake manifold temperature (3500–3517)",
+       "meaning": "Intake manifold #1 temperature sensor fault/out of range.",
+       "causes": [
+        "Sensor or wiring"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3803",
+       "title": "Battery voltage / power input (3803–3817)",
+       "meaning": "ECU battery/power input voltage abnormal.",
+       "causes": [
+        "Battery or wiring fault"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4101",
+       "title": "Crank position sync loss",
+       "meaning": "Engine primary position sensor sync lost.",
+       "causes": [
+        "Crank sensor, gap or wiring"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4201",
+       "title": "Cam/secondary timing sync loss",
+       "meaning": "Secondary timing sensor sync lost.",
+       "causes": [
+        "Cam sensor or wiring"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4300",
+       "title": "O2 sensor (4300–4317)",
+       "meaning": "Oxygen sensor fault (alarm or warning).",
+       "causes": [
+        "O2 sensor or wiring",
+        "Fuel mixture issue"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4503",
+       "title": "Ignition coil #1 (4503–4507)",
+       "meaning": "Ignition coil #1 circuit fault.",
+       "causes": [
+        "Coil or wiring"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4603",
+       "title": "Ignition coil #2 (4603–4607)",
+       "meaning": "Ignition coil #2 circuit fault.",
+       "causes": [
+        "Coil or wiring"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4900",
+       "title": "Fuel valve #1 position (4900–4917)",
+       "meaning": "Fuel valve position fault (alarm or warning).",
+       "causes": [
+        "Fuel valve actuator or wiring"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5100",
+       "title": "Engine speed (5100–5117)",
+       "meaning": "Engine speed fault from ECU (alarm or warning).",
+       "causes": [
+        "Speed sensing/control fault"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5200",
+       "title": "Cylinder head temperature (5200–5217)",
+       "meaning": "Cylinder head temp #1 high or sensor fault.",
+       "causes": [
+        "Blocked airflow",
+        "Sensor fault"
+       ],
+       "checks": [
+        "Clear vents; contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5303",
+       "title": "Fuel shutoff control #2 (5303–5304)",
+       "meaning": "Fuel shutoff solenoid #2 control fault.",
+       "causes": [
+        "Solenoid or wiring"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5415",
+       "title": "Engine oil level high/low (5415–5417)",
+       "meaning": "Oil level high or low (warning).",
+       "causes": [
+        "Oil level wrong"
+       ],
+       "checks": [
+        "Let cool and check oil before restarting"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "7000",
+       "title": "Overload cooldown mode",
+       "meaning": "Unit is in an overload cool-down period (warning).",
+       "causes": [
+        "Recent overload"
+       ],
+       "checks": [
+        "Reduce load; contact IASD if it persists"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Owner's manual, 10–28 kW 60 Hz air-cooled (Generac)",
+       "url": "https://manfilemode-generacsoa.generac.com/api/manualfiles/G0072600/A0004332577/0",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://support.generac.com/articles/Knowledge/What-Error-Codes-Do-I-Need-to-Call-a-Dealer-For",
+      "https://support.generac.com/articles/Knowledge/How-Do-I-Clear-an-Error-On-My-Home-Standby-Generator",
+      "https://manfilemode-generacsoa.generac.com/api/manualfiles/G0072600/A0004332577/0"
+     ],
+     "notes": "Generac calls these the 'Next Generation series'. Clear an alarm by holding OFF at least 3 s (red LED goes solid), then press AUTO."
+    },
+    {
+     "id": "generac-hsb-nexus",
+     "type": "generator",
+     "name": "Air-cooled home standby — Nexus LCD controller (2008–2012, 10–20 kW)",
+     "models": [
+      "Guardian 8–20 kW 2010–2011",
+      "Guardian 10–20 kW 2008–2009 (LCD models)",
+      "Honeywell / Siemens / Eaton Generac-built units with Nexus",
+      "G0058721",
+      "G0055040"
+     ],
+     "codeDisplay": "2-line LCD shows the alarm/warning text; red Alarm LED and yellow Maintenance LED on the enclosure. No numeric codes.",
+     "codes": [
+      {
+       "code": "LOW OIL PRESSURE",
+       "title": "Low oil pressure (shutdown)",
+       "meaning": "Oil pressure switch closed (below about 5 psi) after the start-up delay; latching shutdown.",
+       "causes": [
+        "Low oil level",
+        "Failed switch"
+       ],
+       "checks": [
+        "Check oil level before restarting",
+        "Test switch/oil pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "HIGH TEMP",
+       "title": "High engine temperature (shutdown, auto reset)",
+       "meaning": "High-temperature switch closed (about 144 °C / 293 °F oil temp). Resets automatically when cool and restarts if a start signal is still present.",
+       "causes": [
+        "Blocked airflow",
+        "Low oil",
+        "Overload in hot weather"
+       ],
+       "checks": [
+        "Clear louvers/vegetation; check oil; check temp switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERCRANK",
+       "title": "Overcrank",
+       "meaning": "Engine did not start within the crank cycle (16 s crank/7 s rest x2, then 3 x 7 s).",
+       "causes": [
+        "Fuel supply",
+        "Choke/ignition fault",
+        "Battery"
+       ],
+       "checks": [
+        "Confirm fuel shutoff valve is open and gas supply/LP level adequate (LP above ~30%)",
+        "Confirm controller fuel selection (NG/LP) matches the fuel and fuel-jet/orifice setting",
+        "Check air filter (dirt or ice) and that intake/exhaust are clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERSPEED",
+       "title": "Overspeed",
+       "meaning": "Engine above 4320 rpm for 3 s or 4500 rpm instantly.",
+       "causes": [
+        "Governor/throttle fault",
+        "Sudden load loss"
+       ],
+       "checks": [
+        "Contact dealer; check governor/stepper"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "RPM SENSE LOSS",
+       "title": "RPM sense loss",
+       "meaning": "No valid RPM signal within 3 s of cranking, or signal lost while running (control retries once after 15 s, then latches).",
+       "causes": [
+        "RPM sensor/magneto signal or wiring",
+        "Weak battery"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables",
+        "Check RPM sensing circuit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "UNDERFREQUENCY",
+       "title": "Under-frequency",
+       "meaning": "Generator stayed below 50 Hz for more than 30 s after starting.",
+       "causes": [
+        "Overload",
+        "Fuel supply restriction"
+       ],
+       "checks": [
+        "Reduce load; check fuel pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "UNDERVOLTAGE",
+       "title": "Undervoltage",
+       "meaning": "Output below 60% of nominal for more than 5 s.",
+       "causes": [
+        "Excitation/alternator fault",
+        "Overload"
+       ],
+       "checks": [
+        "Test with no load; check field circuit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERVOLTAGE",
+       "title": "Overvoltage",
+       "meaning": "Output above 110% for 3 s or above 130% for 0.2 s.",
+       "causes": [
+        "Regulator/excitation fault"
+       ],
+       "checks": [
+        "Contact dealer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "INTERNAL FAULT",
+       "title": "Internal fault",
+       "meaning": "Controller internal failure; cannot be cleared by the owner.",
+       "causes": [
+        "Controller fault"
+       ],
+       "checks": [
+        "Call dealer; controller service/replacement"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LOW BATTERY",
+       "title": "Low battery (warning)",
+       "meaning": "Battery below 11.9 V for 1 minute; clears above 12.4 V. Not checked during cranking.",
+       "causes": [
+        "Discharged battery",
+        "Charger"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EXERCISE SET ERROR",
+       "title": "Exercise set error",
+       "meaning": "Exercise period corrupted/not set; clears only when exercise time is reset.",
+       "causes": [
+        "Battery/fuse removed"
+       ],
+       "checks": [
+        "Reset date/time and exercise in EDIT menu"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "MAINTENANCE",
+       "title": "Maintenance due",
+       "meaning": "Maintenance interval expired (third-priority alert).",
+       "causes": [
+        "Interval reached"
+       ],
+       "checks": [
+        "Do the service, then press ENTER and confirm to reset counters"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Owner's manual, 2011 8–20 kW air-cooled (Nexus) (Generac)",
+       "url": "https://productmanuals.generac.com/api/manualfiles/G0058721/0J7632/0",
+       "kind": "owner"
+      },
+      {
+       "title": "Owner's manual, 2008 air-cooled HSB (Generac)",
+       "url": "https://productmanuals.generac.com/api/manualfiles/G0055040/0G8334/0",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://productmanuals.generac.com/api/manualfiles/G0058721/0J7632/0",
+      "https://productmanuals.generac.com/api/manualfiles/G0055040/0G8334/0",
+      "Generac owner's manual 0H1911 (2010 8–20 kW)"
+     ],
+     "notes": "Clear: set AUTO/OFF/MANUAL switch to OFF, press ENTER, then back to AUTO (units without a rocker: OFF, ENTER twice)."
+    },
+    {
+     "id": "generac-hsb-led-panel",
+     "type": "generator",
+     "name": "Air-cooled home standby — LED panel (2003–2009, incl. 2008 8 kW)",
+     "models": [
+      "Guardian 7/12/15 kW (2003)",
+      "Guardian 7/10/13/16/18 kW (2006–2007)",
+      "8 kW 2008",
+      "Centurion / Carrier / Bryant / Siemens Generac-built LED units"
+     ],
+     "codeDisplay": "Individual LEDs: green System Set/Ready; red Low Battery, Low Oil, High Temp, Over Speed (flashing = no RPM sense), Over Crank.",
+     "codes": [
+      {
+       "code": "SYSTEM SET/READY",
+       "title": "System set / ready (green LED)",
+       "meaning": "Green LED on = AUTO, utility sensed, no faults. Flashing green = no utility sense (on some panels: rapid flash = interconnect/utility sense problem).",
+       "causes": [
+        "N1/N2 utility sense fuse or wiring open (flashing)"
+       ],
+       "checks": [
+        "Check N1/N2 sense fuses and wiring at transfer switch"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "LOW BATTERY",
+       "title": "Low battery LED",
+       "meaning": "Battery below about 11 V for 1 minute (non-latching; clears on recovery). Not monitored while cranking.",
+       "causes": [
+        "Discharged battery",
+        "Charger"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LOW OIL",
+       "title": "Low oil pressure LED",
+       "meaning": "Oil pressure switch closed (about 8 psi); engine shut down.",
+       "causes": [
+        "Low oil"
+       ],
+       "checks": [
+        "Add oil; set switch OFF then AUTO to reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "HIGH TEMP",
+       "title": "High temperature LED",
+       "meaning": "High temperature switch closed (about 144 °C / 293 °F). Unit restarts and LED resets when cooled.",
+       "causes": [
+        "Blocked airflow",
+        "Low oil"
+       ],
+       "checks": [
+        "Clear enclosure airflow, check oil"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERSPEED",
+       "title": "Over speed LED",
+       "meaning": "Engine ran faster than the preset limit and was shut down.",
+       "causes": [
+        "Governor/throttle fault"
+       ],
+       "checks": [
+        "Contact dealer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERSPEED FLASHING",
+       "title": "No RPM sense (flashing overspeed LED)",
+       "meaning": "Flashing Over Speed LED (or RPM Sensor Loss LED on 2008 8 kW) = RPM signal not seen within 3 s of cranking, or lost twice while running.",
+       "causes": [
+        "RPM sensor/wiring",
+        "Weak battery"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables",
+        "Check RPM sensing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERCRANK",
+       "title": "Over crank LED",
+       "meaning": "Engine did not start within the crank cycle.",
+       "causes": [
+        "Fuel supply",
+        "Air in new fuel lines",
+        "Ignition/starter"
+       ],
+       "checks": [
+        "Confirm fuel shutoff valve is open and gas supply/LP level adequate (LP above ~30%)",
+        "Confirm controller fuel selection (NG/LP) matches the fuel and fuel-jet/orifice setting",
+        "Check air filter (dirt or ice) and that intake/exhaust are clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5 RED FLASHING",
+       "title": "All red LEDs flashing",
+       "meaning": "Exerciser not set (e.g. after battery/fuse removal).",
+       "causes": [
+        "Battery or fuse removed"
+       ],
+       "checks": [
+        "Press and hold Set Exercise in AUTO until red LEDs stop; unit runs ~12 min"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Owner's manual, air-cooled HSB universal 7–18 kW (Generac)",
+       "url": "https://productmanuals.generac.com/api/manualfiles/0054090/0G4869/0",
+       "kind": "owner"
+      },
+      {
+       "title": "Owner's manual, 2008 air-cooled HSB (Generac)",
+       "url": "https://productmanuals.generac.com/api/manualfiles/G0055040/0G8334/0",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://productmanuals.generac.com/api/manualfiles/0054090/0G4869/0",
+      "https://productmanuals.generac.com/api/manualfiles/G0055040/0G8334/0",
+      "Generac owner's manual 0H8524 (2007 7–16 kW)",
+      "Generac owner's manual 0D8846 (2003 Guardian 7/12/15 kW)"
+     ],
+     "notes": "Reset a latched LED by setting AUTO/OFF/MANUAL to OFF then back to AUTO."
+    },
+    {
+     "id": "generac-liquid-r200",
+     "type": "generator",
+     "name": "Liquid-cooled residential/commercial — R-200 / R-200A / R-200B panel (about 2006–2012)",
+     "models": [
+      "Guardian/QuietSource 1.6L, 2.4L, 3.0L liquid-cooled",
+      "Protector 25/30 kW 1.6L (R-200A)",
+      "Carrier/Bryant-branded liquid-cooled"
+     ],
+     "codeDisplay": "Front-panel LEDs: green System Ready, yellow Low Fuel Pressure, red Low Battery, Low Oil, High Coolant Temp (flashing = low coolant), Over Speed (flashing = RPM loss), Over Crank.",
+     "codes": [
+      {
+       "code": "LOW FUEL PRESSURE",
+       "title": "Low fuel pressure (yellow LED)",
+       "meaning": "Fuel supply below about 5 in. w.c.; warning only, no shutdown.",
+       "causes": [
+        "Low supply pressure",
+        "Regulator"
+       ],
+       "checks": [
+        "Measure fuel pressure"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LOW BATTERY",
+       "title": "Low battery (red LED)",
+       "meaning": "Battery under about 12.2 V for 1 min (clears above 12.5 V). If voltage falls below 6 V while cranking, cranking stops and it latches.",
+       "causes": [
+        "Discharged/failed battery",
+        "Charger"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LOW OIL PRESSURE",
+       "title": "Low oil pressure (red LED)",
+       "meaning": "Oil pressure switch closed after the 10 s hold-off; latched shutdown.",
+       "causes": [
+        "Low oil"
+       ],
+       "checks": [
+        "Check oil, test switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "HIGH COOLANT TEMP",
+       "title": "High coolant temperature (red LED)",
+       "meaning": "High coolant temperature switch closed; latched shutdown.",
+       "causes": [
+        "Low coolant, radiator blocked, fan belt"
+       ],
+       "checks": [
+        "Check coolant, radiator, belt"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "HIGH TEMP FLASHING",
+       "title": "Low coolant level (flashing high-temp LED)",
+       "meaning": "Coolant level low; latched shutdown.",
+       "causes": [
+        "Coolant leak/low level"
+       ],
+       "checks": [
+        "Let cool, top up and find the leak"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERSPEED",
+       "title": "Overspeed (red LED)",
+       "meaning": "Above 4300 rpm for 3 s or 4500 rpm instantly.",
+       "causes": [
+        "Governor/throttle fault"
+       ],
+       "checks": [
+        "Check governor/actuator"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERSPEED FLASHING",
+       "title": "RPM signal failure (flashing overspeed LED)",
+       "meaning": "No speed signal in the first 4 s of a crank, or lost while running three times.",
+       "causes": [
+        "Speed sensor/wiring"
+       ],
+       "checks": [
+        "Check speed sensor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERCRANK",
+       "title": "Overcrank (red LED)",
+       "meaning": "Engine didn't start in the ~90 s crank cycle (15 s + 5 x 7 s).",
+       "causes": [
+        "Fuel, ignition, battery"
+       ],
+       "checks": [
+        "Confirm fuel shutoff valve is open and gas supply/LP level adequate (LP above ~30%)",
+        "Confirm controller fuel selection (NG/LP) matches the fuel and fuel-jet/orifice setting",
+        "Check air filter (dirt or ice) and that intake/exhaust are clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ALL RED ON",
+       "title": "All five red LEDs on",
+       "meaning": "Invalid DIP switch setting (positions 5 and 6).",
+       "causes": [
+        "DIP switches set wrong"
+       ],
+       "checks": [
+        "Correct DIP switch 5/6 per manual"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ALL RED FLASHING",
+       "title": "All five red LEDs flashing",
+       "meaning": "Weekly exercise time not set (battery power lost).",
+       "causes": [
+        "Battery disconnected"
+       ],
+       "checks": [
+        "Hold Set Exercise Time 5 s in AUTO"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "READY FLASHING 1S",
+       "title": "System Ready flashing (1 s)",
+       "meaning": "No utility voltage at control board (ATS mode).",
+       "causes": [
+        "Utility sense lost/fuse"
+       ],
+       "checks": [
+        "Check N1/N2 sensing"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "READY 5S/1S",
+       "title": "System Ready 5 s on / 1 s off",
+       "meaning": "Control is in GTS mode (DIP switch 2 ON).",
+       "causes": [],
+       "checks": [
+        "Set DIP 2 OFF for ATS mode if needed"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "R-200 control panel technical manual (Generac)",
+       "url": "https://productmanuals.generac.com/api/manualfiles/G0052620/0F9784/0",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://productmanuals.generac.com/api/manualfiles/G0052620/0F9784/0",
+      "Generac Protector 25/30 kW owner's manual 0H0859 (R-200A)"
+     ],
+     "notes": "Cancel a latched alarm by moving AUTO/OFF/MANUAL to OFF; record which LEDs were on or flashing first."
+    },
+    {
+     "id": "generac-liquid-evolution",
+     "type": "generator",
+     "name": "Liquid-cooled Protector / Protector QS — Evolution liquid-cooled controller (about 2013–2023)",
+     "models": [
+      "Protector QS 22–60 kW gas (RG022, RG027, RG032, RG038, RG048, RG060)",
+      "Protector 1.5L/2.4L/4.5L gas",
+      "RG02224ANAX",
+      "RG04845ANAX"
+     ],
+     "codeDisplay": "LCD alarm / warning text; numeric code also shown in alarm log. All alarms shut the unit down.",
+     "codes": [
+      {
+       "code": "HIGH ENGINE TEMPERATURE",
+       "title": "High engine temperature",
+       "meaning": "Coolant temperature too high; shutdown.",
+       "causes": [
+        "Low coolant",
+        "Blocked radiator/airflow",
+        "Fan belt",
+        "Overload in heat"
+       ],
+       "checks": [
+        "Let cool; check coolant level, radiator, belt"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LOW OIL PRESSURE",
+       "title": "Low oil pressure",
+       "meaning": "Oil pressure below limit; shutdown.",
+       "causes": [
+        "Low oil",
+        "Sender/switch fault"
+       ],
+       "checks": [
+        "Check oil level; verify pressure with gauge"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LOW COOLANT LEVEL",
+       "title": "Low coolant level",
+       "meaning": "Coolant level sensor reports low; shutdown.",
+       "causes": [
+        "Leak",
+        "Low level"
+       ],
+       "checks": [
+        "Let cool fully, top up, find leak"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERCRANK",
+       "title": "Overcrank",
+       "meaning": "Engine did not start within the crank cycle.",
+       "causes": [
+        "Fuel supply",
+        "Ignition",
+        "Battery"
+       ],
+       "checks": [
+        "Confirm fuel shutoff valve is open and gas supply/LP level adequate (LP above ~30%)",
+        "Confirm controller fuel selection (NG/LP) matches the fuel and fuel-jet/orifice setting",
+        "Check air filter (dirt or ice) and that intake/exhaust are clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERSPEED",
+       "title": "Overspeed",
+       "meaning": "Engine overspeed shutdown.",
+       "causes": [
+        "Governor/throttle fault"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "RPM SENSE LOSS",
+       "title": "RPM sense loss",
+       "meaning": "Speed signal missing or lost.",
+       "causes": [
+        "Speed sensor/wiring",
+        "Battery"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "UNDERSPEED",
+       "title": "Underspeed",
+       "meaning": "Engine speed too low.",
+       "causes": [
+        "Overload",
+        "Fuel restriction"
+       ],
+       "checks": [
+        "Reduce load; check fuel pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "CONTROLLER FAULT",
+       "title": "Controller fault",
+       "meaning": "Internal controller alarm.",
+       "causes": [
+        "Controller"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "IGNITION FAULT CODE",
+       "title": "Ignition fault code",
+       "meaning": "Engine ignition system reported a fault.",
+       "causes": [
+        "Coil/ignition module or wiring"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "WIRING ERROR",
+       "title": "Wiring error",
+       "meaning": "Interconnect AC/DC wires crossed.",
+       "causes": [
+        "Miswired customer connections"
+       ],
+       "checks": [
+        "Verify interconnect wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVER VOLTAGE",
+       "title": "Overvoltage",
+       "meaning": "Output voltage too high.",
+       "causes": [
+        "Regulator"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "UNDER VOLTAGE",
+       "title": "Undervoltage",
+       "meaning": "Output voltage too low.",
+       "causes": [
+        "Excitation, overload"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVERLOAD",
+       "title": "Overload",
+       "meaning": "Load above rating.",
+       "causes": [
+        "Excess load"
+       ],
+       "checks": [
+        "Shed load and restart"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "CANBUS ERROR",
+       "title": "CANbus error",
+       "meaning": "Lost communication between controller and engine ECU.",
+       "causes": [
+        "CAN wiring/ECU"
+       ],
+       "checks": [
+        "Inspect CAN harness; contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "MISSING CAM PULSE",
+       "title": "Missing cam pulse",
+       "meaning": "Camshaft position signal missing.",
+       "causes": [
+        "Cam sensor or wiring"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "MISSING CRANK PULSE",
+       "title": "Missing crank pulse",
+       "meaning": "Crankshaft position signal missing.",
+       "causes": [
+        "Crank sensor or wiring"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LOW FUEL PRESSURE",
+       "title": "Low fuel pressure",
+       "meaning": "Fuel supply pressure too low.",
+       "causes": [
+        "Supply, valve, regulator, pipe size"
+       ],
+       "checks": [
+        "Confirm fuel shutoff valve is open and gas supply/LP level adequate (LP above ~30%)",
+        "Confirm controller fuel selection (NG/LP) matches the fuel and fuel-jet/orifice setting",
+        "Check air filter (dirt or ice) and that intake/exhaust are clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E-STOP",
+       "title": "Emergency stop / generator emergency shutdown",
+       "meaning": "Emergency stop input opened.",
+       "causes": [
+        "E-stop pressed or open"
+       ],
+       "checks": [
+        "Reset E-stop then clear alarm"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LOW BATTERY",
+       "title": "Low battery (warning)",
+       "meaning": "Battery voltage low.",
+       "causes": [
+        "Battery/charger"
+       ],
+       "checks": [
+        "Load-test the battery; voltage alone does not prove it good",
+        "Clean/tighten battery terminals and cables"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "BATTERY PROBLEM",
+       "title": "Battery problem (warning)",
+       "meaning": "Charging abnormal.",
+       "causes": [
+        "Battery/charger"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "CHARGER WARNING",
+       "title": "Charger warning",
+       "meaning": "Battery not charging properly.",
+       "causes": [
+        "Charger"
+       ],
+       "checks": [
+        "Contact IASD"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "CHARGER MISSING AC",
+       "title": "Charger missing AC",
+       "meaning": "No AC to the integrated charger.",
+       "causes": [
+        "T1 supply off"
+       ],
+       "checks": [
+        "Check T1 supply breaker"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "CHECK ENGINE",
+       "title": "Check engine (warning)",
+       "meaning": "Engine ECU reported a non-shutdown fault.",
+       "causes": [
+        "ECU-detected sensor fault"
+       ],
+       "checks": [
+        "Read engine fault with dealer tools"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "SCHEDULE A/B/C",
+       "title": "Schedule A / B / C maintenance",
+       "meaning": "Maintenance interval reached.",
+       "causes": [
+        "Interval"
+       ],
+       "checks": [
+        "Perform service and reset in MAINT menu"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Owner's manual, Protector gas spark-ignited 2.4L/1.5L (Generac)",
+       "url": "https://productmanuals.generac.com/api/manualfiles/RG02224ANAX/0K8185/0",
+       "kind": "owner"
+      },
+      {
+       "title": "Owner's manual, Protector 48/60 kW 4.5L (Generac)",
+       "url": "https://productmanuals.generac.com/api/manualfiles/RG04845ANAX/A0000253468/0",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://productmanuals.generac.com/api/manualfiles/RG02224ANAX/0K8185/0",
+      "https://productmanuals.generac.com/api/manualfiles/RG04845ANAX/A0000253468/0",
+      "https://support.generac.com/articles/Knowledge/How-Do-I-Clear-an-Error-On-My-Home-Standby-Generator"
+     ],
+     "notes": "Clear: fix the cause first, then press OFF and ENTER on the alarm screen. Newer Protector units with Power Zone 410: open the alarm screen, scroll, press STOP then ENTER."
+    }
+   ]
+  },
+  {
+   "id": "kohler",
+   "name": "Kohler",
+   "family": [
+    "Kohler Power",
+    "Rehlko"
+   ],
+   "equipment": [
+    {
+     "id": "kohler-rdc2-aircooled",
+     "type": "generator",
+     "name": "Air-cooled home standby — RDC2 / DC2 controller (RESV, RESA, RESB/C/D, RCA)",
+     "models": [
+      "8RESV",
+      "10RESV",
+      "12RESV",
+      "8RESVL",
+      "10RESVL",
+      "12RESVL",
+      "14RESA",
+      "20RESA",
+      "14RESAL",
+      "20RESAL",
+      "20RESB",
+      "20RESC",
+      "20RESCL",
+      "20RESD",
+      "14RCA",
+      "18RCA",
+      "20RCA",
+      "26RCA",
+      "14RCAL",
+      "20RCAL",
+      "26RCAL"
+     ],
+     "codeDisplay": "RDC2: 2-line LCD with fault text (and OnCue Plus app). DC2 (RESAL/RESCL before 2019): 2-line LCD, OFF LED flashes quickly on a fault shutdown.",
+     "codes": [
+      {
+       "code": "AC Sens Loss",
+       "title": "AC sensing lost",
+       "meaning": "In AUTO, generator output sensing lost: warning if no output 1 s after crank disconnect; shutdown if voltage was present then lost for 3 s.",
+       "causes": [
+        "Output sensing lead open",
+        "Alternator/excitation fault"
+       ],
+       "checks": [
+        "Check AC sensing leads/connector at controller",
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Accy PwrOver",
+       "title": "Accessory power overload",
+       "meaning": "Over-current (short) on the controller's accessory power output.",
+       "causes": [
+        "Shorted accessory wiring (PIM, load shed, OnCue modules)"
+       ],
+       "checks": [
+        "Disconnect accessories one at a time to find the short",
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Advanced Diagnostic",
+       "title": "Advanced diagnostic (exercise shutdown)",
+       "meaning": "Unit shut down during the reduced-speed part of an exercise; it restarts, runs full speed 2 min, stops and returns to AUTO. Shown in event history.",
+       "causes": [
+        "Engine stalled at low speed (fuel, choke, carburetor)"
+       ],
+       "checks": [
+        "Check event history for other faults",
+        "Check fuel pressure and engine condition"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ATS ComError",
+       "title": "ATS communication error",
+       "meaning": "Connection to the Model RXT transfer switch interface board lost.",
+       "causes": [
+        "Comm wiring between ATS interface board and generator open/miswired"
+       ],
+       "checks": [
+        "Check RXT interface board connection and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ATS PhaseRot",
+       "title": "ATS phase rotation mismatch",
+       "meaning": "Transfer switch phase rotation doesn't match; ATS will not transfer.",
+       "causes": [
+        "Phase wiring order"
+       ],
+       "checks": [
+        "Correct phase connection per ATS wiring diagram"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Aux Input",
+       "title": "Auxiliary input shutdown",
+       "meaning": "Optional customer input (via PIM) closed.",
+       "causes": [
+        "Customer-connected device"
+       ],
+       "checks": [
+        "Check customer-supplied equipment on PIM input"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Batt Chg Flt",
+       "title": "Battery charger fault (external)",
+       "meaning": "Input to PIM from an external battery charger reports a fault (not the built-in charger).",
+       "causes": [
+        "External charger fault"
+       ],
+       "checks": [
+        "Check external charger"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Battery CrLo",
+       "title": "Battery voltage critically low",
+       "meaning": "Battery below 11 V for over 10 s (not checked while cranking).",
+       "causes": [
+        "Dead/failed battery",
+        "Charger"
+       ],
+       "checks": [
+        "Check battery rating and condition; load-test",
+        "Check built-in charger operation (120 VAC supply to charger)",
+        "Charge or replace battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Battery High",
+       "title": "Battery voltage high",
+       "meaning": "Battery above 16 V for over 10 s.",
+       "causes": [
+        "Charger fault",
+        "Wrong battery"
+       ],
+       "checks": [
+        "Check battery rating and condition; load-test",
+        "Check built-in charger operation (120 VAC supply to charger)",
+        "Charge or replace battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Battery Low",
+       "title": "Battery voltage low",
+       "meaning": "Battery below 12.5 V (setting) for over 90 s with engine stopped.",
+       "causes": [
+        "Discharged battery",
+        "Charger"
+       ],
+       "checks": [
+        "Check battery rating and condition; load-test",
+        "Check built-in charger operation (120 VAC supply to charger)",
+        "Charge or replace battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Eng Speed High",
+       "title": "Engine speed high (overspeed)",
+       "meaning": "Engine above 115% of rated speed for over 0.3 s.",
+       "causes": [
+        "Governor/throttle fault"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eng Speed Low",
+       "title": "Engine speed low (underspeed)",
+       "meaning": "Engine below 85% of rated speed for over 3 s.",
+       "causes": [
+        "Overload",
+        "Fuel restriction",
+        "Enclosure thermostat tripped (cold-weather models)"
+       ],
+       "checks": [
+        "Reduce load",
+        "Check fuel pressure",
+        "Check and reset enclosure thermostat if tripped"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Exer Not Sch",
+       "title": "Exercise not scheduled",
+       "meaning": "No exercise is set on the controller.",
+       "causes": [
+        "Battery disconnected / new install"
+       ],
+       "checks": [
+        "Set the exerciser (Genset System menu > Next Exercise)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Frequency High",
+       "title": "Frequency high",
+       "meaning": "Frequency above 110% of setpoint for 10 s (active 10 s after start).",
+       "causes": [
+        "Governor fault"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Frequency Low",
+       "title": "Frequency low",
+       "meaning": "Frequency below 90% of setting for 10 s, or 1 Hz low for 60 s.",
+       "causes": [
+        "Overload",
+        "Fuel supply",
+        "Enclosure thermostat tripped"
+       ],
+       "checks": [
+        "Reduce load and restart",
+        "Check fuel pressure and enclosure thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Lo Crank Vlt",
+       "title": "Low cranking voltage",
+       "meaning": "Battery fell below 3.5 V (about 60% of system voltage on some models) during cranking.",
+       "causes": [
+        "Weak battery",
+        "Bad cables"
+       ],
+       "checks": [
+        "Check battery rating and condition; load-test",
+        "Check built-in charger operation (120 VAC supply to charger)",
+        "Charge or replace battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Locked Rotor",
+       "title": "Locked rotor",
+       "meaning": "No engine rotation sensed during cranking; shuts down after 3 s.",
+       "causes": [
+        "Seized engine/starter",
+        "Loose connections",
+        "Speed sensing"
+       ],
+       "checks": [
+        "Check battery and connections",
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "MainPwrOverL",
+       "title": "Main power overload",
+       "meaning": "Over-current (short) on the controller's main power output (wire 70).",
+       "causes": [
+        "Short on 70 circuit (fuel valve, ignition, starter relay)"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Not in Auto",
+       "title": "Not in AUTO",
+       "meaning": "Generator is not in standby; remote/ATS start commands ignored.",
+       "causes": [
+        "Left in OFF or RUN"
+       ],
+       "checks": [
+        "Press AUTO when appropriate"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Oil Press Low",
+       "title": "Low oil level / oil pressure",
+       "meaning": "Low-oil-pressure switch open over 5 s (active 30 s after start); on 26RCA the oil level switch can also stop or block starting.",
+       "causes": [
+        "Low oil level",
+        "Leak",
+        "Switch or wiring fault"
+       ],
+       "checks": [
+        "Check oil level and leaks",
+        "Check oil pressure switch and wiring",
+        "Don't run if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Over Crank",
+       "title": "Overcrank",
+       "meaning": "Three unsuccessful start attempts.",
+       "causes": [
+        "Fuel supply",
+        "Spark plug",
+        "Battery",
+        "Loose connections"
+       ],
+       "checks": [
+        "Check fuel supply/pressure, plugs, battery and connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Spd Sens Flt",
+       "title": "Speed sensor fault",
+       "meaning": "Engine speed sensor failed or engine stalled.",
+       "causes": [
+        "Speed sensor/wiring",
+        "Engine stall (fuel)"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Volts L1-L2 High",
+       "title": "Generator voltage high",
+       "meaning": "Output above 120% of nominal for over 2 s.",
+       "causes": [
+        "Excitation/regulation fault"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Volts L1-L2 Low",
+       "title": "Generator voltage low",
+       "meaning": "Output below 80% of nominal for over 10 s.",
+       "causes": [
+        "Overload",
+        "Alternator fault",
+        "Enclosure thermostat tripped"
+       ],
+       "checks": [
+        "Reduce load and restart",
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Maint Req'd",
+       "title": "Maintenance required",
+       "meaning": "Maintenance interval due.",
+       "causes": [
+        "Interval reached"
+       ],
+       "checks": [
+        "Do the scheduled maintenance, then reset the maintenance timer"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Chk DateTime",
+       "title": "Check date/time",
+       "meaning": "Date and time not set.",
+       "causes": [
+        "Battery disconnected"
+       ],
+       "checks": [
+        "Set date and time in the Date and Time menu"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Operation manual TP-7092, 14/20/26RCA(L), RDC2 (Kohler)",
+       "url": "https://resources.kohler.com/power/kohler/residential/pdf/tp7092.pdf",
+       "kind": "owner"
+      },
+      {
+       "title": "Operation manual TP-6804, 14/20RESA(L), 20RESC(L), RDC2/DC2 (Kohler)",
+       "url": "https://resources.kohler.com/power/kohler/residential/pdf/tp6804.pdf",
+       "kind": "owner"
+      },
+      {
+       "title": "Service manual TP-6805, RESA/RESB/RESC/RESD, RDC2/DC2 (Kohler)",
+       "url": "https://resources.kohler.com/power/kohler/residential/pdf/tp6805.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://resources.kohler.com/power/kohler/residential/pdf/tp7092.pdf",
+      "https://resources.kohler.com/power/kohler/residential/pdf/tp6804.pdf",
+      "https://resources.kohler.com/power/kohler/residential/pdf/tp6880.pdf",
+      "https://resources.kohler.com/power/kohler/residential/pdf/tp6805.pdf"
+     ],
+     "notes": "Reset after correcting cause: press OFF, or Select > Overview > fault > Confirm Clear Fault YES, then AUTO. DC2: press OFF to clear."
+    },
+    {
+     "id": "kohler-rdc2-liquid",
+     "type": "generator",
+     "name": "Liquid-cooled residential/light commercial — RDC2 controller (24–60RCL)",
+     "models": [
+      "24RCL",
+      "30RCL",
+      "38RCL",
+      "38RCLB",
+      "38RCLC",
+      "48RCL",
+      "48RCLA",
+      "48RCLB",
+      "48RCLC",
+      "60RCL",
+      "60RCLA",
+      "60RCLB",
+      "24RCLA",
+      "30RCLA"
+     ],
+     "codeDisplay": "RDC2 LCD fault text; same faults shown in OnCue Plus with longer names. ECM faults carry 'ECM' in the name.",
+     "codes": [
+      {
+       "code": "AC Sens Loss",
+       "title": "AC sensing lost",
+       "meaning": "In AUTO, generator output sensing lost: warning if no output 1 s after crank disconnect; shutdown if voltage was present then lost for 3 s.",
+       "causes": [
+        "Output sensing lead open",
+        "Alternator/excitation fault"
+       ],
+       "checks": [
+        "Check AC sensing leads/connector at controller",
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Accy PwrOver",
+       "title": "Accessory power overload",
+       "meaning": "Over-current (short) on the controller's accessory power output.",
+       "causes": [
+        "Shorted accessory wiring (PIM, load shed, OnCue modules)"
+       ],
+       "checks": [
+        "Disconnect accessories one at a time to find the short",
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Advanced Diagnostic",
+       "title": "Advanced diagnostic (exercise shutdown)",
+       "meaning": "Unit shut down during the reduced-speed part of an exercise; it restarts, runs full speed 2 min, stops and returns to AUTO. Shown in event history.",
+       "causes": [
+        "Engine stalled at low speed (fuel, choke, carburetor)"
+       ],
+       "checks": [
+        "Check event history for other faults",
+        "Check fuel pressure and engine condition"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ATS ComError",
+       "title": "ATS communication error",
+       "meaning": "Connection to the Model RXT transfer switch interface board lost.",
+       "causes": [
+        "Comm wiring between ATS interface board and generator open/miswired"
+       ],
+       "checks": [
+        "Check RXT interface board connection and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ATS PhaseRot",
+       "title": "ATS phase rotation mismatch",
+       "meaning": "Transfer switch phase rotation doesn't match; ATS will not transfer.",
+       "causes": [
+        "Phase wiring order"
+       ],
+       "checks": [
+        "Correct phase connection per ATS wiring diagram"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Aux Input",
+       "title": "Auxiliary input shutdown",
+       "meaning": "Optional customer input (via PIM) closed.",
+       "causes": [
+        "Customer-connected device"
+       ],
+       "checks": [
+        "Check customer-supplied equipment on PIM input"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Batt Chg Flt",
+       "title": "Battery charger fault (external)",
+       "meaning": "Input to PIM from an external battery charger reports a fault (not the built-in charger).",
+       "causes": [
+        "External charger fault"
+       ],
+       "checks": [
+        "Check external charger"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Eng Speed High",
+       "title": "Engine speed high (overspeed)",
+       "meaning": "Engine above 115% of rated speed for over 0.3 s.",
+       "causes": [
+        "Governor/throttle fault"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eng Speed Low",
+       "title": "Engine speed low (underspeed)",
+       "meaning": "Engine below 85% of rated speed for over 3 s.",
+       "causes": [
+        "Overload",
+        "Fuel restriction",
+        "Enclosure thermostat tripped (cold-weather models)"
+       ],
+       "checks": [
+        "Reduce load",
+        "Check fuel pressure",
+        "Check and reset enclosure thermostat if tripped"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Exer Not Sch",
+       "title": "Exercise not scheduled",
+       "meaning": "No exercise is set on the controller.",
+       "causes": [
+        "Battery disconnected / new install"
+       ],
+       "checks": [
+        "Set the exerciser (Genset System menu > Next Exercise)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Frequency High",
+       "title": "Frequency high",
+       "meaning": "Frequency above 110% of setpoint for 10 s (active 10 s after start).",
+       "causes": [
+        "Governor fault"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Frequency Low",
+       "title": "Frequency low",
+       "meaning": "Frequency below 90% of setting for 10 s, or 1 Hz low for 60 s.",
+       "causes": [
+        "Overload",
+        "Fuel supply",
+        "Enclosure thermostat tripped"
+       ],
+       "checks": [
+        "Reduce load and restart",
+        "Check fuel pressure and enclosure thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Locked Rotor",
+       "title": "Locked rotor",
+       "meaning": "No engine rotation sensed during cranking; shuts down after 3 s.",
+       "causes": [
+        "Seized engine/starter",
+        "Loose connections",
+        "Speed sensing"
+       ],
+       "checks": [
+        "Check battery and connections",
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "MainPwrOverL",
+       "title": "Main power overload",
+       "meaning": "Over-current (short) on the controller's main power output (wire 70).",
+       "causes": [
+        "Short on 70 circuit (fuel valve, ignition, starter relay)"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Not in Auto",
+       "title": "Not in AUTO",
+       "meaning": "Generator is not in standby; remote/ATS start commands ignored.",
+       "causes": [
+        "Left in OFF or RUN"
+       ],
+       "checks": [
+        "Press AUTO when appropriate"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Over Crank",
+       "title": "Overcrank",
+       "meaning": "Three unsuccessful start attempts.",
+       "causes": [
+        "Fuel supply",
+        "Spark plug",
+        "Battery",
+        "Loose connections"
+       ],
+       "checks": [
+        "Check fuel supply/pressure, plugs, battery and connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Spd Sens Flt",
+       "title": "Speed sensor fault",
+       "meaning": "Engine speed sensor failed or engine stalled.",
+       "causes": [
+        "Speed sensor/wiring",
+        "Engine stall (fuel)"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Volts L1-L2 High",
+       "title": "Generator voltage high",
+       "meaning": "Output above 120% of nominal for over 2 s.",
+       "causes": [
+        "Excitation/regulation fault"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Volts L1-L2 Low",
+       "title": "Generator voltage low",
+       "meaning": "Output below 80% of nominal for over 10 s.",
+       "causes": [
+        "Overload",
+        "Alternator fault",
+        "Enclosure thermostat tripped"
+       ],
+       "checks": [
+        "Reduce load and restart",
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Maint Req'd",
+       "title": "Maintenance required",
+       "meaning": "Maintenance interval due.",
+       "causes": [
+        "Interval reached"
+       ],
+       "checks": [
+        "Do the scheduled maintenance, then reset the maintenance timer"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Chk DateTime",
+       "title": "Check date/time",
+       "meaning": "Date and time not set.",
+       "causes": [
+        "Battery disconnected"
+       ],
+       "checks": [
+        "Set date and time in the Date and Time menu"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Oil Pressure Low",
+       "title": "Low oil pressure (ECM)",
+       "meaning": "Engine ECM reports low oil pressure (warning or shutdown).",
+       "causes": [
+        "Low oil",
+        "Leak",
+        "Sensor"
+       ],
+       "checks": [
+        "Check oil level and leaks",
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Lo Crank Vlt",
+       "title": "Low cranking voltage",
+       "meaning": "Battery below 60% of system voltage for over 6 s while cranking.",
+       "causes": [
+        "Weak battery"
+       ],
+       "checks": [
+        "Check battery rating and condition; load-test",
+        "Check built-in charger operation (120 VAC supply to charger)",
+        "Charge or replace battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Battery CrLo",
+       "title": "Battery voltage critically low",
+       "meaning": "Below 11 V for over 10 s.",
+       "causes": [
+        "Battery/charger"
+       ],
+       "checks": [
+        "Check battery rating and condition; load-test",
+        "Check built-in charger operation (120 VAC supply to charger)",
+        "Charge or replace battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Battery High",
+       "title": "Battery voltage high",
+       "meaning": "Above 133% (16 V) of battery setting for over 10 s.",
+       "causes": [
+        "Charger"
+       ],
+       "checks": [
+        "Check battery rating and condition; load-test",
+        "Check built-in charger operation (120 VAC supply to charger)",
+        "Charge or replace battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Battery Low",
+       "title": "Battery voltage low",
+       "meaning": "Below the battery setting (typically 12.5 V) for 90 s, engine stopped.",
+       "causes": [
+        "Battery/charger"
+       ],
+       "checks": [
+        "Check battery rating and condition; load-test",
+        "Check built-in charger operation (120 VAC supply to charger)",
+        "Charge or replace battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Coolant Level Low",
+       "title": "Low coolant level",
+       "meaning": "Coolant level switch input activated; shutdown.",
+       "causes": [
+        "Low coolant",
+        "Hose leak"
+       ],
+       "checks": [
+        "Let cool; check level and hoses"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Coolant Temp High",
+       "title": "Coolant temperature high",
+       "meaning": "Coolant temperature too high.",
+       "causes": [
+        "Low coolant",
+        "Blocked enclosure vents/radiator"
+       ],
+       "checks": [
+        "Check coolant level and vents",
+        "Provide the fault code to dealer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Crank Lost",
+       "title": "Crank sensor signal lost",
+       "meaning": "Crankshaft position sensor timeout.",
+       "causes": [
+        "CPS or wiring"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ECM",
+       "title": "ECM warnings (any fault with 'ECM' in the name)",
+       "meaning": "Faults reported by the engine ECM.",
+       "causes": [
+        "Engine sensor/actuator"
+       ],
+       "checks": [
+        "Provide the fault code to the dealer; read ECM codes with service tool"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Emerg Stop",
+       "title": "Emergency stop",
+       "meaning": "E-stop activated or its circuit is open.",
+       "causes": [
+        "E-stop pressed",
+        "Open wiring"
+       ],
+       "checks": [
+        "Find cause, make safe, reset E-stop then clear fault"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Ground Fault",
+       "title": "Ground fault warning",
+       "meaning": "PIM ground-fault input active.",
+       "causes": [
+        "Customer equipment"
+       ],
+       "checks": [
+        "Check equipment connected to PIM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Oil Temperature High",
+       "title": "Oil temperature high",
+       "meaning": "High oil temperature detected.",
+       "causes": [
+        "Cooling/oil issue"
+       ],
+       "checks": [
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Volts L2-L3/L3-L1",
+       "title": "Phase voltage high/low (3-phase)",
+       "meaning": "Phase-to-phase output above 120% for 2 s or below 80% for 10 s.",
+       "causes": [
+        "Excitation, load imbalance"
+       ],
+       "checks": [
+        "Reduce/balance load",
+        "Contact an authorized Kohler dealer if it repeats"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Operation manual TP-7102, 48RCLB/C, 60RCLA/B, RDC2 (Kohler)",
+       "url": "https://resources.kohler.com/power/kohler/residential/pdf/tp7102.pdf",
+       "kind": "owner"
+      },
+      {
+       "title": "Operation manual TP-6905, 24/30RCL, 38RCLB/C (Kohler)",
+       "url": "https://resources.kohler.com/power/kohler/residential/pdf/tp6905.pdf",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://resources.kohler.com/power/kohler/residential/pdf/tp7102.pdf",
+      "https://resources.kohler.com/power/kohler/residential/pdf/tp6905.pdf",
+      "https://resources.kohler.com/power/kohler/residential/pdf/tp6810.pdf"
+     ]
+    },
+    {
+     "id": "kohler-adc-res",
+     "type": "generator",
+     "name": "Residential — ADC-RES / ADC 2100 / DC-RET (older 8.5–30 kW)",
+     "models": [
+      "8.5RES",
+      "12RES",
+      "17RES",
+      "18RES",
+      "12TRES",
+      "18TRES",
+      "12RESL",
+      "17RESL",
+      "18RESL",
+      "12RESNT",
+      "17RESNT",
+      "18RESNT",
+      "12RESM1",
+      "12RESHD",
+      "18RESHD",
+      "15RESA",
+      "30RESA",
+      "15REYG",
+      "30REYG"
+     ],
+     "codeDisplay": "LED digit display flashes a 2- or 3-letter fault code.",
+     "codes": [
+      {
+       "code": "AF",
+       "title": "Auxiliary fault shutdown",
+       "meaning": "Customer/emergency-stop input active (TRES E-stop; ADC 2100 customer switch).",
+       "causes": [
+        "E-stop pressed",
+        "Customer switch closed"
+       ],
+       "checks": [
+        "Check E-stop/customer input"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "HE",
+       "title": "High engine temperature",
+       "meaning": "Engine (coolant/cylinder) temperature over limit for 5 s after crank disconnect.",
+       "causes": [
+        "Blocked air inlets/outlets"
+       ],
+       "checks": [
+        "Clear air inlets and exhaust outlets"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LOP",
+       "title": "Low oil pressure",
+       "meaning": "Low oil pressure for 5 s (active 30 s after start). DC-RET shows 'LO P'.",
+       "causes": [
+        "Low oil",
+        "Leak"
+       ],
+       "checks": [
+        "Check oil level and leaks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OC",
+       "title": "Overcrank / locked rotor",
+       "meaning": "3 failed start attempts (15 s crank / 15 s rest), or no rotation sensed while cranking.",
+       "causes": [
+        "Fuel supply",
+        "Spark plug",
+        "Battery",
+        "Loose connections"
+       ],
+       "checks": [
+        "Check fuel, plugs, battery, connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OF",
+       "title": "Overfrequency",
+       "meaning": "Frequency above 110% of setpoint for 5 s.",
+       "causes": [
+        "Governor fault"
+       ],
+       "checks": [
+        "Contact dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OS",
+       "title": "Overspeed",
+       "meaning": "Engine above 110% (ADC 2100: 115%) of rated speed for 0.3 s.",
+       "causes": [
+        "Governor fault"
+       ],
+       "checks": [
+        "Contact dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OU",
+       "title": "Overvoltage",
+       "meaning": "Output above 120% of nominal for 2 s.",
+       "causes": [
+        "Regulation fault"
+       ],
+       "checks": [
+        "Contact dealer if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "UF",
+       "title": "Underfrequency",
+       "meaning": "Frequency below 54 Hz for 5 s or below 56.5 Hz for 60 s (ADC 2100: 90% for 5 s or 59 Hz for 60 s).",
+       "causes": [
+        "Overload",
+        "Fuel supply"
+       ],
+       "checks": [
+        "Reduce load and restart"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "UU",
+       "title": "Undervoltage",
+       "meaning": "Output below 80% of nominal for 10 s.",
+       "causes": [
+        "Overload",
+        "Alternator fault"
+       ],
+       "checks": [
+        "Reduce load and restart"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "HB",
+       "title": "High battery voltage (warning)",
+       "meaning": "Battery above 16 V for 30 s (ADC 2100: 10 s, engine stopped).",
+       "causes": [
+        "Charger"
+       ],
+       "checks": [
+        "Check battery rating and condition; load-test",
+        "Check built-in charger operation (120 VAC supply to charger)",
+        "Charge or replace battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LB",
+       "title": "Low battery voltage (warning)",
+       "meaning": "Battery below 11 V for 30 s with engine stopped (ADC 2100: 9.5 V for 10 s).",
+       "causes": [
+        "Battery/charger"
+       ],
+       "checks": [
+        "Check battery rating and condition; load-test",
+        "Check built-in charger operation (120 VAC supply to charger)",
+        "Charge or replace battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "SCF0",
+       "title": "Software communication fault",
+       "meaning": "Software or communication problem in the ADC 2100.",
+       "causes": [
+        "Controller fault"
+       ],
+       "checks": [
+        "Replace controller (dealer)"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Operation manual TP-6515, 12RES ADC-RES (Kohler)",
+       "url": "https://resources.kohler.com/power/kohler/residential/pdf/tp6515.pdf",
+       "kind": "owner"
+      },
+      {
+       "title": "Operation manual TP-6517, RESL/RESNT DC-RET (Kohler)",
+       "url": "https://resources.kohler.com/power/kohler/residential/pdf/tp6517.pdf",
+       "kind": "owner"
+      },
+      {
+       "title": "Operation manual TP-6726, 15/30RESA ADC 2100 (Kohler)",
+       "url": "https://resources.kohler.com/power/kohler/residential/pdf/tp6726.pdf",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://resources.kohler.com/power/kohler/residential/pdf/tp6515.pdf",
+      "https://resources.kohler.com/power/kohler/residential/pdf/tp6517.pdf",
+      "https://resources.kohler.com/power/kohler/residential/pdf/tp6726.pdf"
+     ],
+     "notes": "Reset: correct the cause, move master switch to OFF/RESET, then back to AUTO. 14/20RES with RDC/DC controllers (TP-6735) use text messages and are not covered here."
+    },
+    {
+     "id": "kohler-ats-rdt",
+     "type": "generator",
+     "name": "Kohler Model RDT automatic transfer switch (100–400 A) controller LEDs",
+     "models": [
+      "RDT",
+      "RDTCC",
+      "RDTFC",
+      "RDTCF"
+     ],
+     "codeDisplay": "Four LEDs (Utility Available/Position green; GEN Available/Position red) flash patterns; Test and Exercise pushbuttons.",
+     "codes": [
+      {
+       "code": "GEN AVAIL 2/S",
+       "title": "Failure to acquire standby source",
+       "meaning": "GEN Available LED flashes 2 times/second: no generator voltage sensed within 78 s of the start signal.",
+       "causes": [
+        "Generator didn't start",
+        "Generator-to-ATS connections"
+       ],
+       "checks": [
+        "Check generator operation and ATS emergency-source wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "POSITION 2/S",
+       "title": "Failure to transfer",
+       "meaning": "GEN or Utility Position LED flashes 2 times/second: transfer was signaled but position contacts never confirmed (3 attempts).",
+       "causes": [
+        "Contactor/operator fault",
+        "Aux position switch"
+       ],
+       "checks": [
+        "Check contactor operation; reset (hold Exercise + Test ~3 s)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POSITIONS ALT 2/S",
+       "title": "Auxiliary switch fault",
+       "meaning": "GEN and Utility Position LEDs flash alternately 2 times/second: position changed with no transfer called, or both aux switches read the same.",
+       "causes": [
+        "Position-indicating aux switch fault"
+       ],
+       "checks": [
+        "Check aux contacts; reset controller"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "GEN 1S/1S",
+       "title": "Test running (unloaded / loaded)",
+       "meaning": "GEN Available flashing 1 s on/1 s off = unloaded test; GEN Available and GEN Position both = loaded test.",
+       "causes": [],
+       "checks": [
+        "Hold Test 2 s to end test"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "GEN 0.5S/2S",
+       "title": "Exercise running",
+       "meaning": "GEN Available flashing 0.5 s on/2 s off = unloaded exercise; with GEN Position also = loaded exercise.",
+       "causes": [],
+       "checks": [
+        "Hold Exercise 2 s to end early"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Model RDT ATS operation and installation TP-7192 (Kohler)",
+       "url": "https://resources.kohler.com/power/kohler/residential/pdf/tp7192.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://resources.kohler.com/power/kohler/residential/pdf/tp7192.pdf"
+     ],
+     "notes": "Fault reset: hold Exercise and Test about 3 s. Holding both 6 s resets the controller and clears the exerciser setting."
+    }
+   ]
+  },
+  {
+   "id": "briggs-stratton",
+   "name": "Briggs & Stratton",
+   "family": [
+    "Briggs & Stratton Energy",
+    "GE home standby (Briggs-built)",
+    "Rheem/Ruud (Briggs-built)",
+    "Milbank (Briggs-built)"
+   ],
+   "equipment": [
+    {
+     "id": "briggs-hsb-gc1030",
+     "type": "generator",
+     "name": "PowerProtect / Fortress II home standby — GC-1030 series controller (GC-1031/1032/1032R/1033)",
+     "models": [
+      "PowerProtect 13–26 kW",
+      "PowerProtect+",
+      "Fortress II 12/17/20 kW",
+      "040740",
+      "040746",
+      "040756",
+      "040780",
+      "040786",
+      "040800",
+      "040806"
+     ],
+     "codeDisplay": "Controller LCD shows the alarm text; status LED flashes while an alarm is active.",
+     "codes": [
+      {
+       "code": "Alternator Input Lost",
+       "title": "Alternator input lost",
+       "meaning": "No generator output voltage, or the controller isn't reading it.",
+       "causes": [
+        "Alternator/AVR fault",
+        "Sensing wiring"
+       ],
+       "checks": [
+        "Check generator output voltage (repair manual Section 3)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Amb Temp (Pin 24) Ckt Open",
+       "title": "Ambient temp circuit open",
+       "meaning": "Wire 57 (ambient temp input) not connected at controller or relay board.",
+       "causes": [
+        "Loose/missing wire 57"
+       ],
+       "checks": [
+        "Reconnect wire 57 at controller/relay board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Auto Exercise Skipped",
+       "title": "Auto exercise skipped",
+       "meaning": "Exercise skipped because ambient temperature is below 40 °F.",
+       "causes": [
+        "Cold weather (normal)"
+       ],
+       "checks": [
+        "No action needed"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "AVR-Blocked Start",
+       "title": "AVR blocked start",
+       "meaning": "AVR in an unknown state during cranking.",
+       "causes": [
+        "AVR/CAN problem"
+       ],
+       "checks": [
+        "Do preliminary checks; verify AVR firmware/compatibility"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "AVR Communication Fault",
+       "title": "AVR communication fault",
+       "meaning": "CAN bus lost between AVR and controller at start-up.",
+       "causes": [
+        "CAN wiring/connectors"
+       ],
+       "checks": [
+        "Check AVR–controller CAN wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "AVR Fault",
+       "title": "AVR fault",
+       "meaning": "Controller doesn't recognize the AVR on CAN, or the AVR is failing.",
+       "causes": [
+        "AVR failure",
+        "CAN fault"
+       ],
+       "checks": [
+        "Check generator output voltage section; verify AVR"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Battery Over Voltage",
+       "title": "Battery over voltage (shutdown)",
+       "meaning": "More than 15 VDC at controller terminals 1 and 2.",
+       "causes": [
+        "Charger fault",
+        "Wrong battery"
+       ],
+       "checks": [
+        "Check battery/charger (Engine Does Not Crank section)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Battery Under Voltage",
+       "title": "Battery under voltage (warning)",
+       "meaning": "Less than 10 VDC at controller terminals 1 and 2.",
+       "causes": [
+        "Weak/discharged battery",
+        "Charger"
+       ],
+       "checks": [
+        "Test and charge/replace battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Emergency Stop",
+       "title": "Emergency stop",
+       "meaning": "E-stop circuit open: jumper on terminals 11–12 removed, or wires 100A/100B/100C open.",
+       "causes": [
+        "E-stop pressed/open",
+        "Jumper or wire missing"
+       ],
+       "checks": [
+        "Restore E-stop circuit (wiring differs GC-1033 vs GC-1031/1032)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Extended Over Load Trip",
+       "title": "Extended overload trip",
+       "meaning": "Load too high for the generator for too long.",
+       "causes": [
+        "Too many loads"
+       ],
+       "checks": [
+        "Reduce load; review added loads with owner"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Fail to Start",
+       "title": "Fail to start",
+       "meaning": "Engine didn't start after the crank attempts.",
+       "causes": [
+        "Fuel",
+        "Battery",
+        "Ignition"
+       ],
+       "checks": [
+        "Follow Engine Does Not Crank / Start diagnostics"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Fail to Stop",
+       "title": "Fail to stop",
+       "meaning": "Engine kept running after a stop command.",
+       "causes": [
+        "Fuel solenoid/ignition stop circuit"
+       ],
+       "checks": [
+        "Engine troubleshooting section"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Gross Over Speed",
+       "title": "Gross over speed",
+       "meaning": "Engine above 125% of rated speed.",
+       "causes": [
+        "Governor/stepper fault"
+       ],
+       "checks": [
+        "Check frequency/governor; sweep test stepper"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "High Engine Temperature Switch",
+       "title": "High engine temperature switch",
+       "meaning": "Block near 300 °F, airflow seals eroded/blocked, switch failing, or wire 95 grounded.",
+       "causes": [
+        "Blocked airflow",
+        "Bad switch",
+        "Wire 95 shorted"
+       ],
+       "checks": [
+        "Check airflow seals and switch (Section 5)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "High Oil Pressure Detected Switch",
+       "title": "High oil pressure detected (switch)",
+       "meaning": "Oil pressure switch stuck open, or wire E-85 disconnected.",
+       "causes": [
+        "Switch fault",
+        "Open wire"
+       ],
+       "checks": [
+        "Check switch and wire E-85"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "High Voltage Failure",
+       "title": "High voltage failure",
+       "meaning": "Output voltage too high during auto exercise.",
+       "causes": [
+        "AVR"
+       ],
+       "checks": [
+        "Recreate exercise and monitor voltage at the generator breaker"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Low Oil Pressure Switch",
+       "title": "Low oil pressure switch",
+       "meaning": "Low oil/no pressure, clogged filter, bad switch, or wire 85 grounded.",
+       "causes": [
+        "Low oil",
+        "Bad switch"
+       ],
+       "checks": [
+        "Check oil level and switch (Section 5)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Low Voltage Failure",
+       "title": "Low voltage failure",
+       "meaning": "Output voltage too low during auto exercise.",
+       "causes": [
+        "AVR/alternator"
+       ],
+       "checks": [
+        "Recreate exercise and monitor voltage at breaker"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Low Voltage Warning",
+       "title": "Low voltage warning",
+       "meaning": "Output voltage low during auto exercise.",
+       "causes": [
+        "AVR/alternator"
+       ],
+       "checks": [
+        "Monitor voltage during exercise"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Maintenance Due",
+       "title": "Maintenance due",
+       "meaning": "Run-hour or due-date maintenance setpoint reached.",
+       "causes": [
+        "Interval reached"
+       ],
+       "checks": [
+        "Do maintenance; reset in configuration"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Min. Alternator Voltage Not Reached",
+       "title": "Minimum alternator voltage not reached",
+       "meaning": "Output below 60 VAC, GENSET input disconnected, or sensing wires faulty.",
+       "causes": [
+        "Excitation/sensing fault"
+       ],
+       "checks": [
+        "Check output and sensing wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Over Current",
+       "title": "Over current",
+       "meaning": "Load too high.",
+       "causes": [
+        "Overload"
+       ],
+       "checks": [
+        "Reduce load"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Over Frequency",
+       "title": "Over frequency",
+       "meaning": "Frequency above 60 Hz at breaker line side/controller.",
+       "causes": [
+        "Governor"
+       ],
+       "checks": [
+        "Check frequency (Section 4)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Over Load",
+       "title": "Over load",
+       "meaning": "Load too high.",
+       "causes": [
+        "Overload"
+       ],
+       "checks": [
+        "Reduce load"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Over Speed",
+       "title": "Over speed",
+       "meaning": "Engine above 4,200 rpm.",
+       "causes": [
+        "Governor/stepper"
+       ],
+       "checks": [
+        "Check frequency (Section 4)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Power Reset Alarm",
+       "title": "Power reset",
+       "meaning": "Controller lost power: weak battery during cranking, fuse removed, battery disconnected, or ATM fuse removed (PowerProtect+).",
+       "causes": [
+        "Battery or fuse"
+       ],
+       "checks": [
+        "Check battery and fuses"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "R/L1 Phase Over Voltage",
+       "title": "L1 over voltage",
+       "meaning": "Above 240 VAC between terminal 30 and L1 breaker contact, or wrong AVR firmware.",
+       "causes": [
+        "AVR/firmware"
+       ],
+       "checks": [
+        "Check output; verify AVR firmware"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "R/L1 Phase Under Voltage",
+       "title": "L1 under voltage",
+       "meaning": "Below 240 VAC between terminal 30 and L1 breaker contact.",
+       "causes": [
+        "AVR/alternator"
+       ],
+       "checks": [
+        "Check output voltage"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Speed Sensor I/P Lost",
+       "title": "Speed sensor input lost",
+       "meaning": "No speed signal: firmware update needed, sensor wiring grounded, or loss of fuel.",
+       "causes": [
+        "Speed sensor/wiring",
+        "Fuel loss",
+        "Firmware"
+       ],
+       "checks": [
+        "Check service bulletins/firmware, sensor wiring and fuel"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Unbalanced Load",
+       "title": "Unbalanced load",
+       "meaning": "Phase imbalance beyond the rated 50%.",
+       "causes": [
+        "Loads unevenly split"
+       ],
+       "checks": [
+        "Measure with ammeter; move breaker loads"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Under Frequency",
+       "title": "Under frequency",
+       "meaning": "Frequency below 60 Hz at breaker/controller.",
+       "causes": [
+        "Overload",
+        "Fuel"
+       ],
+       "checks": [
+        "Check frequency (Section 4)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Under Speed",
+       "title": "Under speed",
+       "meaning": "Engine below 3,400 rpm.",
+       "causes": [
+        "Overload",
+        "Fuel restriction"
+       ],
+       "checks": [
+        "Check frequency and fuel"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Y/L2 Phase Over Voltage",
+       "title": "L2 over voltage",
+       "meaning": "Above 240 VAC between terminal 29 and L2 breaker contact, or wrong AVR firmware.",
+       "causes": [
+        "AVR/firmware"
+       ],
+       "checks": [
+        "Check output; verify AVR firmware"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Y/L2 Phase Under Voltage",
+       "title": "L2 under voltage",
+       "meaning": "Below 240 VAC between terminal 29 and L2 breaker contact.",
+       "causes": [
+        "AVR/alternator"
+       ],
+       "checks": [
+        "Check output voltage"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Electrical troubleshooting & repair manual 80138689, GC-1030 series (Briggs & Stratton)",
+       "url": "https://briggs.widen.net/s/xsnrghhwkj/80138689_a_lo",
+       "kind": "service"
+      },
+      {
+       "title": "Electrical troubleshooting & repair manual 80143528, GC-1033 / SmartAVR2 (Briggs & Stratton)",
+       "url": "https://briggs.widen.net/s/w2snwwxcqz/80143528_a_lo",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://briggs.widen.net/s/xsnrghhwkj/80138689_a_lo",
+      "https://energy.briggsandstratton.com/en-us/support/esqr/service-troubleshooting-technician-support"
+     ],
+     "notes": "Clear an alarm: press the up and down arrows together. Check firmware (down arrow twice) before chasing intermittent alarms."
+    }
+   ]
+  },
+  {
+   "id": "champion",
+   "name": "Champion Power Equipment",
+   "family": [
+    "Champion"
+   ],
+   "equipment": [
+    {
+     "id": "champion-hsb-axis-flex",
+     "type": "generator",
+     "name": "Home standby — aXis Controller (14 and 22 kW) and fleX Controller (10–26 kW)",
+     "models": [
+      "100515",
+      "100304",
+      "201391",
+      "201249",
+      "201202",
+      "201244"
+     ],
+     "codeDisplay": "Fault icons on the controller touch pad / screen; red exterior warning LED on the back of the enclosure. Low Battery and Maintenance are the only icons that don't shut down.",
+     "codes": [
+      {
+       "code": "LOW OIL PRESSURE",
+       "title": "Low oil pressure shutdown (red icon)",
+       "meaning": "Oil pressure dropped below a safe level; unit shut down and restart is blocked. Controller icon and exterior LED lit.",
+       "causes": [
+        "Low oil",
+        "Oil leak",
+        "Switch fault"
+       ],
+       "checks": [
+        "Check oil to FULL mark (don't overfill)",
+        "Inspect for leaks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "HIGH ENGINE TEMP",
+       "title": "High engine temperature (red icon)",
+       "meaning": "Engine temperature exceeded the factory limit; shutdown and restart blocked.",
+       "causes": [
+        "Excess load",
+        "High ambient",
+        "Debris/leaves blocking airflow",
+        "Low oil"
+       ],
+       "checks": [
+        "Open enclosure doors to cool, check oil, clear debris; wait ~30 min then reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OVER CRANK",
+       "title": "Over crank (icon flashes)",
+       "meaning": "Engine didn't start in the crank cycles (AUTO 5 x 9 s on/10 s off; MANUAL 2 x 10/10; PLC exercise 3 x 8/30; 2-wire 5 x 9/10), followed by a 120 s starter-cool lockout.",
+       "causes": [
+        "Fuel shutoff valves closed",
+        "Low fuel pressure",
+        "Weak batteries"
+       ],
+       "checks": [
+        "Open in-line fuel valves",
+        "Have a manometer fuel-pressure check done",
+        "Check charger icon (NO CHARGE) and each battery voltage"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "HZ OVER/UNDER SPEED",
+       "title": "Hz over speed / under speed",
+       "meaning": "Engine ran above or below the preset speed/frequency limits; shutdown.",
+       "causes": [
+        "Governor/fuel problem",
+        "Overload"
+       ],
+       "checks": [
+        "Contact Champion or a dealer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LINE OVER VOLTAGE",
+       "title": "Line over voltage",
+       "meaning": "Output above the limit (aXis 257 VAC; fleX 258–290 V for 0.5 s or >290 V for 0.03 s).",
+       "causes": [
+        "AVR setting/fault"
+       ],
+       "checks": [
+        "Check and adjust AVR to 240 VAC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LINE UNDER VOLTAGE",
+       "title": "Line under voltage",
+       "meaning": "Output below preset limit (fleX: below 216 VAC for 0.5 s after 10 s running).",
+       "causes": [
+        "AVR setting/fault",
+        "Overload"
+       ],
+       "checks": [
+        "Check and adjust AVR to 240 VAC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LOW BATTERY",
+       "title": "Low battery (red icon, no shutdown)",
+       "meaning": "aXis 24 V system: battery below 21.0 V for 5 s while running; clears above 22 V. Not monitored during cranking.",
+       "causes": [
+        "Charger not charging",
+        "Failing batteries"
+       ],
+       "checks": [
+        "Check charger and each battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "MAINTENANCE",
+       "title": "Requires maintenance (no shutdown)",
+       "meaning": "Maintenance hour meter counted down from 100 h to 0.",
+       "causes": [
+        "Service interval reached"
+       ],
+       "checks": [
+        "Perform maintenance, then reset the maintenance hour meter"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Home standby installation manual, aXis Controller models (Champion)",
+       "url": "https://www.championpowerequipment.com/wp-content/uploads/2021/01/HSB-aXis-combined-IM-english.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "aXis automatic transfer switch installation manual (Champion)",
+       "url": "https://www.championpowerequipment.com/wp-content/uploads/2021/08/aXis-ATS-im-english.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.championpowerequipment.com/wp-content/uploads/2021/01/HSB-aXis-combined-IM-english.pdf",
+      "Champion fleX Controller home standby installation manual (models 201391, 201249, 201202, 201244), Controls and Features / Fault Icons"
+     ],
+     "notes": "Reset: correct the cause, press OFF (aXis: leave in OFF ~10 s), then AUTO. After overcrank, wait for the 120 s lockout to count down."
+    }
+   ]
+  },
+  {
+   "id": "cummins",
+   "name": "Cummins",
+   "family": [
+    "Cummins Onan",
+    "QuietConnect"
+   ],
+   "equipment": [
+    {
+     "id": "cummins-quietconnect-c-n6h",
+     "type": "generator",
+     "name": "QuietConnect home standby C13N6H / C17N6H / C20N6H (Connect Cloud display)",
+     "models": [
+      "C13N6H",
+      "C17N6H",
+      "C20N6H",
+      "C20N6HC"
+     ],
+     "codeDisplay": "Display shows fault description with a numeric fault code; Fault Log keeps code, engine hours and date/time.",
+     "codes": [],
+     "manuals": [
+      {
+       "title": "Installation manual A053X172, C13–C20N6H (Cummins)",
+       "url": "https://channelone.cummins.com/sites/default/files/2018-03/C13-C20N6H%20Connect%20Cloud%20Installation%20manual.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://channelone.cummins.com/sites/default/files/2018-03/C13-C20N6H%20Connect%20Cloud%20Installation%20manual.pdf"
+     ],
+     "notes": "Fault code list not found in public Cummins literature — use the Fault Log screen for the code and description."
+    }
+   ]
+  }
+ ]
+}

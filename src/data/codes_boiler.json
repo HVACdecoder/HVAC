@@ -4520,6 +4520,798 @@
      ]
     }
    ]
+  },
+  {
+   "id": "laars",
+   "name": "Laars",
+   "equipment": [
+    {
+     "id": "laars-mascot-lx",
+     "type": "boiler",
+     "name": "Mascot LX wall-mount modulating boiler (MLXH)",
+     "models": [
+      "MLXH 50",
+      "MLXH 75",
+      "MLXH 100",
+      "MLXH 125",
+      "MLXH 150",
+      "MLXH 175",
+      "Mascot LX 175C (combi)",
+      "Mascot LX"
+     ],
+     "codeDisplay": "Display shows E### lockout codes, n## notification codes and b## blocking codes",
+     "codes": [
+      {
+       "code": "E001",
+       "title": "Memory error lockout",
+       "meaning": "Control memory error.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Reset; replace control if it returns"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E002",
+       "title": "Fan speed error",
+       "meaning": "Fan not at commanded speed.",
+       "causes": [
+        "Fan or harness",
+        "Vent restriction"
+       ],
+       "checks": [
+        "Check fan harness and power",
+        "Check vent/intake"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E003",
+       "title": "Flame present when not in run",
+       "meaning": "Flame sensed when the burner should be off.",
+       "causes": [
+        "Gas valve leak-through",
+        "Sensor short"
+       ],
+       "checks": [
+        "Check gas valve and flame sensor circuit"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E004",
+       "title": "Outlet auto-reset high limit",
+       "meaning": "Outlet temperature reached the auto-reset high limit.",
+       "causes": [
+        "Low flow",
+        "Pump",
+        "Air"
+       ],
+       "checks": [
+        "Check pump and flow; purge air"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E005",
+       "title": "Water pressure switch error",
+       "meaning": "Water pressure switch open.",
+       "causes": [
+        "Low system pressure",
+        "Switch fault"
+       ],
+       "checks": [
+        "Check system pressure and switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E007",
+       "title": "Optional low-water cutoff error",
+       "meaning": "Optional LWCO open.",
+       "causes": [
+        "Low water",
+        "LWCO wiring"
+       ],
+       "checks": [
+        "Check water level and LWCO"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E008",
+       "title": "Field interlock error",
+       "meaning": "Field interlock open.",
+       "causes": [
+        "External interlock open",
+        "Missing jumper"
+       ],
+       "checks": [
+        "Check interlock device and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E009",
+       "title": "Blocked vent switch",
+       "meaning": "Blocked vent switch open (175C, 175H).",
+       "causes": [
+        "Vent/intake blockage"
+       ],
+       "checks": [
+        "Inspect vent and intake"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E010",
+       "title": "Blocked vent / fan proving switch",
+       "meaning": "Blocked vent or fan proving switch error.",
+       "causes": [
+        "Vent blockage",
+        "Switch/hose"
+       ],
+       "checks": [
+        "Inspect vent, switch and hose"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E011",
+       "title": "3 flame losses",
+       "meaning": "Lockout after 3 consecutive flame losses during run.",
+       "causes": [
+        "Gas pressure",
+        "Recirculation",
+        "Flame sensor"
+       ],
+       "checks": [
+        "Check gas pressure under fire, vent and flame sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E012",
+       "title": "3 failed ignitions",
+       "meaning": "Lockout after 3 consecutive failed ignitions.",
+       "causes": [
+        "Gas supply",
+        "Igniter",
+        "Condensate"
+       ],
+       "checks": [
+        "Check gas, igniter and condensate drain"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E013",
+       "title": "Flue high temperature",
+       "meaning": "Flue temperature too high.",
+       "causes": [
+        "Dirty heat exchanger",
+        "Over-firing"
+       ],
+       "checks": [
+        "Check combustion and heat exchanger"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E014",
+       "title": "Outlet high temperature (manual reset)",
+       "meaning": "Manual reset high limit reached.",
+       "causes": [
+        "No/low flow",
+        "Pump failure"
+       ],
+       "checks": [
+        "Check flow and pump; reset"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E015",
+       "title": "Flue sensor drift",
+       "meaning": "Flue sensor drift too high.",
+       "causes": [
+        "Sensor fault"
+       ],
+       "checks": [
+        "Check flue sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E016",
+       "title": "Outlet sensor drift",
+       "meaning": "Outlet sensor drift too high.",
+       "causes": [
+        "Sensor fault"
+       ],
+       "checks": [
+        "Check outlet sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E017",
+       "title": "Flue sensor error",
+       "meaning": "Flue sensor error.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check flue sensor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E018",
+       "title": "Outlet sensor error",
+       "meaning": "Outlet sensor error.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check outlet sensor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E019",
+       "title": "Inlet sensor error",
+       "meaning": "Inlet sensor error.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check inlet sensor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "n01",
+       "title": "Fan limited: no flue gradient",
+       "meaning": "Fan speed limited because flue gradient not detected.",
+       "causes": [
+        "Sensor/combustion"
+       ],
+       "checks": [
+        "Check flue sensor"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "n02",
+       "title": "Fan limited: outlet temperature",
+       "meaning": "Fan speed limited due to outlet temperature.",
+       "causes": [
+        "Low load/flow"
+       ],
+       "checks": [
+        "Check flow"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "n03",
+       "title": "Fan limited: delta T",
+       "meaning": "Fan speed limited due to outlet-inlet delta T.",
+       "causes": [
+        "Low flow"
+       ],
+       "checks": [
+        "Check pump and flow"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "n04",
+       "title": "Fan limited: flue temperature",
+       "meaning": "Fan speed limited due to flue temperature.",
+       "causes": [
+        "Dirty heat exchanger"
+       ],
+       "checks": [
+        "Check flue temperature"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "n05",
+       "title": "DHW sensor missing (combi)",
+       "meaning": "Combi DHW sensor not present; hot water calls blocked.",
+       "causes": [
+        "Sensor unplugged"
+       ],
+       "checks": [
+        "Check DHW sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "n06",
+       "title": "Outdoor sensor not present",
+       "meaning": "Outdoor sensor not present.",
+       "causes": [
+        "Sensor not installed/unplugged"
+       ],
+       "checks": [
+        "Check outdoor sensor"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "b01",
+       "title": "Blocking: general",
+       "meaning": "General blocking (e.g. setpoint reached).",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "b02",
+       "title": "Blocking: anticycling",
+       "meaning": "Anti-cycling delay.",
+       "causes": [
+        "Short cycling"
+       ],
+       "checks": [
+        "Normal delay"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "b03",
+       "title": "Blocking: outlet too high",
+       "meaning": "Outlet temperature too high.",
+       "causes": [
+        "Low flow"
+       ],
+       "checks": [
+        "Check flow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "b04",
+       "title": "Blocking: delta T too high",
+       "meaning": "Outlet-inlet delta T too high.",
+       "causes": [
+        "Low flow"
+       ],
+       "checks": [
+        "Check pump and flow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "b05",
+       "title": "Blocking: flue too high",
+       "meaning": "Flue temperature too high.",
+       "causes": [
+        "Dirty heat exchanger"
+       ],
+       "checks": [
+        "Check flue/heat exchanger"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "b06",
+       "title": "Blocking: line voltage low",
+       "meaning": "Line voltage too low.",
+       "causes": [
+        "Supply voltage"
+       ],
+       "checks": [
+        "Measure line voltage"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Mascot LX Installation & Operation (Doc 1285B)",
+       "url": "https://www.laars.com/images/uploads/products/1285B-NH.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.laars.com/images/uploads/products/1285B-NH.pdf (12.3 Error Codes, Table 18, p.48)"
+     ],
+     "notes": "E006 is listed as 'Safety switch - TBD' by Laars and is omitted."
+    }
+   ]
+  },
+  {
+   "id": "htp",
+   "name": "HTP",
+   "equipment": [
+    {
+     "id": "htp-uft-boiler",
+     "type": "boiler",
+     "name": "UFT Universal Fire Tube boilers (floor / wall)",
+     "models": [
+      "UFT-80W",
+      "UFT-100W",
+      "UFT-120W",
+      "UFT-140W",
+      "UFT-175W",
+      "UFT-199W",
+      "UFT-80F",
+      "UFT-100F",
+      "UFT-120F",
+      "UFT-140F",
+      "UFT-175F",
+      "UFT-199F"
+     ],
+     "codeDisplay": "Display shows Er:## codes",
+     "codes": [
+      {
+       "code": "Er:10",
+       "title": "Flame lost 5 times",
+       "meaning": "Flame lost five times in one demand.",
+       "causes": [
+        "Gas pressure out of range",
+        "Gas valve wiring",
+        "Flame sensor",
+        "Vent blockage"
+       ],
+       "checks": [
+        "Check gas pressure (3.5-14 in. w.c.)",
+        "Check gas valve wiring and flame sensor",
+        "Check vent"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:11",
+       "title": "Ignition failed 5 times",
+       "meaning": "Five failed ignition attempts.",
+       "causes": [
+        "Gas supply",
+        "Igniter or igniter transformer",
+        "Flame sensor"
+       ],
+       "checks": [
+        "Check gas pressure",
+        "Clean/gap igniter, check transformer",
+        "Check flame sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:16",
+       "title": "CH supply over limit",
+       "meaning": "CH supply sensor above 200°F (auto reset); above 210°F needs manual reset.",
+       "causes": [
+        "High Fire DIP switches 6/7 left ON",
+        "CH inlet blocked",
+        "Sensor"
+       ],
+       "checks": [
+        "Make sure DIP 6 and 7 are OFF",
+        "Check CH flow/inlet",
+        "Check sensors"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Er:20",
+       "title": "Condensate switch open",
+       "meaning": "Condensate switch open.",
+       "causes": [
+        "Blocked drain line or trap",
+        "Switch/hose fault",
+        "Vent blockage"
+       ],
+       "checks": [
+        "Clear drain, check switch and hose, check vent"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:28",
+       "title": "Overheat sensor fault",
+       "meaning": "Overheat sensor open or shorted.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check connections and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:29",
+       "title": "Air pressure switch open",
+       "meaning": "APS open.",
+       "causes": [
+        "Vent/drain blockage",
+        "Switch/hose"
+       ],
+       "checks": [
+        "Check switch, hose, drain and vent"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:30",
+       "title": "System sensor fault (cascade)",
+       "meaning": "System sensor fault in cascade setups.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and resistance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Er:31",
+       "title": "Return sensor fault",
+       "meaning": "Return sensor open or shorted.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and resistance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Er:32",
+       "title": "DHW sensor shorted",
+       "meaning": "DHW sensor shorted.",
+       "causes": [
+        "Sensor",
+        "Aquastat setting"
+       ],
+       "checks": [
+        "Check sensor or aquastat setting (Installer Mode 39), power cycle"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Er:33",
+       "title": "CH sensor fault",
+       "meaning": "CH sensor open or shorted.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:35",
+       "title": "Exhaust sensor fault",
+       "meaning": "Exhaust sensor open or shorted.",
+       "causes": [
+        "Sensor",
+        "Vent blockage"
+       ],
+       "checks": [
+        "Check sensor resistance and vent"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:37",
+       "title": "Supply frequency too high",
+       "meaning": "Power supply frequency too high.",
+       "causes": [
+        "Wrong supply"
+       ],
+       "checks": [
+        "Verify power matches rating plate"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:38",
+       "title": "Data not saved",
+       "meaning": "Control could not save data.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Press power to clear; replace control if it returns"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Er:41",
+       "title": "Fan speed too high with flame",
+       "meaning": "Fan speed too high while firing.",
+       "causes": [
+        "Vent restriction",
+        "Burner",
+        "Fan"
+       ],
+       "checks": [
+        "Check vent, burner and fan"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:42",
+       "title": "LWCO circuit open",
+       "meaning": "Low water cut-off circuit open.",
+       "causes": [
+        "LWCO jumper/wiring",
+        "Low water"
+       ],
+       "checks": [
+        "Check LWCO jumper, wiring and ground"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Er:43",
+       "title": "Burner overheat switch open",
+       "meaning": "Burner overheat switch open.",
+       "causes": [
+        "Overheated burner",
+        "Switch/wiring"
+       ],
+       "checks": [
+        "Check connections and switch resistance"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Er:61",
+       "title": "Fan feedback abnormal",
+       "meaning": "Fan speed feedback abnormal.",
+       "causes": [
+        "Fan wiring/power"
+       ],
+       "checks": [
+        "Check fan connections and power"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:70",
+       "title": "Internal memory abnormal",
+       "meaning": "Internal memory/data abnormal.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Power cycle; replace control if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:72",
+       "title": "Flame before ignition",
+       "meaning": "Flame detected before ignition.",
+       "causes": [
+        "Flame sensor",
+        "Gas valve"
+       ],
+       "checks": [
+        "Check cover and flame sensor"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Er:76",
+       "title": "Display communication",
+       "meaning": "Poor communication with display for 10 minutes.",
+       "causes": [
+        "Loose connection",
+        "Display/control"
+       ],
+       "checks": [
+        "Check connections; replace display or control"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Er:77",
+       "title": "Outdoor sensor shorted",
+       "meaning": "Outdoor sensor shorted.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and resistance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Er:78",
+       "title": "Cascade communication",
+       "meaning": "Cascade communication error.",
+       "causes": [
+        "Cables",
+        "Addresses"
+       ],
+       "checks": [
+        "Check power, addresses (parameters 27/28) and cables"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Er:80",
+       "title": "Low water (4 times)",
+       "meaning": "Low water level detected four times; clears when fixed.",
+       "causes": [
+        "Low fill",
+        "Air",
+        "Sensor"
+       ],
+       "checks": [
+        "Check fill, purge air, check sensor"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Er:81",
+       "title": "Low water circuit fault",
+       "meaning": "Low water level circuit fault.",
+       "causes": [
+        "Wiring",
+        "Sensor"
+       ],
+       "checks": [
+        "Check fill, wiring and sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Er:85",
+       "title": "Freeze protection stage 3",
+       "meaning": "Water at 34°F or below.",
+       "causes": [
+        "Cold space",
+        "No circulation"
+       ],
+       "checks": [
+        "Protect the space from freezing; check system"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Er:94",
+       "title": "Vent temperature high",
+       "meaning": "Vent temperature over 190°F.",
+       "causes": [
+        "High Fire DIP switches left ON",
+        "Exhaust sensor",
+        "Vent blockage"
+       ],
+       "checks": [
+        "Check DIP 6/7, exhaust sensor and vent"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "UFT Installation, Start-Up, Maintenance, Parts, Warranty (lp-542)",
+       "url": "https://www.htproducts.com/literature/lp-542.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.htproducts.com/literature/lp-542.pdf (Table 30 error codes, p.56-58)"
+     ],
+     "notes": "UFT combi models (lp-648) may have additional DHW codes."
+    }
+   ]
   }
  ]
 }

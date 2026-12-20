@@ -1,3 +1,160 @@
 {
- "stored": []
+ "stored": [
+  {
+   "equipmentIds": [
+    "nest-learning-gen1"
+   ],
+   "status": "current-only",
+   "where": "Thermostat display and Nest / Google Home app",
+   "how": [
+    "The active help code shows on the display and in the app until the cause is fixed",
+    "E-codes block heating/cooling until resolved"
+   ],
+   "notes": "Google documents current help codes only; no fault-history menu is described.",
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentIds": [
+    "nest-learning-gen2"
+   ],
+   "status": "current-only",
+   "where": "Thermostat display and Nest / Google Home app",
+   "how": [
+    "The active help code shows on the display and in the app until the cause is fixed",
+    "E-codes block heating/cooling until resolved"
+   ],
+   "notes": "Google documents current help codes only; no fault-history menu is described.",
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentIds": [
+    "nest-learning-gen3"
+   ],
+   "status": "current-only",
+   "where": "Thermostat display and Nest / Google Home app",
+   "how": [
+    "The active help code shows on the display and in the app until the cause is fixed",
+    "E-codes block heating/cooling until resolved"
+   ],
+   "notes": "Google documents current help codes only; no fault-history menu is described.",
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentIds": [
+    "nest-learning-gen4"
+   ],
+   "status": "current-only",
+   "where": "Thermostat display and Nest / Google Home app",
+   "how": [
+    "The active help code shows on the display and in the app until the cause is fixed",
+    "E-codes block heating/cooling until resolved"
+   ],
+   "notes": "Google documents current help codes only; no fault-history menu is described.",
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentIds": [
+    "nest-thermostat-e"
+   ],
+   "status": "current-only",
+   "where": "Thermostat display and Nest / Google Home app",
+   "how": [
+    "The active help code shows on the display and in the app until the cause is fixed",
+    "E-codes block heating/cooling until resolved"
+   ],
+   "notes": "Google documents current help codes only; no fault-history menu is described.",
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentIds": [
+    "nest-thermostat-2020"
+   ],
+   "status": "current-only",
+   "where": "Thermostat display and Nest / Google Home app",
+   "how": [
+    "The active help code shows on the display and in the app until the cause is fixed",
+    "E-codes block heating/cooling until resolved"
+   ],
+   "notes": "Google documents current help codes only; no fault-history menu is described.",
+   "source": "https://support.google.com/googlenest/answer/9240096"
+  },
+  {
+   "equipmentIds": [
+    "ecobee-wifi-alerts"
+   ],
+   "status": "last-n",
+   "where": "Thermostat Main Menu > Reminders & Alerts; ecobee app; web portal Reminders & Alerts tile; email",
+   "how": [
+    "On the thermostat open Main Menu > Reminders & Alerts",
+    "In the app open the main menu > Reminders & Alerts; on the web portal use the Reminders & Alerts tile",
+    "Open an alert to read its text; alerts stay listed until acknowledged"
+   ],
+   "clear": [
+    "Acknowledge/dismiss the alert on the thermostat, app or portal"
+   ],
+   "notes": "Alerts are also emailed. Heating/cooling alerts can be turned off under Reminders & Alerts settings ('Enable Heating/Cooling Alerts').",
+   "source": "https://downloads.ctfassets.net/a3qyhfznts9y/55gpc6jhRTJ7KjXDjxDRzu/ad17b04461596be3b00b9c65d6e3a895/ecobee_Premium_install-setup-user_manual_v1.pdf"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-redlink-eim-e1"
+   ],
+   "prefixes": [
+    "TH8110R",
+    "TH8320R",
+    "TH8321R",
+    "YTH8321R",
+    "TH8321WF"
+   ],
+   "status": "last-n",
+   "count": 25,
+   "where": "VisionPRO 8000 thermostat \u2013 Data Logs (Alerts Log)",
+   "how": [
+    "Press MENU > Installer Options and enter the date-code password",
+    "Select DATA LOGS to turn the Alerts Log (and Interaction Log) on/off",
+    "The Alerts Log keeps the 25 most recent alerts with date/time, system details and status (snoozed, dismissed, recovered)",
+    "To read the logs on a computer, save Data Logs to a microSD card"
+   ],
+   "clear": [
+    "Alerts Log can be reset at the thermostat (Data Logs)"
+   ],
+   "notes": "Alerts other than basic ones need an EIM. Interaction Log shows setting changes (helps separate user error from equipment faults).",
+   "source": "https://digitalassets.resideo.com/damroot/Original/10014/68-0312.pdf"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-redlink-eim-e1"
+   ],
+   "prefixes": [
+    "THX9421R",
+    "YTHX9421R",
+    "THX9321"
+   ],
+   "status": "full-history",
+   "where": "Prestige IAQ thermostat \u2013 Installer Options > Data Logs",
+   "how": [
+    "Open Installer Options (date-code password)",
+    "Press DATA LOGS",
+    "View the Alerts Log (and User Interactions Log)"
+   ],
+   "notes": "Delta T faults are recorded in the Alerts Log when the system is outside the set limits for enough cycles (sensitivity ISU 13180). Count of entries not stated in the documents reviewed.",
+   "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2490.pdf"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-tseries-wifi-alerts",
+    "honeywell-tseries-programmable-alerts",
+    "honeywell-t6-zwave-alerts",
+    "honeywell-t6-hydronic-alerts"
+   ],
+   "status": "current-only",
+   "where": "Thermostat display (alert number in clock area) / Menu > Alerts",
+   "how": [
+    "Active alerts show as an alert icon and number on the home screen",
+    "Open Menu > Alerts to read active alerts; snooze or dismiss non-critical ones"
+   ],
+   "notes": "Only active alerts/reminders are listed; no history log is described.",
+   "source": "https://digitalassets.resideo.com/damroot/Original/10018/33-00392EFS.pdf"
+  }
+ ]
 }
