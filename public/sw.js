@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "f3564c5cb454";
+const VERSION = "63e85644f7c8";
 const PRECACHE = [
   ["./", "6174b92e92a99c43", 47340],
   ["./about-tab.js", "d92b7e77fabc4ba0", 6350],
@@ -37,7 +37,7 @@ const PRECACHE = [
   ["./icon-maskable-512.png", "ebc0bc76e2679541", 15440],
   ["./icon.svg", "375c8c57a94a35f4", 405],
   ["./manifest.webmanifest", "2c56bbc25bdac9c5", 1371],
-  ["./manuals.json", "82f9ccd46fe8f033", 11875479],
+  ["./manuals.json", "e67f826e3e9a8e33", 12225939],
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
   ["./ocr/eng-traineddata.js", "12c77fc6690dea2d", 3937274],
@@ -57,7 +57,7 @@ const PRECACHE = [
   ["./testmodes.json", "43285af70ef59030", 356639],
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
-  ["./tools/parts-sources.json", "153179d9376e6be6", 90541],
+  ["./tools/parts-sources.json", "c0ba91e00082bdb4", 96453],
   ["./tools/pt-data.json", "5bf00616a3be2a8a", 42090],
   ["./tools/pt.js", "ea1e69ff724ce1cf", 36261],
   ["./tools/recall-tool.js", "6f05e270678eaa1e", 3069],

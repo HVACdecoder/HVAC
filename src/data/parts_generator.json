@@ -1,0 +1,83 @@
+{
+ "checked": "2026-12-19",
+ "notes": "Standby generator / transfer switch brands. None of the HVAC national distributors' own brand indexes (Johnstone, URI, Gemaire, Baker, Carrier Enterprise, Shearer, Trane Supply, LennoxPROs) list Generac, Kohler, Briggs & Stratton, Champion or Cummins, so no distributors are listed here; these brands sell parts through their own online stores and certified generator dealers. Generac-built units sold as Honeywell, Siemens, Eaton, Centurion, Carrier/Bryant and others use Generac part numbers; Briggs-built units sold as GE, Rheem and Milbank use Briggs & Stratton part numbers.",
+ "brands": [
+  {
+   "id": "generac",
+   "names": ["Generac", "Guardian", "Honeywell (Generac-built)", "Siemens (Generac-built)", "Eaton (Generac-built)", "Centurion", "Ingersoll Rand (Generac-built)"],
+   "oemParts": [
+    {"name": "Generac online parts store (OrderTree)", "url": "https://generac.ordertree.com/", "note": "Generac's own store for individual parts; search by part number or browse by category"},
+    {"name": "Generac parts & accessories by category", "url": "https://www.generacpowerproducts.com/generator-parts", "note": "common maintenance parts and accessories"},
+    {"name": "Generac product lookup (exploded views / parts lists by model or serial)", "url": "https://www.generac.com/support/product-info-user-manuals/", "note": "enter the model or serial number to get the unit's exploded-view parts drawings, manuals and spec sheets"}
+   ],
+   "distributors": [],
+   "locator": {"name": "Generac dealer locator", "url": "https://www.generac.com/dealer-locator/"},
+   "dealerOnly": false,
+   "notes": "Generac's support article sends owners to the OrderTree store for individual parts and the Product Lookup for parts lists, and recommends a certified service dealer for critical components and warranty repairs. Have the model and serial number from the unit's data label.",
+   "sources": [
+    "https://support.generac.com/s/article/I-Don-t-Need-a-Complete-Maintenance-Kit-Right-Now-Where-Can-I-Buy-Individual-Parts",
+    "https://www.generac.com/support/product-info-user-manuals/"
+   ]
+  },
+  {
+   "id": "kohler",
+   "names": ["Kohler", "Rehlko (Kohler Energy)"],
+   "oemParts": [
+    {"name": "KOHLER home generator parts & accessories", "url": "https://www.kohlerhomeenergy.rehlko.com/products/parts-accessories", "note": "Kohler/Rehlko residential parts and accessories page"},
+    {"name": "Kohler residential service-parts manuals (TP-xxxx)", "url": "https://resources.kohler.com/power/kohler/residential/pdf/tp6806.pdf", "note": "example: TP-6806 service parts for 14/20RESA; the manual library has the parts manual for each RES/RESA/RESV/RCA/RCL series"}
+   ],
+   "distributors": [],
+   "locator": {"name": "Find a certified KOHLER dealer", "url": "https://www.kohlerhomeenergy.rehlko.com/why-kohler#find-an-authorized-dealer"},
+   "dealerOnly": true,
+   "notes": "Kohler's residential generator business is now part of Rehlko. The home-generator site directs buyers and owners to certified KOHLER dealers for sizing, installation, maintenance and parts; part numbers are in the TP service-parts manuals.",
+   "sources": [
+    "https://www.kohlerhomeenergy.rehlko.com/parts-and-accessories",
+    "https://resources.kohler.com/power/kohler/residential/pdf/tp6806.pdf"
+   ]
+  },
+  {
+   "id": "briggs-stratton",
+   "names": ["Briggs & Stratton", "Briggs & Stratton Energy Solutions", "Fortress", "PowerProtect", "GE (Briggs-built standby)", "Rheem (Briggs-built standby)", "Milbank (Briggs-built standby)"],
+   "oemParts": [
+    {"name": "Briggs & Stratton parts shop", "url": "https://shop.briggsandstratton.com/collections/briggs-stratton", "note": "linked as Shop Parts from the Briggs & Stratton Energy Solutions support page"},
+    {"name": "Briggs & Stratton Energy manual & parts-list search", "url": "https://energy.briggsandstratton.com/en-us/support/manuals", "note": "enter the model number (e.g. 040740-00) for the illustrated parts list, operator's and installation manuals"}
+   ],
+   "distributors": [],
+   "locator": {"name": "Briggs & Stratton standby generator dealer locator", "url": "https://energy.briggsandstratton.com/en-us/residential/where-to-buy/dealer-locator"},
+   "dealerOnly": false,
+   "notes": "Contractors can also buy standby generators through the regional electrical distributors on Briggs & Stratton's own list: https://energy.briggsandstratton.com/en-us/dealers-installers/buying-an-energy-solution/standby-generator-distributors. Have the model number and revision (e.g. 040790-02) from the unit label; parts lists are revision-specific.",
+   "sources": [
+    "https://energy.briggsandstratton.com/en-us/support",
+    "https://energy.briggsandstratton.com/en-us/support/manuals",
+    "https://energy.briggsandstratton.com/en-us/dealers-installers/buying-an-energy-solution/standby-generator-distributors"
+   ]
+  },
+  {
+   "id": "champion",
+   "names": ["Champion Power Equipment"],
+   "oemParts": [
+    {"name": "Champion parts store", "url": "https://shop.championpowerequipment.com/", "note": "Champion's exploded parts lists say to order replacement parts here or by calling 1-877-338-0999"}
+   ],
+   "distributors": [],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "Exploded parts lists (EPL) for the aXis and fleX home standby models are in the manual library. Champion's Technical Support Team is 1-877-338-0999.",
+   "sources": [
+    "https://www.championpowerequipment.com/wp-content/uploads/2025/11/201244-EPL-English.pdf",
+    "https://www.championpowerequipment.com/wp-content/uploads/2025/09/201391-OM-english.pdf"
+   ]
+  },
+  {
+   "id": "cummins",
+   "names": ["Cummins", "Onan", "QuietConnect"],
+   "oemParts": [],
+   "distributors": [],
+   "locator": {"name": "Cummins home generator dealer locator", "url": "https://www.cummins.com/na/generators/home-standby/find-a-dealer"},
+   "dealerOnly": true,
+   "notes": "Cummins residential (QuietConnect / Onan RS and C-series) parts and service go through authorized Cummins home-generator dealers; no public parts store for residential standby units was found.",
+   "sources": [
+    "https://www.cummins.com/na/generators/home-standby/find-a-dealer"
+   ]
+  }
+ ]
+}
