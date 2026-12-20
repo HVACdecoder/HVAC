@@ -104,6 +104,8 @@ print(f"decoder brands={len(dec)} serial_rules={sum(len(b['serial']) for b in de
 GOOD = re.compile(r"(shareddocs\.com|hvacpartners\.com|carrier\.com|bryant\.com|payne\.com|icpusa|heil|tempstar|comfortmaker|johnsoncontrols\.com|york\.com|coleman|luxaire|trane|americanstandardair\.com|lennox|alliedair|armstrongair|ducane|airease|daikin|goodmanmfg\.com|amana|rheem|ruud|nortek|bosch|mylinkdrive|mitsubishi|fujitsu|lghvac|lg\.com|samsung|gree|midea|mrcool|panasonic|toshiba|hotwater\.com|statewaterheaters|americanwaterheater|lochinvar|bradfordwhite|rinnai|navien|noritz|takagi|emerson|copeland|resideo|honeywell|aosmith|whiterodgers|scene7\.com|cdn\.globalimageserver\.com|nordyne\.com|reliancewaterheaters\.com|files\.hvacnavigator\.com|yorknow\.com|servicesgateway\.carrier\.com|fgai\d*\.ocecdn\.oraclecloud\.com|ocedev-fgai\d*\.ocecdn\.oraclecloud\.com|geappliances\.com|senville\.com|napoleon\.com|heatnglo\.com|heatilator\.com|majesticproducts\.com|monessenhearth\.com|hearthnhome\.com|quadrafire\.com|regency-fire\.com|regency\-fire|fpxfireplaces|fireplacex\.com|travisindustries\.com|travisdealer|lopistoves\.com|avalonfireplaces\.com|valorfireplaces\.com|valorgas|kingsman|empirecomfort\.com|empirehearth\.com|empireinsider\.com|stwebdocsp01\.blob\.core\.windows\.net|forgenflame\.com|stiebel-eltron-usa\.com|viessmann-us\.com|olsenhvac\.com|generac\.com|uticaboilers\.com|dunkirk\.com|slantfin\.com|peerlessboilers\.com|literature\.mestek\.com|friedrich\.com|modine\.worksmartsuite\.com|reznorhvac\.com|williamscomfort\.com|empirezoneheat\.com|kohler\.com|briggs\.widen\.net|briggsandstratton\.com|championpowerequipment\.com|cummins\.com|williamson-thermoflo\.com|beckettcorp\.com|usboiler\.net|triangletube\.com|laars\.com|htproducts\.com|thermopride\.com|aircofurnaces\.com|viessmann\.ca|weil-mclain\.com|crownboiler\.com|velocityboilerworks\.com|ntiboilers\.com|kumocloud\.com|hearthstonetech\.com|jotulgroup\.com|archgard\.com|kozyheat\.com|sierraflame\.com|oqrikssliotecpjtjeuf\.supabase\.co|americanhearth\.com|whitemountainhearth|vermontcastings\.com|majesticfireplaces|montigo\.com|mendotahearth\.com|hearthstonestoves\.com|jotul\.com|enviro\.com|townandcountryfireplaces\.com|astria|ihp\.us\.com|iheartfire|superiorfireplaces|sitproflame|sitgroup\.it|mertik|maxitrol\.com|skytechpg\.com|desatech|rinnai|dimplex)", re.I)
 KINDS = {"install","service","service_facts","product_data","owner","wiring","parts"}
 clean = lambda x: re.sub(r"[\s\-/.]+", "", str(x).upper())
+# Manufacturers' own folders on shared storage hosts (allowed by path, never the whole host)
+ALLOW_PATH = re.compile(r"^https://(assets|downloads)\.ctfassets\.net/sj902orc9wh4/|^https://s3-us-west-2\.amazonaws\.com/catsy\.782/|^https://s3\.amazonaws\.com/AWSProd/sites/raypakcom/")
 lib, seen, rejected = [], set(), 0
 for path in sorted(glob.glob(os.path.join(ROOT, "data", "manuals_*.json"))):
     try:
@@ -112,7 +114,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "data", "manuals_*.json"))):
         print("PROBLEM:", os.path.basename(path), "invalid JSON", e); continue
     for m in d.get("manuals", []):
         u = m.get("url", "")
-        if not u.startswith("http") or BAD_HOSTS.search(u) or not GOOD.search(u.split("/")[2] if "//" in u else u):
+        if not u.startswith("http") or BAD_HOSTS.search(u) or not (GOOD.search(u.split("/")[2] if "//" in u else u) or ALLOW_PATH.search(u)):
             rejected += 1; continue
         if u in seen: continue
         seen.add(u)

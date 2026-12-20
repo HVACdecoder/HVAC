@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "5ceb9e9b36e9";
+const VERSION = "af387b95d4d7";
 const PRECACHE = [
   ["./", "6174b92e92a99c43", 47340],
   ["./about-tab.js", "d92b7e77fabc4ba0", 6350],
@@ -23,7 +23,7 @@ const PRECACHE = [
   ["./barcode/LICENSE-zxing-wasm.txt", "8eec0f8ef302d4df", 1249],
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
-  ["./data.json", "6372e57af2b9a67b", 1481869],
+  ["./data.json", "5b7aee8f61877e9d", 1484003],
   ["./decode-ui.js", "7d607ad1ceaaf29f", 192639],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "67263cb2778e89eb", 255900],
@@ -37,7 +37,7 @@ const PRECACHE = [
   ["./icon-maskable-512.png", "ebc0bc76e2679541", 15440],
   ["./icon.svg", "375c8c57a94a35f4", 405],
   ["./manifest.webmanifest", "2c56bbc25bdac9c5", 1371],
-  ["./manuals.json", "cf6bed451d274e2c", 11721189],
+  ["./manuals.json", "9970d795dfce0163", 11848394],
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
   ["./ocr/eng-traineddata.js", "12c77fc6690dea2d", 3937274],
@@ -54,10 +54,10 @@ const PRECACHE = [
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],
   ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
   ["./pwa.js", "b6edaff629aa9f54", 18768],
-  ["./testmodes.json", "49fbaf8e1ef9767a", 328784],
+  ["./testmodes.json", "b5aecfd3ef361360", 329766],
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
-  ["./tools/parts-sources.json", "144127fb1bba7ac8", 76199],
+  ["./tools/parts-sources.json", "153179d9376e6be6", 90541],
   ["./tools/pt-data.json", "5bf00616a3be2a8a", 42090],
   ["./tools/pt.js", "ea1e69ff724ce1cf", 36261],
   ["./tools/recall-tool.js", "6f05e270678eaa1e", 3069],

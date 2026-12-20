@@ -2214,6 +2214,424 @@
     "https://www.uri.com/brand-index-cms-page.brandindex",
     "https://www.bakerdist.com/brands"
    ]
+  },
+  {
+   "id": "weil-mclain",
+   "names": [
+    "Weil-McLain"
+   ],
+   "oemParts": [
+    {
+     "name": "Weil-McLain online parts catalog",
+     "url": "https://parts.weil-mclain.com/",
+     "note": "search by boiler model, CP number or part number; parts are bought through local Weil-McLain distributors"
+    },
+    {
+     "name": "Weil-McLain CP lookup",
+     "url": "https://www.weil-mclain.com/cp-lookup/",
+     "note": "CP number on the rating label identifies the exact build for parts"
+    },
+    {
+     "name": "Service Parts Catalog (PDF, current and discontinued parts)",
+     "url": "https://www.weil-mclain.com/wp-content/uploads/Weil-McLain_PartsCatalog-Jan2021.pdf",
+     "note": "2020 catalog, updated 01/2021"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Weil-McLain distributor locator",
+    "url": "https://www.weil-mclain.com/distributor-locator"
+   },
+   "dealerOnly": false,
+   "notes": "Parts are sold through authorized Weil-McLain distributors; have the CP number from the rating label. Contractor locator: https://www.weil-mclain.com/contractor-locator/",
+   "sources": [
+    "https://parts.weil-mclain.com/",
+    "https://www.weil-mclain.com/cp-lookup/",
+    "https://www.weil-mclain.com/distributor-locator",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "burnham",
+   "names": [
+    "Burnham",
+    "U.S. Boiler Company",
+    "Burnham Commercial"
+   ],
+   "oemParts": [
+    {
+     "name": "U.S. Boiler technical literature (I&O manuals include repair parts lists; MPO-IQ and MegaSteam service parts supplements)",
+     "url": "https://www.usboiler.net/usboiler-product-technical-literature.html",
+     "note": "no public online parts store found"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "'Burnham' listed on distributor's brand index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "U.S. Boiler distributor locator",
+    "url": "https://www.usboiler.net/find-us-boiler-distributor.html"
+   },
+   "dealerOnly": false,
+   "notes": "Repair parts are listed in the back of each Burnham I&O manual; order through a U.S. Boiler distributor/wholesaler. Contractor locator: https://www.usboiler.net/find-a-contractor",
+   "sources": [
+    "https://www.usboiler.net/usboiler-product-technical-literature.html",
+    "https://www.usboiler.net/find-us-boiler-distributor.html",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "crown",
+   "names": [
+    "Crown Boiler",
+    "Velocity Boiler Works"
+   ],
+   "oemParts": [
+    {
+     "name": "Velocity Boiler Works product manuals (parts lists in I&O manuals; Phantom XL service parts manual)",
+     "url": "https://www.velocityboilerworks.com/support/product-manuals/",
+     "note": "Crown Boiler products are now supported by Velocity Boiler Works"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "'Crown Boiler' listed on distributor's brand index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "'Velocity Boiler Works' listed on distributor's brand index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    }
+   ],
+   "locator": {
+    "name": "Velocity Boiler Works sales representatives",
+    "url": "https://www.velocityboilerworks.com/corporate/sales-representatives/"
+   },
+   "dealerOnly": false,
+   "notes": "Warranty part returns go through the distributor using Velocity's part-return form (https://www.velocityboilerworks.com/support/part-returns/). Contractor locator: https://www.velocityboilerworks.com/support/contractor-locator/",
+   "sources": [
+    "https://www.velocityboilerworks.com/support/product-manuals/",
+    "https://www.velocityboilerworks.com/support/part-returns/",
+    "https://www.velocityboilerworks.com/corporate/sales-representatives/",
+    "https://www.gemaire.com/brands",
+    "https://www.uri.com/brand-index-cms-page.brandindex"
+   ]
+  },
+  {
+   "id": "viessmann",
+   "names": [
+    "Viessmann"
+   ],
+   "oemParts": [
+    {
+     "name": "ViParts app (spare parts and diagrams by serial number)",
+     "url": "https://www.viessmann-us.com/en/services/viessmann-apps/viparts-app.html",
+     "note": "for contractors/technicians; look up sub-assemblies and parts from the serial number"
+    },
+    {
+     "name": "Viessmann product and historic manuals (some include parts lists)",
+     "url": "https://www.viessmann-us.com/en/services/downloads/manuals.html",
+     "note": "historic models: https://www.viessmann-us.com/en/services/downloads/historic.html"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    }
+   ],
+   "locator": {
+    "name": "Viessmann sales network",
+    "url": "https://www.viessmann-us.com/en/contacts/sales-network.html"
+   },
+   "dealerOnly": false,
+   "notes": "Serial-number locator: https://www.viessmann-us.com/en/services/serial-number-locator.html. Contractor locator: https://www.viessmann-us.com/en/services/contractor-locator.html",
+   "sources": [
+    "https://www.viessmann-us.com/en/services/viessmann-apps/viparts-app.html",
+    "https://www.viessmann-us.com/en/services/downloads/manuals.html",
+    "https://www.viessmann-us.com/en/contacts/sales-network.html",
+    "https://www.uri.com/brand-index-cms-page.brandindex"
+   ]
+  },
+  {
+   "id": "triangle-tube",
+   "names": [
+    "Triangle Tube"
+   ],
+   "oemParts": [
+    {
+     "name": "Triangle Tube parts locator",
+     "url": "https://triangletube.svt-app.com",
+     "note": "linked from Triangle Tube's Spare Parts page; repair manuals are on the Documents page"
+    },
+    {
+     "name": "Triangle Tube Spare Parts page",
+     "url": "https://triangletube.com/professional-resources/toolbox/spare-parts/",
+     "note": "tech support 856-228-8881 option 1"
+    }
+   ],
+   "distributors": [],
+   "locator": {
+    "name": "Triangle Tube sales network",
+    "url": "https://triangletube.com/professional-resources/toolbox/sales-network/"
+   },
+   "dealerOnly": false,
+   "notes": "No major national distributor brand index listing found. Serial number locator: https://triangletube.com/professional-resources/toolbox/serial-number-locator/",
+   "sources": [
+    "https://triangletube.com/professional-resources/toolbox/spare-parts/",
+    "https://triangletube.com/professional-resources/toolbox/sales-network/"
+   ]
+  },
+  {
+   "id": "nti",
+   "names": [
+    "NTI",
+    "NY Thermal"
+   ],
+   "oemParts": [
+    {
+     "name": "NTI product pages (parts lists per series)",
+     "url": "https://www.ntiboilers.com/products/residential",
+     "note": "parts lists published for Compass, FTVN, TFTN and TRX series"
+    }
+   ],
+   "distributors": [],
+   "locator": {
+    "name": "NTI find a distributor",
+    "url": "https://www.ntiboilers.com/find-distributor"
+   },
+   "dealerOnly": false,
+   "notes": "Parts are sold through NTI distributors; no national distributor brand-index listing found.",
+   "sources": [
+    "https://www.ntiboilers.com/products/residential",
+    "https://www.ntiboilers.com/find-distributor"
+   ]
+  },
+  {
+   "id": "peerless",
+   "names": [
+    "Peerless",
+    "PB Heat"
+   ],
+   "oemParts": [
+    {
+     "name": "Peerless (PB Heat) literature library (IO&M manuals with repair parts; PureFire PFC parts manual)",
+     "url": "https://www.peerlessboilers.com/document_category/literature/",
+     "note": "pbheat.com is no longer the brand's site (parked); use peerlessboilers.com"
+    }
+   ],
+   "distributors": [],
+   "locator": {
+    "name": "Peerless contractors & distributors",
+    "url": "https://www.peerlessboilers.com/contractors-distributors/"
+   },
+   "dealerOnly": false,
+   "notes": "peerlessboilers.com links an external parts store (partstoyourdoor.com) whose ownership was not verified; its site blocked automated access. URI's brand index 'Peerless' is a refrigeration brand, not PB Heat.",
+   "sources": [
+    "https://www.peerlessboilers.com/document_category/literature/",
+    "https://www.peerlessboilers.com/contractors-distributors/"
+   ]
+  },
+  {
+   "id": "ecr",
+   "names": [
+    "Utica Boilers",
+    "Dunkirk",
+    "ECR International",
+    "Pennco"
+   ],
+   "oemParts": [
+    {
+     "name": "Utica Boilers documents (parts lists for current and archived models)",
+     "url": "https://uticaboilers.com/owner-resources/documents/",
+     "note": "Dunkirk equivalent: https://dunkirk.com/owner-resources/documents/"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "'Utica-Dunkirk' listed on distributor's brand index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Utica find a dealer",
+    "url": "https://uticaboilers.com/find-a-dealer/"
+   },
+   "dealerOnly": false,
+   "notes": "ECR dealer/pro portal: https://ecrdealer.com/. Dunkirk dealer locator: https://dunkirk.com/find-a-dealer/",
+   "sources": [
+    "https://uticaboilers.com/owner-resources/documents/",
+    "https://dunkirk.com/owner-resources/documents/",
+    "https://uticaboilers.com/find-a-dealer/",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "slant-fin",
+   "names": [
+    "Slant/Fin"
+   ],
+   "oemParts": [
+    {
+     "name": "Slant/Fin library (parts lists per boiler, incl. vintage models)",
+     "url": "https://slantfin.com/library/chs/",
+     "note": "each model page in the library has a parts list"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    }
+   ],
+   "locator": {
+    "name": "Slant/Fin distributors & contractors locator",
+    "url": "https://slantfin.com/locator"
+   },
+   "dealerOnly": false,
+   "notes": "Slant/Fin's homepage links parts retailers parts4heat.com and parts4heating.com (third-party). Replacement-parts warranty: https://slantfin.com/warranty-for-replacement-parts/",
+   "sources": [
+    "https://slantfin.com/locator",
+    "https://slantfin.com/warranty-for-replacement-parts/",
+    "https://www.gemaire.com/brands",
+    "https://www.uri.com/brand-index-cms-page.brandindex"
+   ]
+  },
+  {
+   "id": "laars",
+   "names": [
+    "Laars"
+   ],
+   "oemParts": [
+    {
+     "name": "Laars parts page",
+     "url": "https://www.laars.com/products/parts",
+     "note": "Laars does not sell directly to consumers or contractors; order through a Laars rep or wholesaler with model and serial number"
+    },
+    {
+     "name": "Laars document library (parts lists)",
+     "url": "https://www.laars.com/document-library",
+     "note": ""
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Baker Distributing (Watsco)",
+     "scope": "regional (200+ locations, 23 states)",
+     "url": "https://www.bakerdist.com",
+     "how": "listed on distributor's brand index (https://www.bakerdist.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Laars find a distributor",
+    "url": "https://www.laars.com/locator/find-a-distributor"
+   },
+   "dealerOnly": false,
+   "notes": "Sales rep locator: https://www.laars.com/locator/find-a-sales-representative",
+   "sources": [
+    "https://www.laars.com/products/parts",
+    "https://www.laars.com/locator/find-a-distributor",
+    "https://www.gemaire.com/brands",
+    "https://www.bakerdist.com/brands"
+   ]
+  },
+  {
+   "id": "raypak",
+   "names": [
+    "Raypak"
+   ],
+   "oemParts": [
+    {
+     "name": "Raypak product pages (illustrated parts lists, preventative maintenance kits)",
+     "url": "https://www.raypak.com/products/commercial/",
+     "note": "Raypak is a Rheem company; manuals in this library are filed under brand id 'rheem'"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Baker Distributing (Watsco)",
+     "scope": "regional (200+ locations, 23 states)",
+     "url": "https://www.bakerdist.com",
+     "how": "listed on distributor's brand index (https://www.bakerdist.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Raypak where to buy",
+    "url": "https://www.raypak.com/where-to-buy/"
+   },
+   "dealerOnly": false,
+   "notes": "Commercial sales reps: https://www.raypak.com/commercial-sales-rep/. Warranty service providers: https://www.raypak.com/find-a-warranty-service-provider/",
+   "sources": [
+    "https://www.raypak.com/products/commercial/",
+    "https://www.raypak.com/where-to-buy/",
+    "https://www.gemaire.com/brands",
+    "https://www.bakerdist.com/brands"
+   ]
+  },
+  {
+   "id": "smith",
+   "names": [
+    "Smith Cast Iron Boilers",
+    "Smith"
+   ],
+   "oemParts": [
+    {
+     "name": "Smith literature library",
+     "url": "https://www.smithboiler.com/LiteratureLibrary",
+     "note": "Smith is a Mestek brand; no public parts store found"
+    }
+   ],
+   "distributors": [],
+   "locator": {
+    "name": "Smith rep locator",
+    "url": "https://www.smithboiler.com/RepLocator"
+   },
+   "dealerOnly": false,
+   "notes": "Parts through the local Smith/Mestek representative.",
+   "sources": [
+    "https://www.smithboiler.com/LiteratureLibrary",
+    "https://www.smithboiler.com/RepLocator"
+   ]
   }
  ],
  "national": [

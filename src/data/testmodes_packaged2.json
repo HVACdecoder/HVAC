@@ -32,6 +32,14 @@
    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/08/48TC-04SM.pdf"
   },
   {
+   "equipmentId": "daikin-rtu-rebel-a2l",
+   "prefixes": [
+    "DPS",
+    "DPSA"
+   ],
+   "source": "https://tahoeweb.daikinapplied.com/api/general/DownloadDocumentByName/media/OM1407.pdf/"
+  },
+  {
    "equipmentId": "lennox-rtu-m3-prodigy2-more",
    "prefixes": [
     "LGH",
@@ -211,6 +219,24 @@
     "Circuit A always runs with circuit B (outdoor fan control) - test circuit A first and leave it on."
    ],
    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/08/48TC-04SM.pdf (Start-up, RTU-MP Control - Field Service Test); https://www.shareddocs.com/hvac/docs/1000/Public/0B/11-808-521-01.pdf (Service Test point BV:81000)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-rtu-rebel-a2l"
+   ],
+   "prefixes": [],
+   "name": "MicroTech Manual Control (fan start-up / air balance)",
+   "purpose": "Runs the supply, return or exhaust fans at a set speed without changing VFD parameters.",
+   "steps": [
+    "On the MicroTech keypad enter the Level 4 password (2526 per OM 1164).",
+    "Scroll to Manual Control and press Enter; change Manual Control from Normal to Manual.",
+    "Set Supply Fan to ON and set SAF SPD Cmd to the speed wanted (0-100%). Use the same steps for return or exhaust fans."
+   ],
+   "exit": "Go to the top of the Manual Control menu and set it back to Normal; the unit shuts down and waits for a normal run command.",
+   "warnings": [
+    "Do not change VFD parameters to run fans - use Manual Control."
+   ],
+   "source": "https://tahoeweb.daikinapplied.com/api/general/DownloadDocumentByName/media/Rebel%20Quick%20Start%20Guide%20Daikin%20OM%201164.pdf (Start-Up of the Supply and Return Fans for Air Balancing; Passwords)"
   },
   {
    "equipmentIds": [

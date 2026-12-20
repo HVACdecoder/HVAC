@@ -2405,6 +2405,80 @@
    ]
   },
   {
+   "id": "daikin",
+   "name": "Daikin",
+   "family": [
+    "Goodman",
+    "Amana"
+   ],
+   "equipment": [
+    {
+     "id": "daikin-rtu-rebel-a2l",
+     "type": "packaged",
+     "name": "Rebel / Rebel Applied (DPS/DPSA) R-32 rooftops - A2L leak detection alarms (MicroTech)",
+     "models": [
+      "DPS",
+      "DPSA",
+      "Rebel",
+      "Rebel Applied"
+     ],
+     "codeDisplay": "Alarm text in the MicroTech Alarm Lists menu (keypad/display or BAS); also dry-contact alarm relays at TB2-2104/2105.",
+     "manuals": [
+      {
+       "title": "OM 1407 MicroTech Unit Controller for Rebel ROC (R-32)",
+       "url": "https://tahoeweb.daikinapplied.com/api/general/DownloadDocumentByName/media/OM1407.pdf/",
+       "kind": "service"
+      },
+      {
+       "title": "OM 1401 MicroTech Unit Controller for Rebel Applied ROC (R-32)",
+       "url": "https://tahoeweb.daikinapplied.com/api/general/DownloadDocumentByName/media/OM1401.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "OM 1164 Rebel Quick Start and Operations Manual",
+       "url": "https://tahoeweb.daikinapplied.com/api/general/DownloadDocumentByName/media/Rebel%20Quick%20Start%20Guide%20Daikin%20OM%201164.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://tahoeweb.daikinapplied.com/api/general/DownloadDocumentByName/media/OM1407.pdf/ (A2L Detection and Mitigation)",
+      "https://tahoeweb.daikinapplied.com/api/general/DownloadDocumentByName/media/OM1401.pdf"
+     ],
+     "notes": "Only the A2L leak-system alarms are listed here; the full Rebel MicroTech fault/problem/warning list is in Daikin OM 1141 (not found on a Daikin-hosted link).",
+     "codes": [
+      {
+       "code": "Refrigerant Leak",
+       "title": "Refrigerant leak detected",
+       "meaning": "A leak sensor read above 15% of the refrigerant LFL. Compressors lock out, supply fan held at a minimum dilution speed (unit starts if off); DOAS units without return open OA dampers 100%. Unit resumes after 5 minutes with no refrigerant detected, but compressors stay locked out until the alarm is manually cleared.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Ventilate, find and repair the leak",
+        "Manually clear the alarm after repair"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Refrigerant Sensor Fault",
+       "title": "Refrigerant sensor fault",
+       "meaning": "A leak sensor failed its self-test, is disconnected, the A2L board failed, or Modbus to the A2L board was lost. Same mitigation as a leak until fixed and manually cleared.",
+       "causes": [
+        "Failed or disconnected sensor",
+        "A2L board fault",
+        "Modbus communication loss"
+       ],
+       "checks": [
+        "Check the A2L board display at power-up: SX = 1 sensor found, SX = 0 not found",
+        "Check sensor daisy-chain wiring and Modbus"
+       ],
+       "severity": "lockout"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "lennox",
    "name": "Lennox",
    "family": [
