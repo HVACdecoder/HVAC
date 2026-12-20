@@ -1,0 +1,179 @@
+{
+ "brands": [
+  {
+   "id": "burnham",
+   "name": "Burnham / U.S. Boiler Company",
+   "aliases": [
+    "U.S. Boiler",
+    "US Boiler"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "usboiler-alpine-res",
+     "label": "U.S. Boiler / Burnham Alpine residential",
+     "type": "Gas condensing boiler",
+     "re": "^(?<series>ALP)(?<input>080|105|150|210|285)(?<gen>B)?$",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "ALP": "Alpine condensing boiler"
+       }
+      },
+      "input": {
+       "label": "Max input",
+       "kind": "kbtu"
+      },
+      "gen": {
+       "label": "Generation",
+       "map": {
+        "B": "B (current)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/Alpine+IO+Manual.pdf (Table 1-5 Ratings)",
+     "tests": [
+      {
+       "in": "ALP150B",
+       "fields": {
+        "Max input": "150,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "usboiler-k2",
+     "label": "U.S. Boiler / Burnham K2",
+     "type": "Gas condensing boiler",
+     "re": "^(?<series>K2FTC|K2FT|K2WTC|K2WT)(?<input>\\d{3})(?<gas>[NP])?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "K2FT": "K2 fire-tube boiler",
+        "K2FTC": "K2 fire-tube combi",
+        "K2WT": "K2 water-tube boiler",
+        "K2WTC": "K2 water-tube combi"
+       }
+      },
+      "input": {
+       "label": "Max input",
+       "kind": "kbtu"
+      },
+      "gas": {
+       "label": "Gas",
+       "map": {
+        "N": "Natural gas",
+        "P": "Propane"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/K2FT+IO.pdf (model list / gas conversion table)",
+     "tests": [
+      {
+       "in": "K2FT-155N",
+       "fields": {
+        "Max input": "155,000 BTU/h",
+        "Gas": "Natural gas"
+       }
+      }
+     ]
+    },
+    {
+     "id": "usboiler-mpo-iq",
+     "label": "U.S. Boiler / Burnham MPO-IQ",
+     "type": "Oil-fired boiler",
+     "re": "^(?<series>MPOIQ)(?<input>84|115|147|189|231)(?<gen>B)?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "MPOIQ": "MPO-IQ oil boiler"
+       }
+      },
+      "input": {
+       "label": "Input",
+       "kind": "kbtu"
+      }
+     },
+     "confidence": "high",
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/MPO-IQ+IO+Manual.pdf",
+     "tests": [
+      {
+       "in": "MPO-IQ147B",
+       "fields": {
+        "Input": "147,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "usboiler-es2",
+     "label": "U.S. Boiler / Burnham ES2",
+     "type": "Gas cast-iron boiler (atmospheric)",
+     "re": "^(?<series>ES2)(?<sections>[3-9])(?![0-9])",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "ES2": "ES2 cast-iron gas boiler"
+       }
+      },
+      "sections": {
+       "label": "Sections",
+       "kind": "number"
+      }
+     },
+     "confidence": "high",
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/ES2+IO+Manual.pdf",
+     "tests": [
+      {
+       "in": "ES25",
+       "fields": {
+        "Sections": "5"
+       }
+      }
+     ]
+    },
+    {
+     "id": "usboiler-v8h",
+     "label": "U.S. Boiler / Burnham V8H",
+     "type": "Oil-fired cast-iron boiler",
+     "re": "^(?<series>V8H)(?<sections>[3-7])(?<kind>W)?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "V8H": "V8H oil boiler"
+       }
+      },
+      "sections": {
+       "label": "Sections",
+       "kind": "number"
+      },
+      "kind": {
+       "label": "Type",
+       "map": {
+        "W": "Water"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/V8H+Residential+IO+Manual.pdf",
+     "tests": [
+      {
+       "in": "V8H5WE",
+       "fields": {
+        "Sections": "5",
+        "Type": "Water"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

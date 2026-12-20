@@ -312,7 +312,7 @@ function search(text){
 let M=null;
 const cleanM=x=>String(x||'').toUpperCase().replace(/[\s\-\/.]+/g,'');
 const KL={install:'Install',service:'Service',service_facts:'Service facts',parts:'Parts',wiring:'Wiring',product_data:'Product data',owner:'Owner manual'};
-const manLink=m=>`<div class="man-row"><a href="${esc(m.u)}" rel="noopener"><span class="kind kind-${esc(m.k)}">${esc(KL[m.k]||m.k)}</span> ${esc(m.ti)}${m.d?`<br><span class="meta">${esc(m.d)}</span>`:''}</a>${window.OfflineDocs?OfflineDocs.button(m):''}</div>`;
+const manLink=m=>`<div class="man-row"><a href="${esc(m.u)}" rel="noopener"><span class="kind kind-${esc(m.k)}">${esc(KL[m.k]||m.k)}</span>${m.ko?`<span class="kind kind-owner">${esc(KL.owner)}</span>`:''} ${esc(m.ti)}${m.d?`<br><span class="meta">${esc(m.d)}</span>`:''}</a>${window.OfflineDocs?OfflineDocs.button(m):''}</div>`;
 window.manualByUrl=u=>{const m=M&&M.find(x=>x.u===u);if(m)return{...m,kl:KL[m.k]||m.k};
  for(const e of Object.values(eqById))for(const x of e.manuals||[])if(x.url===u)return{u,ti:x.title,k:'service',kl:'Literature',bn:e._b.name,s:e.name};return null};
 // literature link on code pages, with the same "Save offline" button as the Manuals tab
@@ -333,9 +333,9 @@ function findManuals(text,kind,brand){
  const mine=(window.OfflineDocs?OfflineDocs.mine():[]).map(m=>({b:'',bn:'My PDF',s:'Added by me',p:m.p||[],t:'',k:m.k,ti:m.ti,d:'',u:m.u}));
  const M2=mine.concat(M);
  const c=cleanM(text), toks=text.toLowerCase().split(/\s+/).filter(Boolean);
- if(!c)return M2.filter(m=>(!kind||m.k===kind)&&(!brand||brandNames(m).includes(brand)));
+ if(!c)return M2.filter(m=>(!kind||m.k===kind||(kind==='owner'&&m.ko))&&(!brand||brandNames(m).includes(brand)));
  const out=[];
- for(const m of M2){if(kind&&m.k!==kind)continue;if(brand&&!brandNames(m).includes(brand))continue;let sc=0;
+ for(const m of M2){if(kind&&m.k!==kind&&!(kind==='owner'&&m.ko))continue;if(brand&&!brandNames(m).includes(brand))continue;let sc=0;
   for(const p of m.p){if(c.startsWith(p))sc=Math.max(sc,50+p.length);else if(c.length>=3&&p.startsWith(c))sc=Math.max(sc,30)}
   if(!sc){const hay=(m.bn+' '+m.b+' '+m.s+' '+m.ti+' '+m.d).toLowerCase();if(toks.every(t=>hay.includes(t)||cleanM(hay).includes(cleanM(t))))sc=10}
   if(sc)out.push([sc,m])}

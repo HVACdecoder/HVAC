@@ -1,0 +1,138 @@
+{
+ "match": [
+  {
+   "equipmentId": "burnham-alpine-residential-sage21",
+   "prefixes": [
+    "ALP080B",
+    "ALP105B",
+    "ALP150B",
+    "ALP210B",
+    "ALP285B",
+    "ALP080",
+    "ALP105",
+    "ALP150",
+    "ALP210",
+    "ALP285"
+   ],
+   "source": "https://s3-us-west-2.amazonaws.com/catsy.782/Alpine+IO+Manual.pdf"
+  },
+  {
+   "equipmentId": "burnham-k2-sage",
+   "prefixes": [
+    "K2FT",
+    "K2FTC",
+    "K2WT",
+    "K2WTC"
+   ],
+   "source": "https://s3-us-west-2.amazonaws.com/catsy.782/K2FT+IO.pdf"
+  },
+  {
+   "equipmentId": "burnham-iq-control-atmospheric",
+   "prefixes": [
+    "ES23",
+    "ES24",
+    "ES25",
+    "ES26",
+    "ES27",
+    "ES28",
+    "ES29",
+    "202E",
+    "203E",
+    "204E",
+    "205E",
+    "206E",
+    "207E",
+    "208E",
+    "209E",
+    "303B",
+    "304B",
+    "305B",
+    "306B",
+    "307B",
+    "308B",
+    "309B"
+   ],
+   "source": "https://s3-us-west-2.amazonaws.com/catsy.782/ES2+IO+Manual.pdf"
+  },
+  {
+   "equipmentId": "burnham-mpo-iq-oil",
+   "prefixes": [
+    "MPOIQ"
+   ],
+   "source": "https://s3-us-west-2.amazonaws.com/catsy.782/MPO-IQ+IO+Manual.pdf"
+  },
+  {
+   "equipmentId": "hydrolevel-hydrostat-3250plus",
+   "prefixes": [
+    "V8H3",
+    "V8H4",
+    "V8H5",
+    "V8H6",
+    "V8H7",
+    "3250PLUS"
+   ],
+   "source": "https://s3-us-west-2.amazonaws.com/catsy.782/V8H+Residential+IO+Manual.pdf"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "burnham-alpine-residential-sage21"
+   ],
+   "prefixes": [
+    "ALP"
+   ],
+   "name": "Manual Speed Control (lock high / low fire)",
+   "purpose": "Holds the burner at high or low fire for combustion testing.",
+   "steps": [
+    "With the boiler firing, from the Home screen press Adjust, Adjust, Login.",
+    "Enter installer password 086 and close the keypad.",
+    "Press Save, Adjust, then High to lock high fire (or Low for low fire).",
+    "Run about 5 minutes before taking analyzer readings at the flue sensor port."
+   ],
+   "exit": "Select Auto on the Manual Speed Control screen, or it releases automatically after a time-out.",
+   "warnings": [
+    "Gas valve outlet pressure is factory set; do not adjust it",
+    "Reinstall the flue sensor and cap after testing"
+   ],
+   "source": "https://s3-us-west-2.amazonaws.com/catsy.782/Alpine+IO+Manual.pdf (9 System Start-up, combustion test step 2a, p.89)"
+  },
+  {
+   "equipmentIds": [
+    "burnham-k2-sage"
+   ],
+   "prefixes": [
+    "K2FT",
+    "K2WT"
+   ],
+   "name": "Manual Speed Control / High Fire Hold",
+   "purpose": "Forces high or low firing rate for combustion testing.",
+   "steps": [
+    "Enter the Adjust menu and log in with the installer password from the manual.",
+    "Open Manual Speed Control.",
+    "Choose High (or Low) and wait for steady firing before testing combustion."
+   ],
+   "exit": "Choose Auto; high fire hold also releases by itself after about 10 minutes.",
+   "source": "https://s3-us-west-2.amazonaws.com/catsy.782/K2FT+IO.pdf (XII.F Manual Speed Control p.119; Appendix A combustion setup)"
+  },
+  {
+   "equipmentIds": [
+    "hydrolevel-hydrostat-3250plus"
+   ],
+   "prefixes": [],
+   "name": "LWCO test",
+   "purpose": "Checks that the low water cutoff shuts the burner off.",
+   "steps": [
+    "Press and hold TEST/SETTINGS 5 seconds; display shows LCO.",
+    "Red LOW WATER light should come on and burner outputs B1/B2 drop out.",
+    "In manual-reset mode, holding 30 s makes LOW WATER blink (lockout); tap the button to reset."
+   ],
+   "exit": "Release the button (auto mode) or tap TEST/SETTINGS to clear the manual-reset lockout.",
+   "warnings": [
+    "Only works with a Hydrolevel Electro-Well"
+   ],
+   "source": "https://s3-us-west-2.amazonaws.com/catsy.782/V8H+Residential+IO+Manual.pdf (11 Operating, TEST/TESTING button, p.41-42)"
+  }
+ ],
+ "none": []
+}

@@ -162,6 +162,16 @@
    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/08/SYSTXCCITC-07SI.pdf"
   },
   {
+   "equipmentId": "daikin-one-plus-touch-thermostats",
+   "prefixes": [
+    "DTSTONE",
+    "DTSTTOU",
+    "GTST",
+    "ATSTCWE"
+   ],
+   "source": "https://daikinac.com/docs/default-source/daikin-one-/pm-one-st1.pdf"
+  },
+  {
    "equipmentId": "lennox-smart-thermostat-system-alerts",
    "prefixes": [
     "19V30",
@@ -172,6 +182,25 @@
     "12X99"
    ],
    "source": "https://www.lennox.com/dA/362e5e320f/507536-08d.pdf"
+  },
+  {
+   "equipmentId": "trane-xl824-xl1050-comfort-controls",
+   "prefixes": [
+    "TCONT824",
+    "ACONT824",
+    "TZON1050",
+    "AZON1050"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD72D1-11F-EN_02232024.pdf"
+  },
+  {
+   "equipmentId": "white-rodgers-blue-call-for-service",
+   "prefixes": [
+    "1F850422",
+    "1F830422",
+    "1F800224"
+   ],
+   "source": "https://media.copeland.com/1cf44254-c5f3-4fdc-94d7-b16d001d795d/0037-7136-Instructions-1F83-0422.pdf"
   }
  ],
  "modes": [
@@ -504,6 +533,46 @@
   },
   {
    "equipmentIds": [
+    "daikin-one-plus-touch-thermostats"
+   ],
+   "prefixes": [
+    "DTSTONE",
+    "DTSTTOU"
+   ],
+   "name": "System Optimization \u2013 System Test (inverter systems)",
+   "purpose": "Required commissioning test that checks inverter equipment settings and function; clears E11 on the outdoor unit.",
+   "steps": [
+    "From setup (or Settings > Dealer Edit with the 4-digit PIN) go to System Optimization",
+    "Select System Test > Run Test",
+    "'Test running' shows; the test takes about 10\u201315 minutes (longer if there's an error)",
+    "Wait until E11 clears on the outdoor unit's display"
+   ],
+   "exit": "Ends automatically when complete",
+   "source": "https://daikinac.com/docs/default-source/daikin-one-/pm-one-st1.pdf"
+  },
+  {
+   "equipmentIds": [
+    "daikin-one-plus-touch-thermostats"
+   ],
+   "prefixes": [
+    "DTSTONE",
+    "DTSTTOU"
+   ],
+   "name": "System Optimization \u2013 Charge Mode (inverter systems)",
+   "purpose": "Runs the system at full capacity for about one hour so charge can be verified/topped off.",
+   "steps": [
+    "System Optimization > Charge Mode > Run Test",
+    "Monitor performance; add vapor refrigerant to the suction line only as the equipment installation manual directs",
+    "Select Stop to end early"
+   ],
+   "exit": "Ends after about 1 hour or when Stop is selected",
+   "warnings": [
+    "Follow the equipment installation manual for proper charging"
+   ],
+   "source": "https://daikinac.com/docs/default-source/daikin-one-/pm-one-st1.pdf"
+  },
+  {
+   "equipmentIds": [
     "lennox-smart-thermostat-system-alerts"
    ],
    "prefixes": [
@@ -534,6 +603,52 @@
    ],
    "exit": "Stop diagnostics and back out",
    "source": "https://www.lennox.com/dA/d89d9db1dd/100017c.pdf"
+  },
+  {
+   "equipmentIds": [
+    "trane-xl824-xl1050-comfort-controls"
+   ],
+   "prefixes": [
+    "TCONT824",
+    "ACONT824"
+   ],
+   "name": "Service Menu > Test Modes (XL824)",
+   "purpose": "Energizes blower (50/100%), cool stages, compressor heat, indoor heat stages, compressor + indoor heat, and AUX contacts.",
+   "steps": [
+    "Home > Menu > Service > Technician Access > Proceed to open the Service Menu",
+    "Choose Test Modes",
+    "Pick a mode (Test Blower, Test Cool, Test Compressor Heat, Test Indoor Heat, Test Compressor and Indoor Heat, More > AUX 1/2) and its stage",
+    "Stop the test when done"
+   ],
+   "exit": "Stop manually or automatic end after 60 minutes",
+   "warnings": [
+    "With fossil indoor heat the blower is controlled by the furnace during the test"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD72D1-11F-EN_02232024.pdf"
+  },
+  {
+   "equipmentIds": [
+    "trane-xl824-xl1050-comfort-controls",
+    "trane-link-comfortlink-outdoor",
+    "trane-link-comfortlink-indoor"
+   ],
+   "prefixes": [
+    "TZON1050",
+    "AZON1050"
+   ],
+   "name": "Service Menu > Test Modes & Damper Test (XL1050)",
+   "purpose": "Same equipment tests as XL850 plus variable-speed checkout/pump-down modes and a Damper Test that drives selected zone dampers.",
+   "steps": [
+    "Home > Menu > Service > Technician Access > Proceed",
+    "Service Menu > Test Modes: choose blower, cool, compressor heat, indoor heat, checkout (0\u2013100% compressor speed) or pump-down modes",
+    "Damper Test Mode: all dampers drive open, then pick dampers to test (others close); blower runs based on selected zone sizes",
+    "Press Stop to end"
+   ],
+   "exit": "Stop, or automatic timeout (60 min test modes, 30 min damper test)",
+   "warnings": [
+    "Pump-down modes run the compressor at full speed with valves positioned for recovery \u2013 follow the outdoor unit literature"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD80D1-6F-EN_08102023.pdf"
   }
  ],
  "none": []

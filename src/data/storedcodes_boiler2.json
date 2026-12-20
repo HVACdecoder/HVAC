@@ -1,0 +1,33 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "burnham-alpine-residential-sage21"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Touchscreen - Help > Lockout History",
+   "how": [
+    "From the Home screen press Help.",
+    "Open Lockout History.",
+    "Each entry shows the lockout and the boiler run hour/status \"When happened\"; \"Current\" shows the present run hour."
+   ],
+   "notes": "First-in, first-out.",
+   "source": "https://s3-us-west-2.amazonaws.com/catsy.782/Alpine+IO+Manual.pdf (10.E Sequence p.99; 12.D Help Screen Diagnostic Features p.131)"
+  },
+  {
+   "equipmentIds": [
+    "burnham-k2-sage"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Touchscreen - Help > Lockout History",
+   "how": [
+    "From the Home screen press Help.",
+    "Open Lockout History; each entry has the run hour when it happened."
+   ],
+   "notes": "First-in, first-out.",
+   "source": "https://s3-us-west-2.amazonaws.com/catsy.782/K2FT+IO.pdf (XII sequence; XIV.D Help Screen Diagnostic Features)"
+  }
+ ]
+}

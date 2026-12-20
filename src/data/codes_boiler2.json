@@ -1,0 +1,1686 @@
+{
+ "brands": [
+  {
+   "id": "burnham",
+   "name": "Burnham / U.S. Boiler Company",
+   "equipment": [
+    {
+     "id": "burnham-alpine-residential-sage21",
+     "type": "boiler",
+     "name": "Alpine residential ALP080B-ALP285B (Sage2.1 touchscreen)",
+     "models": [
+      "ALP080B",
+      "ALP105B",
+      "ALP150B",
+      "ALP210B",
+      "ALP285B",
+      "ALP080",
+      "ALP105",
+      "ALP150",
+      "ALP210",
+      "ALP285"
+     ],
+     "codeDisplay": "Touchscreen turns red and Help blinks; press Help to see soft (auto-restart) or hard (manual reset) lockout number",
+     "codes": [
+      {
+       "code": "Soft 1",
+       "title": "Anti short cycle",
+       "meaning": "Normal wait: minimum time between burner starts has not passed.",
+       "causes": [
+        "Normal operation"
+       ],
+       "checks": [
+        "No action unless it never clears"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Soft 2",
+       "title": "Boiler safety limit open",
+       "meaning": "A limit in the J6 limit string is open (high limit, condensate float switch, thermal link, burner door thermostat or air pressure switch).",
+       "causes": [
+        "Auto-reset high limit over 200 F",
+        "Plugged condensate trap / boiler not level",
+        "Thermal link blown",
+        "Burner door thermostat tripped",
+        "Blocked vent opening the air pressure switch"
+       ],
+       "checks": [
+        "Use the Limit String Status screen to see which limit is open",
+        "Clear trap, check vent",
+        "Find overheat cause before replacing a thermal link or door thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 3",
+       "title": "External limit / LWCO open",
+       "meaning": "Limit on J5-1 (external limit or LWCO) is open.",
+       "causes": [
+        "External limit jumper missing",
+        "LWCO sensing low water (yellow light)",
+        "LWCO harness problem"
+       ],
+       "checks": [
+        "Check water level and LWCO lights",
+        "Check jumper/limit wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 7",
+       "title": "Return sensor fault",
+       "meaning": "Return water temperature sensor reads open or shorted.",
+       "causes": [
+        "Loose or miswired sensor harness",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check sensor connector and wiring",
+        "Measure sensor resistance against the manual chart"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 8",
+       "title": "Supply sensor fault",
+       "meaning": "Supply water temperature sensor reads open or shorted.",
+       "causes": [
+        "Loose or miswired sensor harness",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check sensor connector and wiring",
+        "Measure sensor resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 9",
+       "title": "DHW sensor fault",
+       "meaning": "Domestic hot water sensor reads open or shorted.",
+       "causes": [
+        "Miswired or failed DHW sensor"
+       ],
+       "checks": [
+        "Check DHW sensor wiring and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 10",
+       "title": "Stack (flue) sensor fault",
+       "meaning": "Flue gas temperature sensor reads open or shorted.",
+       "causes": [
+        "Loose or miswired flue sensor wiring",
+        "Failed flue sensor"
+       ],
+       "checks": [
+        "Check flue sensor wiring and seating",
+        "Replace sensor if out of range"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 11",
+       "title": "Ignition failure",
+       "meaning": "No flame proved after 5 ignition tries; boiler waits and retries.",
+       "causes": [
+        "No or low gas pressure",
+        "Air in gas line",
+        "Bad or fouled igniter/electrode",
+        "Loose burner ground",
+        "Bad ignition cable",
+        "Gas valve not opening",
+        "Plugged condensate trap"
+       ],
+       "checks": [
+        "Check inlet gas pressure against the rating plate",
+        "Inspect electrode, cable and ground",
+        "Check for 24 VAC at gas valve harness during trial for ignition",
+        "Clean condensate trap and drain"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 13",
+       "title": "Flame rod shorted to ground",
+       "meaning": "The flame sensing circuit is shorted to ground.",
+       "causes": [
+        "Miswired or damaged flame rod wire",
+        "Defective flame rod",
+        "Condensate backing up (plugged trap)"
+       ],
+       "checks": [
+        "Inspect flame rod and wire",
+        "Clear trap and drain line"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 14",
+       "title": "Supply/return temperature rise too high",
+       "meaning": "The difference between supply and return is too large.",
+       "causes": [
+        "Low boiler flow",
+        "Circulator off or undersized",
+        "Flow reversed"
+       ],
+       "checks": [
+        "Verify circulator runs and piping matches the manual",
+        "Check flow direction"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 15",
+       "title": "Return hotter than supply",
+       "meaning": "Return sensor reads above supply for at least 75 s.",
+       "causes": [
+        "No flow / air in boiler",
+        "Supply and return sensor wires swapped",
+        "Bad sensor",
+        "Reversed flow"
+       ],
+       "checks": [
+        "Purge air and open valves",
+        "Check sensor wiring",
+        "Check circulator direction"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 16",
+       "title": "Supply temperature rising too fast",
+       "meaning": "Supply water temperature climbed too quickly.",
+       "causes": [
+        "Low boiler water flow",
+        "Circulator not running or undersized"
+       ],
+       "checks": [
+        "Verify circulator and piping sizing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 17",
+       "title": "Waiting for blower speed",
+       "meaning": "Normal wait for the blower to reach purge / light-off speed.",
+       "causes": [
+        "Normal start sequence"
+       ],
+       "checks": [
+        "If it persists, check blower wiring and speed feedback"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Hard 4",
+       "title": "Supply high limit",
+       "meaning": "Control supply sensor read above about 210 F; manual reset needed.",
+       "causes": [
+        "Load far below minimum firing rate",
+        "Boiler or system circulator failed / no flow",
+        "Controls let boiler run with no zone calling"
+       ],
+       "checks": [
+        "Check circulators and flow",
+        "Check zone wiring",
+        "Reset after fixing cause"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Hard 5",
+       "title": "DHW high limit",
+       "meaning": "DHW sensor read above setpoint limit.",
+       "causes": [
+        "DHW load far below minimum fire",
+        "Boiler running with no DHW call (miswired)"
+       ],
+       "checks": [
+        "Check indirect wiring and controls"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Hard 6",
+       "title": "Stack (flue) high limit",
+       "meaning": "Flue gas temperature went over the limit.",
+       "causes": [
+        "Dirty heat exchanger",
+        "Over-firing",
+        "Air/fuel mixture out of adjustment"
+       ],
+       "checks": [
+        "Clean heat exchanger",
+        "Check gas input and combustion with an analyzer"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Hard 12",
+       "title": "Flame out of sequence",
+       "meaning": "Flame signal seen when there should be no flame.",
+       "causes": [
+        "Gas valve leaking through",
+        "Inlet gas pressure above maximum",
+        "Condensate trap plugged"
+       ],
+       "checks": [
+        "Verify inlet pressure is below rating-plate max",
+        "Replace valve only after checks"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Hard 18",
+       "title": "Light-off rate not proved",
+       "meaning": "Blower not at light-off speed or speed signal missing.",
+       "causes": [
+        "Loose 120 VAC blower wiring",
+        "Loose blower speed harness",
+        "Failed blower"
+       ],
+       "checks": [
+        "Check blower power and signal harness",
+        "Replace blower if confirmed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 19",
+       "title": "Purge rate not proved",
+       "meaning": "Blower not at purge speed or speed signal missing.",
+       "causes": [
+        "Loose 120 VAC blower wiring",
+        "Loose blower speed harness",
+        "Failed blower"
+       ],
+       "checks": [
+        "Check blower power and signal harness"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 20",
+       "title": "Invalid safety parameters",
+       "meaning": "Control found an unacceptable safety parameter.",
+       "causes": [
+        "Bad parameter change"
+       ],
+       "checks": [
+        "Check parameters and reset; contact factory if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 21",
+       "title": "Invalid modulation parameter",
+       "meaning": "Control found an unacceptable modulation parameter.",
+       "causes": [
+        "Bad parameter change"
+       ],
+       "checks": [
+        "Reset the control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 22",
+       "title": "Safety data verification needed",
+       "meaning": "A safety parameter was changed but not verified.",
+       "causes": [
+        "Parameter edit not confirmed"
+       ],
+       "checks": [
+        "Complete the safety verification in the setup menu"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 23",
+       "title": "24 VAC low or high",
+       "meaning": "Control power out of range.",
+       "causes": [
+        "Loose 24 VAC wiring",
+        "Short to ground in harness",
+        "Bad transformer"
+       ],
+       "checks": [
+        "Measure 24 VAC at control",
+        "Inspect harness and transformer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 24",
+       "title": "Fuel valve error",
+       "meaning": "Voltage seen at the gas valve output when it should be off.",
+       "causes": [
+        "Loose or bad valve harness",
+        "Control fault"
+       ],
+       "checks": [
+        "Check valve wiring",
+        "Reset; replace control if it repeats"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Hard 25",
+       "title": "Hardware fault",
+       "meaning": "Internal control failure.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Reset; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 26",
+       "title": "Internal fault",
+       "meaning": "Internal control failure.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Reset; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 27",
+       "title": "Unknown / undefined fault",
+       "meaning": "Control reports an undefined fault.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Reset; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "**00FF / **ERFF",
+       "title": "Display lost communication",
+       "meaning": "Display cannot talk to the control.",
+       "causes": [
+        "Loose or bad display harness",
+        "Bad display or control"
+       ],
+       "checks": [
+        "Reseat display harness",
+        "Swap parts only after checking wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ER0011",
+       "title": "Adjust-mode password timeout",
+       "meaning": "Password timed out; control and display are fine.",
+       "causes": [
+        "Timeout"
+       ],
+       "checks": [
+        "Cycle power to the display"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ER0012",
+       "title": "Control failed",
+       "meaning": "Control reports failure.",
+       "causes": [
+        "Defective control"
+       ],
+       "checks": [
+        "Replace control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Blinking green light",
+       "title": "Control power supply cycling",
+       "meaning": "Control power supply keeps restarting; microprocessor not running.",
+       "causes": [
+        "Wiring fault loading the control",
+        "Defective control"
+       ],
+       "checks": [
+        "Unplug all but 24 VAC; if light goes steady, reconnect one plug at a time to find the fault"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Alpine Installation, Operating & Service Instructions",
+       "url": "https://s3-us-west-2.amazonaws.com/catsy.782/Alpine+IO+Manual.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://s3-us-west-2.amazonaws.com/catsy.782/Alpine+IO+Manual.pdf (Section 12 Troubleshooting, p.130-134)"
+     ],
+     "notes": "Soft lockouts restart on their own; hard lockouts close the alarm contact (J6-7/8) and need Reset."
+    },
+    {
+     "id": "burnham-k2-sage",
+     "type": "boiler",
+     "name": "K2 condensing boilers (K2FT fire-tube, K2WT/K2WTC water-tube)",
+     "models": [
+      "K2FT-085",
+      "K2FT-110",
+      "K2FT-155",
+      "K2FT-205",
+      "K2FT-270",
+      "K2FTC-155",
+      "K2WT-080B",
+      "K2WT-100B",
+      "K2WT-120B",
+      "K2WT-150B",
+      "K2WTC"
+     ],
+     "codeDisplay": "Touchscreen turns red and Help blinks; soft lockouts auto-restart, hard lockouts need Reset",
+     "codes": [
+      {
+       "code": "Soft 1",
+       "title": "Anti short cycle",
+       "meaning": "Normal wait: minimum time between burner starts has not passed.",
+       "causes": [
+        "Normal operation"
+       ],
+       "checks": [
+        "No action unless it never clears"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Soft 2",
+       "title": "External limit / LWCO open",
+       "meaning": "External limit or optional LWCO on J6 is open.",
+       "causes": [
+        "Water above external limit setting",
+        "External limit jumper missing",
+        "Low water (yellow LWCO light)",
+        "Blocked air vent giving false low water"
+       ],
+       "checks": [
+        "Check LWCO lights and water level",
+        "Check jumper/limit wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 3",
+       "title": "Blocked flue/inlet switch open",
+       "meaning": "Blocked flue/inlet pressure switch opened after the blower started.",
+       "causes": [
+        "Blocked vent or intake",
+        "Blocked condensate"
+       ],
+       "checks": [
+        "Inspect vent and intake",
+        "Check switch tubing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 7",
+       "title": "Return sensor fault",
+       "meaning": "Return water temperature sensor reads open or shorted.",
+       "causes": [
+        "Loose or miswired sensor harness",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check sensor connector and wiring",
+        "Measure sensor resistance against the manual chart"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 8",
+       "title": "Supply sensor fault",
+       "meaning": "Supply water temperature sensor reads open or shorted.",
+       "causes": [
+        "Loose or miswired sensor harness",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check sensor connector and wiring",
+        "Measure sensor resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 10",
+       "title": "Stack (flue) sensor fault",
+       "meaning": "Flue gas temperature sensor reads open or shorted.",
+       "causes": [
+        "Loose or miswired flue sensor wiring",
+        "Failed flue sensor"
+       ],
+       "checks": [
+        "Check flue sensor wiring and seating",
+        "Replace sensor if out of range"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 11",
+       "title": "Ignition failure",
+       "meaning": "No flame proved after 5 ignition tries; boiler waits and retries.",
+       "causes": [
+        "No or low gas pressure",
+        "Air in gas line",
+        "Bad or fouled igniter/electrode",
+        "Loose burner ground",
+        "Bad ignition cable",
+        "Gas valve not opening",
+        "Plugged condensate trap"
+       ],
+       "checks": [
+        "Check inlet gas pressure against the rating plate",
+        "Inspect electrode, cable and ground",
+        "Check for 24 VAC at gas valve harness during trial for ignition",
+        "Clean condensate trap and drain"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 13",
+       "title": "Flame rod shorted to ground",
+       "meaning": "The flame sensing circuit is shorted to ground.",
+       "causes": [
+        "Miswired or damaged flame rod wire",
+        "Defective flame rod",
+        "Condensate backing up (plugged trap)"
+       ],
+       "checks": [
+        "Inspect flame rod and wire",
+        "Clear trap and drain line"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 14",
+       "title": "Supply/return temperature rise too high",
+       "meaning": "The difference between supply and return is too large.",
+       "causes": [
+        "Low boiler flow",
+        "Circulator off or undersized",
+        "Flow reversed"
+       ],
+       "checks": [
+        "Verify circulator runs and piping matches the manual",
+        "Check flow direction"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 15",
+       "title": "Return hotter than supply",
+       "meaning": "Return sensor reads above supply for at least 75 s.",
+       "causes": [
+        "No flow / air in boiler",
+        "Supply and return sensor wires swapped",
+        "Bad sensor",
+        "Reversed flow"
+       ],
+       "checks": [
+        "Purge air and open valves",
+        "Check sensor wiring",
+        "Check circulator direction"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 16",
+       "title": "Supply temperature rising too fast",
+       "meaning": "Supply water temperature climbed too quickly.",
+       "causes": [
+        "Low boiler water flow",
+        "Circulator not running or undersized"
+       ],
+       "checks": [
+        "Verify circulator and piping sizing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 17",
+       "title": "Waiting for blower speed",
+       "meaning": "Normal wait for the blower to reach purge / light-off speed.",
+       "causes": [
+        "Normal start sequence"
+       ],
+       "checks": [
+        "If it persists, check blower wiring and speed feedback"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Soft 28 / 53",
+       "title": "Air proving switch failed to close",
+       "meaning": "Air proving switch did not close during prepurge.",
+       "causes": [
+        "Blocked vent or intake",
+        "Blocked or disconnected switch tube",
+        "Blocked heat exchanger or burner",
+        "Bad switch"
+       ],
+       "checks": [
+        "Check switch, tubing and wiring",
+        "Inspect vent, intake and heat exchanger"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Soft 54",
+       "title": "Air proving switch failed to open",
+       "meaning": "Air switch is closed before the blower starts; repeats become a hard lockout.",
+       "causes": [
+        "Switch jumpered or defective",
+        "Blower running when it should be off (lost blower communication)"
+       ],
+       "checks": [
+        "Check switch operation",
+        "Check blower harness and communication"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 4",
+       "title": "Supply high limit",
+       "meaning": "Control supply sensor read above about 210 F; manual reset needed.",
+       "causes": [
+        "Load far below minimum firing rate",
+        "Boiler or system circulator failed / no flow",
+        "Controls let boiler run with no zone calling"
+       ],
+       "checks": [
+        "Check circulators and flow",
+        "Check zone wiring",
+        "Reset after fixing cause"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Hard 6",
+       "title": "Stack (flue) high limit",
+       "meaning": "Flue gas temperature went over the limit.",
+       "causes": [
+        "Dirty heat exchanger",
+        "Over-firing",
+        "Air/fuel mixture out of adjustment"
+       ],
+       "checks": [
+        "Clean heat exchanger",
+        "Check gas input and combustion with an analyzer"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Hard 12",
+       "title": "Flame out of sequence",
+       "meaning": "Flame signal seen when there should be no flame.",
+       "causes": [
+        "Gas valve leaking through",
+        "Inlet gas pressure above maximum",
+        "Condensate trap plugged"
+       ],
+       "checks": [
+        "Verify inlet pressure is below rating-plate max",
+        "Replace valve only after checks"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Hard 18",
+       "title": "Light-off rate not proved",
+       "meaning": "Blower not at light-off speed or speed signal missing.",
+       "causes": [
+        "Loose 120 VAC blower wiring",
+        "Loose blower speed harness",
+        "Failed blower"
+       ],
+       "checks": [
+        "Check blower power and signal harness",
+        "Replace blower if confirmed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 19",
+       "title": "Purge rate not proved",
+       "meaning": "Blower not at purge speed or speed signal missing.",
+       "causes": [
+        "Loose 120 VAC blower wiring",
+        "Loose blower speed harness",
+        "Failed blower"
+       ],
+       "checks": [
+        "Check blower power and signal harness"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 20",
+       "title": "Invalid safety parameters",
+       "meaning": "Control found an unacceptable safety parameter.",
+       "causes": [
+        "Bad parameter change"
+       ],
+       "checks": [
+        "Check parameters and reset; contact factory if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 21",
+       "title": "Invalid modulation parameter",
+       "meaning": "Control found an unacceptable modulation parameter.",
+       "causes": [
+        "Bad parameter change"
+       ],
+       "checks": [
+        "Reset the control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 22",
+       "title": "Safety data verification needed",
+       "meaning": "A safety parameter was changed but not verified.",
+       "causes": [
+        "Parameter edit not confirmed"
+       ],
+       "checks": [
+        "Complete the safety verification in the setup menu"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 23",
+       "title": "24 VAC low or high",
+       "meaning": "Control power out of range.",
+       "causes": [
+        "Loose 24 VAC wiring",
+        "Short to ground in harness",
+        "Bad transformer"
+       ],
+       "checks": [
+        "Measure 24 VAC at control",
+        "Inspect harness and transformer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 24",
+       "title": "Fuel valve error",
+       "meaning": "Voltage seen at the gas valve output when it should be off.",
+       "causes": [
+        "Loose or bad valve harness",
+        "Control fault"
+       ],
+       "checks": [
+        "Check valve wiring",
+        "Reset; replace control if it repeats"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Hard 25",
+       "title": "Hardware fault",
+       "meaning": "Internal control failure.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Reset; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 26",
+       "title": "Internal fault",
+       "meaning": "Internal control failure.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Reset; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 27",
+       "title": "Unknown / undefined fault",
+       "meaning": "Control reports an undefined fault.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Reset; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hard 54",
+       "title": "Air proving switch failed to open",
+       "meaning": "Air switch stayed closed with no airflow.",
+       "causes": [
+        "Defective or jumpered switch",
+        "Blower running out of sequence"
+       ],
+       "checks": [
+        "See Soft 54 checks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "**00FF / **ERFF",
+       "title": "Display lost communication",
+       "meaning": "Display cannot talk to the control.",
+       "causes": [
+        "Loose or bad display harness",
+        "Bad display or control"
+       ],
+       "checks": [
+        "Reseat display harness",
+        "Swap parts only after checking wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ER0011",
+       "title": "Adjust-mode password timeout",
+       "meaning": "Password timed out; control and display are fine.",
+       "causes": [
+        "Timeout"
+       ],
+       "checks": [
+        "Cycle power to the display"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "ER0012",
+       "title": "Control failed",
+       "meaning": "Control reports failure.",
+       "causes": [
+        "Defective control"
+       ],
+       "checks": [
+        "Replace control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Blinking green light",
+       "title": "Control power supply cycling",
+       "meaning": "Control power supply keeps restarting; microprocessor not running.",
+       "causes": [
+        "Wiring fault loading the control",
+        "Defective control"
+       ],
+       "checks": [
+        "Unplug all but 24 VAC; if light goes steady, reconnect one plug at a time to find the fault"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "K2FT I/O manual",
+       "url": "https://s3-us-west-2.amazonaws.com/catsy.782/K2FT+IO.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "K2WT I/O manual",
+       "url": "https://s3-us-west-2.amazonaws.com/catsy.782/K2WT+IO+Manual.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://s3-us-west-2.amazonaws.com/catsy.782/K2FT+IO.pdf (XIV Troubleshooting, p.135-140)",
+      "https://s3-us-west-2.amazonaws.com/catsy.782/K2WT+IO+Manual.pdf (XIV Troubleshooting)"
+     ],
+     "notes": "Limit numbering differs from Alpine: here Soft 2 = external limit/LWCO and Soft 3 = blocked flue/inlet switch."
+    },
+    {
+     "id": "burnham-iq-control-atmospheric",
+     "type": "boiler",
+     "name": "ES2 / Series 2 / Series 3 cast-iron gas boilers (IQ Intelligent Hydronic Control)",
+     "models": [
+      "ES23",
+      "ES24",
+      "ES25",
+      "ES26",
+      "ES27",
+      "ES28",
+      "ES29",
+      "202E",
+      "203E",
+      "204E",
+      "205E",
+      "206E",
+      "207E",
+      "208E",
+      "209E",
+      "303B",
+      "304B",
+      "305B",
+      "306B",
+      "307B",
+      "308B",
+      "309B"
+     ],
+     "codeDisplay": "3-digit display on the IQ control flashes \"Err\" then a number; StA shows status number",
+     "codes": [
+      {
+       "code": "Err 4",
+       "title": "Flame current low",
+       "meaning": "Pilot flame current below threshold.",
+       "causes": [
+        "Dirty or misaligned pilot/flame rod",
+        "Weak pilot"
+       ],
+       "checks": [
+        "Check pilot assembly per the troubleshooting section"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 6",
+       "title": "Flame out of sequence",
+       "meaning": "Flame sensed before the gas valve opened or after it closed.",
+       "causes": [
+        "Gas valve not closing properly"
+       ],
+       "checks": [
+        "Check gas valve operation"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Err 18",
+       "title": "Electronics failure",
+       "meaning": "Internal control error.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Cycle power; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 23",
+       "title": "Flame sensed during prepurge",
+       "meaning": "Flame seen before the gas valve was signaled open.",
+       "causes": [
+        "Gas valve leaking through"
+       ],
+       "checks": [
+        "Check gas valve; replace if it repeats"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Err 32",
+       "title": "Temperature sensor failure",
+       "meaning": "Boiler sensor open, shorted, high resistance or dual-sensor mismatch.",
+       "causes": [
+        "Sensor not seated on P7",
+        "Damaged sensor wire",
+        "Bad sensor or control"
+       ],
+       "checks": [
+        "Check sensor connection",
+        "Replace sensor, then control if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 35",
+       "title": "Duplicate zone alarm",
+       "meaning": "Two IQ zone panels set to the same zone number.",
+       "causes": [
+        "Zone panel DIP switches duplicated"
+       ],
+       "checks": [
+        "See IQ Zone Panel instructions"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Err 55",
+       "title": "Damper failed to open",
+       "meaning": "Vent damper end switch did not close (damper not proved open).",
+       "causes": [
+        "Damper stuck",
+        "End switch or harness fault"
+       ],
+       "checks": [
+        "Check damper operation and harness"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 56",
+       "title": "Damper failed to close",
+       "meaning": "Voltage present at P6-5 when the damper should be closed.",
+       "causes": [
+        "Bad vent damper or harness",
+        "Control fault"
+       ],
+       "checks": [
+        "With Err 56 showing, remove call and check 24 VAC P6-5 to ground; unplug damper harness to isolate damper vs control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 57",
+       "title": "Flame rod shorted to ground",
+       "meaning": "Flame rod shorted to burner ground, often from heavy flue condensation.",
+       "causes": [
+        "Excess condensate on pilot",
+        "Damaged ignition wire"
+       ],
+       "checks": [
+        "Dry the pilot, raise setpoint",
+        "Inspect ignition wire"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 58",
+       "title": "AC line frequency",
+       "meaning": "AC signal noisy or wrong frequency.",
+       "causes": [
+        "Supply power problem",
+        "Sensor common shorted to ground"
+       ],
+       "checks": [
+        "Check supply voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Err 59",
+       "title": "Line voltage error",
+       "meaning": "AC supply voltage out of range.",
+       "causes": [
+        "High or low supply voltage"
+       ],
+       "checks": [
+        "Check supply voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Err 60",
+       "title": "Thermostat input high",
+       "meaning": "Thermostat input above threshold.",
+       "causes": [
+        "Thermostat wiring fault"
+       ],
+       "checks": [
+        "Check thermostat wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Err 61",
+       "title": "Line voltage unstable",
+       "meaning": "Supply voltage erratic.",
+       "causes": [
+        "Heavy loads switching on the same circuit"
+       ],
+       "checks": [
+        "Check supply voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Err 63",
+       "title": "Soft lockout - max recycles",
+       "meaning": "Too many recycles on one call.",
+       "causes": [
+        "Pilot / flame sensing problem"
+       ],
+       "checks": [
+        "Follow pilot troubleshooting section"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 64",
+       "title": "Soft lockout - internal failure",
+       "meaning": "Electronics detected an error (control or wiring).",
+       "causes": [
+        "Vent damper fault",
+        "Pilot fault",
+        "Control fault"
+       ],
+       "checks": [
+        "Cycle power with damper unplugged to isolate",
+        "Check pilot assembly"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 89",
+       "title": "Communication lost",
+       "meaning": "Control lost contact with an IQ option card or zone panel.",
+       "causes": [
+        "Loose wiring to IQ card/panel"
+       ],
+       "checks": [
+        "Check wiring between control and IQ panel or reset card"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "StA 15",
+       "title": "Waiting for limit to close",
+       "meaning": "Limit circuit (blocked vent switch, rollout switch or external limit) is open.",
+       "causes": [
+        "Blocked vent/poor draft",
+        "Rolled-out flame from blocked flueways",
+        "External limit open"
+       ],
+       "checks": [
+        "Find and fix the blockage before resetting",
+        "Replace a tripped rollout switch with identical part"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "StA 16",
+       "title": "Flame present out of sequence",
+       "meaning": "Status showing flame when there should be none.",
+       "causes": [
+        "Gas valve leak-through"
+       ],
+       "checks": [
+        "See Err 6 / Err 23"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "StA 13 / 14",
+       "title": "Soft / hard lockout",
+       "meaning": "Status shows the control is in soft (13) or hard (14) lockout.",
+       "causes": [
+        "See the Err number shown"
+       ],
+       "checks": [
+        "Press the II key to step to the Err display"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "ES2 I/O manual",
+       "url": "https://s3-us-west-2.amazonaws.com/catsy.782/ES2+IO+Manual.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "Series 2 I/O manual",
+       "url": "https://s3-us-west-2.amazonaws.com/catsy.782/Series+2e+IO+Manual.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "Series 3 I/O manual",
+       "url": "https://s3-us-west-2.amazonaws.com/catsy.782/Series+3+IO.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://s3-us-west-2.amazonaws.com/catsy.782/ES2+IO+Manual.pdf (12 Troubleshooting, p.26-28)",
+      "https://s3-us-west-2.amazonaws.com/catsy.782/Series+2e+IO+Manual.pdf (15 Troubleshooting)",
+      "https://s3-us-west-2.amazonaws.com/catsy.782/Series+3+IO.pdf (12 Troubleshooting)"
+     ],
+     "notes": "Err 35 and Err 89 appear in the ES2/Series 3 tables; Series 2 table ends at Err 64."
+    },
+    {
+     "id": "burnham-mpo-iq-oil",
+     "type": "boiler",
+     "name": "MPO-IQ oil boiler (IQ boiler control + oil primary ErP codes)",
+     "models": [
+      "MPO-IQ84B",
+      "MPO-IQ115B",
+      "MPO-IQ147B",
+      "MPO-IQ189B",
+      "MPO-IQ231B",
+      "MPO-IQ84",
+      "MPO-IQ115",
+      "MPO-IQ147",
+      "MPO-IQ189",
+      "MPO-IQ231"
+     ],
+     "codeDisplay": "Boiler control display flashes \"Err\" (boiler control) or \"ErP\" (oil primary / option card) then a number",
+     "codes": [
+      {
+       "code": "Err 1",
+       "title": "Temperature sensor fault",
+       "meaning": "Boiler sensor or harness open/shorted, or control failure.",
+       "causes": [
+        "Sensor loose",
+        "Damaged wire",
+        "Bad sensor/control"
+       ],
+       "checks": [
+        "Check sensor seating and wire; replace sensor then control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 2",
+       "title": "Communication (EnviraCOM) fault",
+       "meaning": "EnviraCOM terminals shorted to ground or line voltage.",
+       "causes": [
+        "Wiring error at terminals 1-2-3"
+       ],
+       "checks": [
+        "Check EnviraCOM wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Err 3",
+       "title": "Internal hardware fault",
+       "meaning": "AC frequency problem or control failure.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Cycle power; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 4",
+       "title": "Burner output (B1) fault",
+       "meaning": "B1 output powered when it should not be, or unpowered while running.",
+       "causes": [
+        "Wiring fault",
+        "Control fault"
+       ],
+       "checks": [
+        "Cycle power; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 5",
+       "title": "Line voltage low",
+       "meaning": "AC voltage out of range (under about 80 VAC).",
+       "causes": [
+        "Supply voltage problem"
+       ],
+       "checks": [
+        "Check L1/L2 voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Err 6",
+       "title": "Fuse missing / blown",
+       "meaning": "Internal fuse blown, usually from miswired L1/L2 at the oil primary.",
+       "causes": [
+        "Miswired oil primary"
+       ],
+       "checks": [
+        "Fix wiring and replace fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Err 7",
+       "title": "User settings lost",
+       "meaning": "Settings reverted to factory defaults.",
+       "causes": [
+        "Memory fault"
+       ],
+       "checks": [
+        "Enter and exit Adjust mode to clear; re-set values"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Err 8",
+       "title": "Manual reset lockout",
+       "meaning": "Err 4 occurred four times in a row.",
+       "causes": [
+        "Repeated B1 output fault"
+       ],
+       "checks": [
+        "Check wiring; hold all three keys 30 s to clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ErP 4",
+       "title": "Cad cell resistance high (service)",
+       "meaning": "Cad cell reads high while running; tune-up needed.",
+       "causes": [
+        "Dirty/misaligned cad cell",
+        "Low pump pressure",
+        "Soot build-up",
+        "Flue blockage"
+       ],
+       "checks": [
+        "Clean and align cad cell",
+        "Check pump pressure and burner adjustment"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ErP 5",
+       "title": "No ignition - check cad cell",
+       "meaning": "Some light seen in trial but not enough to run.",
+       "causes": [
+        "Cad cell dirty or mispositioned",
+        "Ambient light on cad cell",
+        "Bad cad cell or control"
+       ],
+       "checks": [
+        "Read cad resistance on display; follow the unplug/short tests in the manual"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ErP 9",
+       "title": "Flame proven late in trial",
+       "meaning": "Burner lit very late; may fail to light.",
+       "causes": [
+        "Cad cell alignment",
+        "Electrodes out of adjustment",
+        "Low pump pressure",
+        "Fuel line/filter restriction"
+       ],
+       "checks": [
+        "Clean cad cell, set electrodes, check pump pressure and filter"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ErP 10",
+       "title": "No ignition - check ignition",
+       "meaning": "No flame and no spark detected.",
+       "causes": [
+        "Bad electrodes, spring contacts or igniter"
+       ],
+       "checks": [
+        "Check igniter and electrodes"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ErP 18",
+       "title": "Internal error",
+       "meaning": "Oil primary or option card electronics fault.",
+       "causes": [
+        "Bad option card",
+        "Bad oil primary"
+       ],
+       "checks": [
+        "Check option panel display; replace failing part if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ErP 20",
+       "title": "No ignition",
+       "meaning": "Burner did not light.",
+       "causes": [
+        "Empty tank / closed valve",
+        "Pump not building pressure",
+        "Bad nozzle",
+        "Oil valve fault",
+        "Burner adjustment"
+       ],
+       "checks": [
+        "Check fuel supply, pump pressure, nozzle and valve"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ErP 21",
+       "title": "No ignition after flame loss",
+       "meaning": "Flame lost during run and could not be relit.",
+       "causes": [
+        "Too much air or draft",
+        "Back pressure",
+        "Fuel problem"
+       ],
+       "checks": [
+        "Check draft, air setting and fuel line"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ErP 22",
+       "title": "Flame lost 3 times in a row",
+       "meaning": "Burner lights but will not stay lit.",
+       "causes": [
+        "Low tank",
+        "Air in oil line",
+        "Bad nozzle",
+        "Pump pressure low"
+       ],
+       "checks": [
+        "Check tank and filter",
+        "Bleed the pump (use pump prime)",
+        "Replace nozzle"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ErP 23",
+       "title": "Flame during prepurge",
+       "meaning": "Flame proved during valve-on delay.",
+       "causes": [
+        "Oil valve leaking",
+        "Valve-on delay set without a valve"
+       ],
+       "checks": [
+        "Check oil valve; set delay to 0 if no valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "ErP 24",
+       "title": "Flame during postpurge",
+       "meaning": "Flame stayed lit during burner-off delay.",
+       "causes": [
+        "Oil valve not closing",
+        "Off delay set without a valve"
+       ],
+       "checks": [
+        "Check oil valve; set delay to 0 if no valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "ErP 25",
+       "title": "Manual reset required",
+       "meaning": "Oil primary or an option card is in manual-reset lockout.",
+       "causes": [
+        "Primary lockout",
+        "Open limit on option card"
+       ],
+       "checks": [
+        "Check option panel display",
+        "Fix cause and reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ErP 34",
+       "title": "Cad cell always low",
+       "meaning": "Cad cell reads low with no flame (flame out of sequence).",
+       "causes": [
+        "Light leak to cad cell",
+        "Bad cad cell or control"
+       ],
+       "checks": [
+        "Shield cad cell; unplug-test per manual"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "ErP 84",
+       "title": "Low water (LWCO card)",
+       "meaning": "LWCO option card sensed low water; auto-reset when refilled.",
+       "causes": [
+        "Low water"
+       ],
+       "checks": [
+        "Restore water level; find the leak"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "ErP 140",
+       "title": "LWCO probe signal low",
+       "meaning": "Probe may be dirty.",
+       "causes": [
+        "Coated probe"
+       ],
+       "checks": [
+        "Clean system and probe per manual"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ErP 141",
+       "title": "LWCO manual reset lockout",
+       "meaning": "Manual-reset low water limit tripped.",
+       "causes": [
+        "Low water"
+       ],
+       "checks": [
+        "Restore water and press the LWCO card reset"
+       ],
+       "severity": "safety"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "MPO-IQ Installation & Service Manual",
+       "url": "https://s3-us-west-2.amazonaws.com/catsy.782/MPO-IQ+IO+Manual.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://s3-us-west-2.amazonaws.com/catsy.782/MPO-IQ+IO+Manual.pdf (12 Troubleshooting, Tables 12-2 and 12-3, p.57-60)"
+     ],
+     "notes": "Current MPO-IQ ships with a Beckett 7565 primary; see that control for its own light codes and pump prime."
+    }
+   ]
+  },
+  {
+   "id": "boiler-controls",
+   "name": "Boiler & oil burner controls (cross-brand)",
+   "equipment": [
+    {
+     "id": "hydrolevel-hydrostat-3250plus",
+     "type": "boiler",
+     "name": "Hydrolevel HydroStat 3250-Plus / Fuel Smart HydroStat (boiler aquastat + LWCO)",
+     "models": [
+      "HydroStat 3250-Plus",
+      "3250-Plus",
+      "3250",
+      "3200",
+      "Fuel Smart HydroStat"
+     ],
+     "codeDisplay": "3-digit display plus LWCO ACTIVE, LWCO LOW WATER, ECONOMY ACTIVE and ECONOMY TARGET lights",
+     "codes": [
+      {
+       "code": "LWCO LOW WATER steady",
+       "title": "Low water",
+       "meaning": "HydroStat senses low water (Electro-Well) and blocks the burner.",
+       "causes": [
+        "Low boiler water",
+        "Probe/well problem"
+       ],
+       "checks": [
+        "Let boiler cool before adding water",
+        "Find the leak"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "LWCO LOW WATER blinking",
+       "title": "Manual-reset low water lockout",
+       "meaning": "Low water lasted 30 s in manual-reset mode; control locked out.",
+       "causes": [
+        "Low water"
+       ],
+       "checks": [
+        "Have the system checked, then press TEST/SETTINGS to reset"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "LWCO ACTIVE off",
+       "title": "No LWCO protection",
+       "meaning": "Control not installed with an Electro-Well, so low-water cutoff is not active.",
+       "causes": [
+        "Standard well used"
+       ],
+       "checks": [
+        "Install Electro-Well if LWCO protection is required"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Pur",
+       "title": "Thermal pre-purge",
+       "meaning": "Burner held off while residual boiler heat is sent to the zone.",
+       "causes": [
+        "Normal (feature on)"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "LCO",
+       "title": "LWCO test",
+       "meaning": "Shown while TEST/SETTINGS is held 5 s to test the low water cutoff.",
+       "causes": [
+        "Test in progress"
+       ],
+       "checks": [
+        "Release button"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "V8H manual (HydroStat operating section)",
+       "url": "https://s3-us-west-2.amazonaws.com/catsy.782/V8H+Residential+IO+Manual.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://s3-us-west-2.amazonaws.com/catsy.782/V8H+Residential+IO+Manual.pdf (11 Operating A, HydroStat 3250 PLUS, p.40-42)"
+     ],
+     "notes": "Used on many oil and gas boilers (U.S. Boiler V8H, etc.). LWCO only works with a Hydrolevel Electro-Well."
+    }
+   ]
+  }
+ ]
+}

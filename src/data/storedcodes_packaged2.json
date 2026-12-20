@@ -1,0 +1,23 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "lennox-rtu-m3-prodigy2-more",
+    "lennox-rtu-energence-ultra-inverter"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "where": "M3 unit controller display",
+   "how": [
+    "Main status screen shows up to two active alarms with code, alarming value (inverter code for 187-189) and time stamp.",
+    "All active alarms: DATA > ADVANCED STATUS > CURRENT ALARMS.",
+    "Logged alarms: DATA > HISTORY > ALARMS."
+   ],
+   "clear": [
+    "DATA > HISTORY > CLEAR ALARM HISTORY = YES."
+   ],
+   "notes": "Same history as the common M3 list. Alarm 176 is cleared at once but kept in history. Number of entries kept is not stated.",
+   "source": "https://www.lennox.com/dA/2b19b90e67/1069914%7E507241-07b.pdf (Alarm Status Display; Menu Interface - DATA); https://www.lennox.com/dA/526b549aa6/507242-07f.pdf (28.3)"
+  }
+ ]
+}

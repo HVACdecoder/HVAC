@@ -1,0 +1,833 @@
+{
+ "brands": [
+  {
+   "id": "lennox",
+   "name": "Lennox",
+   "family": [
+    "Allied Commercial"
+   ],
+   "equipment": [
+    {
+     "id": "lennox-rtu-m3-prodigy2-more",
+     "type": "packaged",
+     "name": "Prodigy 2.0 (M3) rooftops - additional alarm codes (less common)",
+     "models": [
+      "LGH",
+      "LCH",
+      "LGT",
+      "LCT",
+      "SGH",
+      "SCH",
+      "LHT",
+      "LHH",
+      "KGA",
+      "KCA",
+      "KHA",
+      "KGB",
+      "KCB",
+      "Energence",
+      "Strategos"
+     ],
+     "codeDisplay": "Alarm number and message on the M3 unit controller display. These are the remaining codes from the Prodigy 2.0 alarm table not in the common list.",
+     "manuals": [
+      {
+       "title": "Prodigy 2.0 (M3 Unit Controller) Application Guide",
+       "url": "https://www.lennox.com/dA/526b549aa6/507242-07f.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.lennox.com/dA/526b549aa6/507242-07f.pdf (Table 72 Prodigy 2.0 Alarm and Event Codes)"
+     ],
+     "notes": "Companion to the common M3 alarm list. Codes not listed in either set (2-3, 7, 9-11, 21, 31, 43, 46-48, 64, 70-72, 84, 87-90, 95-98, 104-105, 112-120, 127-128, 131, 133, 138, 142, 144-145, 152-164, 172, 178-181) are reserved; 185 is for engineering use.",
+     "codes": [
+      {
+       "code": "30",
+       "title": "Drain pan overflow shutdown (S149)",
+       "meaning": "Overflow switch opened; compressors locked out until the switch closes again, then restart after the error off-delay.",
+       "causes": [
+        "Blocked condensate drain or trap",
+        "Failed overflow switch"
+       ],
+       "checks": [
+        "Clear drain line and trap",
+        "Check the overflow switch S149 and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "37",
+       "title": "Strike 3 - compressor 3 freezestat (S53)",
+       "meaning": "Compressor 3 freezestat tripped the set number of times (default 3, Parameter 81); compressor locked out.",
+       "causes": [
+        "Low airflow / dirty filter or coil",
+        "Low charge",
+        "Low outdoor temperature"
+       ],
+       "checks": [
+        "Check filter, coil, airflow and charge",
+        "Clear the lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "39",
+       "title": "Strike 3 - compressor 4 freezestat (S95)",
+       "meaning": "Compressor 4 freezestat tripped the set number of times; compressor locked out.",
+       "causes": [
+        "Low airflow / dirty filter or coil",
+        "Low charge"
+       ],
+       "checks": [
+        "Check filter, coil, airflow and charge",
+        "Clear the lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "42",
+       "title": "Blower motor overload shutdown (S42/S135)",
+       "meaning": "Blower overload switch is open; unit stops and resumes after the error off-delay once it closes.",
+       "causes": [
+        "Overloaded or failing blower motor",
+        "Tight/misaligned belt or bearings"
+       ],
+       "checks": [
+        "Check external motor overloads",
+        "Check motor amps, belt and bearings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "61",
+       "title": "Strike 3 - heat 2 primary limit (S99)",
+       "meaning": "Heat section 2 primary limit opened the set number of times; heat section 2 locked out.",
+       "causes": [
+        "Low airflow",
+        "Failed limit"
+       ],
+       "checks": [
+        "Check airflow, filter and limit switch wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "63",
+       "title": "Strike 3 - heat 2 secondary limit (S100)",
+       "meaning": "Heat section 2 secondary limit opened the set number of times; locked out.",
+       "causes": [
+        "Low airflow",
+        "Failed limit"
+       ],
+       "checks": [
+        "Check airflow, limit switch and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "67",
+       "title": "Strike 3 - heat 2 combustion air switch (S45)",
+       "meaning": "Heat section 2 combustion air proving failed the set number of times.",
+       "causes": [
+        "Combustion air blower failure",
+        "Blocked vent or tubing",
+        "Bad switch"
+       ],
+       "checks": [
+        "Check combustion air motor, tubing and proof switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "69",
+       "title": "Strike 3 - heat 2 no gas valve proof (GV2)",
+       "meaning": "Heat section 2 failed to prove the gas valve/flame the set number of times.",
+       "causes": [
+        "No gas / low gas pressure",
+        "Ignition control or flame sensor fault",
+        "Gas valve failure"
+       ],
+       "checks": [
+        "Check ignition control, flame proving, gas valve 2 and gas supply"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "75",
+       "title": "Outdoor temperature sensor (RT17)",
+       "meaning": "Outdoor sensor reading out of range (open/short); clears by itself when back in range.",
+       "causes": [
+        "Open or shorted sensor",
+        "Wiring fault"
+       ],
+       "checks": [
+        "Check sensor resistance and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "80",
+       "title": "Add-on board communication problem",
+       "meaning": "M3 cannot talk to an add-on board (C3 or GP3); retries every 5 s and clears when communication returns.",
+       "causes": [
+        "Loose ribbon/cable",
+        "Add-on board not powered or failed"
+       ],
+       "checks": [
+        "Check add-on board connections and power"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "81",
+       "title": "Reheat setup error",
+       "meaning": "Reheat setup conflicts with the unit: supermarket reheat on a non-gas unit, or Humiditrol reheat with heat pump heat.",
+       "causes": [
+        "Wrong reheat configuration"
+       ],
+       "checks": [
+        "Correct the reheat settings"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "85",
+       "title": "Incorrect Humiditrol settings",
+       "meaning": "Configuration ID 1 position 1 is set to U; must be N (not installed) or H (Humiditrol). Clears when corrected.",
+       "causes": [
+        "Unconfigured option"
+       ],
+       "checks": [
+        "Set Configuration ID 1, position 1 correctly"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "93",
+       "title": "Backup mode",
+       "meaning": "Unit is running on its backup sensor (e.g., return air) because the room or network sensor was lost; returns to primary mode after a reset or 300 s of valid data.",
+       "causes": [
+        "Network communication lost",
+        "Zone sensor fault"
+       ],
+       "checks": [
+        "Check network / zone sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "94",
+       "title": "Bad zone sensor set point",
+       "meaning": "Heating and cooling set points violate the auto-changeover deadband.",
+       "causes": [
+        "Set points too close"
+       ],
+       "checks": [
+        "Re-enter set points that honor the deadband"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "100",
+       "title": "Air volume control setup error",
+       "meaning": "Air volume control is configured but the GP board/settings do not match.",
+       "causes": [
+        "GP board missing or not configured"
+       ],
+       "checks": [
+        "Check GP board installation and settings"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "101",
+       "title": "MGV control setup error",
+       "meaning": "Modulating gas valve control is configured but the GP board/settings do not match.",
+       "causes": [
+        "GP board missing or misconfigured"
+       ],
+       "checks": [
+        "Check GP board installation and settings"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "102",
+       "title": "GP control setup error",
+       "meaning": "General purpose (GP) board setup does not match the configuration.",
+       "causes": [
+        "GP board missing or misconfigured"
+       ],
+       "checks": [
+        "Check GP board installation and settings"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "103",
+       "title": "Advanced control setup error",
+       "meaning": "Configuration ID 1 settings are not valid for the advanced control option.",
+       "causes": [
+        "Wrong configuration"
+       ],
+       "checks": [
+        "Check M3 Configuration ID 1"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "108",
+       "title": "Duct supply high pressure (A30)",
+       "meaning": "Supply static stayed above the shutdown set point (Parameter 42) about 20 s; unit stops for the error off-time.",
+       "causes": [
+        "Closed dampers / VAV boxes",
+        "Sensor or tubing fault"
+       ],
+       "checks": [
+        "Check duct dampers, sensor and tubing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "109",
+       "title": "Strike 3 - duct supply pressure (A30)",
+       "meaning": "Static pressure errors (alarms 107/108) reached the strike limit (default 3, Parameter 43); unit locked out.",
+       "causes": [
+        "Repeated high static or sensor fault"
+       ],
+       "checks": [
+        "Fix the cause, then clear via the user interface or reset the M3"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "111",
+       "title": "Profile error",
+       "meaning": "Stored configuration profile could not be recovered; settings may have changed.",
+       "causes": [
+        "Corrupted configuration memory"
+       ],
+       "checks": [
+        "Verify all settings and re-run setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "130",
+       "title": "VFD bypass engaged",
+       "meaning": "The supply fan VFD bypass mode is active.",
+       "causes": [],
+       "checks": [
+        "Confirm why bypass is engaged; check the VFD"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "132",
+       "title": "VFD bypass not configured",
+       "meaning": "VFD bypass has not been selected; unit runs as if no bypass is installed.",
+       "causes": [],
+       "checks": [
+        "Configure bypass if it is installed"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "134",
+       "title": "Advanced airflow - low supply CFM",
+       "meaning": "Smart Airflow cannot reach its airflow target.",
+       "causes": [
+        "Dirty filter",
+        "Duct changes or restrictions"
+       ],
+       "checks": [
+        "Check filters, duct work and blower"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "136",
+       "title": "Advanced airflow - OA damper/economizer mechanical fault",
+       "meaning": "Outdoor air damper is stuck or the actuator has a problem.",
+       "causes": [
+        "Stuck damper",
+        "Failed actuator"
+       ],
+       "checks": [
+        "Check damper linkage and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "137",
+       "title": "Advanced airflow - low outdoor airflow",
+       "meaning": "Outdoor airflow is below the design ventilation target.",
+       "causes": [
+        "Damper not opening enough",
+        "Sensor/tubing issue"
+       ],
+       "checks": [
+        "Check damper, sensor and set points"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "139",
+       "title": "Advanced airflow - outdoor airflow too high",
+       "meaning": "Ventilation airflow is above target, wasting energy.",
+       "causes": [
+        "Damper open too far"
+       ],
+       "checks": [
+        "Check damper operation and set points"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "140",
+       "title": "Advanced airflow - CFM target unattainable (too low)",
+       "meaning": "Requested CFM is below what the blower can deliver; the alarming value shows on the display.",
+       "causes": [
+        "MSAV blower settings below the calibration range"
+       ],
+       "checks": [
+        "Verify MSAV blower settings and CFM targets"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "141",
+       "title": "Advanced airflow - CFM target unattainable (too high)",
+       "meaning": "Requested CFM is above what the blower can deliver.",
+       "causes": [
+        "Targets set above blower capacity"
+       ],
+       "checks": [
+        "Verify MSAV blower settings and CFM targets"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "143",
+       "title": "Advanced airflow - damper pressure error",
+       "meaning": "Outdoor air differential pressure sensor value is out of the valid range.",
+       "causes": [
+        "Tubing problem",
+        "High return duct resistance"
+       ],
+       "checks": [
+        "Check sensor tubing and return duct"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "148",
+       "title": "Advanced airflow configuration error",
+       "meaning": "Smart Airflow needs an economizer and an ECM blower.",
+       "causes": [
+        "Option enabled on an unsupported unit"
+       ],
+       "checks": [
+        "Check economizer and blower configuration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "149",
+       "title": "Outdoor air differential pressure sensor error",
+       "meaning": "OA damper differential pressure sensor fault.",
+       "causes": [
+        "Sensor or wiring fault"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "150",
+       "title": "Not economizing when outdoor air is suitable",
+       "meaning": "Economizer fault detection: damper did not open for free cooling.",
+       "causes": [
+        "Damper motor unplugged or disconnected"
+       ],
+       "checks": [
+        "Check actuator power, signal and linkage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "151",
+       "title": "Economizing when outdoor air is not suitable",
+       "meaning": "Economizer fault detection: damper is open when it should be closed.",
+       "causes": [
+        "Damper blocked or stuck open"
+       ],
+       "checks": [
+        "Check damper and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "166",
+       "title": "Combustion air switch stuck closed (GV1)",
+       "meaning": "Heat 1 pressure switch (S18) was closed before the combustion blower started.",
+       "causes": [
+        "Welded or jumpered switch",
+        "Blocked tubing holding pressure"
+       ],
+       "checks": [
+        "Check pressure switch S18 and tubing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "167",
+       "title": "Combustion air switch stuck closed (GV2)",
+       "meaning": "Heat 2 pressure switch (S45) was closed before the combustion blower started.",
+       "causes": [
+        "Welded or jumpered switch"
+       ],
+       "checks": [
+        "Check pressure switch S45 and tubing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "168",
+       "title": "Combustion air switch not open - lockout GV1",
+       "meaning": "Heat 1 locked out: the combustion air switch stayed closed the set number of times in one cycle (Parameter 72).",
+       "causes": [
+        "Stuck-closed pressure switch"
+       ],
+       "checks": [
+        "Replace/repair the switch; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "169",
+       "title": "Combustion air switch not open - lockout GV2",
+       "meaning": "Heat 2 locked out: the combustion air switch stayed closed the set number of times in one cycle.",
+       "causes": [
+        "Stuck-closed pressure switch"
+       ],
+       "checks": [
+        "Replace/repair the switch; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "170",
+       "title": "Power exhaust not configured",
+       "meaning": "Configuration ID 1 position 3 is U (unconfigured).",
+       "causes": [],
+       "checks": [
+        "Set the power exhaust option in setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "171",
+       "title": "Power exhaust configuration error",
+       "meaning": "Configuration ID 1 position 4 must be set when position 3 is configured.",
+       "causes": [],
+       "checks": [
+        "Correct Configuration ID 1 positions 3 and 4"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "174",
+       "title": "Zone bypass damper configuration error",
+       "meaning": "Room bypass damper is only allowed on units with B or T type blowers; clears when the conflict is fixed.",
+       "causes": [],
+       "checks": [
+        "Correct the bypass damper configuration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "175",
+       "title": "Invalid load shedding input configuration",
+       "meaning": "Load shedding input shares an input with another option (global, blower overload, drain pan, etc.).",
+       "causes": [],
+       "checks": [
+        "Move load shedding to an unused input"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "176",
+       "title": "S-BUS received obsolete M3 command",
+       "meaning": "A network main device sent an M2-style command; cleared immediately and logged in history.",
+       "causes": [
+        "Old BAS/ network programming"
+       ],
+       "checks": [
+        "Update the network integration"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "182",
+       "title": "Ultra: suction pressure sensor error",
+       "meaning": "Energence Ultra suction transducer reading invalid (below 30 psig); reading ignored. Alarm value 0 = tandem 1, 1 = tandem 2.",
+       "causes": [
+        "Failed transducer",
+        "Wiring at P333"
+       ],
+       "checks": [
+        "Check transducer 0-5 VDC signal and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "183",
+       "title": "Ultra: compressor 1 sump temperature sensor error",
+       "meaning": "Sump temperature sensor open, shorted or out of range (-30 to 150 F).",
+       "causes": [
+        "Failed sensor",
+        "Wiring or mounting"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "184",
+       "title": "Ultra: compressor 2 sump temperature sensor error",
+       "meaning": "Compressor 2 sump sensor fault. Alarm value 0 = tandem 1, 1 = tandem 2.",
+       "causes": [
+        "Failed sensor",
+        "Wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "187",
+       "title": "Inverter low level alarm",
+       "meaning": "Inverter reports a minor fault and slows the compressor; alarm value = inverter code (12, 13 or 14). Clears after the minimum off time.",
+       "causes": [
+        "High ambient",
+        "Dirty coil / fan problem",
+        "Charge problem"
+       ],
+       "checks": [
+        "Check outdoor fan, coil and charge",
+        "See inverter code table"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "188",
+       "title": "Inverter high level alarm",
+       "meaning": "Inverter fault stops the compressor for the minimum run time; alarm value = inverter code (21, 22, 23, 26, 28, 29, 61, 62, 75). Ten in one hour gives alarm 189.",
+       "causes": [
+        "Power quality",
+        "Compressor or inverter fault"
+       ],
+       "checks": [
+        "Look up the inverter code",
+        "Check supply voltage"
+       ],
+       "severity": "lockout"
+      }
+     ]
+    },
+    {
+     "id": "lennox-rtu-energence-ultra-inverter",
+     "type": "packaged",
+     "name": "Energence Ultra-High Efficiency 3-6 ton rooftops (LGH/LCH 036-074U) - inverter error codes (alarm value of M3 alarms 187/188/189)",
+     "models": [
+      "LGH036U",
+      "LGH048U",
+      "LGH060U",
+      "LGH072U",
+      "LGH074U",
+      "LCH036U",
+      "LCH048U",
+      "LCH060U",
+      "LCH072U",
+      "LCH074U",
+      "Energence Ultra"
+     ],
+     "codeDisplay": "Shown as the 'alarming value' with M3 alarm 187 (low level), 188 (high level) or 189 (fatal).",
+     "manuals": [
+      {
+       "title": "Prodigy 2.0 (M3 Unit Controller) Application Guide",
+       "url": "https://www.lennox.com/dA/526b549aa6/507242-07f.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.lennox.com/dA/526b549aa6/507242-07f.pdf (Table 72, alarms 187-189)"
+     ],
+     "notes": "Alarm 189 (fatal) is set after ten high-level events in one hour and needs a manual reset. See the unit service manual troubleshooting guide for detail.",
+     "codes": [
+      {
+       "code": "12",
+       "title": "High compressor current",
+       "meaning": "Inverter slows the compressor because compressor current is high (low level, alarm 187).",
+       "causes": [
+        "High head pressure",
+        "Dirty condenser coil",
+        "Fan problem"
+       ],
+       "checks": [
+        "Check condenser fans, coil and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "13",
+       "title": "High heat sink temperature",
+       "meaning": "Inverter heat sink is hot; compressor slowed (alarm 187).",
+       "causes": [
+        "High ambient",
+        "Blocked inverter cooling"
+       ],
+       "checks": [
+        "Check inverter cooling path and fan"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "14",
+       "title": "High PFC input current",
+       "meaning": "Power factor correction input current high; compressor slowed (alarm 187).",
+       "causes": [
+        "Low supply voltage",
+        "High load"
+       ],
+       "checks": [
+        "Check supply voltage and load"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "21",
+       "title": "Peak DC current",
+       "meaning": "Inverter tripped on peak DC current (alarm 188; repeated gives 189).",
+       "causes": [
+        "Compressor or inverter fault",
+        "Liquid slugging"
+       ],
+       "checks": [
+        "Check compressor windings and inverter"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "22",
+       "title": "Maximum current reached lockout",
+       "meaning": "Current limit reached and the inverter locked out (alarm 188/189).",
+       "causes": [
+        "Overload",
+        "Compressor fault"
+       ],
+       "checks": [
+        "Check charge, airflow and compressor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "23",
+       "title": "DC link low voltage",
+       "meaning": "DC bus voltage too low (alarm 188/189).",
+       "causes": [
+        "Low or sagging supply voltage",
+        "Inverter fault"
+       ],
+       "checks": [
+        "Measure supply voltage under load"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "26",
+       "title": "Locked rotor",
+       "meaning": "Compressor did not turn (alarm 188/189).",
+       "causes": [
+        "Seized compressor",
+        "Wiring/phase fault"
+       ],
+       "checks": [
+        "Check compressor wiring and windings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "28",
+       "title": "DC link high voltage",
+       "meaning": "DC bus voltage too high (alarm 188/189).",
+       "causes": [
+        "High supply voltage"
+       ],
+       "checks": [
+        "Measure supply voltage"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "29",
+       "title": "Compressor over current",
+       "meaning": "Compressor current over limit (alarm 188/189).",
+       "causes": [
+        "Overcharge",
+        "Dirty coil",
+        "Compressor fault"
+       ],
+       "checks": [
+        "Check charge, coil and compressor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "61",
+       "title": "Low outdoor ambient inverter lockout",
+       "meaning": "Inverter locked out because outdoor ambient is too low (alarm 188/189).",
+       "causes": [
+        "Ambient below operating limit"
+       ],
+       "checks": [
+        "Confirm ambient and low-ambient settings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "62",
+       "title": "High heat sink temperature lockout",
+       "meaning": "Inverter heat sink overheated and locked out (alarm 188/189).",
+       "causes": [
+        "Blocked inverter airflow",
+        "Fan failure"
+       ],
+       "checks": [
+        "Check inverter cooling"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "75",
+       "title": "Low input voltage",
+       "meaning": "Inverter input voltage too low (alarm 188/189).",
+       "causes": [
+        "Low line voltage",
+        "Loose connections"
+       ],
+       "checks": [
+        "Check supply voltage and connections"
+       ],
+       "severity": "lockout"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

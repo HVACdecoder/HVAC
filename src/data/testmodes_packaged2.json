@@ -1,0 +1,61 @@
+{
+ "match": [
+  {
+   "equipmentId": "lennox-rtu-m3-prodigy2-more",
+   "prefixes": [
+    "LGH",
+    "LCH",
+    "LGT",
+    "LCT",
+    "SGH",
+    "SCH",
+    "LHT",
+    "LHH",
+    "KGA",
+    "KCA",
+    "KHA",
+    "KGB",
+    "KCB"
+   ],
+   "source": "https://www.lennox.com/dA/526b549aa6/507242-07f.pdf"
+  },
+  {
+   "equipmentId": "lennox-rtu-energence-ultra-inverter",
+   "prefixes": [
+    "LGH036U",
+    "LGH048U",
+    "LGH060U",
+    "LGH072U",
+    "LGH074U",
+    "LCH036U",
+    "LCH048U",
+    "LCH060U",
+    "LCH072U",
+    "LCH074U"
+   ],
+   "source": "https://www.lennox.com/dA/526b549aa6/507242-07f.pdf (2.2.5.1 Energence LC/LG -036 through -074U: fully variable compressor)"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "lennox-rtu-m3-prodigy2-more",
+    "lennox-rtu-energence-ultra-inverter"
+   ],
+   "prefixes": [],
+   "name": "M3 service test menu",
+   "purpose": "Runs individual cooling, heating, blower, damper, exhaust and service-relay outputs from the M3 controller to verify components.",
+   "steps": [
+    "On the M3 display press SELECT, then go to SERVICE > TEST.",
+    "Choose the output to run (COOL stage, HEAT stage, BLOWER, DAMPER, EXHAUST, FANS, DEHUMIDIFIER or OUTPUTS > SERVICE RELAY).",
+    "Watch return/discharge temperatures (and CFM with Smart Airflow) while the output runs."
+   ],
+   "exit": "Press BACK to leave the test item; normal operation resumes.",
+   "warnings": [
+    "Live electrical and rotating parts with panels open."
+   ],
+   "source": "https://www.lennox.com/dA/2b19b90e67/1069914%7E507241-07b.pdf (Menu Interface - SERVICE > TEST)"
+  }
+ ],
+ "none": []
+}
