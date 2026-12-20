@@ -31,6 +31,50 @@
   },
   {
    "equipmentIds": [
+    "navien-nhb-h"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Front panel - Menu > 4. Error History",
+   "how": [
+    "Press Menu.",
+    "Select 4. Error History.",
+    "Ten most recent errors are listed, newest first."
+   ],
+   "source": "https://www.navieninc.com/downloads/nhb-h-installation-operational-manual-en/download (11.10 Viewing Error History)"
+  },
+  {
+   "equipmentIds": [
+    "lochinvar-noble"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Display - Installer menu > FAULT LOG",
+   "how": [
+    "Press the right-arrow button and enter the installer password.",
+    "Open FAULT LOG.",
+    "Last 10 lockouts are kept with date and time."
+   ],
+   "source": "https://assets.lochinvar.com/damroot/Original/10017/100275091_2000533998_I%26O_Rev_AN_(71382).pdf (11 Operating information, Error logging and Installer menu)"
+  },
+  {
+   "equipmentIds": [
+    "lochinvar-knight-firetube-khb-whb"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "SMART SYSTEM display - Last 10 Faults screen",
+   "how": [
+    "From the Status screen turn the NAVIGATION dial to scroll through the information screens.",
+    "Stop on the Last 10 Faults (History) screen."
+   ],
+   "clear": [
+    "Installer parameter \"Reset Last 10 Errors\"."
+   ],
+   "source": "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf (1 Status Screen Functions p.6; Table 1-4 parameters)"
+  },
+  {
+   "equipmentIds": [
     "weil-mclain-ultra-s3"
    ],
    "status": "last-n",

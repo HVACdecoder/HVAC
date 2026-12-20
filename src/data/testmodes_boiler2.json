@@ -74,6 +74,53 @@
    "source": "https://s3-us-west-2.amazonaws.com/catsy.782/V8H+Residential+IO+Manual.pdf"
   },
   {
+   "equipmentId": "navien-nhb",
+   "prefixes": [
+    "NHB055",
+    "NHB080",
+    "NHB110",
+    "NHB150"
+   ],
+   "source": "https://www.navieninc.com/downloads/nhb-manuals-installation-and-operation-manual-en/download"
+  },
+  {
+   "equipmentId": "navien-nhb-h",
+   "prefixes": [
+    "NHB055H",
+    "NHB080H",
+    "NHB110H",
+    "NHB150H"
+   ],
+   "source": "https://www.navieninc.com/downloads/nhb-h-installation-operational-manual-en/download"
+  },
+  {
+   "equipmentId": "navien-ncb-e",
+   "prefixes": [
+    "NCB150E",
+    "NCB180E",
+    "NCB210E",
+    "NCB240E"
+   ],
+   "source": "https://www.navieninc.com/downloads/ncb-e-manuals-installation-manual-en/download"
+  },
+  {
+   "equipmentId": "lochinvar-noble",
+   "prefixes": [
+    "NKB",
+    "NKC",
+    "NCF"
+   ],
+   "source": "https://assets.lochinvar.com/damroot/Original/10017/100275091_2000533998_I%26O_Rev_AN_(71382).pdf"
+  },
+  {
+   "equipmentId": "lochinvar-knight-firetube-khb-whb",
+   "prefixes": [
+    "KHB",
+    "WHB"
+   ],
+   "source": "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf"
+  },
+  {
    "equipmentId": "weil-mclain-ultra-s3",
    "prefixes": [
     "ULTRA"
@@ -172,6 +219,80 @@
     "Only works with a Hydrolevel Electro-Well"
    ],
    "source": "https://s3-us-west-2.amazonaws.com/catsy.782/V8H+Residential+IO+Manual.pdf (11 Operating, TEST/TESTING button, p.41-42)"
+  },
+  {
+   "equipmentIds": [
+    "navien-nhb-h"
+   ],
+   "prefixes": [
+    "NHB"
+   ],
+   "name": "Special Operations (forced 1st/2nd stage MIN/MAX)",
+   "purpose": "Locks the boiler at minimum or maximum firing for combustion checks.",
+   "steps": [
+    "Press Back and Menu together for 3 seconds.",
+    "Select 7. Special Operations.",
+    "Turn the dial to 1st MIN, 1st MAX, 2nd MIN or 2nd MAX and press the dial."
+   ],
+   "exit": "Select 1. Normal, or it returns to normal after 3 hours with no input.",
+   "source": "https://www.navieninc.com/downloads/nhb-h-installation-operational-manual-en/download (11.13.7 Setting the Special Operation Modes, p.117)"
+  },
+  {
+   "equipmentIds": [
+    "navien-nhb-h"
+   ],
+   "prefixes": [
+    "NHB"
+   ],
+   "name": "Air Purge Mode",
+   "purpose": "Runs the pump to purge air from the space heating or DHW piping.",
+   "steps": [
+    "Press Back and Menu together for 3 seconds.",
+    "Select 8. Air Purge Mode.",
+    "Choose SH pipe or DHW pipe air purge and press the dial."
+   ],
+   "exit": "Returns to normal after 15 minutes with no input, or press Back.",
+   "source": "https://www.navieninc.com/downloads/nhb-h-installation-operational-manual-en/download (11.13.8 Operating in Air Purge Mode, p.117)"
+  },
+  {
+   "equipmentIds": [
+    "lochinvar-noble"
+   ],
+   "prefixes": [
+    "NKB",
+    "NKC",
+    "NCF"
+   ],
+   "name": "Service Mode",
+   "purpose": "Forces a firing rate for combustion adjustment or troubleshooting.",
+   "steps": [
+    "Hold the right-arrow and down-arrow buttons together for 5 seconds.",
+    "Use up/down to change fan speed in 100 rpm steps; right arrow toggles high/low fire.",
+    "Test combustion at the flue plug in the vent adapter."
+   ],
+   "exit": "Press the left arrow to return to the Home screen.",
+   "warnings": [
+    "Combi: runs with diverter in space heating position, so a heating zone must be open"
+   ],
+   "source": "https://assets.lochinvar.com/damroot/Original/10017/100275091_2000533998_I%26O_Rev_AN_(71382).pdf (10 Start-up, Service Mode, p.66-67)"
+  },
+  {
+   "equipmentIds": [
+    "lochinvar-knight-firetube-khb-whb"
+   ],
+   "prefixes": [
+    "KHB",
+    "WHB"
+   ],
+   "name": "Service Mode",
+   "purpose": "Fires at ignition speed then up to full fire for combustion analysis.",
+   "steps": [
+    "Insert a thin wire in the pinhole button above RESET and hold 5 seconds.",
+    "Boiler lights at ignition speed then modulates to full fire.",
+    "Press the right arrow to switch between high and low fire; test at the vent connector plug."
+   ],
+   "exit": "Ends after the Service Mode Delay (default 10 min) with no key presses.",
+   "source": "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf (3 Combustion Analysis Procedure, p.49; Service Mode Delay p.21)"
   },
   {
    "equipmentIds": [

@@ -1683,6 +1683,1892 @@
    ]
   },
   {
+   "id": "navien",
+   "name": "Navien",
+   "equipment": [
+    {
+     "id": "navien-nhb",
+     "type": "boiler",
+     "name": "NHB condensing boilers (heat only, first generation)",
+     "models": [
+      "NHB-055",
+      "NHB-080",
+      "NHB-110",
+      "NHB-150"
+     ],
+     "codeDisplay": "Front panel shows E### error code",
+     "codes": [
+      {
+       "code": "E001",
+       "title": "Heat exchanger overheat",
+       "meaning": "Heat exchanger temperature went over its limit.",
+       "causes": [
+        "Low system flow",
+        "Air in system",
+        "Scaled heat exchanger"
+       ],
+       "checks": [
+        "Check pump and valves",
+        "Purge air",
+        "Check system pressure"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E003",
+       "title": "Ignition failure",
+       "meaning": "Burner did not light after the ignition tries.",
+       "causes": [
+        "Gas supply valve closed",
+        "Low gas pressure",
+        "Igniter or flame rod problem",
+        "Venting/condensate issue"
+       ],
+       "checks": [
+        "Confirm gas valve open and inlet pressure",
+        "Inspect igniter and flame rod"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E004",
+       "title": "False flame",
+       "meaning": "Flame sensed when burner should be off.",
+       "causes": [
+        "Poor electrical ground",
+        "Gas valve leaking"
+       ],
+       "checks": [
+        "Check ground at power cord",
+        "Check gas valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E012",
+       "title": "Flame loss",
+       "meaning": "Flame went out during operation.",
+       "causes": [
+        "Gas supply",
+        "Dirty intake air filter",
+        "Poor ground",
+        "Blocked vent or condensate"
+       ],
+       "checks": [
+        "Check gas, vent and condensate trap",
+        "Clean intake filter",
+        "Check ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E016",
+       "title": "Heat exchanger overheat",
+       "meaning": "Heat exchanger overheated (high limit).",
+       "causes": [
+        "Clogged heating return filter",
+        "Low flow",
+        "Scaled heat exchanger"
+       ],
+       "checks": [
+        "Clean return filter",
+        "Check flow; flush heat exchanger"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E030",
+       "title": "Exhaust overheat",
+       "meaning": "Exhaust temperature too high.",
+       "causes": [
+        "Low flow",
+        "Dirty heat exchanger"
+       ],
+       "checks": [
+        "Check flow and filters; inspect heat exchanger"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E046",
+       "title": "Heat exchanger limit sensor fault",
+       "meaning": "Heat exchanger overheat sensor/limit circuit abnormal.",
+       "causes": [
+        "Loose thermistor connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check thermistor connector and sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E047",
+       "title": "Exhaust thermistor/thermostat fault",
+       "meaning": "Exhaust temperature sensor abnormal.",
+       "causes": [
+        "Loose connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check exhaust thermistor connector"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E060",
+       "title": "Dual venturi fault",
+       "meaning": "Dual venturi not operating correctly.",
+       "causes": [
+        "Venturi stuck or wiring"
+       ],
+       "checks": [
+        "Check dual venturi"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E109",
+       "title": "Fan motor fault",
+       "meaning": "Fan speed abnormal.",
+       "causes": [
+        "Dirty intake air filter",
+        "Blocked vent",
+        "Fan or wiring"
+       ],
+       "checks": [
+        "Clean intake filter",
+        "Check fan and venting"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E110",
+       "title": "Exhaust blockage / air pressure",
+       "meaning": "Air pressure switch or vent blockage detected.",
+       "causes": [
+        "Blocked exhaust",
+        "Dirty intake filter"
+       ],
+       "checks": [
+        "Clear vent; clean intake filter"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E205",
+       "title": "Supply thermistor fault",
+       "meaning": "Heating supply sensor open or shorted.",
+       "causes": [
+        "Loose connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check thermistor and connector"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E218",
+       "title": "Return thermistor fault",
+       "meaning": "Heating return sensor open or shorted.",
+       "causes": [
+        "Loose connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check thermistor and connector"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E271",
+       "title": "Temperature differential limit",
+       "meaning": "Supply/return difference over the limit.",
+       "causes": [
+        "Low flow"
+       ],
+       "checks": [
+        "Check pump and flow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E278",
+       "title": "System supply sensor fault",
+       "meaning": "External system supply sensor not detected.",
+       "causes": [
+        "Sensor wiring"
+       ],
+       "checks": [
+        "Check sensor connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E279",
+       "title": "System return sensor fault",
+       "meaning": "External system return sensor not detected.",
+       "causes": [
+        "Sensor wiring"
+       ],
+       "checks": [
+        "Check sensor connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E291",
+       "title": "Return hotter than supply",
+       "meaning": "Return temperature exceeds supply.",
+       "causes": [
+        "Reversed piping",
+        "Reversed pump"
+       ],
+       "checks": [
+        "Check piping and pump direction"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E302",
+       "title": "Low water pressure",
+       "meaning": "System pressure too low.",
+       "causes": [
+        "Leak",
+        "Low fill pressure"
+       ],
+       "checks": [
+        "Fill to proper pressure; find leak"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E352",
+       "title": "High water pressure",
+       "meaning": "System pressure too high.",
+       "causes": [
+        "Bad expansion tank",
+        "Fill valve passing"
+       ],
+       "checks": [
+        "Check expansion tank and fill valve"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E353",
+       "title": "Water pressure sensor fault",
+       "meaning": "Water pressure sensor abnormal.",
+       "causes": [
+        "Sensor or wiring"
+       ],
+       "checks": [
+        "Check water pressure sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E515",
+       "title": "PCB fault",
+       "meaning": "Main board abnormal.",
+       "causes": [
+        "PCB / poor ground"
+       ],
+       "checks": [
+        "Check ground and PCB connections; reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E517",
+       "title": "DIP switch fault",
+       "meaning": "DIP switch setting invalid.",
+       "causes": [
+        "Wrong DIP setting"
+       ],
+       "checks": [
+        "Check DIP switch settings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E594",
+       "title": "EEPROM fault",
+       "meaning": "Board memory error.",
+       "causes": [
+        "PCB"
+       ],
+       "checks": [
+        "Check PCB"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E615",
+       "title": "Memory/MCU fault",
+       "meaning": "Input/memory error.",
+       "causes": [
+        "PCB connections"
+       ],
+       "checks": [
+        "Check PCB connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E736",
+       "title": "Cascade communication",
+       "meaning": "Cascade link lost.",
+       "causes": [
+        "Cascade cable"
+       ],
+       "checks": [
+        "Check cascade cable"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E740",
+       "title": "Outdoor sensor fault",
+       "meaning": "Outdoor sensor not detected (only when outdoor reset is on).",
+       "causes": [
+        "Sensor wiring",
+        "Reset curve set without sensor"
+       ],
+       "checks": [
+        "Check sensor wiring and outdoor reset setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E777",
+       "title": "LWCO activated",
+       "meaning": "External/internal low water cutoff opened.",
+       "causes": [
+        "Low water",
+        "LWCO wiring"
+       ],
+       "checks": [
+        "Check water level and LWCO wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E782",
+       "title": "Front panel communication",
+       "meaning": "Main board lost the front panel.",
+       "causes": [
+        "Panel cable"
+       ],
+       "checks": [
+        "Check panel connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E784",
+       "title": "Zone controller communication",
+       "meaning": "Lost contact with external zone controller.",
+       "causes": [
+        "Wiring/settings"
+       ],
+       "checks": [
+        "Check wiring and settings"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "NHB Installation & Operation Manual",
+       "url": "https://www.navieninc.com/downloads/nhb-manuals-installation-and-operation-manual-en/download",
+       "kind": "install"
+      },
+      {
+       "title": "NHB User Information Manual",
+       "url": "https://www.navieninc.com/downloads/nhb-manuals-user-information-manual-en/download",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://www.navieninc.com/downloads/nhb-manuals-user-information-manual-en/download (5.2 Understanding Error Codes, p.21)"
+     ],
+     "notes": "Manual lists reset type per code (auto, manual, power-on reset, alarm only)."
+    },
+    {
+     "id": "navien-nhb-h",
+     "type": "boiler",
+     "name": "NHB-H condensing boilers (heat only, H generation)",
+     "models": [
+      "NHB-055H",
+      "NHB-080H",
+      "NHB-110H",
+      "NHB-150H"
+     ],
+     "codeDisplay": "Front panel shows E### with description; last 10 errors in Menu > 4. Error History",
+     "codes": [
+      {
+       "code": "E001",
+       "title": "Heat exchanger overheat",
+       "meaning": "Heat exchanger temperature went over its limit.",
+       "causes": [
+        "Low system flow",
+        "Air in system",
+        "Scaled heat exchanger"
+       ],
+       "checks": [
+        "Check pump and valves",
+        "Purge air",
+        "Check system pressure"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E003",
+       "title": "Ignition failure",
+       "meaning": "Burner did not light after the ignition tries.",
+       "causes": [
+        "Gas supply valve closed",
+        "Low gas pressure",
+        "Igniter or flame rod problem",
+        "Venting/condensate issue"
+       ],
+       "checks": [
+        "Confirm gas valve open and inlet pressure",
+        "Inspect igniter and flame rod"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E004",
+       "title": "False flame",
+       "meaning": "Flame sensed when burner should be off.",
+       "causes": [
+        "Poor electrical ground",
+        "Gas valve leaking"
+       ],
+       "checks": [
+        "Check ground at power cord",
+        "Check gas valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E012",
+       "title": "Flame loss",
+       "meaning": "Flame went out during operation.",
+       "causes": [
+        "Gas supply",
+        "Dirty intake air filter",
+        "Poor ground",
+        "Blocked vent or condensate"
+       ],
+       "checks": [
+        "Check gas, vent and condensate trap",
+        "Clean intake filter",
+        "Check ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E016",
+       "title": "Heat exchanger overheat",
+       "meaning": "Heat exchanger overheated (high limit).",
+       "causes": [
+        "Clogged heating return filter",
+        "Low flow",
+        "Scaled heat exchanger"
+       ],
+       "checks": [
+        "Clean return filter",
+        "Check flow; flush heat exchanger"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E030",
+       "title": "Exhaust overheat",
+       "meaning": "Exhaust temperature too high.",
+       "causes": [
+        "Low flow",
+        "Dirty heat exchanger"
+       ],
+       "checks": [
+        "Check flow and filters; inspect heat exchanger"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E046",
+       "title": "Heat exchanger limit sensor fault",
+       "meaning": "Heat exchanger overheat sensor/limit circuit abnormal.",
+       "causes": [
+        "Loose thermistor connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check thermistor connector and sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E047",
+       "title": "Exhaust thermistor/thermostat fault",
+       "meaning": "Exhaust temperature sensor abnormal.",
+       "causes": [
+        "Loose connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check exhaust thermistor connector"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E060",
+       "title": "Dual venturi fault",
+       "meaning": "Dual venturi not operating correctly.",
+       "causes": [
+        "Venturi stuck or wiring"
+       ],
+       "checks": [
+        "Check dual venturi"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E109",
+       "title": "Fan motor fault",
+       "meaning": "Fan speed abnormal.",
+       "causes": [
+        "Dirty intake air filter",
+        "Blocked vent",
+        "Fan or wiring"
+       ],
+       "checks": [
+        "Clean intake filter",
+        "Check fan and venting"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E110",
+       "title": "Exhaust blockage / air pressure",
+       "meaning": "Air pressure switch or vent blockage detected.",
+       "causes": [
+        "Blocked exhaust",
+        "Dirty intake filter"
+       ],
+       "checks": [
+        "Clear vent; clean intake filter"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E205",
+       "title": "Supply thermistor fault",
+       "meaning": "Heating supply sensor open or shorted.",
+       "causes": [
+        "Loose connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check thermistor and connector"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E218",
+       "title": "Return thermistor fault",
+       "meaning": "Heating return sensor open or shorted.",
+       "causes": [
+        "Loose connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check thermistor and connector"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E278",
+       "title": "System supply sensor fault",
+       "meaning": "External system supply sensor not detected.",
+       "causes": [
+        "Sensor wiring"
+       ],
+       "checks": [
+        "Check sensor connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E279",
+       "title": "System return sensor fault",
+       "meaning": "External system return sensor not detected.",
+       "causes": [
+        "Sensor wiring"
+       ],
+       "checks": [
+        "Check sensor connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E291",
+       "title": "Return hotter than supply",
+       "meaning": "Return temperature exceeds supply.",
+       "causes": [
+        "Reversed piping",
+        "Reversed pump"
+       ],
+       "checks": [
+        "Check piping and pump direction"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E302",
+       "title": "Low water pressure",
+       "meaning": "System pressure too low.",
+       "causes": [
+        "Leak",
+        "Low fill pressure"
+       ],
+       "checks": [
+        "Fill to proper pressure; find leak"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E352",
+       "title": "High water pressure",
+       "meaning": "System pressure too high.",
+       "causes": [
+        "Bad expansion tank",
+        "Fill valve passing"
+       ],
+       "checks": [
+        "Check expansion tank and fill valve"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E353",
+       "title": "Water pressure sensor fault",
+       "meaning": "Water pressure sensor abnormal.",
+       "causes": [
+        "Sensor or wiring"
+       ],
+       "checks": [
+        "Check water pressure sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E480",
+       "title": "DHW tank sensor not detected",
+       "meaning": "Indirect tank sensor missing.",
+       "causes": [
+        "Sensor wiring"
+       ],
+       "checks": [
+        "Check sensor connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E515",
+       "title": "PCB fault",
+       "meaning": "Main board abnormal.",
+       "causes": [
+        "PCB / poor ground"
+       ],
+       "checks": [
+        "Check ground and PCB connections; reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E517",
+       "title": "DIP switch fault",
+       "meaning": "DIP switch setting invalid.",
+       "causes": [
+        "Wrong DIP setting"
+       ],
+       "checks": [
+        "Check DIP switch settings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E594",
+       "title": "EEPROM fault",
+       "meaning": "Board memory error.",
+       "causes": [
+        "PCB"
+       ],
+       "checks": [
+        "Check PCB"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E615",
+       "title": "Memory/MCU fault",
+       "meaning": "Input/memory error.",
+       "causes": [
+        "PCB connections"
+       ],
+       "checks": [
+        "Check PCB connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E736",
+       "title": "Cascade communication",
+       "meaning": "Cascade link lost.",
+       "causes": [
+        "Cascade cable"
+       ],
+       "checks": [
+        "Check cascade cable"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E740",
+       "title": "Outdoor sensor fault",
+       "meaning": "Outdoor sensor not detected (only when outdoor reset is on).",
+       "causes": [
+        "Sensor wiring",
+        "Reset curve set without sensor"
+       ],
+       "checks": [
+        "Check sensor wiring and outdoor reset setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E762",
+       "title": "Vent pipe not fully inserted",
+       "meaning": "Vent pipe not seated in exhaust collar.",
+       "causes": [
+        "Vent not inserted 2-3/4 in."
+       ],
+       "checks": [
+        "Insert pipe fully into exhaust collar"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E777",
+       "title": "LWCO activated",
+       "meaning": "External/internal low water cutoff opened.",
+       "causes": [
+        "Low water",
+        "LWCO wiring"
+       ],
+       "checks": [
+        "Check water level and LWCO wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E782",
+       "title": "Front panel communication",
+       "meaning": "Main board lost the front panel.",
+       "causes": [
+        "Panel cable"
+       ],
+       "checks": [
+        "Check panel connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E784",
+       "title": "Zone controller communication",
+       "meaning": "Lost contact with external zone controller.",
+       "causes": [
+        "Wiring/settings"
+       ],
+       "checks": [
+        "Check wiring and settings"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E786",
+       "title": "Wrong front panel",
+       "meaning": "Front panel version not correct.",
+       "causes": [
+        "Wrong part"
+       ],
+       "checks": [
+        "Check panel version"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E788",
+       "title": "Gas type setting",
+       "meaning": "Gas type DIP setting wrong.",
+       "causes": [
+        "Wrong DIP setting"
+       ],
+       "checks": [
+        "Check DIP switch gas setting"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "NHB-H Installation & Operation Manual",
+       "url": "https://www.navieninc.com/downloads/nhb-h-installation-operational-manual-en/download",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.navieninc.com/downloads/nhb-h-installation-operational-manual-en/download (11.14 Understanding Error Codes, p.118-119)"
+     ],
+     "notes": "Level 1 errors clear automatically or with the Power button once fixed."
+    },
+    {
+     "id": "navien-ncb-e",
+     "type": "boiler",
+     "name": "NCB-E combi boilers",
+     "models": [
+      "NCB-150E",
+      "NCB-180E",
+      "NCB-210E",
+      "NCB-240E"
+     ],
+     "codeDisplay": "Front panel shows E### error code",
+     "codes": [
+      {
+       "code": "E003",
+       "title": "Ignition failure",
+       "meaning": "Burner did not light after the ignition tries.",
+       "causes": [
+        "Gas supply valve closed",
+        "Low gas pressure",
+        "Igniter or flame rod problem",
+        "Venting/condensate issue"
+       ],
+       "checks": [
+        "Confirm gas valve open and inlet pressure",
+        "Inspect igniter and flame rod"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E004",
+       "title": "False flame",
+       "meaning": "Flame sensed when burner should be off.",
+       "causes": [
+        "Poor electrical ground",
+        "Gas valve leaking"
+       ],
+       "checks": [
+        "Check ground at power cord",
+        "Check gas valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E012",
+       "title": "Flame loss",
+       "meaning": "Flame went out during operation.",
+       "causes": [
+        "Gas supply",
+        "Dirty intake air filter",
+        "Poor ground",
+        "Blocked vent or condensate"
+       ],
+       "checks": [
+        "Check gas, vent and condensate trap",
+        "Clean intake filter",
+        "Check ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E016",
+       "title": "Heat exchanger overheat",
+       "meaning": "Heat exchanger overheated (high limit).",
+       "causes": [
+        "Clogged heating return filter",
+        "Low flow",
+        "Scaled heat exchanger"
+       ],
+       "checks": [
+        "Clean return filter",
+        "Check flow; flush heat exchanger"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E030",
+       "title": "Exhaust overheat",
+       "meaning": "Exhaust temperature too high.",
+       "causes": [
+        "Low flow",
+        "Dirty heat exchanger"
+       ],
+       "checks": [
+        "Check flow and filters; inspect heat exchanger"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E046",
+       "title": "Heat exchanger limit sensor fault",
+       "meaning": "Heat exchanger overheat sensor/limit circuit abnormal.",
+       "causes": [
+        "Loose thermistor connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check thermistor connector and sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E047",
+       "title": "Exhaust thermistor/thermostat fault",
+       "meaning": "Exhaust temperature sensor abnormal.",
+       "causes": [
+        "Loose connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check exhaust thermistor connector"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E060",
+       "title": "Dual venturi fault",
+       "meaning": "Dual venturi not operating correctly.",
+       "causes": [
+        "Venturi stuck or wiring"
+       ],
+       "checks": [
+        "Check dual venturi"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E109",
+       "title": "Fan motor fault",
+       "meaning": "Fan speed abnormal.",
+       "causes": [
+        "Dirty intake air filter",
+        "Blocked vent",
+        "Fan or wiring"
+       ],
+       "checks": [
+        "Clean intake filter",
+        "Check fan and venting"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E110",
+       "title": "Exhaust blockage / air pressure",
+       "meaning": "Air pressure switch or vent blockage detected.",
+       "causes": [
+        "Blocked exhaust",
+        "Dirty intake filter"
+       ],
+       "checks": [
+        "Clear vent; clean intake filter"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E205",
+       "title": "Supply thermistor fault",
+       "meaning": "Heating supply sensor open or shorted.",
+       "causes": [
+        "Loose connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check thermistor and connector"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E218",
+       "title": "Return thermistor fault",
+       "meaning": "Heating return sensor open or shorted.",
+       "causes": [
+        "Loose connector",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check thermistor and connector"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E351",
+       "title": "Auto feeder fault",
+       "meaning": "Make-up water (auto feeder) valve abnormal; e.g. pressure not restored within the fill time.",
+       "causes": [
+        "Fill valve problem",
+        "Supply water off",
+        "Leak"
+       ],
+       "checks": [
+        "Check cold water supply and feeder valve"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E352",
+       "title": "High water pressure",
+       "meaning": "System pressure too high.",
+       "causes": [
+        "Bad expansion tank",
+        "Fill valve passing"
+       ],
+       "checks": [
+        "Check expansion tank and fill valve"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E353",
+       "title": "Water pressure sensor fault",
+       "meaning": "Water pressure sensor abnormal.",
+       "causes": [
+        "Sensor or wiring"
+       ],
+       "checks": [
+        "Check water pressure sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E407",
+       "title": "DHW outlet thermistor fault",
+       "meaning": "Hot water outlet sensor open or shorted.",
+       "causes": [
+        "Sensor or wiring"
+       ],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E421",
+       "title": "Cold inlet thermistor fault",
+       "meaning": "Cold water inlet sensor open or shorted.",
+       "causes": [
+        "Sensor or wiring"
+       ],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E439",
+       "title": "Flow sensor fault",
+       "meaning": "DHW flow sensor abnormal.",
+       "causes": [
+        "Flow sensor"
+       ],
+       "checks": [
+        "Reset from front panel; check sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E515",
+       "title": "PCB fault",
+       "meaning": "Main board abnormal.",
+       "causes": [
+        "PCB / poor ground"
+       ],
+       "checks": [
+        "Check ground and PCB connections; reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E517",
+       "title": "DIP switch fault",
+       "meaning": "DIP switch setting invalid.",
+       "causes": [
+        "Wrong DIP setting"
+       ],
+       "checks": [
+        "Check DIP switch settings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E594",
+       "title": "EEPROM fault",
+       "meaning": "Board memory error.",
+       "causes": [
+        "PCB"
+       ],
+       "checks": [
+        "Check PCB"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E615",
+       "title": "Memory/MCU fault",
+       "meaning": "Input/memory error.",
+       "causes": [
+        "PCB connections"
+       ],
+       "checks": [
+        "Check PCB connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E736",
+       "title": "Cascade communication",
+       "meaning": "Cascade link lost.",
+       "causes": [
+        "Cascade cable"
+       ],
+       "checks": [
+        "Check cascade cable"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E740",
+       "title": "Outdoor sensor fault",
+       "meaning": "Outdoor sensor not detected (only when outdoor reset is on).",
+       "causes": [
+        "Sensor wiring",
+        "Reset curve set without sensor"
+       ],
+       "checks": [
+        "Check sensor wiring and outdoor reset setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E777",
+       "title": "LWCO activated",
+       "meaning": "External/internal low water cutoff opened.",
+       "causes": [
+        "Low water",
+        "LWCO wiring"
+       ],
+       "checks": [
+        "Check water level and LWCO wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E782",
+       "title": "Front panel communication",
+       "meaning": "Main board lost the front panel.",
+       "causes": [
+        "Panel cable"
+       ],
+       "checks": [
+        "Check panel connections"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "NCB-E Installation & Operation Manual",
+       "url": "https://www.navieninc.com/downloads/ncb-e-manuals-installation-manual-en/download",
+       "kind": "install"
+      },
+      {
+       "title": "NCB-E User Information Manual",
+       "url": "https://www.navieninc.com/downloads/ncb-e-manuals-user-information-manual-en/download",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://www.navieninc.com/downloads/ncb-e-manuals-user-information-manual-en/download (5.2 Understanding Error Codes, p.21)"
+     ],
+     "notes": "E351 = auto-feeder (make-up water) fault; see install manual for the 5-minute fill limit."
+    }
+   ]
+  },
+  {
+   "id": "aosmith",
+   "name": "A. O. Smith",
+   "equipment": [
+    {
+     "id": "lochinvar-noble",
+     "type": "boiler",
+     "name": "Lochinvar Noble fire-tube boiler / combi (NKB, NKC, NCF)",
+     "models": [
+      "NKB080",
+      "NKB110",
+      "NKB150",
+      "NKB199",
+      "NKC110",
+      "NKC150",
+      "NKC199",
+      "NCF110",
+      "NCF150",
+      "NCF199"
+     ],
+     "codeDisplay": "LCD shows fault name; manual-reset faults need RESET on the display",
+     "codes": [
+      {
+       "code": "Memory Error",
+       "title": "Corrupted parameters",
+       "meaning": "Control found corrupted parameter settings.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Replace control module"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Fan Speed",
+       "title": "Fan speed out of range",
+       "meaning": "Fan RPM outside target tolerance; manual reset.",
+       "causes": [
+        "Vent/intake too long or blocked",
+        "Fan wiring",
+        "Bad fan",
+        "Blown fuse F2"
+       ],
+       "checks": [
+        "Check vent lengths and terminations",
+        "Check fan wiring; replace fan or fuse F2"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LWCO",
+       "title": "Low water cutoff open",
+       "meaning": "LWCO not making; manual reset.",
+       "causes": [
+        "Low water / air",
+        "Boiler pump not running",
+        "Closed valves",
+        "Jumper 11-12 loose",
+        "Blown fuse F3"
+       ],
+       "checks": [
+        "Fill and purge",
+        "Check pump and valves",
+        "Check jumper and fuse F3"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Flame Sequence",
+       "title": "False flame",
+       "meaning": "Flame signal with gas valve off; manual reset.",
+       "causes": [
+        "Gas valve leaking",
+        "Polarity / voltage feedback",
+        "Dirty flame rod"
+       ],
+       "checks": [
+        "Verify no flame; replace valve if flame present",
+        "Check polarity and wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Outlet ARHL",
+       "title": "Auto-reset high limit",
+       "meaning": "Outlet water passed the auto-reset high limit.",
+       "causes": [
+        "Air in system",
+        "Pump not running",
+        "Bad piping",
+        "Diverter valve (combi)"
+       ],
+       "checks": [
+        "Check pump voltage and operation",
+        "Purge air",
+        "Check sensor ohms"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Air Pressure Switch",
+       "title": "Air pressure switch open",
+       "meaning": "APS contacts open; manual reset.",
+       "causes": [
+        "Intake too long or blocked",
+        "Blocked reference hoses",
+        "Dirty burner/heat exchanger",
+        "Bad switch"
+       ],
+       "checks": [
+        "Check intake and hoses",
+        "Inspect burner and heat exchanger"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "AUX Limit Fault",
+       "title": "Aux limit open",
+       "meaning": "Auxiliary limit device is open.",
+       "causes": [
+        "Aux limit tripped",
+        "Wiring"
+       ],
+       "checks": [
+        "Check aux limit and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Flame Fail: Running",
+       "title": "Flame lost 4 times",
+       "meaning": "Flame lost four times on one call; manual reset.",
+       "causes": [
+        "Electrode/ground",
+        "Gas pressure (NG 4-14 in. w.c., LP 8-14)",
+        "Gas valve hose",
+        "Vent problem"
+       ],
+       "checks": [
+        "Inspect electrode and ground",
+        "Check gas pressure and vent"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Flame Fail: Ignition",
+       "title": "Ignition failure",
+       "meaning": "Failed to prove burner after several tries; manual reset.",
+       "causes": [
+        "No 24 VAC to gas valve",
+        "Valve not opening",
+        "Flame sensor",
+        "Dirty burner/HX",
+        "Sticky venturi flapper"
+       ],
+       "checks": [
+        "Check 24 VAC at board during ignition",
+        "Check valve outlet pressure change",
+        "Clean flame sensor, burner, venturi"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Flue Temp Limit / Flue Temp High",
+       "title": "Flue temperature high",
+       "meaning": "Stack temperature over set limits.",
+       "causes": [
+        "Dirty heat exchanger",
+        "Bad flue sensor",
+        "Vent blockage"
+       ],
+       "checks": [
+        "Clean HX; measure flue sensor; check vent"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Outlet MRHL",
+       "title": "Manual-reset high limit",
+       "meaning": "Outlet passed manual-reset high limit; manual reset.",
+       "causes": [
+        "Air",
+        "Pump not running",
+        "Bad piping"
+       ],
+       "checks": [
+        "Check pump and purge air"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Outlet Temp High",
+       "title": "Outlet temperature high",
+       "meaning": "Outlet over maximum outlet temperature.",
+       "causes": [
+        "Low flow",
+        "Diverter valve (combi)"
+       ],
+       "checks": [
+        "Check pump and sensors"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Outlet Temp DIFF",
+       "title": "Outlet sensors disagree",
+       "meaning": "The two outlet sensors differ too much; manual reset.",
+       "causes": [
+        "Sensor wiring",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Measure sensor ohms vs table; replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Flue Sensor Fault",
+       "title": "Flue sensor open/short",
+       "meaning": "One or both flue sensors open or shorted; manual reset.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure sensor; replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Outlet Sensor Fault",
+       "title": "Outlet sensor open/short",
+       "meaning": "One or both outlet sensors open or shorted; manual reset.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure sensor; replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Inlet Sensor Fault",
+       "title": "Inlet sensor open",
+       "meaning": "Inlet sensor open; manual reset.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure sensor; replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Lockout Inlet Sensor Fault",
+       "title": "Inlet sensor disconnected/shorted",
+       "meaning": "Inlet sensor disconnected or shorted.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Repair wiring or replace sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Set Point Met",
+       "title": "Setpoint met",
+       "meaning": "Temperature reached setpoint +10 F.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Anti-Cycling",
+       "title": "Anti-cycling delay",
+       "meaning": "New call came too soon after last; released after 60 s or 10 F drop.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Delta T High",
+       "title": "Temperature rise high",
+       "meaning": "Rise across heat exchanger over limit; fan speed limited above 55 F.",
+       "causes": [
+        "Low flow",
+        "Pump speed/size"
+       ],
+       "checks": [
+        "Check pump and piping"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Low Voltage",
+       "title": "Low line voltage",
+       "meaning": "120 VAC input under 80 VAC; demands blocked.",
+       "causes": [
+        "Supply voltage"
+       ],
+       "checks": [
+        "Check supply and wire size"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "No Flue Temp Change",
+       "title": "Flue temp did not rise",
+       "meaning": "Flue temperature did not change after firing.",
+       "causes": [
+        "Flue sensor/wiring"
+       ],
+       "checks": [
+        "Check flue sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Combi Sensor Fault",
+       "title": "DHW sensor missing (combi)",
+       "meaning": "DHW sensor not connected.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check DHW sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Outdoor Sensor Missing",
+       "title": "Outdoor sensor fault",
+       "meaning": "Outdoor sensor open or shorted.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure sensor"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Noble Fire Tube Installation & Service Manual",
+       "url": "https://assets.lochinvar.com/damroot/Original/10017/100275091_2000533998_I%26O_Rev_AN_(71382).pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://assets.lochinvar.com/damroot/Original/10017/100275091_2000533998_I%26O_Rev_AN_(71382).pdf (13 Troubleshooting, Table 13-3, p.86-93)"
+     ]
+    },
+    {
+     "id": "lochinvar-knight-firetube-khb-whb",
+     "type": "boiler",
+     "name": "Lochinvar Knight fire-tube boilers KHB (floor) / WHB (wall), SMART SYSTEM",
+     "models": [
+      "KHB 55-285",
+      "WHB 55-399",
+      "KHB",
+      "WHB"
+     ],
+     "codeDisplay": "SMART SYSTEM display shows fault message; manual-reset faults need RESET",
+     "codes": [
+      {
+       "code": "Gas Pressure SW",
+       "title": "Gas pressure switch open",
+       "meaning": "Optional gas pressure switch contacts on low-voltage board open; manual reset.",
+       "causes": [
+        "Low/high gas pressure",
+        "Switch wiring"
+       ],
+       "checks": [
+        "Check gas pressure and switch wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Flow Switch/LWCO",
+       "title": "Flow switch or LWCO open",
+       "meaning": "Optional flow switch or LWCO not making; manual reset.",
+       "causes": [
+        "No flow",
+        "Low water",
+        "Jumper missing",
+        "Blown fuse"
+       ],
+       "checks": [
+        "Check pump, piping and water level",
+        "Check jumper and fuse"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Air Pressure SW",
+       "title": "Air pressure switch open",
+       "meaning": "Air pressure switch contacts open; manual reset.",
+       "causes": [
+        "Intake/vent too long or blocked",
+        "Reference hose blocked",
+        "Dirty burner or HX"
+       ],
+       "checks": [
+        "Check venting and hoses",
+        "Inspect burner"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Too Many Recyclings",
+       "title": "Limit opened 5+ times",
+       "meaning": "A limit opened more than five times on the last call.",
+       "causes": [
+        "Aux/air/gas pressure switches or LWCO cycling"
+       ],
+       "checks": [
+        "Find the cycling limit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Anti-cycling",
+       "title": "Anti-cycling delay",
+       "meaning": "Burner recently turned off; waits a set time or for temperature drop.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Flame Fail Ign",
+       "title": "Ignition failure",
+       "meaning": "Failed to prove burner after several tries; manual reset.",
+       "causes": [
+        "Electrode, ground",
+        "Gas pressure",
+        "Gas valve not opening",
+        "Dirty burner"
+       ],
+       "checks": [
+        "Check spark electrode and ground",
+        "Check 24 VAC at board during ignition",
+        "Check valve outlet pressure change"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Flame Sequence",
+       "title": "False flame",
+       "meaning": "Flame seen with gas valve off; manual reset.",
+       "causes": [
+        "Gas valve leak",
+        "Polarity",
+        "Flame rod"
+       ],
+       "checks": [
+        "Check polarity, flame rod, valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Outlet ARHL",
+       "title": "Auto-reset high limit",
+       "meaning": "Outlet passed auto-reset high limit.",
+       "causes": [
+        "Air",
+        "Pump",
+        "Piping"
+       ],
+       "checks": [
+        "Check pump and flow; purge air"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Outlet MRHL",
+       "title": "Manual-reset high limit",
+       "meaning": "Outlet passed manual-reset high limit; manual reset.",
+       "causes": [
+        "Air",
+        "Pump",
+        "Piping"
+       ],
+       "checks": [
+        "Check pump and flow"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Fan Speed",
+       "title": "Fan speed out of range",
+       "meaning": "Fan RPM 30% off target; manual reset.",
+       "causes": [
+        "Vent length/blockage",
+        "Wiring",
+        "Fan",
+        "Fuse F2"
+       ],
+       "checks": [
+        "Check vent, wiring, fan and fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Inlet / Outlet / Flue Sensor Fault",
+       "title": "Sensor open/short",
+       "meaning": "A temperature sensor disconnected or shorted; manual reset.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure ohms vs tables"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "AUX Contact Sw",
+       "title": "Remote proving switch open",
+       "meaning": "Optional remote proving switch not making; manual reset.",
+       "causes": [
+        "External device"
+       ],
+       "checks": [
+        "Check proving switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Outlet Temp Diff",
+       "title": "Outlet sensors disagree",
+       "meaning": "Two outlet sensors differ too much; manual reset.",
+       "causes": [
+        "Sensor"
+       ],
+       "checks": [
+        "Measure and replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Fatal Error / Memory Error",
+       "title": "Corrupted parameters / lockout during power loss",
+       "meaning": "Parameters corrupted, or a lockout happened during a power outage.",
+       "causes": [
+        "Control/power event"
+       ],
+       "checks": [
+        "Restore parameters; reset control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Flue Temp High / Flue Temp Limit",
+       "title": "Flue temperature high",
+       "meaning": "Stack temperature over limits.",
+       "causes": [
+        "Dirty HX",
+        "Flue sensor",
+        "Vent"
+       ],
+       "checks": [
+        "Clean HX; check sensor and vent"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Delta T High / Delta T Limit",
+       "title": "Temperature rise high",
+       "meaning": "Rise across heat exchanger too high.",
+       "causes": [
+        "Low flow",
+        "Pump"
+       ],
+       "checks": [
+        "Check pump and piping"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Outlet Temp High / Outlet Temp Limit",
+       "title": "Outlet temperature high",
+       "meaning": "Outlet over maximum.",
+       "causes": [
+        "Low flow"
+       ],
+       "checks": [
+        "Check pump"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Low 24 vac",
+       "title": "Low control voltage",
+       "meaning": "Input dropped below 80 VAC.",
+       "causes": [
+        "Supply/transformer"
+       ],
+       "checks": [
+        "Check supply and transformer"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Watch Dog Error / Write EEProm / CRC Parameters",
+       "title": "Internal fault",
+       "meaning": "Main board internal fault.",
+       "causes": [
+        "Board"
+       ],
+       "checks": [
+        "Cycle power; replace board if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "No Error Stored",
+       "title": "Lockout data lost",
+       "meaning": "Lockout information lost.",
+       "causes": [
+        "Board"
+       ],
+       "checks": [
+        "Press Reset; replace board if it repeats"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Knight Fire Tube Floor (KHB) Service Manual",
+       "url": "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf",
+       "kind": "service"
+      },
+      {
+       "title": "Knight Fire Tube Wall (WHB) Service Manual",
+       "url": "https://assets.lochinvar.com/damroot/Original/10017/100305187_2000558071_Rev%20G_WHB%20Service%20Manual%20(67405).pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf (3 Troubleshooting, Table 3-4, p.41-48)",
+      "https://assets.lochinvar.com/damroot/Original/10017/100305187_2000558071_Rev%20G_WHB%20Service%20Manual%20(67405).pdf (Troubleshooting chart)"
+     ]
+    }
+   ]
+  },
+  {
    "id": "weil-mclain",
    "name": "Weil-McLain",
    "equipment": [

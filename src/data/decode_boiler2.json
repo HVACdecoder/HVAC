@@ -174,6 +174,166 @@
      ]
     }
    ]
+  },
+  {
+   "id": "navien",
+   "name": "Navien",
+   "aliases": [],
+   "serial": [],
+   "model": [
+    {
+     "id": "navien-nhb",
+     "label": "Navien NHB / NHB-H boiler",
+     "type": "Gas condensing boiler (heat only)",
+     "re": "^(?<series>NHB)(?<input>055|080|110|150|55|80)(?<gen>H)?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "NHB": "NHB condensing boiler"
+       }
+      },
+      "input": {
+       "label": "Max input",
+       "kind": "kbtu"
+      },
+      "gen": {
+       "label": "Generation",
+       "map": {
+        "H": "H series"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "https://www.navieninc.com/downloads/nhb-h-installation-operational-manual-en/download (model list NHB-055H to NHB-150H)",
+     "tests": [
+      {
+       "in": "NHB-110H",
+       "fields": {
+        "Max input": "110,000 BTU/h",
+        "Generation": "H series"
+       }
+      }
+     ]
+    },
+    {
+     "id": "navien-ncb-e",
+     "label": "Navien NCB-E combi",
+     "type": "Gas condensing combi boiler",
+     "re": "^(?<series>NCB)(?<dhw>150|180|210|240)(?<gen>E)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "NCB": "NCB combi boiler"
+       }
+      },
+      "dhw": {
+       "label": "DHW input",
+       "kind": "kbtu"
+      },
+      "gen": {
+       "label": "Generation",
+       "map": {
+        "E": "E series"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "https://www.navieninc.com/downloads/ncb-e-manuals-installation-manual-en/download (model list)",
+     "tests": [
+      {
+       "in": "NCB-240E",
+       "fields": {
+        "DHW input": "240,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aosmith",
+   "name": "A. O. Smith",
+   "aliases": [
+    "Lochinvar"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "lochinvar-noble",
+     "label": "Lochinvar Noble fire-tube",
+     "type": "Gas condensing boiler / combi",
+     "re": "^(?<series>NKB|NKC|NCF)(?<input>080|80|110|150|199)(?<gas>[NL])?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "NKB": "Noble boiler",
+        "NKC": "Noble combi",
+        "NCF": "Noble combi"
+       }
+      },
+      "input": {
+       "label": "Max input",
+       "kind": "kbtu"
+      },
+      "gas": {
+       "label": "Gas",
+       "map": {
+        "N": "Natural gas",
+        "L": "Propane"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://assets.lochinvar.com/damroot/Original/10017/100275091_2000533998_I%26O_Rev_AN_(71382).pdf (Ratings table; change N to L for LP)",
+     "tests": [
+      {
+       "in": "NKB80N",
+       "fields": {
+        "Max input": "80,000 BTU/h",
+        "Gas": "Natural gas"
+       }
+      },
+      {
+       "in": "NKC150N",
+       "fields": {
+        "Series": "Noble combi"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lochinvar-knight-ft",
+     "label": "Lochinvar Knight fire-tube",
+     "type": "Gas condensing boiler",
+     "re": "^(?<series>KHB|WHB)(?<input>0?\\d{2,3})(?![0-9])",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "KHB": "Knight fire-tube floor boiler",
+        "WHB": "Knight fire-tube wall boiler"
+       }
+      },
+      "input": {
+       "label": "Max input",
+       "kind": "kbtu"
+      }
+     },
+     "confidence": "medium",
+     "source": "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf",
+     "tests": [
+      {
+       "in": "WHB155",
+       "fields": {
+        "Max input": "155,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }
