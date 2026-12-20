@@ -1,0 +1,434 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "rinnai-sensei-n-series",
+    "rinnai-vc-rl-series"
+   ],
+   "status": "last-n",
+   "count": 9,
+   "where": "Temperature controller display (MC-91 type)",
+   "how": [
+    "Press On/Off so the heater is OFF.",
+    "Hold On/Off about 2 s and, still holding, press the Up arrow.",
+    "The last 9 codes flash one after another — write them down.",
+    "FF in the list is a service marker a tech entered, not a fault.",
+    "To leave: hold On/Off 2 s and press Up again, then turn the heater back on."
+   ],
+   "notes": "RX/CX and RE/REP models use different controllers — see Rinnai TB 100000652.",
+   "source": "https://media.rinnai.us/salsify_asset/s-6b715523-18d3-43c0-ab28-1ef5090e137c/100000467-N%20Series%20Residential%20Condensing%20Installation%20and%20Operation%20Manual.pdf (sec. 4.5, p.59) ; https://media.rinnai.us/salsify_asset/s-d8dba17e-35c3-45d7-8953-8d3ce916df8d/100000244-VC%20Installation%20and%20Operation%20Manual.pdf (p.36)"
+  },
+  {
+   "equipmentIds": [
+    "navien-npe-a2-s2"
+   ],
+   "prefixes": [
+    "NPE150S2",
+    "NPE180A2",
+    "NPE210A2",
+    "NPE240A2",
+    "NPE180S2",
+    "NPE210S2",
+    "NPE240S2"
+   ],
+   "status": "last-n",
+   "where": "Front panel display",
+   "how": [
+    "Press Menu.",
+    "Select 3. Error History.",
+    "Use Up/Down to step through stored errors; press OK on one to see its details.",
+    "Press Back to exit."
+   ],
+   "notes": "Level 1 (non-lockout) errors clear themselves once the problem is gone — check the history if the customer reports an earlier fault.",
+   "source": "https://www.navieninc.com/downloads/npe-a-s-manuals-installation-manual-en/download (sec. 7.4.3 Viewing Error History)"
+  },
+  {
+   "equipmentIds": [
+    "navien-ncb-h-combi"
+   ],
+   "prefixes": [
+    "NCB190060H",
+    "NCB190080H",
+    "NCB240110H",
+    "NCB240130H",
+    "NCB250150H"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Front panel display",
+   "how": [
+    "Press Menu.",
+    "Select 4. Error History — the 10 most recent errors show, newest at the top.",
+    "Press Back to exit."
+   ],
+   "source": "https://www.navieninc.com/downloads/ncb-h-installation-and-operation-manual-en/download (sec. 11.5.4)"
+  },
+  {
+   "equipmentIds": [
+    "noritz-tankless"
+   ],
+   "prefixes": [
+    "NRC98",
+    "NRC83",
+    "NRC1111",
+    "NR981",
+    "NR83"
+   ],
+   "status": "last-n",
+   "count": 8,
+   "where": "RC-7651M remote controller (maintenance monitor items 91–98)",
+   "how": [
+    "Hold Up and Down together for more than 2 s (works with the heater on or off).",
+    "The item number shows for 2 s, then its value.",
+    "Step with Up/Down to items 91 (most recent) through 98 — those are the stored error codes.",
+    "Hold Up + Down 2 s again to leave (or it times out after 10 min)."
+   ],
+   "clear": [
+    "With the remote switched OFF, hold Down for more than 5 s."
+   ],
+   "notes": "NCC1991/NC1991 use the RC-9018M menu remote instead (hold Up + Down 5 s).",
+   "source": "https://support-embed.noritz.com/file-download/NRC1111-OD-NG/service_manual (Displaying Maintenance Monitors, p.62)"
+  },
+  {
+   "equipmentIds": [
+    "noritz-tankless"
+   ],
+   "prefixes": [
+    "EZ111",
+    "EZ98",
+    "NRCR111",
+    "NRCR92"
+   ],
+   "status": "last-n",
+   "count": 8,
+   "where": "Unit operation panel or circuit-board buttons (maintenance monitor items 91–98)",
+   "how": [
+    "Newer EZ with operation panel: Menu > Maintenance Monitor > OK.",
+    "Board-button versions: hold MODE 2 s, use Up/Down to show F.02, press MODE, then Up/Down to pick data numbers.",
+    "Items 91–98 are the error history, newest first (3-digit codes may show like 73-1).",
+    "Leave: panel = Back; board = hold MODE 2 s."
+   ],
+   "source": "https://support-embed.noritz.com/file-download/GQ-C3261WX-FF-1%20US%20NG%20(EZ111DV)/service_manual (Displaying Maintenance Monitor, p.103-109)"
+  },
+  {
+   "equipmentIds": [
+    "takagi-th3-condensing"
+   ],
+   "prefixes": [
+    "TH3DV",
+    "TH3OS",
+    "TH3IN",
+    "TH3J",
+    "TH3S",
+    "TK540X3",
+    "TK340X3",
+    "TK240X3",
+    "TK540",
+    "TK340",
+    "TK240"
+   ],
+   "status": "last-n",
+   "count": 3,
+   "where": "Built-in controller or remote (diagnostic mode 11–13)",
+   "how": [
+    "Hold HOT and COLD together for at least 5 s to enter diagnostic mode.",
+    "Use HOT/COLD to go to mode 11 (latest error), 12 (2nd) or 13 (3rd).",
+    "Press INFO to show the stored code.",
+    "Easy-Link/multi-unit: '0' is the whole system, 1–4 each heater — pick the unit with INFO first.",
+    "Exit: hold HOT + COLD 5 s, press ON/OFF, or wait 30 min."
+   ],
+   "clear": [
+    "Mode 14 erases the error history — only select it on purpose."
+   ],
+   "source": "https://www.takagi.com/media/61398/2000534342.pdf (Diagnostic Mode, p.45-47) ; https://www.takagi.com/media/2000585401.pdf (Diagnostic Mode)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-greentherm-t9800-t9900"
+   ],
+   "prefixes": [
+    "T9800SE",
+    "T9800SEO",
+    "T9900SE",
+    "T9900ISE",
+    "T9900I"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Unit touch display — P4 Information > FH Failure History",
+   "how": [
+    "From the set-point screen touch the menu symbol (shows P4 Information).",
+    "Open P4, scroll to FH Failure History and open it.",
+    "Step through the 10 stored errors with up/down; the info symbol shows the date and time of each.",
+    "'...' means nothing stored. Touch back/home to leave."
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/gas-tankless-water-heaters/6720816815_greentherm_t9800se_iom_en_06.2023.pdf (sec. 6.5.1)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-therm-250sx-635es"
+   ],
+   "prefixes": [
+    "GWH635",
+    "635ES"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Unit display — P4 diagnostic mode, items 1F–10F",
+   "how": [
+    "Switch the unit OFF.",
+    "Hold Program while switching it ON; release when 188 shows (then P2).",
+    "Press Up until P4 shows, then press Program (display shows E).",
+    "Use Up/Down to pick 1F–10F (error history) and press Program to show each code; Program again returns to the list.",
+    "Exit: scroll to E, press Program, then switch the unit off and on."
+   ],
+   "notes": "Verified for GWH 635ES; 250SX/2400E not confirmed.",
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-therm-gas-tankless/201009031229480_635es_english_11_2007.pdf (sec. 5.5, p.32)"
+  },
+  {
+   "equipmentIds": [
+    "rheem-proterra-hybrid"
+   ],
+   "prefixes": [
+    "XE40T10H",
+    "XE50T10H",
+    "XE65T10H",
+    "XE80T10H",
+    "PROPH"
+   ],
+   "status": "last-n",
+   "where": "Water heater LCD (settings menu)",
+   "how": [
+    "Press NEXT repeatedly to step through the settings menu.",
+    "At CURRENT ALARMS, Up/Down scrolls the active codes.",
+    "Press NEXT to ALARM HISTORY; Up/Down scrolls past alarms."
+   ],
+   "clear": [
+    "Next item CLEAR HISTORY: press ENTER to erase the alarm history (only after you've written it down)."
+   ],
+   "source": "https://media.rheem.com/blobazrheem/wp-content/uploads/sites/36/2025/04/Use-Care-Manual.pdf (Setting Menu p.25)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-mseries-wall-lamp-blink"
+   ],
+   "prefixes": [
+    "MSZGL",
+    "MSYGL",
+    "MSZFH"
+   ],
+   "status": "last-n",
+   "where": "Indoor OPERATION INDICATOR lamp + beeper (failure mode recall)",
+   "how": [
+    "Power ON. On the wireless remote hold OPERATION SELECT and TEMP down together, press and release RESET, keep holding the other two 3 s until every LCD segment shows, then let go.",
+    "Aim at the unit and press OFF/ON (one short beep = received).",
+    "Left lamp blinks every 0.5 s with beeps = a memorized fault. Lamp ON 3 s first (no beep) = the fault is in the outdoor unit.",
+    "Count at least 2 blink cycles and look the count up in the failure-mode-recall table (not the live table). No blinking = indoor OK; wait at least 1 min for outdoor faults.",
+    "Release recall: power off/on and press RESET on the remote — required or the unit won't run normally."
+   ],
+   "clear": [
+    "After repair: enter recall again, press OFF/ON at the unit, press the indoor emergency operation switch to delete the memory, then release recall."
+   ],
+   "notes": "Unit memorizes a fault even after the live LED code disappears.",
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FH06-18NA_SERVICE_OBH683E_11-21.pdf (9-2 Failure mode recall function) ; https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-MSY-GL06-24NA_SERVICE_OBH732D.pdf (9-2)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-aseries-indoor-check-codes"
+   ],
+   "prefixes": [
+    "PKA",
+    "PCA",
+    "PLA",
+    "PEAD"
+   ],
+   "status": "last-n",
+   "where": "Wired remote (PAR-31MAA type) — Service > Check > Error history",
+   "how": [
+    "Press MENU, go to Service and enter the maintenance password (factory 9999).",
+    "Select Check > Error history to view (and delete) the stored errors.",
+    "Or Service > Self check to see the error history of each unit.",
+    "RETURN backs out to the main screen."
+   ],
+   "clear": [
+    "Error history screen has a 'delete error history' option."
+   ],
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/M_PKA-A~HA6_SERVICE_OCH580_2016-01.pdf (wired remote function list p.8; Service menu p.30)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-aseries-indoor-check-codes"
+   ],
+   "prefixes": [
+    "PKA",
+    "PCA",
+    "PLA",
+    "PEAD"
+   ],
+   "status": "last-n",
+   "where": "Indoor OPERATION lamp + beeper (IR wireless remote self-check)",
+   "how": [
+    "Press CHECK twice: CHECK lights and refrigerant address 00 blinks.",
+    "Use TEMP to set the refrigerant address (outdoor SW1).",
+    "Aim at the unit and press HOUR; within ~3 s it beeps and blinks the stored check code.",
+    "Pattern A = indoor fault; pattern B (lamp on 3 s first) = outdoor fault. Look the count up in the table.",
+    "Press ON/OFF (aimed at the unit) to cancel."
+   ],
+   "notes": "Only the 2 confirm beeps and no lamp = no error records. 3 quick beeps = wrong refrigerant address.",
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/M_PKA-A~HA6_SERVICE_OCH580_2016-01.pdf (9-2 Malfunction-diagnosis method by remote controller, p.16-17)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-multi-skyair-indoor"
+   ],
+   "prefixes": [
+    "RMXS",
+    "FFQ"
+   ],
+   "status": "last-n",
+   "where": "BRC1E73 wired remote — Service Settings > Error History",
+   "how": [
+    "From the basic screen hold Cancel 4 s or more — Service Settings menu opens.",
+    "Select Error History and press Menu/OK.",
+    "Read the stored codes (unit number shown with each)."
+   ],
+   "notes": "Only with the BRC1E73 wired controller; wireless remotes only find the active code by the beep method.",
+   "source": "https://daikinac.com/docs/default-source/rmxs-series-8-zone-multi-split/sm-sius181631e---rmxs-service-manual.pdf (BRC1E73 Service Settings menu, p.188)"
+  },
+  {
+   "equipmentIds": [
+    "samsung-ductless-e-codes"
+   ],
+   "prefixes": [
+    "AR07TSF",
+    "AR09TSF",
+    "AR12TSF",
+    "AR15TSF",
+    "AR18TSF",
+    "AR24TSF"
+   ],
+   "status": "last-n",
+   "count": 3,
+   "where": "Indoor unit display (via wireless remote)",
+   "how": [
+    "Turn the indoor unit and the remote OFF.",
+    "Aim the remote at the unit and press Mode, Set and < together.",
+    "Up to 3 codes show on the indoor display, newest first (00 = no history).",
+    "Press power once to leave."
+   ],
+   "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Service+Bulletins/RAC+CAC+FJM/SB2021-0002_Error+History+Retrieval_08112021.pdf (SB2021-0002)"
+  },
+  {
+   "equipmentIds": [
+    "panasonic-ductless-hf"
+   ],
+   "status": "last-n",
+   "where": "Wireless remote display + beep from indoor unit",
+   "how": [
+    "Aim the remote at the unit; hold CHECK (use a pin) 5 s until '- -' shows.",
+    "Press TIMER up/down repeatedly — each press sends a code to the unit.",
+    "When the unit beeps, the code on the remote is the one stored in the unit — write it down.",
+    "H00 means no failure in memory."
+   ],
+   "notes": "Panasonic lists H00 as 'no memory of failure', so the code is memorized. How to clear it is not described on this page.",
+   "source": "https://www.panasonic.com/au/hvac/learn-more/panasonic-air-conditioner-error-codes-using-the-self-diagnosis-function.html"
+  },
+  {
+   "equipmentIds": [
+    "aosmith-atmospheric-honeywell-thermopile"
+   ],
+   "status": "current-only",
+   "where": "Status light on the gas control/thermostat",
+   "how": [
+    "Read the flash count before the 3 s pause while the condition is present.",
+    "No fault memory or recall procedure is described — once the condition clears or the control is relit/reset the code is gone, so read it first."
+   ],
+   "source": "https://assets.lochinvar.com/damroot/Original/10014/043896100324809%20Service%20Handbook%202020.pdf (Lighting the Pilot / Diagnostic Flash Codes, p.9)"
+  },
+  {
+   "equipmentIds": [
+    "aosmith-power-vent-hsi"
+   ],
+   "status": "current-only",
+   "where": "Status light on the Honeywell gas control",
+   "how": [
+    "Read the flash count (then 3 s pause) while the heater is in the fault/lockout.",
+    "No history is described: sliding ON/OFF to OFF 10 s (soft-lockout reset) or the 20-min auto retry clears the indication — read it before resetting."
+   ],
+   "source": "https://www.aosmithatlowes.com/media/1373/100341461.pdf (Lockouts; System Status and Error Codes)"
+  },
+  {
+   "equipmentIds": [
+    "aosmith-atmospheric-uln-hsi-ldo"
+   ],
+   "status": "current-only",
+   "where": "Gas control status light, plus LDO module status light",
+   "how": [
+    "Read the gas control flash code while the condition is present; if it shows no flash, read the LDO module light.",
+    "No stored-code recall is described — read before resetting."
+   ],
+   "source": "https://www.aosmithatlowes.com/media/1809/100366637.pdf (Status Light Code tables)"
+  },
+  {
+   "equipmentIds": [
+    "bw-icon-atmospheric",
+    "bw-icon-power-vent",
+    "bw-icon-damper"
+   ],
+   "status": "current-only",
+   "where": "Status LED on the ICON gas valve",
+   "how": [
+    "Count the flashes before the 3 s pause while the condition is present.",
+    "The LED shows live status (standby, calling, fault) — no history or recall mode is listed, so read it before relighting or resetting the valve."
+   ],
+   "source": "https://bradfordwhitecorp.s3.amazonaws.com/wp-content/uploads/canada_residential_gas_natural_atmospheric_vent_high_input_naeca_compliant_qsguide_icon_atmospheric_vent_water_heaters_m_series_rg_series.pdf ; https://bradfordwhitecorp.s3.amazonaws.com/wp-content/uploads/55598.pdf ; https://bradfordwhitecorp.s3.amazonaws.com/wp-content/uploads/55599.pdf"
+  },
+  {
+   "equipmentIds": [
+    "wr-37e73a-intellivent"
+   ],
+   "status": "current-only",
+   "where": "Temperature indicator LEDs on the control",
+   "how": [
+    "Read the lit indicator combination while it is showing and match it to the error number on the control's chart.",
+    "The instructions tell you to write codes down as they appear (and from earlier cycles) — no stored history or recall procedure is given."
+   ],
+   "source": "https://climate.emerson.com/documents/37e73a-903-906-instructions-en-us-1569892.pdf (Operating Instructions p.3; Service p.4; Troubleshooting p.7-9)"
+  },
+  {
+   "equipmentIds": [
+    "fpc-sit-proflame2-ifc",
+    "napoleon-fp-proflame2",
+    "regency-fp-proflame2",
+    "kingsman-fp-proflame2",
+    "ihp-fp-proflame2",
+    "mendota-fp-proflame2",
+    "enviro-fp-proflame2"
+   ],
+   "status": "current-only",
+   "where": "Red LED at SW1.1 on the IFC module",
+   "how": [
+    "Look at the IFC LED while the fault is present: 1 blink = low backup battery, 2 = pilot flame/sensor fault, 3 = lockout.",
+    "There is no fault memory: cycling power (remote off/on) clears the lockout and the code with it — read the LED before resetting."
+   ],
+   "source": "https://enviro.com/custom_content/docs/manuals/C-16549%20SIT%20Proflame%20Technical%20Manual.pdf (Ignition Sequence & Error Codes, p.10-11)"
+  },
+  {
+   "equipmentIds": [
+    "fpc-mertik-gv60-beeps",
+    "napoleon-fp-gv60",
+    "regency-fp-gv60",
+    "valor-fp-gv60",
+    "fpc-mertik-gv60-fcodes",
+    "valor-fp-valor10"
+   ],
+   "status": "current-only",
+   "where": "Receiver beeps / F-code in the Valor 10 / Mertik app",
+   "how": [
+    "Listen to the receiver (or read the app) at the moment the fault happens — e.g. 5 s beep = microswitch or thermocouple fault, no pilot in 30 s, 3 failed ignitions.",
+    "No fault log or recall procedure is described in the GV60 literature; signals only occur as the fault happens."
+   ],
+   "source": "https://www.valorfireplaces.com/media/Remote/GV60WIFI-Software-Instructions.pdf (fault code table) ; https://www.valorfireplaces.com/media/pdfs/manuals/GV60_Madrona_Troubleshoot.pdf"
+  }
+ ]
+}
