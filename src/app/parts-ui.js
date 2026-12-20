@@ -61,11 +61,26 @@
         const K = window.HVACNameKey || (x => x.toLowerCase()), cnt = {}; for (const x of bs) cnt[K(x.n)] = (cnt[K(x.n)] || 0) + 1;
         for (const x of bs) if (cnt[K(x.n)] < 2) x.g = '';
         bs.sort((x, y) => x.n.localeCompare(y.n));
-        el.innerHTML = `<p class="meta">Tap a brand. Distributor stock varies by branch — call ahead.</p>` +
-          bs.map(({ b, n, g }) => `<details class="card"><summary><b>${esc(n)}</b>${g ? ` <span class="meta">(${esc(g)})</span>` : ''}</summary>${one(b, false)}</details>`).join('') +
-          `<h3>National distributors</h3>` + (P.national || []).map(n => `<details class="card"><summary><b>${esc(n.name)}</b></summary><p>${link(n.url, 'Website')}${n.brandsUrl ? ' · ' + link(n.brandsUrl, 'Brands they carry') : ''}</p>${(n.carries || []).length ? `<p class="meta">${esc(n.carries.join(', '))}</p>` : ''}</details>`).join('') +
+        el.innerHTML = `<input type="search" id="ps-q" class="ps-q" placeholder="Search brands or distributors…" aria-label="Search brands or distributors" autocomplete="off" enterkeyhint="search">
+<p class="meta" id="ps-none" hidden>No brand or distributor matches that.</p>
+<p class="meta">Tap a brand. Distributor stock varies by branch — call ahead.</p>` +
+          bs.map(({ b, n, g }) => `<details class="card ps-item" data-q="${esc(n.toLowerCase())}" data-g="${esc((b.names || []).join(' | ').toLowerCase())}"><summary><b>${esc(n)}</b>${g ? ` <span class="meta">(${esc(g)})</span>` : ''}</summary>${one(b, false)}</details>`).join('') +
+          `<h3 id="ps-nat">National distributors</h3>` + (P.national || []).map(n => `<details class="card ps-item ps-natl" data-q="${esc(n.name.toLowerCase())}"><summary><b>${esc(n.name)}</b></summary><p>${link(n.url, 'Website')}${n.brandsUrl ? ' · ' + link(n.brandsUrl, 'Brands they carry') : ''}</p>${(n.carries || []).length ? `<p class="meta">${esc(n.carries.join(', '))}</p>` : ''}</details>`).join('') +
           `<p class="meta">${esc(P.notes || '')} Checked ${esc(P.checked || '')}.</p>`;
       };
+      // filter as you type; ignores spaces, dashes and accents (Jøtul = jotul, Day & Night = daynight)
+      const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/&|\band\b/g, ' ').replace(/[^a-z0-9]/g, '');
+      el.addEventListener('input', e => {
+        if (e.target.id !== 'ps-q') return;
+        const q = norm(e.target.value), items = [...el.querySelectorAll('.ps-item')];
+        // brand names first; only when no name matches, fall back to the brand's other names (e.g. a parent company)
+        let hits = items.filter(it => norm(it.dataset.q).includes(q));
+        if (q && !hits.length) hits = items.filter(it => (it.dataset.g || '').split(' | ').some(x => norm(x).includes(q)));
+        for (const it of items) { it.hidden = !!q && !hits.includes(it); if (it.dataset.auto) { it.open = false; delete it.dataset.auto; } }
+        const nat = el.querySelector('#ps-nat'); if (nat) nat.hidden = !!q && !el.querySelector('.ps-natl:not([hidden])');
+        el.querySelector('#ps-none').hidden = !q || hits.length > 0;
+        if (q && hits.length === 1 && !hits[0].open) { hits[0].open = true; hits[0].dataset.auto = '1'; }
+      });
       draw(); if (!P) wait.push(draw);
     }
   });

@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "ec56957457ba";
+const VERSION = "0ec55f014942";
 const PRECACHE = [
-  ["./", "013931d736238d6b", 54866],
+  ["./", "ee493c374e1e89f2", 55072],
   ["./about-tab.js", "a0f85a0539dfff38", 10562],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
@@ -51,7 +51,7 @@ const PRECACHE = [
   ["./ocr/worker-wrap.js", "389b1c4bca4bf4bf", 566],
   ["./ocr/worker.min.js", "576b7df7e3393e13", 111307],
   ["./offline.js", "b1cfac64d12c2d9a", 13897],
-  ["./parts-ui.js", "8a7abba31192eb6b", 10349],
+  ["./parts-ui.js", "343917aae081cd5f", 11971],
   ["./pdfjs/LICENSE-pdfjs.txt", "0d542e0c8804e39a", 10174],
   ["./pdfjs/pdf.min.mjs", "44ec6f011027ee77", 398237],
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],
