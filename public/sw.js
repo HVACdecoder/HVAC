@@ -13,13 +13,18 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "e9c80e8e0a4e";
+const VERSION = "578687d06e71";
 const PRECACHE = [
   ["./", "c16c127c5fe89a86", 46798],
   ["./about-tab.js", "d92b7e77fabc4ba0", 6350],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
+  ["./barcode.js", "5a16b3f925abad25", 31903],
+  ["./barcode/LICENSE-zxing-cpp.txt", "ff2caf147ba5d1ec", 11696],
+  ["./barcode/LICENSE-zxing-wasm.txt", "8eec0f8ef302d4df", 1249],
+  ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
+  ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./data.json", "2ef1fd2be7123a07", 702070],
-  ["./decode-ui.js", "cacb4bd6682ecadf", 146451],
+  ["./decode-ui.js", "7d607ad1ceaaf29f", 192639],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "5f9fe78f364023a5", 186505],
   ["./fonts/OFL-Archivo.txt", "c3c8402eec0e31dc", 4503],

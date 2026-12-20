@@ -13,6 +13,7 @@ function loadLib() {
 const allNames = () => (LIB?.brands || []).flatMap(b => [[b.name, b.id], ...(b.aliases || []).map(a => [a, b.id])]);
 
 // ---------- rating plate text -> brand / model / serial ----------
+const GENERIC_BRAND_WORDS = /^(performance|performance plus|performance platinum|comfort|professional|champion|guardian|state|state select|american|century|miller|concord|fury|medal|premier plus|infinity|evolution|weathermaker|allied|mars|addison|pioneer|vanguard|marathon|richmond|defender|apollo|envirotemp|glascote|permaglas|proline|reliance|revolv|mammoth|broan|philco|gibson|kenmore|whirlpool|general electric|nutone|airquest|iq drive|multi f|art cool|windfree|climapure|runtru|superflue|defender safety system|ef series|corsaire|sure comfort|paloma)$/i;
 function parsePlate(text) {
   const T = text.toUpperCase().replace(/[|]/g, 'I');
   const lines = T.split(/\n+/).map(l => l.trim()).filter(Boolean);
@@ -34,6 +35,9 @@ function parsePlate(text) {
   // brand: longest name or alias found as a word
   let best = null;
   for (const [n, id] of allNames()) {
+    // Ordinary words and 2–3 letter names ("Performance", "Comfort", "Professional", "State", "GE", "LG") turn up in
+    // plate wording and in misread noise, and a wrong brand makes every right number "not fit": skip them.
+    if (n.replace(/[^A-Za-z]/g, '').length <= 3 || GENERIC_BRAND_WORDS.test(n)) continue;
     const re = new RegExp('(^|[^A-Z])' + n.toUpperCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Z]|$)');
     if (re.test(T) && (!best || n.length > best[0].length)) best = [n, id];
   }
@@ -123,8 +127,10 @@ async function runAll(tasks) {
 // its number is no longer current stops at its next step and never touches the form.
 let scanId = 0;
 const STALE = new Error('stale');
+let bcAbort = null;
 function cancelScan() {
   scanId++;
+  if (bcAbort) { try { bcAbort.abort(); } catch (e) {} bcAbort = null; }
   ds.busy = false; ds.refining = false;
   progressFn = null;
 }
@@ -162,7 +168,9 @@ async function prepImage(file, rot) {
   // brightest spots of the small copy are never more extreme than the full photo's, so when the small copy already
   // spans (nearly) black to white the full photo does too, the stretch changes nothing, and no full-size gray copy
   // is made (the reader turns colour into the same gray itself). That saves two passes over a 12-megapixel photo.
-  const f = Math.max(1, Math.max(sw, sh) / 2200);
+  // Small photos (saved from a message or a cloud folder, often 600–1300 px) are enlarged for this read: their
+  // letters are only ~8–14 px tall, far below the reader's sweet spot, and it then finds no labels at all.
+  const f = Math.max(1 / 3, Math.max(sw, sh) / 2200);
   const small = document.createElement('canvas'); small.width = Math.round(sw / f); small.height = Math.round(sh / f);
   const gs = small.getContext('2d', { willReadFrequently: true }); gs.imageSmoothingQuality = 'high'; gs.drawImage(color, 0, 0, small.width, small.height);
   const id = gs.getImageData(0, 0, small.width, small.height), p = id.data;
@@ -235,11 +243,56 @@ const LABEL_WORD = /^(NO|NUMBER|N0|#|:|\.|MOD|MODEL|SER|SERIAL|S\/N|M\/N)$/;
 // Real plate labels only — "SERVICE FACTS", "SERIES", "MODULE" must never count as SERIAL/MODEL.
 // The reader often drops or swaps a letter of the label itself ("SERALNO.", "SRALN0.", "[MOD"), so allow that.
 const MODEL_LABEL = /^(M[O0]DE[L1I]|M[O0]D[.#:,]*$|M[O0]D[.,]?N[O0]|M[\/.]N)/, SERIAL_LABEL = /^([S5]E?R[I1L]?A[L1I]|SER[.#:,]*$|SER[.,]?N[O0]|S[\/.]N)/;
+// Words to the right of word i on its line. The number is often printed larger than its label and sits a little
+// lower, so a word counts when it overlaps the label's height enough, not only when their middles line up.
 function rightOf(words, i) {
   const a = words[i].bb, h = a.y1 - a.y0, cy = (a.y0 + a.y1) / 2;
-  return words.filter((w, j) => j !== i && w.bb.x0 >= a.x1 - h * 0.3 && Math.abs((w.bb.y0 + w.bb.y1) / 2 - cy) < h * 0.6 && w.bb.x0 - a.x1 < h * 14)
-    .sort((x, y) => x.bb.x0 - y.bb.x0);
+  return words.filter((w, j) => {
+    if (j === i || w.bb.x0 < a.x1 - h * 0.3 || w.bb.x0 - a.x1 > h * 14) return false;
+    const hw = w.bb.y1 - w.bb.y0, ov = Math.min(a.y1, w.bb.y1) - Math.max(a.y0, w.bb.y0);
+    return Math.abs((w.bb.y0 + w.bb.y1) / 2 - cy) < h * 0.6 || (hw < h * 2.6 && ov > Math.min(h, hw) * 0.45);
+  }).sort((x, y) => x.bb.x0 - y.bb.x0);
 }
+// The number that belongs to a label: the words right of it on its line, or — when nothing with a digit is there —
+// the line just under it (plates that print "M/N" or "MODEL NUMBER" small, with the number below).
+function valueWords(words, i) {
+  const lab = words[i], h = lab.bb.y1 - lab.bb.y0;
+  const run = (list, k0) => {
+    const out = []; let last = null;
+    for (let k = k0; k < list.length && out.length < 4; k++) {
+      const x = list[k], hh = Math.max(h, x.bb.y1 - x.bb.y0);
+      if (last && x.bb.x0 - last.bb.x1 > hh * 0.9) break;
+      if (LABEL_WORD.test(x.n) || MODEL_LABEL.test(x.t) || SERIAL_LABEL.test(x.t)) break;
+      out.push(x); last = x;
+    }
+    return out;
+  };
+  const right = rightOf(words, i).filter(x => !LABEL_WORD.test(x.n) && x.n.length >= 1);
+  const k0 = right.findIndex(x => hasDigit(x.n) && x.n.length >= 2);
+  if (k0 >= 0 && k0 <= 2) { const r = run(right, k0); if (r.map(x => x.n).join('').length >= 4) return { words: r, below: false }; }
+  const under = words.filter(x => x !== lab && x.bb.y0 > lab.bb.y0 + h * 0.5 && x.bb.y0 < lab.bb.y1 + h * 2.2 &&
+    x.bb.x0 > lab.bb.x0 - h * 1.5 && x.bb.x0 < lab.bb.x0 + h * 4 && x.bb.y1 - x.bb.y0 < h * 2.6 && hasDigit(x.n) && x.n.length >= 3)
+    .sort((p, q) => p.bb.y0 - q.bb.y0);
+  if (under[0]) {
+    const u = under[0], uh = u.bb.y1 - u.bb.y0, cy = (u.bb.y0 + u.bb.y1) / 2;
+    const line = words.filter(x => x.bb.x0 >= u.bb.x0 && Math.abs((x.bb.y0 + x.bb.y1) / 2 - cy) < uh * 0.6).sort((p, q) => p.bb.x0 - q.bb.x0);
+    const r = run(line, 0);
+    if (r.map(x => x.n).join('').length >= 4) return { words: r, below: true };
+  }
+  return null;
+}
+// A MODEL / SERIAL label the reader garbled by one letter ("HOBEL NUMBER", "SER1AL NO"), accepted only when it is
+// followed by NUMBER or NO., so ordinary words don't count.
+function fuzzyLabel(words, kind) {
+  const want = kind === 'model' ? 'MODEL' : 'SERIAL';
+  for (let i = 0; i < words.length; i++) {
+    const t = words[i].n; if (t.length < want.length - 1 || t.length > want.length + 1 || editDist(t, want) > 1) continue;
+    const nx = rightOf(words, i)[0]; if (!nx) continue;
+    if (editDist(nx.n.slice(0, 6), 'NUMBER') <= 2 || /^N[O0]$/.test(nx.n)) return words[i];
+  }
+  return null;
+}
+const unionBox = ws => ({ x0: Math.min(...ws.map(w => w.bb.x0)), y0: Math.min(...ws.map(w => w.bb.y0)), x1: Math.max(...ws.map(w => w.bb.x1)), y1: Math.max(...ws.map(w => w.bb.y1)) });
 function fitsRule(kind, v, brand) {
   if (!LIB || !v) return 0;
   const bs = LIB.brands.filter(b => !brand || b.id === brand);
@@ -259,6 +312,164 @@ function fieldsFit(kind, v, brand) {
     if (x) best = Math.max(best, kind === 'model' ? x.fields.length + r.re.length / 100 : 1 + (x.score || 0) / 10);
   }
   return best;
+}
+// Fits a format the library is reasonably sure of (not only a 'low' confidence one such as "any 7 digits").
+function strongFit(kind, v, brand) {
+  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b[kind] || []) if (r.confidence !== 'low' && (kind === 'model' ? HVACDecoder.applyModel(r, v) : HVACDecoder.applySerial(r, v))) return true;
+  return false;
+}
+// The brand families with a format this value fits.
+function fitBrands(kind, v) {
+  const out = new Set(); if (!LIB || !v) return out;
+  for (const b of LIB.brands) for (const r of b[kind] || []) if (kind === 'model' ? HVACDecoder.applyModel(r, v) : HVACDecoder.applySerial(r, v)) { out.add(b.id); break; }
+  return out;
+}
+// ---------- rule-guided correction ----------
+// Rule-guided OCR correction: the cheapest string a decoder regex accepts, choosing each character from what was read
+// or a look-alike (cost per swap). Regex subset: literals, [..] classes, \d, groups (named / non-capturing),
+// alternation, ? * + {n} {n,m}; lookaheads are ignored; no $ = anything may follow.
+const CONF_COST = (() => {
+  const m = {};
+  const add = (a, list, both = true) => { for (const [b, c] of list) { (m[a] ||= {})[b] = Math.min(c, (m[a] || {})[b] ?? 9); if (both) (m[b] ||= {})[a] = Math.min(c, (m[b] || {})[a] ?? 9); } };
+  add('O', [['0', 0.4], ['D', 0.8], ['Q', 0.7], ['C', 1.2], ['U', 1.2]]); add('0', [['D', 0.8], ['Q', 0.8], ['U', 1.2], ['8', 1.4], ['6', 1.4], ['9', 1.4]]);
+  add('I', [['1', 0.4], ['L', 0.8], ['T', 1.2], ['J', 1.2], ['9', 1.2], ['3', 1.2], ['7', 1.3]]); add('1', [['L', 0.7], ['T', 1.2], ['7', 1.2], ['J', 1.4]]);
+  add('S', [['5', 0.5], ['6', 0.9], ['8', 1.1], ['9', 1.3], ['3', 1.3]]); add('5', [['6', 1.2], ['3', 1.3], ['8', 1.3]]);
+  add('B', [['8', 0.6], ['3', 1.1], ['6', 1.3], ['R', 1.3], ['E', 1.3]]); add('8', [['6', 1.1], ['3', 1.2], ['9', 1.2]]);
+  add('Z', [['2', 0.6], ['7', 1.2]]); add('2', [['7', 1.4]]);
+  add('G', [['6', 0.7], ['C', 1.0], ['0', 1.2], ['9', 1.3]]); add('6', [['9', 1.3], ['b', 9]]);
+  add('A', [['4', 0.7], ['R', 1.3], ['H', 1.4]]); add('T', [['7', 0.9], ['Y', 1.3]]); add('E', [['F', 1.0], ['3', 1.3], ['6', 1.4], ['L', 1.3]]);
+  add('F', [['P', 1.2], ['7', 1.4]]); add('P', [['R', 1.2], ['D', 1.3]]); add('U', [['V', 1.0], ['W', 1.3]]); add('V', [['Y', 1.2], ['W', 1.2]]);
+  add('M', [['N', 1.0], ['H', 1.2], ['W', 1.2]]); add('N', [['H', 1.1], ['W', 1.3]]); add('H', [['K', 1.2]]); add('K', [['X', 1.2], ['R', 1.3]]); add('X', [['Y', 1.2]]);
+  add('C', [['L', 1.4]]); add('3', [['9', 1.3]]); add('9', [['4', 1.4]]); add('4', [['H', 1.4]]); add('J', [['3', 1.4]]);
+  return m;
+})();
+const DIG = '0123456789', ALLCH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+function parseRe(src) {
+  let i = 0, end = false;
+  const cls = s => ({ t: 'c', s: new Set(s) });
+  const rng = (a, b) => { let o = ''; for (let c = a.charCodeAt(0); c <= b.charCodeAt(0); c++) o += String.fromCharCode(c); return o; };
+  function alt() { const a = [seq()]; while (src[i] === '|') { i++; a.push(seq()); } return a.length === 1 ? a[0] : { t: 'a', a }; }
+  function seq() {
+    const a = [];
+    while (i < src.length && src[i] !== '|' && src[i] !== ')') {
+      let x = atom(); if (x === null) continue;
+      // quantifiers
+      for (;;) {
+        const q = src[i];
+        if (q === '?' || q === '*' || q === '+') { i++; x = { t: 'r', x, min: q === '+' ? 1 : 0, max: q === '?' ? 1 : Infinity }; }
+        else if (q === '{' && /^\{\d+(,\d*)?\}/.test(src.slice(i))) { const m = src.slice(i).match(/^\{(\d+)(,(\d*))?\}/); i += m[0].length; x = { t: 'r', x, min: +m[1], max: m[2] ? (m[3] === '' ? Infinity : +m[3]) : +m[1] }; }
+        else break;
+        if (src[i] === '?') i++;   // lazy
+      }
+      a.push(x);
+    }
+    return { t: 's', a };
+  }
+  function atom() {
+    const c = src[i++];
+    if (c === '^') return null;
+    if (c === '$') { end = true; return null; }
+    if (c === '(') {
+      let look = false;
+      if (src[i] === '?') {
+        if (src[i + 1] === ':') i += 2;
+        else if (src[i + 1] === '=' || src[i + 1] === '!') { i += 2; look = true; }
+        else if (src[i + 1] === '<') { i = src.indexOf('>', i) + 1; }
+      }
+      const x = alt(); i++;   // ')'
+      return look ? { t: 's', a: [] } : x;
+    }
+    if (c === '[') {
+      let neg = false, set = '';
+      if (src[i] === '^') { neg = true; i++; }
+      while (src[i] !== ']') {
+        let a = src[i++];
+        if (a === '\\') { const e = src[i++]; a = e === 'd' ? null : e; if (a === null) { set += DIG; continue; } }
+        if (src[i] === '-' && src[i + 1] !== ']') { const b = src[i + 1]; i += 2; set += rng(a, b); } else set += a;
+      }
+      i++;
+      return cls(neg ? [...ALLCH].filter(x => !set.includes(x)).join('') : set);
+    }
+    if (c === '\\') { const e = src[i++]; return e === 'd' ? cls(DIG) : e === 'w' ? cls(ALLCH) : cls(e); }
+    if (c === '.') return cls(ALLCH);
+    return cls(c);
+  }
+  const ast = alt();
+  return { ast, end };
+}
+function compile(src) {
+  const { ast, end } = parseRe(src), S = [];
+  const ns = () => (S.push({ e: [], c: null, n: -1 }), S.length - 1);
+  function b(x) {
+    if (x.t === 'c') { const s = ns(), e = ns(); S[s].c = x.s; S[s].n = e; return [s, e]; }
+    if (x.t === 's') { if (!x.a.length) { const s = ns(); return [s, s]; } let [s, e] = b(x.a[0]); for (let k = 1; k < x.a.length; k++) { const [s2, e2] = b(x.a[k]); S[e].e.push(s2); e = e2; } return [s, e]; }
+    if (x.t === 'a') { const s = ns(), e = ns(); for (const y of x.a) { const [s2, e2] = b(y); S[s].e.push(s2); S[e2].e.push(e); } return [s, e]; }
+    if (x.t === 'r') {
+      const s = ns(); let e = s;
+      for (let k = 0; k < x.min; k++) { const [s2, e2] = b(x.x); S[e].e.push(s2); e = e2; }
+      if (x.max === Infinity) { const [s2, e2] = b(x.x); S[e].e.push(s2); S[e2].e.push(s2); const f = ns(); S[e].e.push(f); S[e2].e.push(f); return [s, f]; }
+      const f = ns();
+      for (let k = x.min; k < x.max; k++) { S[e].e.push(f); const [s2, e2] = b(x.x); S[e].e.push(s2); e = e2; }
+      S[e].e.push(f); return [s, f];
+    }
+  }
+  const [s, e] = b(ast);
+  return { S, s, e, end };
+}
+const NFA = new Map();
+const nfaOf = src => { let n = NFA.get(src); if (!n) { n = compile(src); NFA.set(src, n); } return n; };
+// cheapest accepted string: { v, cost, subs } or null
+function cheapest(src, v, maxCost) {
+  const { S, s: st, e: acc, end } = nfaOf(src), N = S.length, L = v.length;
+  let cost = new Float64Array(N).fill(Infinity); cost[st] = 0;
+  const closure = (c) => { const stack = []; for (let k = 0; k < N; k++) if (c[k] < Infinity) stack.push(k); while (stack.length) { const k = stack.pop(); for (const t of S[k].e) if (c[k] < c[t]) { c[t] = c[k]; stack.push(t); } } };
+  closure(cost);
+  const back = [];
+  let best = null;
+  for (let i = 0; i < L; i++) {
+    const ch = v[i], alts = CONF_COST[ch] || {}, nx = new Float64Array(N).fill(Infinity), bk = new Int32Array(N).fill(-1), bc = new Array(N);
+    let any = false;
+    for (let k = 0; k < N; k++) {
+      const c0 = cost[k]; if (c0 > maxCost || !S[k].c) continue;
+      const set = S[k].c, t = S[k].n;
+      if (set.has(ch) && c0 < nx[t]) { nx[t] = c0; bk[t] = k; bc[t] = ch; any = true; }
+      for (const a in alts) if (set.has(a)) { const c1 = c0 + alts[a]; if (c1 < nx[t] && c1 <= maxCost) { nx[t] = c1; bk[t] = k; bc[t] = a; any = true; } }
+    }
+    if (!any) break;
+    // closure, keeping back pointers through epsilon moves
+    const from = new Int32Array(N).fill(-1);
+    { const stack = []; for (let k = 0; k < N; k++) if (nx[k] < Infinity) stack.push(k); while (stack.length) { const k = stack.pop(); for (const t of S[k].e) if (nx[k] < nx[t]) { nx[t] = nx[k]; from[t] = k; stack.push(t); } } }
+    back.push({ bk, bc, from });
+    cost = nx;
+    // (a format that allows anything after it: the characters left over cost a little each, so a short prefix
+    // format can't swallow a long number)
+    const tc = cost[acc] + (L - i - 1) * 0.3;
+    if (!end && tc <= maxCost && (!best || tc < best.c - 1e-9)) best = { i: i + 1, c: tc };
+  }
+  if (end) { if (back.length === L && cost[acc] <= maxCost) best = { i: L, c: cost[acc] }; else return null; }
+  if (!best) return null;
+  // walk back
+  let k = acc, out = '';
+  for (let i = best.i - 1; i >= 0; i--) {
+    const { bk, bc, from } = back[i];
+    while (bk[k] < 0 && from[k] >= 0) k = from[k];
+    out = bc[k] + out; k = bk[k];
+  }
+  const vv = out + v.slice(best.i);
+  let subs = 0; for (let i = 0; i < vv.length; i++) if (vv[i] !== v[i]) subs++;
+  return { v: vv, cost: best.c, subs };
+}
+
+// The cheapest look-alike swaps that make a value fit one of the brand's formats (all brands when none is known).
+function nfaFix(kind, v, brand, fitOnly) {
+  if (v.length < 6 || v.length > 20) return null;
+  const maxCost = Math.min(4.5, 0.3 * v.length + 0.5), out = [];
+  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b[kind] || []) {
+    const x = cheapest(r.re, v, maxCost); if (x && x.subs) out.push(x);
+  }
+  out.sort((a, b) => a.cost - b.cost);
+  for (const x of out) if (fitOnly(x.v) > 0) return x;
+  return null;
 }
 const fixMemo = new Map();
 function fixConfusions(kind, v, brand, hints, pd) {
@@ -283,7 +494,11 @@ function fixConfusions(kind, v, brand, hints, pd) {
       if (ok(f2) && s2 > best.sc + 0.3 && (best.n !== 1 || s2 > best.sc + 0.5)) best = { v: v2, sc: s2, n: 2 };
     } }
   }
-  const out = { v: best.v, fixed: best.v !== v, from: v };
+  // nothing fits with one or two common swaps: let the formats themselves pick the cheapest look-alike reading
+  // (low-resolution photos: "GRVTIS0S0IBNAB" for GRVT960603BNAB, every read alike — the pixels can't tell 6 from S)
+  let cost = best.n * 0.6;
+  if (!(fitOnly(best.v) > 0)) { const x = nfaFix(kind, v, brand, fitOnly); if (x) { best = { v: x.v, sc: fitOnly(x.v), n: x.subs }; cost = x.cost; } }
+  const out = { v: best.v, fixed: best.v !== v, from: v, cost };
   if (fixMemo.size > 4000) fixMemo.clear();
   fixMemo.set(key, out);
   return out;
@@ -305,7 +520,7 @@ function plateRead(data, text) {
       const right = rightOf(words, i).filter(x => !LABEL_WORD.test(x.n) && x.n.length >= 1);
       const k0 = right.findIndex(x => hasDigit(x.n) || x.n.length >= 4);
       if (k0 < 0) return;
-      // join pieces of one number that the reader split ("23252" + "K4CCF")
+      // join pieces of one number that the reader split ("22171" + "K1ABF")
       const h = w.bb.y1 - w.bb.y0; let joined = '', last = null;
       for (let k = k0; k < right.length && k < k0 + 4; k++) {
         const x = right[k];
@@ -314,12 +529,26 @@ function plateRead(data, text) {
         if (joined.length >= 4) cands.push({ v: joined, bb: { x0: w.bb.x0, y0: Math.min(w.bb.y0, x.bb.y0), x1: x.bb.x1, y1: Math.max(w.bb.y1, x.bb.y1) }, sc: hasDigit(joined) ? 5 + (k - k0) * 0.2 : 1 });
       }
     });
+    // 1b) the line under the label, when nothing usable sits to its right
+    words.forEach((w, i) => {
+      if (!labelRe.test(w.t)) return;
+      const vw = valueWords(words, i);
+      if (vw && vw.below) { const v = vw.words.map(x => x.n).join(''); cands.push({ v, bb: unionBox(vw.words), sc: 4.5 }); }
+    });
     // 2) the reading-order guess, if it has digits
     if (basic[kind] && hasDigit(basic[kind])) cands.push({ v: HVACDecoder.clean(basic[kind]), sc: 3 });
     // 3) any word on the plate that fits a known format for this brand
-    for (const w of words) if (w.n.length >= 6 && hasDigit(w.n) && /[A-Z]/.test(w.n + (kind === 'serial' ? 'A' : ''))) {
-      const f = fitsRule(kind, w.n, out.brand);
-      if (f) cands.push({ v: w.n, bb: w.bb, sc: 1 + f });
+    // (also two or three neighboring words joined: the reader often splits a number, "EL 296 UH090XV48C")
+    for (let i = 0; i < words.length; i++) {
+      let v = '', ws = [];
+      for (let j = i; j < words.length && j < i + 3; j++) {
+        const x = words[j], p = ws[ws.length - 1];
+        if (p) { const hh = Math.max(p.bb.y1 - p.bb.y0, x.bb.y1 - x.bb.y0); if (x.bb.x0 - p.bb.x1 > hh * 0.8 || x.bb.x0 < p.bb.x1 - hh || Math.abs((x.bb.y0 + x.bb.y1 - p.bb.y0 - p.bb.y1) / 2) > hh * 0.5) break; }
+        v += x.n; ws.push(x);
+        if (v.length < 6 || v.length > 20 || !hasDigit(v) || !/[A-Z]/.test(v + (kind === 'serial' ? 'A' : ''))) continue;
+        const f = fitsRule(kind, v, out.brand);
+        if (f) cands.push({ v, bb: unionBox(ws), sc: 1 + f - (ws.length - 1) * 0.3 });
+      }
     }
     for (const c of cands) {
       let f = fitsRule(kind, c.v, out.brand);
@@ -357,7 +586,7 @@ function lcs(a, b) { // longest common substring → [length, start in a, start 
   return best;
 }
 // Box around the value's own characters, built from the word boxes of any reading pass (best pass first).
-// Words that hold only part of the value ("23252" + "K4CCF") are joined; a word that also holds the label
+// Words that hold only part of the value ("22171" + "K1ABF") are joined; a word that also holds the label
 // ("NO.4TWL…") is trimmed to the value's share of its width.
 function valueBox(passes, v) {
   const cv = canon(normT(v)); if (cv.length < 3) return null;
@@ -680,7 +909,7 @@ async function runPoint(kind, bb) {
 function setField(kind, v, box, crop, how, extra) {
   v = HVACDecoder.clean(v).slice(0, 30); if (!v) return;
   (ds.userFixes ||= []).push({ field: kind, how, from: ds[kind] || '', to: v, box: box ? roundBox(box) : null, time: new Date().toISOString(), ...(extra || {}) });
-  ds[kind] = v; if (ds.alt) delete ds.alt[kind];
+  ds[kind] = v; if (shareScan) shareScan.touched = true; if (ds.alt) delete ds.alt[kind]; if (ds.unsure) delete ds.unsure[kind]; if (ds.guess) delete ds.guess[kind];
   if (box && crop) { ds.boxes[kind] = box; ds.crops[kind] = crop; }
   ds.status = `${kind === 'model' ? 'Model' : 'Serial'} set to ${v} from ${how === 'point' ? 'the spot you pointed to' : 'the re-check'}. ` + String(ds.status || '').replace(/^(Model|Serial) set to .*?(re-check|pointed to)\. /, '');
   draw();
@@ -731,7 +960,7 @@ function dateFit(v, brand, pd) {
   return 0;
 }
 // How much ordinary plate wording the reader made out: a sideways or upside-down read finds little of it.
-const PLATE_WORDS = /\b(MODEL|MOD|SERIAL|VOLTS?|PHASE|PH|HZ|MINIMUM|CIRCUIT|AMPACITY|MAX|FUSE|BREAKER|REFRIGERANT|CHARGE|RLA|LRA|FLA|FACTORY|DESIGN|PRESSURE|PSIG|MOTOR|COMPRESSOR|FAN|OUTDOOR|AMPS?|HACR|LBS|OZ|USA)\b/g;
+const PLATE_WORDS = /\b(MODEL|MOD|SERIAL|VOLTS?|PHASE|PH|HZ|MINIMUM|CIRCUIT|AMPACITY|MAX|FUSE|BREAKER|REFRIGERANT|CHARGE|RLA|LRA|FLA|FACTORY|DESIGN|PRESSURE|PSIG|MOTOR|COMPRESSOR|FAN|OUTDOOR|AMPS?|HACR|LBS|OZ|USA|INPUT|OUTPUT|GAS|NATURAL|CAPACITY|VOLTAGE|SUPPLY|POWER|BTU|BTUH|GAL|ELECTRIC|ELECTRICAL|FURNACE|HEATER|WATER|INDOOR|UNIT|CERTIFIED|LISTED|MANUFACTURED|DATE|MFR|MFG)\b/g;
 const readQuality = t => new Set(String(t || '').toUpperCase().match(PLATE_WORDS) || []).size;
 const valueScore = (k, v, brand, pd) => v ? fitsRule(k, v, brand) + (k === 'serial' ? dateFit(v, brand, pd) : 0) : -1;
 
@@ -907,11 +1136,14 @@ function dropExtra(k, top, r, brand, pd) {
   if (best) { top.dropped = `${best.c}@${best.cf.toFixed(0)} from ${top.raw}`; top.raw = top.v = best.v; }
 }
 // The likely model / serial values in a line of read text, best first. Label words are skipped, pieces the reader
-// split apart ("23252 K4CCF") are tried joined, and reading stops at the next field (VOLTS, PH, HZ…).
+// split apart ("22171 K1ABF") are tried joined, and reading stops at the next field (VOLTS, PH, HZ…).
 const STOP_WORD = /^(V[O0]LTS?|V[O0]LTAGE|PH|PHASE|HZ|AMPS?|MFR|MFG|DATE|RLA|FLA|LRA)$/;
 function valuesIn(text, kind, brand, pd) {
-  let toks = String(text || '').toUpperCase().split(/\s+/).map(normT).filter(Boolean);
-  // drop everything up to the last label word; trim a label glued to the value ("SERIALNO23252K4CCF")
+  let T = String(text || '').toUpperCase();
+  // a model's revision suffix after a dash ("EL296UH090XV48C-06", read as "… — 06") belongs to the model
+  if (kind === 'model') T = T.replace(/([A-Z0-9]{5,})\s*[-–—~]\s*([0-9]{1,2}[A-Z]?|[A-Z][0-9])(?![A-Z0-9])/g, '$1$2');
+  let toks = T.split(/\s+/).map(normT).filter(Boolean);
+  // drop everything up to the last label word; trim a label glued to the value ("SERIALNO22171K1ABF")
   let start = 0;
   toks.forEach((t, i) => { if (MODEL_LABEL.test(t) || SERIAL_LABEL.test(t) || /^(N[O0]|NUMBER)$/.test(t)) start = i + 1; });
   toks = toks.slice(start).map(t => { const u = t.replace(/^(M[O0]DE[L1I]|[S5]E?R[I1L]?A[L1I])(N[O0]|NUMBER)?|^(M[O0]D|SER)N[O0]/, ''); return u.length >= 4 ? u : t; });
@@ -932,15 +1164,17 @@ function valuesIn(text, kind, brand, pd) {
 // Pick the value from every read of it. Reads that agree (allowing the usual O/0, A/4, S/5… mix-ups) back each
 // other up; a value that fits the brand's format (and, for a serial, the printed date) wins; then each character
 // is taken from the majority of the agreeing reads.
+// plate wording inside a "number" ("4500 ABOVE" sea level, "SERIE", "VOLTS"): never a model or serial
+const PLATE_WORD_IN = /DATE|ABOVE|BELOW|LEVEL|FEET|VOLT|PHASE|AMPS|MODEL|SERIAL|SERIE|NUMBER|CHARGE|INPUT|OUTPUT|PRESS|HERTZ|WATT|LISTED|ONLY|FURNACE|DESIGN|MOTOR|FUSE|BREAKER|CIRCUIT|REFRIG|MINIMUM|MAXIMUM/;
 function chooseValue(kind, reads, brand, pd, avoid) {
   const av = avoid ? canon(HVACDecoder.clean(avoid)) : null;
   const rs = reads.map(r => ({ ...r, v: HVACDecoder.clean(r.v || '') }))
-    .filter(r => r.v.length >= 5 && r.v.length <= 22 && hasDigit(r.v) && canon(r.v) !== av);
+    .filter(r => r.v.length >= 5 && r.v.length <= 22 && hasDigit(r.v) && canon(r.v) !== av && !PLATE_WORD_IN.test(r.v));
   if (!rs.length) return null;
   const cands = new Map();
   for (const r of rs) {
     const fx = fixConfusions(kind, r.v, brand, rs.filter(x => x !== r).map(x => x.v), pd);
-    for (const v of new Set([r.v, fx.v])) if (!cands.has(v)) cands.set(v, { v, from: v !== r.v ? r.v : null });
+    for (const v of new Set([r.v, fx.v])) { const o = cands.get(v), cost = v !== r.v ? fx.cost || 0 : 0; if (!o) cands.set(v, { v, from: v !== r.v ? r.v : null, cost }); else o.cost = Math.min(o.cost, cost); }
   }
   const score = c => {
     const cc = canon(c.v);
@@ -948,7 +1182,7 @@ function chooseValue(kind, reads, brand, pd, avoid) {
     c.support = c.sup.reduce((s, r) => s + (r.w || 1), 0);
     c.exact = rs.filter(r => r.v === c.v).reduce((s, r) => s + (r.w || 1), 0);
     c.fit = fitsRule(kind, c.v, brand);
-    c.sc = (c.fit ? 4 + c.fit : 0) + (kind === 'serial' ? dateFit(c.v, brand, pd) : 0) + c.support * 0.8 + c.exact * 0.5;
+    c.sc = (c.fit ? 4 + c.fit : 0) + (kind === 'serial' ? dateFit(c.v, brand, pd) : 0) + c.support * 0.8 + c.exact * 0.5 - (c.cost || 0) * 0.6;
     return c;
   };
   const list = [...cands.values()].map(score).sort((a, b) => b.sc - a.sc);
@@ -973,7 +1207,7 @@ function chooseValue(kind, reads, brand, pd, avoid) {
   const exactRead = rs.some(r => r.v === best.v);
   // the most-backed raw read, for the "corrected from …" note
   const rawTop = !exactRead ? (best.sup.slice().sort((a, b) => (b.w || 1) - (a.w || 1))[0] || {}).v || best.from : null;
-  return { v: best.v, alts, fixedFrom: exactRead ? null : rawTop, fit: best.fit, support: best.support };
+  return { v: best.v, alts, fixedFrom: exactRead ? null : rawTop, fit: best.fit, support: best.support, swaps: exactRead ? 0 : editDist(best.v, rawTop || best.v) };
 }
 
 // The printed date: dates read more than once and from the date area itself count most; one that agrees with the
@@ -1059,11 +1293,13 @@ async function photoFile(file) {
   }
 }
 async function scan(file, opts = {}) {
+  if (!opts.rotate && !opts.autoRot) { shareFinish('new photo'); SH.justOn = false; }
   cancelScan();                                   // a new photo or a rotation replaces any scan still running
   const my = scanId, live = () => { if (my !== scanId) throw STALE; };
   // Rotating re-reads the same photo: remember the current read so a worse rotated read can't replace it.
   const prev = opts.rotate && ds.photo ? { q: ds.readQ || 0, model: ds.model, serial: ds.serial, crops: { ...ds.crops }, boxes: { ...ds.boxes }, rot: ds.photoRot || 0,
-    brand: ds.brandSrc === 'plate' ? ds.brand : '', plateDate: ds.plateDate, refrig: ds.refrig, scTarget: ds.scTarget } : null;
+    brand: ds.brandSrc === 'plate' ? ds.brand : '', plateDate: ds.plateDate, refrig: ds.refrig, scTarget: ds.scTarget,
+    level: { model: ds.unsure && ds.unsure.model || 'ok', serial: ds.unsure && ds.unsure.serial || 'ok' } } : null;
   ds.file = file; ds.busy = true; ds.refining = false; ds.alt = {}; ds.ocrText = ''; ds.status = ''; ds.firstLoad = !worker; ds.readAlts = {};
   ds.step = 1; ds.pct = 0; ds.overall = 0; ds.loading = !mainReady; ds.sub = null;
   if (!prev) { ds.crops = {}; ds.boxes = {}; ds.photo = null; ds.photoW = 0; ds.plateDate = null; ds.refrig = null; ds.scTarget = null; ds.canvas = null; ds.words = []; ds.trace = null; ds.userFixes = []; try { ds.img = URL.createObjectURL(file); } catch (e) { ds.img = null; } }
@@ -1075,11 +1311,43 @@ async function scan(file, opts = {}) {
   try {
     const wP = getWorker(); wP.catch(() => {});      // loads (if it isn't already) while the photo is being prepared
     const { getGray, color, small, f: sf, w: W0, h: H0, ow, oh, stretch } = await T('prepare photo', prepImage(file, ds.rot)); live();
+    // Barcode / QR codes on the plate are read alongside, in their own worker (app/barcode.js). A code is used only
+    // when it is clearly the model or serial — see the merge below.
+    let bcP = Promise.resolve([]);
+    if (self.HVACBarcode) {
+      const ab = bcAbort = new AbortController(), bst = perf.barcode = {};
+      const tb = performance.now();
+      bcP = HVACBarcode.scan(color, { budgetMs: 1500, signal: ab.signal, stats: bst }).then(r => { bst.wallMs = Math.round(performance.now() - tb); return r || []; }, () => []);
+    }
     const w = await T('load reader', wP); live();
     const W = color.width, H = color.height;
     const trace = { image: { w: W, h: H, original: { w: ow, h: oh } }, rotation: ds.rot, passes: [], reads: null, perf };
     setStep(1);
-    let { data } = await T('1 whole photo', bigRead(w, small, { tessedit_do_invert: '0' })); live(); perf.reads++;
+    const reuse = opts.first && opts.first.rot === ds.rot && opts.first.w === small.width && opts.first.h === small.height ? opts.first.data : null;
+    let { data } = reuse ? { data: reuse } : await T('1 whole photo', bigRead(w, small, { tessedit_do_invert: '0' })); live(); if (!reuse) perf.reads++;
+    // Sideways photo? When the whole-photo read found no MODEL/SERIAL label and little plate wording, read the small
+    // copy turned a quarter each way, and carry on with the way up that reads like a plate (no extra cost otherwise).
+    if (!opts.rotate && !opts.autoRot && ds.rot === 0) {
+      const sideScore = (d, t) => { const ws = wordsOf(d); return ws.filter(x => MODEL_LABEL.test(x.t) || SERIAL_LABEL.test(x.t)).length * 3 + readQuality(t); };
+      const s0 = sideScore(data, data.text || '');
+      if (s0 < 4) {
+        let best = null;
+        // (a half-size copy is enough to tell which way up reads like a plate, at a quarter of the cost)
+        const hs = Math.min(1, 1300 / Math.max(small.width, small.height));
+        for (const r of [90, 270]) {
+          const c = document.createElement('canvas'); c.width = Math.round(small.height * hs); c.height = Math.round(small.width * hs);
+          const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.translate(c.width / 2, c.height / 2); g.rotate(r * Math.PI / 180); g.drawImage(small, -small.width * hs / 2, -small.height * hs / 2, small.width * hs, small.height * hs);
+          const d2 = (await T('1b sideways check', bigRead(w, c, { tessedit_do_invert: '0' }))).data; live(); perf.reads++;
+          const sc = sideScore(d2, d2.text || '');
+          if (!best || sc > best.sc) best = { r, sc, d2, cw: c.width, ch: c.height, hs };
+        }
+        if (best && best.sc >= s0 + 3 && best.sc >= 4) {
+          ds.rot = best.r; ds.autoRot = best.r;
+          // (the half-size read only chose the way up; the turned photo gets its own full first read)
+          return scan(file, { autoRot: true, first: best.hs === 1 ? { rot: best.r, data: best.d2, w: best.cw, h: best.ch } : null });
+        }
+      }
+    }
     // first pass ran on a smaller copy: put its word boxes back in full-size coordinates
     for (const b of data.blocks || []) for (const pp of b.paragraphs || []) for (const l of pp.lines || []) for (const ww of [l, ...(l.words || [])]) {
       const q = ww.bbox; ww.bbox = { x0: q.x0 * sf, y0: q.y0 * sf, x1: q.x1 * sf, y1: q.y1 * sf };
@@ -1105,21 +1373,44 @@ async function scan(file, opts = {}) {
     const weakBox = {}; let lineOrd = 0;
     const lineJob = (k, lab, labeled) => { const ord = lineOrd++; return async wk => {
       const mine = [];
-      const lh = lab.bb.y1 - lab.bb.y0;
-      const bx0 = Math.max(0, lab.bb.x0 - lh), bx1 = Math.min(W, lab.bb.x1 + lh * 22);
-      const by0 = Math.max(0, lab.bb.y0 - lh * 0.7), by1 = Math.min(H, lab.bb.y1 + lh * 0.7);
+      let lh = lab.bb.y1 - lab.bb.y0;
+      let bx0 = Math.max(0, lab.bb.x0 - lh), bx1 = Math.min(W, lab.bb.x1 + lh * 22);
+      let by0 = Math.max(0, lab.bb.y0 - lh * 0.7), by1 = Math.min(H, lab.bb.y1 + lh * 0.7);
+      // when the whole-photo read already saw the number's words, cut the strip around them (the number is often
+      // printed larger and lower than its label, or on the line below it)
+      const vb = lab.vw && unionBox(lab.vw.words);
+      if (vb) {
+        const vh = vb.y1 - vb.y0;
+        if (lab.vw.below) { bx0 = Math.max(0, vb.x0 - vh * 1.2); by0 = Math.max(0, vb.y0 - vh * 0.35); by1 = Math.min(H, vb.y1 + vh * 0.35); lh = vh; }
+        else { const hh = Math.max(lh, vh); by0 = Math.max(0, Math.min(lab.bb.y0, vb.y0) - hh * 0.35); by1 = Math.min(H, Math.max(lab.bb.y1, vb.y1) + hh * 0.35); lh = hh; }
+        bx1 = Math.min(W, vb.x1 + vh * 8);   // (the whole-photo words may have cut the number short)
+      }
       const s3 = Math.min(5, Math.max(0.4, 64 / Math.max(6, lh)));
       const line = document.createElement('canvas'); line.width = Math.round((bx1 - bx0) * s3); line.height = Math.round((by1 - by0) * s3);
       const g3 = line.getContext('2d'); g3.imageSmoothingQuality = 'high'; g3.drawImage(getGray(), bx0, by0, bx1 - bx0, by1 - by0, 0, 0, line.width, line.height);
       live();
       // single-line mode and a letters/digits whitelist for this read only (they don't stick to the reader)
-      const r3 = (await rec(wk, line, { tessedit_pageseg_mode: '7', tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./# :' }, { text: true, blocks: true })).data; live();
+      let r3 = (await rec(wk, line, { tessedit_pageseg_mode: '7', tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./# :' }, { text: true, blocks: true })).data; live();
       perf.reads++; tick3();
+      // Nothing that fits a format: dot-matrix and inkjet print reads far better with its dots run together, so
+      // read the strip once more, slightly blurred (only on this miss — a clean read never pays for it).
+      {
+        const t0 = (r3.text || '').toUpperCase(), v0 = valuesIn(t0, k, got.brand, got.plateDate)[0];
+        if (!(v0 && v0.sc >= 10) && 'filter' in g3) {
+          const bl = document.createElement('canvas'); bl.width = line.width; bl.height = line.height;
+          const gb = bl.getContext('2d'); gb.filter = `blur(${Math.max(1, Math.round(lh * s3 * 0.07))}px)`; gb.drawImage(line, 0, 0);
+          const r4 = (await rec(wk, bl, { tessedit_pageseg_mode: '7', tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./# :' }, { text: true, blocks: true })).data; live();
+          perf.reads++;
+          const v1 = valuesIn((r4.text || '').toUpperCase(), k, got.brand, got.plateDate)[0];
+          trace.passes.push({ name: k + ' line (blurred for dot print)', text: (r4.text || '').trim(), [k]: v1 ? v1.v : '' });
+          if (v1 && v1.sc >= 10 && (!v0 || v1.sc > v0.sc)) r3 = r4;
+        }
+      }
       for (const bl of r3.blocks || []) for (const pp of bl.paragraphs || []) for (const l of pp.lines || []) for (const ww of l.words || []) {
         const q = ww.bbox, wb = { x0: q.x0 / s3 + bx0, y0: q.y0 / s3 + by0, x1: q.x1 / s3 + bx0, y1: q.y1 / s3 + by0 };
         // A single-line read often boxes a word over the whole strip's height: its ends are right, but take its top and
         // bottom from the label's line then (a little taller, since the number may be printed larger than its label).
-        if (wb.y1 - wb.y0 > lh * 1.4) { wb.y0 = Math.max(wb.y0, lab.bb.y0 - lh * 0.2); wb.y1 = Math.min(wb.y1, lab.bb.y1 + lh * 0.2); }
+        if (wb.y1 - wb.y0 > lh * 1.4) { const rb = vb || lab.bb; wb.y0 = Math.max(wb.y0, Math.min(rb.y0, vb && !lab.vw.below ? lab.bb.y0 : rb.y0) - lh * 0.2); wb.y1 = Math.min(wb.y1, Math.max(rb.y1, vb && !lab.vw.below ? lab.bb.y1 : rb.y1) + lh * 0.2); }
         const xw = { t: (ww.text || '').toUpperCase(), n: normT(ww.text), bb: wb }; extraW.push(xw); mine.push(xw);
       }
       const t3 = (r3.text || '').toUpperCase().trim();
@@ -1137,7 +1428,8 @@ async function scan(file, opts = {}) {
       }
       const rr = addRead(k, top.raw, 1, k + ' line');
       if (top.v !== top.raw) { addRead(k, top.v, 0.5, k + ' line (format fix)'); if (rr) Object.defineProperty(rr, 'fixedTo', { value: HVACDecoder.clean(top.v) }); }
-      if (labeled) lineBox[k] = { x0: lab.bb.x1 + lh * 0.3, y0: lab.bb.y0, x1: Math.min(bx1, lab.bb.x1 + lh * (1 + top.v.length * 0.8)), y1: lab.bb.y1 };
+      if (vb && normT(lab.vw.words.map(x => x.n).join('')).length >= top.raw.length * 0.6) lineBox[k] = { ...vb };
+      else if (labeled) lineBox[k] = { x0: lab.bb.x1 + lh * 0.3, y0: lab.bb.y0, x1: Math.min(bx1, lab.bb.x1 + lh * (1 + top.v.length * 0.8)), y1: lab.bb.y1 };
       else lineBox[k] = lineBox[k] || { x0: lab.bb.x0, y0: lab.bb.y0, x1: Math.min(bx1, lab.bb.x0 + lh * (1 + top.v.length * 0.8)), y1: lab.bb.y1 };
     }; };
     // --- printed manufacture date: the area around "DATE"/"MFR"/"MFG"; every date seen is a candidate ---
@@ -1200,7 +1492,7 @@ async function scan(file, opts = {}) {
     const readAnchors = [];
     const sameSpot = (a, b) => { const h = a.bb.y1 - a.bb.y0; return Math.abs(a.bb.y0 - b.bb.y0) < h * 0.5 && Math.abs(a.bb.x0 - b.bb.x0) < h * 1.5; };
     const linePlan = (pool, skip, again) => {
-      const labs = { model: pool.find(x => MODEL_LABEL.test(x.t)), serial: pool.find(x => SERIAL_LABEL.test(x.t)) }, jobs = [];
+      const labs = { model: pool.find(x => MODEL_LABEL.test(x.t)) || fuzzyLabel(pool, 'model'), serial: pool.find(x => SERIAL_LABEL.test(x.t)) || fuzzyLabel(pool, 'serial') }, jobs = [];
       // typical word height in this read: a label box twice that tall swallowed the line above or below it
       const hs = pool.filter(x => x.n.length >= 3).map(x => x.bb.y1 - x.bb.y0).sort((p, q) => p - q), typ = hs[hs.length >> 1] || 0;
       const add = (k, a, labeled) => {
@@ -1208,14 +1500,18 @@ async function scan(file, opts = {}) {
         const h = a.bb.y1 - a.bb.y0;
         if (labeled && typ && h > typ * 1.45) {
           // read both halves as lines next to the label; only a value that fits a known format will count
-          for (const [y0, y1] of [[a.bb.y0, a.bb.y0 + h / 2], [a.bb.y0 + h / 2, a.bb.y1]]) { const half = { ...a, bb: { ...a.bb, y0, y1 } }; readAnchors.push({ k, a: half }); jobs.push(lineJob(k, half, false)); }
+          for (const [y0, y1] of [[a.bb.y0, a.bb.y0 + h / 2], [a.bb.y0 + h / 2, a.bb.y1]]) { const half = { ...a, vw: null, bb: { ...a.bb, y0, y1 } }; readAnchors.push({ k, a: half }); jobs.push(lineJob(k, half, false)); }
           return;
         }
         readAnchors.push({ k, a }); jobs.push(lineJob(k, a, labeled));
       };
       for (const k of ['model', 'serial']) {
         if (skip[k]) continue;
-        if (labs[k]) add(k, labs[k], true);
+        if (labs[k]) {
+          const L = labs[k], vw = valueWords(pool, pool.indexOf(L)); add(k, vw ? { ...L, vw } : L, true);
+          // nothing readable beside or under the label (dot-matrix or faint print): read the line under it too
+          if (!vw) { const h = L.bb.y1 - L.bb.y0; add(k, { t: L.t + ' (line below)', n: L.n, bb: { x0: L.bb.x0, x1: L.bb.x1, y0: L.bb.y1 + h * 0.15, y1: L.bb.y1 + h * 1.35 } }, false); }
+        }
         else for (const nb of neighbors(labs[k === 'model' ? 'serial' : 'model'], pool)) add(k, nb, false);
       }
       return jobs;
@@ -1322,7 +1618,7 @@ async function scan(file, opts = {}) {
       try { if (jobs4.length) await T('4 close reads', runAll(jobs4)); } catch (e3) { if (e3 === STALE) throw e3; }
       live();
     }
-    // Still split between look-alike characters (K4CCF vs KACCF read about equally often), or a number with no
+    // Still split between look-alike characters (K1ABF vs KIABF read about equally often), or a number with no
     // read that fits? Then the whole-plate close-up gets a say before anything is shown.
     const contested = k => {
       const c = current()[k === 'model' ? 'm' : 's'];
@@ -1347,9 +1643,95 @@ async function scan(file, opts = {}) {
       live();
     }
     // Every real model and serial number contains digits (chooseValue drops the rest: "FACTS", "SERIES"…).
+    // ---- barcodes: a code's value counts only when it is clearly this plate's model or serial — it fits a decoder
+    // format (of the plate's brand, when known) AND either agrees with the reader's own read of that number (a
+    // character or two apart, or the same number with a short suffix such as "-U1" or a trailing "T") or sits right
+    // next to that number's label. Part numbers, lot codes and web links never fill a field.
+    const bcUsed = {}, bcLog = [];
+    try {
+      const codes = await Promise.race([bcP, new Promise(r => setTimeout(() => r(null), 400))]); live();
+      if (codes && codes.length && self.HVACBarcode) {
+        const close = (a, b) => a === b || (Math.abs(a.length - b.length) <= 2 && editDist(a, b) <= 2) || ((a.startsWith(b) || b.startsWith(a)) && Math.abs(a.length - b.length) <= 3 && Math.min(a.length, b.length) >= 6);
+        const labPool = [...all2, ...extraW, ...words1];
+        const nearLabel = (k, bx) => {
+          if (!bx) return false;
+          const cx = bx.x + bx.w / 2, cy = bx.y + bx.h / 2, re = k === 'model' ? MODEL_LABEL : SERIAL_LABEL;
+          return labPool.some(l => { if (!re.test(l.t)) return false; const h = l.bb.y1 - l.bb.y0; return cx > l.bb.x0 - h * 4 && cx < l.bb.x1 + h * 30 && cy > l.bb.y0 - h * 4 && cy < l.bb.y1 + h * 5; });
+        };
+        const brandNow = got.brand || '';
+        for (const r of HVACBarcode.toReads(codes, { lib: LIB, brand: brandNow || null })) {
+          const ks = r.kind === 'any' ? ['serial', 'model'] : [r.kind];
+          for (const k of ks) {
+            const fits = brandNow ? fieldsFit(k, r.value, brandNow) > 0 : fitBrands(k, r.value).size > 0;
+            const agrees = reads[k].some(x => close(x.v, r.value)), near = nearLabel(k, r.box);
+            // a code that itself tags the value as model / serial (ISO 15434 "P…"/"S…", "S/N:", a QR holding both)
+            // counts too, but is only marked for checking unless the reader's own read agrees
+            const tagged = r.kind !== 'any' && /labeled/.test(r.why || '');
+            const ok = fits && (agrees || (near && r.kind !== 'any') || tagged);
+            bcLog.push({ kind: k, format: r.format, value: r.value, why: r.why, fits, agrees, nearLabel: near, used: ok });
+            if (!ok) continue;
+            addRead(k, r.value, r.kind === 'any' ? 1.5 : 6, 'barcode (' + r.format + ')');
+            bcUsed[k] = { ...r, agrees, near }; break;
+          }
+        }
+      }
+    } catch (e) { if (e === STALE) throw e; }
+    trace.barcode = { stats: perf.barcode || null, codes: bcLog };
     const pick = { model: chooseValue('model', reads.model, got.brand, pickDate(dateCands, null)) };
-    pick.serial = chooseValue('serial', reads.serial, got.brand, pickDate(dateCands, null), pick.model && pick.model.v);
+    // The brand name read off the plate can be wrong ("TRANE" out of "Mitsubishi Electric Trane HVAC"): when the
+    // model fits none of that brand's formats but well-backed reads fit another brand's, go with the model.
+    let brandDoubt = false;
+    if (got.brand && pick.model && !(pick.model.fit > 0)) {
+      const alt = chooseValue('model', reads.model, '', pickDate(dateCands, null));
+      if (alt && alt.fit > 0 && alt.support >= 1.5 && alt.swaps < 2) { const fb = fitBrands('model', alt.v); if (fb.size === 1) { pick.model = alt; got.brand = [...fb][0]; brandDoubt = true; } }
+    }
+    // No brand name read on the plate: a model that fits only one brand family's formats tells the brand, and the
+    // serial is then held to that family's serial formats.
+    const modelBrands = pick.model && pick.model.fit > 0 ? fitBrands('model', pick.model.v) : new Set();
+    const serBrand = got.brand || (modelBrands.size === 1 && LIB.brands.find(b => b.id === [...modelBrands][0] && (b.serial || []).length) ? [...modelBrands][0] : '');
+    pick.serial = chooseValue('serial', reads.serial, serBrand, pickDate(dateCands, null), pick.model && pick.model.v);
     got.model = pick.model ? pick.model.v : ''; got.serial = pick.serial ? pick.serial.v : '';
+    // How sure is each read? 'ok': it fits one of the brand's formats and at least two different reads saw exactly
+    // that (and a serial agrees with the printed date, when there is one). 'check': it fits a format, but on thin
+    // evidence — filled in, but marked for checking. 'guess': it fits no known format — offered, never filled in.
+    const level = {};
+    {
+      const pdF = pickDate(dateCands, null);
+      for (const k of ['model', 'serial']) {
+        const c = pick[k]; if (!c) continue;
+        const n = agreeing(k, c.v), br = k === 'serial' ? serBrand : got.brand;
+        const dateOk = k !== 'serial' || !pdF || pdF.loose || dateFit(c.v, br, pdF) > 0;
+        // a brand whose formats for this number aren't in the library: two matching reads make it worth filling in
+        const noRules = br && !(LIB.brands.find(b => b.id === br) || {})[k]?.length;
+        if (noRules) { level[k] = n >= 2 ? 'check' : 'guess'; continue; }
+        // a serial with no brand to hold it to (none on the plate, and the model doesn't tell): many all-digit
+        // formats fit almost anything, so it is only ever marked for checking
+        let sure = c.fit > 0 && n >= 2 && dateOk && !contested(k) && strongFit(k, c.v, br);
+        if (k === 'serial' && !br) {
+          const sb = fitBrands('serial', c.v);
+          sure = sure && modelBrands.size > 0 && [...sb].some(b => modelBrands.has(b));
+        }
+        // two or more look-alike swaps were needed to make it fit: never more than "check"
+        if (c.swaps >= 2) sure = false;
+        // filled in but marked: it fits a format and more than one read backs it (for a model, one clean read of a
+        // well-known format is enough). Anything thinner is only offered, so a wrong number never sits in the field.
+        const vb = valueBox([all2, extraW, words1], c.v), tall = vb ? vb.y1 - vb.y0 : 0;
+        const strong = strongFit(k, c.v, br);
+        // (a single read, however clean it looks, is only offered: on real plates those were wrong or cut short
+        // about half the time)
+        let backed = n >= 2 || (c.support || 0) >= 2.3;
+        // a serial with no brand to hold it to, or one that only fits a loose format ("any 7 digits"), needs two reads
+        if (k === 'serial' && (!br || !strong)) backed = n >= 2;
+        if (brandDoubt && k === 'model') sure = false;
+        level[k] = sure ? 'ok' : c.fit > 0 && c.swaps < 3 && backed ? 'check' : 'guess';
+        // a model in a format the library doesn't know yet, read the same way again and again: filled in, marked
+        if (level[k] === 'guess' && k === 'model' && !c.fit && (n >= 3 || (n >= 2 && (c.support || 0) >= 4)) && /[A-Z]/.test(c.v) && /\d/.test(c.v) && c.v.length >= 6 && (c.v.match(/[OISZQ]/g) || []).length < 3) level[k] = 'check';
+        // a code that passed the checks above is an exact digital read of this number
+        if (bcUsed[k] && c.v === bcUsed[k].value && c.fit > 0) level[k] = bcUsed[k].agrees || bcUsed[k].near ? 'ok' : 'check';
+        (trace.levelWhy ||= {})[k] = { n, tall: Math.round(tall), fit: +(c.fit || 0).toFixed(2), strong: strongFit(k, c.v, br), swaps: c.swaps, dateOk, contested: contested(k), br: br || '', support: +(c.support || 0).toFixed(2) };
+      }
+      trace.level = { ...level };
+    }
     const serDec = got.serial && HVACDecoder.decode(LIB, { serial: got.serial, brand: got.brand || '' }).serials[0];
     got.plateDate = pickDate(dateCands, serDec);
     trace.dates = dateCands;
@@ -1368,6 +1750,8 @@ async function scan(file, opts = {}) {
       if (!got[k]) continue;
       const cands = [valueBox(passes, got[k]), raw[k] && raw[k] !== got[k] ? valueBox(passes, raw[k]) : null, lineBox[k], boxFor(lines, got[k], re)];
       boxes[k] = cands.find(bb => goodBox(bb, W, H)) || null;
+      // read from a barcode and no printed characters to show: the code itself is the close-up
+      if (!boxes[k] && bcUsed[k] && bcUsed[k].box && got[k] === bcUsed[k].value) { const b = bcUsed[k].box; boxes[k] = { x0: b.x, y0: b.y, x1: b.x + b.w, y1: b.y + b.h }; }
       if (boxes[k]) crops[k] = cropURL(color, boxes[k]);
     }
     let { refrig, scTarget } = chargeInfo(texts);
@@ -1404,14 +1788,22 @@ async function scan(file, opts = {}) {
     ds.photo = photo; ds.photoW = W; ds.photoH = H; ds.photoRot = ds.rot; ds.img = photo;
     // kept for focused re-reads (Point to it / Re-check) and for read-error reports
     ds.canvas = color; ds.words = [...all2, ...extraW, ...words1];
-    trace.final = { model: got.model || '', serial: got.serial || '', brand: got.brand || '', plateDate: ds.plateDate, refrig, scTarget, note: note.trim() };
+    trace.final = { model: got.model || '', serial: got.serial || '', brand: got.brand || '', plateDate: ds.plateDate, refrig, scTarget, note: note.trim(),
+      src: { model: bcUsed.model && got.model === bcUsed.model.value ? 'barcode' : 'ocr', serial: bcUsed.serial && got.serial === bcUsed.serial.value ? 'barcode' : 'ocr' } };
     trace.boxes = boxes;
     if (prev && ds.trace) trace.earlier = ds.trace.earlier || { passes: ds.trace.passes, final: ds.trace.final, rotation: ds.trace.rotation };
     ds.trace = trace;   // the same object: the background step below adds to it
-    if (got.model) ds.model = got.model;
-    if (got.serial) ds.serial = got.serial;
+    ds.unsure = {}; ds.guess = {}; ds.guessFits = {};
+    for (const k of ['model', 'serial']) {
+      if (!got[k]) continue;
+      const same = prev && got[k] === prev[k] && prev.level;
+      const lv = same ? ((pick[k] && pick[k].v === got[k] && level[k] === 'ok') || prev.level[k] === 'ok' ? 'ok' : 'check') : level[k] || 'check';
+      if (lv === 'guess') { ds.guess[k] = got[k]; ds.guessFits[k] = !!(pick[k] && pick[k].fit > 0); continue; }
+      ds[k] = got[k];
+      if (lv === 'check') ds.unsure[k] = 'check';
+    }
     ds.scanned = { model: ds.model, serial: ds.serial };
-    if (got.brand) { ds.brand = got.brand; ds.brandSrc = 'plate'; }
+    if (got.brand) { ds.brand = got.brand; ds.brandSrc = 'plate'; ds.brandName = ''; }
     // ---- Background refinement: charging info (subcooling target, refrigerant) and, when the date area's first read
     // found nothing or disagrees with the serial's own date, a second, larger date read. Only the date and the
     // charging info can change from here on — never the model or serial.
@@ -1486,9 +1878,11 @@ async function scan(file, opts = {}) {
     };
     const refineNeeded = needDate || noDate || !strongSC() || !strongRef();
     ds.busy = false; ds.refining = refineNeeded; progressFn = null;
+    if (opts.autoRot) note = 'The photo was sideways, so it was turned to read it. ' + note;
     ds.status = got.model || got.serial ? note + 'Check the numbers below against the close-ups — the reader can confuse O/0, I/1, S/5, A/4 and B/8.'
       : 'Couldn\'t find MODEL or SERIAL labels. Try a closer, straighter photo, tap Rotate, use “Point to it” on the photo, or type the numbers in.';
     perf.toResult = Math.round(performance.now() - t0);
+    shareStart();
     draw();
     // bring the filled-in numbers and their close-ups into view
     const mf = document.getElementById('dec-model');
@@ -1670,7 +2064,7 @@ function buildReport(withPhoto) {
   const closeups = {};
   for (const k of ['model', 'serial']) if (ds.crops && ds.crops[k]) closeups[k] = { box: roundBox(ds.boxes[k]), jpegBase64: ds.crops[k].url.replace(/^data:[^,]*,/, '') };
   const rep = {
-    id, type: 'plate-read-error', appVersion: window.HVAC_VERSION || 'dev', time: new Date().toISOString(),
+    id, type: 'plate-read-error', install: installId(), appVersion: window.HVAC_VERSION || 'dev', time: new Date().toISOString(),
     device: { userAgent: navigator.userAgent, screen: `${screen.width}x${screen.height}@${devicePixelRatio || 1}` },
     wrong, read, corrected: { model: ds.model || '', serial: ds.serial || '' }, brand: ds.brand || '', brandName: brand ? brand.name : '',
     brandSource: ds.brandSrc || '', plateDateShown: ds.plateDate ? `${MONTHS[ds.plateDate.mo - 1]} ${ds.plateDate.y}` : '',
@@ -1708,7 +2102,7 @@ function deliver(r) {
     });
   }
   if (navigator.onLine === false) return Promise.resolve({ ok: false, msg: 'offline' });
-  return fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key, id: r.id, json: r.json, jpeg: r.jpeg || '' }) })
+  return fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ key, type: 'report', id: r.id, json: r.json, jpeg: r.jpeg || '' }) })
     .then(res => (res.type === 'opaque' || res.ok) ? { ok: true } : { ok: false, msg: 'HTTP ' + res.status }, e => ({ ok: false, msg: String(e && e.message || e) }));
 }
 let dbP = null;
@@ -1832,7 +2226,9 @@ function results() {
   const brandId = ds.brand || r.models[0]?.brand.id || (!r.ambiguous && top?.brand.id) || '';
   const brand = LIB.brands.find(b => b.id === brandId);
   if (brand) {
-    h.push(`<div class="dec-brand"><span class="meta">${ds.brand ? (ds.brandSrc === 'plate' ? 'Brand (read from plate)' : 'Brand (picked)') : 'Detected brand'}</span><h2>${esc(brand.name)}</h2>${brand.aliases?.length ? `<p class="meta">Also sold as ${esc(brand.aliases.join(', '))}</p>` : ''}</div>`);
+    const picked = ds.brand && ds.brandSrc === 'picked' && ds.brandName ? brandOptions().find(o => o.id === brand.id && o.name === ds.brandName) : null;
+    if (picked) h.push(`<div class="dec-brand"><span class="meta">Brand (picked)</span><h2>${esc(picked.name)}</h2><p class="meta">${esc(picked.family)} family — decoded with ${esc(brand.name)} formats</p></div>`);
+    else h.push(`<div class="dec-brand"><span class="meta">${ds.brand ? (ds.brandSrc === 'plate' ? 'Brand (read from plate)' : 'Brand (picked)') : 'Detected brand'}</span><h2>${esc(brand.name)}</h2>${brand.aliases?.length ? `<p class="meta">Also sold as ${esc(brand.aliases.join(', '))}</p>` : ''}</div>`);
   }
   if (r.fixed) h.push(`<div class="box">Read the serial as <b>${esc(r.fixed)}</b> (swapped O→0, I/L→1).</div>`);
   // serial / date
@@ -1934,24 +2330,241 @@ function draw() {
   }
   for (const k of ['model', 'serial']) {
     const el = document.getElementById('dec-' + k); if (el && document.activeElement !== el) el.value = ds[k];
+    const un = ds.unsure && ds.unsure[k] && ds[k], gs = ds.guess && ds.guess[k] && !ds[k] ? ds.guess[k] : '';
+    if (el) { el.classList.toggle('dec-unsure', !!(un || gs)); if (un || gs) el.setAttribute('aria-describedby', 'unsure-' + k); else el.removeAttribute('aria-describedby'); }
+    const unNote = un ? `<p class="dec-unsure-note" id="unsure-${k}">Not sure of this read — check it against the close-up.</p>`
+      : gs ? `<p class="dec-unsure-note" id="unsure-${k}">Possible ${k}: <button class="chip dec-guess" data-use-guess="${k}">${esc(gs)}</button> ${ds.guessFits && ds.guessFits[k] ? 'Only one clear read of it, so it wasn’t filled in.' : `It doesn’t fit a known ${k} format, so it wasn’t filled in.`} Check it against the close-up, then tap it to use it or type the number.</p>` : '';
     const cz = document.getElementById('crop-' + k);
     const c = ds.crops && ds.crops[k];
     // letters 26–46 px tall on screen (the crop image itself has them ≥ 56 px): a very long number gets a crop wider than the box (it scrolls sideways), a short one isn't blown up
-    if (cz) cz.innerHTML = c ? `<button class="dec-crop" data-zoom="${k}" aria-label="Zoom into the ${k} number on the photo"><span class="dec-crop-in"><img src="${esc(c.url)}" alt="Close-up of the ${k} number on the plate" style="width:clamp(${Math.round(26 / c.textShare * c.aspect)}px, 100%, ${Math.round(46 / c.textShare * c.aspect)}px)"></span><span class="dec-crop-tip">Tap to zoom</span></button>`
-      : (ds.photo && !ds.busy && !ds.boxes?.[k] ? `<p class="meta">${ds[k] ? `Couldn’t find the ${k} on the photo.` : `No ${k} read.`} <button class="linkbtn" data-point="${k}">Point to it on the photo</button></p>` : '');
+    if (cz) cz.innerHTML = unNote + (c ? `<button class="dec-crop" data-zoom="${k}" aria-label="Zoom into the ${k} number on the photo"><span class="dec-crop-in"><img src="${esc(c.url)}" alt="Close-up of the ${k} number on the plate" style="width:clamp(${Math.round(26 / c.textShare * c.aspect)}px, 100%, ${Math.round(46 / c.textShare * c.aspect)}px)"></span><span class="dec-crop-tip">Tap to zoom</span></button>`
+      : (ds.photo && !ds.busy && !ds.boxes?.[k] ? `<p class="meta">${ds[k] ? `Couldn’t find the ${k} on the photo.` : `No ${k} read.`} <button class="linkbtn" data-point="${k}">Point to it on the photo</button></p>` : ''));
   }
+  drawShareLine();
   const rb = document.getElementById('dec-report'); if (rb) rb.hidden = !(ds.photo || ds.trace) || ds.busy;
-  const sel = document.getElementById('dec-brand'); if (sel) sel.value = ds.brand;
+  const sel = document.getElementById('dec-brand'); if (sel) sel.value = brandSelectValue();
 }
+
+// ---------- opt-in: share plate photos to improve reading ----------
+// Off unless the person turns it on (one-time card on Decode, or the About tab). After a scan's numbers are
+// confirmed, a crop of just the plate (re-encoded, so no EXIF/GPS) and the confirmed model/serial go to the app
+// owner's Google Drive through the same receiver as read-error reports. "Wi-Fi only" (on by default) holds photos
+// until the phone says it is on Wi-Fi; phones that don't say (iPhone Safari) wait for "Send now".
+const SH = { waiting: 0, bytes: 0, sending: false, timer: 0, holdUntil: 0 };
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const shareOn = () => lsGet('share.enabled', '0') === '1';
+const wifiOnly = () => lsGet('share.wifiOnly', '1') !== '0';
+function installId() {
+  let id = lsGet('hvac-install', '');
+  if (!id) { id = repId().split('-')[1] + repId().split('-')[1].slice(0, 6); lsSet('hvac-install', id); }
+  return id;
+}
+// 'wifi' | 'cellular' | 'unknown' (and whether the phone asked to save data)
+function netKind() {
+  const c = navigator.connection;
+  if (!c || !c.type) return { kind: 'unknown', saveData: !!(c && c.saveData) };
+  return { kind: c.type === 'wifi' || c.type === 'ethernet' ? 'wifi' : c.type === 'cellular' ? 'cellular' : c.type === 'none' ? 'none' : 'unknown', saveData: !!c.saveData };
+}
+const autoSendOK = () => { if (navigator.onLine === false) return false; if (!wifiOnly()) return true; const n = netKind(); return n.kind === 'wifi' && !n.saveData; };
+let shDbP = null;
+function shareDB() {
+  return shDbP ||= new Promise((res, rej) => {
+    if (!self.indexedDB) return rej(new Error('no storage'));
+    const q = indexedDB.open('hvac-share', 1);
+    q.onupgradeneeded = () => { if (!q.result.objectStoreNames.contains('queue')) q.result.createObjectStore('queue', { keyPath: 'id' }); };
+    q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+  }).catch(e => { shDbP = null; throw e; });
+}
+const stx = (mode, fn) => shareDB().then(db => new Promise((res, rej) => { const t = db.transaction('queue', mode), st = t.objectStore('queue'); const out = fn(st); t.oncomplete = () => res(out && out.result !== undefined ? out.result : out); t.onerror = () => rej(t.error); }));
+const SHARE_MAX_N = 50, SHARE_MAX_BYTES = 25 * 1024 * 1024;
+async function shareCount() {
+  try { const all = await stx('readonly', st => st.getAll()); SH.waiting = all.length; SH.bytes = all.reduce((t, x) => t + (x.bytes || 0), 0); }
+  catch (e) { SH.waiting = 0; SH.bytes = 0; }
+  drawShareLine();
+  return SH;
+}
+async function shareEnqueue(item) {
+  await stx('readwrite', st => st.put(item));
+  // keep at most 50 photos / 25 MB: the oldest go first
+  const all = (await stx('readonly', st => st.getAll())).sort((a, b) => a.t - b.t);
+  let n = all.length, bytes = all.reduce((t, x) => t + (x.bytes || 0), 0); const drop = [];
+  for (const x of all) { if (n <= SHARE_MAX_N && bytes <= SHARE_MAX_BYTES) break; drop.push(x.id); n--; bytes -= x.bytes || 0; }
+  if (drop.length) await stx('readwrite', st => { for (const id of drop) st.delete(id); });
+  await shareCount();
+}
+// The plate's area: around the model/serial boxes and the plate wording the reader found, with a margin; the middle
+// 80 % of the photo when nothing was found. Longest side ≤ 1600 px, JPEG through a canvas (no EXIF, no GPS), ≤ ~500 KB.
+function plateCrop() {
+  const src = ds.canvas; if (!src) return null;
+  const W = src.width, H = src.height, bs = Object.values(ds.boxes || {}).filter(Boolean);
+  let bb = null;
+  if (bs.length) {
+    const u = { x0: Math.min(...bs.map(b => b.x0)), y0: Math.min(...bs.map(b => b.y0)), x1: Math.max(...bs.map(b => b.x1)), y1: Math.max(...bs.map(b => b.y1)) };
+    const h = Math.max(...bs.map(b => b.y1 - b.y0));
+    // plate wording near the numbers widens the crop to the plate itself
+    const near = (ds.words || []).filter(w => w.bb && w.n && w.n.length >= 3 && Math.abs((w.bb.y0 + w.bb.y1) / 2 - (u.y0 + u.y1) / 2) < h * 18 && w.bb.x1 > u.x0 - h * 20 && w.bb.x0 < u.x1 + h * 20 && (w.bb.y1 - w.bb.y0) < h * 2.5);
+    const all = [u, ...near.map(w => w.bb)];
+    bb = { x0: Math.min(...all.map(b => b.x0)) - h * 2, y0: Math.min(...all.map(b => b.y0)) - h * 2, x1: Math.max(...all.map(b => b.x1)) + h * 2, y1: Math.max(...all.map(b => b.y1)) + h * 2 };
+  }
+  if (!bb) bb = { x0: W * 0.1, y0: H * 0.1, x1: W * 0.9, y1: H * 0.9 };
+  bb = { x0: Math.max(0, bb.x0), y0: Math.max(0, bb.y0), x1: Math.min(W, bb.x1), y1: Math.min(H, bb.y1) };
+  const cw = bb.x1 - bb.x0, ch = bb.y1 - bb.y0; if (cw < 16 || ch < 16) return null;
+  for (const [max, q] of [[1600, 0.8], [1600, 0.7], [1280, 0.7], [1024, 0.65]]) {
+    const s = Math.min(1, max / Math.max(cw, ch)), c = document.createElement('canvas');
+    c.width = Math.round(cw * s); c.height = Math.round(ch * s);
+    const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(src, bb.x0, bb.y0, cw, ch, 0, 0, c.width, c.height);
+    const b64 = c.toDataURL('image/jpeg', q).replace(/^data:[^,]*,/, '');
+    if (b64.length * 0.75 <= 500 * 1024 || max === 1024) return { b64, w: c.width, h: c.height, box: roundBox(bb), bytes: Math.round(b64.length * 0.75) };
+  }
+  return null;
+}
+// A scan's numbers count as confirmed when the person edited a field, used an offered read, or left them alone
+// for 20 s — and only then, when the next photo is picked, Clear is tapped or Decode is left, a sample is queued.
+let shareScan = null;
+function shareStart() {
+  shareScan = ds.trace && (ds.model || ds.serial) ? { at: Date.now(), touched: false, done: false, read: { model: (ds.scanned && ds.scanned.model) || '', serial: (ds.scanned && ds.scanned.serial) || '' }, guess: { ...(ds.guess || {}) } } : null;
+}
+function shareFinish(why) {
+  const s = shareScan; if (!s || s.done || !shareOn() || !ds.canvas) return;
+  if (!(ds.model || ds.serial)) return;
+  if (!s.touched && Date.now() - s.at < 20000) return;   // not confirmed yet
+  s.done = true;
+  const crop = plateCrop(); if (!crop) return;
+  const t = ds.trace || {}, fin = t.final || {};
+  const conf = { model: HVACDecoder.clean(ds.model || ''), serial: HVACDecoder.clean(ds.serial || '') };
+  const data = {
+    install: installId(), kind: 'training-sample', appVersion: window.HVAC_VERSION || 'dev', time: new Date().toISOString(),
+    brand: ds.brand || fin.brand || '', read: { model: s.read.model || s.guess.model || '', serial: s.read.serial || s.guess.serial || '' }, confirmed: conf,
+    edited: { model: conf.model !== HVACDecoder.clean(s.read.model || ''), serial: conf.serial !== HVACDecoder.clean(s.read.serial || '') },
+    readSource: (fin.src) || { model: 'ocr', serial: 'ocr' }, level: t.level || null, trigger: why,
+    conditions: { image: t.image || null, rotation: ds.photoRot || 0, autoRotated: !!ds.autoRot, crop: { w: crop.w, h: crop.h, box: crop.box }, path: t.perf && t.perf.path || '' },
+    timing: t.perf ? { toResult: t.perf.toResult || 0, total: t.perf.total || 0, reads: t.perf.reads || 0 } : null,
+    device: { platform: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '', userAgent: navigator.userAgent, screen: `${screen.width}x${screen.height}@${devicePixelRatio || 1}` }
+  };
+  const json = JSON.stringify(data);
+  shareEnqueue({ id: repId(), t: Date.now(), json, jpeg: crop.b64, bytes: crop.bytes + json.length, tries: 0, next: 0 }).then(() => shareDrain(false)).catch(() => {});
+}
+async function shareSend(item) {
+  const { url, key } = repCfg(); if (!url) return { ok: false };
+  const body = JSON.stringify({ key, type: 'sample', id: item.id, json: item.json, jpeg: item.jpeg });
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (j && j.retryLater) return { ok: false, later: true };
+    if (j && j.ok === false) return { ok: false };
+    return { ok: r.ok || (j && j.ok) };
+  } catch (e) {
+    // the receiver may not allow reading its answer from this page: send it blind then (an opaque answer counts)
+    try { const r = await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }); return { ok: r.type === 'opaque' || r.ok }; }
+    catch (e2) { return { ok: false }; }
+  }
+}
+// Send what's waiting: on its own only when allowed (sharing on, and Wi-Fi when Wi-Fi only); "Send now" any network.
+async function shareDrain(manual) {
+  if (SH.sending || !shareOn() || navigator.onLine === false) return SH;
+  if (!manual && (!autoSendOK() || Date.now() < SH.holdUntil)) return shareCount();
+  SH.sending = true; drawShareLine();
+  try {
+    for (;;) {
+      const all = (await stx('readonly', st => st.getAll())).sort((a, b) => a.t - b.t);
+      const item = all.find(x => manual || !x.next || x.next <= Date.now()); if (!item) break;
+      const r = await shareSend(item);
+      if (r.ok) { await stx('readwrite', st => st.delete(item.id)); window.HVACMetrics && HVACMetrics.event && HVACMetrics.event('training-sample-sent', 'Plate photo shared'); continue; }
+      if (r.later) { SH.holdUntil = Date.now() + 15 * 60000; break; }    // the receiver is rate-limiting: try much later
+      item.tries = (item.tries || 0) + 1; item.next = Date.now() + Math.min(3600000, 30000 * 2 ** item.tries);
+      await stx('readwrite', st => st.put(item));
+      break;
+    }
+  } catch (e) {} finally { SH.sending = false; }
+  clearTimeout(SH.timer); SH.timer = setTimeout(() => shareDrain(false), 60000);
+  return shareCount();
+}
+// a short line on Decode when photos are waiting and can't go on their own
+function drawShareLine() {
+  const el = document.getElementById('dec-share'); if (!el) return;
+  el.innerHTML = shareCardHTML();
+}
+function shareCardHTML() {
+  if (!lsGet('share.asked', '') && !shareOn() && ds.photo && !ds.busy && (ds.model || ds.serial)) {
+    return `<div class="dec-share-card" role="region" aria-label="Help improve plate reading"><b>Help improve plate reading?</b>
+      <p class="meta">When you turn this on, after you confirm a model and serial the app sends a crop of just the rating plate (not the whole photo) and the numbers you confirmed. Location and photo details are removed, there’s no name or account — only an anonymous ID for this phone. Only the app’s developer can see them, and you can turn it off anytime in the About tab. Photos go on Wi-Fi only unless you change that.</p>
+      <div class="dec-btns"><button class="chip dec-share-on" data-share="on">Turn on</button><button class="chip" data-share="no">No thanks</button></div></div>`;
+  }
+  if (SH.justOn) return `<p class="meta dec-share-note">Thanks — plate sharing is on${wifiOnly() ? ' (Wi-Fi only)' : ''}. <a href="#about" data-share="settings">Settings: About tab</a></p>`;
+  if (shareOn() && SH.waiting && !autoSendOK()) return `<p class="meta dec-share-note">${SH.waiting} plate photo${SH.waiting === 1 ? '' : 's'} waiting (about ${(SH.bytes / 1048576).toFixed(1)} MB). <button class="chip" data-share="send"${SH.sending ? ' disabled' : ''}>${SH.sending ? 'Sending…' : 'Send now'}</button></p>`;
+  return '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-share]'); if (!b) return;
+  const a = b.dataset.share;
+  if (a === 'on') { lsSet('share.enabled', '1'); lsSet('share.asked', 'yes'); SH.justOn = true; shareStart(); window.HVACMetrics && HVACMetrics.event && HVACMetrics.event('share-on', 'Photo sharing turned on'); drawShareLine(); }
+  else if (a === 'no') { lsSet('share.asked', 'no'); drawShareLine(); }
+  else if (a === 'send') { shareDrain(true); }
+  else if (a === 'settings') { SH.justOn = false; }
+});
+// leaving Decode (another tab, or the app goes to the background) finishes the current scan's sample
+document.addEventListener('click', e => { const nb = e.target.closest && e.target.closest('nav button'); if (nb && nb.dataset.v !== 'decode') shareFinish('left decode'); }, true);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') shareFinish('app hidden'); });
+addEventListener('pagehide', () => shareFinish('app closed'));
+addEventListener('online', () => shareDrain(false));
+if (navigator.connection && navigator.connection.addEventListener) navigator.connection.addEventListener('change', () => shareDrain(false));
+setTimeout(() => { if (shareOn()) shareDrain(false); else shareCount(); }, 5000);
+window.HVACShare = {
+  status: () => ({ waiting: SH.waiting, bytes: SH.bytes, enabled: shareOn(), wifiOnly: wifiOnly(), network: netKind().kind, autoSend: autoSendOK(), sending: SH.sending }),
+  sendNow: () => shareDrain(true),
+  refresh: () => { SH.holdUntil = 0; return shareOn() ? shareDrain(false) : shareCount(); },
+  _finish: why => shareFinish(why || 'test')   // for tests
+};
 
 window.redrawDecode = () => draw();
 window.__hvacDecodeState = () => ds;   // for tests and diagnostics
 window.__hvacT = {   // internals for the test scripts
-  getWorker, prepImage, rec, wordsOf, plateRead, loadLib, MODEL_LABEL, SERIAL_LABEL, chargeInfo, readSpot, cropForRead };
-// Brand picker: short names while closed (so the box isn't cut off), names with "also sold as" while picking.
-function brandLabels(long) {
-  const sel = document.getElementById('dec-brand'); if (!sel || !LIB) return;
-  for (const o of sel.options) { const b = o.value && LIB.brands.find(x => x.id === o.value); if (b) o.text = b.name + (long && b.aliases?.length ? ' (' + b.aliases.slice(0, 3).join(', ') + ')' : ''); }
+  getWorker, prepImage, rec, wordsOf, plateRead, loadLib, MODEL_LABEL, SERIAL_LABEL, chargeInfo, readSpot, cropForRead, fixConfusions, cheapest, chooseValue, valuesIn, shareEnqueue: x => shareEnqueue(x), shareState: () => SH };
+// Brand picker: one entry per brand name (Carrier, Bryant, Payne, Heil, Tempstar…), each selecting its decoder
+// family. Names come from each family's name and aliases; company-name variants ("Rheem Manufacturing Company") and
+// product lines ("Infinity", "Performance") are left out. A name in two families gets a short qualifier.
+const BRAND_SKIP = /\b(corporation|corp|company|manufacturing|industries|technologies|technology|international|inc|group|electronics|air conditioning|climate solutions|commercial|thermotechnology|home comfort|hvac|water heating|water heaters|unitary products|enterprises|built|wall-mount|ids|global|signature)\b|^(i-tec|q-tec|ge|bdp|jci|gmc|fhp|oem)$/i;
+let BRAND_OPTS = null;
+function brandOptions() {
+  if (BRAND_OPTS || !LIB) return BRAND_OPTS || [];
+  const key = n => n.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+  const byKey = new Map();
+  const famName = b => b.name.replace(/\s*\(.*?\)\s*/g, ' ').split('/')[0].trim();
+  for (const b of LIB.brands) {
+    const names = [];
+    const paren = (b.name.match(/\(([^)]*)\)/) || [])[1] || '';
+    b.name.replace(/\s*\(.*?\)\s*/g, ' ').split('/').forEach(n => names.push(n));
+    if (paren.includes(',')) paren.split(',').forEach(n => names.push(n));
+    for (const a of b.aliases || []) if (!/\(/.test(a)) a.split(/[\/,]/).forEach(n => names.push(n));
+    for (let n of names) {
+      n = n.trim(); if (!n || n.length < 2) continue;
+      if (BRAND_SKIP.test(n) || GENERIC_BRAND_WORDS.test(n) || (n.length <= 3 && n !== 'LG' && n !== 'ICP' && n !== 'GSW')) continue;
+      const k = key(n), o = byKey.get(k) || { name: n, ids: [] };
+      if (!o.ids.includes(b.id)) o.ids.push(b.id);
+      byKey.set(k, o);
+    }
+  }
+  // "Daikin AC", "Mitsubishi Electric", "Rheem-Ruud", "Toshiba Carrier": a longer form of a name already listed
+  // for the same family is left out
+  const all = [...byKey.entries()];
+  for (const [k, o] of all) if (all.some(([k2, o2]) => k2 !== k && k.startsWith(k2) && o2.ids.some(i => o.ids.includes(i)))) byKey.delete(k);
+  const out = [];
+  for (const o of byKey.values()) for (const id of o.ids) {
+    const b = LIB.brands.find(x => x.id === id);
+    let label = o.name;
+    if (o.ids.length > 1) label += ' (' + (/\(ducted\)/i.test(b.name) ? 'ducted' : id === 'daikin' ? 'ductless' : famName(b) + ' family') + ')';
+    out.push({ value: id + '|' + o.name, id, name: o.name, label, family: famName(b) });
+  }
+  out.sort((a, b) => a.label.localeCompare(b.label, 'en', { sensitivity: 'base' }));
+  return (BRAND_OPTS = out);
+}
+// the option that shows a family when no single name was picked (brand read from the plate, or an old saved state)
+const familyOption = id => { const b = LIB && LIB.brands.find(x => x.id === id); if (!b) return null; const f = b.name.replace(/\s*\(.*?\)\s*/g, ' ').split('/')[0].trim(); return brandOptions().find(o => o.id === id && o.name === f) || brandOptions().find(o => o.id === id); };
+function brandSelectValue() {
+  if (!ds.brand) return '';
+  const o = ds.brandName && brandOptions().find(x => x.id === ds.brand && x.name === ds.brandName) || familyOption(ds.brand);
+  return o ? o.value : '';
 }
 window.renderDecode = function (view) {
   view.innerHTML = `<h2>Decode a unit</h2>
@@ -1961,6 +2574,7 @@ window.renderDecode = function (view) {
     <label class="dec-scanbtn dec-alt"><input type="file" id="dec-file2" accept="image/*" hidden>Choose saved photo</label>
   </div>
   <div id="dec-scan"></div>
+  <div id="dec-share"></div>
   <div class="dec-form">
     <div><label>Model number<input id="dec-model" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 24ACC636A003"></label><div id="crop-model"></div></div>
     <div><label>Serial number<input id="dec-serial" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 0512E12345"></label><div id="crop-serial"></div></div>
@@ -1971,10 +2585,7 @@ window.renderDecode = function (view) {
   loadLib().then(() => {
     const sel = document.getElementById('dec-brand');
     if (sel && sel.options.length === 1) {
-      for (const b of [...LIB.brands].sort((a, b) => a.name.localeCompare(b.name))) sel.add(new Option(b.name, b.id));
-      const long = () => brandLabels(true), short = () => brandLabels(false);
-      sel.addEventListener('pointerdown', long); sel.addEventListener('keydown', long);
-      sel.addEventListener('blur', short); sel.addEventListener('change', short);
+      for (const o of brandOptions()) sel.add(new Option(o.label, o.value));
     }
     draw();
   });
@@ -1984,17 +2595,17 @@ window.renderDecode = function (view) {
 };
 
 document.addEventListener('input', e => {
-  if (e.target.id === 'dec-model' || e.target.id === 'dec-serial') { const k = e.target.id.slice(4); ds[k] = e.target.value; if (ds.alt) delete ds.alt[k]; clearTimeout(ds.t); ds.t = setTimeout(draw, 150); }
+  if (e.target.id === 'dec-model' || e.target.id === 'dec-serial') { const k = e.target.id.slice(4); ds[k] = e.target.value; if (ds.alt) delete ds.alt[k]; if (ds.unsure) delete ds.unsure[k]; if (ds.guess) delete ds.guess[k]; e.target.classList.remove('dec-unsure'); if (shareScan) shareScan.touched = true; clearTimeout(ds.t); ds.t = setTimeout(draw, 150); }
 });
 document.addEventListener('change', e => {
-  if (e.target.id === 'dec-brand') { ds.brand = e.target.value; ds.brandSrc = 'picked'; draw(); }
-  if ((e.target.id === 'dec-file' || e.target.id === 'dec-file2') && e.target.files[0]) { const f0 = e.target.files[0]; e.target.value = ''; ds.rot = 0; photoFile(f0).then(f => { if (f) scan(f); }); }
+  if (e.target.id === 'dec-brand') { const [id, name] = String(e.target.value || '').split('|'); ds.brand = id || ''; ds.brandName = name || ''; ds.brandSrc = 'picked'; draw(); }
+  if ((e.target.id === 'dec-file' || e.target.id === 'dec-file2') && e.target.files[0]) { const f0 = e.target.files[0]; e.target.value = ''; ds.rot = 0; ds.autoRot = 0; photoFile(f0).then(f => { if (f) scan(f); }); }
 });
 document.addEventListener('click', e => {
   // tap a table row or a colored part of the number: outline the matching characters / rows
   const mk = e.target.closest('.dec-card [data-a]'); if (mk) { markSeg(mk); return; }
   const t = e.target.closest('button'); if (!t) return;
-  if (t.id === 'dec-clear') { cancelScan(); Object.assign(ds, { refrig: null, scTarget: null, model: '', serial: '', brand: '', img: null, status: '', ocrText: '', file: null, photo: null, photoW: 0, crops: {}, boxes: {}, plateDate: null, alt: {}, busy: false, canvas: null, words: [], trace: null, scanned: null, userFixes: [], readAlts: {} }); draw(); }
+  if (t.id === 'dec-clear') { shareFinish('clear'); shareScan = null; cancelScan(); Object.assign(ds, { refrig: null, scTarget: null, model: '', serial: '', brand: '', brandName: '', img: null, status: '', ocrText: '', file: null, photo: null, photoW: 0, crops: {}, boxes: {}, plateDate: null, alt: {}, busy: false, canvas: null, words: [], trace: null, scanned: null, userFixes: [], readAlts: {}, unsure: {}, guess: {}, autoRot: 0 }); draw(); }
   if (t.id === 'dec-cancel') { cancelScan(); ds.status = ds.photo ? 'Scan cancelled — kept the earlier read.' : 'Scan cancelled. Pick the photo again, or type the numbers in.'; if (!ds.photo) { ds.img = null; ds.ocrText = ''; } draw(); }
   if (t.id === 'dec-colors') colorsPanel();
   if (t.id === 'dec-report') openReport();
@@ -2006,6 +2617,7 @@ document.addEventListener('click', e => {
   if (t.dataset.zoom) openZoom(t.dataset.zoom === 'all' ? null : t.dataset.zoom);
   if (t.dataset.useAlt) { const k = t.dataset.useAlt, a = ds.alt && ds.alt[k]; if (a) { ds[k] = a.v; ds.boxes[k] = a.box; ds.crops[k] = a.crop; delete ds.alt[k]; ds.status = `Using the rotated read of the ${k}. ` + ds.status.replace(/^.*?(Check the numbers)/, '$1'); draw(); } }
   if (t.id === 'dec-rot' && ds.file && !ds.busy) { ds.rot = (ds.rot + 90) % 360; scan(ds.file, { rotate: true }); }
+  if (t.dataset.useGuess) { const k = t.dataset.useGuess, g = ds.guess && ds.guess[k]; if (g) { ds[k] = g; delete ds.guess[k]; if (ds.unsure) delete ds.unsure[k]; (ds.userFixes ||= []).push({ field: k, how: 'guess', from: '', to: g, time: new Date().toISOString() }); if (shareScan) shareScan.touched = true; draw(); } }
   if (t.dataset.codes) window.openBrand && window.openBrand(t.dataset.codes);
 });
 document.addEventListener('keydown', e => {

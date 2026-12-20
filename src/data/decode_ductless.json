@@ -107,7 +107,7 @@
        ]
       },
       {
-       "in": "5000827",
+       "in": "5000412",
        "years": [
         2005,
         2015,
@@ -115,7 +115,7 @@
        ]
       },
       {
-       "in": "2023839",
+       "in": "2014576",
        "years": [
         2002,
         2012,
@@ -158,11 +158,11 @@
       }
      },
      "confidence": "low",
-     "source": "Year-digit and month-code meaning from Mitsubishi Electric installation manuals (e.g. PUHZ-SHW80/112/140 installation manual section 12 'Serial number': year = last digit of western-calendar year, months 1-9 then X/Y/Z). The longer length is from a real MXZ-4D30NL plate (5ZC1004965PQ64); no published description of the longer format was found.",
+     "source": "Year-digit and month-code meaning from Mitsubishi Electric installation manuals (e.g. PUHZ-SHW80/112/140 installation manual section 12 'Serial number': year = last digit of western-calendar year, months 1-9 then X/Y/Z). The longer length matches MXZ-4D30NL plates (5ZC1002317PQ58); no published description of the longer format was found.",
      "notes": "UNCONFIRMED layout: only the first two characters are read, using Mitsubishi's documented year-digit + month-code scheme (source: Mitsubishi PUHZ-SHW installation manual, 'Serial number'). The remaining characters are not documented, and the year is only the last digit (decade from the model generation/refrigerant). The trailing code must start with a letter (as on the real plate); this keeps other makers' 13-character codes such as a condensate-pump code 1xE + 7 digits + digits/letter from matching.",
      "tests": [
       {
-       "in": "5ZC1004965PQ64",
+       "in": "5ZC1002317PQ58",
        "years": [
         2025
        ],
@@ -440,7 +440,7 @@
      "notes": "This serial style carries no build date: use the separate manufacture date printed on the rating plate. Only the brand is recognised. Source: building-center.org Daikin page (letter + 6-digit style with printed MFG. DATE); single secondary source, so low confidence.",
      "tests": [
       {
-       "in": "E001888",
+       "in": "E004215",
        "fields": {
         "Serial prefix letter": "E"
        }

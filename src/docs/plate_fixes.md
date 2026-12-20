@@ -217,3 +217,128 @@ subcooling fixes above.
   machine it gave no gain, because the page and photo decoding compete for the cores. It was slower under the CPU
   cap, and the different text lost the printed date on one photo.
 - Decoding a reduced-size copy directly (`createImageBitmap` with resize) gave no gain.
+
+## 6. Read accuracy, honest "not sure", barcodes, photo sharing, brand list
+
+### Test sets (all outside this repo)
+| set | what | size |
+|---|---|---|
+| **real2** (primary) | owner's full-resolution HEIC plate photos (12 MP), hand-labelled | 53 photos |
+| **real** | owner's job photos as saved in Drive: small copies, ~510×680 px | 66 photos |
+| **synthetic** | rendered plates for 14 brand families (Carrier/Bryant, Goodman/Amana/Daikin, Trane/Am. Std, Lennox, Rheem/Ruud (HVAC + water heaters), York/Coleman/Luxaire, Nordyne, Mitsubishi, Fujitsu, LG, Rinnai, Navien, A. O. Smith, Bradford White) with real-format values (checked against decoders.json), 5 layouts (label + value, both on one line, value under the label, table cells, bilingual), 5 fonts incl. condensed, mono, dot-matrix/inkjet and embossed metal; one damage each: perspective 15–25°, rotation 8–15°, glare, shadow, low light + noise, motion blur, dirt/scratches, curved sticker, plate at 30 % of the frame, JPEG q62–72, 960–1200 px photos; plus the 10 older test photos | 145 photos |
+
+Scripts: `/home/claude/prtest/set2/` (`synth2.py` + `vals.py` build the set, `acc.py` drives the real app in Chrome, `sum.py` tables,
+`one.py` dumps every pass for one photo). Real-set scorers: `prtest/realtools/score.py`, `prtest/real2tools/score2.py`.
+"Wrong-confident" = a field filled with a wrong value and **not** marked for checking.
+
+### Results (field exact; real sets scored with the labellers' scorers, which also accept a dropped "-05" revision suffix)
+| set | field | before: right | before: wrong-confident | after: right | after: wrong-confident | after: wrong but marked "check" |
+|---|---|---|---|---|---|---|
+| real2 (12 MP) | model (51 sure) | 11 | 13 | 13 | **0** | 0 |
+| real2 | serial (47 sure) | 15 | 14 | 21 | **1** | 3 |
+| real (510 px) | model (47 sure) | 5 | 3 | 6 | 2 | 0 |
+| real | serial (33 sure) | 5 | 5 (+1 unsure field) | 10 | 1 | 2 (+1–2 on unsure/unreadable fields) |
+| synthetic | model (145) | 54 % | 20 % | 52 % | **1 %** | 3 % |
+| synthetic | serial (145) | 58 % | 25 % | 55 % | **0 %** | 4 % |
+
+All unreadable fields in real2 still come back blank. Values held back as "possible" (not filled, one tap to use) were right
+only 5 of 30 times on real2 and 3 of 25 on real, which is why they are not filled in. On the synthetic set 9 right values are
+now offered instead of filled (single clean reads), which is the small drop in "right"; in exchange 65 confidently wrong
+fields went to 1.
+
+Synthetic by condition (model %, serial %; right / wrong-confident):
+
+| condition | before | after |
+|---|---|---|
+| clean | 42/58 · wc 33/25 | 42/25 · wc 8/0 |
+| perspective | 67/67 · wc 17/33 | 75/75 · wc 0/0 |
+| rotation 8–15° | 8/8 · wc 25/33 | 0/0 · wc 0/0 |
+| glare | 82/73 · wc 18/0 | 73/73 · wc 0/0 |
+| shadow | 36/36 · wc 9/27 | 27/36 · wc 0/0 |
+| low light | 55/55 · wc 27/45 | 64/55 · wc 0/0 |
+| motion blur | 18/18 · wc 45/45 | 18/18 · wc 0/0 |
+| dirt | 64/64 · wc 9/36 | 45/73 · wc 0/0 |
+| curved | 64/91 · wc 9/9 | 73/91 · wc 0/0 |
+| small in frame | 36/55 · wc 36/27 | 36/45 · wc 0/0 |
+| JPEG q70 | 73/73 · wc 18/18 | 73/73 · wc 0/0 |
+| 960–1200 px | 73/64 · wc 9/18 | 64/64 · wc 0/0 |
+
+Synthetic by brand (model/serial right, before → after; wrong-confident after is 0 % everywhere except A. O. Smith model 11 %):
+Carrier 80/80 → 80/80 · Goodman 60/60 → 60/50 · Trane 71/76 → 71/65 · Lennox 56/67 → 56/56 · Rheem 39/67 → 33/67 ·
+York 56/56 → 56/56 · Nordyne 67/67 → 56/67 · Mitsubishi 56/44 → 56/33 · Fujitsu 44/33 → 44/33 · LG 44/44 → 44/44 ·
+Rinnai 67/67 → 44/78 · Navien 44/22 → 33/22 · A. O. Smith 56/67 → 67/56 · Bradford White 22/33 → 33/44.
+
+### Timing
+CDP 4× throttle (bench.py, median of 3, interleaved): 3024 px Trane photo 4.1 s → 4.2 s; 1659 px 3.3 s → 3.3 s;
+synthetic clean Trane 2.6 s → 3.0 s (the old code filled a wrong serial there; the new one reads more before giving up).
+Unthrottled, real2 HEIC photos (incl. conversion) took the same in an interleaved check (5.1 s vs 5.1 s mean on 10 photos);
+the 510 px set takes ~2 s instead of ~0.4 s because the photos are now read at all (they used to stop at "no labels").
+The barcode scan runs in its own worker, in parallel, with a 1.5 s budget.
+
+### What changed (decode-ui.js)
+- **"Sure / check / possible" per field.** *Sure* (filled): fits a format the library is confident of, two different reads
+  saw exactly that, no near-miss reads compete, and a serial agrees with the printed date. *Check* (filled, amber outline,
+  "Not sure of this read — check it against the close-up"): fits a format and two reads (or strongly weighted agreeing reads)
+  back it. *Possible* (not filled; amber note with a one-tap chip and the close-up): anything thinner — a single read, a value
+  that fits no format, or one that needed 3+ look-alike swaps. A serial with no brand to hold it to (no brand on the plate and
+  the model doesn't say), or that only fits a loose format ("any 7 digits"), needs two reads. Typing, Point-to-it, Re-check or
+  tapping the chip clears the flag. `trace.level` / `trace.levelWhy` record why, in read-error reports.
+- **Small photos are enlarged** for the whole-photo read (up to 3×, to ~2200 px). Alone this filled more fields but more
+  of them wrong; the levels above are what make it safe.
+- **Sideways photos** are turned automatically: when the whole-photo read finds no label and little plate wording, a
+  half-size copy is read turned each way; the way that reads like a plate wins ("The photo was sideways…").
+- **Value under its label / larger than its label**: `valueWords()` finds the number right of the label (by vertical overlap,
+  not only centre line) or on the line below it; the line strip and the close-read box are cut around those words.
+  A label garbled by one letter ("HOBEL NUMBER") counts when NUMBER/NO follows. With no value found, the line under the label
+  is read too, and a strip with no format-fitting value is re-read slightly blurred (dot-matrix / inkjet print).
+- **Rule-guided correction** (`cheapest()`): each decoder regex is compiled to a small automaton and the cheapest string it
+  accepts is found from the read characters and their look-alikes (weighted swap costs, e.g. O→0 0.4, S→6 0.9, I→9 1.2;
+  trailing characters a prefix-only format leaves over cost 0.3 each). Used only when one or two common swaps don't make the
+  value fit; ~1.5 ms for all model rules.
+- Neighbouring words are joined when looking for a format-fitting number anywhere ("EL 296 UH090XV48C"); a model's
+  dash-revision suffix is kept ("…48C — 06"); plate wording inside a "number" (4500 ABOVE, DATE…, SERIE) is rejected.
+- **Brand from the plate** ignores ordinary words and 2–3 letter aliases (Performance, Comfort, Professional, State, GE, LG…)
+  that made correct numbers "not fit"; if the plate's brand fits nothing but the model fits exactly one other family, the
+  model wins (marked "check"). A model that fits one family holds the serial to that family's formats.
+- **Barcodes** (`app/barcode.js`, `<script>` added before decode-ui.js): scanned on the full-size photo in parallel with
+  the first read (aborted on cancel). A code's value is used only if it fits a decoder format (of the plate's brand when
+  known) **and** agrees with the reader's own read (≤2 edits, or the same number with a short suffix such as -U1 / T) or sits
+  next to that label — then it is *sure*. A value the code itself tags as model/serial (ISO 15434 P/S, "S/N:") that fits a
+  format but has no OCR agreement is filled as *check*. Part numbers, lot codes and URLs never fill a field. A barcode box is
+  the close-up only when no printed characters were found. Recorded in `trace.barcode` (codes, why used / not) and
+  `trace.final.src`. On the 510 px set four plates now get their serial or model from a QR / DataMatrix.
+- **Opt-in plate-photo sharing** (`window.HVACShare` = `{status, sendNow, refresh}`; settings `share.enabled` default off,
+  `share.wifiOnly` default on, shown in the About tab): a one-time card on Decode after a successful scan (Turn on / No
+  thanks, never shown again after either). A sample is queued only when the numbers count as confirmed (field edited, an
+  offered read used, or left 20 s) and the next photo is picked, Clear is tapped, or Decode is left / the app hidden.
+  Payload: a crop around the plate (model/serial boxes + nearby plate words, else the middle 80 %), ≤1600 px, JPEG via canvas
+  (no EXIF/GPS), ≤500 KB, and JSON {install id, brand, read, confirmed, edited, readSource, level, conditions, timing,
+  appVersion, device: platform/UA/screen}; no free text, no full photo. Queue in IndexedDB `hvac-share` (50 items / 25 MB,
+  oldest dropped), backoff on failure, 15 min hold on the receiver's `retryLater`. Auto-send only on `connection.type` wifi /
+  ethernet without Save-Data when Wi-Fi only is on; cellular and unknown (iPhone) wait for "Send now" (shown on Decode with
+  the count and size). Read-error reports now carry the install id and `type:'report'`. Privacy text updated in
+  `tools/about.js` and the footer. Metrics event `training-sample-sent`.
+- **Brand drop-down**: one entry per brand name from each family's name + aliases (Bryant, Payne, Heil, Tempstar, Amana,
+  Janitrol, Luxaire, Coleman, Ruud…), A–Z after Auto-detect; company-name variants and product lines are left out; names in two
+  families get a qualifier ("Daikin (ducted)" / "Daikin (ductless)", "Day & Night (Carrier family)" / "(ICP family)"). Value
+  `id|name`; `ds.brand` stays the family id; the picked name shows as the heading with "<family> family — decoded with … formats".
+- Privacy: the real customer serial in comments and these notes was replaced with a made-up one (22171K1ABF).
+
+### Tried and not kept
+- Upscaling alone (no levels): more fields filled on the 510 px set, but the wrong-confident share roughly tripled.
+- Trusting one clean read when the letters are tall (≥16 px): admitted garbage serials at 12 MP ("E3853SAES"-like reads).
+- Trusting one clean read of a well-known model format: right only about half the time on real plates (tails cut off).
+
+### Remaining weak spots
+- Dot-matrix / inkjet values on Carrier/Bryant and some Rheem plates are still mostly unread (the whole-photo read misses
+  them; the blurred retry helps only when a label was found).
+- Rotated 8–15° and motion-blurred photos: nothing reads confidently any more (before, mostly wrong values).
+- 510 px photos: characters ~7–10 px tall; 6/S, 9/I, 3/I can't be told apart, so most values end as "possible".
+- Model tails / revision suffixes are sometimes cut short ("…1000A" for "…1000AC"); these now stay "possible".
+- Formats missing from decoders.json keep right reads as "possible": Daikin ASXS…/E00…, Mitsubishi 7-digit+T and new
+  long serials, Nordyne G6RA…, Rheem/Weatherking WG…-07EAUER, several water-heater models.
+- Barcodes at 510 px rarely decode; at 12 MP the 1.5 s budget sometimes ends before the tiled passes reach a small code.
+
+Tests: `python3 site/test_share.py` (28 checks: off by default, card, Wi-Fi / cellular / unknown network, Send now,
+offline→online, 50-item and 25 MB caps, retryLater, crop without EXIF), prtest `ui.py`, `ui2.py`, `ui3.py`,
+`node scripts/test_decoders.js`, `python3 site/test_site_pwa.py` after `python3 scripts/build_site.py`.
