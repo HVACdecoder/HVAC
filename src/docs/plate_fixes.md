@@ -392,3 +392,46 @@ offline→online, 50-item and 25 MB caps, retryLater, crop without EXIF), prtest
   dropped as a label); "NOXY250Q7Z", "N°…", "1NOXY250Q7Z", "ALNO…" are cut after the N/NO, and every way of cutting
   is weighed (the cut that fits exactly as read wins over one that needs swaps — "LNO1…" gave "O1…" before).
 
+### Results (field exact, right / total; "wc" = wrong but shown as sure)
+Auto scan, published → now:
+| set | model | serial |
+|---|---|---|
+| synthetic tilt (60) | 9 → 45 (wc 0 → 0) | 11 → 40 (wc 2 → 2, the same two digit misreads) |
+| — tilt 5° / 10° / 15° / 20° / keystone (12 each) | 3/1/0/0/5 → 8/9/10/11/7 | 5/2/0/0/4 → 8/8/9/10/5 |
+| real2 (53, labellers' alternates accepted) | 13/51 → 25/51 (wc 0 → 0) | 21/49 → 26/49 (wc 1 → 2) |
+| 510 px set | 5/61 → 8/61 (wc 2 → 1) | 11/53 → 13/53 (wc 1 → 1) |
+| synthetic (145) | 76 → 83 (wc 1 → 1) | 82 → 89 (wc 0 → 0) |
+| owner photos (2) | 0 → 2 (both *check*) | 0 → 1 (*sure*); the furnace serial stays empty in auto |
+
+The new real2 wrong-but-sure serial is a Z read as 2 in a format that allows either; it became *sure* because the
+model now reads and gives the brand.
+
+Point mode through the UI (2 taps per spot; spots both versions had):
+| set | published | now |
+|---|---|---|
+| synthetic tilt (77 spots, 154 taps) | 48 right | 115 right (all 112 spots: 169/224) |
+| real2 (70 spots, 140 taps) | 64 right | 79 right |
+| same answer on both taps | 77/77, 69/70 | 70/77, 66/70 |
+| owner photos, 3 taps + 3 boxes per field | furnace model never read, serial always wrong; water-heater model box read wrong/empty | 24/24 right, the same answer on every repeat; furnace numbers *check* |
+
+Sure-but-wrong taps in the final runs: 2 on tilt (a digits-only serial with no brand; now *check* under the last rule)
+and 2 on real2 (G read as 6 in a serial whose format takes either).
+
+### Timing (4× CPU throttle, same machine, published → now, time to first result)
+- real2 subset (6 photos): median 9.3 s → 15.9 s; synthetic tilt subset (6): 2.8 s → 7.6 s; owner photos 5.0 → 10.1 s.
+- The extra time is the second read of the straightened photo (about +5 s at 4×, of which ~3 s is the full-size
+  warp). It runs only when the first read isn't sure and the text at the labels is ≥ 3° off level (or no label was
+  read) — but on phone photos that is often the case. A straight photo that reads sure pays nothing.
+- Point mode: about 0.5–1.5 s per tap unthrottled (published 0.3–1 s); repeat taps on a number already read are
+  faster.
+
+### Remaining weak spots
+- The full-size warp is the main cost; a smaller warp output was not tried (would need the benchmarks rerun).
+- Point mode on busy real photos: a tap between two lines can still pick the other line (66/70 spots gave the same
+  answer twice); a drawn box is steadier.
+- Look-alikes the format can't settle (Z/2, G/6, B/8 inside a free-character position) can still be *sure*.
+- Dot-matrix values are not helped by the loop check (skipped on purpose).
+
+Tests: prtest `ui.py`, `ui2.py`, `ui3.py`, `ui4.py` (label glued to its value, 8/S loop check, made-up values),
+`node scripts/test_decoders.js`, `python3 site/test_site_pwa.py` and `python3 site/test_share.py` after
+`python3 scripts/build_site.py`. Point-mode / benchmark harness: prtest `tilttools/` (ptbatch.py, pt.py, summ.py).

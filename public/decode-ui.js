@@ -147,7 +147,7 @@ async function decodeImage(file) {
     const err = new Error('photo'); err.detail = type; err.heic = /hei[cf]/i.test((file.type || '') + ' ' + (file.name || '')); throw err;
   } finally { setTimeout(() => URL.revokeObjectURL(url), 30000); }
 }
-async function prepImage(file, rot) {
+async function prepImage(file, rot, tilt) {
   const bmp = await decodeImage(file);
   bmp.width = bmp.width || bmp.naturalWidth; bmp.height = bmp.height || bmp.naturalHeight;
   const ow = bmp.width, oh = bmp.height;
@@ -164,14 +164,18 @@ async function prepImage(file, rot) {
     x.translate(sw / 2, sh / 2); x.rotate(rot * Math.PI / 180); x.drawImage(bmp, -w / 2, -h / 2, w, h);
     if (bmp.close) try { bmp.close(); } catch (e) {}
   }
+  // a plate photographed at an angle: straighten it (see textTilt) — every later step reads the straightened copy
+  const wp = tilt ? warpPlan(tilt, color.width, color.height) : null;
+  if (wp) { const c2 = warpCanvas(color, wp); if (color.close) try { color.close(); } catch (e) {} color = c2; }
+  const sw2 = color.width, sh2 = color.height;
   // The first read uses a ~2200 px copy. Grayscale + contrast stretch helps on faded or shiny plates; the darkest and
   // brightest spots of the small copy are never more extreme than the full photo's, so when the small copy already
   // spans (nearly) black to white the full photo does too, the stretch changes nothing, and no full-size gray copy
   // is made (the reader turns colour into the same gray itself). That saves two passes over a 12-megapixel photo.
   // Small photos (saved from a message or a cloud folder, often 600–1300 px) are enlarged for this read: their
   // letters are only ~8–14 px tall, far below the reader's sweet spot, and it then finds no labels at all.
-  const f = Math.max(1 / 3, Math.max(sw, sh) / 2200);
-  const small = document.createElement('canvas'); small.width = Math.round(sw / f); small.height = Math.round(sh / f);
+  const f = Math.max(1 / 3, Math.max(sw2, sh2) / 2200);
+  const small = document.createElement('canvas'); small.width = Math.round(sw2 / f); small.height = Math.round(sh2 / f);
   const gs = small.getContext('2d', { willReadFrequently: true }); gs.imageSmoothingQuality = 'high'; gs.drawImage(color, 0, 0, small.width, small.height);
   const id = gs.getImageData(0, 0, small.width, small.height), p = id.data;
   // the gray copy for the first read is made here too (as the PGM the reader is handed — see pgmOf)
@@ -186,14 +190,15 @@ async function prepImage(file, rot) {
     for (let i = 0, j = hdr.length; i < p.length; i += 4, j++) { const g = (pg[j] - lo) * k; pg[j] = g; p[i] = p[i + 1] = p[i + 2] = g; }
     gs.putImageData(id, 0, 0);
   }
+  if (wp) flattenPGM(small, pg, hdr.length);
   if (self.Blob) small.pgm = new Blob([pg], { type: 'image/x-portable-graymap' });
   let gray = null;
   const getGray = () => {
     if (!stretch) return color;
     if (gray) return gray;
-    gray = document.createElement('canvas'); gray.width = sw; gray.height = sh;
+    gray = document.createElement('canvas'); gray.width = sw2; gray.height = sh2;
     const gx = gray.getContext('2d', { willReadFrequently: true }); gx.drawImage(color, 0, 0);
-    const d = gx.getImageData(0, 0, sw, sh), q = d.data;
+    const d = gx.getImageData(0, 0, sw2, sh2), q = d.data;
     let lo2 = 255, hi2 = 0;
     for (let i = 0; i < q.length; i += 4) { const g = (q[i] * 3 + q[i + 1] * 6 + q[i + 2]) / 10; q[i] = g; if (g < lo2) lo2 = g; if (g > hi2) hi2 = g; }
     const k2 = 255 / Math.max(1, hi2 - lo2);
@@ -201,7 +206,7 @@ async function prepImage(file, rot) {
     gx.putImageData(d, 0, 0);
     return gray;
   };
-  return { getGray, color, small, f, w, h, ow, oh, stretch };
+  return { getGray, color, small, f, w, h, ow, oh, stretch, wp };
 }
 // Move a box between two quarter-turn rotations of the same photo (w × h = the unrotated, scaled size).
 function rotPt(x, y, rot, w, h) { return rot === 90 ? [h - y, x] : rot === 180 ? [w - x, h - y] : rot === 270 ? [y, w - x] : [x, y]; }
@@ -210,6 +215,218 @@ function rotBox(bb, from, to, w, h) {
   if (!bb || from === to) return bb;
   const pts = [[bb.x0, bb.y0], [bb.x1, bb.y1]].map(([x, y]) => rotPt(...unrotPt(x, y, from, w, h), to, w, h));
   return { x0: Math.min(pts[0][0], pts[1][0]), y0: Math.min(pts[0][1], pts[1][1]), x1: Math.max(pts[0][0], pts[1][0]), y1: Math.max(pts[0][1], pts[1][1]) };
+}
+
+// ---------- tilted plates and photos taken at an angle ----------
+// Which way the lines of text run across the photo, without reading it: the photo is shrunk to ~1100 px, ink is
+// whatever is clearly darker than its surroundings, and only letter-sized blobs are kept (pipes, vents, wires and
+// plate edges are far too big or too long). The photo is cut into overlapping tiles; in each tile with enough letters
+// the angle is found at which their centres pile up into the sharpest rows (a projection profile, -90…89°).
+// A plate photographed from one side is keystoned: its lines all point at one vanishing point, so their angle changes
+// across the plate (−17° at the top, +8° at the bottom on one real photo). That point is fitted to the tile angles, and
+// the photo can then be straightened with one perspective warp that makes every line level — not just turned.
+// ~20–40 ms on a laptop; it reads nothing.
+function textTilt(src) {
+  const L = 1100, s = Math.min(1, L / Math.max(src.width, src.height));
+  const W = Math.max(8, Math.round(src.width * s)), H = Math.max(8, Math.round(src.height * s)), N = W * H;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, W, H);
+  const P = letterBlobs(g.getImageData(0, 0, W, H).data, W, H, 40);
+  // angle per tile
+  const ts = Math.max(W, H) / 5, obs = [], sins = [], coss = [];
+  for (let a = -90; a < 90; a++) { sins.push(Math.sin(a * Math.PI / 180)); coss.push(Math.cos(a * Math.PI / 180)); }
+  for (let ty = 0; ty < H - ts / 3; ty += ts / 2) for (let tx = 0; tx < W - ts / 3; tx += ts / 2) {
+    const Q = P.filter(q => q[0] >= tx && q[0] < tx + ts && q[1] >= ty && q[1] < ty + ts);
+    if (Q.length < 25) continue;
+    const hm = Q.map(q => q[2]).sort((a, b) => a - b)[Q.length >> 1], bin = hm * 0.5, nb = Math.ceil(ts * 3 / bin) + 2;
+    const sc = new Float64Array(180), cnt = new Uint16Array(nb);
+    for (let ai = 0; ai < 180; ai++) {
+      cnt.fill(0); let ssq = 0;
+      for (const q of Q) { const k = ((q[1] - ty - ts / 2) * coss[ai] - (q[0] - tx - ts / 2) * sins[ai] + ts * 1.5) / bin | 0; ssq += 2 * cnt[k] + 1; cnt[k]++; }
+      sc[ai] = ssq / Q.length;
+    }
+    let bi = 0; for (let ai = 1; ai < 180; ai++) if (sc[ai] > sc[bi]) bi = ai;
+    const med = Array.from(sc).sort((a, b) => a - b)[90];
+    obs.push({ x: tx + ts / 2, y: ty + ts / 2, a: bi - 90, r: sc[bi] / med, n: Q.length });
+  }
+  const out = { W, H, n: P.length, tiles: obs.length, sig: false, sideways: false, ang: 0, d: Infinity, cx: W / 2, cy: H / 2, maxA: 0 };
+  const strong = obs.filter(o => o.r >= 1.6);
+  const wt = o => (o.r - 1) * Math.sqrt(o.n);
+  const flat = strong.filter(o => Math.abs(o.a) <= 40), side = strong.filter(o => Math.abs(o.a) >= 50);
+  if (side.reduce((t, o) => t + wt(o), 0) > flat.reduce((t, o) => t + wt(o), 0)) { out.sideways = true; return out; }
+  if (flat.length < 3) return out;
+  // vanishing point of the lines (homogeneous least squares, so "parallel" — a plain tilt — falls out as a point at
+  // infinity); refitted once without tiles that disagree with it by more than 5°
+  const sc0 = Math.max(W, H);
+  const fit = os => {
+    const cx = os.reduce((t, o) => t + o.x * o.n, 0) / os.reduce((t, o) => t + o.n, 0), cy = os.reduce((t, o) => t + o.y * o.n, 0) / os.reduce((t, o) => t + o.n, 0);
+    const M = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+    for (const o of os) {
+      const t = o.a * Math.PI / 180, nx = -Math.sin(t), ny = Math.cos(t), xn = (o.x - cx) / sc0, yn = (o.y - cy) / sc0, w = wt(o);
+      const l = [nx, ny, -(nx * xn + ny * yn)];
+      for (let i = 0; i < 3; i++) for (let k = 0; k < 3; k++) M[i][k] += l[i] * l[k] * w * w;
+    }
+    const v = smallestEig3(M);
+    let ang, d;
+    if (Math.abs(v[2]) < 1e-9 * (Math.abs(v[0]) + Math.abs(v[1]))) { ang = Math.atan2(v[1], v[0]); d = Infinity; }
+    else { const px = v[0] / v[2], py = v[1] / v[2]; ang = Math.atan2(py, px); d = Math.hypot(px, py) * sc0; }
+    if (ang > Math.PI / 2) { ang -= Math.PI; d = -d; } else if (ang < -Math.PI / 2) { ang += Math.PI; d = -d; }
+    const r = { cx, cy, ang, d };
+    r.at = (x, y) => lineAngle(r, x, y);
+    return r;
+  };
+  let f = fit(flat);
+  const res = o => { let e = Math.abs(f.at(o.x, o.y) - o.a); return Math.min(e, 180 - e); };
+  const keep = flat.filter(o => res(o) <= 5);
+  if (keep.length >= 3 && keep.length < flat.length) f = fit(keep);
+  const used = keep.length >= 3 ? keep : flat;
+  // a vanishing point inside or right next to the text can't be right for a flat plate: keep the tilt, soften the
+  // perspective to what a plate at a steep angle still looks like
+  const ext = Math.hypot(Math.max(...used.map(o => o.x)) - Math.min(...used.map(o => o.x)) + ts, Math.max(...used.map(o => o.y)) - Math.min(...used.map(o => o.y)) + ts);
+  if (Math.abs(f.d) < ext * 1.2) f.d = Math.sign(f.d) * ext * 1.2;
+  const rms = Math.sqrt(used.reduce((t, o) => t + res(o) ** 2, 0) / used.length);
+  const maxA = Math.max(...used.map(o => Math.abs(f.at(o.x, o.y))));
+  Object.assign(out, { ang: f.ang, d: f.d, cx: f.cx, cy: f.cy, maxA, rms, used: used.length, ext });
+  out.at = f.at;
+  // worth straightening: some text runs 4° or more off level, and the fit agrees with the tiles
+  out.sig = maxA >= 4 && rms <= 4.5 && used.length >= 3;
+  return out;
+}
+// Letter-sized blobs of ink (clearly darker than the 31×31 surroundings) in RGBA pixels p of a W × H image:
+// [centre x, centre y, height, width] each.
+function letterBlobs(p, W, H, maxH) {
+  const N = W * H, gray = new Uint8Array(N);
+  for (let i = 0, j = 0; j < N; i += 4, j++) gray[j] = (p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10;
+  // local mean over 31×31 from an integral image; ink = 15 levels darker than that
+  const W1 = W + 1, ii = new Uint32Array(W1 * (H + 1));
+  for (let y = 0; y < H; y++) { let row = 0; for (let x = 0; x < W; x++) { row += gray[y * W + x]; ii[(y + 1) * W1 + x + 1] = ii[y * W1 + x + 1] + row; } }
+  const R = 15, lab = new Int32Array(N), par = [0];
+  const find = a => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+  for (let y = 0; y < H; y++) {
+    const ya = Math.max(0, y - R), yb = Math.min(H, y + R + 1);
+    for (let x = 0; x < W; x++) {
+      const xa = Math.max(0, x - R), xb = Math.min(W, x + R + 1);
+      const sum = ii[yb * W1 + xb] - ii[ya * W1 + xb] - ii[yb * W1 + xa] + ii[ya * W1 + xa];
+      const j = y * W + x;
+      if (gray[j] * (yb - ya) * (xb - xa) >= sum - 15 * (yb - ya) * (xb - xa)) continue;
+      // connected blobs (8-neighbours), union-find
+      const up = y ? lab[j - W] : 0, lf = x ? lab[j - 1] : 0, ul = x && y ? lab[j - W - 1] : 0, ur = y && x < W - 1 ? lab[j - W + 1] : 0;
+      let l = up || lf || ul || ur;
+      if (!l) { l = par.length; par.push(l); }
+      else for (const o of [up, lf, ul, ur]) if (o && o !== l) { const a = find(o), b = find(l); if (a !== b) par[Math.max(a, b)] = Math.min(a, b); }
+      lab[j] = l;
+    }
+  }
+  const n = par.length, x0 = new Int32Array(n).fill(1e9), x1 = new Int32Array(n).fill(-1), y0 = new Int32Array(n).fill(1e9), y1 = new Int32Array(n).fill(-1), area = new Int32Array(n);
+  const sx = new Float64Array(n), sy = new Float64Array(n);
+  for (let j = 0; j < N; j++) {
+    if (!lab[j]) continue;
+    const r = find(lab[j]), x = j % W, y = (j - x) / W;
+    area[r]++; sx[r] += x; sy[r] += y; if (x < x0[r]) x0[r] = x; if (x > x1[r]) x1[r] = x; if (y < y0[r]) y0[r] = y; if (y > y1[r]) y1[r] = y;
+  }
+  const P = [];
+  for (let r = 1; r < n; r++) {
+    if (!area[r]) continue;
+    const hh = y1[r] - y0[r] + 1, ww = x1[r] - x0[r] + 1;
+    if (hh < 4 || hh > maxH || ww > hh * 1.6 || area[r] < hh * 0.6) continue;
+    P.push([sx[r] / area[r], sy[r] / area[r], hh, ww]);
+  }
+  return P;
+}
+// The angle (degrees, -90…90) of the line through (x, y) that points at the fitted vanishing point.
+function lineAngle(f, x, y) {
+  if (!isFinite(f.d)) return f.ang * 180 / Math.PI;
+  const vx = f.cx + Math.cos(f.ang) * f.d, vy = f.cy + Math.sin(f.ang) * f.d;
+  let a = Math.atan2(vy - y, vx - x) * 180 / Math.PI;
+  if (a > 90) a -= 180; else if (a <= -90) a += 180;
+  return a;
+}
+// Smallest eigenvector of a symmetric 3×3 matrix (Jacobi rotations).
+function smallestEig3(A) {
+  const a = A.map(r => r.slice()), v = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  for (let sweep = 0; sweep < 30; sweep++) {
+    let off = 0; for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) off += a[i][j] * a[i][j];
+    if (off < 1e-24) break;
+    for (let p = 0; p < 3; p++) for (let q = p + 1; q < 3; q++) {
+      if (Math.abs(a[p][q]) < 1e-30) continue;
+      const th = (a[q][q] - a[p][p]) / (2 * a[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+      for (let k = 0; k < 3; k++) { const akp = a[k][p], akq = a[k][q]; a[k][p] = c * akp - s * akq; a[k][q] = s * akp + c * akq; }
+      for (let k = 0; k < 3; k++) { const apk = a[p][k], aqk = a[q][k]; a[p][k] = c * apk - s * aqk; a[q][k] = s * apk + c * aqk; }
+      for (let k = 0; k < 3; k++) { const vkp = v[k][p], vkq = v[k][q]; v[k][p] = c * vkp - s * vkq; v[k][q] = s * vkp + c * vkq; }
+    }
+  }
+  let m = 0; for (let i = 1; i < 3; i++) if (a[i][i] < a[m][m]) m = i;
+  return [v[0][m], v[1][m], v[2][m]];
+}
+// The straightening warp for a photo of size srcW × srcH, from a textTilt() made on a copy k times smaller: turn so the
+// line through the middle of the text is level, then (for a keystoned plate) the perspective that levels the rest.
+// Scale is unchanged at the middle of the text. The output is cut to the text with a margin, ≤ 4000 px.
+function warpPlan(tf, srcW, srcH) {
+  const k = srcW / tf.W, cx = tf.cx * k, cy = tf.cy * k, d = tf.d * k, co = Math.cos(tf.ang), si = Math.sin(tf.ang);
+  const fwd0 = (x, y) => { const u = x - cx, v = y - cy, ru = co * u + si * v, rv = -si * u + co * v, den = isFinite(d) ? 1 - ru / d : 1; return [ru / den, rv / den, den]; };
+  // the text area (the fitted tiles' spread) plus a quarter on each side, inside the photo
+  const pts = [];
+  const tx0 = Math.max(0, (tf.cx - tf.ext * 0.75) * k), tx1 = Math.min(srcW, (tf.cx + tf.ext * 0.75) * k), ty0 = Math.max(0, (tf.cy - tf.ext * 0.75) * k), ty1 = Math.min(srcH, (tf.cy + tf.ext * 0.75) * k);
+  for (let i = 0; i <= 8; i++) for (const [x, y] of [[tx0 + (tx1 - tx0) * i / 8, ty0], [tx0 + (tx1 - tx0) * i / 8, ty1], [tx0, ty0 + (ty1 - ty0) * i / 8], [tx1, ty0 + (ty1 - ty0) * i / 8]]) {
+    const q = fwd0(x, y); if (q[2] > 0.25) pts.push(q);
+  }
+  if (pts.length < 8) return null;
+  let ox = Math.min(...pts.map(q => q[0])), oy = Math.min(...pts.map(q => q[1]));
+  const X1 = Math.max(...pts.map(q => q[0])), Y1 = Math.max(...pts.map(q => q[1]));
+  let s = Math.min(1, 4000 / Math.max(X1 - ox, Y1 - oy)); if ((X1 - ox) * (Y1 - oy) * s * s > 16e6) s = Math.sqrt(16e6 / ((X1 - ox) * (Y1 - oy)));
+  const outW = Math.max(8, Math.round((X1 - ox) * s)), outH = Math.max(8, Math.round((Y1 - oy) * s));
+  const fwd = (x, y) => { const q = fwd0(x, y); return [(q[0] - ox) * s, (q[1] - oy) * s]; };
+  const inv = (X, Y) => { const Xr = X / s + ox, Yr = Y / s + oy, den = isFinite(d) ? 1 + Xr / d : 1, ru = Xr / den, rv = Yr / den; return [co * ru - si * rv + cx, si * ru + co * rv + cy]; };
+  return { outW, outH, s, ox, oy, cx, cy, d, co, si, ang: tf.ang, fwd, inv };
+}
+// Draw the straightened photo. A turn is one canvas draw; the perspective part is drawn as thin vertical strips (in
+// the turned photo every output column comes from one column, scaled by its own factor), so no pixel loop is needed.
+function warpCanvas(src, wp) {
+  const out = document.createElement('canvas'); out.width = wp.outW; out.height = wp.outH;
+  const g = out.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, wp.outW, wp.outH); g.imageSmoothingQuality = 'high';
+  const toR = (x, y) => { const u = x - wp.cx, v = y - wp.cy; return [wp.co * u + wp.si * v, -wp.si * u + wp.co * v]; };
+  if (!isFinite(wp.d)) {
+    g.scale(wp.s, wp.s); g.translate(-wp.ox, -wp.oy); g.rotate(-wp.ang); g.translate(-wp.cx, -wp.cy); g.drawImage(src, 0, 0);
+    return out;
+  }
+  // the turned photo, only the part the output needs
+  const cs = [[0, 0], [wp.outW, 0], [0, wp.outH], [wp.outW, wp.outH]].map(([X, Y]) => toR(...wp.inv(X, Y)));
+  const rx0 = Math.floor(Math.min(...cs.map(q => q[0]))) - 2, ry0 = Math.floor(Math.min(...cs.map(q => q[1]))) - 2;
+  const rx1 = Math.ceil(Math.max(...cs.map(q => q[0]))) + 2, ry1 = Math.ceil(Math.max(...cs.map(q => q[1]))) + 2;
+  const k = Math.min(1, Math.sqrt(16e6 / Math.max(1, (rx1 - rx0) * (ry1 - ry0))));      // (memory cap for the middle copy)
+  const mid = document.createElement('canvas'); mid.width = Math.max(1, Math.round((rx1 - rx0) * k)); mid.height = Math.max(1, Math.round((ry1 - ry0) * k));
+  const gm = mid.getContext('2d'); gm.fillStyle = '#fff'; gm.fillRect(0, 0, mid.width, mid.height); gm.imageSmoothingQuality = 'high';
+  gm.scale(k, k); gm.translate(-rx0, -ry0); gm.rotate(-wp.ang); gm.translate(-wp.cx, -wp.cy); gm.drawImage(src, 0, 0);
+  const SW = 6;
+  for (let X = 0; X < wp.outW; X += SW) {
+    const xa = X / wp.s + wp.ox, xb = Math.min(wp.outW, X + SW) / wp.s + wp.ox, xm = (xa + xb) / 2;
+    const ua = xa / (1 + xa / wp.d), ub = xb / (1 + xb / wp.d), dm = 1 + xm / wp.d;
+    if (!(dm > 0.05)) continue;
+    const va = wp.oy / dm, vb = (wp.outH / wp.s + wp.oy) / dm;
+    const sx = (ua - rx0) * k, sw = (ub - ua) * k, sy = (va - ry0) * k, sh = (vb - va) * k;
+    if (sw <= 0 || sh <= 0) continue;
+    // clip the source rectangle to the middle copy (and the strip's destination with it)
+    const cx0 = Math.max(0, sx), cy0 = Math.max(0, sy), cx1 = Math.min(mid.width, sx + sw), cy1 = Math.min(mid.height, sy + sh);
+    if (cx1 <= cx0 || cy1 <= cy0) continue;
+    const dw = Math.min(wp.outW, X + SW) - X;
+    g.drawImage(mid, cx0, cy0, cx1 - cx0, cy1 - cy0, X + (cx0 - sx) / sw * dw, (cy0 - sy) / sh * wp.outH, (cx1 - cx0) / sw * dw, (cy1 - cy0) / sh * wp.outH);
+  }
+  return out;
+}
+function tiltSummary(t) {
+  return { sig: !!t.sig, sideways: !!t.sideways, turn: +(t.ang * 180 / Math.PI).toFixed(1), vanish: isFinite(t.d) ? Math.round(t.d / t.W * 100) / 100 : null,
+    maxOff: +(t.maxA || 0).toFixed(1), rms: t.rms != null ? +t.rms.toFixed(1) : null, tiles: t.tiles, used: t.used || 0, letters: t.n };
+}
+// Even out the lighting before a whole-photo read of a straightened photo: each pixel divided by a blurred copy of
+// its surroundings, so a dark pipe or a shadow next to the plate doesn't decide what counts as ink for the whole page.
+function flattenPGM(canvas, pg, off) {
+  const W = canvas.width, H = canvas.height;
+  const b = document.createElement('canvas'); b.width = Math.max(1, W >> 3); b.height = Math.max(1, H >> 3);
+  const gb = b.getContext('2d'); if ('filter' in gb) gb.filter = 'blur(4px)'; gb.drawImage(canvas, 0, 0, b.width, b.height);
+  const b2 = document.createElement('canvas'); b2.width = W; b2.height = H;
+  const g2 = b2.getContext('2d', { willReadFrequently: true }); g2.imageSmoothingQuality = 'high'; g2.drawImage(b, 0, 0, W, H);
+  const bp = g2.getImageData(0, 0, W, H).data;
+  for (let i = 0, j = off; i < bp.length; i += 4, j++) { const bg = (bp[i] * 3 + bp[i + 1] * 6 + bp[i + 2]) / 10; pg[j] = Math.min(255, pg[j] / Math.max(8, bg) * 230); }
 }
 
 // ---------- where on the photo each number was read ----------
@@ -552,6 +769,7 @@ function plateRead(data, text) {
     }
     for (const c of cands) {
       let f = fitsRule(kind, c.v, out.brand);
+      if (!f) for (const u of unglue(c.v)) { const fu = fitsRule(kind, u, out.brand); if (fu) { c.v = u; f = fu; break; } }
       if (!f && /O/.test(c.v)) { const alt = c.v.replace(/O/g, '0'); const f2 = fitsRule(kind, alt, out.brand); if (f2) { c.v = alt; f = f2; } }
       c.sc += f ? 4 + f : 0;
       if (kind === 'serial') c.sc += dateFits(c.v);
@@ -723,7 +941,7 @@ function openZoom(focus, point) {
     const moved = Math.hypot(x - d.sx, y - d.sy);
     const bb = moved < 12 ? tapBox(d.a[0], d.a[1]) : boxOf(d.a, imgPt(x, y));
     if (!bb || bb.x1 - bb.x0 < 6 || bb.y1 - bb.y0 < 4) { showSel(null); return; }
-    showSel(bb); runPoint(zv.point, bb);
+    showSel(bb); runPoint(zv.point, bb, moved < 12 ? d.a : null);
   };
   sc.addEventListener('touchend', e => {
     if (e.touches.length < 2) p0 = null;
@@ -830,16 +1048,203 @@ function tapBox(x, y) {
 const POINT_JOBS = [[56, 0, false], [80, 0, false], [110, 0, false], [72, 0, true], [80, -3, false], [80, 3, false]];
 // Stronger settings for "Re-check it": more sizes and tilts, and a wider cut in case an end of the number was clipped.
 const RECHECK_JOBS = [[48, 0, false], [64, 0, false], [80, 0, false], [110, 0, false], [140, 0, false], [64, 0, true], [96, 0, true], [80, -2, false], [80, 2, false], [80, -4, false], [80, 4, false]];
-function pickFromSpot(kind, rs, bb, more) {
-  const reads = [...(more || [])];
-  for (const r of rs) { const vs = valuesIn(r.text, kind, ds.brand, ds.plateDate); if (vs[0]) reads.push({ v: vs[0].raw, w: confW(r.conf), src: 'spot' }); }
-  const ch = chooseValue(kind, reads, ds.brand, ds.plateDate);
-  const texts = rs.map(r => `${r.th}px${r.angle ? ' ' + r.angle + '°' : ''}${r.bw ? ' b/w' : ''}: ${r.text} (${r.conf})`);
-  if (!ch) return { v: '', alts: [], texts };
-  const box0 = valueBox([rs.flatMap(r => r.words), ds.words || []], ch.v);
-  const box = goodBox(box0, ds.canvas.width, ds.canvas.height) ? box0 : bb;
-  return { v: ch.v, alts: ch.alts, box, crop: cropURL(ds.canvas, box), texts, fixedFrom: ch.fixedFrom };
+// The brand a pointed-to number is held to: the one on the plate (or picked), or — when no brand name was read — the
+// one family whose model formats the model already in the box fits (the scan does the same for the serial), so a
+// serial isn't "corrected" into some other brand's format.
+function spotBrand(kind) {
+  if (ds.brand || kind !== 'serial' || !ds.model || !LIB) return ds.brand || '';
+  const fb = [...fitBrands('model', HVACDecoder.clean(ds.model))].filter(id => strongFit('model', HVACDecoder.clean(ds.model), id));
+  return fb.length === 1 && LIB.brands.find(b => b.id === fb[0] && (b.serial || []).length) ? fb[0] : '';
 }
+function pickFromSpot(kind, rs, bb, more, closeUp) {
+  const reads = [...(more || [])];
+  for (const r of rs) { const vs = valuesIn(r.text, kind, spotBrand(kind), ds.plateDate); if (vs[0]) reads.push({ v: vs[0].raw, w: confW(r.conf), src: 'spot' }); }
+  const ch = chooseValue(kind, reads, spotBrand(kind), ds.plateDate);
+  const texts = rs.map(r => `${r.th}px${r.angle ? ' ' + r.angle + '°' : ''}${r.bw ? ' b/w' : ''}: ${r.text} (${r.conf})`);
+  if (!ch) return { v: '', alts: [], texts, level: 'none', reads };
+  // How sure: 'ok' = fits a format of this brand with no look-alike swaps and at least two reads of this spot saw
+  // exactly it; 'check' = fits, with thinner backing; 'guess' = fits nothing, or needed 3+ swaps.
+  const exact = rs.filter(r => { const v = valuesIn(r.text, kind, spotBrand(kind), ds.plateDate)[0]; return v && HVACDecoder.clean(v.raw) === ch.v; }).length;
+  // (reads from earlier points at this spot don't count here, so tapping again doesn't change how sure a read is)
+  const near = reads.filter(r => r.src !== 'earlier point').filter(r => { const v = HVACDecoder.clean(r.v); return v !== ch.v && Math.abs(v.length - ch.v.length) <= 1 && editDist(v, ch.v) <= 2; }).length;
+  // (a letter changed by the loop check — 8 read, no closed loop seen — is never 'ok' on its own say-so)
+  const loopFixed = rs.some(r => r.holeFix && (() => { const v = valuesIn(r.text, kind, spotBrand(kind), ds.plateDate)[0]; return v && HVACDecoder.clean(v.raw) === ch.v; })());
+  // ('ok' also needs a format the library is sure of — not only a loose one such as "a letter and 10 digits" — and,
+  // for a number of digits only, a known brand: with no brand, a digit misread still fits some brand's format)
+  const level = ch.fit > 0 && exact >= 3 && !ch.swaps && !loopFixed && near * 2 <= exact && strongFit(kind, ch.v, spotBrand(kind)) && !(/^\d+$/.test(ch.v) && !spotBrand(kind)) ? 'ok' : ch.fit > 0 && ch.swaps < 3 && (exact >= 1 || ch.support >= 2) ? 'check' : 'guess';
+  const box0 = closeUp ? null : valueBox([rs.flatMap(r => r.words), ds.words || []], ch.v);
+  const box = box0 && goodBox(box0, ds.canvas.width, ds.canvas.height) ? box0 : bb;
+  return { v: ch.v, alts: ch.alts, box, crop: closeUp || cropURL(ds.canvas, box), texts, fixedFrom: ch.fixedFrom, level, exact, swaps: ch.swaps, fit: ch.fit, reads };
+}
+// ----- pointing at a number on a tilted line -----
+// The letters in one region of the photo, the angle their lines run at there, and those lines (centre, length,
+// letter height), nearest to (px, py) first. Null when the region has too few letters to tell.
+function localLines(src, R, px, py, clip) {
+  const rw = R.x1 - R.x0, rh = R.y1 - R.y0; if (!(rw > 8 && rh > 8)) return null;
+  const s = Math.min(2, 900 / Math.max(rw, rh)), W = Math.max(8, Math.round(rw * s)), H = Math.max(8, Math.round(rh * s));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(src, R.x0, R.y0, rw, rh, 0, 0, W, H);
+  const P = letterBlobs(g.getImageData(0, 0, W, H).data, W, H, 60).map(q => [R.x0 + q[0] / s, R.y0 + q[1] / s, q[2] / s, q[3] / s]);
+  if (P.length < 5) return null;
+  const hm = P.map(q => q[2]).sort((a, b) => a - b)[P.length >> 1], bin = hm * 0.5;
+  let best = null; const scs = [];
+  for (let a = -30; a <= 30; a += 0.5) {
+    const t = a * Math.PI / 180, co = Math.cos(t), si = Math.sin(t), m = new Map(); let ssq = 0;
+    for (const q of P) { const k = Math.floor((-q[0] * si + q[1] * co) / bin), n = m.get(k) || 0; ssq += 2 * n + 1; m.set(k, n + 1); }
+    scs.push(ssq); if (!best || ssq > best.ssq) best = { a, ssq };
+  }
+  const ratio = best.ssq / scs.slice().sort((a, b) => a - b)[scs.length >> 1];
+  const t = best.a * Math.PI / 180, co = Math.cos(t), si = Math.sin(t);
+  // (a drawn box: only the letters inside it — the person may have left out a label or a neighbouring column on purpose)
+  const Pc = clip ? P.filter(q => q[0] > clip.x0 - q[3] * 0.3 && q[0] < clip.x1 + q[3] * 0.3 && q[1] > clip.y0 && q[1] < clip.y1) : P;
+  const L = Pc.map(q => ({ u: q[0] * co + q[1] * si, v: -q[0] * si + q[1] * co, h: q[2], w: q[3] })).sort((a, b) => a.v - b.v);
+  const lines = [];
+  for (let i = 0; i < L.length;) {
+    let j = i + 1; while (j < L.length && L[j].v - L[j - 1].v < hm * 0.55) j++;
+    const grp = L.slice(i, j).sort((a, b) => a.u - b.u); i = j;
+    // split into runs where the gap is wider than ~3 letters (another column of the plate)
+    for (let a = 0; a < grp.length;) {
+      let b = a + 1; while (b < grp.length && grp[b].u - grp[b - 1].u < hm * 3) b++;
+      const run = grp.slice(a, b); a = b;
+      if (run.length < 3) continue;
+      const h = run.map(x => x.h).sort((p, q) => p - q)[run.length >> 1], vc = run.map(x => x.v).sort((p, q) => p - q)[run.length >> 1];
+      const u0 = Math.min(...run.map(x => x.u - x.w / 2)), u1 = Math.max(...run.map(x => x.u + x.w / 2)), uc = (u0 + u1) / 2;
+      lines.push({ cx: uc * co - vc * si, cy: uc * si + vc * co, len: u1 - u0, h, ang: best.a, n: run.length, v: vc, u0, u1 });
+    }
+  }
+  const pv = -px * si + py * co, pu = px * co + py * si;
+  for (const l of lines) l.d = Math.abs(l.v - pv) / l.h + Math.max(0, l.u0 - pu, pu - l.u1) / (l.h * 6);
+  lines.sort((a, b) => a.d - b.d);
+  return { ang: best.a, ratio, h: hm, lines };
+}
+// One line of text cut out along its own direction (turned level), letters about th px tall, contrast stretched;
+// "bin" = black and white. dAng tilts it a little more for a second opinion.
+function cropLine(src, L, th, dAng, bin) {
+  const s = Math.min(8, Math.max(0.25, th / L.h)), len = L.len + L.h * 1.4, hh = L.h * 2;
+  let cw = Math.max(8, Math.round(len * s)), sc = s; if (cw > 4200) { sc = s * 4200 / cw; cw = 4200; }
+  const ch = Math.max(8, Math.round(hh * sc));
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, cw, ch); g.imageSmoothingQuality = 'high';
+  g.translate(cw / 2, ch / 2); g.scale(sc, sc); g.rotate(-(L.ang + (dAng || 0)) * Math.PI / 180); g.translate(-L.cx, -L.cy); g.drawImage(src, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0);
+  const id = g.getImageData(0, 0, cw, ch), p = id.data, n = cw * ch, hist = new Uint32Array(256);
+  for (let i = 0; i < p.length; i += 4) { const v = (p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10 | 0; p[i] = v; hist[v]++; }
+  let lo = 0, hi = 255, acc = 0;
+  for (; lo < 254 && (acc += hist[lo]) < n * 0.02; lo++);
+  acc = 0; for (; hi > lo + 1 && (acc += hist[hi]) < n * 0.02; hi--);
+  const k = 255 / Math.max(1, hi - lo), h2 = new Uint32Array(256);
+  for (let i = 0; i < p.length; i += 4) { const v = Math.max(0, Math.min(255, (p[i] - lo) * k)) | 0; p[i] = v; h2[v]++; }
+  const t = bin ? otsu(h2, n) : -1;
+  // rows outside the line's own band are painted with the background, so the lines above and below add nothing
+  let bg = 255; { let a2 = 0; for (let v = 0; v < 256; v++) { a2 += h2[v]; if (a2 >= n / 2) { bg = v; break; } } }
+  const top = Math.round(ch / 2 - L.h * 0.68 * sc), bot = Math.round(ch / 2 + L.h * 0.68 * sc);
+  for (let y = 0, i = 0; y < ch; y++) for (let x = 0; x < cw; x++, i += 4) {
+    let v = y < top || y >= bot ? bg : p[i]; if (t >= 0) v = v > t ? 255 : 0; p[i] = p[i + 1] = p[i + 2] = v;
+  }
+  g.putImageData(id, 0, 0);
+  return c;
+}
+async function readLine(w, L, jobs, live) {
+  const out = [];
+  for (const [th, a, b] of jobs) {
+    const c = cropLine(ds.canvas, L, th, a, b);
+    const r = (await rec(w, c, { tessedit_pageseg_mode: '7', tessedit_char_whitelist: SPOT_LIST }, { text: true, blocks: true })).data;
+    live && live();
+    const syms = [];
+    for (const bl of r.blocks || []) for (const pp of bl.paragraphs || []) for (const l of pp.lines || []) for (const ww of l.words || []) for (const sy of ww.symbols || []) syms.push({ c: String(sy.text || '').toUpperCase(), conf: sy.confidence || 0, bb: sy.bbox });
+    const sconf = syms.length ? syms.reduce((t, x) => t + x.conf, 0) / syms.length : 0;
+    const text = (r.text || '').toUpperCase().trim(), hc = holeCheck(c, text, syms);
+    out.push({ text: hc.text, conf: Math.round(r.confidence || sconf || 0), words: [], syms, th, angle: +(L.ang + a).toFixed(1), bw: b, holeFix: hc.fixes, raw: hc.fixes ? text : undefined });
+  }
+  return out;
+}
+// The reader's 8 / S mix-up on bold, narrow print: an 8 or a B has two closed loops, an S or a 5 none. Each 8, B, S
+// and 5 it read is looked at in the close-up itself (dark ink, Otsu threshold inside the letter's box): an "8" with
+// no closed loop is an S, an "S" with two loops is an 8. Only when the letter is big enough in the photo to tell.
+// Returns the text with those letters changed and how many were.
+function holeCheck(c, text, syms) {
+  if (!syms.length || !/[8BS5]/.test(text)) return { text, fixes: 0 };
+  const chars = [...text].filter(ch => !/\s/.test(ch));
+  if (chars.length !== syms.length || chars.some((ch, i) => ch !== syms[i].c)) return { text, fixes: 0 };
+  const g = c.getContext('2d', { willReadFrequently: true });
+  // only inside words that look like a number (5+ characters, 2+ digits, no plate wording): "COMPRESSOR" stays as read
+  const inVal = []; { let k = 0; for (const tok of text.split(/\s+/).filter(Boolean)) { const ok = tok.length >= 5 && (tok.match(/\d/g) || []).length >= 2 && !PLATE_WORD_IN.test(tok); for (let q = 0; q < tok.length; q++) inVal[k++] = ok; } }
+  let fixes = 0; const rep = [];
+  syms.forEach((sy, i) => {
+    if (!/^[8BS5]$/.test(sy.c) || !sy.bb || !inVal[i]) return;
+    const n = loopsIn(g, sy.bb, c.width, c.height); sy.loops = n;
+    if (n === 0 && /[8B]/.test(sy.c)) { rep[i] = 'S'; fixes++; }
+    else if (n === 2 && /[S5]/.test(sy.c)) { rep[i] = '8'; fixes++; }
+  });
+  if (!fixes) return { text, fixes: 0 };
+  let k = 0; const t2 = [...text].map(ch => /\s/.test(ch) ? ch : (rep[k++] || ch)).join('');
+  return { text: t2, fixes };
+}
+// Closed loops (holes) in one letter: background areas inside its box that don't reach the box's edge.
+// -1 = can't tell: too small, or the letter isn't one solid stroke (dot-matrix print, broken or smudged ink: an 8 made
+// of dots has no closed loop), or it is mostly ink (a blurred 8 whose loops have filled in).
+function loopsIn(g, bb, W, H) {
+  const x0 = Math.max(0, Math.floor(bb.x0) - 1), y0 = Math.max(0, Math.floor(bb.y0) - 1), x1 = Math.min(W, Math.ceil(bb.x1) + 1), y1 = Math.min(H, Math.ceil(bb.y1) + 1);
+  const w = x1 - x0, h = y1 - y0; if (w < 8 || h < 16) return -1;
+  const p = g.getImageData(x0, y0, w, h).data, n = w * h, v = new Uint8Array(n), hist = new Uint32Array(256);
+  for (let i = 0, j = 0; j < n; i += 4, j++) { v[j] = p[i]; hist[p[i]]++; }
+  const t = otsu(hist, n), bgd = new Uint8Array(n), st = [];
+  // the ink: one main stroke (pieces of a neighbouring letter at the box edge aside), not too dense
+  { const seen = new Uint8Array(n); let ink = 0; const parts = [];
+    for (let j0 = 0; j0 < n; j0++) {
+      if (seen[j0] || v[j0] > t) continue;
+      let a = 0, edge = false; st.push(j0);
+      while (st.length) { const j = st.pop(); if (seen[j] || v[j] > t) continue; seen[j] = 1; a++; const x = j % w, y = (j - x) / w; if (!x || !y || x === w - 1 || y === h - 1) edge = true;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = x + dx, yy = y + dy; if ((dx || dy) && xx >= 0 && yy >= 0 && xx < w && yy < h) st.push(yy * w + xx); } }
+      ink += a; parts.push({ a, edge });
+    }
+    parts.sort((p1, p2) => p2.a - p1.a);
+    if (!parts.length || ink > n * 0.62) return -1;
+    if (parts.slice(1).some(q => q.a >= parts[0].a * 0.08 && !(q.edge && q.a < parts[0].a * 0.3))) return -1; }
+  // background reachable from the box edge
+  for (let x = 0; x < w; x++) { st.push(x, (h - 1) * w + x); } for (let y = 0; y < h; y++) { st.push(y * w, y * w + w - 1); }
+  while (st.length) { const j = st.pop(); if (bgd[j] || v[j] <= t) continue; bgd[j] = 1; const x = j % w; if (x > 0) st.push(j - 1); if (x < w - 1) st.push(j + 1); if (j >= w) st.push(j - w); if (j < n - w) st.push(j + w); }
+  // what background is left: the loops (a speck of a few pixels doesn't count)
+  let loops = 0; const min = Math.max(4, n * 0.012);
+  for (let j0 = 0; j0 < n; j0++) {
+    if (bgd[j0] || v[j0] <= t) continue;
+    let a = 0; st.push(j0);
+    while (st.length) { const j = st.pop(); if (bgd[j] || v[j] <= t) continue; bgd[j] = 1; a++; const x = j % w; if (x > 0) st.push(j - 1); if (x < w - 1) st.push(j + 1); if (j >= w) st.push(j - w); if (j < n - w) st.push(j + w); }
+    if (a >= min) loops++;
+  }
+  return loops;
+}
+// the photo box around a level-turned line (for the outline on the photo)
+function lineBoxOf(L) {
+  const t = L.ang * Math.PI / 180, co = Math.cos(t), si = Math.sin(t), hl = (L.len + L.h) / 2, hv = L.h * 0.7;
+  const pts = [[-hl, -hv], [hl, -hv], [-hl, hv], [hl, hv]].map(([u, v]) => [L.cx + u * co - v * si, L.cy + u * si + v * co]);
+  return { x0: Math.max(0, Math.min(...pts.map(q => q[0]))), y0: Math.max(0, Math.min(...pts.map(q => q[1]))), x1: Math.min(ds.canvas.width, Math.max(...pts.map(q => q[0]))), y1: Math.min(ds.canvas.height, Math.max(...pts.map(q => q[1]))) };
+}
+function lineCloseUp(L) {
+  const c = cropLine(ds.canvas, L, 56, 0, false);
+  return { url: c.toDataURL('image/jpeg', 0.9), aspect: c.width / c.height, textShare: 0.5 };
+}
+// How a line in the box (or under the finger) runs. Null when it is level (±2°): the plain box reads are used then.
+function tiltedSpot(bb, tap) {
+  const cx = tap ? tap[0] : (bb.x0 + bb.x1) / 2, cy = tap ? tap[1] : (bb.y0 + bb.y1) / 2;
+  // around a tap: a window about as wide as the screen shows; around a drawn box: the box and a margin
+  let R;
+  if (tap) { const vw = zv ? zv.sc.clientWidth / zv.z : 600, hw = Math.max(60, vw * 0.45); R = { x0: cx - hw, x1: cx + hw, y0: cy - hw * 0.5, y1: cy + hw * 0.5 }; }
+  else { const mw = (bb.x1 - bb.x0) * 0.15, mh = (bb.y1 - bb.y0) * 0.15; R = { x0: bb.x0 - mw, x1: bb.x1 + mw, y0: bb.y0 - mh, y1: bb.y1 + mh }; }
+  R = { x0: Math.max(0, R.x0), y0: Math.max(0, R.y0), x1: Math.min(ds.canvas.width, R.x1), y1: Math.min(ds.canvas.height, R.y1) };
+  const ll = localLines(ds.canvas, R, cx, cy, tap ? null : bb);
+  if (!ll || ll.ratio < 1.4 || !ll.lines.length) return null;
+  // a drawn box: only lines whose middle is inside it
+  if (!tap) ll.lines = ll.lines.filter(l => l.cx > bb.x0 && l.cx < bb.x1 && l.cy > bb.y0 - l.h && l.cy < bb.y1 + l.h);
+  // (a drawn box: read along the lines from 2° off level. A tap: up to ~5° the plain reads of the line the scan's
+  // words give, which try ±3° themselves, come first — steadier on busy photos — and the letters' own line is the fallback)
+  ll.tilted = Math.abs(ll.ang) >= (tap ? 5 : 2);
+  // (a tap that isn't on or right next to any line of letters found here: the plain reads only)
+  if (tap && ll.lines.length && ll.lines[0].d > 1.5) return null;
+  return ll.lines.length ? ll : null;
+}
+// Focused reads of a tilted line, then the same angle search a level line gets from its ±2–4° tilts.
+const TILT_POINT_JOBS = [[56, 0, false], [80, 0, false], [110, 0, false], [72, 0, true], [80, -2, false], [80, 2, false]];
+const MORE_POINT_JOBS = [[48, 0, false], [64, 0, true], [96, 0, true], [140, 0, false], [80, -4, false], [80, 4, false]];
 // A box drawn by hand is loose and may take in part of the next line. Read the box as a block first, then keep
 // the one line in it that holds the best-looking number (what the scan already read there counts too).
 async function lineInBox(w, kind, bb) {
@@ -864,7 +1269,7 @@ async function lineInBox(w, kind, bb) {
   for (const L of byLine) { const t = L.t.sort((a, b) => a.bb.x0 - b.bb.x0); lines.push({ text: t.map(x => x.t).join(' '), conf: 50, bb: { x0: Math.min(...t.map(x => x.bb.x0)), x1: Math.max(...t.map(x => x.bb.x1)), y0: Math.min(...t.map(x => x.bb.y0)), y1: Math.max(...t.map(x => x.bb.y1)) } }); }
   let best = null;
   for (const L of lines) {
-    const v = valuesIn(L.text, kind, ds.brand, ds.plateDate)[0]; if (!v) continue;
+    const v = valuesIn(L.text, kind, spotBrand(kind), ds.plateDate)[0]; if (!v) continue;
     const sc = v.sc + Math.min(v.v.length, 14) / 10;
     if (!best || sc > best.sc) best = { sc, L, v };
   }
@@ -872,36 +1277,107 @@ async function lineInBox(w, kind, bb) {
   const lb = best.L.bb, lh = lb.y1 - lb.y0;
   // keep the person's left and right ends (they may have cut off a label on purpose), the line's top and bottom
   const box = { x0: Math.max(bb.x0, lb.x0 - lh * 0.3), x1: Math.min(bb.x1, lb.x1 + lh * 0.3), y0: Math.max(bb.y0, lb.y0 - lh * 0.12), y1: Math.min(bb.y1, lb.y1 + lh * 0.12) };
-  const reads = lines.map(L => valuesIn(L.text, kind, ds.brand, ds.plateDate)[0]).filter(Boolean).filter(v => v.sc >= 10 || v === best.v).map(v => ({ v: v.raw, w: 0.6, src: 'block' }));
+  const reads = lines.map(L => valuesIn(L.text, kind, spotBrand(kind), ds.plateDate)[0]).filter(Boolean).filter(v => v.sc >= 10 || v === best.v).map(v => ({ v: v.raw, w: 0.6, src: 'block' }));
   return { box: box.x1 - box.x0 > 4 && box.y1 - box.y0 > 4 ? box : bb, reads };
 }
-async function runPoint(kind, bb) {
+async function runPoint(kind, bb, tap) {
   if (!zv || !kind) return;
   if (!ds.canvas) { sheet('<p class="zv-msg">This photo can’t be read again here — scan it again first.</p>'); return; }
   if (ds.busy) { sheet('<p class="zv-msg">Wait for the scan to finish, then try again.</p>'); return; }
   const my = ++pointSeq; zv.reading = true;
+  if (self.__hvacDbg) self.__zvLines = [];
+  const live = () => { if (!zv || my !== pointSeq) throw STALE; };
   sheet(`<p class="zv-msg" role="status">Reading the ${kind}…</p>`);
   try {
     const w = await getWorker();
-    const ln = await lineInBox(w, kind, bb);
-    if (!zv || my !== pointSeq) return;
-    showSel(ln.box);
-    const rs = await readSpot(w, ds.canvas, ln.box, { jobs: POINT_JOBS });
-    if (!zv || my !== pointSeq) return;
-    const res = pickFromSpot(kind, rs, ln.box, ln.reads);
-    bb = ln.box;
+    // Earlier points at the same spot count too (weaker), so tapping again settles on one answer instead of flipping.
+    const overlap = (p, q) => Math.max(0, Math.min(p.x1, q.x1) - Math.max(p.x0, q.x0)) * Math.max(0, Math.min(p.y1, q.y1) - Math.max(p.y0, q.y0)) > 0.3 * Math.min((p.x1 - p.x0) * (p.y1 - p.y0), (q.x1 - q.x0) * (q.y1 - q.y0));
+    const hist = ((zv.hist ||= {})[kind] ||= []);
+    const earlier = () => hist.filter(h => overlap(h.bb, box)).flatMap(h => h.reads.map(r => ({ ...r, w: (r.w || 1) * 0.6, src: 'earlier point' })));
+    let res, box = bb, rs;
+    // The text there runs at an angle (a tilted plate, or one photographed from the side): read along the line itself.
+    // A tap on a number an earlier point here already read in a known format: the same line again (so tapping twice
+    // gives the same answer). After a read that fit nothing, a tap there picks its line afresh.
+    const same = tap && hist.filter(h => h.fit && h.tap && Math.hypot(h.tap[0] - tap[0], h.tap[1] - tap[1]) < (h.bb.y1 - h.bb.y0) * 0.8 && tap[0] > h.bb.x0 && tap[0] < h.bb.x1).pop();
+    if (same && !same.line) { bb = same.bb; box = bb; }
+    const ll = same ? (same.line ? { lines: [same.line], tilted: true } : null) : tiltedSpot(bb, tap);
+    let line = null;
+    // read along the lines the letters themselves form: the line under the finger, or — in a drawn box — whichever
+    // of its lines holds the best-looking number
+    let blockReads = [];
+    const byLetters = async () => {
+      let best = null;
+      // (a tap: the two nearest lines, and two more only when neither holds anything like a number — a tap on the
+      // label of a value printed under it)
+      for (const [i, L] of ll.lines.slice(0, 4).entries()) {
+        if (tap && i >= 2 && best && best.sc >= 0) break;
+        const [r] = await readLine(w, L, [[56, 0, false]], live);
+        const v = valuesIn(r.text, kind, spotBrand(kind), ds.plateDate)[0], sc = v ? v.sc + Math.min(v.v.length, 14) / 10 : -1;
+        if (self.__hvacDbg) (self.__zvLines ||= []).push([i, Math.round(L.d * 100) / 100, Math.round(L.cy), r.text, +sc.toFixed(1)]);
+        if (!best || sc > best.sc) best = { sc, L, r };
+      }
+      line = best.L; box = lineBoxOf(line); showSel(box);
+      rs = [best.r, ...await readLine(w, line, TILT_POINT_JOBS.slice(1), live)];
+      res = pickFromSpot(kind, rs, box, earlier(), lineCloseUp(line));
+    };
+    if (ll && ll.tilted) await byLetters();
+    else {
+      const ln = await lineInBox(w, kind, bb); live();
+      box = ln.box; showSel(box);
+      rs = await readSpot(w, ds.canvas, box, { jobs: POINT_JOBS, live, holes: true });
+      blockReads = ln.reads;
+      res = pickFromSpot(kind, rs, box, [...blockReads, ...earlier()]);
+      // nothing that fits from the word boxes the scan left (they can span two lines): the letters' own line
+      // (judged on this point's own reads — earlier points at the spot mustn't stop it, or a second tap reads less)
+      const rank = r => ({ ok: 3, check: 2, guess: 1 })[r.level] || 0;
+      if (ll && rank(pickFromSpot(kind, rs, box, blockReads)) < 2) { const keep = { res, rs, box }; await byLetters(); if (rank(res) <= rank(keep.res) || !res.v) { ({ res, rs, box } = keep); line = null; showSel(box); } else blockReads = []; }
+    }
+    // Not settled yet: more sizes, black-and-white copies and wider tilts, all voted together.
+    if (res.level !== 'ok') {
+      sheet(`<p class="zv-msg" role="status">Reading the ${kind} again, more carefully…</p>`);
+      rs = rs.concat(line ? await readLine(w, line, MORE_POINT_JOBS, live) : await readSpot(w, ds.canvas, box, { jobs: MORE_POINT_JOBS, live, holes: true }));
+      res = pickFromSpot(kind, rs, box, [...blockReads, ...earlier()], line ? lineCloseUp(line) : null);
+    }
+    // Still nothing that fits: maybe the line is tilted and the box hid it — try the box's line at -20…20°.
+    if (!line && (!res.v || res.level === 'guess')) {
+      const h0 = (ds.words || []).filter(x => x.bb && x.bb.x0 < bb.x1 && x.bb.x1 > bb.x0 && x.bb.y0 < bb.y1 && x.bb.y1 > bb.y0).map(x => x.bb.y1 - x.bb.y0).sort((p, q) => p - q);
+      const h = h0.length ? h0[h0.length >> 1] : Math.min(bb.y1 - bb.y0, (bb.x1 - bb.x0) / 8);
+      const L0 = { cx: (bb.x0 + bb.x1) / 2, cy: (bb.y0 + bb.y1) / 2, len: bb.x1 - bb.x0, h, ang: 0 };
+      let top = null;
+      for (let a = -20; a <= 20; a += 4) {
+        if (!a) continue;
+        const [r] = await readLine(w, { ...L0, ang: a }, [[64, 0, false]], live);
+        const v = valuesIn(r.text, kind, spotBrand(kind), ds.plateDate)[0], sc = v ? v.sc + (r.conf || 0) / 100 : -1;
+        if (v && (!top || sc > top.sc)) top = { sc, a, r };
+      }
+      if (top && top.sc >= 10) {
+        line = { ...L0, ang: top.a }; box = lineBoxOf(line); showSel(box);
+        const more = await readLine(w, line, [[80, 0, false], [56, 0, false], [80, -2, false], [80, 2, false], [72, 0, true]], live);
+        const r2 = pickFromSpot(kind, [top.r, ...more], box, earlier(), lineCloseUp(line));
+        // (only when the plain reads found nothing in a known format — a format-fitting read at a steep angle can be
+        // the wrong line)
+        if (r2.v && (!res.v || (!(res.fit > 0) && (r2.fit > 0 || res.level === 'guess')))) res = r2;
+      }
+    }
+    live();
+    bb = box;
     zv.res = { kind, bb, ...res };
+    if (self.__hvacDbg) self.__zvLast = { level: res.level, v: res.v, fixedFrom: res.fixedFrom, alts: res.alts, texts: res.texts, reads: res.reads.map(r => [r.v, +(r.w || 0).toFixed(2), r.src]), tilted: !!line, brand: ds.brand, crop: res.crop && res.crop.url, syms: (rs || []).map(r => (r.syms || []).map(x => x.c + Math.round(x.conf) + (x.loops != null ? "/" + x.loops : "")).join(" ")) };
+    if (res.v) hist.push({ bb: box, reads: res.reads.filter(r => r.src === 'spot'), tap, line, fit: res.level === 'ok' || res.level === 'check' });
     if (!res.v) {
       sheet(`<p class="zv-msg"><b>Couldn’t read a number there.</b> Zoom in more and drag a box around just the ${kind} number.</p><div class="zv-row"><button class="zv-b" data-zv="again">Try again</button></div>`);
     } else {
+      const note = res.level === 'ok' ? '' : res.level === 'check' ? `<p class="zv-msg"><b>Not sure of this read</b> — check it against the close-up before you use it.</p>`
+        : `<p class="zv-msg"><b>Couldn’t read it clearly</b> — ${res.fit > 0 ? 'this is the closest number in a known format' : `it doesn’t fit a known ${kind} format`}. Check every character against the close-up, or zoom in and point again.</p>`;
       sheet(`<div class="zv-res"><img class="zv-res-img" src="${esc(res.crop.url)}" alt="Close-up of the spot you picked">
         <label class="zv-res-l">${kind === 'model' ? 'Model' : 'Serial'} read here<input id="zv-val" value="${esc(res.v)}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-        ${res.fixedFrom ? `<p class="zv-msg">Read as ${esc(res.fixedFrom)} — corrected to fit a known ${kind} format.</p>` : ''}
+        ${note}${res.fixedFrom ? `<p class="zv-msg">Read as ${esc(res.fixedFrom)} — corrected to fit a known ${kind} format.</p>` : ''}
         <div class="zv-row"><button class="zv-b zv-use" data-zv="use">Use this ${kind}</button><button class="zv-b" data-zv="again">Try again</button></div>
         ${res.alts.length ? `<div class="zv-alts"><span class="zv-msg">Other reads (tap to put in the box):</span>${res.alts.slice(0, 3).map(a => `<button class="zv-b zv-alt" data-zv-alt="${esc(a)}">${esc(a)}</button>`).join('')}</div>` : ''}</div>`);
       keepSelVisible();
     }
   } catch (e) {
+    if (e === STALE) return;
     if (zv && my === pointSeq) sheet(`<p class="zv-msg">The reader couldn’t run (${esc(String(e && e.message || e).slice(0, 80))}). Type the number in instead.</p>`);
   } finally { if (zv && my === pointSeq) zv.reading = false; }
 }
@@ -926,7 +1402,9 @@ document.addEventListener('click', e => {
   else if (a === 'use') {
     const r = zv.res, i = zv.o.querySelector('#zv-val'); if (!r) return;
     const v = i ? i.value : r.v, same = HVACDecoder.clean(v) === r.v;
-    setField(r.kind, v, same ? r.box : r.bb, same ? r.crop : cropURL(ds.canvas, r.bb), 'point', { read: r.v, alts: r.alts, reads: r.texts });
+    setField(r.kind, v, same ? r.box : r.bb, same ? r.crop : cropURL(ds.canvas, r.bb), 'point', { read: r.v, alts: r.alts, reads: r.texts, level: r.level });
+    // a point read that wasn't sure stays marked for checking until it is edited (typing a different value counts)
+    if (same && r.level && r.level !== 'ok') { (ds.unsure ||= {})[r.kind] = 'check'; draw(); }
     closeZoom();
   }
   else if (ds.boxes[a]) zoomTo(ds.boxes[a]);
@@ -1100,7 +1578,7 @@ const confW = c => Math.max(0.3, Math.min(1.2, (c || 0) / 75));
 const SPOT_LIST = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 // Read one box several ways (sizes × small tilts × plain/black-and-white). Word boxes of the untilted reads are
 // mapped back onto the photo so close-ups can be cut from them.
-async function readSpot(w, src, bb, { heights = [56], angles = [0], bin = [false], jobs = null, live, onStep, clean = false } = {}) {
+async function readSpot(w, src, bb, { heights = [56], angles = [0], bin = [false], jobs = null, live, onStep, clean = false, holes = false } = {}) {
   const out = [];
   if (!jobs) { jobs = []; for (const th of heights) for (const a of angles) for (const b of bin) jobs.push([th, a, b]); }
   for (let ji = 0; ji < jobs.length; ji++) {
@@ -1110,7 +1588,7 @@ async function readSpot(w, src, bb, { heights = [56], angles = [0], bin = [false
     const r = (await rec(w, c, { tessedit_pageseg_mode: '7', tessedit_char_whitelist: SPOT_LIST }, { text: true, blocks: true })).data;
     live && live();
     const words = [], syms = [];
-    for (const bl of r.blocks || []) for (const pp of bl.paragraphs || []) for (const l of pp.lines || []) for (const ww of l.words || []) for (const sy of ww.symbols || []) syms.push({ c: String(sy.text || '').toUpperCase(), conf: sy.confidence || 0 });
+    for (const bl of r.blocks || []) for (const pp of bl.paragraphs || []) for (const l of pp.lines || []) for (const ww of l.words || []) for (const sy of ww.symbols || []) syms.push({ c: String(sy.text || '').toUpperCase(), conf: sy.confidence || 0, bb: sy.bbox });
     if (!a) for (const bl of r.blocks || []) for (const pp of bl.paragraphs || []) for (const l of pp.lines || []) for (const ww of l.words || []) {
       const q = ww.bbox, wb = { x0: q.x0 / s + x0, y0: q.y0 / s + y0, x1: q.x1 / s + x0, y1: q.y1 / s + y0 };
       // a word box that also takes in a neighboring line would make a tall, blurry close-up: skip it
@@ -1118,7 +1596,8 @@ async function readSpot(w, src, bb, { heights = [56], angles = [0], bin = [false
     }
     // the reader's overall confidence often comes back 0 for a clean single line: use its letters' average then
     const sconf = syms.length ? syms.reduce((t, x) => t + x.conf, 0) / syms.length : 0;
-    out.push({ text: (r.text || '').toUpperCase().trim(), conf: Math.round(r.confidence || sconf || 0), words, syms, th, angle: a, bw: b });
+    const text = (r.text || '').toUpperCase().trim(), hc = holes ? holeCheck(c, text, syms) : { text, fixes: 0 };
+    out.push({ text: hc.text, conf: Math.round(r.confidence || sconf || 0), words, syms, th, angle: a, bw: b, holeFix: hc.fixes, raw: hc.fixes ? text : undefined });
   }
   return out;
 }
@@ -1138,6 +1617,13 @@ function dropExtra(k, top, r, brand, pd) {
 // The likely model / serial values in a line of read text, best first. Label words are skipped, pieces the reader
 // split apart ("22171 K1ABF") are tried joined, and reading stops at the next field (VOLTS, PH, HZ…).
 const STOP_WORD = /^(V[O0]LTS?|V[O0]LTAGE|PH|PHASE|HZ|AMPS?|MFR|MFG|DATE|RLA|FLA|LRA)$/;
+// A value printed straight after its label with no space ("Model No:XY250Q7Z", "SERIAL NO.AB1234567", "N°…") is read
+// as one word: "NOXY250Q7Z", or "1N0XY250Q7Z" with the last letter of "Model". The part after the label, if any.
+// (also the "O" / "0" a colon or the end of "NO" leaves in front of a tilted value — only when the rest fits a
+// format the library is sure of)
+// The reader may also turn the end of "Model" into junk ("J1N…"), so up to two characters may come before the N.
+const GLUED1 = /^[O0](?=[A-Z0-9]{6,}$)/;
+const unglue = v => { v = String(v || ''); const out = []; for (let k = 1; k <= 4 && v.length - k >= 5; k++) if (/^.{0,2}N[O0Q]?$|^#$/.test(v.slice(0, k))) out.push(v.slice(k)); return out; };
 function valuesIn(text, kind, brand, pd) {
   let T = String(text || '').toUpperCase();
   // a model's revision suffix after a dash ("EL296UH090XV48C-06", read as "… — 06") belongs to the model
@@ -1145,8 +1631,10 @@ function valuesIn(text, kind, brand, pd) {
   let toks = T.split(/\s+/).map(normT).filter(Boolean);
   // drop everything up to the last label word; trim a label glued to the value ("SERIALNO22171K1ABF")
   let start = 0;
-  toks.forEach((t, i) => { if (MODEL_LABEL.test(t) || SERIAL_LABEL.test(t) || /^(N[O0]|NUMBER)$/.test(t)) start = i + 1; });
-  toks = toks.slice(start).map(t => { const u = t.replace(/^(M[O0]DE[L1I]|[S5]E?R[I1L]?A[L1I])(N[O0]|NUMBER)?|^(M[O0]D|SER)N[O0]/, ''); return u.length >= 4 ? u : t; });
+  // (a label with the value glued on, "SERIALNOFD…", is the value's own word: kept, with the label cut off below)
+  const cutLabel = t => t.replace(/^(M[O0]DE[L1I]|[S5]E?R[I1L]?A[L1I])(N[O0]|NUMBER)?|^(M[O0]D|SER)N[O0]/, '');
+  toks.forEach((t, i) => { if (MODEL_LABEL.test(t) || SERIAL_LABEL.test(t) || /^(N[O0]|NUMBER)$/.test(t)) { const u = cutLabel(t); start = u.length >= 5 && hasDigit(u) ? i : i + 1; } });
+  toks = toks.slice(start).map(t => { const u = cutLabel(t); return u.length >= 4 ? u : t; });
   const stop = toks.findIndex(t => STOP_WORD.test(t));
   if (stop >= 0) toks = toks.slice(0, stop);
   const seen = new Map();
@@ -1156,7 +1644,24 @@ function valuesIn(text, kind, brand, pd) {
       v += toks[j];
       if (v.length < 5 || v.length > 22 || !hasDigit(v) || seen.has(v)) continue;
       const fx = fixConfusions(kind, v, brand, [], pd), f = valueScore(kind, fx.v, brand, pd);
-      seen.set(v, { v: fx.v, raw: v, sc: (f > 0 ? 10 + f : 0) - i * 0.3 - (j - i) * 0.4 + Math.min(v.length, 14) / 40 });
+      let c = { v: fx.v, raw: v, sc: (f > 0 ? 10 + f : 0) - i * 0.3 - (j - i) * 0.4 + Math.min(v.length, 14) / 40 };
+      // the label glued to the front of the value: the rest counts when it fits a format and the whole doesn't — or
+      // when the whole only fits after look-alike swaps and the rest fits exactly as read ("0FD…" for ":FD…")
+      if (j === i) {
+        const us = unglue(v).map(x => [x, false]); if (GLUED1.test(v)) us.push([v.slice(1), true]);
+        // (every way of cutting the label off is weighed — "LNO123…" can be cut as "O123…" or "123…": the one that
+        // fits as read wins over one that needs swaps, then the one with fewer swaps)
+        let bu = null;
+        for (const [x, one] of us) {
+          const fu = fixConfusions(kind, x, brand, [], pd), su = valueScore(kind, fu.v, brand, pd);
+          if (!(su > 0) || (one ? !strongFit(kind, fu.v, brand) : fu.cost > 1.2)) continue;
+          if (!(!(f > 0) || (fx.v !== v && fu.v === x))) continue;
+          const rk = (fu.v === x ? 2 : 0) - (fu.cost || 0) + (strongFit(kind, fu.v, brand) ? 0.5 : 0);
+          if (!bu || rk > bu.rk) bu = { rk, x, fu, su };
+        }
+        if (bu) c = { v: bu.fu.v, raw: bu.x, sc: 10 + bu.su - i * 0.3 - 0.2 + Math.min(bu.x.length, 14) / 40, unglued: v };
+      }
+      seen.set(v, c);
     }
   }
   return [...seen.values()].sort((a, b) => b.sc - a.sc);
@@ -1293,11 +1798,11 @@ async function photoFile(file) {
   }
 }
 async function scan(file, opts = {}) {
-  if (!opts.rotate && !opts.autoRot) { shareFinish('new photo'); SH.justOn = false; }
+  if (!opts.rotate && !opts.autoRot && !opts.tilt) { shareFinish('new photo'); SH.justOn = false; }
   cancelScan();                                   // a new photo or a rotation replaces any scan still running
   const my = scanId, live = () => { if (my !== scanId) throw STALE; };
   // Rotating re-reads the same photo: remember the current read so a worse rotated read can't replace it.
-  const prev = opts.rotate && ds.photo ? { q: ds.readQ || 0, model: ds.model, serial: ds.serial, crops: { ...ds.crops }, boxes: { ...ds.boxes }, rot: ds.photoRot || 0,
+  const prev = opts.rotate && ds.photo ? { q: ds.readQ || 0, model: ds.model, serial: ds.serial, crops: { ...ds.crops }, boxes: ds.warped ? {} : { ...ds.boxes }, rot: ds.photoRot || 0,
     brand: ds.brandSrc === 'plate' ? ds.brand : '', plateDate: ds.plateDate, refrig: ds.refrig, scTarget: ds.scTarget,
     level: { model: ds.unsure && ds.unsure.model || 'ok', serial: ds.unsure && ds.unsure.serial || 'ok' } } : null;
   ds.file = file; ds.busy = true; ds.refining = false; ds.alt = {}; ds.ocrText = ''; ds.status = ''; ds.firstLoad = !worker; ds.readAlts = {};
@@ -1310,7 +1815,8 @@ async function scan(file, opts = {}) {
   draw();
   try {
     const wP = getWorker(); wP.catch(() => {});      // loads (if it isn't already) while the photo is being prepared
-    const { getGray, color, small, f: sf, w: W0, h: H0, ow, oh, stretch } = await T('prepare photo', prepImage(file, ds.rot)); live();
+    const { getGray, color, small, f: sf, w: W0, h: H0, ow, oh, stretch, wp } = await T('prepare photo', prepImage(file, ds.rot, opts.tilt)); live();
+    ds.warped = !!wp; ds.warpFwd = wp ? wp.fwd : null;      // (fwd: photo → straightened photo, for diagnostics and tests)
     // Barcode / QR codes on the plate are read alongside, in their own worker (app/barcode.js). A code is used only
     // when it is clearly the model or serial — see the merge below.
     let bcP = Promise.resolve([]);
@@ -1322,12 +1828,25 @@ async function scan(file, opts = {}) {
     const w = await T('load reader', wP); live();
     const W = color.width, H = color.height;
     const trace = { image: { w: W, h: H, original: { w: ow, h: oh } }, rotation: ds.rot, passes: [], reads: null, perf };
+    if (opts.tilt) trace.tilt = { ...tiltSummary(opts.tilt), straightened: !!wp, why: opts.carry && opts.carry.why || '' };
     setStep(1);
     const reuse = opts.first && opts.first.rot === ds.rot && opts.first.w === small.width && opts.first.h === small.height ? opts.first.data : null;
     let { data } = reuse ? { data: reuse } : await T('1 whole photo', bigRead(w, small, { tessedit_do_invert: '0' })); live(); if (!reuse) perf.reads++;
+    // A plate at an angle (tilted, or photographed from one side so its lines fan out): when the whole-photo read found
+    // no MODEL/SERIAL label and the text runs 4° or more off level, straighten the photo (textTilt / warpPlan) and
+    // start again on that — one more whole-photo read. (Checked before the sideways test, which costs two reads.)
+    let tilt = null;
+    const tiltOk = !opts.tilt && !opts.rotate && !self.__hvacNoTilt;
+    const tiltNow = () => { if (tilt) return tilt; const tt = performance.now(); tilt = textTilt(small); perf.steps['1a tilt check'] = Math.round(performance.now() - tt); trace.tilt = tiltSummary(tilt); return tilt; };
+    if (tiltOk) {
+      const ws0 = wordsOf(data), labs0 = ws0.filter(x => MODEL_LABEL.test(x.t) || SERIAL_LABEL.test(x.t)).length || fuzzyLabel(ws0, 'model') || fuzzyLabel(ws0, 'serial');
+      // (only measured when it can matter: here when no label was read, later when a number isn't sure — so a
+      // straight photo that reads well never pays for it)
+      if (!labs0) { tiltNow(); if (tilt.sig) return scan(file, { ...opts, first: null, tilt, carry: { why: 'no labels' } }); }
+    }
     // Sideways photo? When the whole-photo read found no MODEL/SERIAL label and little plate wording, read the small
     // copy turned a quarter each way, and carry on with the way up that reads like a plate (no extra cost otherwise).
-    if (!opts.rotate && !opts.autoRot && ds.rot === 0) {
+    if (!opts.rotate && !opts.autoRot && !opts.tilt && ds.rot === 0) {
       const sideScore = (d, t) => { const ws = wordsOf(d); return ws.filter(x => MODEL_LABEL.test(x.t) || SERIAL_LABEL.test(x.t)).length * 3 + readQuality(t); };
       const s0 = sideScore(data, data.text || '');
       if (s0 < 4) {
@@ -1365,6 +1884,15 @@ async function scan(file, opts = {}) {
     let all2 = [];
     const extraW = [], lineBox = {}, dateCands = [], texts = [{ t: text1, w: 1, src: 'whole photo' }];
     if (got.plateDate) dateCands.push({ ...got.plateDate, pri: got.plateDate.loose ? 1 : 2, src: 'whole photo' });
+    // straightened photo after a read of the photo as it was: that read's numbers, dates and text count too
+    const carry = opts.carry && opts.carry.reads ? opts.carry : null;
+    if (carry) {
+      // (all of them count as one source: a look-alike the reader gets wrong on the photo as it was, it often gets
+      // wrong on the straightened one too)
+      for (const k of ['model', 'serial']) for (const r of carry.reads[k]) { const c = { v: r.v, w: r.w, src: 'straight photo' }; if (r.fixedTo) Object.defineProperty(c, 'fixedTo', { value: r.fixedTo }); reads[k].push(c); }
+      dateCands.push(...carry.dateCands); texts.push(...carry.texts);
+      got.brand = got.brand || carry.brand;
+    }
     // progress through step 3 counts finished reads
     let done3 = 0, total3 = 1;
     const tick3 = () => { done3++; setStep(3, { i: Math.min(done3, total3 - 0.01), n: Math.max(total3, done3 + 1) }); };
@@ -1472,7 +2000,9 @@ async function scan(file, opts = {}) {
       const pd = pickDate(dateCands, null), m = chooseValue('model', reads.model, got.brand, pd);
       return { pd, m, s: chooseValue('serial', reads.serial, got.brand, pd, m && m.v) };
     };
-    const solidK = (k, c, pd) => !!c && c.fit > 0 && agreeing(k, c.v) >= 2 && (k !== 'serial' || !pd || dateFit(c.v, got.brand, pd) > 0);
+    // a number the read of the photo as it was was already sure of is kept as it was (only the others are read again)
+    const locked = { model: carry && carry.level.model === 'ok' && carry.boxes.model ? carry.boxes.model.v : '', serial: carry && carry.level.serial === 'ok' && carry.boxes.serial ? carry.boxes.serial.v : '' };
+    const solidK = (k, c, pd) => !!locked[k] || (!!c && c.fit > 0 && agreeing(k, c.v) >= 2 && (k !== 'serial' || !pd || dateFit(c.v, got.brand, pd) > 0));
     const isSolid = () => { const c = current(); return { model: solidK('model', c.m, c.pd), serial: solidK('serial', c.s, c.pd) }; };
 
     // a label the reader couldn't make out at all: the model and serial sit on neighboring lines on almost every
@@ -1600,7 +2130,7 @@ async function scan(file, opts = {}) {
           if (top) dropExtra(k, top, r, brand0, pd0);
           ds.ocrText = `${k} close read (${r.th}px): ${r.text}\n` + ds.ocrText;
           trace.passes.push({ name: k + ' close read', size: r.th, text: r.text, conf: r.conf, [k]: top ? top.v : '', raw: top ? top.raw : '', ...(top && top.dropped ? { dropped: top.dropped } : {}) });
-          if (top) { addRead(k, top.raw, confW(r.conf), k + ' close read'); tops.push(top); }
+          if (top) { const rr = addRead(k, top.raw, confW(r.conf), k + ' close read'); if (rr) rr.th = r.th; tops.push(top); }
           const c = chooseValue(k, reads[k], brand0, pd0, k === 'serial' && pre.model ? pre.model.v : null);
           if (c && c.fit > 0 && tops.filter(t => t.v === c.v || t.raw === c.v).length >= 2 && (k !== 'serial' || !pd0 || dateFit(c.v, brand0, pd0) > 0)) break;
         }
@@ -1690,6 +2220,7 @@ async function scan(file, opts = {}) {
     const modelBrands = pick.model && pick.model.fit > 0 ? fitBrands('model', pick.model.v) : new Set();
     const serBrand = got.brand || (modelBrands.size === 1 && LIB.brands.find(b => b.id === [...modelBrands][0] && (b.serial || []).length) ? [...modelBrands][0] : '');
     pick.serial = chooseValue('serial', reads.serial, serBrand, pickDate(dateCands, null), pick.model && pick.model.v);
+    for (const k of ['model', 'serial']) if (locked[k]) pick[k] = { ...(chooseValue(k, reads[k].filter(r => r.v === locked[k]), k === 'serial' ? serBrand : got.brand, pickDate(dateCands, null)) || {}), v: locked[k], alts: [], fixedFrom: null };
     got.model = pick.model ? pick.model.v : ''; got.serial = pick.serial ? pick.serial.v : '';
     // How sure is each read? 'ok': it fits one of the brand's formats and at least two different reads saw exactly
     // that (and a serial agrees with the printed date, when there is one). 'check': it fits a format, but on thin
@@ -1720,17 +2251,38 @@ async function scan(file, opts = {}) {
         // (a single read, however clean it looks, is only offered: on real plates those were wrong or cut short
         // about half the time)
         let backed = n >= 2 || (c.support || 0) >= 2.3;
+        // two close reads at different sizes that saw exactly this, with no look-alike swaps, in a format the library
+        // is sure of (their confidence is often low on monospace / typewriter print even when every letter is right)
+        const closeSizes = new Set(reads[k].filter(r => r.v === c.v && r.th && /close read$/.test(r.src)).map(r => r.th)).size;
+        if (closeSizes >= 2 && !c.swaps && strong) backed = true;
         // a serial with no brand to hold it to, or one that only fits a loose format ("any 7 digits"), needs two reads
         if (k === 'serial' && (!br || !strong)) backed = n >= 2;
         if (brandDoubt && k === 'model') sure = false;
+        // letters under ~14 px on the photo: 1/I, 0/O, 5/S, 2/Z can't be told apart, however many reads agree
+        if (tall && tall < 14 && /[IOSZB]/.test(c.v)) sure = false;
         level[k] = sure ? 'ok' : c.fit > 0 && c.swaps < 3 && backed ? 'check' : 'guess';
         // a model in a format the library doesn't know yet, read the same way again and again: filled in, marked
         if (level[k] === 'guess' && k === 'model' && !c.fit && (n >= 3 || (n >= 2 && (c.support || 0) >= 4)) && /[A-Z]/.test(c.v) && /\d/.test(c.v) && c.v.length >= 6 && (c.v.match(/[OISZQ]/g) || []).length < 3) level[k] = 'check';
         // a code that passed the checks above is an exact digital read of this number
         if (bcUsed[k] && c.v === bcUsed[k].value && c.fit > 0) level[k] = bcUsed[k].agrees || bcUsed[k].near ? 'ok' : 'check';
+        if (locked[k] && c.v === locked[k]) level[k] = 'ok';
         (trace.levelWhy ||= {})[k] = { n, tall: Math.round(tall), fit: +(c.fit || 0).toFixed(2), strong: strongFit(k, c.v, br), swaps: c.swaps, dateOk, contested: contested(k), br: br || '', support: +(c.support || 0).toFixed(2) };
       }
       trace.level = { ...level };
+    }
+    // Not sure of a number, and the text at its label runs 3° or more off level (the line reads cut a tilted line
+    // short): read the straightened photo too, with everything read so far carried over and voted together.
+    if (tiltOk && !(level.model === 'ok' && level.serial === 'ok') && tiltNow().at && tilt.rms <= 4.5) {
+      const kk = tilt.W / W, mid = b => [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2];
+      const spots = [...all2, ...extraW, ...words1].filter(x => MODEL_LABEL.test(x.t) || SERIAL_LABEL.test(x.t)).map(x => mid(x.bb));
+      for (const k of ['model', 'serial']) if (lineBox[k]) spots.push(mid(lineBox[k]));
+      const aMax = spots.length ? Math.max(...spots.map(([x, y]) => Math.abs(tilt.at(x * kk, y * kk)))) : 0;
+      trace.tilt.atLabels = +aMax.toFixed(1);
+      if (aMax >= 3) {
+        const sb = {};
+        for (const k of ['model', 'serial']) if (pick[k]) { const b = valueBox([all2, extraW, words1], pick[k].v) || lineBox[k]; sb[k] = { v: pick[k].v, bb: goodBox(b, W, H) ? b : null }; }
+        return scan(file, { ...opts, first: null, tilt, carry: { why: `not sure, text at the labels ${aMax.toFixed(0)}° off level`, reads, dateCands, texts, brand: got.brand, boxes: sb, level: { ...level } } });
+      }
     }
     const serDec = got.serial && HVACDecoder.decode(LIB, { serial: got.serial, brand: got.brand || '' }).serials[0];
     got.plateDate = pickDate(dateCands, serDec);
@@ -1749,6 +2301,8 @@ async function scan(file, opts = {}) {
     for (const [k, re] of [['model', MODEL_RE], ['serial', SERIAL_RE]]) {
       if (!got[k]) continue;
       const cands = [valueBox(passes, got[k]), raw[k] && raw[k] !== got[k] ? valueBox(passes, raw[k]) : null, lineBox[k], boxFor(lines, got[k], re)];
+      // (a number only the read of the photo as it was saw: its box, moved onto the straightened photo)
+      if (carry && wp && carry.boxes[k] && carry.boxes[k].bb && carry.boxes[k].v === got[k]) { const b = carry.boxes[k].bb, q = [[b.x0, b.y0], [b.x1, b.y0], [b.x0, b.y1], [b.x1, b.y1]].map(([x, y]) => wp.fwd(x, y)); cands.push({ x0: Math.min(...q.map(z => z[0])), y0: Math.min(...q.map(z => z[1])), x1: Math.max(...q.map(z => z[0])), y1: Math.max(...q.map(z => z[1])) }); }
       boxes[k] = cands.find(bb => goodBox(bb, W, H)) || null;
       // read from a barcode and no printed characters to show: the code itself is the close-up
       if (!boxes[k] && bcUsed[k] && bcUsed[k].box && got[k] === bcUsed[k].value) { const b = bcUsed[k].box; boxes[k] = { x0: b.x, y0: b.y, x1: b.x + b.w, y1: b.y + b.h }; }
@@ -1782,7 +2336,7 @@ async function scan(file, opts = {}) {
     }
     // the viewer shows the picked file itself when it wasn't turned (same picture and shape — the outlines are placed in
     // percent of the photo, so a shrunk read still lines up); only a rotated read is re-encoded
-    const photo = !prev && !ds.rot && ds.img && /^image\/(jpeg|png|webp|gif|bmp)$/.test(file.type || '') ? ds.img : await T('photo for viewer', photoURL(color)); live();
+    const photo = !prev && !ds.rot && !wp && ds.img && /^image\/(jpeg|png|webp|gif|bmp)$/.test(file.type || '') ? ds.img : await T('photo for viewer', photoURL(color)); live();
     ds.boxes = boxes; ds.crops = crops; ds.plateDate = got.plateDate ? { mo: got.plateDate.mo, y: got.plateDate.y } : null; ds.refrig = refrig; ds.scTarget = scTarget;
     ds.readQ = prev ? Math.max(prev.q, q1) : q1;
     ds.photo = photo; ds.photoW = W; ds.photoH = H; ds.photoRot = ds.rot; ds.img = photo;
@@ -1878,6 +2432,7 @@ async function scan(file, opts = {}) {
     };
     const refineNeeded = needDate || noDate || !strongSC() || !strongRef();
     ds.busy = false; ds.refining = refineNeeded; progressFn = null;
+    if (wp) note = 'The plate was at an angle, so the photo was straightened to read it. ' + note;
     if (opts.autoRot) note = 'The photo was sideways, so it was turned to read it. ' + note;
     ds.status = got.model || got.serial ? note + 'Check the numbers below against the close-ups — the reader can confuse O/0, I/1, S/5, A/4 and B/8.'
       : 'Couldn\'t find MODEL or SERIAL labels. Try a closer, straighter photo, tap Rotate, use “Point to it” on the photo, or type the numbers in.';
@@ -2038,7 +2593,7 @@ async function runRecheck(ks) {
     try {
       const w = await getWorker(), h = bb.y1 - bb.y0;
       const wide = { x0: Math.max(0, bb.x0 - h * 1.5), x1: Math.min(ds.canvas.width, bb.x1 + h * 1.5), y0: bb.y0, y1: bb.y1 };
-      const rs = [...await readSpot(w, ds.canvas, bb, { jobs: RECHECK_JOBS }), ...await readSpot(w, ds.canvas, wide, { jobs: RECHECK_JOBS.slice(1, 5) })];
+      const rs = [...await readSpot(w, ds.canvas, bb, { jobs: RECHECK_JOBS, holes: true }), ...await readSpot(w, ds.canvas, wide, { jobs: RECHECK_JOBS.slice(1, 5), holes: true })];
       const res = pickFromSpot(k, rs, bb);
       // also offer what the original scan weighed up
       const alts = [...res.alts, ...((ds.readAlts && ds.readAlts[k]) || [])].filter(v => v !== res.v);
@@ -2520,7 +3075,7 @@ window.HVACShare = {
 window.redrawDecode = () => draw();
 window.__hvacDecodeState = () => ds;   // for tests and diagnostics
 window.__hvacT = {   // internals for the test scripts
-  getWorker, prepImage, rec, wordsOf, plateRead, loadLib, MODEL_LABEL, SERIAL_LABEL, chargeInfo, readSpot, cropForRead, fixConfusions, cheapest, chooseValue, valuesIn, shareEnqueue: x => shareEnqueue(x), shareState: () => SH };
+  getWorker, prepImage, rec, wordsOf, plateRead, textTilt, localLines, cropLine, readLine, warpPlan, warpCanvas, holeCheck, unglue, loadLib, MODEL_LABEL, SERIAL_LABEL, chargeInfo, readSpot, cropForRead, fixConfusions, cheapest, chooseValue, valuesIn, shareEnqueue: x => shareEnqueue(x), shareState: () => SH };
 // Brand picker: one entry per brand name (Carrier, Bryant, Payne, Heil, Tempstar…), each selecting its decoder
 // family. Names come from each family's name and aliases; company-name variants ("Rheem Manufacturing Company") and
 // product lines ("Infinity", "Performance") are left out. A name in two families gets a short qualifier.

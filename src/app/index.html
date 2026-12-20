@@ -270,6 +270,7 @@ details summary.meta{padding:12px 0;cursor:pointer}
  <p id="built"></p>
 </footer>
 
+<script src="names.js"></script>
 <script src="decoder.js"></script>
 <script>
 {
@@ -376,8 +377,11 @@ function render(){
    const fv=favs.map(k=>recs.find(r=>r.key===k)).filter(Boolean);
    if(fv.length)h.push(`<h3>Saved codes</h3><div class="list">${fv.map(codeRow).join('')}</div>`);
    h.push(`<h3>Browse by equipment</h3>`+chips([[null,'All'],...typesPresent().map(t=>[t,TYPES[t]])],st.type,'data-type'));
-   const bs=D.brands.filter(b=>!st.type||b.equipment.some(e=>e.type===st.type)).sort((a,b)=>a.name.localeCompare(b.name));
-   h.push(`<div class="list">${bs.map(b=>{const eqs=b.equipment.filter(e=>!st.type||e.type===st.type),n=eqs.reduce((s,e)=>s+(e.codes||[]).length,0);return`<button class="row" data-brand="${esc(b.id)}"><span><span class="t">${esc(b.name)}</span><br><span class="s">${b.family?.length?esc(b.family.join(', '))+' · ':''}${n} codes</span></span></button>`}).join('')}</div>`);
+   const SPL=l=>window.HVACSplitNames?window.HVACSplitNames(l):l;
+   const rows=[];for(const b of D.brands.filter(b=>!st.type||b.equipment.some(e=>e.type===st.type))){const eqs=b.equipment.filter(e=>!st.type||e.type===st.type),n=eqs.reduce((s,e)=>s+(e.codes||[]).length,0),ns=SPL([b.name,...(b.family||[])]);for(const nm of ns)rows.push({b,n,nm,g:ns[0]})}
+   const NK=window.HVACNameKey||(x=>x.toLowerCase()),cnt={};for(const r of rows)cnt[NK(r.nm)]=(cnt[NK(r.nm)]||0)+1;
+   rows.sort((a,b)=>a.nm.localeCompare(b.nm));
+   h.push(`<div class="list">${rows.map(r=>`<button class="row" data-brand="${esc(r.b.id)}"><span><span class="t">${esc(r.nm)}</span><br><span class="s">${cnt[NK(r.nm)]>1&&r.g!==r.nm?esc(r.g)+' · ':''}${r.n} codes</span></span></button>`).join('')}</div>`);
   }
  } else if(st.tab==='troubleshoot'){
   if(st.tree)return renderTree();

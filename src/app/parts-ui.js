@@ -57,9 +57,12 @@
     render(el) {
       const draw = () => {
         if (!P) { el.innerHTML = '<p class="empty">Loading…</p>'; return; }
-        const bs = P.brands.slice().sort((a, b) => (a.names?.[0] || a.id).localeCompare(b.names?.[0] || b.id));
+        const bs = []; for (const b of P.brands) { const ns = SPLIT(b.names || [b.id]); for (const n of ns) bs.push({ b, n, g: n === ns[0] ? '' : ns[0] }); }
+        const K = window.HVACNameKey || (x => x.toLowerCase()), cnt = {}; for (const x of bs) cnt[K(x.n)] = (cnt[K(x.n)] || 0) + 1;
+        for (const x of bs) if (cnt[K(x.n)] < 2) x.g = '';
+        bs.sort((x, y) => x.n.localeCompare(y.n));
         el.innerHTML = `<p class="meta">Tap a brand. Distributor stock varies by branch — call ahead.</p>` +
-          bs.map(b => `<details class="card"><summary><b>${esc((b.names || [b.id]).join(' / '))}</b></summary>${one(b, false)}</details>`).join('') +
+          bs.map(({ b, n, g }) => `<details class="card"><summary><b>${esc(n)}</b>${g ? ` <span class="meta">(${esc(g)})</span>` : ''}</summary>${one(b, false)}</details>`).join('') +
           `<h3>National distributors</h3>` + (P.national || []).map(n => `<details class="card"><summary><b>${esc(n.name)}</b></summary><p>${link(n.url, 'Website')}${n.brandsUrl ? ' · ' + link(n.brandsUrl, 'Brands they carry') : ''}</p>${(n.carries || []).length ? `<p class="meta">${esc(n.carries.join(', '))}</p>` : ''}</details>`).join('') +
           `<p class="meta">${esc(P.notes || '')} Checked ${esc(P.checked || '')}.</p>`;
       };
@@ -71,12 +74,19 @@
     water_heater: 'Water heaters (incl. heat pump)', tankless: 'Tankless water heaters', boiler: 'Boilers', fireplace: 'Gas fireplaces', heater: 'Unit & wall heaters',
     generator: 'Generators', thermostat: 'Thermostats & controls', parts: 'Universal parts & controls' };
   const UNIVERSAL = ['white-rodgers', 'honeywell', 'mars', 'supco', 'packard', 'genteq', 'fasco', 'us-motors', 'icm', 'beckett', 'copeland'];
+  const SPLIT = l => (window.HVACSplitNames ? window.HVACSplitNames(l) : l);
   function brandsFor(type) {
-    const D = window.HVAC_DATA, out = new Map();
-    if (type === 'parts') { for (const b of P.brands) if (UNIVERSAL.includes(b.id) || (b.alsoIds || []).some(i => UNIVERSAL.includes(i))) out.set(b.id, (b.names || [b.id]).join(' / ')); return out; }
-    if (D) for (const b of D.brands) if (b.equipment.some(e => e.type === type || (type === 'water_heater' && e.type === 'tankless' && false))) out.set(b.id, [b.name, ...(b.family || [])].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4).join(' / '));
-    for (const b of P.brands) if (!out.has(b.id) && (b.types || []).includes(type)) out.set(b.id, (b.names || [b.id]).join(' / '));
-    return out;
+    const D = window.HVAC_DATA, groups = new Map(), out = [];
+    if (type === 'parts') { for (const b of P.brands) if (UNIVERSAL.includes(b.id) || (b.alsoIds || []).some(i => UNIVERSAL.includes(i))) groups.set(b.id, b.names || [b.id]); }
+    else {
+      if (D) for (const b of D.brands) if (b.equipment.some(e => e.type === type)) groups.set(b.id, [b.name, ...(b.family || [])]);
+      for (const b of P.brands) if (!groups.has(b.id) && (b.types || []).includes(type)) groups.set(b.id, b.names || [b.id]);
+    }
+    // one entry per brand name; when two groups share a name, use the group that is named after it, else the first
+    const by = new Map();
+    for (const [id, names] of groups) { const ns = SPLIT(names); for (const n of ns) { const k = (window.HVACNameKey || (x => x.toLowerCase()))(n), prim = ns[0] === n; const cur = by.get(k); if (!cur || (prim && !cur.prim)) by.set(k, { value: id + '|' + n, id, name: n, label: n, prim }); } }
+    out.push(...by.values());
+    return out.sort((a, b) => a.label.localeCompare(b.label));
   }
   (window.HVACTools = window.HVACTools || []).push({
     id: 'find-supply', title: 'Find a supply house', order: 39,
@@ -87,12 +97,13 @@
         let type = '', brand = '';
         try { type = localStorage.getItem('fs.type') || ''; brand = localStorage.getItem('fs.brand') || ''; } catch (e) {}
         const pl = window.HVACPlaces ? window.HVACPlaces.list() : [], act = window.HVACPlaces && window.HVACPlaces.active();
-        const bm = type ? brandsFor(type) : new Map();
-        if (brand && !bm.has(brand)) brand = '';
+        const bm = type ? brandsFor(type) : [];
+        if (brand && !bm.some(o => o.value === brand)) brand = '';
+        const brandId = brand.split('|')[0];
         el.innerHTML = `<label class="man-brand">Equipment <select id="fs-type"><option value="">Choose…</option>${Object.entries(TYPEL).map(([k, v]) => `<option value="${k}"${k === type ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
-<label class="man-brand">Manufacturer <select id="fs-brand"${type ? '' : ' disabled'}><option value="">${type ? 'Choose…' : 'Pick equipment first'}</option>${[...bm.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([id, n]) => `<option value="${esc(id)}"${id === brand ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+<label class="man-brand">Manufacturer <select id="fs-brand"${type ? '' : ' disabled'}><option value="">${type ? 'Choose…' : 'Pick equipment first'}</option>${bm.map(o => `<option value="${esc(o.value)}"${o.value === brand ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>
 <label class="man-brand">Near <select id="fs-place">${pl.length ? pl.map((p, i) => `<option value="${i}"${act && act.name === p.name && act.lat === p.lat ? ' selected' : ''}>${esc(p.name)}</option>`).join('') : '<option value="">No saved places — add one in About</option>'}</select></label>
-<div id="fs-out">${brand ? html(brand, { compact: false }) || '<p class="empty">No parts sources on file for this manufacturer yet.</p>' : '<p class="meta">Pick the equipment type and manufacturer. Add saved places (home, shop, a city or ZIP) in About to sort branches by distance; tap ☆ to keep a branch at the top.</p>'}</div>`;
+<div id="fs-out">${brand ? html(brandId, { compact: false }) || '<p class="empty">No parts sources on file for this manufacturer yet.</p>' : '<p class="meta">Pick the equipment type and manufacturer. Add saved places (home, shop, a city or ZIP) in About to sort branches by distance; tap ☆ to keep a branch at the top.</p>'}</div>`;
       };
       el.addEventListener('change', e => {
         try {
