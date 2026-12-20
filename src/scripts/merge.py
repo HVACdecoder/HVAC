@@ -239,7 +239,23 @@ try:
     _ps = json.load(open(_ps_path)); _have = {b["id"] for b in _ps["brands"]}
     for f in sorted(_g.glob(os.path.join(ROOT, "data", "parts_*.json"))):
         for b in json.load(open(f)).get("brands", []):
-            if b.get("id") and b["id"] not in _have: _ps["brands"].append(b); _have.add(b["id"])
+            if not b.get("id"): continue
+            if b["id"] not in _have: _ps["brands"].append(b); _have.add(b["id"]); continue
+            # Same id already present: merge in new sources without duplicating (idempotent across runs)
+            cur = next(x for x in _ps["brands"] if x["id"] == b["id"])
+            for k in ("oemParts", "distributors"):
+                seen = {(d.get("name"), d.get("url")) for d in cur.get(k) or []}
+                for d in b.get(k) or []:
+                    if (d.get("name"), d.get("url")) not in seen: cur.setdefault(k, []).append(d); seen.add((d.get("name"), d.get("url")))
+            if b.get("locator") and not cur.get("locator"): cur["locator"] = b["locator"]
+            if b.get("dealerOnly"): cur["dealerOnly"] = True
+            for t in b.get("types") or []:
+                if t not in cur.setdefault("types", []): cur["types"].append(t)
+            if b.get("notes") and b["notes"] not in (cur.get("notes") or ""): cur["notes"] = ((cur.get("notes") or "") + " " + b["notes"]).strip()
+            for n in b.get("names") or []:
+                if n not in cur.setdefault("names", []): cur["names"].append(n)
+            for i in b.get("alsoIds") or []:
+                if i not in cur.setdefault("alsoIds", []): cur["alsoIds"].append(i)
     json.dump(_ps, open(_ps_path, "w"), indent=1, ensure_ascii=False)
 except Exception as e: print("PROBLEM: parts sources", e)
 print("stored-code entries:", len(tm["stored"]))

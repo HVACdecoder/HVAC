@@ -1151,7 +1151,10 @@
     "SimpliFire",
     "Quadra-Fire",
     "Harman",
-    "Vermont Castings"
+    "Vermont Castings",
+    "Hearth & Home Technologies",
+    "HHT",
+    "Forge & Flame"
    ],
    "oemParts": [
     {
@@ -1160,13 +1163,38 @@
      "note": "HHT stove brand site; manuals & service parts info, plus PelPro/WoodPro"
     }
    ],
-   "distributors": [],
+   "distributors": [
+    {
+     "name": "Gensco",
+     "scope": "regional (Pacific Northwest)",
+     "url": "https://www.gensco.com",
+     "how": "distributor's brand page lists Heat & Glo (https://www.gensco.com/brands)"
+    },
+    {
+     "name": "RMI (Ray Murray, Inc.)",
+     "scope": "regional wholesale (MA, PA, MI, NC warehouses)",
+     "url": "https://www.raymurray.com",
+     "how": "distributor's hearth line card lists Majestic, Monessen, SimpliFire (https://www.raymurray.com/hearth-heating-products/)"
+    },
+    {
+     "name": "Williams Distributing",
+     "scope": "regional (Upper Midwest)",
+     "url": "https://wmsdist.com",
+     "how": "distributor's hearth line card lists Heat & Glo, Heatilator, Majestic, Monessen, SimpliFire, Quadra-Fire, Harman (https://wmsdist.com/hearth/product-linecard-hearth/)"
+    },
+    {
+     "name": "Forshaw of St. Louis (wholesale)",
+     "scope": "regional wholesale (St. Louis / Bridgeton, MO)",
+     "url": "https://wholesale.forshaws.com",
+     "how": "distributor's 'Brands We Carry' lists Monessen Vent-Free Systems, SimpliFire and Outdoor Lifestyles by HHT (https://wholesale.forshaws.com/brand-partners/)"
+    }
+   ],
    "locator": {
     "name": "Heat & Glo where to buy",
     "url": "https://www.heatnglo.com/where-to-buy"
    },
    "dealerOnly": true,
-   "notes": "HHT distributes through authorized distributors/dealers; brand 'Parts & Support' pages send owners to authorized dealers for repairs and replacement parts. Majestic, Monessen and Heatilator have their own /where-to-buy pages; stove brands use the Forge & Flame store locator (forgenflame.com/pages/forge-flame-store-locator).",
+   "notes": "HHT distributes through authorized distributors/dealers; brand 'Parts & Support' pages send owners to authorized dealers for repairs and replacement parts. Majestic, Monessen and Heatilator have their own /where-to-buy pages; stove brands use the Forge & Flame store locator (forgenflame.com/pages/forge-flame-store-locator). HHT Online Sales Policy: HHT distributes its products through authorized and trained distributors and dealers and permits online sales only through authorized dealers; it does not warranty products sold outside that network. Heat & Glo 'Fireplace Parts & Service': authorized dealers handle repairs and replacement parts (888-427-3973). Quadra-Fire: does not sell service parts directly to consumers. Majestic, Monessen and Heatilator have their own /where-to-buy pages; stove brands use the Forge & Flame store locator.",
    "sources": [
     "https://hearthnhome.com/pages/brands",
     "https://hearthnhome.com/pages/hearth-home-technologies-online-sales-policy",
@@ -1175,12 +1203,16 @@
     "https://www.monessenhearth.com/",
     "https://www.heatilator.com/",
     "https://forgenflame.com/pages/vermont-castings"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
    "id": "napoleon",
    "names": [
-    "Napoleon"
+    "Napoleon",
+    "Wolf Steel"
    ],
    "oemParts": [
     {
@@ -1189,15 +1221,31 @@
      "note": "linked as Replacement Parts/Parts Search (shown under grills/outdoor; fireplace coverage not stated)"
     }
    ],
-   "distributors": [],
+   "distributors": [
+    {
+     "name": "Gensco",
+     "scope": "regional (Pacific Northwest)",
+     "url": "https://www.gensco.com",
+     "how": "distributor's brand page lists Napoleon (https://www.gensco.com/brands)"
+    },
+    {
+     "name": "Ecco Supply",
+     "scope": "regional (Canada)",
+     "url": "https://eccosupply.ca",
+     "how": "distributor's brand page lists Napoleon (https://eccosupply.ca/brands/)"
+    }
+   ],
    "locator": {
     "name": "Napoleon fireplace dealer locator",
     "url": "https://www.napoleon.com/en/us/fireplaces/dealer-locator"
    },
-   "dealerOnly": false,
-   "notes": "",
+   "dealerOnly": true,
+   "notes": "Napoleon fireplace support: Napoleon does not sell parts directly to consumers; replacement parts are ordered through a local Napoleon dealer (dealer locator). Napoleon also has a hearth email (hearth@napoleonproducts.com, 866-820-8686 per Dexen's manufacturer list).",
    "sources": [
     "https://www.napoleon.com/en/us"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
@@ -1213,10 +1261,13 @@
     "url": "https://www.regency-fire.com/en/Buyers/Purchase/Store-Locator"
    },
    "dealerOnly": true,
-   "notes": "Regency's warranty/parts/service page points owners to authorized dealers; a Find Service Center locator is also offered.",
+   "notes": "Regency's warranty/parts/service page points owners to authorized dealers; a Find Service Center locator is also offered. Regency states it is unable to ship replacement parts or handle warranty claims directly with homeowners; all replacement parts/warranty claims go through a local authorized Regency dealer, and it warns that most marketplace (e.g. Amazon) parts are not OEM. A separate Find Service Center locator is at /en/Owners/Service-Maintenance/Find-Service-Center. Regency/FPI is part of NIBE Group.",
    "sources": [
     "https://www.regency-fire.com/en-us/",
     "https://www.regency-fire.com/en/Owners/Warranty-Claims/Parts-Service-Warranty"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
@@ -1226,7 +1277,8 @@
     "Lopi",
     "FireplaceX (FPX)",
     "DaVinci",
-    "Avalon"
+    "Avalon",
+    "Fire Garden"
    ],
    "oemParts": [],
    "distributors": [],
@@ -1235,18 +1287,24 @@
     "url": "https://www.lopistoves.com/where-to-buy/"
    },
    "dealerOnly": true,
-   "notes": "Travis brands each have a dealer locator (FireplaceX: fireplacex.com/where-to-buy). No public parts store found; dealer portal only. Avalon site not reachable to verify.",
+   "notes": "Travis brands each have a dealer locator (FireplaceX: fireplacex.com/where-to-buy). No public parts store found; dealer portal only. Avalon site not reachable to verify. travisindustries.com 'Where To Buy' menu links per-brand dealer locators: Lopi (lopistoves.com/where-to-buy/), FireplaceX (fireplacex.com/where-to-buy/), Fire Garden (firegardenoutdoors.com/dealer-locator/). No public parts store or parts-distributor list on Travis sites; parts via dealers. Dexen (ignition parts maker) lists Travis among hearth manufacturers on its Owners page.",
    "sources": [
     "https://www.travisindustries.com/",
     "https://www.lopistoves.com/where-to-buy/",
     "https://www.fireplacex.com/"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
    "id": "valor",
    "names": [
     "Valor (Miles Industries)",
-    "Kingsman"
+    "Kingsman",
+    "Valor",
+    "Valor Fireplaces",
+    "Miles Industries"
    ],
    "oemParts": [],
    "distributors": [],
@@ -1255,10 +1313,13 @@
     "url": "https://www.valorfireplaces.com/contact/"
    },
    "dealerOnly": true,
-   "notes": "Valor says its dealers handle ownership and servicing. Kingsman has its own dealer finder (kingsmanind.com/contact/find-a-dealer/); corporate relation to Valor not verified.",
+   "notes": "Valor says its dealers handle ownership and servicing. Kingsman has its own dealer finder (kingsmanind.com/contact/find-a-dealer/); corporate relation to Valor not verified. Valor FAQ: 'Any of our authorized Valor dealers are able to order replacement parts' — use the dealer locator; Valor fireplaces are sold via an authorized dealer network across Canada & the US. Valor (North America) is designed/manufactured/distributed by Miles Industries under a 2001 agreement with Valor Heating. Have model and serial number ready (Valor support page explains where to find the serial).",
    "sources": [
     "https://www.valorfireplaces.com/contact/",
     "https://kingsmanind.com/contact/find-a-dealer/"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
@@ -1268,7 +1329,8 @@
     "White Mountain Hearth",
     "American Hearth",
     "Montigo",
-    "Empire Zone Heat"
+    "Empire Zone Heat",
+    "Broilmaster"
    ],
    "oemParts": [],
    "distributors": [
@@ -1277,6 +1339,12 @@
      "scope": "national",
      "url": "https://www.uri.com",
      "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "RMI (Ray Murray, Inc.)",
+     "scope": "regional wholesale (MA, PA, MI, NC warehouses)",
+     "url": "https://www.raymurray.com",
+     "how": "distributor's hearth line card lists Empire Comfort / White Mountain (https://www.raymurray.com/hearth-heating-products/)"
     }
    ],
    "locator": {
@@ -1284,12 +1352,15 @@
     "url": "https://empirehearth.com/dealer-locator/"
    },
    "dealerOnly": false,
-   "notes": "Empire's site lists Montigo among its brands. White Mountain Hearth 'Find a Dealer' uses the Empire Hearth locator. Montigo also lists authorized online resellers and residential parts drawings. URI lists 'Empire Comfort Systems'.",
+   "notes": "Empire's site lists Montigo among its brands. White Mountain Hearth 'Find a Dealer' uses the Empire Hearth locator. Montigo also lists authorized online resellers and residential parts drawings. URI lists 'Empire Comfort Systems'. Empire distributes through a network of factory-trained distributors and dealers; 'your dealer can provide service and repair using factory-certified parts' and is the first contact for warranty repairs. Montigo is an Empire brand (see montigo). Contact info@empirecomfort.com.",
    "sources": [
     "https://www.empirecomfort.com/",
     "https://www.whitemountainhearth.com/",
     "https://www.montigo.com/",
     "https://www.uri.com/brand-index-cms-page.brandindex"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
@@ -1307,7 +1378,9 @@
     "Whitfield",
     "Earth Stove",
     "BIS",
-    "Design Dynamics"
+    "Design Dynamics",
+    "Innovative Hearth Products",
+    "IHP"
    ],
    "oemParts": [],
    "distributors": [
@@ -1370,6 +1443,30 @@
      "scope": "regional (Quincy, IL)",
      "url": "https://ihp.us.com/replacement-parts-distributors/",
      "how": "manufacturer's distributor list"
+    },
+    {
+     "name": "Powrmatic of Canada / Powrmatic du Canada",
+     "scope": "replacement-parts distributor (Anjou & Quebec QC, London/Concord(Toronto)/Ottawa ON, Dartmouth NS)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "listed on IHP's own Replacement Parts Distributors page"
+    },
+    {
+     "name": "Mountain View Hearth Products (stove-parts-unlimited.com)",
+     "scope": "replacement-parts distributor (3905 Mt. Hwy 40 W, Columbia Falls, MT 59912; 406-272-9850)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "listed on IHP's own Replacement Parts Distributors page"
+    },
+    {
+     "name": "RMI (Ray Murray, Inc.)",
+     "scope": "regional wholesale",
+     "url": "https://www.raymurray.com",
+     "how": "distributor's hearth line card lists IHP (https://www.raymurray.com/hearth-heating-products/)"
+    },
+    {
+     "name": "Gustave A. Larson Company",
+     "scope": "regional (Upper Midwest)",
+     "url": "https://www.galarson.com",
+     "how": "distributor's residential line cards list IHP (https://galarson.com/products)"
     }
    ],
    "locator": {
@@ -1377,27 +1474,63 @@
     "url": "https://ihp.us.com/replacement-parts-distributors/"
    },
    "dealerOnly": false,
-   "notes": "IHP publishes a replacement-parts distributor list covering Superior, Astria, IronStrike, Lennox Hearth and legacy brands.",
+   "notes": "IHP publishes a replacement-parts distributor list covering Superior, Astria, IronStrike, Lennox Hearth and legacy brands. IHP publishes a replacement-parts distributor list covering Superior, Astria, IronStrike, Lennox Hearth Products, FMI, Vantage Hearth, Comfort Flame, Marco, Country Stoves, Whitfield, Earth Stove, BIS and Design Dynamics. Corporate: 1769 Lawrence St. East, Russellville, AL.",
    "sources": [
     "https://ihp.us.com/replacement-parts-distributors/",
     "https://ihp.us.com/"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
    "id": "mendota",
    "names": [
-    "Mendota"
+    "Mendota",
+    "Mendota Hearth",
+    "HearthStone"
    ],
    "oemParts": [],
-   "distributors": [],
+   "distributors": [
+    {
+     "name": "Woodman's Parts Plus",
+     "scope": "online parts dealer (New Hampshire; solid fuel, oil and gas)",
+     "url": "https://www.woodmanspartsplus.com",
+     "how": "HearthStone's own contact page lists it as an internet parts dealer (https://hearthstonetech.com/contact/)"
+    },
+    {
+     "name": "Cozy Cabin Stove & Fireplace Shop (hearthstoneparts.com)",
+     "scope": "online parts dealer (Warrensburg, New York; solid fuel, gas)",
+     "url": "https://www.hearthstoneparts.com",
+     "how": "HearthStone's own contact page lists it as an internet parts dealer (https://hearthstonetech.com/contact/)"
+    },
+    {
+     "name": "Rocky Mountain Stove and Fireplace",
+     "scope": "online parts dealer (Colorado; solid fuel, gas)",
+     "url": "https://www.rockymountainstove.com",
+     "how": "HearthStone's own contact page lists it as an internet parts dealer (https://hearthstonetech.com/contact/)"
+    },
+    {
+     "name": "Powrmatic of Canada",
+     "scope": "Toronto, Canada (oil only, per HearthStone)",
+     "url": "https://hearthstonetech.com/contact/",
+     "how": "HearthStone's own contact page lists it as a parts dealer for oil units only"
+    }
+   ],
    "locator": {
     "name": "Mendota dealer locator",
     "url": "https://mendotahearth.com/dealer-locator/"
    },
    "dealerOnly": true,
-   "notes": "Mendota says its products are sold through a dealer network.",
+   "notes": "Mendota says its products are sold through a dealer network. Mendota FAQ refers owners to the original dealer/installer and the 'Authorized Mendota Dealer' service department; no Mendota parts store. HearthStone (hearthstonestoves.com dealer locator: /dealer-locator/) does not sell parts directly to consumers: parts come through local dealers or the 'online parts partners' listed on hearthstonetech.com/contact/ (above). These partners are named by HearthStone; whether they also stock Mendota parts is not stated.",
    "sources": [
     "https://mendotahearth.com/dealer-locator/"
+   ],
+   "alsoIds": [
+    "hearthstone"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
@@ -1420,83 +1553,158 @@
   {
    "id": "jotul",
    "names": [
-    "Jøtul"
+    "Jøtul",
+    "Jotul",
+    "Jøtul North America"
    ],
    "oemParts": [],
-   "distributors": [],
+   "distributors": [
+    {
+     "name": "Woodman's Parts Plus",
+     "scope": "online parts dealer (New Hampshire) — obsolete cast-iron parts",
+     "url": "https://www.woodmanspartsplus.com",
+     "how": "named on Jøtul US FAQ page as a source for obsolete cast iron parts (https://www.jotul.com/us/guides-and-inspiration/do-you-have-old-fireplace-insert-or-stove)"
+    }
+   ],
    "locator": {
     "name": "Jøtul dealer finder (US)",
     "url": "https://www.jotul.com/us/dealers"
    },
-   "dealerOnly": false,
-   "notes": "",
+   "dealerOnly": true,
+   "notes": "Jøtul US: 'All orders must go through a Jøtul dealer'; for spare parts contact your local Jøtul dealer — parts cannot be ordered directly from Jøtul.",
    "sources": [
     "https://www.jotul.com/us/dealers"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
    "id": "enviro",
    "names": [
-    "Enviro (Sherwood Industries)"
+    "Enviro (Sherwood Industries)",
+    "Enviro",
+    "Sherwood Industries"
    ],
    "oemParts": [
     {
      "name": "Enviro Parts Search",
      "url": "https://enviro.com/resources/parts-search/",
      "note": "parts lookup by model/item"
+    },
+    {
+     "name": "Enviro Product & Parts Search",
+     "url": "https://enviro.com/resources/parts-search/",
+     "note": "search by part #, keyword or model; filter current vs obsolete/superseded"
     }
    ],
-   "distributors": [],
+   "distributors": [
+    {
+     "name": "Associated Energy Systems (AES)",
+     "scope": "wholesale hearth distributor — Western US (distribution centers Seattle/Kent WA, Sacramento CA, Denver CO, Minneapolis MN, Dallas TX)",
+     "url": "https://aes4home.com",
+     "how": "AES 'Hearth Products We Distribute' page lists Enviro (https://aes4home.com/hearth-products.html)"
+    }
+   ],
    "locator": {
     "name": "Enviro dealer locator",
     "url": "https://enviro.com/find-a-dealer/dealer-locater/"
    },
    "dealerOnly": false,
-   "notes": "",
+   "notes": "Parts Search identifies part numbers; Enviro has an 'Online Sales Policy' and dealer/distributor logins (silhearth.com) — order through an Enviro dealer. A 'Request a Call' form is at /find-a-dealer/request-a-call/.",
    "sources": [
     "https://www.enviro.com/",
     "https://enviro.com/resources/parts-search/"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
    "id": "town-country",
    "names": [
-    "Town & Country"
+    "Town & Country",
+    "Town and Country Fireplaces",
+    "Pacific Energy"
    ],
    "oemParts": [],
-   "distributors": [],
+   "distributors": [
+    {
+     "name": "Associated Energy Systems (AES)",
+     "scope": "wholesale hearth distributor — Western US (distribution centers Seattle/Kent WA, Sacramento CA, Denver CO, Minneapolis MN, Dallas TX)",
+     "url": "https://aes4home.com",
+     "how": "AES 'Hearth Products We Distribute' page lists Town & Country (logo) and Pacific Energy (https://aes4home.com/hearth-products.html)"
+    }
+   ],
    "locator": {
     "name": "Town & Country showroom finder",
     "url": "https://townandcountryfireplaces.com/showroom-finder/"
    },
    "dealerOnly": true,
-   "notes": "Site footer credits Pacific Energy; sold and installed through partner dealers.",
+   "notes": "Site footer credits Pacific Energy; sold and installed through partner dealers. Sold and serviced through showroom dealers; site has a 'Dealer & Dist Login' (prod.pefp.net, Pacific Energy portal) — no public parts store or distributor list found.",
    "sources": [
     "https://townandcountryfireplaces.com/"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
    "id": "montigo",
    "names": [
-    "Montigo"
+    "Montigo",
+    "Montigo Prodigy"
    ],
    "oemParts": [
     {
      "name": "Montigo authorized online resellers",
      "url": "https://www.montigo.com/authorized-online-resellers/",
      "note": "plus residential parts drawings at /residential-fireplace-parts-drawings/"
+    },
+    {
+     "name": "Montigo residential parts drawings",
+     "url": "https://www.montigo.com/residential-fireplace-parts-drawings/",
+     "note": "exploded drawings to identify parts"
     }
    ],
-   "distributors": [],
+   "distributors": [
+    {
+     "name": "Woodland Direct",
+     "scope": "online (authorized online reseller: Montigo Residential & Prodigy)",
+     "url": "https://www.woodlanddirect.com",
+     "how": "listed on Montigo's Authorized Online Resellers page (https://www.montigo.com/authorized-online-resellers/)"
+    },
+    {
+     "name": "The Torch Guys",
+     "scope": "online (authorized online reseller)",
+     "url": "https://thetorchguys.com",
+     "how": "listed on Montigo's Authorized Online Resellers page (https://www.montigo.com/authorized-online-resellers/)"
+    },
+    {
+     "name": "Blazing Embers",
+     "scope": "online (authorized online reseller)",
+     "url": "https://blazingembers.com",
+     "how": "listed on Montigo's Authorized Online Resellers page (https://www.montigo.com/authorized-online-resellers/)"
+    },
+    {
+     "name": "RMI (Ray Murray, Inc.)",
+     "scope": "regional wholesale (MA, PA, MI, NC warehouses)",
+     "url": "https://www.raymurray.com",
+     "how": "distributor's hearth line card lists Montigo (https://www.raymurray.com/hearth-heating-products/)"
+    }
+   ],
    "locator": {
     "name": "Montigo find a dealer",
     "url": "https://www.montigo.com/find-a-dealer/"
    },
    "dealerOnly": false,
-   "notes": "Listed among Empire Comfort Systems brands.",
+   "notes": "Listed among Empire Comfort Systems brands. Montigo says to buy only from Authorized Retailers or Authorized Online Resellers; warranty is not upheld for purchases from unauthorized sellers. The reseller page is about fireplaces (Residential/Prodigy) — it does not specifically say they sell spare parts. Tech support via an Authorized Montigo Dealer. Montigo is listed among Empire Comfort Systems brands; dealer login is empireinsider.com.",
    "sources": [
     "https://www.montigo.com/",
     "https://www.empirecomfort.com/"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
@@ -1511,9 +1719,12 @@
     "url": "https://archgard.com/dealer-locations/"
    },
    "dealerOnly": false,
-   "notes": "Alberta, Canada manufacturer; support via info@archgard.com / 877-820-9800.",
+   "notes": "Alberta, Canada manufacturer; support via info@archgard.com / 877-820-9800. Raymond, Alberta manufacturer (300 Railway Ave). Service & Support form routes to Sales / Customer Service / Warranty / Technical; toll free 877-820-9800, info@archgard.com. No parts distributor list published.",
    "sources": [
     "https://archgard.com/dealer-locations/"
+   ],
+   "types": [
+    "fireplace"
    ]
   },
   {
@@ -2777,6 +2988,399 @@
    "notes": "Cummins residential (QuietConnect / Onan RS and C-series) parts and service go through authorized Cummins home-generator dealers; no public parts store for residential standby units was found.",
    "sources": [
     "https://www.cummins.com/na/generators/home-standby/find-a-dealer"
+   ]
+  },
+  {
+   "id": "kingsman",
+   "name": "Kingsman Fireplaces",
+   "names": [
+    "Kingsman",
+    "Kingsman Fireplaces",
+    "Kingsman Industries"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Associated Energy Systems (AES)",
+     "scope": "wholesale hearth distributor — Western US (distribution centers Seattle/Kent WA, Sacramento CA, Denver CO, Minneapolis MN, Dallas TX)",
+     "url": "https://aes4home.com",
+     "how": "AES 'Hearth Products We Distribute' page lists Kingsman (https://aes4home.com/hearth-products.html)"
+    },
+    {
+     "name": "Holland & Hearth",
+     "scope": "regional sales rep (ND, SD, MN, WI, IA, NE, MO, KS, AR, OK)",
+     "url": "https://kingsmanind.com/contact/sales-representatives/",
+     "how": "manufacturer's US sales-representative list"
+    },
+    {
+     "name": "Roeder Ventures",
+     "scope": "regional sales rep (CO, WY, MT, UT, NM, AZ)",
+     "url": "https://kingsmanind.com/contact/sales-representatives/",
+     "how": "manufacturer's US sales-representative list"
+    },
+    {
+     "name": "Results Unlimited (hearthreps.com)",
+     "scope": "regional sales rep (MI, OH, KY, IN, IL, PA)",
+     "url": "https://kingsmanind.com/contact/sales-representatives/",
+     "how": "manufacturer's US sales-representative list"
+    }
+   ],
+   "locator": {
+    "name": "Kingsman Find a Dealer",
+    "url": "https://kingsmanind.com/contact/find-a-dealer/"
+   },
+   "dealerOnly": true,
+   "notes": "Kingsman's Internet Sales Policy: Kingsman will not sell its products over the Internet; authorized dealers install, service and handle warranty on products they sold. Factory in Winnipeg area (204-632-1962). Sales reps listed are manufacturer reps (route dealer/trade inquiries), not parts counters. Corporate relation to Valor/Miles not stated on either site.",
+   "sources": [
+    "https://kingsmanind.com/internet-sales-policy/",
+    "https://kingsmanind.com/contact/sales-representatives/",
+    "https://kingsmanind.com/company-info/",
+    "https://kingsmanind.com/contact/find-a-dealer/",
+    "https://aes4home.com/hearth-products.html"
+   ],
+   "types": [
+    "fireplace"
+   ]
+  },
+  {
+   "id": "kozy-heat",
+   "name": "Kozy Heat",
+   "names": [
+    "Kozy Heat",
+    "Hussong Manufacturing"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": {
+    "name": "Kozy Heat where to buy",
+    "url": "https://www.kozyheat.com/where-to-buy/"
+   },
+   "dealerOnly": true,
+   "notes": "Kozy Heat sells through dealers (Where to Buy locator, Become a Dealer, dealer log-in). No public parts store or parts distributor list on kozyheat.com.",
+   "sources": [
+    "https://www.kozyheat.com/",
+    "https://www.kozyheat.com/where-to-buy/"
+   ],
+   "types": [
+    "fireplace"
+   ]
+  },
+  {
+   "id": "ortal",
+   "name": "Ortal",
+   "names": [
+    "Ortal",
+    "Ortal USA"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": {
+    "name": "Ortal dealer locator",
+    "url": "https://www.ortalheat.com/dealer-locator"
+   },
+   "dealerOnly": true,
+   "notes": "Ortal sells through dealers (dealer locator, dealer login); its site mentions an Ortal Distribution Center that processes orders. No public parts store or parts-distributor list found.",
+   "sources": [
+    "https://www.ortalheat.com/",
+    "https://www.ortalheat.com/dealer-locator"
+   ],
+   "types": [
+    "fireplace"
+   ]
+  },
+  {
+   "id": "sierra-flame",
+   "name": "Sierra Flame (Amantii)",
+   "names": [
+    "Sierra Flame",
+    "Amantii",
+    "Contemporary Electric Flames"
+   ],
+   "oemParts": [
+    {
+     "name": "Amantii Parts Store (Amantii & Sierra Flame parts)",
+     "url": "https://www.amantiiparts.com/",
+     "note": "factory parts store with gas-model sections (Abbot, Austin, Bennett, Bradley, Emerson, Newcomb, Palisade, Stanford, Tahoe, Thompson...) — pilot assemblies, EI system parts, glass, termination kits"
+    }
+   ],
+   "distributors": [],
+   "locator": {
+    "name": "Amantii / Sierra Flame dealer locator",
+    "url": "https://amantii.com/dealer-locator/"
+   },
+   "dealerOnly": false,
+   "notes": "Sierra Flame gas fireplaces are shown on amantii.com; the Amantii Parts Store (operated from Vancouver, BC) sells Amantii and Sierra Flame parts. Amantii also lists online/e-commerce dealers (amantii.com/e-commerce-dealers/).",
+   "sources": [
+    "https://amantii.com/",
+    "https://www.amantiiparts.com/",
+    "https://amantii.com/dealer-locator/"
+   ],
+   "types": [
+    "fireplace"
+   ]
+  },
+  {
+   "id": "fireplace-controls",
+   "name": "Fireplace control systems (SIT/Proflame, Mertik Maxitrol, Skytech, American Flame, Dexen)",
+   "names": [
+    "SIT",
+    "SIT Group",
+    "Proflame",
+    "Proflame 2",
+    "SIT Controls USA",
+    "Mertik Maxitrol",
+    "Maxitrol",
+    "GV60",
+    "Skytech",
+    "Skytech Products Group",
+    "American Flame",
+    "AF-LMF",
+    "Dexen",
+    "Dexen Industries"
+   ],
+   "oemParts": [
+    {
+     "name": "SIT authorized distributor list (worldwide PDF, 2024)",
+     "url": "https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf",
+     "note": "SIT's spare-parts page ('Ricambi') says SIT has 180+ authorized distributors and links this list; US/Canada section lists hearth parts sellers"
+    },
+    {
+     "name": "Skytech dealer locator",
+     "url": "https://www.skytechpg.com/dealer-locator",
+     "note": "Skytech Products Group (Fort Wayne, IN; 855-498-8324). Product menu includes remote systems, fan kits and AF-LMF / AFVK-SP valve systems (American Flame line)"
+    },
+    {
+     "name": "Robertshaw replacement parts — Skytech fireplace remotes",
+     "url": "https://www.robertshaw.com/parts/fireplace-remote-control/",
+     "note": "Robertshaw lists Skytech-branded remotes (e.g. 1001-A, 5301P) as replacement parts sold through its distributor locator (robertshaw.com/distributor-locator/)"
+    },
+    {
+     "name": "Maxitrol North American distributors",
+     "url": "https://www.maxitrol.com/distributors-north-america/",
+     "note": "Maxitrol (GV-series combination gas valves, regulators) master distributors and US wholesalers by state; Mertik Maxitrol fireplace parts usually come through the fireplace maker"
+    },
+    {
+     "name": "Dexen replacement parts (Owners page)",
+     "url": "https://www.dexen.com/owners",
+     "note": "Dexen (Santa Fe Springs, CA) lists distributors for replacement parts and the hearth manufacturers that use its controls; also sells millivolt replacement valves"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Associated Energy Systems (AES)",
+     "scope": "SIT authorized distributor (US: CA (W. Sacramento), CO (Denver), MN (Rogers), TX (Dallas), WA (Kent))",
+     "url": "https://aes4home.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Mountain View Hearth Products (stove-parts-unlimited.com)",
+     "scope": "SIT authorized distributor (Columbia Falls, MT)",
+     "url": "https://www.stove-parts-unlimited.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Woodman's Parts Plus",
+     "scope": "SIT authorized distributor (Sanbornville, NH)",
+     "url": "https://www.woodmanspartsplus.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Hearth Products Controls Co. (HPC)",
+     "scope": "SIT authorized distributor (Kettering, OH)",
+     "url": "https://www.hpcfire.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Fire-Parts Limited (fire-parts.com)",
+     "scope": "SIT authorized distributor (Abbotsford, BC and Sumas, WA)",
+     "url": "https://www.fire-parts.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Controls Inc.",
+     "scope": "SIT authorized distributor (Raleigh, NC)",
+     "url": "https://www.controlsincgas.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Allparts Equipment and Accessories",
+     "scope": "SIT authorized distributor (Martin, MI)",
+     "url": "https://www.allpartsinc.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Johnstone Supply (Bloomington & Golden Valley MN stores)",
+     "scope": "SIT authorized distributor (Minneapolis area, MN)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Gas Control Parts",
+     "scope": "SIT authorized distributor (Santa Ana, CA)",
+     "url": "https://www.gcp.us.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Home Comfort Parts",
+     "scope": "SIT authorized distributor (Irvine, CA)",
+     "url": "https://www.homecomfortparts.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Master Distributors (partsfor.com)",
+     "scope": "SIT authorized distributor (Walker, MI)",
+     "url": "https://www.partsfor.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Sinclair Supply",
+     "scope": "SIT authorized distributor (Edmonton, AB (head office; Western Canada))",
+     "url": "https://www.sinclairsupply.ca",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Kirkstone Heating",
+     "scope": "SIT authorized distributor (North Vancouver, BC)",
+     "url": "https://www.kirkstone.ca",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Target Wholesale & Distributors",
+     "scope": "SIT authorized distributor (Mississauga, ON)",
+     "url": "https://www.target-wholesale.com",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Cash Parts / AllPoints / FDW Parts / Parts Depot / The Montague Company",
+     "scope": "SIT authorized distributor (foodservice-parts distributors (CA, NV, IL, NJ, TX, NY) — SIT cooking-appliance parts)",
+     "url": "https://www.sitgroup.it/ricambi-2/",
+     "how": "listed in SIT's authorized distributor list (https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf)"
+    },
+    {
+     "name": "Hearth Products Controls Co. (HPC)",
+     "scope": "Kettering, OH",
+     "url": "https://hpcfire.com",
+     "how": "Dexen Owners page lists HPC (info@hpcfire.com) under Distributors (https://www.dexen.com/owners)"
+    },
+    {
+     "name": "Forshaw of St. Louis (wholesale)",
+     "scope": "St. Louis / Bridgeton, MO",
+     "url": "https://wholesale.forshaws.com",
+     "how": "Dexen Owners page lists Forshaw under Distributors; Forshaw's wholesale 'Brands We Carry' lists Dexen (https://wholesale.forshaws.com/brand-partners/)"
+    },
+    {
+     "name": "Coast Parts",
+     "scope": "contact parts@coastparts.com, 800-821-0244",
+     "url": "https://www.dexen.com/owners",
+     "how": "Dexen Owners page lists it under Distributors"
+    },
+    {
+     "name": "Target Wholesale & Distributors",
+     "scope": "Mississauga, ON (contractors only)",
+     "url": "https://www.target-wholesale.com",
+     "how": "Dexen Owners page lists it under Distributors 'For Contractors Only'"
+    },
+    {
+     "name": "Associated Energy Systems (AES)",
+     "scope": "Western US (WA, CA, CO, MN, TX distribution centers)",
+     "url": "https://aes4home.com",
+     "how": "AES 'Hearth Products We Distribute' page lists SIT, Skytech and Robertshaw (https://aes4home.com/hearth-products.html)"
+    }
+   ],
+   "locator": {
+    "name": "SIT authorized distributor list (PDF)",
+    "url": "https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf"
+   },
+   "dealerOnly": false,
+   "notes": "SIT Controls USA: 1110 Center Park Dr, Charlotte NC (704-522-6325, info@situsa.com); Canada office Oakville ON (905-847-9226). For an OEM-specific part (valve, Proflame receiver/remote, IFC board) the fireplace maker's part number is still the safest match; SIT's distributors sell the generic SIT part. American Flame valve systems (AF-LMF, AFVK-SP) appear in Skytech's product menu. Mertik Maxitrol (GV60) has no North American parts page reached; Maxitrol's NA distributor list is for Maxitrol gas controls generally.",
+   "sources": [
+    "https://www.sitgroup.it/ricambi-2/",
+    "https://www.sitgroup.it/wp-content/uploads/2024/06/Distributor-s.pdf",
+    "https://www.sitgroup.it/america_contatti/",
+    "https://www.skytechpg.com/dealer-locator",
+    "https://www.skytechpg.com/support",
+    "https://www.robertshaw.com/parts/fireplace-remote-control/",
+    "https://www.robertshaw.com/parts/specialty-applications/fireplace-remote-control/1001-a/",
+    "https://www.maxitrol.com/distributors-north-america/",
+    "https://www.dexen.com/owners",
+    "https://www.dexen.com/distributors",
+    "https://wholesale.forshaws.com/brand-partners/",
+    "https://aes4home.com/hearth-products.html"
+   ],
+   "types": [
+    "fireplace"
+   ]
+  },
+  {
+   "id": "heater-ignition-controls",
+   "name": "Heater / fireplace ignition modules (Honeywell-Resideo S8600/S8610/S8801, Fenwal, UTEC)",
+   "names": [
+    "Honeywell",
+    "Resideo",
+    "S8600",
+    "S8610",
+    "S8610U",
+    "S8801",
+    "Fenwal",
+    "Fenwal Controls",
+    "KiddeFenwal",
+    "UTEC",
+    "UT Electronic Controls",
+    "United Technologies Electronic Controls"
+   ],
+   "oemParts": [
+    {
+     "name": "Resideo S8610U3009 universal intermittent pilot module (product page)",
+     "url": "https://www.resideo.com/us/en/pro/products/gcs/gas-ignition-controls/intermittent-pilot/s8610u3009-multi-system-intermittent-pilot-ignition-module-s8610u3009-u/",
+     "note": "Resideo pro page with Buy Now / Find a Retailer; S8610U3009 is Resideo's universal replacement for intermittent-pilot modules"
+    },
+    {
+     "name": "Resideo 'Locate an Authorized Resideo Home Distributor'",
+     "url": "https://customer.resideo.com/en-US/_layouts/Honeywell.ACS.ECC.B2B.DistributorLocator/SearchCriteria.aspx",
+     "note": "Resideo distributor locator (page returned 403 to automated fetch; title from search index)"
+    },
+    {
+     "name": "KiddeFenwal (Fenwal Controls) 24VAC gas ignition controls",
+     "url": "https://kiddefenwal.com/solutions/gas-ignition-controls/24vac-gas-ignition-controls/",
+     "note": "Fenwal Controls ignition portfolio incl. Series 35-60J/35-61 replacements for Johnson G76x/G77x; data sheets listed"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "F.W. Webb Company",
+     "scope": "regional (Northeast)",
+     "url": "https://www.fwwebb.com",
+     "how": "distributor's own product page sells Resideo S8610U3009/U as 'Authorized Distributor' (https://www.fwwebb.com/product/Resideo/-Module/S8610U3009U/74468)"
+    },
+    {
+     "name": "Johnstone Supply",
+     "scope": "national",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (Honeywell, Resideo) (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (Honeywell, Resideo) (https://www.uri.com/brand-index-cms-page.brandindex)"
+    }
+   ],
+   "locator": {
+    "name": "KiddeFenwal Find a Distributor (map)",
+    "url": "https://kiddefenwal.com/customer-support-hub/contact-us/find-a-distributor/"
+   },
+   "dealerOnly": false,
+   "notes": "Honeywell/Resideo ignition modules are stocked by most HVAC supply houses carrying Resideo (see the 'honeywell' brand and parts_regional distributors with brandId honeywell). KiddeFenwal's distributor map covers its fire-protection and Fenwal Controls lines. UTEC (UT Electronic Controls, Huntington IN) 1003-series modules: no official parts or distributor page could be reached (ut-ec.com unreachable; KiddeFenwal UTEC campaign page now 404) — order by the appliance maker's part number through that brand's distributor.",
+   "sources": [
+    "https://www.resideo.com/us/en/pro/products/gcs/gas-ignition-controls/intermittent-pilot/s8610u3009-multi-system-intermittent-pilot-ignition-module-s8610u3009-u/",
+    "https://kiddefenwal.com/solutions/gas-ignition-controls/24vac-gas-ignition-controls/",
+    "https://kiddefenwal.com/customer-support-hub/contact-us/find-a-distributor/",
+    "https://www.fwwebb.com/product/Resideo/-Module/S8610U3009U/74468",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex"
+   ],
+   "types": [
+    "heater"
    ]
   }
  ],

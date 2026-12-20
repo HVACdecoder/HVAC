@@ -376,8 +376,9 @@ offline→online, 50-item and 25 MB caps, retryLater, crop without EXIF), prtest
   the next two lines (a value printed under its label).
 - **Point mode levels and stability**: *sure* = fits a format the library is sure of, no swaps, ≥ 3 reads of the
   spot saw exactly it and few near-misses; *check* / *guess* below that, with the message on the sheet, and a used
-  *check* stays marked. Reads of earlier points at the same spot are voted in at 0.6 weight (so repeated taps settle
-  on one answer), but they don't decide whether to read the line along its own direction and don't change the level.
+  *check* stays marked. A tap on a number an earlier tap already read in a known format reads that same line again
+  (after a read that fit nothing, the line is picked afresh); reads of earlier points at the same spot are voted in at
+  0.6 weight, but they don't decide whether to read the line along its own direction and don't change the level.
   With no brand on the plate, a serial is held to the brand family that the model in the box fits (as the scan does),
   so it isn't "corrected" into another brand's format.
 - **8 / S loop check** (`holeCheck`, `loopsIn`, point mode and Re-check only): the reader can read a bold S as 8 with
