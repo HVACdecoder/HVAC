@@ -12,7 +12,7 @@ Each helper writes ONE JSON file to /home/claude/hvac/data/<your-file>.json shap
       "equipment": [
         {
           "id": "carrier-furnace-2stage-variable",   // unique slug
-          "type": "furnace",               // one of: furnace | ac_hp | air_handler | ductless | water_heater | tankless
+          "type": "furnace",               // one of: furnace | ac_hp | air_handler | ductless | water_heater | tankless | fireplace
           "name": "Two-stage / variable-speed gas furnaces",
           "models": ["59TN6", "59MN7", "315AAV", "288BNV"],  // model numbers or prefixes this applies to
           "codeDisplay": "Amber LED flash code (first digit = long flashes, second = short)",  // how the codes appear

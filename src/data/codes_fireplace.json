@@ -1,0 +1,2305 @@
+{
+ "brands": [
+  {
+   "id": "fireplace-controls",
+   "name": "Fireplace controls (cross-brand)",
+   "family": [
+    "SIT ProFlame",
+    "Mertik Maxitrol",
+    "Skytech",
+    "American Flame"
+   ],
+   "equipment": [
+    {
+     "id": "fpc-sit-proflame2-ifc",
+     "type": "fireplace",
+     "name": "SIT ProFlame 2 IFC (intermittent pilot) — used by many brands",
+     "models": [
+      "0.584.3xx IFC",
+      "0.584.627 (Basic IFC)",
+      "0.584.665",
+      "885 ProFlame valve",
+      "Regency/Hampton",
+      "Napoleon (SIT system)",
+      "Superior/IHP",
+      "Mendota FV",
+      "Kingsman",
+      "Enviro/Urbana",
+      "Jotul GI/GF IPI",
+      "Kozy Heat",
+      "Montigo"
+     ],
+     "codeDisplay": "Red LED at SW1.1 on the IFC module pulses 1, 2 or 3 blinks; IFC beeps on remote commands",
+     "codes": [
+      {
+       "code": "1 flash",
+       "title": "Low backup battery",
+       "meaning": "The IFC's red LED (SW1.1) pulses one blink when the AA backup pack is below about 4 V; the IFC also double-beeps on each remote command.",
+       "causes": [
+        "Weak or dead AA cells in the IFC battery pack",
+        "Corroded battery holder contacts"
+       ],
+       "checks": [
+        "Replace all 4 AA cells with fresh alkalines",
+        "Check battery pack lead at IFC X5 harness",
+        "Confirm AC adapter/120 V supply so the IFC is not running on batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2 flashes",
+       "title": "Pilot flame / flame-sense error",
+       "meaning": "Red LED pulses two blinks: the IFC sees a flame-sense problem with no pilot flame and no spark, usually a short or ground fault in the sensing circuit.",
+       "causes": [
+        "Flame sensor rod touching pilot hood or media",
+        "Glowing embers/media against the sensor",
+        "Shorted or pinched sensor lead",
+        "Poor ground between IFC, valve and pilot"
+       ],
+       "checks": [
+        "Clear any media touching the flame sensor",
+        "Check sensor ceramic for cracks and lead for chafing",
+        "Verify the yellow/green ground lead from the X5 harness to the valve body",
+        "Check continuity of sensor lead (IFC X3 to rod) and pilot hood to ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3 flashes",
+       "title": "Ignition lockout",
+       "meaning": "Red LED pulses three blinks after two failed ignition trials (about 60 s of spark, ~35 s pause, another 60 s) with no flame rectification.",
+       "causes": [
+        "No gas / air in line / low inlet pressure",
+        "Spark not reaching pilot hood",
+        "Dirty or mis-positioned flame sensor",
+        "Poor ground or loose sensor lead",
+        "Pilot solenoid (EV1) not opening"
+       ],
+       "checks": [
+        "Reset: turn system off with remote, wait a few seconds, turn back on (or remove/restore power)",
+        "Confirm gas on and inlet/manifold pressures to rating plate",
+        "Verify spark at pilot hood and ~1/8 in. electrode gap",
+        "Clean sensor rod and pilot hood; check ground lead",
+        "Measure EV1 (orange) pilot coil and IFC output to it"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2 beeps per command",
+       "title": "Low battery (audible)",
+       "meaning": "IFC beeps twice instead of once when it receives a remote command, indicating low backup battery voltage.",
+       "causes": [
+        "Backup AA cells below about 4 V"
+       ],
+       "checks": [
+        "Replace the AA cells in the IFC battery holder"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "sources": [
+      "Enviro/Sherwood 'Proflame Troubleshooting Manual' 50-4263 (Proflame 2 IFC Error Codes, p.11; troubleshooting pp.12-15)",
+      "Regency Gi27LE manual 920-767 (ignition retries/lockout)",
+      "Kingsman FDV200S manual (ProFlame 2 parts)"
+     ],
+     "notes": "In CPI mode the IFC shuts the pilot after 7 days without a call and restarts itself about every 24 h — normal. SW1 is also the pairing button (3 beeps ready, 4 beeps paired)."
+    },
+    {
+     "id": "fpc-sit-proflame1-dfc",
+     "type": "fireplace",
+     "name": "SIT ProFlame (1st gen) DFC board",
+     "models": [
+      "ProFlame DFC board",
+      "Napoleon SIT IPI (older)"
+     ],
+     "codeDisplay": "LED on DFC board blinks in a repeating pattern",
+     "codes": [
+      {
+       "code": "3 blinks",
+       "title": "DFC board lockout",
+       "meaning": "The ProFlame DFC board LED blinks 3 times after an ignition attempt of about 60 s without flame rectification.",
+       "causes": [
+        "No gas or air in line",
+        "Ignition box locked out from earlier failure",
+        "Debris on pilot/sensor",
+        "Poor ground"
+       ],
+       "checks": [
+        "Reset: remote off, wait ~2 s, on again; or turn flame down to OFF in manual mode, wait 2 s, then up",
+        "Or remove power and backup batteries briefly",
+        "Check gas, pilot, ground and sensor connections"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "sources": [
+      "Napoleon TLVX installation manual W415-10008679 troubleshooting (SIT system, DFC board reset)"
+     ]
+    },
+    {
+     "id": "fpc-mertik-gv60-beeps",
+     "type": "fireplace",
+     "name": "Mertik Maxitrol GV60 receiver — acoustic signals",
+     "models": [
+      "GV60 valve + G6R/B6R receiver",
+      "Valor",
+      "Regency HRI3E/LRI3E",
+      "Napoleon (Maxitrol system)"
+     ],
+     "codeDisplay": "Beeps/tones from the receiver (no display)",
+     "codes": [
+      {
+       "code": "1 beep, no motor",
+       "title": "Motor does not turn",
+       "meaning": "Receiver acknowledges with a beep but the valve knob/motor does not move when flame up/down is pressed.",
+       "causes": [
+        "Motor or motor wiring fault",
+        "Bent pins on 8-wire connector",
+        "Valve wiring damaged"
+       ],
+       "checks": [
+        "Check 8-pin connector pins and seating",
+        "Confirm knob moves on up/down command",
+        "Replace valve (motor) if wiring and receiver are good"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5 s tone",
+       "title": "Long continuous tone — no ignition",
+       "meaning": "One continuous tone of about 5 seconds (sometimes after several short beeps) on an ignition command; the control will not start.",
+       "causes": [
+        "ON/OFF switch on valve/receiver in OFF",
+        "Loose wire in thermocouple/interrupter circuit",
+        "Bent pins on 8-wire connector",
+        "Receiver or valve fault"
+       ],
+       "checks": [
+        "Set the ON/OFF switch to ON",
+        "Check and secure wiring and connector pins",
+        "Replace receiver (then re-learn code) or valve as last step"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Rapid beeps 3 s",
+       "title": "Low receiver batteries",
+       "meaning": "Short, rapid beeps for about 3 seconds while the motor turns mean the receiver battery supply is low.",
+       "causes": [
+        "Receiver AA cells below about 5.8 V",
+        "Corroded battery box"
+       ],
+       "checks": [
+        "Measure battery box voltage (should be 5.8–6.4 V for 4 x AA)",
+        "Replace all 4 AA cells and clean contacts",
+        "Keep battery box from shorting to appliance metal"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1 long beep after learn",
+       "title": "Code learning failed",
+       "meaning": "When re-coding the receiver, one long beep (instead of two short ones) means the learn sequence failed or wiring is wrong.",
+       "causes": [
+        "Handset button not pressed within the learn window",
+        "Wiring fault at receiver"
+       ],
+       "checks": [
+        "Hold receiver reset until the 2nd (long) tone, release, then press the small-flame button within 20 s",
+        "Check receiver wiring and retry"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "No tone, no ignition",
+       "title": "Receiver dead",
+       "meaning": "No ignition and no acoustic signal at all on command.",
+       "causes": [
+        "Receiver failure",
+        "No receiver power"
+       ],
+       "checks": [
+        "Check batteries/adapter",
+        "Replace receiver and re-learn code"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "sources": [
+      "Maxitrol G60-TS-EN-05.2005 GV60 Installer Troubleshooting Guide (Valor-hosted GV60_Madrona_Troubleshoot.pdf)",
+      "Valor 'Basic Troubleshooting – Maxitrol GV60'",
+      "Regency GV60 remote user guide 919-713",
+      "Valor GV60-PLUS operation manual"
+     ],
+     "notes": "GV60 is a thermocouple (mV) valve with motor and battery/adapter-powered spark. Battery box should read 5.8–6.4 V; thermocouple 8–13 mV at the receiver red terminal; red-to-yellow drop about 2 mV (over 4 mV → receiver)."
+    },
+    {
+     "id": "fpc-mertik-gv60-fcodes",
+     "type": "fireplace",
+     "name": "Mertik Maxitrol GV60 fault codes (Wi-Fi app / Valor 10)",
+     "models": [
+      "GV60 with Wi-Fi box",
+      "Valor 10 / GV60WIFI",
+      "Mertik app"
+     ],
+     "codeDisplay": "F-codes shown in the Wi-Fi app (with matching receiver beeps)",
+     "codes": [
+      {
+       "code": "F02",
+       "title": "Motor knob microswitch fault",
+       "meaning": "Receiver gives a 5 s beep and will not ignite because the motor-knob microswitch does not report position.",
+       "causes": [
+        "Microswitch not riding on motor knob cam",
+        "Motor or microswitch wiring",
+        "Bent motor knob"
+       ],
+       "checks": [
+        "Check knob/cam alignment and microswitch wiring",
+        "Inspect motor wiring and connector"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F03",
+       "title": "Thermocouple circuit / ON-OFF switch",
+       "meaning": "5 s beep and ignition stops: thermocurrent circuit open or ON/OFF switch set to OFF (O).",
+       "causes": [
+        "Thermocouple circuit wiring wrong or interrupted",
+        "ON/OFF switch in O position"
+       ],
+       "checks": [
+        "Set switch to I (ON)",
+        "Check thermocouple/interrupter connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F04",
+       "title": "Ignition sequence failure",
+       "meaning": "No pilot flame proven within about 30 s. Wait 1 minute and retry; three failures give F06.",
+       "causes": [
+        "No gas / air in pilot line",
+        "No spark",
+        "Thermocouple polarity reversed",
+        "Wrong (LP) injector in NG unit"
+       ],
+       "checks": [
+        "Purge pilot line, confirm supply",
+        "Check spark gap and lead",
+        "Verify thermocouple polarity and injector size"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F05",
+       "title": "Pilot fails or drops out",
+       "meaning": "Pilot does not light or goes out; motor stays at pilot position.",
+       "causes": [
+        "Low thermo-voltage",
+        "Air in pilot line",
+        "Low inlet pressure",
+        "Bad thermocouple"
+       ],
+       "checks": [
+        "Measure thermocouple mV (receiver red terminal ~10–15 mV hot)",
+        "Check inlet pressure",
+        "Replace thermocouple if low"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F06",
+       "title": "Three failed ignitions",
+       "meaning": "Three ignition attempts failed within about 5 minutes; control locked.",
+       "causes": [
+        "Same as F04: gas supply, air in line, no spark, polarity, wrong injector"
+       ],
+       "checks": [
+        "Correct cause per F04, then reset and retry"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F07",
+       "title": "Handset low battery",
+       "meaning": "Battery icon flashes on the handset.",
+       "causes": [
+        "Weak handset batteries"
+       ],
+       "checks": [
+        "Replace handset batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F08",
+       "title": "Receiver low battery",
+       "meaning": "Short beeps for 3 s while the motor turns: receiver battery supply low.",
+       "causes": [
+        "Receiver batteries low"
+       ],
+       "checks": [
+        "Replace receiver batteries (check 5.8 V minimum)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F12",
+       "title": "Receiver over 60°C",
+       "meaning": "Receiver temperature above about 60°C: motor drives to pilot and fan runs at level 4 for 10 minutes.",
+       "causes": [
+        "Receiver on batteries / V-module heat",
+        "Blocked flue or no air circulation",
+        "Heat shield missing or misplaced"
+       ],
+       "checks": [
+        "Check receiver location and heat shield",
+        "Check venting and convection path"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F13",
+       "title": "Receiver over 80°C",
+       "meaning": "Receiver temperature above about 80°C: motor drives to pilot.",
+       "causes": [
+        "Severe overheating",
+        "No batteries in receiver / not on V-module"
+       ],
+       "checks": [
+        "Correct heat shielding and venting",
+        "Check receiver power source"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F16",
+       "title": "Handset out of range",
+       "meaning": "No room temperature shown: handset out of range for about 1.5 h or interference.",
+       "causes": [
+        "Handset too far away",
+        "RF interference"
+       ],
+       "checks": [
+        "Bring handset in range; re-pair if needed"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F17",
+       "title": "Supply voltage too high",
+       "meaning": "No ignition: input voltage above about 7.25 V.",
+       "causes": [
+        "Faulty mains adapter"
+       ],
+       "checks": [
+        "Measure adapter output; replace adapter"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F18",
+       "title": "Switch panel locked/short",
+       "meaning": "Touch pad / switch panel not working.",
+       "causes": [
+        "Panel locked",
+        "Short in panel cable or button"
+       ],
+       "checks": [
+        "Unlock panel; check cable for shorts"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F19",
+       "title": "Pilot drops when main opens",
+       "meaning": "Pilot goes out as the motor opens main gas.",
+       "causes": [
+        "Low thermo-voltage",
+        "Thermocouple fault or carbon",
+        "Low inlet pressure",
+        "Poor flame on thermocouple",
+        "Valve or high resistance in thermocurrent circuit"
+       ],
+       "checks": [
+        "Check inlet pressure under full fire",
+        "Clean/adjust pilot flame on thermocouple",
+        "Measure mV and circuit drop (red to yellow ≤ 2–3 mV)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F26",
+       "title": "Flame increase blocked (hot receiver)",
+       "meaning": "Flame cannot be raised after ignition because receiver is above about 60°C.",
+       "causes": [
+        "Receiver overheating"
+       ],
+       "checks": [
+        "Relocate/shield receiver; check venting"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F27",
+       "title": "No handset/Wi-Fi link 3 h",
+       "meaning": "No handset or Wi-Fi box connected to receiver for more than about 3 hours.",
+       "causes": [
+        "Handset batteries dead or out of range",
+        "Wi-Fi box offline"
+       ],
+       "checks": [
+        "Restore handset/Wi-Fi box and re-pair"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F28",
+       "title": "On-demand pilot shutoff",
+       "meaning": "Pilot shut off after no motor movement for the preset time, or electronics shut down on low battery.",
+       "causes": [
+        "Normal 7-day/on-demand pilot timeout",
+        "Low receiver battery"
+       ],
+       "checks": [
+        "Relight normally; replace batteries if low"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F31",
+       "title": "Receiver malfunction",
+       "meaning": "No electronic control of the fire.",
+       "causes": [
+        "Receiver failure"
+       ],
+       "checks": [
+        "Replace receiver and re-learn"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F41",
+       "title": "Wi-Fi box offline",
+       "meaning": "No power or Wi-Fi to the Wi-Fi box, or firmware needs updating.",
+       "causes": [
+        "Wi-Fi box unpowered",
+        "Router/Wi-Fi down",
+        "Outdated firmware"
+       ],
+       "checks": [
+        "Power-cycle Wi-Fi box and router",
+        "Update firmware from the app"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F42",
+       "title": "Router not reachable",
+       "meaning": "No Wi-Fi connection to router or phone not on the home network.",
+       "causes": [
+        "Router off",
+        "Phone on another network"
+       ],
+       "checks": [
+        "Check router and phone network"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F43",
+       "title": "No receiver connected",
+       "meaning": "Wi-Fi box cannot talk to the receiver.",
+       "causes": [
+        "Receiver–Wi-Fi box link lost"
+       ],
+       "checks": [
+        "Check cable/link between receiver and Wi-Fi box; re-pair"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F44",
+       "title": "Temperature sensor missing",
+       "meaning": "App shows N.a. for temperature.",
+       "causes": [
+        "No handset or sensor connected",
+        "Handset batteries dead"
+       ],
+       "checks": [
+        "Replace handset batteries / connect sensor"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F49",
+       "title": "Receiver software unsupported",
+       "meaning": "Receiver firmware not supported by the Wi-Fi box.",
+       "causes": [
+        "Software mismatch"
+       ],
+       "checks": [
+        "Contact manufacturer for compatible receiver/firmware"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F50",
+       "title": "Handset software unsupported",
+       "meaning": "Handset firmware not supported by the Wi-Fi box.",
+       "causes": [
+        "Software mismatch"
+       ],
+       "checks": [
+        "Contact manufacturer for compatible handset"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "sources": [
+      "Valor GV60WIFI Software Instructions, Troubleshooting table pp.8-9"
+     ]
+    },
+    {
+     "id": "fpc-americanflame-af4000-ipi",
+     "type": "fireplace",
+     "name": "American Flame AF-4000 IPI control module (EI & Deluxe)",
+     "models": [
+      "AF-4000",
+      "American Flame EI & Deluxe IPI"
+     ],
+     "codeDisplay": "Beep patterns from the main control module",
+     "codes": [
+      {
+       "code": "1 beep / 1 s",
+       "title": "Ignition safety",
+       "meaning": "Main control module beeps once every second: pilot was not proven within 60 s.",
+       "causes": [
+        "Gas off",
+        "Pilot valve lead (2-pin PILOT) unplugged",
+        "Igniter lead not on 'I' terminal",
+        "Sensor lead not on 'S' terminal",
+        "Poor ground at valve bracket"
+       ],
+       "checks": [
+        "Clear: transmitter MODE to OFF, then ON",
+        "Confirm gas on",
+        "Check PILOT, I and S connections and ground lead"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4 beeps / 1 s",
+       "title": "Sensor safety",
+       "meaning": "Four beeps every second: flame sensed at start of ignition (flame already present) or sensor shorted to ground.",
+       "causes": [
+        "Pilot flame present with valve off (leaking valve)",
+        "Debris/metal touching sensor",
+        "Frayed sensor wire"
+       ],
+       "checks": [
+        "Clear: MODE to OFF then ON",
+        "Check for pilot flame with valve off — replace valve if so",
+        "Clear debris; inspect sensor wiring",
+        "Replace pilot assembly, then module, if fault persists"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "4 beeps / 2 s",
+       "title": "Thermal safety (module overheat)",
+       "meaning": "Four beeps every two seconds: module internal temperature above about 170°F; resets after cooling below about 160°F.",
+       "causes": [
+        "Module exposed to radiant heat",
+        "Grille/airflow blocked"
+       ],
+       "checks": [
+        "Let module cool, then press ON",
+        "Shield or relocate module; keep lower grille clear"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "1 beep / 4 s",
+       "title": "Communication safety",
+       "meaning": "One beep every four seconds: no check-in signal from the handset for the 2-hour countdown, so the system shut down.",
+       "causes": [
+        "Weak handset batteries",
+        "Handset out of range",
+        "Receiver in metal enclosure"
+       ],
+       "checks": [
+        "Fit new AAA alkalines (≥1.4 V each)",
+        "Keep handset within ~20 ft",
+        "Press ON/MODE to reset"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "sources": [
+      "American Flame AF-4000 Series 'EI & Deluxe System Trouble Shooting Guide' (Module Error Codes pp.7-8)"
+     ],
+     "notes": "Learn: press LEARN (1 beep), then transmitter MODE to ON within 10 s (4 rapid beeps). Holding LEARN 10 s clears memory (3 long beeps). Holding LEARN 20 s sets gas type (short beep LP, long beep NG)."
+    },
+    {
+     "id": "fpc-skytech-receiver",
+     "type": "fireplace",
+     "name": "Skytech battery receivers (millivolt valves)",
+     "models": [
+      "RX60",
+      "3301P2",
+      "5320P",
+      "3301",
+      "3002",
+      "5301"
+     ],
+     "codeDisplay": "Beeps from the remote receiver",
+     "codes": [
+      {
+       "code": "Rapid beeps 10 s, then 1 beep / 4 s",
+       "title": "Communication safety shutdown",
+       "meaning": "Receiver missed the handset's 15-minute check-in for 2 hours, shut the appliance off, beeped rapidly for 10 s, then beeps once every 4 s until reset.",
+       "causes": [
+        "Handset batteries weak or out",
+        "Handset out of 20 ft range",
+        "Metal enclosure around receiver"
+       ],
+       "checks": [
+        "Press ON or MODE on handset to reset",
+        "Replace handset batteries",
+        "Relocate receiver away from metal"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3 beeps / 2 s",
+       "title": "Thermo safety (receiver ≥130°F)",
+       "meaning": "Receiver reached about 130°F and shut down; beeps 3 times every 2 s. Can be restarted with MODE once 120–130°F, beeping continues until below 120°F.",
+       "causes": [
+        "Receiver too close to firebox or in hot cavity"
+       ],
+       "checks": [
+        "Move receiver to a cooler spot",
+        "Restart with MODE once cooled"
+       ],
+       "severity": "safety"
+      }
+     ],
+     "sources": [
+      "Skytech 5320P instructions (Thermo Safety, Communication Safety)",
+      "Skytech RX60 instructions (Communication Safety)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hht",
+   "name": "Hearth & Home Technologies",
+   "family": [
+    "Heat & Glo",
+    "Heatilator",
+    "Quadra-Fire",
+    "Majestic",
+    "Monessen",
+    "Vermont Castings"
+   ],
+   "equipment": [
+    {
+     "id": "hht-intellifire-touch",
+     "type": "fireplace",
+     "name": "IntelliFire Touch (IFT-ECM / RC400 / RC150)",
+     "models": [
+      "IFT-ECM",
+      "IFT-ACM",
+      "IFT-RC400",
+      "IFT-RC150",
+      "Majestic TRILLIANT25IN/30IN/35IN",
+      "Heat & Glo / Heatilator / Quadra-Fire / Majestic models ending -IFT"
+     ],
+     "codeDisplay": "IFT-ECM status LED flashes red:green pattern with a double beep; RC400 shows text",
+     "codes": [
+      {
+       "code": "3 Red: 1 Green",
+       "title": "Appliance safely disabled (ignition/rectification failure)",
+       "meaning": "ECM locked out: no pilot ignition or no flame rectification during the 60–90 s ignition trial. RC400 shows 'Appliance Safely Disabled'.",
+       "causes": [
+        "No gas / low inlet pressure",
+        "Loose or shorted igniter (orange 'I') or sensor (white 'S') wire",
+        "Igniter gap out of 0.095–0.135 in.",
+        "Poor ground on black harness wire",
+        "Dirty/oxidised sensor or soot on pilot",
+        "Draft disturbing pilot",
+        "Weak power (adapter <5.5 V or batteries <4.2 V)"
+       ],
+       "checks": [
+        "Reset: ECM switch to OFF, wait 5 min, back to REMOTE/ON",
+        "Check gas pressures to rating plate",
+        "Verify I/S wires, sensor resistance <1 ohm and chassis ground",
+        "Clean sensor; confirm pilot flame engulfs sensor with glass on",
+        "Check AC/DC adapter 5.7–6.3 VDC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2 Red: 1 Green",
+       "title": "Pilot solenoid not detected",
+       "meaning": "RC400 shows 'Error Pilot Flame': the ECM cannot see the pilot valve coil, so it will not attempt ignition.",
+       "causes": [
+        "Orange valve-harness wire off pilot solenoid",
+        "Open/melted harness wire",
+        "Ground (black) wire not on chassis",
+        "Failed pilot coil"
+       ],
+       "checks": [
+        "Measure pilot coil: 38–42 ohms (main coil 58–62 ohms)",
+        "Check continuity of green/orange/black harness wires; replace 6-pin harness if open",
+        "Replace valve if coil open or low"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2 Red: 2 Green",
+       "title": "Spark circuit failure",
+       "meaning": "Spark feedback error: internal spark-coil failure in the ECM.",
+       "causes": [
+        "Internal ECM hardware fault"
+       ],
+       "checks": [
+        "Replace the IFT-ECM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5 Red: 1 Green",
+       "title": "Power vent error",
+       "meaning": "Only with SMART-WALL / power vent: RC400 shows 'Call Dealer – Powervent Error'. Power vent motor, overheat, pressure switch or draft fault.",
+       "causes": [
+        "Power vent motor failure or overheat",
+        "Pressure switch open",
+        "Blocked flue / termination",
+        "Pressure tube off",
+        "ECM in ON instead of REMOTE"
+       ],
+       "checks": [
+        "Check PV cord to IFT switch wires and ACM AUX port",
+        "Verify blower runs on ON command",
+        "Inspect vent sealing and termination",
+        "Reconnect pressure-switch tube",
+        "Run with ECM in REMOTE"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Fan error",
+       "title": "RC400: Call Dealer – Error: Fan",
+       "meaning": "ACM reports the fan accessory is not working.",
+       "causes": [
+        "Fan unplugged or miswired spades",
+        "ACM fuse blown",
+        "Fan motor failed",
+        "ACM not responding/not paired"
+       ],
+       "checks": [
+        "Measure ~120 VAC at ACM fan port on high: if present replace fan; if ~0 V replace ACM",
+        "Check wiring colours at spades",
+        "Re-pair ACM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Lights error",
+       "title": "RC400: Call Dealer – Error: Lights",
+       "meaning": "ACM reports the light kit is not working.",
+       "causes": [
+        "Light kit unplugged",
+        "ACM fuse blown",
+        "Light kit failed"
+       ],
+       "checks": [
+        "Measure ~120 VAC at ACM lights port: present → replace light kit; ~0 V → replace ACM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Comm error",
+       "title": "RC400: Remote Control Communication Error",
+       "meaning": "Remote cannot reach the ECM.",
+       "causes": [
+        "No power to appliance / outage",
+        "ECM switch not in REMOTE",
+        "Adapter unplugged",
+        "New ACM not paired"
+       ],
+       "checks": [
+        "Check breaker and backup batteries",
+        "Set ECM to REMOTE",
+        "Check adapter at ECM and junction box",
+        "Repeat pairing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "RC150 LED every 3 s",
+       "title": "RC150 low battery",
+       "meaning": "RC150 wall/handheld LED blinks every 3 seconds for more than 5 minutes.",
+       "causes": [
+        "Weak RC150 AA batteries"
+       ],
+       "checks": [
+        "Replace RC150 batteries"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "9 h shutdown",
+       "title": "9-hour safety timer",
+       "meaning": "Flame shuts off after 9 hours of continuous operation without a new command (except active thermostat mode). Normal.",
+       "causes": [
+        "Normal safety timer"
+       ],
+       "checks": [
+        "Turn back on; no repair needed"
+       ],
+       "severity": "info"
+      }
+     ],
+     "sources": [
+      "HHT 'Field Service Guide for IFT Control System' (IntelliFire Touch) — ECM LED Error Codes p.14, Gas Valve/Ignition/Powervent troubleshooting pp.15-26, Wi-Fi module p.32+ (HHT doc 2564-960 is the HHT-hosted edition)",
+      "Majestic Trilliant owner's manual 2571-981 Rev. H (ECM LED codes, reset)"
+     ],
+     "notes": "ECM runs on 6 VDC adapter (5.7–6.3 V) or 4xAA backup. Ignition trial 60 or 90 s depending on ECM firmware, sparking 8 s on / 2 s off. Pilot coil 38–42 ohm, main coil 58–62 ohm, stepper coils 4.5–5.5 ohm per pair."
+    },
+    {
+     "id": "hht-intellifire-touch-wifi",
+     "type": "fireplace",
+     "name": "IntelliFire Touch Wi-Fi module (IFT-WFM)",
+     "models": [
+      "IFT-WFM"
+     ],
+     "codeDisplay": "Wi-Fi module status LED",
+     "codes": [
+      {
+       "code": "WFM fast green",
+       "title": "Access-point (setup) mode",
+       "meaning": "Green 0.2 s on / 1.8 s off: Wi-Fi module is factory-fresh/reset and ready to be set up.",
+       "causes": [
+        "New or reset module"
+       ],
+       "checks": [
+        "Follow app setup; join the IntelliFire_XXXX network"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "WFM slow green",
+       "title": "Connected to home network, not to server",
+       "meaning": "Green 1 s on / 1 s off: joined home network but not yet the IFT server (or lost internet after setup).",
+       "causes": [
+        "Setup not finished",
+        "Home internet down"
+       ],
+       "checks": [
+        "Finish setup; check home internet; wait a few minutes"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "WFM solid green",
+       "title": "Online",
+       "meaning": "Module connected to the internet and working.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "WFM red blink",
+       "title": "Command received",
+       "meaning": "Brief red flash with a beep when a command is accepted.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      }
+     ],
+     "sources": [
+      "HHT 'Field Service Guide for IFT Control System' (IntelliFire Touch) — ECM LED Error Codes p.14, Gas Valve/Ignition/Powervent troubleshooting pp.15-26, Wi-Fi module p.32+ (HHT doc 2564-960 is the HHT-hosted edition)"
+     ]
+    },
+    {
+     "id": "hht-intellifire-plus",
+     "type": "fireplace",
+     "name": "IntelliFire Plus (IPI+) ignition control module",
+     "models": [
+      "IntelliFire Plus module (2166-340 family)",
+      "350TRSI",
+      "550TRSI",
+      "6TRSI",
+      "SOHO",
+      "XLR",
+      "GRL-850"
+     ],
+     "codeDisplay": "Module LED flashes 1–3 times at the moment of failure; lockout shows red/green",
+     "codes": [
+      {
+       "code": "1 flash",
+       "title": "Fuel selector fault",
+       "meaning": "Module flashes once and locks out: NG/LP selector is not fully in a detent or is damaged.",
+       "causes": [
+        "Selector between positions",
+        "Damaged selector switch"
+       ],
+       "checks": [
+        "Gently rotate selector to the correct NG/LP stop",
+        "Replace module if selector spins freely"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2 flashes",
+       "title": "Low spark voltage",
+       "meaning": "Module flashes twice and locks out: not enough voltage from the ignition coil to the pilot igniter (not proof of a bad module).",
+       "causes": [
+        "Low supply voltage",
+        "Igniter lead shorted or loose"
+       ],
+       "checks": [
+        "Clear lockout and retry",
+        "Verify 6 VDC adapter output and wiring before replacing module"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3 flashes",
+       "title": "Pilot not proven in 60 s",
+       "meaning": "Pilot sparks (and may light) for up to 60 s but main never opens; then pilot shuts and module locks out.",
+       "causes": [
+        "Inadequate gas supply",
+        "False flame detected",
+        "Shorted sense lead",
+        "Sense or igniter lead disconnected"
+       ],
+       "checks": [
+        "Verify inlet pressure",
+        "Check pilot leads at module and for shorts",
+        "Clean sense rod, igniter and hood"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red-Green repeating",
+       "title": "Lockout status",
+       "meaning": "Module LED shows one red then one green flash repeatedly while in lockout; nothing works until reset.",
+       "causes": [
+        "Any lockout condition above"
+       ],
+       "checks": [
+        "Reset: slide module switch to OFF, then back to REMOTE",
+        "Catch the instant error code on retry to find cause"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "sources": [
+      "HHT 'IntelliFire Plus Troubleshooting Guide' (Diagnostic Codes p.21, Noteworthy p.25) — international edition 11/30/2010; US edition IPIPlus_TroubleshootingGuide"
+     ],
+     "notes": "The flash code is shown only at the instant of failure — watch the module while repeating ignition. IntelliFire and IntelliFire Plus parts are not interchangeable. Original IntelliFire (3 VAC transformer, D-cell pack) has no LED code: it locks out after 60 s of spark; wait 5 min and cycle the switch."
+    }
+   ]
+  },
+  {
+   "id": "napoleon",
+   "name": "Napoleon",
+   "family": [],
+   "equipment": [
+    {
+     "id": "napoleon-fp-proflame2",
+     "type": "fireplace",
+     "name": "Gas fireplaces & inserts — SIT ProFlame IPI system",
+     "models": [
+      "BX42NTRE",
+      "BX42PTRE",
+      "BX36",
+      "TLVX50LBN",
+      "TLVX50LBP",
+      "TLVX62LBP",
+      "Ascent BX",
+      "Tall Luxuria Bay (TLVX)"
+     ],
+     "codeDisplay": "LED on SIT ignition module; beeps from receiver",
+     "codes": [
+      {
+       "code": "1 flash",
+       "title": "Low backup battery",
+       "meaning": "The IFC's red LED (SW1.1) pulses one blink when the AA backup pack is below about 4 V; the IFC also double-beeps on each remote command.",
+       "causes": [
+        "Weak or dead AA cells in the IFC battery pack",
+        "Corroded battery holder contacts"
+       ],
+       "checks": [
+        "Replace all 4 AA cells with fresh alkalines",
+        "Check battery pack lead at IFC X5 harness",
+        "Confirm AC adapter/120 V supply so the IFC is not running on batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2 flashes",
+       "title": "Pilot flame / flame-sense error",
+       "meaning": "Red LED pulses two blinks: the IFC sees a flame-sense problem with no pilot flame and no spark, usually a short or ground fault in the sensing circuit.",
+       "causes": [
+        "Flame sensor rod touching pilot hood or media",
+        "Glowing embers/media against the sensor",
+        "Shorted or pinched sensor lead",
+        "Poor ground between IFC, valve and pilot"
+       ],
+       "checks": [
+        "Clear any media touching the flame sensor",
+        "Check sensor ceramic for cracks and lead for chafing",
+        "Verify the yellow/green ground lead from the X5 harness to the valve body",
+        "Check continuity of sensor lead (IFC X3 to rod) and pilot hood to ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3 flashes",
+       "title": "Ignition lockout",
+       "meaning": "Red LED pulses three blinks after two failed ignition trials (about 60 s of spark, ~35 s pause, another 60 s) with no flame rectification.",
+       "causes": [
+        "No gas / air in line / low inlet pressure",
+        "Spark not reaching pilot hood",
+        "Dirty or mis-positioned flame sensor",
+        "Poor ground or loose sensor lead",
+        "Pilot solenoid (EV1) not opening"
+       ],
+       "checks": [
+        "Reset: turn system off with remote, wait a few seconds, turn back on (or remove/restore power)",
+        "Confirm gas on and inlet/manifold pressures to rating plate",
+        "Verify spark at pilot hood and ~1/8 in. electrode gap",
+        "Clean sensor rod and pilot hood; check ground lead",
+        "Measure EV1 (orange) pilot coil and IFC output to it"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2 beeps per command",
+       "title": "Low battery (audible)",
+       "meaning": "IFC beeps twice instead of once when it receives a remote command, indicating low backup battery voltage.",
+       "causes": [
+        "Backup AA cells below about 4 V"
+       ],
+       "checks": [
+        "Replace the AA cells in the IFC battery holder"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3 blinks",
+       "title": "DFC board lockout",
+       "meaning": "The ProFlame DFC board LED blinks 3 times after an ignition attempt of about 60 s without flame rectification.",
+       "causes": [
+        "No gas or air in line",
+        "Ignition box locked out from earlier failure",
+        "Debris on pilot/sensor",
+        "Poor ground"
+       ],
+       "checks": [
+        "Reset: remote off, wait ~2 s, on again; or turn flame down to OFF in manual mode, wait 2 s, then up",
+        "Or remove power and backup batteries briefly",
+        "Check gas, pilot, ground and sensor connections"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "TLVX installation manual W415-10008679",
+       "url": "https://www.napoleon.com/sites/default/files/fireplaces_products/TLVX-Installation-Manual-W415-10008679-v2_681a02a0.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "Ascent BX42 installation manual W415-2920",
+       "url": "https://www.napoleon.com/sites/default/files/fireplaces_products/W415-2920_BX42%20Installation_C-0_07.06.23.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "Napoleon TLVX W415-10008679 and BX42 W415-2920 troubleshooting (SIT system)",
+      "Enviro/Sherwood 'Proflame Troubleshooting Manual' 50-4263 (Proflame 2 IFC Error Codes, p.11; troubleshooting pp.12-15)"
+     ],
+     "notes": "Napoleon builds some models with either a SIT ProFlame or a Maxitrol GV60 valve — check which valve is fitted. Napoleon manuals describe the 3-blink DFC lockout; the IFC 1/2/3-blink table is SIT's."
+    },
+    {
+     "id": "napoleon-fp-gv60",
+     "type": "fireplace",
+     "name": "Gas fireplaces — Maxitrol GV60 system",
+     "models": [
+      "BX42NTRE",
+      "BX42PTRE",
+      "BX36",
+      "TLVX50LBN",
+      "TLVX50LBP",
+      "TLVX62LBP",
+      "Ascent BX",
+      "Tall Luxuria Bay (TLVX)"
+     ],
+     "codeDisplay": "Receiver beeps / tones",
+     "codes": [
+      {
+       "code": "1 beep, no motor",
+       "title": "Motor does not turn",
+       "meaning": "Receiver acknowledges with a beep but the valve knob/motor does not move when flame up/down is pressed.",
+       "causes": [
+        "Motor or motor wiring fault",
+        "Bent pins on 8-wire connector",
+        "Valve wiring damaged"
+       ],
+       "checks": [
+        "Check 8-pin connector pins and seating",
+        "Confirm knob moves on up/down command",
+        "Replace valve (motor) if wiring and receiver are good"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5 s tone",
+       "title": "Long continuous tone — no ignition",
+       "meaning": "One continuous tone of about 5 seconds (sometimes after several short beeps) on an ignition command; the control will not start.",
+       "causes": [
+        "ON/OFF switch on valve/receiver in OFF",
+        "Loose wire in thermocouple/interrupter circuit",
+        "Bent pins on 8-wire connector",
+        "Receiver or valve fault"
+       ],
+       "checks": [
+        "Set the ON/OFF switch to ON",
+        "Check and secure wiring and connector pins",
+        "Replace receiver (then re-learn code) or valve as last step"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Rapid beeps 3 s",
+       "title": "Low receiver batteries",
+       "meaning": "Short, rapid beeps for about 3 seconds while the motor turns mean the receiver battery supply is low.",
+       "causes": [
+        "Receiver AA cells below about 5.8 V",
+        "Corroded battery box"
+       ],
+       "checks": [
+        "Measure battery box voltage (should be 5.8–6.4 V for 4 x AA)",
+        "Replace all 4 AA cells and clean contacts",
+        "Keep battery box from shorting to appliance metal"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1 long beep after learn",
+       "title": "Code learning failed",
+       "meaning": "When re-coding the receiver, one long beep (instead of two short ones) means the learn sequence failed or wiring is wrong.",
+       "causes": [
+        "Handset button not pressed within the learn window",
+        "Wiring fault at receiver"
+       ],
+       "checks": [
+        "Hold receiver reset until the 2nd (long) tone, release, then press the small-flame button within 20 s",
+        "Check receiver wiring and retry"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "No tone, no ignition",
+       "title": "Receiver dead",
+       "meaning": "No ignition and no acoustic signal at all on command.",
+       "causes": [
+        "Receiver failure",
+        "No receiver power"
+       ],
+       "checks": [
+        "Check batteries/adapter",
+        "Replace receiver and re-learn code"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "sources": [
+      "Napoleon TLVX W415-10008679 troubleshooting (Maxitrol system)",
+      "Maxitrol G60-TS-EN-05.2005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "regency",
+   "name": "Regency (FPI)",
+   "family": [
+    "Hampton",
+    "Excalibur",
+    "Alterra"
+   ],
+   "equipment": [
+    {
+     "id": "regency-fp-proflame2",
+     "type": "fireplace",
+     "name": "Gas inserts & fireplaces — SIT ProFlame 2 IPI",
+     "models": [
+      "HRI6E",
+      "LRI6E",
+      "U31",
+      "Gi27LE",
+      "L540E",
+      "HZI540E"
+     ],
+     "codeDisplay": "Red LED on IFC; IFC beeps",
+     "codes": [
+      {
+       "code": "1 flash",
+       "title": "Low backup battery",
+       "meaning": "The IFC's red LED (SW1.1) pulses one blink when the AA backup pack is below about 4 V; the IFC also double-beeps on each remote command.",
+       "causes": [
+        "Weak or dead AA cells in the IFC battery pack",
+        "Corroded battery holder contacts"
+       ],
+       "checks": [
+        "Replace all 4 AA cells with fresh alkalines",
+        "Check battery pack lead at IFC X5 harness",
+        "Confirm AC adapter/120 V supply so the IFC is not running on batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2 flashes",
+       "title": "Pilot flame / flame-sense error",
+       "meaning": "Red LED pulses two blinks: the IFC sees a flame-sense problem with no pilot flame and no spark, usually a short or ground fault in the sensing circuit.",
+       "causes": [
+        "Flame sensor rod touching pilot hood or media",
+        "Glowing embers/media against the sensor",
+        "Shorted or pinched sensor lead",
+        "Poor ground between IFC, valve and pilot"
+       ],
+       "checks": [
+        "Clear any media touching the flame sensor",
+        "Check sensor ceramic for cracks and lead for chafing",
+        "Verify the yellow/green ground lead from the X5 harness to the valve body",
+        "Check continuity of sensor lead (IFC X3 to rod) and pilot hood to ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3 flashes",
+       "title": "Ignition lockout",
+       "meaning": "Red LED pulses three blinks after two failed ignition trials (about 60 s of spark, ~35 s pause, another 60 s) with no flame rectification.",
+       "causes": [
+        "No gas / air in line / low inlet pressure",
+        "Spark not reaching pilot hood",
+        "Dirty or mis-positioned flame sensor",
+        "Poor ground or loose sensor lead",
+        "Pilot solenoid (EV1) not opening"
+       ],
+       "checks": [
+        "Reset: turn system off with remote, wait a few seconds, turn back on (or remove/restore power)",
+        "Confirm gas on and inlet/manifold pressures to rating plate",
+        "Verify spark at pilot hood and ~1/8 in. electrode gap",
+        "Clean sensor rod and pilot hood; check ground lead",
+        "Measure EV1 (orange) pilot coil and IFC output to it"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2 beeps per command",
+       "title": "Low battery (audible)",
+       "meaning": "IFC beeps twice instead of once when it receives a remote command, indicating low backup battery voltage.",
+       "causes": [
+        "Backup AA cells below about 4 V"
+       ],
+       "checks": [
+        "Replace the AA cells in the IFC battery holder"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Liberty LRI6E / Horizon HRI6E manual 919-936",
+       "url": "https://assets.regency-fire.com/getattachment/328a5dd6-69e0-44d8-8d44-c03bf15e6e85/HRI6E-LRI6E-11-English-Manual.aspx",
+       "kind": "install"
+      },
+      {
+       "title": "Energy U31 installation manual 919-435",
+       "url": "https://assets.regency-fire.com/getattachment/921fb4d9-c397-4be9-910c-db46a484b958/U31-Manual-English-(-10).aspx",
+       "kind": "install"
+      },
+      {
+       "title": "Gi27LE installation manual 920-767",
+       "url": "https://assets.regency-fire.com/getattachment/4cfe9fbe-5f36-4e8c-b90e-b0fd590a0b56/Gi27LE-English-Manual.aspx",
+       "kind": "install"
+      },
+      {
+       "title": "L540E / HZI540E installation manual 919-252",
+       "url": "https://assets.regency-fire.com/getattachment/6473acb2-1112-4220-b1ab-b99508716f4b/L540-Manual.aspx",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "Regency manuals 919-936, 919-435, 920-767, 919-252 (ProFlame IPI)",
+      "Enviro/Sherwood 'Proflame Troubleshooting Manual' 50-4263 (Proflame 2 IFC Error Codes, p.11; troubleshooting pp.12-15)"
+     ]
+    },
+    {
+     "id": "regency-fp-gv60",
+     "type": "fireplace",
+     "name": "Gas inserts — Mertik Maxitrol GV60",
+     "models": [
+      "HRI3E",
+      "LRI3E"
+     ],
+     "codeDisplay": "Receiver beeps / tones",
+     "codes": [
+      {
+       "code": "1 beep, no motor",
+       "title": "Motor does not turn",
+       "meaning": "Receiver acknowledges with a beep but the valve knob/motor does not move when flame up/down is pressed.",
+       "causes": [
+        "Motor or motor wiring fault",
+        "Bent pins on 8-wire connector",
+        "Valve wiring damaged"
+       ],
+       "checks": [
+        "Check 8-pin connector pins and seating",
+        "Confirm knob moves on up/down command",
+        "Replace valve (motor) if wiring and receiver are good"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5 s tone",
+       "title": "Long continuous tone — no ignition",
+       "meaning": "One continuous tone of about 5 seconds (sometimes after several short beeps) on an ignition command; the control will not start.",
+       "causes": [
+        "ON/OFF switch on valve/receiver in OFF",
+        "Loose wire in thermocouple/interrupter circuit",
+        "Bent pins on 8-wire connector",
+        "Receiver or valve fault"
+       ],
+       "checks": [
+        "Set the ON/OFF switch to ON",
+        "Check and secure wiring and connector pins",
+        "Replace receiver (then re-learn code) or valve as last step"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Rapid beeps 3 s",
+       "title": "Low receiver batteries",
+       "meaning": "Short, rapid beeps for about 3 seconds while the motor turns mean the receiver battery supply is low.",
+       "causes": [
+        "Receiver AA cells below about 5.8 V",
+        "Corroded battery box"
+       ],
+       "checks": [
+        "Measure battery box voltage (should be 5.8–6.4 V for 4 x AA)",
+        "Replace all 4 AA cells and clean contacts",
+        "Keep battery box from shorting to appliance metal"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1 long beep after learn",
+       "title": "Code learning failed",
+       "meaning": "When re-coding the receiver, one long beep (instead of two short ones) means the learn sequence failed or wiring is wrong.",
+       "causes": [
+        "Handset button not pressed within the learn window",
+        "Wiring fault at receiver"
+       ],
+       "checks": [
+        "Hold receiver reset until the 2nd (long) tone, release, then press the small-flame button within 20 s",
+        "Check receiver wiring and retry"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "No tone, no ignition",
+       "title": "Receiver dead",
+       "meaning": "No ignition and no acoustic signal at all on command.",
+       "causes": [
+        "Receiver failure",
+        "No receiver power"
+       ],
+       "checks": [
+        "Check batteries/adapter",
+        "Replace receiver and re-learn code"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GV60 remote control user guide 919-713",
+       "url": "https://assets.regency-fire.com/getdoc/0c0919de-1ced-4b6a-ba7f-87021c2339e1/919-713",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "Regency GV60 remote user guide 919-713",
+      "Maxitrol G60-TS-EN-05.2005"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "valor",
+   "name": "Valor (Miles Industries)",
+   "family": [
+    "Kingsman"
+   ],
+   "equipment": [
+    {
+     "id": "valor-fp-gv60",
+     "type": "fireplace",
+     "name": "Valor fireplaces & inserts — GV60 remote ignition",
+     "models": [
+      "Valor GV60 models",
+      "GV60-PLUS",
+      "GV60-MAX",
+      "GV60-SYMAX"
+     ],
+     "codeDisplay": "Receiver beeps / tones",
+     "codes": [
+      {
+       "code": "1 beep, no motor",
+       "title": "Motor does not turn",
+       "meaning": "Receiver acknowledges with a beep but the valve knob/motor does not move when flame up/down is pressed.",
+       "causes": [
+        "Motor or motor wiring fault",
+        "Bent pins on 8-wire connector",
+        "Valve wiring damaged"
+       ],
+       "checks": [
+        "Check 8-pin connector pins and seating",
+        "Confirm knob moves on up/down command",
+        "Replace valve (motor) if wiring and receiver are good"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5 s tone",
+       "title": "Long continuous tone — no ignition",
+       "meaning": "One continuous tone of about 5 seconds (sometimes after several short beeps) on an ignition command; the control will not start.",
+       "causes": [
+        "ON/OFF switch on valve/receiver in OFF",
+        "Loose wire in thermocouple/interrupter circuit",
+        "Bent pins on 8-wire connector",
+        "Receiver or valve fault"
+       ],
+       "checks": [
+        "Set the ON/OFF switch to ON",
+        "Check and secure wiring and connector pins",
+        "Replace receiver (then re-learn code) or valve as last step"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Rapid beeps 3 s",
+       "title": "Low receiver batteries",
+       "meaning": "Short, rapid beeps for about 3 seconds while the motor turns mean the receiver battery supply is low.",
+       "causes": [
+        "Receiver AA cells below about 5.8 V",
+        "Corroded battery box"
+       ],
+       "checks": [
+        "Measure battery box voltage (should be 5.8–6.4 V for 4 x AA)",
+        "Replace all 4 AA cells and clean contacts",
+        "Keep battery box from shorting to appliance metal"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1 long beep after learn",
+       "title": "Code learning failed",
+       "meaning": "When re-coding the receiver, one long beep (instead of two short ones) means the learn sequence failed or wiring is wrong.",
+       "causes": [
+        "Handset button not pressed within the learn window",
+        "Wiring fault at receiver"
+       ],
+       "checks": [
+        "Hold receiver reset until the 2nd (long) tone, release, then press the small-flame button within 20 s",
+        "Check receiver wiring and retry"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "No tone, no ignition",
+       "title": "Receiver dead",
+       "meaning": "No ignition and no acoustic signal at all on command.",
+       "causes": [
+        "Receiver failure",
+        "No receiver power"
+       ],
+       "checks": [
+        "Check batteries/adapter",
+        "Replace receiver and re-learn code"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GV60 installer troubleshooting guide",
+       "url": "https://www.valorfireplaces.com/media/pdfs/manuals/GV60_Madrona_Troubleshoot.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "Basic troubleshooting – Maxitrol GV60",
+       "url": "https://www.valorfireplaces.com/media/training/Basic-Troubleshooting-Maxitrol-GV60.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "GV60 PLUS remote operation manual",
+       "url": "https://valorfireplaces.com/media/Remote/GV60-PLUS.pdf",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "Valor-hosted Maxitrol GV60 troubleshooting guides"
+     ]
+    },
+    {
+     "id": "valor-fp-valor10",
+     "type": "fireplace",
+     "name": "Valor 10 / GV60 Wi-Fi — app fault codes",
+     "models": [
+      "Valor 10",
+      "GV60WIFI"
+     ],
+     "codeDisplay": "F-code in the Valor app",
+     "codes": [
+      {
+       "code": "F02",
+       "title": "Motor knob microswitch fault",
+       "meaning": "Receiver gives a 5 s beep and will not ignite because the motor-knob microswitch does not report position.",
+       "causes": [
+        "Microswitch not riding on motor knob cam",
+        "Motor or microswitch wiring",
+        "Bent motor knob"
+       ],
+       "checks": [
+        "Check knob/cam alignment and microswitch wiring",
+        "Inspect motor wiring and connector"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F03",
+       "title": "Thermocouple circuit / ON-OFF switch",
+       "meaning": "5 s beep and ignition stops: thermocurrent circuit open or ON/OFF switch set to OFF (O).",
+       "causes": [
+        "Thermocouple circuit wiring wrong or interrupted",
+        "ON/OFF switch in O position"
+       ],
+       "checks": [
+        "Set switch to I (ON)",
+        "Check thermocouple/interrupter connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F04",
+       "title": "Ignition sequence failure",
+       "meaning": "No pilot flame proven within about 30 s. Wait 1 minute and retry; three failures give F06.",
+       "causes": [
+        "No gas / air in pilot line",
+        "No spark",
+        "Thermocouple polarity reversed",
+        "Wrong (LP) injector in NG unit"
+       ],
+       "checks": [
+        "Purge pilot line, confirm supply",
+        "Check spark gap and lead",
+        "Verify thermocouple polarity and injector size"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F05",
+       "title": "Pilot fails or drops out",
+       "meaning": "Pilot does not light or goes out; motor stays at pilot position.",
+       "causes": [
+        "Low thermo-voltage",
+        "Air in pilot line",
+        "Low inlet pressure",
+        "Bad thermocouple"
+       ],
+       "checks": [
+        "Measure thermocouple mV (receiver red terminal ~10–15 mV hot)",
+        "Check inlet pressure",
+        "Replace thermocouple if low"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F06",
+       "title": "Three failed ignitions",
+       "meaning": "Three ignition attempts failed within about 5 minutes; control locked.",
+       "causes": [
+        "Same as F04: gas supply, air in line, no spark, polarity, wrong injector"
+       ],
+       "checks": [
+        "Correct cause per F04, then reset and retry"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F07",
+       "title": "Handset low battery",
+       "meaning": "Battery icon flashes on the handset.",
+       "causes": [
+        "Weak handset batteries"
+       ],
+       "checks": [
+        "Replace handset batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F08",
+       "title": "Receiver low battery",
+       "meaning": "Short beeps for 3 s while the motor turns: receiver battery supply low.",
+       "causes": [
+        "Receiver batteries low"
+       ],
+       "checks": [
+        "Replace receiver batteries (check 5.8 V minimum)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F12",
+       "title": "Receiver over 60°C",
+       "meaning": "Receiver temperature above about 60°C: motor drives to pilot and fan runs at level 4 for 10 minutes.",
+       "causes": [
+        "Receiver on batteries / V-module heat",
+        "Blocked flue or no air circulation",
+        "Heat shield missing or misplaced"
+       ],
+       "checks": [
+        "Check receiver location and heat shield",
+        "Check venting and convection path"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F13",
+       "title": "Receiver over 80°C",
+       "meaning": "Receiver temperature above about 80°C: motor drives to pilot.",
+       "causes": [
+        "Severe overheating",
+        "No batteries in receiver / not on V-module"
+       ],
+       "checks": [
+        "Correct heat shielding and venting",
+        "Check receiver power source"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F16",
+       "title": "Handset out of range",
+       "meaning": "No room temperature shown: handset out of range for about 1.5 h or interference.",
+       "causes": [
+        "Handset too far away",
+        "RF interference"
+       ],
+       "checks": [
+        "Bring handset in range; re-pair if needed"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F17",
+       "title": "Supply voltage too high",
+       "meaning": "No ignition: input voltage above about 7.25 V.",
+       "causes": [
+        "Faulty mains adapter"
+       ],
+       "checks": [
+        "Measure adapter output; replace adapter"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F18",
+       "title": "Switch panel locked/short",
+       "meaning": "Touch pad / switch panel not working.",
+       "causes": [
+        "Panel locked",
+        "Short in panel cable or button"
+       ],
+       "checks": [
+        "Unlock panel; check cable for shorts"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F19",
+       "title": "Pilot drops when main opens",
+       "meaning": "Pilot goes out as the motor opens main gas.",
+       "causes": [
+        "Low thermo-voltage",
+        "Thermocouple fault or carbon",
+        "Low inlet pressure",
+        "Poor flame on thermocouple",
+        "Valve or high resistance in thermocurrent circuit"
+       ],
+       "checks": [
+        "Check inlet pressure under full fire",
+        "Clean/adjust pilot flame on thermocouple",
+        "Measure mV and circuit drop (red to yellow ≤ 2–3 mV)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F26",
+       "title": "Flame increase blocked (hot receiver)",
+       "meaning": "Flame cannot be raised after ignition because receiver is above about 60°C.",
+       "causes": [
+        "Receiver overheating"
+       ],
+       "checks": [
+        "Relocate/shield receiver; check venting"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F27",
+       "title": "No handset/Wi-Fi link 3 h",
+       "meaning": "No handset or Wi-Fi box connected to receiver for more than about 3 hours.",
+       "causes": [
+        "Handset batteries dead or out of range",
+        "Wi-Fi box offline"
+       ],
+       "checks": [
+        "Restore handset/Wi-Fi box and re-pair"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F28",
+       "title": "On-demand pilot shutoff",
+       "meaning": "Pilot shut off after no motor movement for the preset time, or electronics shut down on low battery.",
+       "causes": [
+        "Normal 7-day/on-demand pilot timeout",
+        "Low receiver battery"
+       ],
+       "checks": [
+        "Relight normally; replace batteries if low"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F31",
+       "title": "Receiver malfunction",
+       "meaning": "No electronic control of the fire.",
+       "causes": [
+        "Receiver failure"
+       ],
+       "checks": [
+        "Replace receiver and re-learn"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F41",
+       "title": "Wi-Fi box offline",
+       "meaning": "No power or Wi-Fi to the Wi-Fi box, or firmware needs updating.",
+       "causes": [
+        "Wi-Fi box unpowered",
+        "Router/Wi-Fi down",
+        "Outdated firmware"
+       ],
+       "checks": [
+        "Power-cycle Wi-Fi box and router",
+        "Update firmware from the app"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F42",
+       "title": "Router not reachable",
+       "meaning": "No Wi-Fi connection to router or phone not on the home network.",
+       "causes": [
+        "Router off",
+        "Phone on another network"
+       ],
+       "checks": [
+        "Check router and phone network"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F43",
+       "title": "No receiver connected",
+       "meaning": "Wi-Fi box cannot talk to the receiver.",
+       "causes": [
+        "Receiver–Wi-Fi box link lost"
+       ],
+       "checks": [
+        "Check cable/link between receiver and Wi-Fi box; re-pair"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F44",
+       "title": "Temperature sensor missing",
+       "meaning": "App shows N.a. for temperature.",
+       "causes": [
+        "No handset or sensor connected",
+        "Handset batteries dead"
+       ],
+       "checks": [
+        "Replace handset batteries / connect sensor"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F49",
+       "title": "Receiver software unsupported",
+       "meaning": "Receiver firmware not supported by the Wi-Fi box.",
+       "causes": [
+        "Software mismatch"
+       ],
+       "checks": [
+        "Contact manufacturer for compatible receiver/firmware"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F50",
+       "title": "Handset software unsupported",
+       "meaning": "Handset firmware not supported by the Wi-Fi box.",
+       "causes": [
+        "Software mismatch"
+       ],
+       "checks": [
+        "Contact manufacturer for compatible handset"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GV60 Wi-Fi software instructions (fault codes)",
+       "url": "https://www.valorfireplaces.com/media/Remote/GV60WIFI-Software-Instructions.pdf",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "Valor GV60WIFI Software Instructions pp.8-9"
+     ]
+    },
+    {
+     "id": "kingsman-fp-proflame2",
+     "type": "fireplace",
+     "name": "Kingsman — SIT ProFlame 2 IPI",
+     "models": [
+      "FDV200S",
+      "Kingsman ProFlame 2 IPI models (NE2/LPE2)"
+     ],
+     "codeDisplay": "Red LED on IFC; IFC beeps",
+     "codes": [
+      {
+       "code": "1 flash",
+       "title": "Low backup battery",
+       "meaning": "The IFC's red LED (SW1.1) pulses one blink when the AA backup pack is below about 4 V; the IFC also double-beeps on each remote command.",
+       "causes": [
+        "Weak or dead AA cells in the IFC battery pack",
+        "Corroded battery holder contacts"
+       ],
+       "checks": [
+        "Replace all 4 AA cells with fresh alkalines",
+        "Check battery pack lead at IFC X5 harness",
+        "Confirm AC adapter/120 V supply so the IFC is not running on batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2 flashes",
+       "title": "Pilot flame / flame-sense error",
+       "meaning": "Red LED pulses two blinks: the IFC sees a flame-sense problem with no pilot flame and no spark, usually a short or ground fault in the sensing circuit.",
+       "causes": [
+        "Flame sensor rod touching pilot hood or media",
+        "Glowing embers/media against the sensor",
+        "Shorted or pinched sensor lead",
+        "Poor ground between IFC, valve and pilot"
+       ],
+       "checks": [
+        "Clear any media touching the flame sensor",
+        "Check sensor ceramic for cracks and lead for chafing",
+        "Verify the yellow/green ground lead from the X5 harness to the valve body",
+        "Check continuity of sensor lead (IFC X3 to rod) and pilot hood to ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3 flashes",
+       "title": "Ignition lockout",
+       "meaning": "Red LED pulses three blinks after two failed ignition trials (about 60 s of spark, ~35 s pause, another 60 s) with no flame rectification.",
+       "causes": [
+        "No gas / air in line / low inlet pressure",
+        "Spark not reaching pilot hood",
+        "Dirty or mis-positioned flame sensor",
+        "Poor ground or loose sensor lead",
+        "Pilot solenoid (EV1) not opening"
+       ],
+       "checks": [
+        "Reset: turn system off with remote, wait a few seconds, turn back on (or remove/restore power)",
+        "Confirm gas on and inlet/manifold pressures to rating plate",
+        "Verify spark at pilot hood and ~1/8 in. electrode gap",
+        "Clean sensor rod and pilot hood; check ground lead",
+        "Measure EV1 (orange) pilot coil and IFC output to it"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2 beeps per command",
+       "title": "Low battery (audible)",
+       "meaning": "IFC beeps twice instead of once when it receives a remote command, indicating low backup battery voltage.",
+       "causes": [
+        "Backup AA cells below about 4 V"
+       ],
+       "checks": [
+        "Replace the AA cells in the IFC battery holder"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "sources": [
+      "Kingsman FDV200S manual (ProFlame 2 IFC 584.325 / 584.627)",
+      "Enviro/Sherwood 'Proflame Troubleshooting Manual' 50-4263 (Proflame 2 IFC Error Codes, p.11; troubleshooting pp.12-15)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ihp",
+   "name": "Innovative Hearth Products",
+   "family": [
+    "Superior",
+    "Astria",
+    "Lennox Hearth Products",
+    "Ironstrike"
+   ],
+   "equipment": [
+    {
+     "id": "ihp-fp-proflame2",
+     "type": "fireplace",
+     "name": "Superior direct-vent fireplaces — SIT ProFlame IPI",
+     "models": [
+      "DRT3535DEN-E",
+      "DRT3540DEN-E",
+      "DRT3545DEN-E",
+      "DRT3500-E",
+      "DRT2033",
+      "DRC2033",
+      "DRT6340",
+      "DRT6345",
+      "DRC6340",
+      "DRC6345"
+     ],
+     "codeDisplay": "Red LED on IFC; IFC beeps",
+     "codes": [
+      {
+       "code": "1 flash",
+       "title": "Low backup battery",
+       "meaning": "The IFC's red LED (SW1.1) pulses one blink when the AA backup pack is below about 4 V; the IFC also double-beeps on each remote command.",
+       "causes": [
+        "Weak or dead AA cells in the IFC battery pack",
+        "Corroded battery holder contacts"
+       ],
+       "checks": [
+        "Replace all 4 AA cells with fresh alkalines",
+        "Check battery pack lead at IFC X5 harness",
+        "Confirm AC adapter/120 V supply so the IFC is not running on batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2 flashes",
+       "title": "Pilot flame / flame-sense error",
+       "meaning": "Red LED pulses two blinks: the IFC sees a flame-sense problem with no pilot flame and no spark, usually a short or ground fault in the sensing circuit.",
+       "causes": [
+        "Flame sensor rod touching pilot hood or media",
+        "Glowing embers/media against the sensor",
+        "Shorted or pinched sensor lead",
+        "Poor ground between IFC, valve and pilot"
+       ],
+       "checks": [
+        "Clear any media touching the flame sensor",
+        "Check sensor ceramic for cracks and lead for chafing",
+        "Verify the yellow/green ground lead from the X5 harness to the valve body",
+        "Check continuity of sensor lead (IFC X3 to rod) and pilot hood to ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3 flashes",
+       "title": "Ignition lockout",
+       "meaning": "Red LED pulses three blinks after two failed ignition trials (about 60 s of spark, ~35 s pause, another 60 s) with no flame rectification.",
+       "causes": [
+        "No gas / air in line / low inlet pressure",
+        "Spark not reaching pilot hood",
+        "Dirty or mis-positioned flame sensor",
+        "Poor ground or loose sensor lead",
+        "Pilot solenoid (EV1) not opening"
+       ],
+       "checks": [
+        "Reset: turn system off with remote, wait a few seconds, turn back on (or remove/restore power)",
+        "Confirm gas on and inlet/manifold pressures to rating plate",
+        "Verify spark at pilot hood and ~1/8 in. electrode gap",
+        "Clean sensor rod and pilot hood; check ground lead",
+        "Measure EV1 (orange) pilot coil and IFC output to it"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2 beeps per command",
+       "title": "Low battery (audible)",
+       "meaning": "IFC beeps twice instead of once when it receives a remote command, indicating low backup battery voltage.",
+       "causes": [
+        "Backup AA cells below about 4 V"
+       ],
+       "checks": [
+        "Replace the AA cells in the IFC battery holder"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Superior DRT3500-E series installation & operation 901276-00",
+       "url": "https://ihp.us.com/wp-content/uploads/2024/08/901276-00_A_SUP_DRT3500-E_35-40-45_DEN-DEP_EL_DV_FP_IICO.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "Superior DRT/DRC2033 SIT ProFlame 901199-00",
+       "url": "https://ihp.us.com/wp-content/uploads/2022/03/901199-00_A_SUP_DRT_DRC2033_SIT-PF_DV_FP_IICO.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "Superior Signature DRT63/DRC63 care & operation 506010-10",
+       "url": "https://ihp.us.com/wp-content/uploads/2021/09/506010-10_NC_Superior_Signature_DRC63_DRT63__CO.pdf",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "IHP manuals 901276-00, 901199-00, 506010-10 (SIT ProFlame valve/remote)",
+      "Enviro/Sherwood 'Proflame Troubleshooting Manual' 50-4263 (Proflame 2 IFC Error Codes, p.11; troubleshooting pp.12-15)"
+     ],
+     "notes": "IHP manuals do not print an IFC flash table; codes are SIT's ProFlame 2 IFC codes."
+    }
+   ]
+  },
+  {
+   "id": "mendota",
+   "name": "Mendota",
+   "family": [
+    "Hearthstone"
+   ],
+   "equipment": [
+    {
+     "id": "mendota-fp-proflame2",
+     "type": "fireplace",
+     "name": "FullView inserts — SIT ProFlame II (IFC 0.584.665)",
+     "models": [
+      "FV44I",
+      "FV33I"
+     ],
+     "codeDisplay": "Red LED on IFC; IFC beeps",
+     "codes": [
+      {
+       "code": "1 flash",
+       "title": "Low backup battery",
+       "meaning": "The IFC's red LED (SW1.1) pulses one blink when the AA backup pack is below about 4 V; the IFC also double-beeps on each remote command.",
+       "causes": [
+        "Weak or dead AA cells in the IFC battery pack",
+        "Corroded battery holder contacts"
+       ],
+       "checks": [
+        "Replace all 4 AA cells with fresh alkalines",
+        "Check battery pack lead at IFC X5 harness",
+        "Confirm AC adapter/120 V supply so the IFC is not running on batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2 flashes",
+       "title": "Pilot flame / flame-sense error",
+       "meaning": "Red LED pulses two blinks: the IFC sees a flame-sense problem with no pilot flame and no spark, usually a short or ground fault in the sensing circuit.",
+       "causes": [
+        "Flame sensor rod touching pilot hood or media",
+        "Glowing embers/media against the sensor",
+        "Shorted or pinched sensor lead",
+        "Poor ground between IFC, valve and pilot"
+       ],
+       "checks": [
+        "Clear any media touching the flame sensor",
+        "Check sensor ceramic for cracks and lead for chafing",
+        "Verify the yellow/green ground lead from the X5 harness to the valve body",
+        "Check continuity of sensor lead (IFC X3 to rod) and pilot hood to ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3 flashes",
+       "title": "Ignition lockout",
+       "meaning": "Red LED pulses three blinks after two failed ignition trials (about 60 s of spark, ~35 s pause, another 60 s) with no flame rectification.",
+       "causes": [
+        "No gas / air in line / low inlet pressure",
+        "Spark not reaching pilot hood",
+        "Dirty or mis-positioned flame sensor",
+        "Poor ground or loose sensor lead",
+        "Pilot solenoid (EV1) not opening"
+       ],
+       "checks": [
+        "Reset: turn system off with remote, wait a few seconds, turn back on (or remove/restore power)",
+        "Confirm gas on and inlet/manifold pressures to rating plate",
+        "Verify spark at pilot hood and ~1/8 in. electrode gap",
+        "Clean sensor rod and pilot hood; check ground lead",
+        "Measure EV1 (orange) pilot coil and IFC output to it"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2 beeps per command",
+       "title": "Low battery (audible)",
+       "meaning": "IFC beeps twice instead of once when it receives a remote command, indicating low backup battery voltage.",
+       "causes": [
+        "Backup AA cells below about 4 V"
+       ],
+       "checks": [
+        "Replace the AA cells in the IFC battery holder"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "FV44i installation & operating instructions 85-03-01057",
+       "url": "https://mendotahearth.com/resources/85-03-01057-S%20FV44I%20INSTALLATION%20AND%20OPERATING%20INSTRUCTIONS%200226.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "Mendota FV44I manual 85-03-01057-S (ProFlame II module 0.584.665, 885 valve)",
+      "Enviro/Sherwood 'Proflame Troubleshooting Manual' 50-4263 (Proflame 2 IFC Error Codes, p.11; troubleshooting pp.12-15)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "enviro",
+   "name": "Enviro (Sherwood Industries)",
+   "family": [
+    "Urbana"
+   ],
+   "equipment": [
+    {
+     "id": "enviro-fp-proflame2",
+     "type": "fireplace",
+     "name": "Gas inserts, stoves & fireplaces — SIT ProFlame 2 IPI",
+     "models": [
+      "Q4",
+      "Urbana U30",
+      "Urbana U37",
+      "Urbana U50"
+     ],
+     "codeDisplay": "Red LED at SW1.1 on IFC; IFC beeps",
+     "codes": [
+      {
+       "code": "1 flash",
+       "title": "Low backup battery",
+       "meaning": "The IFC's red LED (SW1.1) pulses one blink when the AA backup pack is below about 4 V; the IFC also double-beeps on each remote command.",
+       "causes": [
+        "Weak or dead AA cells in the IFC battery pack",
+        "Corroded battery holder contacts"
+       ],
+       "checks": [
+        "Replace all 4 AA cells with fresh alkalines",
+        "Check battery pack lead at IFC X5 harness",
+        "Confirm AC adapter/120 V supply so the IFC is not running on batteries"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2 flashes",
+       "title": "Pilot flame / flame-sense error",
+       "meaning": "Red LED pulses two blinks: the IFC sees a flame-sense problem with no pilot flame and no spark, usually a short or ground fault in the sensing circuit.",
+       "causes": [
+        "Flame sensor rod touching pilot hood or media",
+        "Glowing embers/media against the sensor",
+        "Shorted or pinched sensor lead",
+        "Poor ground between IFC, valve and pilot"
+       ],
+       "checks": [
+        "Clear any media touching the flame sensor",
+        "Check sensor ceramic for cracks and lead for chafing",
+        "Verify the yellow/green ground lead from the X5 harness to the valve body",
+        "Check continuity of sensor lead (IFC X3 to rod) and pilot hood to ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3 flashes",
+       "title": "Ignition lockout",
+       "meaning": "Red LED pulses three blinks after two failed ignition trials (about 60 s of spark, ~35 s pause, another 60 s) with no flame rectification.",
+       "causes": [
+        "No gas / air in line / low inlet pressure",
+        "Spark not reaching pilot hood",
+        "Dirty or mis-positioned flame sensor",
+        "Poor ground or loose sensor lead",
+        "Pilot solenoid (EV1) not opening"
+       ],
+       "checks": [
+        "Reset: turn system off with remote, wait a few seconds, turn back on (or remove/restore power)",
+        "Confirm gas on and inlet/manifold pressures to rating plate",
+        "Verify spark at pilot hood and ~1/8 in. electrode gap",
+        "Clean sensor rod and pilot hood; check ground lead",
+        "Measure EV1 (orange) pilot coil and IFC output to it"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2 beeps per command",
+       "title": "Low battery (audible)",
+       "meaning": "IFC beeps twice instead of once when it receives a remote command, indicating low backup battery voltage.",
+       "causes": [
+        "Backup AA cells below about 4 V"
+       ],
+       "checks": [
+        "Replace the AA cells in the IFC battery holder"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Q4 owner's manual C-14446",
+       "url": "https://enviro.com/custom_content/docs/manuals/C-14446%20Instruction%20Q4%20Owners%20Manual.pdf",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "Enviro/Sherwood 'Proflame Troubleshooting Manual' 50-4263 (Proflame 2 IFC Error Codes, p.11; troubleshooting pp.12-15)",
+      "Enviro Q4 owner's manual C-14446"
+     ],
+     "notes": "Urbana models can carry an optional Wi-Fi dongle on IFC X0A. The 50-4263 guide also covers running the IFC in manual CPI mode without a remote."
+    }
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@ import json, glob, os, re, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BAD_HOSTS = re.compile(r"drive\.google|docs\.google|manualslib|scribd|manualzz|pdfcoffee|yumpu|dokumen|issuu", re.I)
-TYPES = {"furnace", "ac_hp", "air_handler", "ductless", "water_heater", "tankless"}
+TYPES = {"furnace", "ac_hp", "air_handler", "ductless", "water_heater", "tankless", "fireplace"}
 SEV = {"info", "warning", "lockout", "safety"}
 
 brands, trees, problems = {}, [], []
@@ -88,7 +88,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "data", "decode_*.json"))):
         if b.get("link") and not t.get("link"): t["link"] = b["link"]
         for rb in b.get("related", []) or []:  # sister brands whose serial rules get a model-match boost
             if rb not in t.setdefault("related", []): t["related"].append(rb)
-        cat = "water" if re.search(r"tank_wh|tankless", path) else "hvac"
+        cat = "water" if re.search(r"tank_wh|tankless", path) else ("fireplace" if "fireplace" in path else "hvac")
         if b.get("notes") and not t.get("notes"): t["notes"] = b["notes"]
         for k in ("serial", "model"):
             for r in b.get(k, []):
@@ -100,7 +100,7 @@ json.dump({"brands": list(dec.values())}, open(os.path.join(ROOT, "app", "decode
 print(f"decoder brands={len(dec)} serial_rules={sum(len(b['serial']) for b in dec.values())} model_rules={sum(len(b['model']) for b in dec.values())}")
 
 # ---- manual library ----
-GOOD = re.compile(r"(shareddocs\.com|hvacpartners\.com|carrier\.com|bryant\.com|payne\.com|icpusa|heil|tempstar|comfortmaker|johnsoncontrols\.com|york\.com|coleman|luxaire|trane|americanstandardair\.com|lennox|alliedair|armstrongair|ducane|airease|daikin|goodmanmfg\.com|amana|rheem|ruud|nortek|bosch|mylinkdrive|mitsubishi|fujitsu|lghvac|lg\.com|samsung|gree|midea|mrcool|panasonic|toshiba|hotwater\.com|statewaterheaters|americanwaterheater|lochinvar|bradfordwhite|rinnai|navien|noritz|takagi|emerson|copeland|resideo|honeywell|aosmith|whiterodgers|scene7\.com|cdn\.globalimageserver\.com|nordyne\.com|reliancewaterheaters\.com|files\.hvacnavigator\.com|yorknow\.com|servicesgateway\.carrier\.com|fgai\d*\.ocecdn\.oraclecloud\.com|ocedev-fgai\d*\.ocecdn\.oraclecloud\.com|geappliances\.com|senville\.com)", re.I)
+GOOD = re.compile(r"(shareddocs\.com|hvacpartners\.com|carrier\.com|bryant\.com|payne\.com|icpusa|heil|tempstar|comfortmaker|johnsoncontrols\.com|york\.com|coleman|luxaire|trane|americanstandardair\.com|lennox|alliedair|armstrongair|ducane|airease|daikin|goodmanmfg\.com|amana|rheem|ruud|nortek|bosch|mylinkdrive|mitsubishi|fujitsu|lghvac|lg\.com|samsung|gree|midea|mrcool|panasonic|toshiba|hotwater\.com|statewaterheaters|americanwaterheater|lochinvar|bradfordwhite|rinnai|navien|noritz|takagi|emerson|copeland|resideo|honeywell|aosmith|whiterodgers|scene7\.com|cdn\.globalimageserver\.com|nordyne\.com|reliancewaterheaters\.com|files\.hvacnavigator\.com|yorknow\.com|servicesgateway\.carrier\.com|fgai\d*\.ocecdn\.oraclecloud\.com|ocedev-fgai\d*\.ocecdn\.oraclecloud\.com|geappliances\.com|senville\.com|napoleon\.com|heatnglo\.com|heatilator\.com|majesticproducts\.com|monessenhearth\.com|hearthnhome\.com|quadrafire\.com|regency-fire\.com|regency\-fire|fpxfireplaces|fireplacex\.com|travisindustries\.com|travisdealer|lopistoves\.com|avalonfireplaces\.com|valorfireplaces\.com|valorgas|kingsman|empirecomfort\.com|empirehearth\.com|empireinsider\.com|stwebdocsp01\.blob\.core\.windows\.net|forgenflame\.com|hearthstonetech\.com|jotulgroup\.com|archgard\.com|kozyheat\.com|sierraflame\.com|oqrikssliotecpjtjeuf\.supabase\.co|americanhearth\.com|whitemountainhearth|vermontcastings\.com|majesticfireplaces|montigo\.com|mendotahearth\.com|hearthstonestoves\.com|jotul\.com|enviro\.com|townandcountryfireplaces\.com|astria|ihp\.us\.com|iheartfire|superiorfireplaces|sitproflame|sitgroup\.it|mertik|maxitrol\.com|skytechpg\.com|desatech|rinnai|dimplex)", re.I)
 KINDS = {"install","service","service_facts","product_data","owner","wiring","parts"}
 clean = lambda x: re.sub(r"[\s\-/.]+", "", str(x).upper())
 lib, seen, rejected = [], set(), 0

@@ -1,0 +1,332 @@
+{
+  "brands": [
+    {
+      "id": "hht",
+      "name": "Hearth & Home Technologies",
+      "aliases": ["Heat & Glo", "Heat-N-Glo", "Heatilator", "Quadra-Fire", "Majestic", "Monessen", "Vermont Castings"],
+      "notes": "HHT serial numbers are sequential (10 digits, usually starting 00, e.g. on recall notices) and do not carry a readable date code; HHT technical service can date a unit from the serial.",
+      "model": [
+        {
+          "id": "hht-heatnglo-insert-supreme-grand",
+          "label": "Heat & Glo Supreme / SupremeX / Grand gas insert",
+          "type": "Gas fireplace insert",
+          "re": "^(?<series>SUPREMEX|SUPREME|SUPRM|GRAND)(?<kind>I)(?<size>\\d{2})(?<lp>LP)?(?<variant>BIR)?(?<ign>IFT|IPI|SP|C)?$",
+          "decode": {
+            "series": {"label": "Series", "map": {"SUPREMEX": "Heat & Glo SupremeX", "SUPREME": "Heat & Glo Supreme", "SUPRM": "Heat & Glo Supreme (propane model spelling)", "GRAND": "Heat & Glo Grand"}},
+            "kind": {"label": "Product type", "map": {"I": "Gas fireplace insert (I = insert)"}},
+            "size": {"label": "Size class (number in model name)"},
+            "lp": {"label": "Fuel", "map": {"LP": "Propane (factory LP model)"}},
+            "variant": {"label": "Variant code", "map": {"BIR": "BIR variant (listed separately on the rating plate; meaning not stated in manual)"}},
+            "ign": {"label": "Ignition / control system", "map": {"IFT": "IntelliFire Touch intermittent pilot ignition (IPI)", "IPI": "Intermittent pilot ignition", "SP": "Standing (millivolt) pilot", "C": "IntelliFire Plus electronic ignition"}}
+          },
+          "confidence": "medium",
+          "source": "HHT install manual 2532-980 (SUPREME-I25/30/35-IFT, -BIR, SUPRM-I30LP-IFT); 2696-980 (SUPREMEX-I30/I35, -BIR); owner manual 2206-901 (GRAND-I35-C / -SP, SUPREME-I30-C / -SP: standing pilot and IntelliFire Plus systems), downloads.hearthnhome.com",
+          "notes": "IFT and SP are stated outright in the manuals. C = IntelliFire Plus is inferred: manual 2206-901 covers only -C and -SP models and only two ignition systems, standing pilot and IntelliFire Plus. No LP in the model means the factory gas type is on the rating plate (usually NG).",
+          "tests": [
+            {"in": "SUPREME-I30-IFT", "fields": {"Series": "Heat & Glo Supreme", "Size class (number in model name)": "30", "Ignition / control system": "IntelliFire Touch intermittent pilot ignition (IPI)"}},
+            {"in": "SUPRM-I30LP-IFT", "fields": {"Fuel": "Propane (factory LP model)", "Product type": "Gas fireplace insert (I = insert)"}},
+            {"in": "GRAND-I35-SP", "fields": {"Series": "Heat & Glo Grand", "Ignition / control system": "Standing (millivolt) pilot"}},
+            {"in": "SUPREMEX-I35BIR", "fields": {"Series": "Heat & Glo SupremeX", "Size class (number in model name)": "35"}}
+          ]
+        },
+        {
+          "id": "hht-heatnglo-6k-8k",
+          "label": "Heat & Glo 6K / 8K gas fireplace",
+          "type": "Gas fireplace",
+          "re": "^(?<series>6K|8K)(?<lp>LP)?$",
+          "decode": {
+            "series": {"label": "Series", "map": {"6K": "Heat & Glo 6K", "8K": "Heat & Glo 8K"}},
+            "lp": {"label": "Fuel", "map": {"LP": "Propane (factory LP model)"}}
+          },
+          "confidence": "medium",
+          "source": "Heat & Glo owner manual 2581-981 (models 6K, 6K-LP, 8K, 8K-LP; IntelliFire Touch intermittent pilot), downloads.hearthnhome.com",
+          "tests": [
+            {"in": "6K-LP", "fields": {"Series": "Heat & Glo 6K", "Fuel": "Propane (factory LP model)"}},
+            {"in": "8K", "fields": {"Series": "Heat & Glo 8K"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "napoleon",
+      "name": "Napoleon",
+      "aliases": ["Wolf Steel", "Continental Fireplaces"],
+      "model": [
+        {
+          "id": "napoleon-gas-nomenclature",
+          "label": "Napoleon gas fireplace / insert / stove",
+          "type": "Gas fireplace, insert or stove",
+          "re": "^(?<series>GDIX|GDIG|GDI|GDS|BX|BL|GX|B)(?<size>\\d{1,4})(?<fuel>[NP])(?<opts>[A-Z]{0,3}?)(?<ign>EA|E)?(?<rev>\\d)?$",
+          "decode": {
+            "series": {"label": "Series", "map": {"BX": "Ascent X direct-vent fireplace", "BL": "Ascent Linear direct-vent fireplace", "B": "Ascent direct-vent fireplace", "GX": "Napoleon direct-vent fireplace (GX series)", "GDI": "Direct-vent gas fireplace insert", "GDIX": "Direct-vent gas fireplace insert", "GDIG": "Direct-vent gas fireplace insert", "GDS": "Direct-vent gas stove"}},
+            "size": {"label": "Size / model number"},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}},
+            "opts": {"label": "Option letters (e.g. T, TR; see manual)"},
+            "ign": {"label": "Ignition", "map": {"E": "Electronic ignition (SIT)", "EA": "Alternate electronic ignition (Dexen H3V, 2021 supply-chain alternate)"}},
+            "rev": {"label": "Revision"}
+          },
+          "confidence": "medium",
+          "source": "Napoleon installation manuals W415-2944 (BX36NTRE natural gas / BX36PTRE propane) and W415-2920 (BX42NTRE / BX42PTRE), napoleon.com; Napoleon technical bulletin TBF-007N (BL36NTE-1 / BL46NTE = SIT electronic ignition, BL36NTEA-1 / BL46NTEA = Dexen alternate); CPSC recall 09-063 (GDI44 = propane gas fireplace insert)",
+          "notes": "The letter right after the size is the fuel (N/P). A trailing E means electronic ignition; no E usually means a millivolt model, but the manuals don't state this outright, so it isn't decoded. GX and GDS series names come only from manual titles.",
+          "tests": [
+            {"in": "BX36NTRE", "fields": {"Series": "Ascent X direct-vent fireplace", "Fuel": "Natural gas", "Ignition": "Electronic ignition (SIT)", "Size / model number": "36"}},
+            {"in": "BL36NTEA-1", "fields": {"Series": "Ascent Linear direct-vent fireplace", "Ignition": "Alternate electronic ignition (Dexen H3V, 2021 supply-chain alternate)", "Revision": "1"}},
+            {"in": "GDI44P", "fields": {"Series": "Direct-vent gas fireplace insert", "Fuel": "Propane (LP)"}},
+            {"in": "BX42PTRE", "fields": {"Fuel": "Propane (LP)", "Size / model number": "42"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regency",
+      "name": "Regency (FPI)",
+      "aliases": ["Regency", "FPI Fireplace Products International", "Fireplace Products International"],
+      "serial": [
+        {
+          "id": "regency-prefix-seq",
+          "label": "Regency 9-digit serial (3-digit product prefix + 6-digit sequence)",
+          "re": "^(?<prefix>221|223|313|315|379|385|498|500)(?<seq>\\d{6})$",
+          "decode": {
+            "prefix": {"label": "Product prefix", "map": {"379": "L390E gas insert", "385": "HZI390E gas insert", "498": "U39E-11 Ultimate gas stove", "500": "E18E-11 Energy gas insert", "221": "Ultimate U37/U39 gas stove (recall serial range)", "223": "Ultimate U37/U39 gas stove (recall serial range)", "313": "Ultimate U37/U39 gas stove (recall serial range)", "315": "Ultimate U37/U39 gas stove (recall serial range)"}},
+            "seq": {"label": "Sequence number"}
+          },
+          "confidence": "medium",
+          "source": "Regency manuals' rating-label copies: L390E/HZI390E (serial pre-printed 379 / 385), U39E-11 (498, 'start serial sequence at 498000001'), E18E-11 (500), assets.regency-fire.com; CPSC recall 18-155 Regency Ultimate U37/U39 (9-digit ranges 221…, 223…, 313…, 315…)",
+          "notes": "No date code. The first 3 digits identify the product label and the remaining 6 digits are a sequence. Older Regency units on the same recall used 5-digit serials. Only documented prefixes are listed.",
+          "tests": [
+            {"in": "498001234", "fields": {"Product prefix": "U39E-11 Ultimate gas stove", "Sequence number": "001234"}},
+            {"in": "385012345", "fields": {"Product prefix": "HZI390E gas insert"}}
+          ]
+        }
+      ],
+      "model": [
+        {
+          "id": "regency-gas-nomenclature",
+          "label": "Regency gas insert / stove (L, HZI, U, E series)",
+          "type": "Gas fireplace insert or stove",
+          "re": "^(?<series>HZI|L|U|E)(?<num>\\d{2,3})(?<sfx>EB|E)(?<fuel>NG|LP)?(?<rev>\\d{1,2})?$",
+          "decode": {
+            "series": {"label": "Series", "map": {"HZI": "Horizon-family gas insert (HZI)", "L": "Liberty-family gas insert (L)", "U": "Ultimate direct-vent gas stove", "E": "Energy gas insert"}},
+            "num": {"label": "Model number"},
+            "sfx": {"label": "Suffix", "map": {"E": "E", "EB": "EB (variant listed beside E model)"}},
+            "fuel": {"label": "Fuel", "map": {"NG": "Natural gas", "LP": "Propane (LP)"}},
+            "rev": {"label": "Design revision"}
+          },
+          "confidence": "medium",
+          "source": "Regency owners & installation manuals: L390E/HZI390E (L390E-NG / L390EB-NG / HZI390E-LP …), U39E-11 Ultimate freestanding stove (U39E-NG11 / U39E-LP11), E18E-11 Energy gas insert (E18E-NG11 / E18E-LP11), assets.regency-fire.com",
+          "notes": "The NG/LP after the dash is the factory gas type, and digits after it (e.g. 11) are the design revision. The E suffix is NOT an ignition code: the L390E is a millivolt standing-pilot insert. The Liberty and Horizon family names are not printed in the L390E/HZI390E manual. U and E are named in their manuals.",
+          "tests": [
+            {"in": "U39E-NG11", "fields": {"Series": "Ultimate direct-vent gas stove", "Fuel": "Natural gas", "Design revision": "11"}},
+            {"in": "HZI390E-LP", "fields": {"Series": "Horizon-family gas insert (HZI)", "Fuel": "Propane (LP)", "Model number": "390"}},
+            {"in": "E18E-LP11", "fields": {"Series": "Energy gas insert", "Fuel": "Propane (LP)"}},
+            {"in": "L390EB-NG", "fields": {"Suffix": "EB (variant listed beside E model)", "Fuel": "Natural gas"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "travis",
+      "name": "Travis Industries",
+      "aliases": ["Fireplace Xtrordinair", "FPX", "Lopi", "Avalon", "DaVinci"],
+      "model": [
+        {
+          "id": "travis-trv-k",
+          "label": "Fireplace Xtrordinair / Lopi 564-864 gas fireplace or insert (TRV / CF, nnK)",
+          "type": "Gas fireplace or insert",
+          "re": "^(?<series>\\d{3})(?<vent>TRV|CF)(?<cap>\\d{2})K",
+          "decode": {
+            "series": {"label": "Platform number"},
+            "vent": {"label": "Vent / face", "map": {"TRV": "Top or rear vent (TRV)", "CF": "Clean Face"}},
+            "cap": {"label": "Max input", "kind": "kbtu"}
+          },
+          "confidence": "low",
+          "source": "fireplacex.com product page '564 TRV 25K Deluxe' (TRV = top or rear vent; max input 25,000 BTU/h); fireplacex.com '564 TRV 25K Clean Face Deluxe'; Lopi (Travis) manual titles '564CF 25K' / '564CF 35K'",
+          "notes": "Travis model names are product names and don't include the fuel. NG/LP and ignition are on the label. The nnK = max input in thousands of BTU/h is confirmed only for the 564 TRV 25K.",
+          "tests": [
+            {"in": "564 TRV 25K", "fields": {"Vent / face": "Top or rear vent (TRV)", "Max input": "25,000 BTU/h", "Platform number": "564"}},
+            {"in": "564CF 35K", "fields": {"Vent / face": "Clean Face", "Max input": "35,000 BTU/h"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valor",
+      "name": "Valor (Miles Industries)",
+      "aliases": ["Valor", "Miles Industries", "Kingsman"],
+      "serial": [
+        {
+          "id": "valor-model-fuel-seq",
+          "label": "Valor serial (model number + N/P + 5-digit sequence)",
+          "re": "^(?<model>\\d{3,4})(?<fuel>[NP])(?<seq>\\d{5})$",
+          "decode": {
+            "model": {"label": "Base model number"},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}},
+            "seq": {"label": "Sequence number"}
+          },
+          "confidence": "medium",
+          "source": "Valor H5 recall notice (valorfireplaces.com/recalls/h5-recall.php: serials 1100N10000–1100N12173, 1100P20000–1100P21132, 1150N10000…, 1150P20000…); sample lighting/rating card in Valor manual 4005877 (model 739MN, serial '739N 10000')",
+          "notes": "No date code. The serial repeats the base model number and gas type, and the sequence appears to start at 10000 for natural gas and 20000 for propane. CPSC recall notices quote only the 5-digit part (e.g. 20001–21502).",
+          "tests": [
+            {"in": "1150P20412", "fields": {"Base model number": "1150", "Fuel": "Propane (LP)", "Sequence number": "20412"}},
+            {"in": "739N 10057", "fields": {"Fuel": "Natural gas"}}
+          ]
+        }
+      ],
+      "model": [
+        {
+          "id": "valor-model-fuel",
+          "label": "Valor gas fireplace / insert",
+          "type": "Gas fireplace or insert",
+          "re": "^(?<series>\\d{3,4})(?<ver>[A-Z]{1,3}?)(?<fuel>[NP])$",
+          "decode": {
+            "series": {"label": "Series", "map": {"534": "Horizon direct-vent fireplace", "1100": "H5 direct-vent zero-clearance fireplace", "1150": "H5 direct-vent zero-clearance fireplace (1150 model)", "1500": "L1 linear direct-vent zero-clearance fireplace", "1600": "L1 2-sided direct-vent zero-clearance fireplace", "1200": "Direct-vent zero-clearance fireplace (1200)"}, "required": true},
+            "ver": {"label": "Version / media letters", "map": {"JL": "J-version, log set", "IR": "I-version, rock set", "*": "Version letters (see manual)"}},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}}
+          },
+          "confidence": "medium",
+          "source": "Valor installation & owner's manuals: H5 1100JN/JP & 1150JLN/JLP, L1 1500JN/JP, L1 2-sided 1600JN/JP, Horizon 534JLN/JLP (logs) & 534IRN/IRP (rocks), 1200EAN/EAP, valorfireplaces.com",
+          "notes": "The last letter N/P is the gas type (stated on each manual cover). The letters between the number and the gas type are the version. JL vs IR means logs vs rocks on the Horizon 534. Only listed series numbers match.",
+          "tests": [
+            {"in": "1150JLP", "fields": {"Series": "H5 direct-vent zero-clearance fireplace (1150 model)", "Fuel": "Propane (LP)"}},
+            {"in": "534IRN", "fields": {"Series": "Horizon direct-vent fireplace", "Version / media letters": "I-version, rock set", "Fuel": "Natural gas"}},
+            {"in": "1500JN", "fields": {"Series": "L1 linear direct-vent zero-clearance fireplace", "Fuel": "Natural gas"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empire",
+      "name": "Empire Comfort Systems",
+      "aliases": ["Empire", "Empire Hearth", "White Mountain Hearth", "American Hearth"],
+      "serial": [
+        {
+          "id": "empire-yyww",
+          "label": "Empire (YYWW + sequence)",
+          "re": "^(?<year>\\d{2})(?<week>\\d{2})(?<seq>\\d{3,9})$",
+          "from": 1995, "to": 2027,
+          "decode": {
+            "year": {"kind": "yy"},
+            "week": {},
+            "seq": {"label": "Sequence"}
+          },
+          "confidence": "low",
+          "source": "Empire Hearth FAQ (empirehearth.com/faqs): first two digits of the serial = year of manufacture, next two = week of that year",
+          "notes": "The FAQ gives the YYWW meaning but not the total serial length, so the length here is permissive, and many other brands' numeric YYWW/YYMM serials also fit. Confidence is set low so this rule ranks first only when the model is recognised as Empire. The rule covers numeric serials only. Verify with Empire for units older than the late 1990s.",
+          "tests": [
+            {"in": "2114012345", "years": [2021], "week": 14},
+            {"in": "1945678", "years": [2019], "week": 45}
+          ]
+        }
+      ],
+      "model": [
+        {
+          "id": "empire-dv-bv-nomenclature",
+          "label": "Empire / White Mountain Hearth direct-vent and B-vent gas fireplace / insert",
+          "type": "Gas fireplace or insert",
+          "re": "^(?<vent>DV|BV)(?<series>[A-Z]{1,2})(?<size>\\d{2})(?<style>[A-Z]{2,3})(?<ctl>[3579])(?<opt>\\d)(?<sfx>[A-Z]{0,2}?)(?<fuel>[NP])?(?<rev>\\d)?$",
+          "decode": {
+            "vent": {"label": "Venting", "map": {"DV": "Direct vent", "BV": "B-vent (natural vent)"}},
+            "series": {"label": "Series letters"},
+            "size": {"label": "Size (nominal, in.)"},
+            "style": {"label": "Style / firebox code"},
+            "ctl": {"label": "Ignition / control system", "map": {"3": "Millivolt standing pilot", "5": "Direct ignition", "7": "Intermittent pilot ignition (IPI)", "9": "Multifunction remote control system"}},
+            "opt": {"label": "Option digit"},
+            "sfx": {"label": "Option letters (K, F, L…; see manual)"},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}},
+            "rev": {"label": "Revision"}
+          },
+          "confidence": "medium",
+          "source": "Empire manuals (empireinsider.com / americanhearth.com, linked from empirehearth.com/docs/manuals): DVP36FP3(0-3)(N,P)-5 'millivolt standing pilot' / DVP36FP7x 'intermittent pilot' / DVP36FP9x 'remote control'; BVD34/36FP30 millivolt, FP50 direct ignition, FP70 IPI (B-vent ZC fireplace); DVCD(36,42)FP3(0,1)K = MV, FP7(0,1)K = IP; DVCX42FP91K = multifunction remote; DVCT(30,35)CBN95(N,P)-2 = fireplace insert models",
+          "notes": "The digit after the style letters (FP, BP, CBP, CBN…) is the control system, and the digit after it is an option code. The N/P before the -revision is the gas type. Tahoe DVCT30/35CBN models are inserts and DVCT36/40CBP models are zero-clearance fireplaces.",
+          "tests": [
+            {"in": "DVP36FP32N-5", "fields": {"Venting": "Direct vent", "Size (nominal, in.)": "36", "Ignition / control system": "Millivolt standing pilot", "Fuel": "Natural gas", "Revision": "5"}},
+            {"in": "BVD36FP70FN-2", "fields": {"Venting": "B-vent (natural vent)", "Ignition / control system": "Intermittent pilot ignition (IPI)"}},
+            {"in": "DVCX42FP91KP-3", "fields": {"Ignition / control system": "Multifunction remote control system", "Fuel": "Propane (LP)"}},
+            {"in": "DVCT30CBN95N-2", "fields": {"Style / firebox code": "CBN", "Ignition / control system": "Multifunction remote control system"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ihp",
+      "name": "Innovative Hearth Products",
+      "aliases": ["Superior", "Astria", "Lennox Hearth", "IHP"],
+      "model": [
+        {
+          "id": "ihp-superior-drt-drc",
+          "label": "Superior DRT/DRC direct-vent gas fireplace",
+          "type": "Gas fireplace (direct vent)",
+          "re": "^(?<series>DRT|DRC)(?<gen>\\d{2})(?<size>\\d{2})(?<flue>D)(?<ign>[EM])(?<fuel>[NP])(?<rev>[A-Z])?$",
+          "decode": {
+            "series": {"label": "Series", "map": {"DRT": "Superior DRT direct-vent fireplace", "DRC": "Superior DRC direct-vent fireplace"}},
+            "gen": {"label": "Platform (e.g. 35 = DRT3500 family)"},
+            "size": {"label": "Size (nominal, in.)"},
+            "flue": {"label": "Flue", "map": {"D": "Dual flue"}},
+            "ign": {"label": "Ignition", "map": {"E": "Electronic (IPI/CPI)", "M": "Millivolt"}},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}},
+            "rev": {"label": "Revision letter"}
+          },
+          "confidence": "medium",
+          "source": "IHP manual 901276-00 Superior DRT3500-E (parts list: DRT3540DEN-E = 40\" Dual Flue, Elec, NG; DRT3540DEP-E = … LP; valve pre-wired 'for both millivolt and electronic models'); DRT3500 Smart Sheet 785817M (electronic ignition, IPI/CPI switch), ihp.us.com",
+          "notes": "E and N/P are stated in the parts list. M = millivolt is inferred from the manual's reference to millivolt models and the common DMN listing, and has not been confirmed on an IHP parts list.",
+          "tests": [
+            {"in": "DRT3540DEN-E", "fields": {"Size (nominal, in.)": "40", "Flue": "Dual flue", "Ignition": "Electronic (IPI/CPI)", "Fuel": "Natural gas"}},
+            {"in": "DRC3535DMP", "fields": {"Series": "Superior DRC direct-vent fireplace", "Ignition": "Millivolt", "Fuel": "Propane (LP)"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jotul",
+      "name": "Jøtul",
+      "aliases": ["Jotul", "Jøtul North America"],
+      "model": [
+        {
+          "id": "jotul-gi-gf",
+          "label": "Jøtul GI (insert) / GF (stove) gas models",
+          "type": "Gas insert or stove",
+          "re": "^(?<kind>GI|GF)(?<num>\\d{3})(?<vent>DV|BV)(?<gen>II)?(?<ign>IPI|MV)?",
+          "decode": {
+            "kind": {"label": "Product type", "map": {"GI": "Direct-vent gas fireplace insert", "GF": "Gas stove"}},
+            "num": {"label": "Model number"},
+            "vent": {"label": "Venting", "map": {"DV": "Direct vent", "BV": "B-vent (natural vent)"}},
+            "gen": {"label": "Generation", "map": {"II": "Series II"}},
+            "ign": {"label": "Ignition", "map": {"IPI": "Intermittent pilot ignition", "MV": "Millivolt standing pilot"}}
+          },
+          "confidence": "medium",
+          "source": "Jøtul Gas Planning Guide Rev. D (GI models listed as direct-vent fireplace inserts, GF models as direct-vent / B-vent stoves; DV and BV defined), jotul.com; Jøtul manual titles GI 635 IPI, GI 645 DV MV, GF 300 IPI, GF 160 DV IPI",
+          "tests": [
+            {"in": "GI 635 DV IPI", "fields": {"Product type": "Direct-vent gas fireplace insert", "Venting": "Direct vent", "Ignition": "Intermittent pilot ignition"}},
+            {"in": "GF 400 BV", "fields": {"Product type": "Gas stove", "Venting": "B-vent (natural vent)"}},
+            {"in": "GI 450 DV II", "fields": {"Generation": "Series II"}}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rinnai",
+      "name": "Rinnai",
+      "aliases": [],
+      "model": [
+        {
+          "id": "rinnai-ex-dv-wall-furnace",
+          "label": "Rinnai EX direct-vent wall furnace (EX-CT/DT series)",
+          "type": "Direct-vent gas wall furnace (room heater)",
+          "re": "^EX(?<cap>\\d{2})(?<series>CT|DT|C)(?<fuel>[NP])?$",
+          "decode": {
+            "cap": {"label": "Nominal input (approx.)", "kind": "kbtu"},
+            "series": {"label": "Series", "map": {"CT": "EX CT series", "DT": "EX DT series", "C": "EX C series"}},
+            "fuel": {"label": "Fuel", "map": {"N": "Natural gas", "P": "Propane (LP)"}}
+          },
+          "confidence": "medium",
+          "source": "Rinnai EX38CT (RHFE-1005FTA2) Installation and Operation Manual 200000074, media.rinnai.us (Direct Vent Wall Furnace; input high 38,400 NG / 36,500 LP); rinnai.us product pages EX38CTN / EX38CTP",
+          "notes": "The Rinnai EX series are direct-vent wall furnaces, not decorative fireplaces. The two digits are about the maximum input in thousands of BTU/h (EX38 = 38,400 NG).",
+          "tests": [
+            {"in": "EX38CTP", "fields": {"Nominal input (approx.)": "38,000 BTU/h", "Fuel": "Propane (LP)", "Series": "EX CT series"}},
+            {"in": "EX22CTN", "fields": {"Fuel": "Natural gas"}}
+          ]
+        }
+      ]
+    }
+  ]
+}

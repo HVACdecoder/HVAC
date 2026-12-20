@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "368273885a28";
+const VERSION = "951f0b5aafa0";
 const PRECACHE = [
-  ["./", "c16c127c5fe89a86", 46798],
+  ["./", "ad0359ef318c7518", 46825],
   ["./about-tab.js", "d92b7e77fabc4ba0", 6350],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
@@ -23,10 +23,10 @@ const PRECACHE = [
   ["./barcode/LICENSE-zxing-wasm.txt", "8eec0f8ef302d4df", 1249],
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
-  ["./data.json", "2ef1fd2be7123a07", 702070],
+  ["./data.json", "7cac29b2f677a6d7", 759707],
   ["./decode-ui.js", "7d607ad1ceaaf29f", 192639],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
-  ["./decoders.json", "5f9fe78f364023a5", 186505],
+  ["./decoders.json", "e7c09d7c2739db3a", 198661],
   ["./fonts/OFL-Archivo.txt", "c3c8402eec0e31dc", 4503],
   ["./fonts/archivo.woff2", "e3a28eade21a900c", 90104],
   ["./heic/LICENSE-heic-to.txt", "dbd7222d8026e5d6", 8177],
@@ -37,7 +37,7 @@ const PRECACHE = [
   ["./icon-maskable-512.png", "ebc0bc76e2679541", 15440],
   ["./icon.svg", "375c8c57a94a35f4", 405],
   ["./manifest.webmanifest", "2c56bbc25bdac9c5", 1371],
-  ["./manuals.json", "e48fed97a72a80ff", 8946509],
+  ["./manuals.json", "24af0e62b747ba9e", 10220337],
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
   ["./ocr/eng-traineddata.js", "12c77fc6690dea2d", 3937274],
@@ -53,7 +53,7 @@ const PRECACHE = [
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],
   ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
   ["./pwa.js", "b6edaff629aa9f54", 18768],
-  ["./testmodes.json", "1957d746583d14db", 111676],
+  ["./testmodes.json", "24cb98c22221f734", 125625],
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/pt-data.json", "5bf00616a3be2a8a", 42090],

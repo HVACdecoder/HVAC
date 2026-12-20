@@ -1,0 +1,488 @@
+{
+ "match": [
+  {
+   "equipmentId": "fpc-sit-proflame2-ifc",
+   "prefixes": [
+    "0584325",
+    "0584627",
+    "0584665"
+   ],
+   "source": "IFC part numbers in Kingsman FDV200S and Mendota FV44I parts lists"
+  },
+  {
+   "equipmentId": "fpc-sit-proflame1-dfc",
+   "prefixes": [
+    "DFC"
+   ],
+   "source": "Napoleon W415-10008679"
+  },
+  {
+   "equipmentId": "fpc-mertik-gv60-beeps",
+   "prefixes": [
+    "GV60"
+   ],
+   "source": "Maxitrol G60-TS-EN-05.2005"
+  },
+  {
+   "equipmentId": "fpc-mertik-gv60-fcodes",
+   "prefixes": [
+    "GV60WIFI",
+    "VALOR10"
+   ],
+   "source": "Valor GV60WIFI Software Instructions"
+  },
+  {
+   "equipmentId": "fpc-americanflame-af4000-ipi",
+   "prefixes": [
+    "AF4000"
+   ],
+   "source": "American Flame AF-4000 troubleshooting guide"
+  },
+  {
+   "equipmentId": "fpc-skytech-receiver",
+   "prefixes": [
+    "RX60",
+    "3301P2",
+    "5320P"
+   ],
+   "source": "Skytech RX60 / 3301P2 / 5320P instructions"
+  },
+  {
+   "equipmentId": "hht-intellifire-touch",
+   "prefixes": [
+    "TRILLIANT25",
+    "TRILLIANT30",
+    "TRILLIANT35",
+    "IFTECM"
+   ],
+   "source": "Majestic Trilliant owner's manual 2571-981"
+  },
+  {
+   "equipmentId": "hht-intellifire-touch-wifi",
+   "prefixes": [
+    "IFTWFM"
+   ],
+   "source": "HHT IFT Field Service Guide"
+  },
+  {
+   "equipmentId": "hht-intellifire-plus",
+   "prefixes": [
+    "350TRSI",
+    "550TRSI",
+    "6TRSI",
+    "SOHON",
+    "XLRN",
+    "XLRPB",
+    "GRL850"
+   ],
+   "source": "HHT IntelliFire Plus Troubleshooting Guide (international edition) model table"
+  },
+  {
+   "equipmentId": "napoleon-fp-proflame2",
+   "prefixes": [
+    "BX42NTRE",
+    "BX42PTRE",
+    "TLVX50",
+    "TLVX62"
+   ],
+   "source": "Napoleon W415-2920, W415-10008679"
+  },
+  {
+   "equipmentId": "napoleon-fp-gv60",
+   "prefixes": [
+    "BX42NTRE",
+    "BX42PTRE",
+    "TLVX50",
+    "TLVX62"
+   ],
+   "source": "Napoleon W415-2920, W415-10008679 (Maxitrol system)"
+  },
+  {
+   "equipmentId": "regency-fp-proflame2",
+   "prefixes": [
+    "HRI6E",
+    "LRI6E",
+    "U31NG",
+    "U31LP",
+    "GI27LE",
+    "L540E",
+    "HZI540E"
+   ],
+   "source": "Regency manuals 919-936, 919-435, 920-767, 919-252"
+  },
+  {
+   "equipmentId": "regency-fp-gv60",
+   "prefixes": [
+    "HRI3E",
+    "LRI3E"
+   ],
+   "source": "Regency GV60 user guide 919-713"
+  },
+  {
+   "equipmentId": "valor-fp-gv60",
+   "prefixes": [
+    "GV60PLUS",
+    "GV60MAX",
+    "GV60SYMAX"
+   ],
+   "source": "Valor GV60 remote manuals"
+  },
+  {
+   "equipmentId": "valor-fp-valor10",
+   "prefixes": [
+    "GV60WIFI",
+    "VALOR10"
+   ],
+   "source": "Valor GV60WIFI Software Instructions"
+  },
+  {
+   "equipmentId": "kingsman-fp-proflame2",
+   "prefixes": [
+    "FDV200S"
+   ],
+   "source": "Kingsman FDV200S manual"
+  },
+  {
+   "equipmentId": "ihp-fp-proflame2",
+   "prefixes": [
+    "DRT3535",
+    "DRT3540",
+    "DRT3545",
+    "DRT2033",
+    "DRC2033",
+    "DRT6340",
+    "DRT6345",
+    "DRC6340",
+    "DRC6345"
+   ],
+   "source": "IHP manuals 901276-00, 901199-00, 506010-10"
+  },
+  {
+   "equipmentId": "mendota-fp-proflame2",
+   "prefixes": [
+    "FV44I",
+    "FV33I"
+   ],
+   "source": "Mendota FV44I manual 85-03-01057"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "fpc-sit-proflame2-ifc",
+    "napoleon-fp-proflame2",
+    "regency-fp-proflame2",
+    "kingsman-fp-proflame2",
+    "ihp-fp-proflame2",
+    "mendota-fp-proflame2",
+    "enviro-fp-proflame2"
+   ],
+   "prefixes": [],
+   "name": "Remote pairing (IFC learn)",
+   "purpose": "Pairs a ProFlame 2 handset to the IFC module.",
+   "steps": [
+    "Make sure the IFC has power (adapter or 4xAA backup).",
+    "Press the IFC SW1 (or remote reset/sync) button until it beeps 3 times — amber LED shows it is ready.",
+    "Within about 10 seconds press ON on the handset.",
+    "IFC beeps 4 times = paired."
+   ],
+   "exit": "Automatic after the 4 beeps (or after the ~10 s window closes).",
+   "warnings": [
+    "The burner can light as soon as the handset is paired and turned on — keep clear of the firebox."
+   ],
+   "source": "https://assets.regency-fire.com/getattachment/4cfe9fbe-5f36-4e8c-b90e-b0fd590a0b56/Gi27LE-English-Manual.aspx (remote sync) / Enviro/Sherwood Proflame Troubleshooting Manual 50-4263 pp.9-11"
+  },
+  {
+   "equipmentIds": [
+    "fpc-sit-proflame2-ifc",
+    "napoleon-fp-proflame2",
+    "regency-fp-proflame2",
+    "kingsman-fp-proflame2",
+    "ihp-fp-proflame2",
+    "mendota-fp-proflame2",
+    "enviro-fp-proflame2"
+   ],
+   "prefixes": [],
+   "name": "Lockout reset",
+   "purpose": "Clears a 3-flash ignition lockout so the IFC will try again.",
+   "steps": [
+    "Press the handset ON/OFF to turn the system off.",
+    "Wait a few seconds (some manuals say 5 minutes to clear gas), then turn it back on.",
+    "Alternative in manual mode: lower flame to OFF with the down arrow, wait 2 s, then raise it.",
+    "Watch the LED: repeated 3 flashes means the cause is still there."
+   ],
+   "exit": "Ignition restarts on the ON command.",
+   "warnings": [
+    "Do not keep resetting repeatedly — gas can collect in the firebox; find the cause."
+   ],
+   "source": "https://assets.regency-fire.com/getattachment/4cfe9fbe-5f36-4e8c-b90e-b0fd590a0b56/Gi27LE-English-Manual.aspx (lockout reset) / Enviro/Sherwood Proflame Troubleshooting Manual 50-4263 pp.9-11"
+  },
+  {
+   "equipmentIds": [
+    "fpc-sit-proflame2-ifc",
+    "napoleon-fp-proflame2",
+    "regency-fp-proflame2",
+    "kingsman-fp-proflame2",
+    "ihp-fp-proflame2",
+    "mendota-fp-proflame2",
+    "enviro-fp-proflame2"
+   ],
+   "prefixes": [],
+   "name": "Manual test run without remote (CPI mode)",
+   "purpose": "Runs the burner from the IFC without a handset to check ignition, valve and burner.",
+   "steps": [
+    "Press SW1 until it beeps 3 times.",
+    "Within 10 seconds press SW1 again — 3 more beeps; the IFC is now unpaired, in CPI (standing pilot) mode, and lights the burner on high.",
+    "To shut the main burner off, remove the green X4 block (or open the switch wired to X4).",
+    "To shut the pilot off, remove power from the IFC.",
+    "Re-pair the handset afterwards (SW1 then ON)."
+   ],
+   "exit": "Remove power, then re-pair the remote.",
+   "warnings": [
+    "Flame sensing stays active — this does not bypass any safety.",
+    "Fan, lights and flame modulation do not work in this mode."
+   ],
+   "source": "Enviro/Sherwood Proflame Troubleshooting Manual 50-4263 pp.9-11 ('If you are without a remote and wish to test the unit') / https://assets.regency-fire.com/getattachment/4cfe9fbe-5f36-4e8c-b90e-b0fd590a0b56/Gi27LE-English-Manual.aspx (divorce remote → CPI mode)"
+  },
+  {
+   "equipmentIds": [
+    "hht-intellifire-touch"
+   ],
+   "prefixes": [
+    "TRILLIANT25",
+    "TRILLIANT30",
+    "TRILLIANT35"
+   ],
+   "name": "IFT-ECM lockout reset",
+   "purpose": "Clears a red/green ECM lockout code after the cause is fixed.",
+   "steps": [
+    "Note the red:green code on the ECM LED first.",
+    "Set the ECM 3-position switch (or appliance reset switch) to OFF.",
+    "Wait 5 minutes for gas to clear.",
+    "Set the switch to ON or REMOTE — ECM beeps once and shows 3 green flashes on a good start.",
+    "Start from the remote/wall switch; if it locks out again, troubleshoot the code."
+   ],
+   "exit": "Normal operation once restarted.",
+   "warnings": [
+    "Do not cycle the ECM switch more than once in 5 minutes — gas may collect."
+   ],
+   "source": "Majestic Trilliant owner's manual 2571-981 Rev. H (IFT-ECM reset)"
+  },
+  {
+   "equipmentIds": [
+    "hht-intellifire-touch"
+   ],
+   "prefixes": [],
+   "name": "Pair RC400 / RC150 to IFT-ECM",
+   "purpose": "Links the IntelliFire Touch remote or wall control to the ECM.",
+   "steps": [
+    "Set ECM switch to REMOTE: green LED blinks 3 times, then a beep (wait if it keeps slow-blinking — it is finding a clear channel).",
+    "Press and release the ECM pairing button: one beep, green LED blinks for 14 s.",
+    "RC400: tap the gray bar at the top of the screen, then the pairing icon. RC150: press its pairing button with a paper clip (its LED blinks red).",
+    "A double beep from the ECM confirms pairing; repeat if the 14 s window expires.",
+    "Pair the ACM (accessory module) the same way after installing it."
+   ],
+   "exit": "Automatic after the double beep.",
+   "source": "HHT IFT Field Service Guide (remote pairing section) / IFT-RC150 and IFT-ACM installation instructions"
+  },
+  {
+   "equipmentIds": [
+    "hht-intellifire-touch"
+   ],
+   "prefixes": [
+    "TRILLIANT25",
+    "TRILLIANT30",
+    "TRILLIANT35"
+   ],
+   "name": "Cold Climate (pilot-only) mode",
+   "purpose": "Lights and holds only the pilot to warm the firebox and reduce condensation.",
+   "steps": [
+    "Press and hold the ECM Pilot button for 1 second and release.",
+    "ECM gives 2 green blinks and 2 beeps, then lights and proves the pilot.",
+    "To end: hold Pilot 1 s again — 1 green blink, 1 beep, pilot shuts off.",
+    "Can also be toggled from a paired RC400 or RC150."
+   ],
+   "exit": "Pilot button again, or from the remote.",
+   "source": "Majestic Trilliant owner's manual 2571-981 Rev. H (IFT-ECM operation)"
+  },
+  {
+   "equipmentIds": [
+    "hht-intellifire-touch"
+   ],
+   "prefixes": [],
+   "name": "Power vent function test",
+   "purpose": "Confirms the ECM, ACM and power vent sequence correctly.",
+   "steps": [
+    "After installing the power vent and re-pairing, touch Turn Flame ON on the RC400 (or upper switch on RC150).",
+    "A 2-minute pre-purge countdown should show; the vent runs, then pilot and main light.",
+    "Turn the flame off: pilot and main go out and the vent keeps running about 20 minutes.",
+    "If the countdown icon is missing or a 5R:1G code appears, troubleshoot the power vent wiring/pressure switch."
+   ],
+   "exit": "Ends with flame off and post-purge.",
+   "source": "HHT IFT Field Service Guide (Powervent Appliance Function Testing)"
+  },
+  {
+   "equipmentIds": [
+    "hht-intellifire-plus"
+   ],
+   "prefixes": [],
+   "name": "IntelliFire Plus lockout reset and module test run",
+   "purpose": "Resets a locked-out IPI+ module and runs it from the module switch.",
+   "steps": [
+    "Lockout shows as red-then-green flashes; nothing responds.",
+    "Slide the module switch to OFF, then back to REMOTE to reset.",
+    "For a test without remote/wall switch: slide to ON — pilot then burner light; the HI/LO slide adjusts flame (only if no remote is programmed, after a 10 s delay).",
+    "Watch the module during the retry to catch the 1/2/3-flash code at the moment of failure."
+   ],
+   "exit": "Return the switch to REMOTE.",
+   "warnings": [
+    "Turn the switch OFF before unplugging any component — otherwise the stepper motor may stay in its last position."
+   ],
+   "source": "HHT IntelliFire Plus Troubleshooting Guide (international edition 11/30/2010), 'IPI Plus Noteworthy'"
+  },
+  {
+   "equipmentIds": [
+    "fpc-mertik-gv60-beeps",
+    "napoleon-fp-gv60",
+    "regency-fp-gv60",
+    "valor-fp-gv60"
+   ],
+   "prefixes": [
+    "HRI3E",
+    "LRI3E"
+   ],
+   "name": "Receiver code learning (GV60)",
+   "purpose": "Teaches the GV60 receiver the handset's code after a replacement or loss of link.",
+   "steps": [
+    "Press and hold the receiver reset button (tool may be needed) until you hear 2 tones — a short then a longer one.",
+    "Release after the second, longer tone.",
+    "Within 20 seconds press the small-flame (down) button on the handset.",
+    "Two short beeps (or one more long tone, depending on receiver) confirm the code; one long beep only = learning failed or wiring fault."
+   ],
+   "exit": "Automatic.",
+   "source": "https://www.valorfireplaces.com/media/pdfs/manuals/GV60_Madrona_Troubleshoot.pdf (remedy A1) / Regency 919-713"
+  },
+  {
+   "equipmentIds": [
+    "fpc-mertik-gv60-beeps",
+    "napoleon-fp-gv60",
+    "regency-fp-gv60",
+    "valor-fp-gv60",
+    "valor-fp-valor10"
+   ],
+   "prefixes": [],
+   "name": "GV60 electrical checks (battery, thermocouple, magnet drop-out)",
+   "purpose": "Meter tests that separate battery, thermocouple, receiver and valve faults.",
+   "steps": [
+    "Battery box: DC volts from the last receiver pin to ground — 5.8 to 6.4 V is good; below 5.8 V replace all 4 AA cells.",
+    "Thermocouple: pilot lit, mV from receiver RED terminal to ground — about 8–13 mV (10–15 mV per Mertik training); low = pilot flame/pressure/connections, then thermocouple.",
+    "Receiver loss: mV across RED and YELLOW terminals — about 2 mV; above 3–4 mV replace the receiver.",
+    "Magnet drop-out: run pilot only for 1 minute, shut gas off and time the valve click — about 25–30 s is normal, under 15 s is a weak magnet (YELLOW should fall from ~12 mV to ~2 mV).",
+    "Check inlet/manifold pressure at high fire against the rating plate."
+   ],
+   "exit": "N/A — measurements only.",
+   "warnings": [
+    "Do not hold the safety magnet open or jumper the thermocouple circuit to run the burner."
+   ],
+   "source": "https://www.valorfireplaces.com/media/training/Basic-Troubleshooting-Maxitrol-GV60.pdf"
+  },
+  {
+   "equipmentIds": [
+    "fpc-americanflame-af4000-ipi"
+   ],
+   "prefixes": [
+    "AF4000"
+   ],
+   "name": "Learn handset / clear memory / set gas type",
+   "purpose": "Pairs the handset and sets NG/LP on the AF-4000 main control module.",
+   "steps": [
+    "Module switch must be on REMOTE.",
+    "Learn: press and release LEARN (1 beep), then within 10 s set the handset MODE to ON — 4 rapid beeps = learned.",
+    "Clear memory: hold LEARN about 10 s until 3 long beeps, then re-learn.",
+    "Gas type: hold LEARN about 20 s — short (1 s) beep = LP, long (3 s) beep = NG."
+   ],
+   "exit": "Automatic.",
+   "source": "American Flame AF-4000 'EI & Deluxe System Trouble Shooting Guide' pp.6-7"
+  },
+  {
+   "equipmentIds": [
+    "fpc-skytech-receiver"
+   ],
+   "prefixes": [
+    "RX60",
+    "3301P2",
+    "5320P"
+   ],
+   "name": "Match receiver to transmitter (learn)",
+   "purpose": "Programs the Skytech receiver to the handset's security code.",
+   "steps": [
+    "Set the receiver slide switch to REMOTE (it will not learn in OFF).",
+    "Press the LEARN button through the hole in the receiver and release — receiver beeps.",
+    "Then press the handset MODE (or any) button; a change in beeping confirms the code.",
+    "If it fails, wait 1–2 minutes for the timer to reset and repeat."
+   ],
+   "exit": "Automatic.",
+   "source": "Skytech 3301P2 / 5320P / RX60 instructions (Learning transmitter to receiver)"
+  },
+  {
+   "equipmentIds": [],
+   "prefixes": [
+    "DVCP32BP3",
+    "DVCP36BP3",
+    "DVCP42BP3",
+    "DVCC32BP3",
+    "DVCC36BP3",
+    "DVCC42BP3",
+    "FDV200S"
+   ],
+   "name": "Millivolt (standing pilot) thermopile check",
+   "purpose": "Measures thermopile and thermocouple output on millivolt valves to find weak generators, switches or valves.",
+   "steps": [
+    "Light the pilot; confirm the flame covers the thermopile and thermocouple.",
+    "Thermopile open-circuit: valve knob held in PILOT, remote/wall switch OFF, meter on TH-TP and TP terminals — Empire spec 350 mV minimum, Kingsman spec 325 mV minimum.",
+    "Closed-circuit: knob ON, switch ON — Empire spec more than 200 mV; if OK and main will not light, suspect the valve.",
+    "Thermocouple (Empire): with pilot lit, below 15 mV replace the thermocouple; above 15 mV and pilot won't hold → valve.",
+    "Switch circuit: if the burner lights when the wall-switch wires are briefly joined at the switch (then at the valve), the switch or wiring is at fault."
+   ],
+   "exit": "N/A — measurements only.",
+   "warnings": [
+    "Only the ON/OFF switch circuit is ever jumpered — never the thermocouple or pilot safety."
+   ],
+   "source": "Empire Tahoe Premium manual 39583-0-0918 'Millivolt Standing Pilot Troubleshooting' / Kingsman FDV200S manual 'Troubleshooting the Gas Control System'"
+  },
+  {
+   "equipmentIds": [],
+   "prefixes": [
+    "TC42",
+    "TC36"
+   ],
+   "name": "Wall switch / remote pairing (Town & Country)",
+   "purpose": "Links the T&C wall switch to the fireplace and the handset to the wall switch.",
+   "steps": [
+    "Set the wall switch selector to Remote.",
+    "Hold the wall switch Program button (paper clip) up to 10 s — it beeps 5 times; release. Fireplace beeps 3 + 3 = linked.",
+    "Press Program once (3 beeps), then press handset ON/OFF within 60 s — wall switch beeps 3 times = handset linked.",
+    "Basic wall switch: same, but the beeps come from the module.",
+    "If a neighbouring fireplace responds, repeat step 2 to move to another of the 3 channels."
+   ],
+   "exit": "Automatic.",
+   "source": "Town & Country TC42 D2 installation manual 100000364 (Linking Remote Handset to the Fireplace)"
+  },
+  {
+   "equipmentIds": [],
+   "prefixes": [
+    "6000TRXI"
+   ],
+   "name": "Original IntelliFire lockout reset",
+   "purpose": "Resets the first-generation IntelliFire module (no LED code) after a 60 s ignition lockout.",
+   "steps": [
+    "After 60 s of spark without flame rectification the module locks out (no flash code).",
+    "Wait 5 minutes for gas to clear.",
+    "Turn the main switch OFF, then ON."
+   ],
+   "exit": "Ignition restarts.",
+   "source": "HHT IntelliFire (IPI) Troubleshooting Guide, 'Intermittent Pilot Basics'"
+  }
+ ],
+ "none": []
+}
