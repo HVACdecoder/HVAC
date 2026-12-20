@@ -1,8 +1,8 @@
-/* Recall lookup: search the bundled CPSC recall list by brand, model or keyword. */
+/* Recall lookup: search the bundled recall list (CPSC + Health Canada) by brand, model or keyword. */
 (window.HVACTools = window.HVACTools || []).push({
   id: 'recalls',
   title: 'Recall lookup',
-  summary: 'Search official CPSC recalls for HVAC and water heaters',
+  summary: 'Search CPSC and Health Canada recalls for HVAC, water heaters, boilers, fireplaces and generators',
   order: 35,
   render(el, ctx) {
     const esc = ctx.esc;
@@ -13,7 +13,7 @@
 .rc-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--line);margin-inline-end:4px}`;
       document.head.appendChild(st);
     }
-    el.innerHTML = `<div class="rc"><p class="meta">Official U.S. CPSC recall notices bundled with the app. Search by brand, model number or product (e.g. "goodman", "AWUF", "boiler", "water heater"). Decoded units are checked automatically on the Decode tab.</p>
+    el.innerHTML = `<div class="rc"><p class="meta">Official U.S. CPSC and Health Canada recall notices bundled with the app. Search by brand, model number or product (e.g. "goodman", "AWUF", "boiler", "water heater"). Decoded units are checked automatically on the Decode tab.</p>
       <input id="rc-q" type="search" placeholder="Brand, model or product" autocomplete="off" aria-label="Search recalls"><div id="rc-out" aria-live="polite"></div></div>`;
     const out = el.querySelector('#rc-out'), q = el.querySelector('#rc-q');
     const draw = () => {

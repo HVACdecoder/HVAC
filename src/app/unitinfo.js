@@ -65,8 +65,8 @@
     return [...new Set([...byPre, ...byEq])];
   }
 
-  // Unit age from the printed manufacture date (preferred) or the decoded serial date
-  function ageHtml(brandId, model) {
+  // Manufacture date: printed on the plate (preferred) or decoded from the serial. -> {y, mo, from, serial}
+  function mfgDate(brandId, model) {
     const st = typeof window.__hvacDecodeState === 'function' ? window.__hvacDecodeState() : null;
     let y = null, mo = null, from = '';
     if (st && st.plateDate && st.plateDate.y) { y = st.plateDate.y; mo = st.plateDate.mo; from = 'printed on the plate'; }
@@ -77,6 +77,49 @@
         if (top && top.years && top.years.length === 1) { y = top.years[0]; mo = top.month || null; from = 'decoded from the serial'; }
       } catch (e) {}
     }
+    return { y, mo, from, serial: (st && st.serial) || '' };
+  }
+
+  // Recalls & safety notices (tools/recalls.js; data from CPSC, Health Canada, manufacturers)
+  function recallHtml(brandId, model) {
+    const R = window.HVACRecalls;
+    if (!R) return '';
+    if (!R.ready) return '<p class="meta" id="unit-recalls">Checking recall notices…</p>';
+    const md = mfgDate(brandId, model);
+    let hits = [];
+    try { hits = R.check({ brand: brandId || null, model, serial: md.serial, year: md.y, month: md.mo }) || []; } catch (e) {}
+    const src = r => r.source === 'Health Canada' ? 'Health Canada' : r.source === 'manufacturer' ? 'Manufacturer' : 'CPSC';
+    if (!hits.length) {
+      const n = R.count ? R.count() : (R.all ? R.all().length : 0), newest = R.newest ? R.newest() : '';
+      return `<p class="meta" id="unit-recalls">No recalls found for this model (checked ${n} notices, CPSC + Health Canada${newest ? ', through ' + esc(newest) : ''}). Not a guarantee — older or unlisted notices may still apply.</p>`;
+    }
+    const range = r => {
+      const s = r.serial || {}, bits = [];
+      if (s.dates && (s.dates.from || s.dates.to)) bits.push(`made ${esc(s.dates.from || '…')} to ${esc(s.dates.to || '…')}`);
+      if (s.soldTo) bits.push(`sold up to ${esc(s.soldTo)}`);
+      if (s.text) bits.push(`serials: ${esc(s.text)}`);
+      return bits.length ? `<p class="meta"><b>Affected range:</b> ${bits.join('; ')}</p>` : '';
+    };
+    const item = x => {
+      const r = x.recall, likely = x.certainty === 'likely';
+      const why = likely ? (/serial/.test(x.match) ? 'model and serial in range' : /date/.test(x.match) ? 'model and build date in range' : 'model listed in the notice')
+        : (r.conditional ? 'model listed, but the notice has a condition the app cannot check' : /^brand/.test(x.match) ? 'brand-wide notice — check the serial/date range' : 'check the serial/date range');
+      const links = [`<a href="${esc(r.url)}" rel="noopener" target="_blank">${src(r)} notice</a>`];
+      if (r.urlCA && r.urlCA !== r.url) links.push(`<a href="${esc(r.urlCA)}" rel="noopener" target="_blank">Health Canada notice</a>`);
+      if (r.modelSource) links.push(`<a href="${esc(r.modelSource)}" rel="noopener" target="_blank">Manufacturer model list</a>`);
+      return `<div class="rc-item"><p><span class="rc-cert ${likely ? 'rc-likely' : 'rc-possible'}">${likely ? 'Likely' : 'Possible — check the serial/date range'}</span> <b>${esc(r.title)}</b><br><span class="meta">${esc(r.date)} · ${src(r)}${r.country === 'both' ? ' + Health Canada' : ''} · ${esc(why)}</span></p>
+        <p><b>Hazard:</b> ${esc(r.hazard)}</p><p><b>Remedy:</b> ${esc(r.remedy)}</p>${range(r)}
+        ${r.notes ? `<p class="meta">${esc(r.notes)}</p>` : ''}${r.contact ? `<p class="meta"><b>Contact:</b> ${esc(r.contact)}</p>` : ''}<p>${links.join(' · ')}</p></div>`;
+    };
+    const anyLikely = hits.some(x => x.certainty === 'likely');
+    return `<div class="box ${anyLikely ? 'warn' : 'rc-maybe'}" id="unit-recalls"><b>${anyLikely ? 'This unit appears to be under a safety recall' : 'Possible recall — check the details'}</b>
+      ${hits.slice(0, 6).map(item).join('')}${hits.length > 6 ? `<p class="meta">${hits.length - 6} more notice(s) — search the Recalls tool.</p>` : ''}
+      <p class="meta">${md.y ? `Checked against a build date of ${md.mo ? md.mo + '/' : ''}${md.y} (${esc(md.from)}). ` : 'No build date known — add the serial to narrow this down. '}Confirm on the notice with the full model and serial before telling the customer.</p></div>`;
+  }
+
+  // Unit age from the printed manufacture date (preferred) or the decoded serial date
+  function ageHtml(brandId, model) {
+    const { y, mo, from } = mfgDate(brandId, model);
     if (!y) return '';
     const now = new Date(), months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - (mo || 6));
     if (months < -2) return '';
@@ -108,6 +151,7 @@
     const sets = codeSets(mdl, brandId);
     const { modes, none } = modesFor(mdl, sets.map(x => x.e.id));
     const h = [];
+    const rc = recallHtml(brandId, mdl); if (rc) h.push('<h3>Recalls &amp; safety notices</h3>' + rc);
     const ageBox = ageHtml(brandId, mdl); if (ageBox) h.push('<h3>Unit age</h3>' + ageBox);
     if (sets.length) {
       h.push(`<h3>Error codes for this unit</h3>`);
@@ -155,5 +199,5 @@
     if (window.openEq) window.openEq(brand, eq);
   });
 
-  window.HVACUnit = { html, codeSets, modesFor, onReady: f => (TM ? f() : ready.push(f)) };
+  window.HVACUnit = { html, codeSets, modesFor, recallHtml, mfgDate, onReady: f => (TM ? f() : ready.push(f)) };
 })();

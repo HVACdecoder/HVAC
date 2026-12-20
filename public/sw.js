@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "12aea0fff0d8";
+const VERSION = "28e916b0549e";
 const PRECACHE = [
-  ["./", "722dbf4ba9cff9a1", 54415],
+  ["./", "43cb592b3ca19643", 54804],
   ["./about-tab.js", "a0f85a0539dfff38", 10562],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
@@ -24,8 +24,8 @@ const PRECACHE = [
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
-  ["./data.json", "f47b779ba1db66a1", 1681658],
-  ["./decode-ui.js", "8de7e50fea2d86f2", 248532],
+  ["./data.json", "58749ce66e48d809", 1681658],
+  ["./decode-ui.js", "4967c581c84c2ddc", 246966],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "8036efe26f2d6ba5", 265077],
   ["./fonts/OFL-Archivo.txt", "c3c8402eec0e31dc", 4503],
@@ -67,13 +67,13 @@ const PRECACHE = [
   ["./tools/parts-sources.json", "7b441e0fe60955ee", 125702],
   ["./tools/pt-data.json", "5bf00616a3be2a8a", 42090],
   ["./tools/pt.js", "ea1e69ff724ce1cf", 36261],
-  ["./tools/recall-tool.js", "6f05e270678eaa1e", 3069],
-  ["./tools/recalls.js", "6fa74bc94f9a3db8", 8745],
-  ["./tools/recalls.json", "dffce75d304abdfe", 163883],
+  ["./tools/recall-tool.js", "b701431b2c29d82c", 3147],
+  ["./tools/recalls.js", "76ecf3386ef5dec9", 10088],
+  ["./tools/recalls.json", "6394e7af5ec67524", 300013],
   ["./tools/warranty.json", "8476e82a639d9d4b", 21090],
   ["./tools/xref-tool.js", "c1fdeb8bd8b88ef6", 3839],
   ["./tools/xref.json", "4bdd4afe299add25", 3315121],
-  ["./unitinfo.js", "c648504c680b07a8", 9766]
+  ["./unitinfo.js", "2c8ff4bbb0ea0a48", 13673]
 ];
 // @@BUILD-END@@
 

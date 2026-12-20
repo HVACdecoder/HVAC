@@ -285,3 +285,52 @@ if os.path.exists(_rp):
 
 json.dump(tm, open(os.path.join(ROOT, "app", "testmodes.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 print("testmodes: match", len(tm["match"]), "modes", len(tm["modes"]), "none", len(tm["none"]))
+
+# ---- Recalls & safety notices: data/recalls.json -> app/tools/recalls.json (shape read by app/tools/recalls.js) ----
+def _rclean(p): return re.sub(r"[^A-Z0-9?]", "", str(p).upper())
+def _generic(m):  # too short / plain number to identify a unit without the brand
+    return len(m) < 4 or (m.isdigit() and len(m) <= 5)
+_rp = os.path.join(ROOT, "data", "recalls.json")
+if os.path.exists(_rp):
+    try:
+        _rd = json.load(open(_rp))
+        _rout, _manual = [], 0
+        for e in _rd["recalls"]:
+            exact = []
+            for m in e.get("exactModels", []):
+                c = _rclean(m)
+                if c and c not in exact: exact.append(c)
+            pre = []
+            for m in e.get("models", []):
+                c = _rclean(m)
+                if c and c not in exact and c not in pre: pre.append(c)
+            r = {"id": e["id"], "title": e["title"], "date": e["date"], "agency": e["source"], "source": e["source"],
+                 "country": e["country"], "url": e["url"], "brands": e.get("brands", []), "brandNames": e.get("names", []) or ["(unbranded)"],
+                 "product": e.get("product") or ", ".join(t.replace("_", " ") for t in e.get("types", [])), "types": e.get("types", []),
+                 "hazard": e["hazard"], "remedy": e["remedy"], "contact": e.get("contact", "")}
+            for k in ("urlCA", "modelSource", "notes", "units", "conditionalModels", "modelPattern"):
+                if e.get(k): r[k] = e[k]
+            for k in ("allModels", "requireBrand", "conditional"):
+                if e.get(k): r[k] = True
+            gen = [m for m in pre + exact if _generic(m.replace("?", ""))]
+            if gen and not r.get("allModels"):
+                if r["brands"]: r["requireBrand"] = True          # short codes only count with the brand
+                else:                                              # no app brand to check: drop the short codes
+                    pre = [m for m in pre if m not in gen]; exact = [m for m in exact if m not in gen]
+                    if not pre and not exact and not r.get("modelPattern"):
+                        r["manual"] = True; _manual += 1         # listed in the recall tool, never auto-matched
+            if r.get("allModels") and not (e.get("serialRanges") or e.get("made") or e.get("sold") or e.get("serials")):
+                r["manual"] = True; _manual += 1   # brand-wide notice with no serial/date limits: would flag every unit of the brand
+            r["models"] = {"prefixes": pre, "exact": exact}
+            ser = {"ranges": e.get("serialRanges") or None, "dates": e.get("made") or None}
+            if e.get("serialIncomplete"): ser["incomplete"] = True
+            if e.get("serials"): ser["text"] = e["serials"]
+            if (e.get("sold") or {}).get("to"): ser["soldTo"] = e["sold"]["to"]
+            r["serial"] = ser
+            _rout.append(r)
+        _newest = max(x["date"] for x in _rout)
+        json.dump({"generated": _rd.get("generated", ""), "newest": _newest,
+                   "source": "CPSC (cpsc.gov / saferproducts.gov API), Health Canada (recalls-rappels.canada.ca) and manufacturer recall pages. Hazard/remedy text paraphrased.",
+                   "recalls": _rout}, open(os.path.join(ROOT, "app", "tools", "recalls.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        print("recalls:", len(_rout), "manual-only:", _manual, "newest:", _newest)
+    except Exception as e: print("PROBLEM: recalls", e)

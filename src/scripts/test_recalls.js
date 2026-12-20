@@ -1,5 +1,6 @@
 // Tests for app/tools/recalls.json + app/tools/recalls.js.  Usage: node scripts/test_recalls.js
-// Cases are built from model/serial data printed in the CPSC notices.
+// Cases are built from model/serial data printed in the CPSC / Health Canada notices (serials made up to fall in or out of range).
+// app/tools/recalls.json is generated from data/recalls.json by scripts/merge.py.
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const toolsDir = path.join(__dirname, '..', 'app', 'tools');
 const R = require(path.join(toolsDir, 'recalls.js'));
@@ -11,17 +12,22 @@ const ok = (cond, msg) => { if (cond) pass++; else { fail++; console.log('FAIL '
 const ids = new Set();
 for (const r of data.recalls) {
   const where = r.id || JSON.stringify(r).slice(0, 60);
-  ok(/^cpsc-\d{2}-\d{3}$/.test(r.id), `${where}: id format`);
+  ok(/^(cpsc-\d{2}-\d{3}|hc-\d+)$/.test(r.id), `${where}: id format`);
   ok(!ids.has(r.id), `${where}: duplicate id`); ids.add(r.id);
   ok(/^\d{4}-\d{2}-\d{2}$/.test(r.date), `${where}: date`);
-  ok(/^https:\/\/(www\.)?cpsc\.gov\/Recalls\//i.test(r.url), `${where}: url`);
-  ok(r.agency === 'CPSC', `${where}: agency`);
+  ok(r.source === 'CPSC' ? /^https:\/\/(www\.)?cpsc\.gov\/Recalls\//i.test(r.url) : /^https:\/\/recalls-rappels\.canada\.ca\//.test(r.url), `${where}: url`);
+  ok(['CPSC', 'Health Canada', 'manufacturer'].includes(r.source) && r.agency === r.source, `${where}: source`);
+  ok(['US', 'CA', 'both'].includes(r.country) && (r.country !== 'both' || /canada\.ca/.test(r.urlCA)), `${where}: country`);
+  ok(typeof r.contact === 'string' && r.contact.length > 3, `${where}: contact`);
+  if (r.modelPattern) ok((() => { try { new RegExp(r.modelPattern); return true; } catch (e) { return false; } })(), `${where}: modelPattern`);
   for (const k of ['title', 'hazard', 'remedy', 'product']) ok(typeof r[k] === 'string' && r[k].length > 3, `${where}: ${k}`);
   ok(Array.isArray(r.brands) && r.brands.every(b => /^[a-z0-9-]+$/.test(b)), `${where}: brands slugs`);
   ok(Array.isArray(r.brandNames) && r.brandNames.length > 0, `${where}: brandNames`);
   const m = r.models || {};
   for (const p of [...(m.prefixes || []), ...(m.exact || [])]) ok(/^[A-Z0-9?]+$/.test(p), `${where}: model "${p}" not cleaned`);
-  ok(r.allModels || (m.prefixes || []).length + (m.exact || []).length > 0 || /Not matched automatically/.test(r.notes), `${where}: no models and not allModels`);
+  ok(r.allModels || r.manual || r.modelPattern || (m.prefixes || []).length + (m.exact || []).length > 0, `${where}: no models and not allModels`);
+  for (const p of [...(m.prefixes || []), ...(m.exact || [])]) if (!r.brands.length && !r.allModels) ok(!(p.replace(/\?/g, '').length < 4 || /^\d{1,5}$/.test(p)), `${where}: generic model "${p}" with no brand gate`);
+  if (!r.brands.length) ok(!r.requireBrand, `${where}: requireBrand with no brands can never match`);
   ok(r.serial && 'ranges' in r.serial && 'dates' in r.serial, `${where}: serial object`);
   for (const rg of (r.serial.ranges || [])) {
     ok(/^[A-Z0-9?]+$/.test(rg.from) && /^[A-Z0-9?]+$/.test(rg.to), `${where}: range chars ${rg.from}-${rg.to}`);
@@ -134,8 +140,9 @@ expect({ brand: 'carrier', model: '38MGQC18---3' }, 'cpsc-20-009', 'model', 'pos
 expect({ brand: null, model: '841A' }, 'cpsc-17-094', null);
 expect({ brand: 'carrier', model: '841A' }, 'cpsc-17-094', 'model', 'possible');
 // Weil-McLain GV (06-527), no app brand
-expect({ model: 'GV-4', serial: 'CP5100000' }, 'cpsc-06-527', 'model+serial', 'likely');
-expect({ model: 'GV-4', serial: 'CP5300000' }, 'cpsc-06-527', null);
+expect({ brand: 'weil-mclain', model: 'GV-4', serial: 'CP5100000' }, 'cpsc-06-527', 'model+serial', 'likely');
+expect({ brand: 'weil-mclain', model: 'GV-4', serial: 'CP5300000' }, 'cpsc-06-527', null);
+expect({ model: 'GV-4', serial: 'CP5100000' }, 'cpsc-06-527', null, null, 'short code GV needs the brand');
 // Viessmann Vitodens 200 (09-002): 8th digit 2-6
 expect({ model: 'WB2 6-24C', serial: '7167063412345678' }, 'cpsc-09-002', 'model+serial', 'likely');
 expect({ model: 'WB2 6-24C', serial: '7167063712345678' }, 'cpsc-09-002', null);
@@ -149,7 +156,33 @@ expect({ model: 'CX 199-NG', serial: 'ICGFSW1-0199-231000100' }, 'cpsc-25-441', 
 // Brand-wide notices need serial or date evidence (Robertshaw R110 valves, 05-274)
 expect({ brand: 'rheem', model: 'RA1436AJ1NA' }, 'cpsc-05-274', null, null, 'brand-wide without evidence');
 expect({ brand: 'rheem', model: 'XG40T06EC36U1', year: 2005, month: 8 }, 'cpsc-05-274', 'brand+date', 'possible');
-expect({ brand: 'coaire', model: 'ANYTHING' }, 'cpsc-15-026', 'brand', 'likely', 'all models, no limits');
+expect({ brand: 'coaire', model: 'ANYTHING' }, 'cpsc-15-026', null, null, 'brand-wide notice for a maker the app has no id for');
+
+// ---------- new data (data/recalls.json): Goodman packaged 24-260 list from the manufacturer page
+expect({ brand: 'goodman', model: 'GPHM53641AB' }, 'cpsc-24-260', 'model', 'likely');
+expect({ brand: 'daikin', model: 'DP5HM3641AB', year: 2024, month: 2 }, 'cpsc-24-260', 'model', 'likely', 'daikin alias');
+expect({ brand: 'goodman', model: 'GPHM53641AB', year: 2025, month: 1 }, 'cpsc-24-260', null, null, 'built after notice');
+expect({ brand: 'goodman', model: 'GPHM53641AA' }, 'cpsc-24-260', null, null, 'other revision');
+// Olsen oil furnaces (Health Canada only)
+expect({ brand: 'olsen', model: 'WML80CB2U' }, 'hc-22340', 'model', 'likely', 'listed model, no serial limits');
+expect({ brand: 'ecr', model: 'WML80CB2U', year: 2012, month: 6 }, 'hc-22340', null, null, 'made after the sale window');
+// Regency U39: generic code, needs brand; serial limits only as text -> possible
+expect({ brand: 'regency', model: 'U39-NG', serial: '315000123' }, 'cpsc-18-156', 'model', 'possible');
+expect({ model: 'U39-NG' }, 'cpsc-18-156', null, null, 'U39 without brand');
+// Kozy Heat / American Flame modules 14-144: dates
+expect({ brand: 'kozy-heat', model: 'CSK-31-IPI', year: 2011, month: 5 }, 'cpsc-14-144', 'model+date', 'likely');
+expect({ brand: 'kozy-heat', model: 'CSK-31-IPI', year: 2014, month: 5 }, 'cpsc-14-144', null);
+// modelPattern (Heat & Glo Gem)
+expect({ brand: 'hht', model: 'GEM-36' }, 'cpsc-05-162', 'model', 'likely');
+expect({ brand: 'hht', model: 'GEM-48' }, 'cpsc-05-162', null);
+// Honeywell gas valves on LP appliances 82-001: made 1966-1972
+expect({ brand: 'honeywell', model: 'V8146A1006', year: 1970 }, 'cpsc-82-001', 'model+date', 'possible', 'conditional (LP only)');
+expect({ brand: 'honeywell', model: 'V8146A1006', year: 1980 }, 'cpsc-82-001', null);
+// generic codes with no app brand never auto-match
+expect({ model: '840' }, 'cpsc-96-028', null, null, 'Revco 840');
+expect({ model: 'ZA124' }, 'cpsc-00-070', null, null, 'Cadet ZA');
+expect({ model: '8' }, 'cpsc-05-566', null, null, 'B&G no. 8');
+expect({ model: '110199' }, 'cpsc-05-566', 'model', 'possible', 'B&G part number, no date given');
 // Nothing for an empty query
 ok(check({}).length === 0, 'empty query returns []');
 ok(check({ brand: 'goodman', model: 'GSX140361' }).every(h => h.recall.id !== 'cpsc-17-103'), 'unrelated Goodman model');

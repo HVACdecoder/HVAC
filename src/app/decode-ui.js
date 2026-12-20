@@ -2931,19 +2931,8 @@ function results() {
     if (!ds.unitWait) { ds.unitWait = 1; window.HVACUnit.onReady(() => draw()); }
     try { h.push(window.HVACUnit.html({ brandId: brandId || brand?.id, model: ds.model || r.model })); } catch (e) {}
   }
-  // Recall check (official CPSC notices bundled with the app)
+  // Recall notices are shown by unitinfo.js; redraw once their data has loaded
   if (window.HVACRecalls && !window.HVACRecalls.ready && window.HVACRecalls.onReady && !ds.recWait) { ds.recWait = 1; window.HVACRecalls.onReady(() => draw()); }
-  if (window.HVACRecalls && (ds.model || ds.serial)) {
-    try {
-      const top1 = (brandId ? r.serials.filter(x => x.brand.id === brandId) : r.serials)[0];
-      const hits = window.HVACRecalls.check({ brand: brandId, model: r.model, serial: r.serial, year: top1?.years?.length === 1 ? top1.years[0] : null, month: top1?.month || null }) || [];
-      const strong = hits.filter(x => /^model/.test(x.match)), weak = hits.filter(x => !/^model/.test(x.match));
-      const item = x => `<p><a href="${esc(x.recall.url)}" rel="noopener">${esc(x.recall.title)}</a> (${esc(x.recall.date)})<br><span class="meta">${esc(x.recall.hazard || '')} Remedy: ${esc(x.recall.remedy || 'see notice')}</span>${x.recall.notes ? `<br><span class="meta">${esc(x.recall.notes)}</span>` : ''}</p>`;
-      if (strong.length) h.push(`<div class="box warn"><b>${strong.some(x => x.certainty === 'likely') ? 'This unit appears to be under a safety recall' : 'Possible recall — check the details'}</b>${strong.slice(0, 4).map(item).join('')}<p class="meta">Confirm on the recall notice using the full model and serial before telling the customer.</p></div>`);
-      if (weak.length) h.push(`<details class="box"><summary><b>${weak.length} brand-wide notice${weak.length === 1 ? '' : 's'} worth checking</b> <span class="meta">— they don't list models, so they may not apply to this unit</span></summary>${weak.slice(0, 6).map(item).join('')}</details>`);
-      if (!hits.length && window.HVACRecalls.ready) h.push('<p class="meta">No matching recall in the bundled CPSC list.</p>');
-    } catch (e) {}
-  }
   if (brand && WARR) {
     const fam = WARR.brands.filter(x => x.id === brand.id || x.family === brand.id || (brand.aliases || []).some(a => a.toLowerCase() === (x.name || '').toLowerCase()));
     const seen = new Set(), links = [];
