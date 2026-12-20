@@ -1,0 +1,389 @@
+{
+ "match": [
+  {
+   "equipmentId": "navien-boiler-nfc-h",
+   "prefixes": [
+    "NFC250175H",
+    "NFC250200H"
+   ],
+   "source": "https://www.navieninc.com/downloads/nfc-h-series-installation-manual-en/download"
+  },
+  {
+   "equipmentId": "navien-boiler-nfb-c",
+   "prefixes": [
+    "NFB301C",
+    "NFB399C"
+   ],
+   "source": "https://www.navieninc.com/downloads/nfb-c-installation-and-operation-manual-en/download"
+  },
+  {
+   "equipmentId": "triangle-prestige-ctrlmax",
+   "prefixes": [
+    "PRESTIGESOLO",
+    "PRESTIGEEXCELLENCE"
+   ],
+   "source": "https://cdn.triangletube.com/wp-content/uploads/2021/08/10180622/2019-06-Prestige-Solo-Installation_Maintenance-Manual.pdf"
+  },
+  {
+   "equipmentId": "viessmann-vitodens-100-b1ha",
+   "prefixes": [
+    "B1HA",
+    "B1KA"
+   ],
+   "source": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b1ha/vitodens_100-b1ha_is.pdf/_jcr_content/renditions/original.media_file.inline.file/vitodens_100-b1ha_is.pdf"
+  },
+  {
+   "equipmentId": "buderus-gb142-uba3",
+   "prefixes": [
+    "GB142"
+   ],
+   "source": "Bosch Home Comfort condensing boiler troubleshooting page"
+  },
+  {
+   "equipmentId": "bosch-greenstar-boiler",
+   "prefixes": [
+    "ZWB28",
+    "ZWB35",
+    "ZWB42",
+    "KWB28",
+    "KWB35",
+    "KWB42",
+    "ZBR16",
+    "ZBR28",
+    "ZBR35",
+    "ZBR42",
+    "KBR16",
+    "KBR28",
+    "KBR35",
+    "KBR42"
+   ],
+   "source": "Bosch Home Comfort condensing boiler troubleshooting page"
+  },
+  {
+   "equipmentId": "weil-mclain-wm97-plus",
+   "prefixes": [
+    "WM97"
+   ],
+   "source": "https://www.weil-mclain.com/wp-content/uploads/WM97-Series-2-Boiler-Manual.pdf"
+  },
+  {
+   "equipmentId": "burnham-alpine-commercial-sage22",
+   "prefixes": [
+    "ALP399C",
+    "ALP500C",
+    "ALP600C",
+    "ALP700C",
+    "ALP800C"
+   ],
+   "source": "https://www.usboiler.net/wp-content/uploads/2020/06/Alpine-Commercial-Troubleshooting.pdf"
+  },
+  {
+   "equipmentId": "lochinvar-knight-kb-smart-2007",
+   "prefixes": [
+    "KBN080",
+    "KBN105",
+    "KBN150",
+    "KBN210",
+    "KBN285"
+   ],
+   "source": "https://lochinvar.com/lit/KB-SER-08.pdf"
+  },
+  {
+   "equipmentId": "rinnai-i-series-boiler",
+   "prefixes": [
+    "I060C",
+    "I090C",
+    "I120C",
+    "REBA1847FF",
+    "REBA2647FF",
+    "REBA3558FF"
+   ],
+   "source": "https://media.rinnai.us/salsify_asset/s-63ae550b-9d94-41b2-b003-efa62729ded5/800000111-I-Series%20Condensing%20Combi%20Boiler%20Installation%20and%20Operation%20Manual.pdf"
+  },
+  {
+   "equipmentId": "beckett-genisys-7505",
+   "prefixes": [
+    "7505A",
+    "7505B",
+    "7505P"
+   ],
+   "source": "https://www.beckettcorp.com/wp-content/uploads/2022/05/61658-GeniSys-7505-Product-Sheet-R13.pdf"
+  },
+  {
+   "equipmentId": "beckett-genisys-7565-7585",
+   "prefixes": [
+    "7565",
+    "7585"
+   ],
+   "source": "https://www.beckettcorp.com/wp-content/uploads/2022/05/62255-001-GeniSys-7565-Control-Manual.pdf"
+  },
+  {
+   "equipmentId": "resideo-s8910u-hsi",
+   "prefixes": [
+    "S8910U"
+   ],
+   "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-0845.pdf"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "navien-boiler-nfc-h"
+   ],
+   "prefixes": [
+    "NFC250175H",
+    "NFC250200H"
+   ],
+   "name": "Test Mode (component tests)",
+   "purpose": "Runs individual outputs (fan, boiler/zone pumps, zone valves, 3-way, flow control and mixing valves, dual venturi, recirc pump) to check them.",
+   "steps": [
+    "Press Back and Menu together for 3 seconds to open the service menu.",
+    "Select 6. Test Mode.",
+    "Rotate the Command dial to pick a test; press the dial to start/stop it (pumps and valves toggle On/Off).",
+    "Fan test ramps the fan up to top speed then back down."
+   ],
+   "exit": "Press Back to return to the previous menu.",
+   "warnings": [
+    "Zone pump/valve items appear only for the matching Zone Setting."
+   ],
+   "source": "https://www.navieninc.com/downloads/nfc-h-series-installation-manual-en/download (11.6.6 Diagnosing the Boiler System, p.124-125)"
+  },
+  {
+   "equipmentIds": [
+    "navien-boiler-nfc-h"
+   ],
+   "prefixes": [
+    "NFC250175H",
+    "NFC250200H"
+   ],
+   "name": "Special Operations (forced MIN/MAX firing)",
+   "purpose": "Holds the burner at 1st/2nd stage minimum or SH/DHW maximum for combustion (CO2/offset) checks.",
+   "steps": [
+    "Create a heat demand (activate multiple zones) so the heat can be dumped.",
+    "Press Back and Menu together for 3 seconds.",
+    "Select 7. Special Operations.",
+    "Choose 1st MIN or 2nd MIN for low fire, or SH/DHW 1st or 2nd MAX for high fire, and press the dial.",
+    "Measure CO2 at low and high fire and compare to the manual's table (adjust the valve only at low fire, max 1/4 turn)."
+   ],
+   "exit": "Select 1. Normal; the boiler also returns to normal after 3 hours with no input.",
+   "warnings": [
+    "Do not adjust the gas valve at high fire; if high-fire CO2 is wrong check the gas orifice.",
+    "Improper gas valve settings can cause serious injury or death."
+   ],
+   "source": "https://www.navieninc.com/downloads/nfc-h-series-installation-manual-en/download (11.6.7 Setting the Special Operation Modes p.126; 12.x combustion check p.133-134)"
+  },
+  {
+   "equipmentIds": [
+    "navien-boiler-nfc-h"
+   ],
+   "prefixes": [
+    "NFC250175H",
+    "NFC250200H"
+   ],
+   "name": "Air Purge Mode",
+   "purpose": "Runs the pump to purge air from the space heating piping.",
+   "steps": [
+    "Press Back and Menu together for 3 seconds.",
+    "Select 8. Air Purge Mode.",
+    "Choose SH pipe air purge and press the dial to run it."
+   ],
+   "exit": "Press Back; returns to normal after 15 minutes with no input.",
+   "source": "https://www.navieninc.com/downloads/nfc-h-series-installation-manual-en/download (11.6.8, p.126)"
+  },
+  {
+   "equipmentIds": [
+    "navien-boiler-nfb-c"
+   ],
+   "prefixes": [
+    "NFB301C",
+    "NFB399C"
+   ],
+   "name": "Test Mode (component tests)",
+   "purpose": "Toggles the fan, boiler pump, pumps 1-3 and dual venturi to verify operation.",
+   "steps": [
+    "Tap the Set button, then Service.",
+    "Tap Set on the Test Mode menu.",
+    "Tap an item; pumps and venturi turn on as you enter and toggle with ON/OFF; the fan test ramps speed up then down."
+   ],
+   "exit": "Leave the Test Mode pop-up.",
+   "source": "https://www.navieninc.com/downloads/nfb-c-installation-and-operation-manual-en/download (11.6.6 Diagnosing the Boiler System, p.106)"
+  },
+  {
+   "equipmentIds": [
+    "navien-boiler-nfb-c"
+   ],
+   "prefixes": [
+    "NFB301C",
+    "NFB399C"
+   ],
+   "name": "Setting Op-mode (forced 1Step/2Step MIN/MAX)",
+   "purpose": "Forces 1st or 2nd step minimum/maximum firing for combustion setup.",
+   "steps": [
+    "Tap Set, then Service.",
+    "Tap Set on the Setting Op-mode menu.",
+    "Pick 1Step MIN, 1Step MAX, 2Step MIN or 2Step MAX."
+   ],
+   "exit": "Choose Normal; returns to normal automatically after 3 hours without input.",
+   "source": "https://www.navieninc.com/downloads/nfb-c-installation-and-operation-manual-en/download (11.6.7, p.107)"
+  },
+  {
+   "equipmentIds": [
+    "navien-boiler-nfb-c"
+   ],
+   "prefixes": [
+    "NFB301C",
+    "NFB399C"
+   ],
+   "name": "Air Purge Function",
+   "purpose": "Purges air from the SH or DHW piping.",
+   "steps": [
+    "Tap Set, then Service.",
+    "Tap Set on the Air Purge Function menu.",
+    "Choose SH or DHW."
+   ],
+   "exit": "Choose Normal; returns automatically after 15 minutes without input.",
+   "source": "https://www.navieninc.com/downloads/nfb-c-installation-and-operation-manual-en/download (11.6.8, p.107)"
+  },
+  {
+   "equipmentIds": [
+    "triangle-prestige-ctrlmax"
+   ],
+   "prefixes": [
+    "PRESTIGESOLO",
+    "PRESTIGEEXCELLENCE"
+   ],
+   "name": "Manual Operation (firing rate 1-100%)",
+   "purpose": "Manually fires the burner and sets the rate for combustion testing at high (100%) and low (1%) fire.",
+   "steps": [
+    "Press the round INSTALLER button.",
+    "Enter installer code 054 (Left/Right pick a digit, Up/Down change it), press OK.",
+    "Highlight the Manual Operation icon with Right and press OK.",
+    "With the FAN icon highlighted, press OK to fire the burner and run the CH circulator(s).",
+    "Use Right to raise the rate (hold for fast) up to 100%, Left to lower it to 1%.",
+    "Test CO2/O2 and CO at 100%, adjust throttle screw only per the manual, then verify at 1%."
+   ],
+   "exit": "Press OK while the FAN icon is highlighted to shut the burner down.",
+   "warnings": [
+    "Make sure there is a heat load (CH zones or an indirect DHW call) to dump the heat.",
+    "CO must not exceed 100 ppm on natural gas / 150 ppm on propane."
+   ],
+   "source": "https://cdn.triangletube.com/wp-content/uploads/2021/08/10180622/2019-06-Prestige-Solo-Installation_Maintenance-Manual.pdf (Start-up combustion procedure, p.59-61)"
+  },
+  {
+   "equipmentIds": [
+    "viessmann-vitodens-100-b1ha"
+   ],
+   "prefixes": [
+    "B1HA",
+    "B1KA"
+   ],
+   "name": "SERV test mode (fixed burner output)",
+   "purpose": "Sets burner output in steps (0, 20, 40, 60, 80, 100%) for CO2 checks and relay tests.",
+   "steps": [
+    "Connect the analyzer at flue gas port A and start the boiler.",
+    "Tap MODE, scroll until SERV is shown, press OK (OFF shows = test mode not active yet).",
+    "Use the arrows to choose the burner output (bars = 20% steps) and confirm with OK.",
+    "Check CO2 at 100% and at 20%; low-fire CO2 must drop at least 0.4% below the high-fire value."
+   ],
+   "exit": "Scroll until SERV flashes, OK, select OFF, OK - SERV disappears.",
+   "source": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b1ha/vitodens_100-b1ha_is.pdf/_jcr_content/renditions/original.media_file.inline.file/vitodens_100-b1ha_is.pdf (Checking the CO2 Content/Relay Tests, p.48)"
+  },
+  {
+   "equipmentIds": [
+    "lochinvar-knight-kb-smart-2007"
+   ],
+   "prefixes": [
+    "KBN080",
+    "KBN105",
+    "KBN150",
+    "KBN210",
+    "KBN285"
+   ],
+   "name": "Service Mode (forced firing for combustion analysis)",
+   "purpose": "Overrides heat demands and fires the boiler at ignition speed then modulates to full fire for combustion testing.",
+   "steps": [
+    "Turn power off and remove the flue temperature sensor from the flue pipe connection (test port).",
+    "Power on and press SHUTDOWN until BLR:Standby shows.",
+    "Press and hold the pinhole button above the 'T' in the Knight logo for 5 seconds to enter Service Mode.",
+    "At full fire, measure combustion (NG CO2 8.0-10%, LP 9.0-11%; CO under 150 ppm)."
+   ],
+   "exit": "Return to normal operation; Service Mode also ends after the Service Mode Delay (parameter D2, default 20 min) with no key presses.",
+   "warnings": [
+    "Replace the flue temperature sensor afterwards to prevent flue gas spillage.",
+    "If outlet exceeds 185°F in Service Mode the control shows Service Blk - provide a heating load."
+   ],
+   "source": "https://lochinvar.com/lit/KB-SER-08.pdf (Combustion Analysis Procedure p.40; Service mode delay p.18)"
+  },
+  {
+   "equipmentIds": [
+    "weil-mclain-wm97-plus"
+   ],
+   "prefixes": [
+    "WM97"
+   ],
+   "name": "Manual test mode (Force Rate)",
+   "purpose": "Forces Low, Medium (ignition) or High firing rate during a call for heat for combustion checks.",
+   "steps": [
+    "Start a call for heat on one thermostat input.",
+    "Press and hold the UP and DOWN arrow keys for 7 seconds to enter the installer menus.",
+    "Go to DIAGNOSTICS > Manual test mode.",
+    "Set FORCE RATE to High (or Low / Med) and check flame and combustion."
+   ],
+   "exit": "Set FORCE RATE back to AUTO for normal operation.",
+   "warnings": [
+    "Replace the flue temperature sensor after using its port for the analyzer probe."
+   ],
+   "source": "https://www.weil-mclain.com/wp-content/uploads/WM97-Series-2-Boiler-Manual.pdf (Manual test mode table p.88; start-up combustion check)"
+  },
+  {
+   "equipmentIds": [
+    "rinnai-i-series-boiler"
+   ],
+   "prefixes": [
+    "I060C",
+    "I090C",
+    "I120C",
+    "REBA1847FF",
+    "REBA2647FF",
+    "REBA3558FF"
+   ],
+   "name": "Forced Hi/Low Fire Mode",
+   "purpose": "Forces low fire (FL) or high fire (FH) for gas pressure and combustion checks.",
+   "steps": [
+    "Remove the front panel (four screws).",
+    "Find the PC board at the lower left.",
+    "Press and hold the right-side black button: display shows FL (forced low fire).",
+    "Press the button again: display shows FH (forced high fire)."
+   ],
+   "exit": "Press the right-side black button again to return to normal operation.",
+   "warnings": [
+    "For licensed professionals only."
+   ],
+   "source": "https://media.rinnai.us/salsify_asset/s-63ae550b-9d94-41b2-b003-efa62729ded5/800000111-I-Series%20Condensing%20Combi%20Boiler%20Installation%20and%20Operation%20Manual.pdf (12.9 Forced Hi/Low Fire Modes, p.105)"
+  },
+  {
+   "equipmentIds": [
+    "beckett-genisys-7505"
+   ],
+   "prefixes": [
+    "7505A",
+    "7505B",
+    "7505P"
+   ],
+   "name": "Pump Prime mode",
+   "purpose": "Keeps the burner running with ignition on so the oil pump can be bled of air.",
+   "steps": [
+    "Start a call for heat.",
+    "When the burner starts, hold the reset button 15 s until the yellow light comes on, then release (light goes off, burner restarts).",
+    "At burner start, click reset while the igniter is still on - yellow light on = Pump Prime.",
+    "Bleed the pump until all froth and bubbles are gone; repeat if needed."
+   ],
+   "exit": "Hold the reset button or remove the call for heat to return to standby.",
+   "warnings": [
+    "Purge all air before tightening the bleeder to avoid puff-back."
+   ],
+   "source": "https://www.beckettcorp.com/wp-content/uploads/2022/05/61658-GeniSys-7505-Product-Sheet-R13.pdf (Priming The Pump)"
+  }
+ ],
+ "none": []
+}

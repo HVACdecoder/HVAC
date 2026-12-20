@@ -1,0 +1,38 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "rinnai-heater-energysaver-c-ct",
+    "rinnai-heater-energysaver-dt"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "count": 11,
+   "where": "Control panel display (digital) or temperature lamps (analog panels)",
+   "how": [
+    "Turn the unit OFF (power still on)",
+    "Press and hold ECONOMY and both temperature UP and DOWN buttons together for about 2.5 s",
+    "Release – stored codes play in order, newest first",
+    "Digital panels: SET shows the order number (1, 2…) and ROOM shows the code; RHFE-263/1004 series show 01, 02… then the code",
+    "Analog panels light the lamp combination for each code (e.g. 60+64+68 = fan fault)",
+    "If you miss them, wait for the display to go dark and repeat"
+   ],
+   "notes": "Holds the most recent fault plus up to 10 more. Code 11 from the 1-hour automatic restart is not stored.",
+   "source": "https://media.rinnai.us/salsify_asset/s-0fa743e2-352e-4975-8388-6e040d3cf278/Direct%20Vent%20Furnace%20Detailed%20Troubleshooting%20Proceduces.pdf (How to retrieve codes, p.24)"
+  },
+  {
+   "equipmentIds": [
+    "reznor-heater-dsi-ssd"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "count": 5,
+   "where": "Seven-segment display on the DSI control module",
+   "how": [
+    "Remove and reapply power to the heater",
+    "The display plays the last five stored fault codes, most recent first"
+   ],
+   "source": "https://assets.reznorhvac.com/download/d3261ae2-7153-11eb-8feb-0016e1e579b9/UBX-UBZ-UDX-UDZ-IOM%20%2805-26%29%201034344-M.pdf (Unit troubleshooting using DSI control module, Table 20)"
+  }
+ ]
+}

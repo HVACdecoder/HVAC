@@ -1,0 +1,264 @@
+{
+ "match": [
+  {
+   "equipmentId": "rinnai-heater-energysaver-c-ct",
+   "prefixes": [
+    "EX08C",
+    "EX11C",
+    "EX17C",
+    "EX22C",
+    "EX38C",
+    "RHFE202",
+    "RHFE265",
+    "RHFE434",
+    "RHFE559",
+    "RHFE1005",
+    "RHFE431",
+    "RHFE263",
+    "RHFE201",
+    "RHFE1004",
+    "RHFE551",
+    "RHFE1001",
+    "RHFE433",
+    "RHFE558"
+   ],
+   "source": "https://media.rinnai.us/salsify_asset/s-0fa743e2-352e-4975-8388-6e040d3cf278/Direct%20Vent%20Furnace%20Detailed%20Troubleshooting%20Proceduces.pdf"
+  },
+  {
+   "equipmentId": "rinnai-heater-energysaver-dt",
+   "prefixes": [
+    "EX08DT",
+    "EX11DT",
+    "EX17DT",
+    "EX22DT",
+    "EX38DT"
+   ],
+   "source": "https://media.rinnai.us/salsify_asset/s-88718e30-113f-4824-9612-e5b4e0a1b0bb/200000083(01)%20EX08DT%20and%20EX11DT%20Installation%20and%20Operation%20Manual_ENGLISH.pdf"
+  },
+  {
+   "equipmentId": "modine-heater-hotdawg-dsi-1stage",
+   "prefixes": [
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75",
+    "HD100",
+    "HD125",
+    "HDB",
+    "HDS30",
+    "HDS45",
+    "HDS60",
+    "HDS75",
+    "HDS100",
+    "HDS125",
+    "HDC"
+   ],
+   "source": "https://modine.worksmartsuite.com/PORTAL/io_modules/IOGETIMAGE.php?type=stream&filename=6-583.pdf"
+  },
+  {
+   "equipmentId": "modine-heater-hotdawg-dsi-2stage",
+   "prefixes": [
+    "HD75",
+    "HD100",
+    "HD125"
+   ],
+   "source": "https://modine.worksmartsuite.com/PORTAL/io_modules/IOGETIMAGE.php?type=stream&filename=6-583.pdf"
+  },
+  {
+   "equipmentId": "reznor-heater-dsi-ssd",
+   "prefixes": [
+    "UDX",
+    "UBX",
+    "UDZ",
+    "UBZ",
+    "UDXC",
+    "UBXC",
+    "UEZ"
+   ],
+   "source": "https://assets.reznorhvac.com/download/d3261ae2-7153-11eb-8feb-0016e1e579b9/UBX-UBZ-UDX-UDZ-IOM%20%2805-26%29%201034344-M.pdf"
+  },
+  {
+   "equipmentId": "reznor-heater-dsi-led-ud",
+   "prefixes": [
+    "UDAP",
+    "UDAS",
+    "UDBP",
+    "UDBS",
+    "APD"
+   ],
+   "source": "https://assets.reznorhvac.com/download/9EE4C43D-6EC9-4221-BC3C-0D5C4A3212B1/UD-APD-IOM%20%2805-26%29%20195673-A.pdf"
+  },
+  {
+   "equipmentId": "mrheater-heater-bigmaxx",
+   "prefixes": [
+    "MHU50",
+    "MHU80",
+    "MHU125",
+    "HSU50",
+    "HSU80",
+    "HSU125",
+    "F260550",
+    "F260560"
+   ],
+   "source": "Mr. Heater MHU owner's manual"
+  },
+  {
+   "equipmentId": "empire-heater-pvs-ultrasaver",
+   "prefixes": [
+    "PVS18",
+    "PVS35"
+   ],
+   "source": "https://www.empireinsider.com/wp-content/uploads/2018/02/PVS-Ultra-Saver-90-Plus-Wall-Furnace.pdf"
+  },
+  {
+   "equipmentId": "williams-heater-carmel-ac2030",
+   "prefixes": [
+    "AC2030",
+    "AC3040",
+    "TG2030"
+   ],
+   "source": "https://williamscomfort.com/wp-content/uploads/2023/09/P323738_B_AC2030T_AC3040T_EN_12_16_21.pdf"
+  },
+  {
+   "equipmentId": "cozy-heater-hedv-board",
+   "prefixes": [
+    "HEDV403",
+    "HEDV404",
+    "HEDV253",
+    "HEDV254"
+   ],
+   "source": "Cozy HEDV403 manual"
+  },
+  {
+   "equipmentId": "cozy-heater-wow-module",
+   "prefixes": [
+    "WOW253",
+    "WOW254",
+    "WOW403",
+    "WOW404"
+   ],
+   "source": "Cozy WOW253 manual"
+  },
+  {
+   "equipmentId": "ign-honeywell-s8600h",
+   "prefixes": [
+    "S8600H",
+    "S8610H",
+    "FAW55IPX",
+    "DVC35IPX",
+    "DVC55IPX",
+    "FAW40IPX"
+   ],
+   "source": "https://www.empireinsider.com/wp-content/uploads/2025/03/45053-FAW55IPX-2-wall-furnace.pdf"
+  },
+  {
+   "equipmentId": "ign-resideo-s8801",
+   "prefixes": [
+    "S8801"
+   ],
+   "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/34-00000s/34-00058.pdf"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "rinnai-heater-energysaver-dt"
+   ],
+   "prefixes": [
+    "EX08DT",
+    "EX11DT",
+    "EX17DT",
+    "EX22DT",
+    "EX38DT"
+   ],
+   "name": "Gas type setting and forced low/high fire (manifold pressure test)",
+   "purpose": "Sets gas type/altitude/vent code and holds the burner at low (PL) then high (PH) fire to check and set manifold pressure.",
+   "steps": [
+    "Turn off gas and power; remove louver assembly and front panel",
+    "Install barb fittings in both pressure points and connect a manometer across them (differential reading)",
+    "Restore gas and power; turn off the Set Back feature",
+    "With the unit OFF, press the Test switch on the PC board until it beeps",
+    "Pick the gas/altitude/vent-length code (A1-A8 natural, L1-L8 propane) with the up/down arrows; press Test twice to store it",
+    "Press ON/OFF to run; press Test twice – display shows PL (low fire); compare to the low pressure in the manual table and adjust with the arrows",
+    "Press Test – display shows PH (high fire); check and adjust with the arrows",
+    "Press ON/OFF to finish; remove gauges, reinstall screws and leak-test"
+   ],
+   "exit": "Press ON/OFF – display blanks and the unit returns to normal OFF.",
+   "warnings": [
+    "Do not adjust pressure with the screw on top of the gas valve – set it only through the control",
+    "Leak-test the pressure points after reinstalling the screws",
+    "Live 120 V parts are exposed with the front panel off"
+   ],
+   "source": "https://media.rinnai.us/salsify_asset/s-88718e30-113f-4824-9612-e5b4e0a1b0bb/200000083(01)%20EX08DT%20and%20EX11DT%20Installation%20and%20Operation%20Manual_ENGLISH.pdf (section 4.4, gas pressure setting)"
+  },
+  {
+   "equipmentIds": [
+    "rinnai-heater-energysaver-c-ct"
+   ],
+   "prefixes": [
+    "EX17CT",
+    "EX22CT",
+    "EX38CT",
+    "EX08CT",
+    "EX11CT"
+   ],
+   "name": "Gas type setting and forced low/high fire (manifold pressure test)",
+   "purpose": "Stores the gas/altitude code and runs the burner at fixed low (PL) and high (PH) fire to set manifold pressure.",
+   "steps": [
+    "Connect a manometer to the pressure test points as shown in the manual",
+    "Turn on gas and power; press Set Back after powering up",
+    "With the unit off, press the Test switch at the top of the PC board until it beeps",
+    "Select the gas/altitude code with the up/down buttons; press Test twice to store it",
+    "Press ON/OFF to operate; press Test twice – LED shows PL (low fire); adjust low pressure with the arrows",
+    "Press Test – LED shows PH (high fire); adjust high pressure with the arrows",
+    "Press ON/OFF to return to normal; remove gauge and leak-test"
+   ],
+   "exit": "Press ON/OFF.",
+   "warnings": [
+    "Use only the control to adjust pressures",
+    "Line voltage present with panels off"
+   ],
+   "source": "https://media.rinnai.us/salsify_asset/s-6e9d8980-5562-48b7-8345-766061d17682/200000073-EX17CT,%20EX22CT%20(434FTA,%20559FTA)%20Installation%20and%20Operation%20Manual.pdf (Adjust gas pressure settings, p.16-17)"
+  },
+  {
+   "equipmentIds": [
+    "williams-heater-carmel-ac2030"
+   ],
+   "prefixes": [
+    "AC2030",
+    "AC3040"
+   ],
+   "name": "Installer Equipment menu – Furnace Test / Fan Test / Status / fixed-rate run",
+   "purpose": "Lets an installer run the burner or fan on demand, view status and run at a fixed BTU rate from the wall controller.",
+   "steps": [
+    "On the wall controller press Settings (access settings/back)",
+    "Choose Equipment and enter the installer code shown in Williams sheet D112079",
+    "Pick Furnace Test, Fan Test or Status; or pick a fixed Run rate (e.g. Run 20k/25k/30k single-sided, 30k/35k/40k dual-sided)",
+    "Watch operation through the observation window"
+   ],
+   "exit": "Press Back/Settings to leave the menu.",
+   "warnings": [
+    "Professional-only settings – model, gas type and altitude settings must match the unit"
+   ],
+   "source": "https://williamscomfort.com/wp-content/uploads/2023/09/D112079_Thermostat_UI_settings_AC2030_EN_2_18_21_AC2030T_AC3040T.pdf"
+  }
+ ],
+ "none": [
+  {
+   "equipmentIds": [
+    "reznor-heater-dsi-ssd"
+   ],
+   "prefixes": [
+    "UDX",
+    "UBX",
+    "UDZ",
+    "UBZ",
+    "UDXC",
+    "UBXC",
+    "UEZ"
+   ],
+   "note": "No separate test mode in the IOM; the DSI display shows status/fault codes automatically and replays the last five faults when power is cycled.",
+   "source": "https://assets.reznorhvac.com/download/d3261ae2-7153-11eb-8feb-0016e1e579b9/UBX-UBZ-UDX-UDZ-IOM%20%2805-26%29%201034344-M.pdf (Unit troubleshooting using DSI control module)"
+  }
+ ]
+}

@@ -1,0 +1,484 @@
+{
+ "brands": [
+  {
+   "id": "rheem",
+   "name": "Rheem / Ruud",
+   "model": [
+    {
+     "id": "rheem-hpwh-xe-hybrid",
+     "label": "Rheem Performance Platinum / ProTerra hybrid heat pump (XE..T..H)",
+     "type": "Heat pump (hybrid electric) water heater",
+     "re": "^XE(?<gal>\\d{2})T(?<warr>\\d{2})H(?<opt>[A-Z]?)(?<kw>\\d{2})?",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "warr": {
+       "label": "Warranty",
+       "kind": "number",
+       "unit": "years"
+      },
+      "opt": {
+       "label": "Option letter (not decoded; e.g. M = 120 V plug-in HydroBoost, Z = ultra-low-GWP refrigerant, S = LeakGuard top connections per Rheem listings)",
+       "map": {
+        "*": "see Rheem spec sheet"
+       }
+      },
+      "kw": {
+       "label": "Element wattage",
+       "kind": "number",
+       "mult": 100,
+       "unit": "W"
+      }
+     },
+     "confidence": "medium",
+     "source": "Rheem product documents (files.myrheem.com specification sheets / Use & Care manuals listed in app/manuals.json for XE40T10H45U0, XE65T10H45U0, XE50T10HM00, XE40T10HZ45, XE80T10HS45, PROPH50 T2 RH375-SO, PROPH50 T0 RH120, PROPH80 T0 RH120M)",
+     "notes": "H after the warranty digits marks the hybrid heat pump line (XE50T06... without H is a standard electric tank). 00 in the wattage spot = plug-in with no 240 V element.",
+     "tests": [
+      {
+       "in": "XE65T10H45U0",
+       "fields": {
+        "Capacity": "65 gal",
+        "Warranty": "10 years",
+        "Element wattage": "4500 W"
+       }
+      },
+      {
+       "in": "XE50T10HM00U0",
+       "fields": {
+        "Capacity": "50 gal"
+       }
+      },
+      {
+       "in": "XE40T10HZ45U0",
+       "fields": {
+        "Capacity": "40 gal",
+        "Element wattage": "4500 W"
+       }
+      }
+     ]
+    },
+    {
+     "id": "rheem-hpwh-proph",
+     "label": "Rheem Professional Prestige ProTerra heat pump (PROPH)",
+     "type": "Heat pump water heater",
+     "re": "^PROPH(?<gal>\\d{2})(?<ver>T[02])RH",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ver": {
+       "label": "Power type",
+       "map": {
+        "T0": "120 V plug-in heat pump (per Rheem listings)",
+        "T2": "240 V hybrid heat pump with elements (per Rheem listings)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Rheem product documents (files.myrheem.com specification sheets / Use & Care manuals listed in app/manuals.json for XE40T10H45U0, XE65T10H45U0, XE50T10HM00, XE40T10HZ45, XE80T10HS45, PROPH50 T2 RH375-SO, PROPH50 T0 RH120, PROPH80 T0 RH120M)",
+     "tests": [
+      {
+       "in": "PROPH50 T2 RH375-SO",
+       "fields": {
+        "Capacity": "50 gal",
+        "Power type": "240 V hybrid heat pump with elements (per Rheem listings)"
+       }
+      },
+      {
+       "in": "PROPH80 T0 RH120M",
+       "fields": {
+        "Capacity": "80 gal",
+        "Power type": "120 V plug-in heat pump (per Rheem listings)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aosmith",
+   "name": "A. O. Smith",
+   "model": [
+    {
+     "id": "aosmith-hpwh-wholesale",
+     "label": "A. O. Smith / State / Reliance heat pump water heater (HPTS, HPTA, HPTV, FPTU, FHPT, SHPT, PHPT; State HPSX/HPAX/HPVX)",
+     "type": "Heat pump (hybrid electric) water heater",
+     "re": "^(?<series>HPT[SAV]|FPTU|FHPT|SHPT|PHPT|HP[SAV]X)(?<gal>[4-8]\\d)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "HPTS": "Smart AL (leak detection) hybrid",
+        "HPTA": "MAX / Premium smart-valve hybrid (Hot Water+)",
+        "HPTV": "120 V plug-in heat pump",
+        "FPTU": "Voltex hybrid (2015-2020 generation)",
+        "FHPT": "ProLine XE / Voltex hybrid (2012-2015 generation)",
+        "SHPT": "Voltex hybrid (2012-2015 generation)",
+        "PHPT": "Voltex hybrid, first generation (2010-2012)",
+        "HPSX": "State Smart AL hybrid",
+        "HPAX": "State MAX / Premium hybrid",
+        "HPVX": "State 120 V plug-in heat pump"
+       },
+       "required": true
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      }
+     },
+     "confidence": "medium",
+     "source": "A. O. Smith Heat Pump Service Handbook 2000620230 (Series 210 model table: HPTS-50, HPTA-40, HPTV-50, HPSX-50-DHPT ...); Service Handbook 100268628 (HPTU, FPTU, SHPT, FHPT); PHPT-60/80 service manual 321547-000; A. O. Smith/State manual titles (Smart AL, MAX, 120V Plug-In) in app/manuals.json",
+     "notes": "HPTU is decoded by the separate aosmith-hptu rule. Generation years are approximate from document dates.",
+     "tests": [
+      {
+       "in": "HPTS-66",
+       "fields": {
+        "Series": "Smart AL (leak detection) hybrid",
+        "Capacity": "66 gal"
+       }
+      },
+      {
+       "in": "HPTV-80",
+       "fields": {
+        "Series": "120 V plug-in heat pump"
+       }
+      },
+      {
+       "in": "PHPT-60",
+       "fields": {
+        "Capacity": "60 gal"
+       }
+      },
+      {
+       "in": "HPAX-40-DHPT",
+       "fields": {
+        "Series": "State MAX / Premium hybrid",
+        "Capacity": "40 gal"
+       }
+      }
+     ]
+    },
+    {
+     "id": "aosmith-hpwh-retail",
+     "label": "A. O. Smith / American retail heat pump (HPS10 / HPA10 / HPV10 ...)",
+     "type": "Heat pump (hybrid electric) water heater",
+     "re": "^(?<series>HP[SAV])10(?<can>C|2)?(?<gal>[4-8]\\d)H0?(?<kw>\\d{2})DV",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "HPS": "Smart AL (leak detection) hybrid",
+        "HPA": "MAX / Premium smart-valve hybrid",
+        "HPV": "120 V plug-in heat pump"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "kw": {
+       "label": "Element code (45 = 4500 W; 01 / 09 on 120 V plug-in models)",
+       "map": {
+        "45": "4500 W elements",
+        "01": "120 V plug-in",
+        "09": "120 V plug-in"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "A. O. Smith Heat Pump Service Handbook 2000620230 model table (HPS10-50H45DV, HPA10-50H45DV, HPV10-50H01DV; American HPS10250H045DV, HPV10250H009DV)",
+     "tests": [
+      {
+       "in": "HPS10-50H45DV",
+       "fields": {
+        "Series": "Smart AL (leak detection) hybrid",
+        "Capacity": "50 gal",
+        "Element code (45 = 4500 W; 01 / 09 on 120 V plug-in models)": "4500 W elements"
+       }
+      },
+      {
+       "in": "HPV10280H009DV",
+       "fields": {
+        "Series": "120 V plug-in heat pump",
+        "Capacity": "80 gal"
+       }
+      },
+      {
+       "in": "HPA10240H045DV",
+       "fields": {
+        "Capacity": "40 gal"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bradford-white",
+   "name": "Bradford White",
+   "model": [
+    {
+     "id": "bw-aerotherm",
+     "label": "Bradford White AeroTherm heat pump (RE2H / RE2HP)",
+     "type": "Heat pump (hybrid electric) water heater",
+     "re": "^RE2H(?<g2>P?)(?<gal>50|65|80)(?<ht>[ST]?)(?<warr>10)?",
+     "decode": {
+      "g2": {
+       "label": "Generation",
+       "map": {
+        "P": "AeroTherm Series G2"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "S": "Short",
+        "T": "Tall"
+       }
+      },
+      "warr": {
+       "label": "Warranty",
+       "kind": "number",
+       "unit": "years"
+      }
+     },
+     "confidence": "medium",
+     "source": "Bradford White AeroTherm spec sheets 1900/1901/1902/1903 and Quick Service Guide 238-52395-00 (RE2H50S10-1NCWT, RE2H65T10-1NCWT, RE2H80T10-1NCWT; G2 RE2HP5010, RE2HP6510)",
+     "tests": [
+      {
+       "in": "RE2H50S10-1NCWT",
+       "fields": {
+        "Capacity": "50 gal",
+        "Height": "Short",
+        "Warranty": "10 years"
+       }
+      },
+      {
+       "in": "RE2HP6510",
+       "fields": {
+        "Generation": "AeroTherm Series G2",
+        "Capacity": "65 gal"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ge-appliances",
+   "name": "GE Appliances (water heaters)",
+   "aliases": [
+    "GeoSpring",
+    "GE GeoSpring",
+    "GE Profile"
+   ],
+   "model": [
+    {
+     "id": "ge-geospring",
+     "label": "GE GeoSpring hybrid (GEH)",
+     "type": "Heat pump (hybrid electric) water heater",
+     "re": "^GEH(?<gal>50|80)D(?<x>[EF])E(?<gen>[DJ])",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "gen": {
+       "label": "Generation",
+       "map": {
+        "D": "GeoSpring gen 1 (2009-2012, built in China)",
+        "J": "GeoSpring gen 2 (Louisville-built)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "GE GeoSpring Owner's Manuals (GEH50DEED; GEH50DEEJS / GEH50DFEJS / GEH80DEEJS / GEH80DFEJS) on products-salsify.geappliances.com",
+     "notes": "Built-location note per GE manual editions; the E/F letter is not decoded.",
+     "tests": [
+      {
+       "in": "GEH50DEEDSR",
+       "fields": {
+        "Capacity": "50 gal"
+       }
+      },
+      {
+       "in": "GEH80DFEJS",
+       "fields": {
+        "Generation": "GeoSpring gen 2 (Louisville-built)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ge-hpwh-ph-pf",
+     "label": "GE / GE Profile hybrid heat pump (PH / PF ..S10)",
+     "type": "Heat pump (hybrid electric) water heater",
+     "re": "^(?<line>P[HF])(?<gal>40|50|65|80)S10(?<opt>[A-Z]{2})",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "line": {
+       "label": "Line (not decoded; check plate)",
+       "map": {
+        "*": "GE hybrid heat pump"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "GE Hybrid Heat Pump Owner's Manual 49-6000330 (models PF40S10FP*, PH40S10BP*, PF50S10FP*, PH50S10BN*, PH50S10BP*, PH65S10BN*, PF65S10FP*, PH65S10BP*, PH80S10BN*, PF80S10FP*, PH80S10BP*)",
+     "tests": [
+      {
+       "in": "PH50S10BN",
+       "fields": {
+        "Capacity": "50 gal"
+       }
+      },
+      {
+       "in": "PF80S10FP",
+       "fields": {
+        "Capacity": "80 gal"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "navien",
+   "name": "Navien",
+   "model": [
+    {
+     "id": "navien-nwp500",
+     "label": "Navien NWP500 heat pump water heater",
+     "type": "Heat pump water heater",
+     "re": "^NWP500(?<gal>50|65|80)",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      }
+     },
+     "confidence": "medium",
+     "source": "Navien NWP500 Quick Facts / spec sheet (50, 65 and 80 gallon models)",
+     "tests": [
+      {
+       "in": "NWP500-65",
+       "fields": {
+        "Capacity": "65 gal"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lg",
+   "name": "LG",
+   "model": [
+    {
+     "id": "lg-hpwh-aphwc",
+     "label": "LG inverter heat pump water heater (APHWC)",
+     "type": "Heat pump water heater",
+     "re": "^APHWC(?<gal>\\d{2})(?<gen>\\d)(?<feat>[MDL])",
+     "decode": {
+      "gal": {
+       "label": "Nominal capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "gen": {
+       "label": "Generation",
+       "kind": "number"
+      },
+      "feat": {
+       "label": "Features",
+       "map": {
+        "M": "Mid temperature water",
+        "D": "Demand response (CTA-2045)",
+        "L": "Demand response + water leak detection"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "LG Heat Pump Water Heater Service Manual (2024) model nomenclature: A refrigerant series, P packaged, H heating, W tank water, C standard efficiency, 6-7 capacity, 8 generation, 9 features",
+     "tests": [
+      {
+       "in": "APHWC501L",
+       "fields": {
+        "Nominal capacity": "50 gal",
+        "Features": "Demand response + water leak detection"
+       }
+      },
+      {
+       "in": "APHWC801D",
+       "fields": {
+        "Nominal capacity": "80 gal",
+        "Features": "Demand response (CTA-2045)"
+       }
+      },
+      {
+       "in": "APHWC501M",
+       "fields": {
+        "Features": "Mid temperature water"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bosch",
+   "name": "Bosch (heat pumps & furnaces)",
+   "model": [
+    {
+     "id": "bosch-greentronic-7000t",
+     "label": "Bosch GreenTronic 7000 T hybrid (TR7000T)",
+     "type": "Heat pump (hybrid electric) water heater",
+     "re": "^TR7000T(?<gal>50|65|80)(?<mkt>US|CA)",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "mkt": {
+       "label": "Market",
+       "map": {
+        "US": "United States",
+        "CA": "Canada"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Bosch GreenTronic 7000 T IOM BTC 755003301 D (TR7000T-50US/CA, -65US/CA, -80US/CA)",
+     "tests": [
+      {
+       "in": "TR7000T-65US",
+       "fields": {
+        "Capacity": "65 gal",
+        "Market": "United States"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

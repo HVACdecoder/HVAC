@@ -55,7 +55,7 @@ for t in trees:
         if "goto" in n and not any(x.get("id") == n["goto"] for x in trees):
             problems.append(f"tree {t['id']} node {nid} goto {n['goto']} missing")
 # ---- curated fixes from reviews ----
-DROP = {"trane-furnace-s9v2-vs", "goodman-furnace-3digit-single-two-stage"}  # superseded by complete x2- entries
+DROP = {"trane-furnace-s9v2-vs", "goodman-furnace-3digit-single-two-stage", "bw-aerotherm"}  # superseded by complete x2- entries
 for b in brands.values():
     b["equipment"] = [e for e in b["equipment"] if e["id"] not in DROP]
     for e in b["equipment"]:
@@ -88,7 +88,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "data", "decode_*.json"))):
         if b.get("link") and not t.get("link"): t["link"] = b["link"]
         for rb in b.get("related", []) or []:  # sister brands whose serial rules get a model-match boost
             if rb not in t.setdefault("related", []): t["related"].append(rb)
-        cat = "water" if re.search(r"tank_wh|tankless", path) else ("fireplace" if "fireplace" in path else ("generator" if "generator" in path else ("boiler" if "boiler" in path else "hvac")))
+        cat = "water" if re.search(r"tank_wh|tankless|hpwh", path) else ("fireplace" if "fireplace" in path else ("generator" if "generator" in path else ("boiler" if "boiler" in path else "hvac")))
         if b.get("notes") and not t.get("notes"): t["notes"] = b["notes"]
         for k in ("serial", "model"):
             for r in b.get(k, []):
@@ -100,7 +100,7 @@ json.dump({"brands": list(dec.values())}, open(os.path.join(ROOT, "app", "decode
 print(f"decoder brands={len(dec)} serial_rules={sum(len(b['serial']) for b in dec.values())} model_rules={sum(len(b['model']) for b in dec.values())}")
 
 # ---- manual library ----
-GOOD = re.compile(r"(shareddocs\.com|hvacpartners\.com|carrier\.com|bryant\.com|payne\.com|icpusa|heil|tempstar|comfortmaker|johnsoncontrols\.com|york\.com|coleman|luxaire|trane|americanstandardair\.com|lennox|alliedair|armstrongair|ducane|airease|daikin|goodmanmfg\.com|amana|rheem|ruud|nortek|bosch|mylinkdrive|mitsubishi|fujitsu|lghvac|lg\.com|samsung|gree|midea|mrcool|panasonic|toshiba|hotwater\.com|statewaterheaters|americanwaterheater|lochinvar|bradfordwhite|rinnai|navien|noritz|takagi|emerson|copeland|resideo|honeywell|aosmith|whiterodgers|scene7\.com|cdn\.globalimageserver\.com|nordyne\.com|reliancewaterheaters\.com|files\.hvacnavigator\.com|yorknow\.com|servicesgateway\.carrier\.com|fgai\d*\.ocecdn\.oraclecloud\.com|ocedev-fgai\d*\.ocecdn\.oraclecloud\.com|geappliances\.com|senville\.com|napoleon\.com|heatnglo\.com|heatilator\.com|majesticproducts\.com|monessenhearth\.com|hearthnhome\.com|quadrafire\.com|regency-fire\.com|regency\-fire|fpxfireplaces|fireplacex\.com|travisindustries\.com|travisdealer|lopistoves\.com|avalonfireplaces\.com|valorfireplaces\.com|valorgas|kingsman|empirecomfort\.com|empirehearth\.com|empireinsider\.com|stwebdocsp01\.blob\.core\.windows\.net|forgenflame\.com|hearthstonetech\.com|jotulgroup\.com|archgard\.com|kozyheat\.com|sierraflame\.com|oqrikssliotecpjtjeuf\.supabase\.co|americanhearth\.com|whitemountainhearth|vermontcastings\.com|majesticfireplaces|montigo\.com|mendotahearth\.com|hearthstonestoves\.com|jotul\.com|enviro\.com|townandcountryfireplaces\.com|astria|ihp\.us\.com|iheartfire|superiorfireplaces|sitproflame|sitgroup\.it|mertik|maxitrol\.com|skytechpg\.com|desatech|rinnai|dimplex)", re.I)
+GOOD = re.compile(r"(shareddocs\.com|hvacpartners\.com|carrier\.com|bryant\.com|payne\.com|icpusa|heil|tempstar|comfortmaker|johnsoncontrols\.com|york\.com|coleman|luxaire|trane|americanstandardair\.com|lennox|alliedair|armstrongair|ducane|airease|daikin|goodmanmfg\.com|amana|rheem|ruud|nortek|bosch|mylinkdrive|mitsubishi|fujitsu|lghvac|lg\.com|samsung|gree|midea|mrcool|panasonic|toshiba|hotwater\.com|statewaterheaters|americanwaterheater|lochinvar|bradfordwhite|rinnai|navien|noritz|takagi|emerson|copeland|resideo|honeywell|aosmith|whiterodgers|scene7\.com|cdn\.globalimageserver\.com|nordyne\.com|reliancewaterheaters\.com|files\.hvacnavigator\.com|yorknow\.com|servicesgateway\.carrier\.com|fgai\d*\.ocecdn\.oraclecloud\.com|ocedev-fgai\d*\.ocecdn\.oraclecloud\.com|geappliances\.com|senville\.com|napoleon\.com|heatnglo\.com|heatilator\.com|majesticproducts\.com|monessenhearth\.com|hearthnhome\.com|quadrafire\.com|regency-fire\.com|regency\-fire|fpxfireplaces|fireplacex\.com|travisindustries\.com|travisdealer|lopistoves\.com|avalonfireplaces\.com|valorfireplaces\.com|valorgas|kingsman|empirecomfort\.com|empirehearth\.com|empireinsider\.com|stwebdocsp01\.blob\.core\.windows\.net|forgenflame\.com|stiebel-eltron-usa\.com|viessmann-us\.com|viessmann\.ca|weil-mclain\.com|crownboiler\.com|velocityboilerworks\.com|ntiboilers\.com|kumocloud\.com|hearthstonetech\.com|jotulgroup\.com|archgard\.com|kozyheat\.com|sierraflame\.com|oqrikssliotecpjtjeuf\.supabase\.co|americanhearth\.com|whitemountainhearth|vermontcastings\.com|majesticfireplaces|montigo\.com|mendotahearth\.com|hearthstonestoves\.com|jotul\.com|enviro\.com|townandcountryfireplaces\.com|astria|ihp\.us\.com|iheartfire|superiorfireplaces|sitproflame|sitgroup\.it|mertik|maxitrol\.com|skytechpg\.com|desatech|rinnai|dimplex)", re.I)
 KINDS = {"install","service","service_facts","product_data","owner","wiring","parts"}
 clean = lambda x: re.sub(r"[\s\-/.]+", "", str(x).upper())
 lib, seen, rejected = [], set(), 0
@@ -153,6 +153,7 @@ for m in lib:
 # Kind fixes: a file named as a service manual is a service manual; a "service" entry titled only as an installation manual is an install manual
 for m in lib:
     if m["k"] in ("install", "owner", "product_data") and re.search(r"SERVICE[_ -]?MANUAL", m["u"], re.I): m["k"] = "service"
+    elif m["k"] == "install" and re.search(r"use (&|and) care|owner'?s (manual|guide|information)|homeowner|user'?s (manual|guide)|operating instructions", m["ti"], re.I) and not re.search(r"install", m["ti"], re.I): m["k"] = "owner"
     elif m["k"] == "service" and re.search(r"installation (manual|instructions)", m["ti"], re.I) and not re.search(r"service", m["ti"], re.I): m["k"] = "install"
 # Gap-audit fixes: add model prefixes to documents already in the library (data/manuals_gaps_*.json "tags")
 _base = lambda u: u.split("?")[0]

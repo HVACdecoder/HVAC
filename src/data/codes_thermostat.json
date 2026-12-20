@@ -1,0 +1,3760 @@
+{
+ "brands": [
+  {
+   "id": "ecobee",
+   "name": "ecobee",
+   "family": [],
+   "equipment": [
+    {
+     "id": "ecobee-wifi-alerts",
+     "type": "thermostat",
+     "name": "ecobee Wi-Fi thermostats \u2013 alert numbers (Smart Thermostat Premium/Enhanced/Essential, ecobee4, ecobee3, ecobee3 lite, Smart Si, Pro models)",
+     "models": [
+      "EB-STATE6",
+      "EB-STATE5",
+      "EB-STATE2",
+      "EB-STATE4",
+      "EB-STATE3",
+      "EB-STATE3LT",
+      "EB-STATESI",
+      "ecobee Smart Thermostat Premium",
+      "Smart Thermostat Enhanced",
+      "Smart Thermostat Essential",
+      "ecobee4",
+      "ecobee3",
+      "ecobee3 lite",
+      "ecobee Smart Si"
+     ],
+     "codeDisplay": "Alert text on the thermostat screen, in the ecobee app and by email; each alert carries an ecobee alert number (seen in the web portal/API)",
+     "codes": [
+      {
+       "code": "1000",
+       "title": "Low (cold) temperature alert",
+       "meaning": "Indoor temperature fell below the Low Temp Alert setting (35\u201368 \u00b0F range).",
+       "causes": [
+        "Heating not running or not keeping up",
+        "Setpoint/alert set too close"
+       ],
+       "checks": [
+        "Confirm heat is called and the equipment runs",
+        "Check equipment fault codes"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1001",
+       "title": "High (hot) temperature alert",
+       "meaning": "Indoor temperature rose above the High Temp Alert setting (60\u2013104 \u00b0F range).",
+       "causes": [
+        "Cooling not running or not keeping up"
+       ],
+       "checks": [
+        "Confirm cooling call and outdoor unit operation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1002",
+       "title": "Sensor input shut down compressor",
+       "meaning": "A sensor wired to the accessory/sensor input triggered and the compressor was shut off.",
+       "causes": [
+        "Configured dry-contact sensor (e.g. condensate) tripped"
+       ],
+       "checks": [
+        "Check the device wired to the sensor input (float switch, etc.)"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1003",
+       "title": "Problem with furnace/boiler heating",
+       "meaning": "The thermostat called for heat but temperature did not rise as expected.",
+       "causes": [
+        "Furnace/boiler lockout",
+        "Ignition or flame fault",
+        "No 24 V on W"
+       ],
+       "checks": [
+        "Check filter and airflow",
+        "Verify the equipment actually starts on a call (watch the relay/LED on the board)",
+        "Check wiring at thermostat and equipment",
+        "Check the equipment's own fault code (furnace LED, outdoor board)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1004",
+       "title": "Problem with heat pump heating",
+       "meaning": "Heat pump heating is not raising the temperature as expected.",
+       "causes": [
+        "Outdoor unit off or locked out",
+        "Low charge",
+        "Defrost/reversing valve issue"
+       ],
+       "checks": [
+        "Check filter and airflow",
+        "Verify the equipment actually starts on a call (watch the relay/LED on the board)",
+        "Check wiring at thermostat and equipment",
+        "Check the equipment's own fault code (furnace LED, outdoor board)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1005",
+       "title": "Problem with heat pump heating",
+       "meaning": "Heat pump heating is not raising the temperature as expected (second heat-pump alert number).",
+       "causes": [
+        "Outdoor unit off or locked out",
+        "Low charge",
+        "Reversing valve/O-B setting wrong"
+       ],
+       "checks": [
+        "Check filter and airflow",
+        "Verify the equipment actually starts on a call (watch the relay/LED on the board)",
+        "Check wiring at thermostat and equipment",
+        "Check the equipment's own fault code (furnace LED, outdoor board)",
+        "Confirm O/B energize-on-cool/heat setting matches the equipment"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1006",
+       "title": "Problem with cooling",
+       "meaning": "The thermostat called for cooling but temperature did not drop as expected.",
+       "causes": [
+        "Outdoor unit not running",
+        "Low charge or dirty coil",
+        "Float switch open"
+       ],
+       "checks": [
+        "Check filter and airflow",
+        "Verify the equipment actually starts on a call (watch the relay/LED on the board)",
+        "Check wiring at thermostat and equipment",
+        "Check the equipment's own fault code (furnace LED, outdoor board)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1007",
+       "title": "Communication to EI failed",
+       "meaning": "The thermostat lost communication with its Equipment Interface (EI) module.",
+       "causes": [
+        "EI module unpowered",
+        "Broken communication wires",
+        "Module failure"
+       ],
+       "checks": [
+        "Check EI power and wiring",
+        "Power-cycle thermostat and EI"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1009",
+       "title": "Aux heat running too long",
+       "meaning": "Auxiliary heat ran continuously longer than the Aux Heat Runtime Alert limit.",
+       "causes": [
+        "Heat pump not carrying load",
+        "Outdoor unit locked out",
+        "Aux settings/thresholds"
+       ],
+       "checks": [
+        "Check heat pump operation and charge",
+        "Review aux heat thresholds"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1010",
+       "title": "Aux heat used at high outdoor temperature",
+       "meaning": "Aux heat was called while the outdoor temperature was above the Aux Outdoor Temp Alert setting.",
+       "causes": [
+        "Heat pump problem",
+        "Aux threshold settings",
+        "Large setpoint changes"
+       ],
+       "checks": [
+        "Check heat pump operation",
+        "Review aux lockout / staging thresholds"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1011",
+       "title": "Sensor switched to occupied",
+       "meaning": "A configured occupancy sensor input switched the thermostat to occupied.",
+       "causes": [
+        "Normal sensor action"
+       ],
+       "checks": [
+        "No action unless unexpected"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1012",
+       "title": "Sensor switched to unoccupied",
+       "meaning": "A configured occupancy sensor input switched the thermostat to unoccupied.",
+       "causes": [
+        "Normal sensor action"
+       ],
+       "checks": [
+        "No action unless unexpected"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1013",
+       "title": "Sensor disabled AC",
+       "meaning": "A configured sensor input disabled the air conditioner.",
+       "causes": [
+        "Sensor (e.g. condensate) tripped"
+       ],
+       "checks": [
+        "Check the device connected to the sensor input"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1014",
+       "title": "Sensor changed setpoint",
+       "meaning": "A configured sensor input raised/lowered the setpoint.",
+       "causes": [
+        "Normal sensor action"
+       ],
+       "checks": [
+        "No action unless unexpected"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1015",
+       "title": "Sensor activated",
+       "meaning": "A configured sensor input activated.",
+       "causes": [
+        "Normal sensor action"
+       ],
+       "checks": [
+        "Check what device is wired to the input"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1016",
+       "title": "Sensor opened/closed relay",
+       "meaning": "A configured sensor input opened or closed a relay.",
+       "causes": [
+        "Normal sensor action"
+       ],
+       "checks": [
+        "No action unless unexpected"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1017",
+       "title": "Sensor turned on fan",
+       "meaning": "A configured sensor input turned on the fan.",
+       "causes": [
+        "Normal sensor action"
+       ],
+       "checks": [
+        "No action unless unexpected"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1018",
+       "title": "Sensor shut down aux heat",
+       "meaning": "A configured sensor input shut down auxiliary heat.",
+       "causes": [
+        "Sensor tripped"
+       ],
+       "checks": [
+        "Check the device on the sensor input"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1019",
+       "title": "Sensor shut down heating/cooling",
+       "meaning": "A configured sensor input shut down heating and cooling.",
+       "causes": [
+        "Float/condensate or other safety sensor tripped"
+       ],
+       "checks": [
+        "Check the device on the sensor input; clear drain"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1020",
+       "title": "Low humidity alert",
+       "meaning": "Indoor humidity fell below the Low Humidity Alert setting.",
+       "causes": [
+        "Humidifier off or not working",
+        "Very dry weather"
+       ],
+       "checks": [
+        "Check humidifier water, pad and wiring"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1021",
+       "title": "High humidity alert",
+       "meaning": "Indoor humidity rose above the High Humidity Alert setting.",
+       "causes": [
+        "Dehumidification not running",
+        "Oversized AC short-cycling"
+       ],
+       "checks": [
+        "Check dehumidifier/AC dehum settings"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1022",
+       "title": "Sensor shut down heat",
+       "meaning": "A configured sensor input shut down heating.",
+       "causes": [
+        "Sensor tripped"
+       ],
+       "checks": [
+        "Check the device on the sensor input"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1024",
+       "title": "Sensor activated humidifier",
+       "meaning": "A configured sensor input activated the humidifier.",
+       "causes": [
+        "Normal sensor action"
+       ],
+       "checks": [
+        "No action unless unexpected"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1025",
+       "title": "Sensor activated dehumidifier",
+       "meaning": "A configured sensor input activated the dehumidifier.",
+       "causes": [
+        "Normal sensor action"
+       ],
+       "checks": [
+        "No action unless unexpected"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1026",
+       "title": "Low battery",
+       "meaning": "A battery-powered sensor reports a low battery.",
+       "causes": [
+        "Remote sensor battery low"
+       ],
+       "checks": [
+        "Replace the sensor battery"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1027",
+       "title": "Remote sensor detected",
+       "meaning": "A new remote sensor was detected.",
+       "causes": [
+        "Sensor added"
+       ],
+       "checks": [
+        "Pair/name the sensor"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1028",
+       "title": "Remote sensor not communicating",
+       "meaning": "A paired remote sensor stopped reporting.",
+       "causes": [
+        "Dead battery",
+        "Out of range",
+        "Sensor removed"
+       ],
+       "checks": [
+        "Replace battery, move closer, re-pair"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1029",
+       "title": "Remote sensor communication restored",
+       "meaning": "A remote sensor is reporting again.",
+       "causes": [
+        "Signal restored"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1030",
+       "title": "Invalid current temperature reading",
+       "meaning": "The thermostat cannot get a valid temperature reading.",
+       "causes": [
+        "Internal or wired sensor fault"
+       ],
+       "checks": [
+        "Check wired remote sensors; power-cycle; replace thermostat if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1031",
+       "title": "Temperature reading restored",
+       "meaning": "A valid temperature reading returned.",
+       "causes": [
+        "Sensor recovered"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1032",
+       "title": "Faulty humidity sensor",
+       "meaning": "The humidity sensor reading is invalid.",
+       "causes": [
+        "Humidity sensor fault"
+       ],
+       "checks": [
+        "Power-cycle; contact ecobee support if it persists"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1033",
+       "title": "Faulty humidity sensor",
+       "meaning": "The humidity sensor reading is invalid (second alert number).",
+       "causes": [
+        "Humidity sensor fault"
+       ],
+       "checks": [
+        "Power-cycle; contact ecobee support if it persists"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1034",
+       "title": "Incorrect Zigbee module installed",
+       "meaning": "The installed Zigbee radio module is the wrong type.",
+       "causes": [
+        "Wrong module"
+       ],
+       "checks": [
+        "Install the correct module for this model"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3130",
+       "title": "Furnace maintenance reminder",
+       "meaning": "Scheduled furnace service reminder.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Service equipment; reset the reminder date"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3131",
+       "title": "Humidifier maintenance reminder",
+       "meaning": "Scheduled humidifier service reminder.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Replace pad/clean; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3132",
+       "title": "Ventilator maintenance reminder",
+       "meaning": "Scheduled ventilator (HRV/ERV) service reminder.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Clean filters/core; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3133",
+       "title": "Dehumidifier maintenance reminder",
+       "meaning": "Scheduled dehumidifier service reminder.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Service dehumidifier; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3134",
+       "title": "Economizer maintenance reminder",
+       "meaning": "Scheduled economizer service reminder.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Service economizer; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3135",
+       "title": "UV lamp maintenance reminder",
+       "meaning": "Scheduled UV lamp replacement reminder.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Replace UV lamp; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3136",
+       "title": "AC maintenance reminder",
+       "meaning": "Scheduled air conditioner service reminder.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Service AC; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3140",
+       "title": "HVAC maintenance reminder",
+       "meaning": "Scheduled HVAC service reminder.",
+       "causes": [
+        "Reminder interval reached"
+       ],
+       "checks": [
+        "Service system; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "4000",
+       "title": "ClimateTalk message",
+       "meaning": "A ClimateTalk communicating-equipment message.",
+       "causes": [
+        "Communicating equipment event"
+       ],
+       "checks": [
+        "Read the alert text and the equipment's own fault code"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "4100-4199",
+       "title": "ClimateTalk device fault",
+       "meaning": "A ClimateTalk device reported a major/minor fault code.",
+       "causes": [
+        "Fault in connected communicating equipment"
+       ],
+       "checks": [
+        "Read the equipment fault code in the alert text and look it up for that unit"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4200-4299",
+       "title": "ClimateTalk device lost communication",
+       "meaning": "A ClimateTalk device stopped communicating.",
+       "causes": [
+        "Communication wiring",
+        "Device unpowered"
+       ],
+       "checks": [
+        "Check data wires and power to the device"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4300-4399",
+       "title": "ClimateTalk system message",
+       "meaning": "A ClimateTalk device sent a system message.",
+       "causes": [
+        "Communicating equipment event"
+       ],
+       "checks": [
+        "Read alert text"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "8000-8299",
+       "title": "Daikin indoor/outdoor unit alert",
+       "meaning": "Alert passed through from a connected Daikin indoor/outdoor unit.",
+       "causes": [
+        "Fault in the Daikin equipment"
+       ],
+       "checks": [
+        "Read the Daikin error code in the alert text and look it up for that unit"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "8300-8599",
+       "title": "ClimateMaster heat pump alert",
+       "meaning": "Alert passed through from a connected ClimateMaster heat pump.",
+       "causes": [
+        "Fault in the ClimateMaster unit"
+       ],
+       "checks": [
+        "Look up the unit's fault code"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "9000-9255",
+       "title": "ClimateMaster fault",
+       "meaning": "ClimateMaster fault range.",
+       "causes": [
+        "Fault in the ClimateMaster unit"
+       ],
+       "checks": [
+        "Look up the unit's fault code"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "9500-9755",
+       "title": "ClimateMaster disconnected",
+       "meaning": "ClimateMaster unit communication lost.",
+       "causes": [
+        "Communication wiring/power"
+       ],
+       "checks": [
+        "Check communication wiring and unit power"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "6300",
+       "title": "Network join successful",
+       "meaning": "Thermostat joined the network.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "6301",
+       "title": "Network join failed",
+       "meaning": "Thermostat failed to join the network.",
+       "causes": [
+        "Wi-Fi/network issue"
+       ],
+       "checks": [
+        "Check Wi-Fi credentials and signal"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://www.ecobee.com/home/developer/api/documentation/v1/objects/Alert.shtml",
+      "https://downloads.ctfassets.net/a3qyhfznts9y/55gpc6jhRTJ7KjXDjxDRzu/ad17b04461596be3b00b9c65d6e3a895/ecobee_Premium_install-setup-user_manual_v1.pdf"
+     ],
+     "notes": "Alert numbers are from ecobee's developer documentation; the on-screen text describes the problem in words. Heating/cooling alerts can be disabled in Reminders & Alerts settings. Ranges (4100-4199 etc.) carry the connected equipment's own fault code."
+    }
+   ]
+  },
+  {
+   "id": "google-nest",
+   "name": "Google Nest",
+   "family": [
+    "Nest"
+   ],
+   "equipment": [
+    {
+     "id": "nest-learning-gen1",
+     "type": "thermostat",
+     "name": "Nest Learning Thermostat (1st gen)",
+     "models": [
+      "Nest Learning Thermostat 1st gen",
+      "T100577"
+     ],
+     "codeDisplay": "Help code on the thermostat display and in the Nest / Google Home app (E = critical, heating/cooling blocked; N = warning)",
+     "codes": [
+      {
+       "code": "E1",
+       "title": "C wire required",
+       "meaning": "The thermostat needs a common (C) wire for its setup or equipment.",
+       "causes": [
+        "No C wire connected",
+        "C wire not landed at the equipment board"
+       ],
+       "checks": [
+        "Look for a spare conductor in the cable and land it on C at both ends",
+        "Verify 24 VAC between R and C at the thermostat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2",
+       "title": "No power wire detected (Rc or Rh needed)",
+       "meaning": "The thermostat sees no R power wire.",
+       "causes": [
+        "R wire loose or not inserted",
+        "No 24 V from the transformer"
+       ],
+       "checks": [
+        "Check R wire seating at both ends",
+        "Measure 24 VAC at the transformer secondary",
+        "Check board fuse and furnace door switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3",
+       "title": "No power on Rc",
+       "meaning": "An Rc wire is connected but carries no 24 V.",
+       "causes": [
+        "Equipment shut down (float switch, door switch, breaker)",
+        "Blown low-voltage fuse",
+        "Broken R conductor"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E4",
+       "title": "No power on Rh",
+       "meaning": "An Rh wire is connected but carries no 24 V.",
+       "causes": [
+        "Equipment shut down (float switch, door switch, breaker)",
+        "Blown low-voltage fuse",
+        "Broken R conductor"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E5",
+       "title": "No heating or cooling wire (W1 or Y1 needed)",
+       "meaning": "Neither W1 nor Y1 is detected, so there is nothing to control.",
+       "causes": [
+        "W1/Y1 not inserted",
+        "Wrong connector used"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E6",
+       "title": "Too many wires detected",
+       "meaning": "More of O/B, W1, Y1 and AUX are connected than the thermostat can use together.",
+       "causes": [
+        "Extra or leftover conductor landed",
+        "Wrong system type wiring"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E7",
+       "title": "Heat pump without Y1",
+       "meaning": "An O/B wire is present but no Y1; a heat pump needs Y1.",
+       "causes": [
+        "Y1 not connected",
+        "O/B landed on a non-heat-pump system"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E8",
+       "title": "W2/AUX without first stage",
+       "meaning": "W2/AUX is connected by itself; another wire (W1 or Y1) is required.",
+       "causes": [
+        "W1/Y1 missing",
+        "Wire landed on the wrong connector"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E9",
+       "title": "No power on C",
+       "meaning": "A C wire is connected but carries no 24 V.",
+       "causes": [
+        "C open at the equipment end",
+        "Equipment power off",
+        "Blown low-voltage fuse"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends",
+        "Measure 24 VAC between R and C at the equipment board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E10",
+       "title": "No power on Y1 (cold-weather shutoff)",
+       "meaning": "Y1 lost power; in cold weather the outdoor unit or a safety may have cut the Y circuit, or the system needs service.",
+       "causes": [
+        "Low-ambient or pressure switch open on the outdoor unit",
+        "Condensate float switch open",
+        "Blown low-voltage fuse",
+        "Broken Y conductor"
+       ],
+       "checks": [
+        "Check condensate float switch and drain",
+        "Check the board fuse",
+        "Check outdoor-unit pressure/low-ambient switches and refrigerant charge (technician)",
+        "Check the Y wire for breaks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E11",
+       "title": "O/B wire without heat pump",
+       "meaning": "An O/B wire is connected but the system is not set up as a heat pump.",
+       "causes": [
+        "O/B landed on a conventional system",
+        "Heat pump not configured"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E12",
+       "title": "No power on W1",
+       "meaning": "A W1 wire is connected but carries no 24 V.",
+       "causes": [
+        "Equipment power off",
+        "Furnace limit/door switch open",
+        "Blown low-voltage fuse"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E13",
+       "title": "Too many auxiliary heat wires for heat pump",
+       "meaning": "More aux-heat wires are connected than the heat pump configuration allows.",
+       "causes": [
+        "Extra W wires landed",
+        "Wrong system type"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E14",
+       "title": "Dual fuel needs an alternate heat wire",
+       "meaning": "Dual fuel is set but no alternate (fossil) heat wire is connected/configured.",
+       "causes": [
+        "Missing W1/W2 for the furnace",
+        "Wrong dual-fuel setup"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "N1",
+       "title": "Rc detected but not connected to equipment",
+       "meaning": "Rc is present but appears not to power any equipment.",
+       "causes": [
+        "Rc landed but not connected at the equipment",
+        "Broken conductor"
+       ],
+       "checks": [
+        "Check both ends of the Rc wire",
+        "Check for low power / power stealing issues; consider a C wire"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N2",
+       "title": "Rh detected but not connected to equipment",
+       "meaning": "Rh is present but appears not to power any equipment.",
+       "causes": [
+        "Rh landed but not connected at the equipment",
+        "Broken conductor"
+       ],
+       "checks": [
+        "Check both ends of the Rh wire",
+        "Consider a C wire"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N3",
+       "title": "No power on W1",
+       "meaning": "W1 shows no power.",
+       "causes": [
+        "Furnace switch/door/limit open",
+        "Blown fuse",
+        "W1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N4",
+       "title": "No power on Y1",
+       "meaning": "Y1 shows no power.",
+       "causes": [
+        "Float switch or outdoor safety open",
+        "Blown fuse",
+        "Y1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N5",
+       "title": "No power on W2/AUX",
+       "meaning": "W2/AUX shows no power.",
+       "causes": [
+        "Aux heat circuit off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N6",
+       "title": "No power on G",
+       "meaning": "G shows no power.",
+       "causes": [
+        "Air handler/furnace power off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N7",
+       "title": "No power on O/B",
+       "meaning": "O/B shows no power.",
+       "causes": [
+        "Outdoor unit/air handler off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://support.google.com/googlenest/answer/9240096"
+     ],
+     "notes": "Code numbers differ by thermostat generation; the same problem has a different number on each model. Wiring codes are shown at install or when a wire loses power."
+    },
+    {
+     "id": "nest-learning-gen2",
+     "type": "thermostat",
+     "name": "Nest Learning Thermostat (2nd gen)",
+     "models": [
+      "Nest Learning Thermostat 2nd gen",
+      "T200577"
+     ],
+     "codeDisplay": "Help code on the thermostat display and in the Nest / Google Home app (E = critical, heating/cooling blocked; N = warning)",
+     "codes": [
+      {
+       "code": "E22",
+       "title": "No power wire detected (Rc or Rh needed)",
+       "meaning": "The thermostat sees no R power wire.",
+       "causes": [
+        "R wire loose or not inserted",
+        "No 24 V from the transformer"
+       ],
+       "checks": [
+        "Check R wire seating at both ends",
+        "Measure 24 VAC at the transformer secondary",
+        "Check board fuse and furnace door switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E23",
+       "title": "No power on Rc",
+       "meaning": "An Rc wire is connected but carries no 24 V.",
+       "causes": [
+        "Equipment shut down (float switch, door switch, breaker)",
+        "Blown low-voltage fuse",
+        "Broken R conductor"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E24",
+       "title": "No power on Rh",
+       "meaning": "An Rh wire is connected but carries no 24 V.",
+       "causes": [
+        "Equipment shut down (float switch, door switch, breaker)",
+        "Blown low-voltage fuse",
+        "Broken R conductor"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E25",
+       "title": "No heating or cooling wire (W1 or Y1 needed)",
+       "meaning": "Neither W1 nor Y1 is detected, so there is nothing to control.",
+       "causes": [
+        "W1/Y1 not inserted",
+        "Wrong connector used"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E27",
+       "title": "Heat pump without Y1",
+       "meaning": "An O/B wire is present but no Y1; a heat pump needs Y1.",
+       "causes": [
+        "Y1 not connected",
+        "O/B landed on a non-heat-pump system"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E28",
+       "title": "W2/AUX without first stage",
+       "meaning": "W2/AUX is connected by itself; another wire (W1 or Y1) is required.",
+       "causes": [
+        "W1/Y1 missing",
+        "Wire landed on the wrong connector"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E29",
+       "title": "No power on C",
+       "meaning": "A C wire is connected but carries no 24 V.",
+       "causes": [
+        "C open at the equipment end",
+        "Equipment power off",
+        "Blown low-voltage fuse"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends",
+        "Measure 24 VAC between R and C at the equipment board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E30",
+       "title": "No power on Y1 (cold-weather shutoff)",
+       "meaning": "Y1 lost power; in cold weather the outdoor unit or a safety may have cut the Y circuit, or the system needs service.",
+       "causes": [
+        "Low-ambient or pressure switch open on the outdoor unit",
+        "Condensate float switch open",
+        "Blown low-voltage fuse",
+        "Broken Y conductor"
+       ],
+       "checks": [
+        "Check condensate float switch and drain",
+        "Check the board fuse",
+        "Check outdoor-unit pressure/low-ambient switches and refrigerant charge (technician)",
+        "Check the Y wire for breaks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E66",
+       "title": "No power on Y1 (cold-weather shutoff)",
+       "meaning": "Y1 lost power; in cold weather the outdoor unit or a safety may have cut the Y circuit, or the system needs service.",
+       "causes": [
+        "Low-ambient or pressure switch open on the outdoor unit",
+        "Condensate float switch open",
+        "Blown low-voltage fuse",
+        "Broken Y conductor"
+       ],
+       "checks": [
+        "Check condensate float switch and drain",
+        "Check the board fuse",
+        "Check outdoor-unit pressure/low-ambient switches and refrigerant charge (technician)",
+        "Check the Y wire for breaks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E32",
+       "title": "No power on W1",
+       "meaning": "A W1 wire is connected but carries no 24 V.",
+       "causes": [
+        "Equipment power off",
+        "Furnace limit/door switch open",
+        "Blown low-voltage fuse"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E33",
+       "title": "Too many auxiliary heat wires for heat pump",
+       "meaning": "More aux-heat wires are connected than the heat pump configuration allows.",
+       "causes": [
+        "Extra W wires landed",
+        "Wrong system type"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E36",
+       "title": "Too many auxiliary heat wires for heat pump",
+       "meaning": "More aux-heat wires are connected than the heat pump configuration allows.",
+       "causes": [
+        "Extra W wires landed",
+        "Wrong system type"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E37",
+       "title": "Too many auxiliary heat wires for heat pump",
+       "meaning": "More aux-heat wires are connected than the heat pump configuration allows.",
+       "causes": [
+        "Extra W wires landed",
+        "Wrong system type"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E38",
+       "title": "Too many auxiliary heat wires for heat pump",
+       "meaning": "More aux-heat wires are connected than the heat pump configuration allows.",
+       "causes": [
+        "Extra W wires landed",
+        "Wrong system type"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E34",
+       "title": "Dual fuel needs an alternate heat wire",
+       "meaning": "Dual fuel is set but no alternate (fossil) heat wire is connected/configured.",
+       "causes": [
+        "Missing W1/W2 for the furnace",
+        "Wrong dual-fuel setup"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E35",
+       "title": "Too many alternate heat wires (dual fuel)",
+       "meaning": "Dual fuel can use at most 2 alternate heat wires.",
+       "causes": [
+        "Extra W wires landed"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E39",
+       "title": "Y2 without Y1",
+       "meaning": "A second-stage cooling wire is connected without first stage.",
+       "causes": [
+        "Y1 missing",
+        "Y wire landed on the wrong connector"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E40",
+       "title": "W3 without W2/AUX",
+       "meaning": "A third heat stage wire is connected without W2/AUX.",
+       "causes": [
+        "W2/AUX missing"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E41",
+       "title": "E wire without O/B",
+       "meaning": "An emergency heat wire is connected but there is no O/B wire.",
+       "causes": [
+        "O/B missing",
+        "E wire on a non-heat-pump system"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E52",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E53",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E54",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E55",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E56",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E57",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E58",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "N21",
+       "title": "Rc detected but not connected to equipment",
+       "meaning": "Rc is present but appears not to power any equipment.",
+       "causes": [
+        "Rc landed but not connected at the equipment",
+        "Broken conductor"
+       ],
+       "checks": [
+        "Check both ends of the Rc wire",
+        "Check for low power / power stealing issues; consider a C wire"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N22",
+       "title": "Rh detected but not connected to equipment",
+       "meaning": "Rh is present but appears not to power any equipment.",
+       "causes": [
+        "Rh landed but not connected at the equipment",
+        "Broken conductor"
+       ],
+       "checks": [
+        "Check both ends of the Rh wire",
+        "Consider a C wire"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N23",
+       "title": "No power on W1",
+       "meaning": "W1 shows no power.",
+       "causes": [
+        "Furnace switch/door/limit open",
+        "Blown fuse",
+        "W1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N24",
+       "title": "No power on Y1",
+       "meaning": "Y1 shows no power.",
+       "causes": [
+        "Float switch or outdoor safety open",
+        "Blown fuse",
+        "Y1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N25",
+       "title": "No power on W2/AUX",
+       "meaning": "W2/AUX shows no power.",
+       "causes": [
+        "Aux heat circuit off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N26",
+       "title": "No power on G",
+       "meaning": "G shows no power.",
+       "causes": [
+        "Air handler/furnace power off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N27",
+       "title": "No power on O/B",
+       "meaning": "O/B shows no power.",
+       "causes": [
+        "Outdoor unit/air handler off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N28",
+       "title": "No power on Y2",
+       "meaning": "Y2 shows no power.",
+       "causes": [
+        "Loose wire",
+        "Outdoor safety open"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N29",
+       "title": "No power on * (star) wire",
+       "meaning": "The * terminal wire shows no power.",
+       "causes": [
+        "Accessory power off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://support.google.com/googlenest/answer/9240096"
+     ],
+     "notes": "Code numbers differ by thermostat generation; the same problem has a different number on each model. Wiring codes are shown at install or when a wire loses power."
+    },
+    {
+     "id": "nest-learning-gen3",
+     "type": "thermostat",
+     "name": "Nest Learning Thermostat (3rd gen)",
+     "models": [
+      "Nest Learning Thermostat 3rd gen",
+      "T3007ES",
+      "T3008US",
+      "T3017US",
+      "T3018US",
+      "T3019US",
+      "T3032US"
+     ],
+     "codeDisplay": "Help code on the thermostat display and in the Nest / Google Home app (E = critical, heating/cooling blocked; N = warning)",
+     "codes": [
+      {
+       "code": "E72",
+       "title": "No power wire detected (Rc or Rh needed)",
+       "meaning": "The thermostat sees no R power wire.",
+       "causes": [
+        "R wire loose or not inserted",
+        "No 24 V from the transformer"
+       ],
+       "checks": [
+        "Check R wire seating at both ends",
+        "Measure 24 VAC at the transformer secondary",
+        "Check board fuse and furnace door switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E73",
+       "title": "No power on Rc",
+       "meaning": "An Rc wire is connected but carries no 24 V.",
+       "causes": [
+        "Equipment shut down (float switch, door switch, breaker)",
+        "Blown low-voltage fuse",
+        "Broken R conductor"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E74",
+       "title": "No power on Rh",
+       "meaning": "An Rh wire is connected but carries no 24 V.",
+       "causes": [
+        "Equipment shut down (float switch, door switch, breaker)",
+        "Blown low-voltage fuse",
+        "Broken R conductor"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E75",
+       "title": "No heating or cooling wire (W1 or Y1 needed)",
+       "meaning": "Neither W1 nor Y1 is detected, so there is nothing to control.",
+       "causes": [
+        "W1/Y1 not inserted",
+        "Wrong connector used"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E77",
+       "title": "Heat pump without Y1",
+       "meaning": "An O/B wire is present but no Y1; a heat pump needs Y1.",
+       "causes": [
+        "Y1 not connected",
+        "O/B landed on a non-heat-pump system"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E78",
+       "title": "W2/AUX without first stage",
+       "meaning": "W2/AUX is connected by itself; another wire (W1 or Y1) is required.",
+       "causes": [
+        "W1/Y1 missing",
+        "Wire landed on the wrong connector"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E79",
+       "title": "No power on C",
+       "meaning": "A C wire is connected but carries no 24 V.",
+       "causes": [
+        "C open at the equipment end",
+        "Equipment power off",
+        "Blown low-voltage fuse"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends",
+        "Measure 24 VAC between R and C at the equipment board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E80",
+       "title": "No power on Y1 (cold-weather shutoff)",
+       "meaning": "Y1 lost power; in cold weather the outdoor unit or a safety may have cut the Y circuit, or the system needs service.",
+       "causes": [
+        "Low-ambient or pressure switch open on the outdoor unit",
+        "Condensate float switch open",
+        "Blown low-voltage fuse",
+        "Broken Y conductor"
+       ],
+       "checks": [
+        "Check condensate float switch and drain",
+        "Check the board fuse",
+        "Check outdoor-unit pressure/low-ambient switches and refrigerant charge (technician)",
+        "Check the Y wire for breaks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E116",
+       "title": "No power on Y1 (cold-weather shutoff)",
+       "meaning": "Y1 lost power; in cold weather the outdoor unit or a safety may have cut the Y circuit, or the system needs service.",
+       "causes": [
+        "Low-ambient or pressure switch open on the outdoor unit",
+        "Condensate float switch open",
+        "Blown low-voltage fuse",
+        "Broken Y conductor"
+       ],
+       "checks": [
+        "Check condensate float switch and drain",
+        "Check the board fuse",
+        "Check outdoor-unit pressure/low-ambient switches and refrigerant charge (technician)",
+        "Check the Y wire for breaks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E82",
+       "title": "No power on W1",
+       "meaning": "A W1 wire is connected but carries no 24 V.",
+       "causes": [
+        "Equipment power off",
+        "Furnace limit/door switch open",
+        "Blown low-voltage fuse"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E83",
+       "title": "Too many auxiliary heat wires for heat pump",
+       "meaning": "More aux-heat wires are connected than the heat pump configuration allows.",
+       "causes": [
+        "Extra W wires landed",
+        "Wrong system type"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E86",
+       "title": "Too many auxiliary heat wires for heat pump",
+       "meaning": "More aux-heat wires are connected than the heat pump configuration allows.",
+       "causes": [
+        "Extra W wires landed",
+        "Wrong system type"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E87",
+       "title": "Too many auxiliary heat wires for heat pump",
+       "meaning": "More aux-heat wires are connected than the heat pump configuration allows.",
+       "causes": [
+        "Extra W wires landed",
+        "Wrong system type"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E88",
+       "title": "Too many auxiliary heat wires for heat pump",
+       "meaning": "More aux-heat wires are connected than the heat pump configuration allows.",
+       "causes": [
+        "Extra W wires landed",
+        "Wrong system type"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E84",
+       "title": "Dual fuel needs an alternate heat wire",
+       "meaning": "Dual fuel is set but no alternate (fossil) heat wire is connected/configured.",
+       "causes": [
+        "Missing W1/W2 for the furnace",
+        "Wrong dual-fuel setup"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E85",
+       "title": "Too many alternate heat wires (dual fuel)",
+       "meaning": "Dual fuel can use at most 2 alternate heat wires.",
+       "causes": [
+        "Extra W wires landed"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E89",
+       "title": "Y2 without Y1",
+       "meaning": "A second-stage cooling wire is connected without first stage.",
+       "causes": [
+        "Y1 missing",
+        "Y wire landed on the wrong connector"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E90",
+       "title": "W3 without W2/AUX",
+       "meaning": "A third heat stage wire is connected without W2/AUX.",
+       "causes": [
+        "W2/AUX missing"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E91",
+       "title": "E wire without O/B",
+       "meaning": "An emergency heat wire is connected but there is no O/B wire.",
+       "causes": [
+        "O/B missing",
+        "E wire on a non-heat-pump system"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E102",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E103",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E104",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E105",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E106",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E107",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E108",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E109",
+       "title": "G2 without G1",
+       "meaning": "A second fan wire is connected without G1.",
+       "causes": [
+        "G1 missing"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E110",
+       "title": "G2 with W2/AUX conflict",
+       "meaning": "G2 cannot be used together with W2/AUX; remove W2/AUX.",
+       "causes": [
+        "Conflicting wires landed"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E111",
+       "title": "G2 with E wire conflict",
+       "meaning": "G2 cannot be used together with an E wire.",
+       "causes": [
+        "Conflicting wires landed"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E112",
+       "title": "G/G3 needs G1 and G2",
+       "meaning": "A G or G3 fan wire requires G1 and G2 too.",
+       "causes": [
+        "Fan-speed wires incomplete"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E113",
+       "title": "G2 and O/B conflict",
+       "meaning": "G2 and O/B cannot be used together.",
+       "causes": [
+        "Conflicting wires landed"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "N71",
+       "title": "Rc detected but not connected to equipment",
+       "meaning": "Rc is present but appears not to power any equipment.",
+       "causes": [
+        "Rc landed but not connected at the equipment",
+        "Broken conductor"
+       ],
+       "checks": [
+        "Check both ends of the Rc wire",
+        "Check for low power / power stealing issues; consider a C wire"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N72",
+       "title": "Rh detected but not connected to equipment",
+       "meaning": "Rh is present but appears not to power any equipment.",
+       "causes": [
+        "Rh landed but not connected at the equipment",
+        "Broken conductor"
+       ],
+       "checks": [
+        "Check both ends of the Rh wire",
+        "Consider a C wire"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N73",
+       "title": "No power on W1",
+       "meaning": "W1 shows no power.",
+       "causes": [
+        "Furnace switch/door/limit open",
+        "Blown fuse",
+        "W1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N74",
+       "title": "No power on Y1",
+       "meaning": "Y1 shows no power.",
+       "causes": [
+        "Float switch or outdoor safety open",
+        "Blown fuse",
+        "Y1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N75",
+       "title": "No power on W2/AUX",
+       "meaning": "W2/AUX shows no power.",
+       "causes": [
+        "Aux heat circuit off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N76",
+       "title": "No power on G",
+       "meaning": "G shows no power.",
+       "causes": [
+        "Air handler/furnace power off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N77",
+       "title": "No power on O/B",
+       "meaning": "O/B shows no power.",
+       "causes": [
+        "Outdoor unit/air handler off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N78",
+       "title": "No power on Y2",
+       "meaning": "Y2 shows no power.",
+       "causes": [
+        "Loose wire",
+        "Outdoor safety open"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N79",
+       "title": "No power on * (star) wire",
+       "meaning": "The * terminal wire shows no power.",
+       "causes": [
+        "Accessory power off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://support.google.com/googlenest/answer/9240096"
+     ],
+     "notes": "Code numbers differ by thermostat generation; the same problem has a different number on each model. Wiring codes are shown at install or when a wire loses power."
+    },
+    {
+     "id": "nest-learning-gen4",
+     "type": "thermostat",
+     "name": "Nest Learning Thermostat (4th gen, 2024)",
+     "models": [
+      "Nest Learning Thermostat 4th gen"
+     ],
+     "codeDisplay": "Help code on the thermostat display and in the Nest / Google Home app (E = critical, heating/cooling blocked; N = warning)",
+     "codes": [
+      {
+       "code": "E402",
+       "title": "No power wire detected (Rc or Rh needed)",
+       "meaning": "The thermostat sees no R power wire.",
+       "causes": [
+        "R wire loose or not inserted",
+        "No 24 V from the transformer"
+       ],
+       "checks": [
+        "Check R wire seating at both ends",
+        "Measure 24 VAC at the transformer secondary",
+        "Check board fuse and furnace door switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E405",
+       "title": "No heating or cooling wire (W1 or Y1 needed)",
+       "meaning": "Neither W1 nor Y1 is detected, so there is nothing to control.",
+       "causes": [
+        "W1/Y1 not inserted",
+        "Wrong connector used"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E407",
+       "title": "Heat pump without Y1",
+       "meaning": "An O/B wire is present but no Y1; a heat pump needs Y1.",
+       "causes": [
+        "Y1 not connected",
+        "O/B landed on a non-heat-pump system"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E408",
+       "title": "W2/AUX without first stage",
+       "meaning": "W2/AUX is connected by itself; another wire (W1 or Y1) is required.",
+       "causes": [
+        "W1/Y1 missing",
+        "Wire landed on the wrong connector"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E413",
+       "title": "Too many auxiliary heat wires for heat pump",
+       "meaning": "More aux-heat wires are connected than the heat pump configuration allows.",
+       "causes": [
+        "Extra W wires landed",
+        "Wrong system type"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E414",
+       "title": "Dual fuel needs an alternate heat wire",
+       "meaning": "Dual fuel is set but no alternate (fossil) heat wire is connected/configured.",
+       "causes": [
+        "Missing W1/W2 for the furnace",
+        "Wrong dual-fuel setup"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E419",
+       "title": "Y2 without Y1",
+       "meaning": "A second-stage cooling wire is connected without first stage.",
+       "causes": [
+        "Y1 missing",
+        "Y wire landed on the wrong connector"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E420",
+       "title": "W3 without W2/AUX",
+       "meaning": "A third heat stage wire is connected without W2/AUX.",
+       "causes": [
+        "W2/AUX missing"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E421",
+       "title": "E wire without O/B",
+       "meaning": "An emergency heat wire is connected but there is no O/B wire.",
+       "causes": [
+        "O/B missing",
+        "E wire on a non-heat-pump system"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E439",
+       "title": "G2 without G1",
+       "meaning": "A second fan wire is connected without G1.",
+       "causes": [
+        "G1 missing"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E440",
+       "title": "G2 with W2/AUX conflict",
+       "meaning": "G2 cannot be used together with W2/AUX; remove W2/AUX.",
+       "causes": [
+        "Conflicting wires landed"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E442",
+       "title": "G/G3 needs G1 and G2",
+       "meaning": "A G or G3 fan wire requires G1 and G2 too.",
+       "causes": [
+        "Fan-speed wires incomplete"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E443",
+       "title": "G2 and O/B conflict",
+       "meaning": "G2 and O/B cannot be used together.",
+       "causes": [
+        "Conflicting wires landed"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E448",
+       "title": "No system power",
+       "meaning": "The thermostat sees no power from the HVAC system.",
+       "causes": [
+        "Equipment breaker/switch off",
+        "Blown fuse",
+        "Transformer failed"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends",
+        "Measure 24 VAC at the transformer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E450",
+       "title": "AQ and star (*) wire conflict",
+       "meaning": "AQ accessory terminals and the * terminal are both in use in a conflicting way.",
+       "causes": [
+        "Accessory wired to both"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E451",
+       "title": "Dual transformers need Y3 on AQ+",
+       "meaning": "With dual transformers, Y3 must be on AQ+.",
+       "causes": [
+        "Y3 on the wrong terminal"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E452",
+       "title": "Y3 requires Y2",
+       "meaning": "A third cooling stage wire needs Y2 present and used as Y2.",
+       "causes": [
+        "Y2 empty or used for another function (e.g. fan speed)"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected",
+        "Confirm the equipment is truly 3-stage"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "N401",
+       "title": "Rc detected but not connected to equipment",
+       "meaning": "Rc is present but appears not to power any equipment.",
+       "causes": [
+        "Rc landed but not connected at the equipment",
+        "Broken conductor"
+       ],
+       "checks": [
+        "Check both ends of the Rc wire",
+        "Check for low power / power stealing issues; consider a C wire"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N402",
+       "title": "Rh detected but not connected to equipment",
+       "meaning": "Rh is present but appears not to power any equipment.",
+       "causes": [
+        "Rh landed but not connected at the equipment",
+        "Broken conductor"
+       ],
+       "checks": [
+        "Check both ends of the Rh wire",
+        "Consider a C wire"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N403",
+       "title": "No power on W1",
+       "meaning": "W1 shows no power.",
+       "causes": [
+        "Furnace switch/door/limit open",
+        "Blown fuse",
+        "W1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N404",
+       "title": "No power on Y1",
+       "meaning": "Y1 shows no power.",
+       "causes": [
+        "Float switch or outdoor safety open",
+        "Blown fuse",
+        "Y1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N405",
+       "title": "No power on W2/AUX",
+       "meaning": "W2/AUX shows no power.",
+       "causes": [
+        "Aux heat circuit off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N406",
+       "title": "No power on G",
+       "meaning": "G shows no power.",
+       "causes": [
+        "Air handler/furnace power off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N407",
+       "title": "No power on O/B",
+       "meaning": "O/B shows no power.",
+       "causes": [
+        "Outdoor unit/air handler off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N408",
+       "title": "No power on Y2",
+       "meaning": "Y2 shows no power.",
+       "causes": [
+        "Loose wire",
+        "Outdoor safety open"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N409",
+       "title": "No power on * (star) wire",
+       "meaning": "The * terminal wire shows no power.",
+       "causes": [
+        "Accessory power off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N410",
+       "title": "C wire or Power Connector recommended",
+       "meaning": "Power stealing is marginal; a C wire or Nest Power Connector is recommended.",
+       "causes": [
+        "No C wire",
+        "High-impedance equipment controls"
+       ],
+       "checks": [
+        "Add a C wire or Nest Power Connector"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N411",
+       "title": "Low power on C",
+       "meaning": "The C wire supplies too little power.",
+       "causes": [
+        "Weak transformer",
+        "Loose C connection"
+       ],
+       "checks": [
+        "Check C at both ends",
+        "Measure R\u2013C voltage under load"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N412",
+       "title": "No power on Y1 in extreme cold",
+       "meaning": "In extremely cold weather Y1 lost power (cold-weather shutoff); the system may need maintenance.",
+       "causes": [
+        "Outdoor low-ambient lockout",
+        "Pressure switch open"
+       ],
+       "checks": [
+        "Have the outdoor unit checked if it persists in normal temperatures"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N413",
+       "title": "No power on Y1 in extreme cold",
+       "meaning": "In extremely cold weather Y1 lost power (cold-weather shutoff); the system may need maintenance.",
+       "causes": [
+        "Outdoor low-ambient lockout",
+        "Pressure switch open"
+       ],
+       "checks": [
+        "Have the outdoor unit checked if it persists in normal temperatures"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N414",
+       "title": "No power on AQ+ (1-wire accessory)",
+       "meaning": "AQ+ is used for a 1-wire accessory but shows no power (AQ- not connected).",
+       "causes": [
+        "Accessory wiring incomplete"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N415",
+       "title": "AQ- needs AQ+",
+       "meaning": "AQ- is connected without AQ+.",
+       "causes": [
+        "Accessory wiring incomplete"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N416",
+       "title": "Overvoltage/overcurrent on equipment",
+       "meaning": "The thermostat detected overvoltage or overcurrent on an HVAC output.",
+       "causes": [
+        "Shorted wire",
+        "Failed relay/contactor coil",
+        "Wrong transformer voltage"
+       ],
+       "checks": [
+        "Inspect wiring for shorts",
+        "Check coil resistance and transformer output"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N417",
+       "title": "Overvoltage/overcurrent on equipment",
+       "meaning": "The thermostat detected overvoltage or overcurrent on an HVAC output.",
+       "causes": [
+        "Shorted wire",
+        "Failed relay/contactor coil",
+        "Wrong transformer voltage"
+       ],
+       "checks": [
+        "Inspect wiring for shorts",
+        "Check coil resistance and transformer output"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N418",
+       "title": "Overvoltage/overcurrent on equipment",
+       "meaning": "The thermostat detected overvoltage or overcurrent on an HVAC output.",
+       "causes": [
+        "Shorted wire",
+        "Failed relay/contactor coil",
+        "Wrong transformer voltage"
+       ],
+       "checks": [
+        "Inspect wiring for shorts",
+        "Check coil resistance and transformer output"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N419",
+       "title": "Overvoltage/overcurrent on equipment",
+       "meaning": "The thermostat detected overvoltage or overcurrent on an HVAC output.",
+       "causes": [
+        "Shorted wire",
+        "Failed relay/contactor coil",
+        "Wrong transformer voltage"
+       ],
+       "checks": [
+        "Inspect wiring for shorts",
+        "Check coil resistance and transformer output"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N420",
+       "title": "Overvoltage/overcurrent on equipment",
+       "meaning": "The thermostat detected overvoltage or overcurrent on an HVAC output.",
+       "causes": [
+        "Shorted wire",
+        "Failed relay/contactor coil",
+        "Wrong transformer voltage"
+       ],
+       "checks": [
+        "Inspect wiring for shorts",
+        "Check coil resistance and transformer output"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N421",
+       "title": "Overvoltage/overcurrent on equipment",
+       "meaning": "The thermostat detected overvoltage or overcurrent on an HVAC output.",
+       "causes": [
+        "Shorted wire",
+        "Failed relay/contactor coil",
+        "Wrong transformer voltage"
+       ],
+       "checks": [
+        "Inspect wiring for shorts",
+        "Check coil resistance and transformer output"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N422",
+       "title": "Overvoltage/overcurrent on equipment",
+       "meaning": "The thermostat detected overvoltage or overcurrent on an HVAC output.",
+       "causes": [
+        "Shorted wire",
+        "Failed relay/contactor coil",
+        "Wrong transformer voltage"
+       ],
+       "checks": [
+        "Inspect wiring for shorts",
+        "Check coil resistance and transformer output"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N423",
+       "title": "Overvoltage/overcurrent on equipment",
+       "meaning": "The thermostat detected overvoltage or overcurrent on an HVAC output.",
+       "causes": [
+        "Shorted wire",
+        "Failed relay/contactor coil",
+        "Wrong transformer voltage"
+       ],
+       "checks": [
+        "Inspect wiring for shorts",
+        "Check coil resistance and transformer output"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://support.google.com/googlenest/answer/9240096"
+     ],
+     "notes": "Code numbers differ by thermostat generation; the same problem has a different number on each model. Wiring codes are shown at install or when a wire loses power."
+    },
+    {
+     "id": "nest-thermostat-e",
+     "type": "thermostat",
+     "name": "Nest Thermostat E",
+     "models": [
+      "Nest Thermostat E",
+      "T4000ES",
+      "T4001ES"
+     ],
+     "codeDisplay": "Help code on the thermostat display and in the Nest / Google Home app (E = critical, heating/cooling blocked; N = warning)",
+     "codes": [
+      {
+       "code": "E155",
+       "title": "No heating or cooling wire (W1 or Y1 needed)",
+       "meaning": "Neither W1 nor Y1 is detected, so there is nothing to control.",
+       "causes": [
+        "W1/Y1 not inserted",
+        "Wrong connector used"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E159",
+       "title": "No power on C",
+       "meaning": "A C wire is connected but carries no 24 V.",
+       "causes": [
+        "C open at the equipment end",
+        "Equipment power off",
+        "Blown low-voltage fuse"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends",
+        "Measure 24 VAC between R and C at the equipment board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E160",
+       "title": "No power on Y1 (cold-weather shutoff)",
+       "meaning": "Y1 lost power; in cold weather the outdoor unit or a safety may have cut the Y circuit, or the system needs service.",
+       "causes": [
+        "Low-ambient or pressure switch open on the outdoor unit",
+        "Condensate float switch open",
+        "Blown low-voltage fuse",
+        "Broken Y conductor"
+       ],
+       "checks": [
+        "Check condensate float switch and drain",
+        "Check the board fuse",
+        "Check outdoor-unit pressure/low-ambient switches and refrigerant charge (technician)",
+        "Check the Y wire for breaks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E196",
+       "title": "No power on Y1 (cold-weather shutoff)",
+       "meaning": "Y1 lost power; in cold weather the outdoor unit or a safety may have cut the Y circuit, or the system needs service.",
+       "causes": [
+        "Low-ambient or pressure switch open on the outdoor unit",
+        "Condensate float switch open",
+        "Blown low-voltage fuse",
+        "Broken Y conductor"
+       ],
+       "checks": [
+        "Check condensate float switch and drain",
+        "Check the board fuse",
+        "Check outdoor-unit pressure/low-ambient switches and refrigerant charge (technician)",
+        "Check the Y wire for breaks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E162",
+       "title": "No power on W1",
+       "meaning": "A W1 wire is connected but carries no 24 V.",
+       "causes": [
+        "Equipment power off",
+        "Furnace limit/door switch open",
+        "Blown low-voltage fuse"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E164",
+       "title": "Dual fuel needs an alternate heat wire",
+       "meaning": "Dual fuel is set but no alternate (fossil) heat wire is connected/configured.",
+       "causes": [
+        "Missing W1/W2 for the furnace",
+        "Wrong dual-fuel setup"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E169",
+       "title": "Y2 without Y1",
+       "meaning": "A second-stage cooling wire is connected without first stage.",
+       "causes": [
+        "Y1 missing",
+        "Y wire landed on the wrong connector"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E182",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E183",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E188",
+       "title": "Overcurrent on an equipment wire",
+       "meaning": "The thermostat detected too much current on an HVAC output (shorted wire or relay/contactor coil fault).",
+       "causes": [
+        "Shorted thermostat cable",
+        "Failed contactor or relay coil",
+        "Wire touching another terminal"
+       ],
+       "checks": [
+        "Inspect the cable for nicks or staples",
+        "Measure the coil resistance of the contactor/relay on that circuit",
+        "Check for stray strands touching adjacent terminals"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E157",
+       "title": "Y1 not detected",
+       "meaning": "Y1 wire not detected.",
+       "causes": [
+        "Y1 not seated",
+        "Wrong connector"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E158",
+       "title": "W1 not detected",
+       "meaning": "W1 wire not detected.",
+       "causes": [
+        "W1 not seated",
+        "Wrong connector"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E184",
+       "title": "Check G wire",
+       "meaning": "Problem detected on the G (fan) wire.",
+       "causes": [
+        "G not seated or shorted"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E194",
+       "title": "R wire not detected",
+       "meaning": "No R wire detected.",
+       "causes": [
+        "R not seated"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E195",
+       "title": "No power on R",
+       "meaning": "R is connected but carries no 24 V.",
+       "causes": [
+        "Equipment shut down (float switch, door switch, breaker)",
+        "Blown low-voltage fuse"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "N153",
+       "title": "No power on W1",
+       "meaning": "W1 shows no power.",
+       "causes": [
+        "Furnace switch/door/limit open",
+        "Blown fuse",
+        "W1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N154",
+       "title": "No power on Y1",
+       "meaning": "Y1 shows no power.",
+       "causes": [
+        "Float switch or outdoor safety open",
+        "Blown fuse",
+        "Y1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N156",
+       "title": "No power on G",
+       "meaning": "G shows no power.",
+       "causes": [
+        "Air handler/furnace power off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N159",
+       "title": "No power on * (star) wire",
+       "meaning": "The * terminal wire shows no power.",
+       "causes": [
+        "Accessory power off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://support.google.com/googlenest/answer/9240096"
+     ],
+     "notes": "Code numbers differ by thermostat generation; the same problem has a different number on each model. Wiring codes are shown at install or when a wire loses power."
+    },
+    {
+     "id": "nest-thermostat-2020",
+     "type": "thermostat",
+     "name": "Nest Thermostat (2020)",
+     "models": [
+      "Nest Thermostat (2020)",
+      "G4CVZ",
+      "GA01334"
+     ],
+     "codeDisplay": "Help code on the thermostat display and in the Nest / Google Home app (E = critical, heating/cooling blocked; N = warning)",
+     "codes": [
+      {
+       "code": "E255",
+       "title": "No heating or cooling wire (W1 or Y1 needed)",
+       "meaning": "Neither W1 nor Y1 is detected, so there is nothing to control.",
+       "causes": [
+        "W1/Y1 not inserted",
+        "Wrong connector used"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E296",
+       "title": "No power on Y1 (cold-weather shutoff)",
+       "meaning": "Y1 lost power; in cold weather the outdoor unit or a safety may have cut the Y circuit, or the system needs service.",
+       "causes": [
+        "Low-ambient or pressure switch open on the outdoor unit",
+        "Condensate float switch open",
+        "Blown low-voltage fuse",
+        "Broken Y conductor"
+       ],
+       "checks": [
+        "Check condensate float switch and drain",
+        "Check the board fuse",
+        "Check outdoor-unit pressure/low-ambient switches and refrigerant charge (technician)",
+        "Check the Y wire for breaks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E264",
+       "title": "Dual fuel needs an alternate heat wire",
+       "meaning": "Dual fuel is set but no alternate (fossil) heat wire is connected/configured.",
+       "causes": [
+        "Missing W1/W2 for the furnace",
+        "Wrong dual-fuel setup"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E269",
+       "title": "Y2 without Y1",
+       "meaning": "A second-stage cooling wire is connected without first stage.",
+       "causes": [
+        "Y1 missing",
+        "Y wire landed on the wrong connector"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E257",
+       "title": "Heat pump requires Y1 (app setup)",
+       "meaning": "Wiring entered in the app shows a heat pump without Y1.",
+       "causes": [
+        "App wiring does not match what is connected"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E258",
+       "title": "W2 requires W1 (app setup)",
+       "meaning": "Wiring entered in the app has W2 without W1.",
+       "causes": [
+        "App wiring does not match what is connected"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E260",
+       "title": "No power on Y1",
+       "meaning": "Y1 is connected but carries no 24 V.",
+       "causes": [
+        "Float switch or safety open",
+        "Blown fuse"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E294",
+       "title": "R wire required (app setup)",
+       "meaning": "The wiring entered in the app has no R wire.",
+       "causes": [
+        "App wiring incomplete"
+       ],
+       "checks": [
+        "Power off, pull the display and confirm each wire is fully seated in the correct connector",
+        "Compare the thermostat wiring with the equipment control board terminals",
+        "Re-enter the wiring in the app / Pro Setup so it matches what is connected"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E297",
+       "title": "C wire or Y1 required",
+       "meaning": "This thermostat needs either a C wire or a Y1 wire for power.",
+       "causes": [
+        "Heat-only system without C",
+        "C not connected"
+       ],
+       "checks": [
+        "Add a C wire or the Nest Power Connector",
+        "Verify 24 VAC R\u2013C"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E298",
+       "title": "No system power",
+       "meaning": "The thermostat sees no power from the HVAC system.",
+       "causes": [
+        "Equipment breaker/switch off",
+        "Blown fuse",
+        "Transformer failed"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends",
+        "Measure 24 VAC at the transformer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E299",
+       "title": "Contact support",
+       "meaning": "An internal/unclassified issue; Google directs you to support.",
+       "causes": [
+        "Thermostat fault"
+       ],
+       "checks": [
+        "Power-cycle the thermostat; if it persists contact Google support"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "N253",
+       "title": "No power on W1",
+       "meaning": "W1 shows no power.",
+       "causes": [
+        "Furnace switch/door/limit open",
+        "Blown fuse",
+        "W1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N254",
+       "title": "No power on Y1",
+       "meaning": "Y1 shows no power.",
+       "causes": [
+        "Float switch or outdoor safety open",
+        "Blown fuse",
+        "Y1 loose"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N256",
+       "title": "No power on G",
+       "meaning": "G shows no power.",
+       "causes": [
+        "Air handler/furnace power off",
+        "Loose wire"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N259",
+       "title": "No power on *|OB",
+       "meaning": "The * / O/B terminal shows no power.",
+       "causes": [
+        "Loose wire",
+        "Equipment off"
+       ],
+       "checks": [
+        "Check the breaker/switch for the furnace or air handler and its door switch",
+        "Check the low-voltage fuse on the furnace/air handler control board",
+        "Check for a tripped condensate float switch or full drain pan",
+        "Check that each wire is fully seated with about 3/8 in (6 mm) bare copper at both ends"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N260",
+       "title": "C wire or Power Connector recommended",
+       "meaning": "Power stealing is marginal; a C wire or Nest Power Connector is recommended.",
+       "causes": [
+        "No C wire",
+        "High-impedance equipment controls"
+       ],
+       "checks": [
+        "Add a C wire or Nest Power Connector"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N261",
+       "title": "Low power on C",
+       "meaning": "The C wire supplies too little power.",
+       "causes": [
+        "Weak transformer",
+        "Loose C connection"
+       ],
+       "checks": [
+        "Check C at both ends",
+        "Measure R\u2013C voltage under load"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N262",
+       "title": "No power on Y1 in extreme cold",
+       "meaning": "In extremely cold weather Y1 lost power (cold-weather shutoff); the system may need maintenance.",
+       "causes": [
+        "Outdoor low-ambient lockout",
+        "Pressure switch open"
+       ],
+       "checks": [
+        "Have the outdoor unit checked if it persists in normal temperatures"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "N263",
+       "title": "No power on Y1 in extreme cold",
+       "meaning": "In extremely cold weather Y1 lost power (cold-weather shutoff); the system may need maintenance.",
+       "causes": [
+        "Outdoor low-ambient lockout",
+        "Pressure switch open"
+       ],
+       "checks": [
+        "Have the outdoor unit checked if it persists in normal temperatures"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://support.google.com/googlenest/answer/9240096"
+     ],
+     "notes": "Code numbers differ by thermostat generation; the same problem has a different number on each model. Wiring codes are shown at install or when a wire loses power."
+    },
+    {
+     "id": "nest-all-test-wifi",
+     "type": "thermostat",
+     "name": "Nest thermostats \u2013 System Test (T) and Wi-Fi (W) codes (all models)",
+     "models": [
+      "Nest Learning Thermostat",
+      "Nest Thermostat E",
+      "Nest Thermostat"
+     ],
+     "codeDisplay": "T codes appear while running the System Test after install; W codes appear on the display/app during Wi-Fi setup",
+     "codes": [
+      {
+       "code": "T01",
+       "title": "System Test: single-stage fan problem",
+       "meaning": "During the System Test the single-stage fan did not respond as expected.",
+       "causes": [
+        "Equipment power off or built-in start delay",
+        "Wire loose or on wrong connector",
+        "Accessory not set in Pro Setup"
+       ],
+       "checks": [
+        "Let the test run longer (up to 35 min; equipment delays can exceed 5 min)",
+        "Confirm power to the equipment",
+        "Recheck wiring against the app wiring diagram"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "T02",
+       "title": "System Test: single-stage cooling problem",
+       "meaning": "During the System Test the single-stage cooling did not respond as expected.",
+       "causes": [
+        "Equipment power off or built-in start delay",
+        "Wire loose or on wrong connector",
+        "Accessory not set in Pro Setup"
+       ],
+       "checks": [
+        "Let the test run longer (up to 35 min; equipment delays can exceed 5 min)",
+        "Confirm power to the equipment",
+        "Recheck wiring against the app wiring diagram"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "T03",
+       "title": "System Test: two-stage cooling problem",
+       "meaning": "During the System Test the two-stage cooling did not respond as expected.",
+       "causes": [
+        "Equipment power off or built-in start delay",
+        "Wire loose or on wrong connector",
+        "Accessory not set in Pro Setup"
+       ],
+       "checks": [
+        "Let the test run longer (up to 35 min; equipment delays can exceed 5 min)",
+        "Confirm power to the equipment",
+        "Recheck wiring against the app wiring diagram"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "T04",
+       "title": "System Test: forced-air system problem",
+       "meaning": "During the System Test the forced-air system did not respond as expected.",
+       "causes": [
+        "Equipment power off or built-in start delay",
+        "Wire loose or on wrong connector",
+        "Accessory not set in Pro Setup"
+       ],
+       "checks": [
+        "Let the test run longer (up to 35 min; equipment delays can exceed 5 min)",
+        "Confirm power to the equipment",
+        "Recheck wiring against the app wiring diagram"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "T05",
+       "title": "System Test: radiant heating problem",
+       "meaning": "During the System Test the radiant heating did not respond as expected.",
+       "causes": [
+        "Equipment power off or built-in start delay",
+        "Wire loose or on wrong connector",
+        "Accessory not set in Pro Setup"
+       ],
+       "checks": [
+        "Let the test run longer (up to 35 min; equipment delays can exceed 5 min)",
+        "Confirm power to the equipment",
+        "Recheck wiring against the app wiring diagram"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "T06",
+       "title": "System Test: radiator heating problem",
+       "meaning": "During the System Test the radiator heating did not respond as expected.",
+       "causes": [
+        "Equipment power off or built-in start delay",
+        "Wire loose or on wrong connector",
+        "Accessory not set in Pro Setup"
+       ],
+       "checks": [
+        "Make sure radiator valves are open",
+        "Let the test run longer (up to 35 min; equipment delays can exceed 5 min)",
+        "Confirm power to the equipment",
+        "Recheck wiring against the app wiring diagram"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "T07",
+       "title": "System Test: baseboard electric heating problem",
+       "meaning": "During the System Test the baseboard electric heating did not respond as expected.",
+       "causes": [
+        "120 V baseboard heat is not compatible",
+        "Equipment power off or built-in start delay",
+        "Wire loose or on wrong connector",
+        "Accessory not set in Pro Setup"
+       ],
+       "checks": [
+        "Let the test run longer (up to 35 min; equipment delays can exceed 5 min)",
+        "Confirm power to the equipment",
+        "Recheck wiring against the app wiring diagram"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "T08",
+       "title": "System Test: humidifier problem",
+       "meaning": "During the System Test the humidifier did not respond as expected.",
+       "causes": [
+        "Equipment power off or built-in start delay",
+        "Wire loose or on wrong connector",
+        "Accessory not set in Pro Setup"
+       ],
+       "checks": [
+        "Let the test run longer (up to 35 min; equipment delays can exceed 5 min)",
+        "Confirm power to the equipment",
+        "Recheck wiring against the app wiring diagram"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "T09",
+       "title": "System Test: dehumidifier problem",
+       "meaning": "During the System Test the dehumidifier did not respond as expected.",
+       "causes": [
+        "Equipment power off or built-in start delay",
+        "Wire loose or on wrong connector",
+        "Accessory not set in Pro Setup"
+       ],
+       "checks": [
+        "Let the test run longer (up to 35 min; equipment delays can exceed 5 min)",
+        "Confirm power to the equipment",
+        "Recheck wiring against the app wiring diagram"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "T11",
+       "title": "System Test: two-stage fan problem",
+       "meaning": "During the System Test the two-stage fan did not respond as expected.",
+       "causes": [
+        "Equipment power off or built-in start delay",
+        "Wire loose or on wrong connector",
+        "Accessory not set in Pro Setup"
+       ],
+       "checks": [
+        "Let the test run longer (up to 35 min; equipment delays can exceed 5 min)",
+        "Confirm power to the equipment",
+        "Recheck wiring against the app wiring diagram"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "T12",
+       "title": "System Test: three-stage fan problem",
+       "meaning": "During the System Test the three-stage fan did not respond as expected.",
+       "causes": [
+        "Equipment power off or built-in start delay",
+        "Wire loose or on wrong connector",
+        "Accessory not set in Pro Setup"
+       ],
+       "checks": [
+        "Let the test run longer (up to 35 min; equipment delays can exceed 5 min)",
+        "Confirm power to the equipment",
+        "Recheck wiring against the app wiring diagram"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "W1",
+       "title": "Wi-Fi connection drops",
+       "meaning": "Router may not support Wi-Fi power-save mode used by Nest.",
+       "causes": [
+        "Router settings",
+        "Weak signal"
+       ],
+       "checks": [
+        "Restart router and thermostat",
+        "Check router compatibility and settings (DHCP, MAC filter)"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "W2",
+       "title": "Failed to connect (router security)",
+       "meaning": "Router security settings (e.g. MAC filtering) block the thermostat.",
+       "causes": [
+        "Router settings",
+        "Weak signal"
+       ],
+       "checks": [
+        "Restart router and thermostat",
+        "Check router compatibility and settings (DHCP, MAC filter)"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "W3",
+       "title": "Failed to connect (no IP address)",
+       "meaning": "Router did not give the thermostat an IP address.",
+       "causes": [
+        "Router settings",
+        "Weak signal"
+       ],
+       "checks": [
+        "Restart router and thermostat",
+        "Check router compatibility and settings (DHCP, MAC filter)"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "W4",
+       "title": "Connected to Wi-Fi, no internet",
+       "meaning": "Thermostat is on the network but cannot reach the internet.",
+       "causes": [
+        "Router settings",
+        "Weak signal"
+       ],
+       "checks": [
+        "Restart router and thermostat",
+        "Check router compatibility and settings (DHCP, MAC filter)"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "W5",
+       "title": "Cannot connect to Wi-Fi",
+       "meaning": "The thermostat cannot join the Wi-Fi network.",
+       "causes": [
+        "Router settings",
+        "Weak signal"
+       ],
+       "checks": [
+        "Restart router and thermostat",
+        "Check router compatibility and settings (DHCP, MAC filter)"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://support.google.com/googlenest/answer/9240096"
+     ],
+     "notes": "Google also lists TD, TH, M and H (Heat Link, Europe) help codes; those are app/connection guides."
+    }
+   ]
+  }
+ ]
+}

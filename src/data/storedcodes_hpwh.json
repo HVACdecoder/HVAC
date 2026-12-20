@@ -1,0 +1,235 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "aosmith-hybrid-heat-pump"
+   ],
+   "prefixes": [
+    "HPTU50",
+    "HPTU66",
+    "HPTU80",
+    "FPTU50",
+    "FPTU66",
+    "FPTU80",
+    "SHPT50",
+    "SHPT66",
+    "SHPT80",
+    "FHPT50",
+    "FHPT66",
+    "FHPT80",
+    "HPA050KD",
+    "HPA066KD",
+    "HPA080KD",
+    "HPA051KD",
+    "HPA067KD",
+    "HPA081KD",
+    "HPA052KD",
+    "HPA068KD",
+    "HPA082KD",
+    "1050DHPHT",
+    "1066DHPHT",
+    "1080DHPHT",
+    "650DHPHT",
+    "666DHPHT",
+    "HP650DHPT",
+    "HP666DHPT",
+    "HP680DHPT",
+    "HPX50DHPT",
+    "HPX66DHPT",
+    "HPX80DHPT",
+    "HPHE10250",
+    "HPHE10266",
+    "HPHE10280"
+   ],
+   "status": "last-n",
+   "where": "UIM display (maintenance display H1-H4)",
+   "how": [
+    "Hold Up + Down 3 s.",
+    "Step with Up/Down to H1 (newest/active) through H4."
+   ],
+   "source": "https://assets.aosmith.com/damroot/Original/10004/100268628.pdf (Table 1)",
+   "count": 4
+  },
+  {
+   "equipmentIds": [
+    "aosmith-hpwh-series210"
+   ],
+   "prefixes": [
+    "HPTS50",
+    "HPTS66",
+    "HPTS80",
+    "HPTA40",
+    "HPTA50",
+    "HPTA66",
+    "HPTA80",
+    "HPTV50",
+    "HPTV66",
+    "HPTV80",
+    "HPS1050",
+    "HPS1066",
+    "HPS1080",
+    "HPS10C",
+    "HPA1040",
+    "HPA1050",
+    "HPA1066",
+    "HPA1080",
+    "HPV1050",
+    "HPV1066",
+    "HPV1080",
+    "HPS10250",
+    "HPS10266",
+    "HPS10280",
+    "HPA10240",
+    "HPA10250",
+    "HPA10266",
+    "HPA10280",
+    "HPV10250",
+    "HPV10266",
+    "HPV10280",
+    "HPSA050KD",
+    "HPSA065KD",
+    "HPSA080KD",
+    "HPPA040KD",
+    "HPPA050KD",
+    "HPPA065KD",
+    "HPPA080KD",
+    "HPV050KD",
+    "HPV065KD",
+    "HPV080KD",
+    "1050DHPTS",
+    "1066DHPTS",
+    "1080DHPTS",
+    "1040DHPTA",
+    "1050DHPTA",
+    "1066DHPTA",
+    "1080DHPTA",
+    "1050DHPTV",
+    "1066DHPTV",
+    "1080DHPTV",
+    "HPSX50",
+    "HPSX66",
+    "HPSX80",
+    "HPAX40",
+    "HPAX50",
+    "HPAX66",
+    "HPAX80",
+    "HPVX50",
+    "HPVX66",
+    "HPVX80",
+    "CAHP40",
+    "CAHP50",
+    "CAHP66",
+    "CAHP80",
+    "CSHP40",
+    "CSHP50",
+    "CSHP66",
+    "CSHP80"
+   ],
+   "status": "last-n",
+   "where": "Control display (maintenance display H1-H4)",
+   "how": [
+    "Hold Up + Down 3 s.",
+    "Step with Up/Down to H1 (newest active) through H4."
+   ],
+   "source": "https://assets.hotwater.com/damroot/Original/10017/2000620230.pdf (Table 4)",
+   "count": 4,
+   "clear": [
+    "To clear the code shown on the display, press Up + Down together until it reads CLR (fix the cause first)."
+   ]
+  },
+  {
+   "equipmentIds": [
+    "aosmith-voltex-phpt-gen1"
+   ],
+   "prefixes": [
+    "PHPT60",
+    "PHPT80"
+   ],
+   "status": "last-n",
+   "where": "UIM maintenance display E01-E04",
+   "how": [
+    "Hold Up + Down 3 s.",
+    "Press Up past the 6 temperature screens to E01-E04."
+   ],
+   "source": "https://assets.aosmith.com/damroot/Original/10004/321547-000.pdf (p.21)",
+   "count": 4,
+   "notes": "History cannot be cleared; codes are always present. A repeat of E01 in E02-E04 means the fault is recurring."
+  },
+  {
+   "equipmentIds": [
+    "bw-aerotherm-re2h-full",
+    "bw-aerotherm"
+   ],
+   "prefixes": [
+    "RE2H50S",
+    "RE2H65T",
+    "RE2H80T",
+    "RE2H50R"
+   ],
+   "status": "full-history",
+   "where": "Display, service mode Faults & Counters (Hybrid LED)",
+   "how": [
+    "Hold Up + Enter 5 s to enter service mode.",
+    "Press Mode until the Hybrid LED is lit.",
+    "Down steps through fault codes; FILTER shows each code's count."
+   ],
+   "source": "https://docs.bradfordwhite.com/Quick_Service_Guide/238-52395-00_A.pdf (Service Mode, p.2)",
+   "clear": [
+    "In Faults & Counters, hold Enter 5 s until it beeps to clear all codes and counters."
+   ],
+   "notes": "Per-fault counters (not time-stamped). A fault displays only after its count reaches the threshold in the fault table."
+  },
+  {
+   "equipmentIds": [
+    "navien-nwp500"
+   ],
+   "prefixes": [
+    "NWP500"
+   ],
+   "status": "last-n",
+   "where": "Front panel: Menu > Error History",
+   "how": [
+    "Hold Menu more than 5 s.",
+    "Select Error History; Up/Down scroll, OK for details."
+   ],
+   "source": "https://www.navieninc.com/downloads/nwp500-user-information-manual-en/download (3.8)",
+   "count": 10,
+   "notes": "Newest at top."
+  },
+  {
+   "equipmentIds": [
+    "bosch-greentronic-7000t"
+   ],
+   "prefixes": [
+    "TR7000T"
+   ],
+   "status": "last-n",
+   "where": "Display operating parameters (error history 1-3)",
+   "how": [
+    "Press settings once; scroll with Down to the three error-history items.",
+    "Convert the reference number to the code using IOM Table 22."
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/bosch_greentronic_7000t_iom_en_12.2024.pdf (6.4.1, 8.1)",
+   "count": 3,
+   "clear": [
+    "Hold settings more than 3 s for advanced settings; F05 = 1 and confirm clears the history."
+   ]
+  },
+  {
+   "equipmentIds": [
+    "bosch-compress-3000-hpwh"
+   ],
+   "prefixes": [
+    "HP2001",
+    "COMPRESS3000"
+   ],
+   "status": "last-n",
+   "where": "Display (spot inspection)",
+   "how": [
+    "Press LOCK + UP to view the last three error codes."
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-compress-heat-pump-water-heaters/compress3000_english_062011_us.pdf (Table 6, E7)",
+   "count": 3
+  }
+ ]
+}

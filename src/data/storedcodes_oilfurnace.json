@@ -1,0 +1,69 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "honeywell-r7284"
+   ],
+   "status": "last-n",
+   "count": 2,
+   "where": "Control LED (basic interface)",
+   "how": [
+    "Press the up arrow: the LED blinks the most recent error code (1/4 s flashes).",
+    "Press the down arrow for the next most recent error.",
+    "1 = no/late ignition, 2 = max flame losses or cad high, 3 = flame out of sequence, 4 = low voltage/EnviraCOM, 5 = internal."
+   ],
+   "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2500.pdf"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-r7284"
+   ],
+   "status": "full-history",
+   "where": "Control display (advanced interface)",
+   "how": [
+    "From the home screen press the up arrow to show the most recent error.",
+    "Keep pressing up for older errors (down goes back); each entry cycles through three screens every 3 s.",
+    "'Error History End' means no more errors. Press i to return.",
+    "For cad cell / ignition-time trends and cycle counts: press i, choose View History = YES."
+   ],
+   "clear": [
+    "Re-baseline in Installer Setup (QUIT → re-baseline) resets the since-baseline counters."
+   ],
+   "notes": "If diagnostics are disabled, history is reached only through Installer Setup (hold all 3 buttons 2 s).",
+   "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2500.pdf"
+  },
+  {
+   "equipmentIds": [
+    "carlin-70200"
+   ],
+   "status": "last-n",
+   "count": 32,
+   "where": "Control LCD",
+   "how": [
+    "Hold the H and E buttons together 2 s ('View Faults').",
+    "Press E to step Fault 1 (newest), Fault 2, …",
+    "Press H to see each fault's message, cycles ago, lockout or recycle, cad ohms, line volts, motor/igniter/valve amps, burn time and flame delay.",
+    "Hold E and F 3 s for total run history."
+   ],
+   "clear": [
+    "Settings mode (hold G+E 2 s) → Clear Fault History → Yes."
+   ],
+   "notes": "After a reset the screen also toggles the last fault for about 5 days; hold ESC 3 s to clear that message.",
+   "source": "Carlin 70200 installation & operating instructions (MN70200B 051018)"
+  },
+  {
+   "equipmentIds": [
+    "beckett-genisys-7575"
+   ],
+   "status": "last-n",
+   "count": 15,
+   "where": "GeniSys Display Module / Contractor Tool (52082U)",
+   "how": [
+    "Connect the GeniSys Contractor Tool or display module to the control.",
+    "Read the burner cycle history (last 15 cycles), current status and cad cell ohms."
+   ],
+   "notes": "Without the tool only the three status lights show the current state.",
+   "source": "https://www.beckettcorp.com/wp-content/uploads/2022/05/61920-7575-120V-GeniSys-Product-Sheet.pdf"
+  }
+ ]
+}

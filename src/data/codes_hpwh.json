@@ -1,0 +1,4082 @@
+{
+ "brands": [
+  {
+   "id": "aosmith",
+   "name": "A. O. Smith",
+   "family": [
+    "State",
+    "American",
+    "Reliance",
+    "Lochinvar"
+   ],
+   "equipment": [
+    {
+     "id": "aosmith-hpwh-series210",
+     "type": "water_heater",
+     "name": "Hybrid heat pump, 2021+ control (HPTS/HPTA/HPTV, HPS/HPA/HPV retail, State HPSX/HPAX/HPVX)",
+     "models": [
+      "HPTS-50",
+      "HPTS-66",
+      "HPTS-80",
+      "HPTA-40",
+      "HPTA-50",
+      "HPTA-66",
+      "HPTA-80",
+      "HPTV-50",
+      "HPTV-66",
+      "HPTV-80",
+      "HPS10-50H45DV",
+      "HPA10-50H45DV",
+      "HPV10-50H01DV",
+      "HPS10250H045DV",
+      "HPA10250H045DV",
+      "HPV10250H009DV",
+      "HPSA050KD",
+      "HPPA050KD",
+      "HPV050KD",
+      "10-50-DHPTS",
+      "10-50-DHPTA",
+      "10-50-DHPTV",
+      "HPSX-50-DHPT",
+      "HPAX-50-DHPT",
+      "HPVX-50"
+     ],
+     "codeDisplay": "Three-digit code with flashing alert icon and red LED (some with beeper) on the control assembly LCD.",
+     "codes": [
+      {
+       "code": "001",
+       "title": "Dry fire (tank not full)",
+       "meaning": "Power was applied while the tank was not completely full of water; elements are locked out.",
+       "causes": [
+        "Tank not filled/purged of air",
+        "Daughter-board relay or element wiring error"
+       ],
+       "checks": [
+        "Turn power off, fill the tank and bleed air at a hot tap until flow is steady",
+        "If tank is full, inspect the daughter-board relay and element wire routing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "003",
+       "title": "Upper tank sensor fault",
+       "meaning": "The control reads the upper tank thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug at the control board and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "Unit runs in limp mode on the lower element."
+      },
+      {
+       "code": "004",
+       "title": "Lower tank sensor fault",
+       "meaning": "The control reads the lower tank thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug at the control board and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "Unit runs in limp mode on the upper element."
+      },
+      {
+       "code": "006",
+       "title": "Internal processor error",
+       "meaning": "Control self-check failed (frequency, A/D reference, memory or crystal fault).",
+       "causes": [
+        "Control assembly fault",
+        "Power disturbance"
+       ],
+       "checks": [
+        "Cycle power at the breaker",
+        "If the code returns, replace the control assembly"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "009",
+       "title": "Low supply voltage",
+       "meaning": "Supply voltage is too low for heat pump operation; unit runs on elements only.",
+       "causes": [
+        "Loose supply connection",
+        "Low or 208 V supply",
+        "Undersized wiring"
+       ],
+       "checks": [
+        "Check voltage on both supply legs at the junction box",
+        "Tighten connections; power cycle"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "021",
+       "title": "Upper element circuit fault",
+       "meaning": "Upper element circuit failed; lower element still heats (limp mode).",
+       "causes": [
+        "Open element",
+        "Loose/damaged element wire",
+        "Control relay fault"
+       ],
+       "checks": [
+        "Power off; measure element resistance (about 5-25 ohms is normal per A. O. Smith)",
+        "Inspect wiring at element, ECO and board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "022",
+       "title": "Lower element circuit fault",
+       "meaning": "Lower element circuit failed; upper element still heats (limp mode).",
+       "causes": [
+        "Open element",
+        "Loose/damaged element wire",
+        "Control relay fault"
+       ],
+       "checks": [
+        "Power off; measure element resistance",
+        "Inspect wiring at element and board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "025",
+       "title": "Evaporator coil sensor fault",
+       "meaning": "The control reads the evaporator coil thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug at J9 and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "Heat pump is locked out; elements only."
+      },
+      {
+       "code": "026",
+       "title": "Suction temperature sensor fault",
+       "meaning": "The control reads the suction temperature thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug at J9 and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "Heat pump is locked out; elements only."
+      },
+      {
+       "code": "027",
+       "title": "Discharge temperature sensor fault",
+       "meaning": "The control reads the discharge temperature thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug at J9 and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "Heat pump is locked out; elements only."
+      },
+      {
+       "code": "028",
+       "title": "Ambient temperature sensor fault",
+       "meaning": "The control reads the ambient temperature thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug at J9 and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "Heat pump is locked out; elements only."
+      },
+      {
+       "code": "029",
+       "title": "Outlet temperature sensor fault",
+       "meaning": "The control reads the outlet temperature thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug at J3 and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "On MAX models Guest/Hot Water+ modes are disabled; 120 V models lose capacity."
+      },
+      {
+       "code": "031",
+       "title": "Water leak detected",
+       "meaning": "The leak sensor detected water.",
+       "causes": [
+        "Plumbing or fitting leak",
+        "Tank leak",
+        "Condensate overflow"
+       ],
+       "checks": [
+        "Find and fix the leak source",
+        "Inspect leak-sensor wiring; a leaking tank means replacement"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "044",
+       "title": "Anode depleted",
+       "meaning": "The control reports the sacrificial (SAC) anode is used up.",
+       "causes": [
+        "Consumed anode"
+       ],
+       "checks": [
+        "Shut off water, relieve pressure, pull and inspect the anode; replace as needed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "046",
+       "title": "Shut-off valve fault",
+       "meaning": "The automatic shut-off valve (if fitted) is not responding correctly.",
+       "causes": [
+        "Valve stuck open or closed",
+        "Valve wiring"
+       ],
+       "checks": [
+        "Check the valve for sticking; replace if faulty",
+        "Refill and bleed air after service"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "047",
+       "title": "Smart (mixing) valve fault",
+       "meaning": "The smart mixing valve failed; boost modes are unavailable.",
+       "causes": [
+        "Failed smart valve",
+        "Wiring"
+       ],
+       "checks": [
+        "Power cycle",
+        "If it persists replace the smart valve"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "048",
+       "title": "Clock battery low",
+       "meaning": "The control's backup battery (BR2032) is low.",
+       "causes": [
+        "Battery tab left in",
+        "Weak battery"
+       ],
+       "checks": [
+        "Remove the shipping tab or replace the battery in the side tray",
+        "Re-set the clock if needed"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "080",
+       "title": "Air filter dirty",
+       "meaning": "Airflow is restricted by a dirty filter.",
+       "causes": [
+        "Dirty air filter",
+        "Blocked inlet/outlet"
+       ],
+       "checks": [
+        "Power cycle to see if it clears",
+        "Slide out, vacuum or replace the top filter"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "081",
+       "title": "Condensate problem",
+       "meaning": "Condensate is not draining; heat pump locked out.",
+       "causes": [
+        "Unit not level",
+        "Blocked drain or valve",
+        "Condensate pump/overflow switch fault"
+       ],
+       "checks": [
+        "Level the unit and clear the drain line",
+        "Check accessory pump power, wiring and outlet tube"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "083",
+       "title": "Low suction pressure",
+       "meaning": "Compressor suction pressure is too low; heat pump locked out.",
+       "causes": [
+        "Low refrigerant charge or leak",
+        "Restricted airflow",
+        "EEV problem"
+       ],
+       "checks": [
+        "Clean the filter and evaporator",
+        "Run the compressor check procedure in the service handbook"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "084",
+       "title": "Compressor not running",
+       "meaning": "The compressor is not working; heat pump locked out.",
+       "causes": [
+        "Compressor relay or wiring",
+        "Run capacitor",
+        "Compressor failure"
+       ],
+       "checks": [
+        "Run the compressor check procedure (capacitor, windings, relay)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "085",
+       "title": "High discharge temperature",
+       "meaning": "Compressor discharge temperature is too high; heat pump locked out.",
+       "causes": [
+        "Low charge",
+        "Restriction",
+        "Poor airflow"
+       ],
+       "checks": [
+        "Check airflow and filter",
+        "Run the compressor/system check in the handbook"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "086",
+       "title": "Fan speed feedback fault",
+       "meaning": "The fan is not reporting correct speed; heat pump locked out.",
+       "causes": [
+        "Fan blocked or failed",
+        "Fan wiring/feedback"
+       ],
+       "checks": [
+        "Check fan for obstruction",
+        "Follow the fan check procedure in the handbook"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Heat Pump Service Handbook (Series 210)",
+       "url": "https://assets.hotwater.com/damroot/Original/10017/2000620230.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://assets.hotwater.com/damroot/Original/10017/2000620230.pdf (Control Assembly Diagnostic Code Chart pp.15-17)"
+     ],
+     "notes": "Limp modes: 1 = upper element failed, 2 = lower element failed, 3 = heat pump unavailable (elements only). Codes 083-085 beep after 3 occurrences in 1 h; 086 after 3 in 72 h."
+    },
+    {
+     "id": "aosmith-voltex-phpt-gen1",
+     "type": "water_heater",
+     "name": "Voltex hybrid heat pump gen 1 (PHPT-60 / PHPT-80, ~2010-2012)",
+     "models": [
+      "PHPT-60",
+      "PHPT-80"
+     ],
+     "codeDisplay": "Text message on the UIM; specific fault in maintenance display history E01-E04.",
+     "codes": [
+      {
+       "code": "Low Water Level Alarm",
+       "title": "Tank not full (dry fire)",
+       "meaning": "Dry-fire check found air at the elements; unit will not heat.",
+       "causes": [
+        "Tank not filled",
+        "Air trapped in tank"
+       ],
+       "checks": [
+        "Open hot taps until air is purged, then power cycle; check takes about 4 minutes"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Heat Pump Fault",
+       "title": "Heat pump locked out",
+       "meaning": "General heat pump fault; read E01-E04 in the maintenance display for the specific fault.",
+       "causes": [
+        "See the specific fault in history"
+       ],
+       "checks": [
+        "Open the maintenance display (Up+Down 3 s) and read E01"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Upper Element Connect Fault",
+       "title": "Upper element circuit open",
+       "meaning": "Upper element circuit reads open.",
+       "causes": [
+        "Loose wire",
+        "Burned-out element (about 12.4 ohms normal)",
+        "Control fault"
+       ],
+       "checks": [
+        "Power off; check wiring and element resistance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Lower Element Connect Fault",
+       "title": "Lower element circuit open",
+       "meaning": "Lower element circuit reads open.",
+       "causes": [
+        "Loose wire",
+        "Burned-out element (about 28 ohms normal)",
+        "Control fault"
+       ],
+       "checks": [
+        "Power off; check wiring and element resistance; do not fit an element over 2000 W"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Heat Pump Connect Fault",
+       "title": "Compressor circuit open",
+       "meaning": "Compressor circuit reads open.",
+       "causes": [
+        "Loose harness",
+        "Compressor thermal protector open",
+        "Bad run capacitor",
+        "Compressor failure"
+       ],
+       "checks": [
+        "Check harness at compressor, relay, capacitor",
+        "Test the run capacitor",
+        "Allow a hot compressor to cool and retest"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Fan Connect Fault",
+       "title": "Fan circuit open",
+       "meaning": "Fan circuit reads open.",
+       "causes": [
+        "Connector CN207 unseated",
+        "Fan motor protector open or failed motor"
+       ],
+       "checks": [
+        "Check CN207 and wiring",
+        "Follow the fan motor flowchart"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Ambient Temp Sensor Fault",
+       "title": "Ambient sensor open/short",
+       "meaning": "Ambient thermistor reading invalid.",
+       "causes": [
+        "CN212 connector",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check CN212; measure sensor resistance per chart"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Upper Temp Sensor Fault",
+       "title": "Upper tank sensor open/short",
+       "meaning": "Upper tank thermistor reading invalid.",
+       "causes": [
+        "CN204 connector",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check CN204; measure resistance (pins 1-2)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Lower Temp Sensor Fault",
+       "title": "Lower tank sensor open/short",
+       "meaning": "Lower tank thermistor reading invalid.",
+       "causes": [
+        "CN204 connector",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check CN204; measure resistance (pins 3-4)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Discharge Temp Sensor Fault",
+       "title": "Discharge sensor open/short",
+       "meaning": "Discharge thermistor reading invalid.",
+       "causes": [
+        "CN212 connector",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check CN212; measure resistance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Coil Temp Sensor Fault",
+       "title": "Coil sensor open/short",
+       "meaning": "Evaporator coil thermistor reading invalid.",
+       "causes": [
+        "CN212 connector",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check CN212; measure resistance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Heat Pump Low Pressure Fault",
+       "title": "Low-pressure switch open",
+       "meaning": "Suction pressure dropped below the low-pressure switch setting.",
+       "causes": [
+        "Dirty filter/evaporator",
+        "Low charge or restriction"
+       ],
+       "checks": [
+        "Clean filter and coil",
+        "Check pressures with gauges"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Heat Pump High Pressure Fault",
+       "title": "High-pressure switch open",
+       "meaning": "Discharge pressure exceeded the high-pressure switch setting.",
+       "causes": [
+        "Poor airflow",
+        "Restriction",
+        "Low water level"
+       ],
+       "checks": [
+        "Check airflow and gauges; with pressure normal, check the switch for continuity (power off)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Heat Pump High Temperature Fault",
+       "title": "High discharge temperature",
+       "meaning": "Compressor discharge temperature too high.",
+       "causes": [
+        "Refrigerant restriction",
+        "Compressor problem",
+        "Tank sensors not reading correctly"
+       ],
+       "checks": [
+        "Look for frost spots indicating a restriction",
+        "Check tank thermistors contact the tank"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Main Control Board Fault",
+       "title": "Control board fault (crystal / RAM / ROM / EEPROM / state)",
+       "meaning": "The main board failed a self-check.",
+       "causes": [
+        "Failed control board"
+       ],
+       "checks": [
+        "Replace the control board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Low Supply Voltage Fault",
+       "title": "Low supply voltage",
+       "meaning": "Supply below the heat pump operating range; elements still work.",
+       "causes": [
+        "208 V supply without buck-boost",
+        "Loose connections"
+       ],
+       "checks": [
+        "Verify 240 VAC (heat pump range about 204-264 V)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "High Supply Voltage Fault",
+       "title": "High supply voltage",
+       "meaning": "Supply above the heat pump operating range.",
+       "causes": [
+        "Wrong supply voltage"
+       ],
+       "checks": [
+        "Verify 240 VAC supply"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "High Temperature Lock Out",
+       "title": "ECO tripped",
+       "meaning": "The high-limit ECO opened on excessive tank temperature.",
+       "causes": [
+        "Heating source not shutting off",
+        "Upper sensor fault",
+        "Bad ECO"
+       ],
+       "checks": [
+        "Find the cause, then press the red ECO reset",
+        "Check ECO continuity (power off) and the upper sensor"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Condensate Drain Alarm",
+       "title": "Condensate pump fault",
+       "meaning": "The accessory condensate pump signal reports a problem.",
+       "causes": [
+        "Pump unplugged or failed",
+        "Blocked pump outlet",
+        "Signal wiring"
+       ],
+       "checks": [
+        "Check pump power, outlet tube and control wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Powered Anode Fault",
+       "title": "Powered anode circuit fault",
+       "meaning": "The powered anode circuit reported a fault; read the history code for the exact fault (over-current, no tank voltage, wrong feedback, etc.).",
+       "causes": [
+        "Anode shorted to tank or element",
+        "Low water level",
+        "Control board fault"
+       ],
+       "checks": [
+        "Check anode-to-tank resistance (should be very high)",
+        "Confirm upper element is the short folded type",
+        "Replace board if anode checks good"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Residential Hybrid Electric Heat Pump Water Heater Service Manual (PHPT-60/80)",
+       "url": "https://assets.aosmith.com/damroot/Original/10004/321547-000.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://assets.aosmith.com/damroot/Original/10004/321547-000.pdf (Fault Code Troubleshooting Guide pp.39-44)"
+     ],
+     "notes": "Fault names are shown as text; codes here are the fault names used in the manual."
+    }
+   ]
+  },
+  {
+   "id": "bradford-white",
+   "name": "Bradford White",
+   "family": [
+    "Brute"
+   ],
+   "equipment": [
+    {
+     "id": "bw-aerotherm-re2h-full",
+     "type": "water_heater",
+     "name": "AeroTherm heat pump RE2H50/65/80 (before Dec 2023, full service code list)",
+     "models": [
+      "RE2H50S",
+      "RE2H65T",
+      "RE2H80T",
+      "RE2H50R10",
+      "RE2H50S10-1NCWT",
+      "RE2H65T10-1NCWT",
+      "RE2H80T10-1NCWT"
+     ],
+     "codeDisplay": "F-code on the 3-digit display with audible alarm.",
+     "codes": [
+      {
+       "code": "FC",
+       "title": "Evaporator not frost-free",
+       "meaning": "Evaporator inlet stays too cold after 30 min of run time.",
+       "causes": [
+        "Refrigerant leak",
+        "T3a sensor mounting",
+        "EEV wiring/coil"
+       ],
+       "checks": [
+        "Leak check the sealed system (Bradford White TB01-16)",
+        "Check T3a mounting and resistance; check EEV wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Fd",
+       "title": "Superheat too low",
+       "meaning": "Evaporator superheat is out of range after 30 min.",
+       "causes": [
+        "Refrigerant leak",
+        "Dirty filter",
+        "Sensor mounting",
+        "EEV fault"
+       ],
+       "checks": [
+        "Leak check; clean filter",
+        "Check T3a/T3b/T5 sensors and EEV"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FE",
+       "title": "Discharge temperature too high",
+       "meaning": "Compressor discharge (T4) above limit.",
+       "causes": [
+        "Refrigerant leak",
+        "T4 sensor mounting"
+       ],
+       "checks": [
+        "Leak check; check T4 mounting and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FF",
+       "title": "EEV out of range",
+       "meaning": "Expansion valve position or rotation out of range.",
+       "causes": [
+        "Refrigerant leak",
+        "EEV coil or wiring"
+       ],
+       "checks": [
+        "Check EEV wiring and coil; listen for the valve homing at power-up",
+        "Leak check"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FG",
+       "title": "Ambient out of range",
+       "meaning": "Ambient (T5) outside heat pump range; runs electric only. Not normally displayed.",
+       "causes": [
+        "Space too cold or hot"
+       ],
+       "checks": [
+        "Information only"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "FI",
+       "title": "Refrigerant leak test (superheat / EEV)",
+       "meaning": "Early leak indication: superheat high with EEV wide open.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Leak check; check T3a/T3b/T5 and EEV"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FJ",
+       "title": "High current with element",
+       "meaning": "Current draw too high with compressor and lower element on together; compressor disabled.",
+       "causes": [
+        "Wrong lower element wattage"
+       ],
+       "checks": [
+        "Verify element wattage matches the rating plate"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "FL",
+       "title": "Evaporator not defrosting",
+       "meaning": "Evaporator temperatures not near ambient after defrost.",
+       "causes": [
+        "Airflow problem (fan, filter)",
+        "Sensor mounting",
+        "EEV"
+       ],
+       "checks": [
+        "Check fan, filter and evaporator; check sensors and EEV"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F2",
+       "title": "T2 tank sensor fault",
+       "meaning": "The control reads the t2 tank thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F3",
+       "title": "Compressor no current",
+       "meaning": "Compressor energized but no current detected.",
+       "causes": [
+        "Run capacitor",
+        "Compressor overload or failure",
+        "Relay or wiring"
+       ],
+       "checks": [
+        "Test capacitor, compressor and relay; use service mode to cycle the compressor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F4",
+       "title": "Fan failure",
+       "meaning": "Fan not working.",
+       "causes": [
+        "Fan motor",
+        "Wiring/connection"
+       ],
+       "checks": [
+        "Check fan, wiring and control connection"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F5",
+       "title": "T3a evaporator inlet sensor fault",
+       "meaning": "The control reads the t3a evaporator inlet thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F6",
+       "title": "T3b evaporator outlet sensor fault",
+       "meaning": "The control reads the t3b evaporator outlet thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F7",
+       "title": "T4 compressor discharge sensor fault",
+       "meaning": "The control reads the t4 compressor discharge thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F8",
+       "title": "T5 ambient sensor fault",
+       "meaning": "The control reads the t5 ambient thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F9",
+       "title": "Lower element no current",
+       "meaning": "Lower element energized but no current sensed.",
+       "causes": [
+        "Open element",
+        "Wiring",
+        "TCO open"
+       ],
+       "checks": [
+        "Check element and wiring; use service mode to cycle the element and check current"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F10",
+       "title": "Upper element no current",
+       "meaning": "Upper element energized but no current sensed.",
+       "causes": [
+        "Open element",
+        "Wiring",
+        "TCO open"
+       ],
+       "checks": [
+        "Check element and wiring; use service mode to cycle the element"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F11",
+       "title": "Dry tank",
+       "meaning": "Tank sensor did not rise as expected after start-up (tank may be empty).",
+       "causes": [
+        "Tank not full",
+        "T2 sensor problem"
+       ],
+       "checks": [
+        "Confirm tank is full and purged",
+        "Check T2 mounting and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "bAd linE (F12)",
+       "title": "Low voltage at power-up",
+       "meaning": "Line voltage below about 155 VAC one minute after power-up.",
+       "causes": [
+        "Supply wiring problem",
+        "Wrong voltage"
+       ],
+       "checks": [
+        "Check supply connections; voltage should be within +10/-15% of 208 or 240 V"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F13",
+       "title": "Stuck key",
+       "meaning": "A front-panel button is stuck.",
+       "causes": [
+        "Button held or jammed",
+        "Control board"
+       ],
+       "checks": [
+        "Check buttons and control seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F14 (Dirty Filter)",
+       "title": "Dirty filter",
+       "meaning": "Filter is restricting airflow (evaporator colder than ambient).",
+       "causes": [
+        "Dirty filter",
+        "Repeated alarm: possible refrigerant leak"
+       ],
+       "checks": [
+        "Clean filter and hold FILTER to reset",
+        "If it keeps returning, leak check"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F15",
+       "title": "DataFlash fault",
+       "meaning": "Control memory problem.",
+       "causes": [
+        "Control board"
+       ],
+       "checks": [
+        "Control may need replacement"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F18",
+       "title": "Current transformer miswired",
+       "meaning": "F3, F9 and F10 all occurred in the same cycle.",
+       "causes": [
+        "L2 wire not through the CT on the board"
+       ],
+       "checks": [
+        "Check that the L2 wire passes through the CT201 current transformer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F19",
+       "title": "Low line voltage while running",
+       "meaning": "Voltage sags during compressor operation.",
+       "causes": [
+        "Weak supply",
+        "Shorted element"
+       ],
+       "checks": [
+        "Check supply voltage under load; check elements for shorts"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F20",
+       "title": "Condensate drain blocked",
+       "meaning": "Condensate sensor wet; electric-only until cleared.",
+       "causes": [
+        "Blocked drain pan port"
+       ],
+       "checks": [
+        "Clear the condensate drain and check the sensor position"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F21",
+       "title": "Application update failure",
+       "meaning": "Firmware update failed.",
+       "causes": [
+        "Interrupted update"
+       ],
+       "checks": [
+        "Power cycle and retry; reflash or replace control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F22",
+       "title": "Parameter data update failure",
+       "meaning": "Parameter update failed.",
+       "causes": [
+        "Interrupted update"
+       ],
+       "checks": [
+        "Power cycle and retry; reflash or replace control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F23",
+       "title": "Micro A/D failure",
+       "meaning": "Microcontroller input problem.",
+       "causes": [
+        "Control board"
+       ],
+       "checks": [
+        "Replace control"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "AeroTherm RE2H Quick Service Guide (archived, 238-52395-00)",
+       "url": "https://docs.bradfordwhite.com/Quick_Service_Guide/238-52395-00_A.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://docs.bradfordwhite.com/Quick_Service_Guide/238-52395-00_A.pdf (fault table p.3; service mode p.2)"
+     ],
+     "notes": "Full service list superseding the short owner list in bw-aerotherm. A fault displays once its count reaches the threshold in the table (most 10; F2, F11, F12, F13, F21, F22 on first occurrence; dirty filter 5). Refrigerant leak checks per Bradford White TB01-16."
+    },
+    {
+     "id": "bw-aerotherm-g2",
+     "type": "water_heater",
+     "name": "AeroTherm Series G2 heat pump (RE2HP)",
+     "models": [
+      "RE2HP5010",
+      "RE2HP6510",
+      "RE2HP8010"
+     ],
+     "codeDisplay": "Numeric fault code on the display.",
+     "codes": [
+      {
+       "code": "1",
+       "title": "Lower tank sensor (T1) fault",
+       "meaning": "T1 out of its valid range before compressor start.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check T1 mounting, wiring and resistance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3",
+       "title": "Lower element fault",
+       "meaning": "Lower element energized but no current sensed.",
+       "causes": [
+        "Open element",
+        "Wiring"
+       ],
+       "checks": [
+        "Check element resistance and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "Upper element fault",
+       "meaning": "Upper element energized but no current sensed.",
+       "causes": [
+        "Open element",
+        "Wiring"
+       ],
+       "checks": [
+        "Check element resistance and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "5",
+       "title": "Control fault",
+       "meaning": "Microcontroller or relay failure on the main board.",
+       "causes": [
+        "Control board"
+       ],
+       "checks": [
+        "Power cycle; replace control if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "6",
+       "title": "Supply voltage fault",
+       "meaning": "Voltage below about 155 VAC one minute after power-up.",
+       "causes": [
+        "Supply wiring",
+        "Wrong voltage"
+       ],
+       "checks": [
+        "Check supply voltage and connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "7",
+       "title": "Tank over-temperature",
+       "meaning": "Tank has overheated.",
+       "causes": [
+        "Control or sensor fault",
+        "Heating source stuck on"
+       ],
+       "checks": [
+        "Check sensors and relays; find cause before reset"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "8",
+       "title": "Fan fault",
+       "meaning": "Fan not running correctly or locked rotor.",
+       "causes": [
+        "Fan motor",
+        "Obstruction",
+        "Wiring"
+       ],
+       "checks": [
+        "Check fan and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "9",
+       "title": "Compressor fault",
+       "meaning": "Compressor energized but no current sensed.",
+       "causes": [
+        "Capacitor",
+        "Compressor",
+        "Relay/wiring"
+       ],
+       "checks": [
+        "Check capacitor, compressor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "10",
+       "title": "Superheat fault",
+       "meaning": "Superheat stage abnormal; system may be low on refrigerant.",
+       "causes": [
+        "Low charge/leak",
+        "EEV",
+        "Sensors"
+       ],
+       "checks": [
+        "Leak check; check EEV and T3a/T3b"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "11",
+       "title": "Airflow restriction",
+       "meaning": "Evaporator colder than ambient; filter too dirty.",
+       "causes": [
+        "Dirty filter",
+        "Blocked air path"
+       ],
+       "checks": [
+        "Clean filter; check ducting"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "12",
+       "title": "T3b evaporator outlet sensor fault",
+       "meaning": "The control reads the t3b evaporator outlet thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "13",
+       "title": "T3a evaporator inlet sensor fault",
+       "meaning": "The control reads the t3a evaporator inlet thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "14",
+       "title": "T4 compressor outlet sensor fault",
+       "meaning": "The control reads the t4 compressor outlet thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "15",
+       "title": "T5 ambient sensor fault",
+       "meaning": "The control reads the t5 ambient thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "16",
+       "title": "Ambient too hot/cold",
+       "meaning": "Ambient outside the compressor's operating range.",
+       "causes": [
+        "Space temperature"
+       ],
+       "checks": [
+        "Information; unit uses elements"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "17",
+       "title": "Compressor high temperature",
+       "meaning": "Compressor temperature too high.",
+       "causes": [
+        "Low charge",
+        "Restriction",
+        "Airflow"
+       ],
+       "checks": [
+        "Check airflow and sealed system"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "18",
+       "title": "Water leak detected",
+       "meaning": "Leak detection tripped.",
+       "causes": [
+        "Leak at fittings or tank"
+       ],
+       "checks": [
+        "Find and repair leak"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "92",
+       "title": "Heating relay fault",
+       "meaning": "Fault detected in a heating relay.",
+       "causes": [
+        "Control relay"
+       ],
+       "checks": [
+        "Check relay/control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "93",
+       "title": "Element hard fault",
+       "meaning": "A heating element failed; operation stopped.",
+       "causes": [
+        "Element"
+       ],
+       "checks": [
+        "Replace element"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "94",
+       "title": "Condensate fault",
+       "meaning": "Condensate port blocked; electric mode only until cleared.",
+       "causes": [
+        "Blocked drain"
+       ],
+       "checks": [
+        "Clear drain; sensor must be dry"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "95",
+       "title": "EEV hard fault",
+       "meaning": "Expansion valve failed; operation stopped.",
+       "causes": [
+        "EEV"
+       ],
+       "checks": [
+        "Check EEV coil and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "96",
+       "title": "Superheat hard fault",
+       "meaning": "Superheat problem; operation stopped.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Leak check"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "97",
+       "title": "Compressor hard fault",
+       "meaning": "Compressor failed; operation stopped.",
+       "causes": [
+        "Compressor"
+       ],
+       "checks": [
+        "Check compressor circuit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "98",
+       "title": "Fan hard fault",
+       "meaning": "Fan failed; operation stopped.",
+       "causes": [
+        "Fan"
+       ],
+       "checks": [
+        "Check fan"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "99",
+       "title": "Upper tank sensor (T2) fault",
+       "meaning": "T2 out of valid range.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check T2 mounting, wiring, resistance"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "AeroTherm Series G2 Quick Service Guide",
+       "url": "https://docs.bradfordwhite.com/Quick_Service_Guide/238-55219-00_Current.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://docs.bradfordwhite.com/Quick_Service_Guide/238-55219-00_Current.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ge-appliances",
+   "name": "GE Appliances",
+   "family": [
+    "GE",
+    "GeoSpring",
+    "GE Profile"
+   ],
+   "equipment": [
+    {
+     "id": "ge-geospring-hybrid",
+     "type": "water_heater",
+     "name": "GeoSpring hybrid heat pump (GEH50DEED gen 1; GEH50/80 DEEJ / DFEJ gen 2)",
+     "models": [
+      "GEH50DEED",
+      "GEH50DEEJ",
+      "GEH50DFEJ",
+      "GEH80DEEJ",
+      "GEH80DFEJ"
+     ],
+     "codeDisplay": "F-code on the display with audible alarm.",
+     "codes": [
+      {
+       "code": "F-A",
+       "title": "T4 not rising (gen 1)",
+       "meaning": "Compressor discharge temperature did not rise after start; GEH50DEED only.",
+       "causes": [
+        "See meaning"
+       ],
+       "checks": [
+        "Check sensors, airflow and EEV"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F-B",
+       "title": "Discharge temperature not stable (gen 1)",
+       "meaning": "Discharge temperature unstable; GEH50DEED only.",
+       "causes": [
+        "See meaning"
+       ],
+       "checks": [
+        "Check sensors, airflow and EEV"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F-C",
+       "title": "Evaporator not frost-free",
+       "meaning": "Evaporator stays frosted; probable refrigerant leak.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Service per GE TB01-16 leak test for refrigerant faults"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F-D",
+       "title": "Superheat too low",
+       "meaning": "Superheat low; possible refrigerant leak.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Service per GE TB01-16 leak test for refrigerant faults"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F-E",
+       "title": "Discharge temperature above limit",
+       "meaning": "Compressor discharge too hot; possible refrigerant leak.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Service per GE TB01-16 leak test for refrigerant faults"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F-F",
+       "title": "EEV out of range",
+       "meaning": "Expansion valve position out of range; probable refrigerant leak.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Service per GE TB01-16 leak test for refrigerant faults"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F-G",
+       "title": "Ambient temperature check",
+       "meaning": "Ambient (T5) outside heat pump range; technician data.",
+       "causes": [
+        "See meaning"
+       ],
+       "checks": [
+        "Check sensors, airflow and EEV"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F-H",
+       "title": "Compressor load test (gen 1)",
+       "meaning": "Compressor load check; technician data. Some gen-1 models.",
+       "causes": [
+        "See meaning"
+       ],
+       "checks": [
+        "Check sensors, airflow and EEV"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F-I",
+       "title": "Refrigerant leak test",
+       "meaning": "Leak test failed; probable refrigerant leak.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Service per GE TB01-16 leak test for refrigerant faults"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F-J",
+       "title": "High current with concurrent load",
+       "meaning": "Current too high with compressor and element on (gen 2).",
+       "causes": [
+        "See meaning"
+       ],
+       "checks": [
+        "Check sensors, airflow and EEV"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F-L",
+       "title": "Evaporator not defrosting",
+       "meaning": "Evaporator does not defrost (gen 2).",
+       "causes": [
+        "See meaning"
+       ],
+       "checks": [
+        "Check sensors, airflow and EEV"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F2",
+       "title": "T2 tank sensor fault",
+       "meaning": "The control reads the t2 tank thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F3",
+       "title": "Compressor failure",
+       "meaning": "Compressor energized without current.",
+       "causes": [
+        "Capacitor",
+        "Compressor",
+        "Wiring"
+       ],
+       "checks": [
+        "Check compressor circuit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F4",
+       "title": "Fan failure",
+       "meaning": "Fan not working.",
+       "causes": [
+        "Fan motor",
+        "Wiring"
+       ],
+       "checks": [
+        "Check fan"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F5",
+       "title": "T3a evaporator inlet sensor fault",
+       "meaning": "The control reads the t3a evaporator inlet thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F6",
+       "title": "T3b evaporator outlet sensor fault",
+       "meaning": "The control reads the t3b evaporator outlet thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F7",
+       "title": "T4 compressor outlet sensor fault",
+       "meaning": "The control reads the t4 compressor outlet thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F8",
+       "title": "T5 ambient sensor fault",
+       "meaning": "The control reads the t5 ambient thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F9",
+       "title": "Lower element failure",
+       "meaning": "Lower element not drawing current.",
+       "causes": [
+        "Element",
+        "Wiring"
+       ],
+       "checks": [
+        "Check element and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F10",
+       "title": "Upper element failure",
+       "meaning": "Upper element not drawing current.",
+       "causes": [
+        "Element",
+        "Wiring"
+       ],
+       "checks": [
+        "Check element and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F11",
+       "title": "Dry tank",
+       "meaning": "Tank may be empty at start-up.",
+       "causes": [
+        "Tank not full"
+       ],
+       "checks": [
+        "Fill and purge tank; check T2"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "bAd linE (F12)",
+       "title": "Low voltage at power-up",
+       "meaning": "Voltage too low at start-up.",
+       "causes": [
+        "Supply wiring",
+        "Wrong voltage"
+       ],
+       "checks": [
+        "Check supply voltage and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F13",
+       "title": "Stuck key",
+       "meaning": "Button stuck.",
+       "causes": [
+        "Control panel"
+       ],
+       "checks": [
+        "Check buttons"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Dirty Filter (F14)",
+       "title": "Dirty filter",
+       "meaning": "Filter dirty; repeated alarm suggests refrigerant leak.",
+       "causes": [
+        "Dirty filter"
+       ],
+       "checks": [
+        "Clean filter, hold FILTER to reset"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F15",
+       "title": "DataFlash fault",
+       "meaning": "Control memory fault.",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Replace control if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F16",
+       "title": "Anode depleted (some gen 2)",
+       "meaning": "Anode is depleted.",
+       "causes": [
+        "Anode"
+       ],
+       "checks": [
+        "Replace anode, reset ANODE"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F17",
+       "title": "Empty tank or anode miswired (some gen 2)",
+       "meaning": "Anode circuit indicates empty tank or wiring error.",
+       "causes": [
+        "Tank not full",
+        "Anode wire"
+       ],
+       "checks": [
+        "Fill tank; check anode wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F18",
+       "title": "Current transformer miswired (gen 2)",
+       "meaning": "Current sensing wired incorrectly.",
+       "causes": [
+        "CT wiring"
+       ],
+       "checks": [
+        "Check CT wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F19",
+       "title": "Low line voltage (gen 2)",
+       "meaning": "Low voltage while running; technician data.",
+       "causes": [
+        "Weak supply"
+       ],
+       "checks": [
+        "Check voltage under load"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F20",
+       "title": "Condensate drain clogged (gen 2)",
+       "meaning": "Condensate pan port blocked.",
+       "causes": [
+        "Blocked drain"
+       ],
+       "checks": [
+        "Clear drain"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F21",
+       "title": "Application update failure (gen 2)",
+       "meaning": "Firmware update failed.",
+       "causes": [
+        "Update"
+       ],
+       "checks": [
+        "Power cycle"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F22",
+       "title": "Parameter update failure (gen 2)",
+       "meaning": "Parameter update failed.",
+       "causes": [
+        "Update"
+       ],
+       "checks": [
+        "Power cycle"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F23",
+       "title": "Micro A/D failure (gen 2)",
+       "meaning": "Control input fault.",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Replace control"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GeoSpring Owner's Manual & Installation (GEH50DEED)",
+       "url": "https://products-salsify.geappliances.com/image/upload/s--zLKvY-yQ--/523b27efd2ee97c32f32282374888877136445d1.pdf",
+       "kind": "owner"
+      },
+      {
+       "title": "GeoSpring Owner's Manual & Installation (GEH50/80 DEEJ/DFEJ)",
+       "url": "https://products-salsify.geappliances.com/image/upload/s--T-mcni4m--/d6c9b9e62fa3b212d2923ed5be509d00971e4d03.pdf",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://products-salsify.geappliances.com/image/upload/s--zLKvY-yQ--/523b27efd2ee97c32f32282374888877136445d1.pdf (Fault codes p.22)",
+      "https://products-salsify.geappliances.com/image/upload/s--T-mcni4m--/d6c9b9e62fa3b212d2923ed5be509d00971e4d03.pdf (Fault Codes p.21)"
+     ],
+     "notes": "Gen 1 (GEH50DEED) lists F-A, F-B, F-H and stops at F15; gen 2 adds F-J, F-L and F16-F23. The same F-code family was used on the Bradford White AeroTherm RE2H."
+    },
+    {
+     "id": "ge-hybrid-ph-pf",
+     "type": "water_heater",
+     "name": "GE / GE Profile hybrid heat pump (PH / PF ..S10.., 2023+)",
+     "models": [
+      "PH50S10BN",
+      "PH50S10BP",
+      "PH65S10BN",
+      "PH80S10BN",
+      "PF50S10FP",
+      "PF65S10FP",
+      "PF80S10FP",
+      "PH40S10BP",
+      "PF40S10FP"
+     ],
+     "codeDisplay": "F-code (two digits) on the display.",
+     "codes": [
+      {
+       "code": "F10 / F20",
+       "title": "Lower element failure",
+       "meaning": "Lower element failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F11 / F21",
+       "title": "Upper element failure",
+       "meaning": "Upper element failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F14",
+       "title": "Compressor failure or discharge too hot",
+       "meaning": "Compressor failure or discharge too hot.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F15",
+       "title": "Fan failure",
+       "meaning": "Fan failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F16 / F17",
+       "title": "No hot water: mixing-valve outlet TCO tripped (EMV models) or missing jumper (non-EMV)",
+       "meaning": "No hot water: mixing-valve outlet TCO tripped (EMV models) or missing jumper (non-EMV).",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F18 / F63",
+       "title": "Mixing valve failure (EMV models)",
+       "meaning": "Mixing valve failure (EMV models).",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F19",
+       "title": "Runaway heat source",
+       "meaning": "Runaway heat source.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F30",
+       "title": "Tank sensor T1 open/short",
+       "meaning": "Tank sensor T1 open/short.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F31",
+       "title": "Tank sensor T2 open/short",
+       "meaning": "Tank sensor T2 open/short.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F32",
+       "title": "Tank sensor (T1 or T2) failure",
+       "meaning": "Tank sensor (T1 or T2) failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F34",
+       "title": "T3a evaporator inlet sensor failure",
+       "meaning": "T3a evaporator inlet sensor failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F35",
+       "title": "T3b evaporator outlet sensor failure",
+       "meaning": "T3b evaporator outlet sensor failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F36",
+       "title": "T4 compressor outlet sensor failure",
+       "meaning": "T4 compressor outlet sensor failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F37",
+       "title": "T5 ambient sensor failure",
+       "meaning": "T5 ambient sensor failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F38",
+       "title": "Mixing valve outlet sensor (T6) failure",
+       "meaning": "Mixing valve outlet sensor (T6) failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F39",
+       "title": "Mixing valve cold inlet sensor (T7) failure",
+       "meaning": "Mixing valve cold inlet sensor (T7) failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F41",
+       "title": "Sensing anode miswired / empty tank",
+       "meaning": "Sensing anode miswired / empty tank.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F42",
+       "title": "Condensate sensor failure",
+       "meaning": "Condensate sensor failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F43",
+       "title": "Water leak detected (leak module)",
+       "meaning": "Water leak detected (leak module).",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F46 / F53",
+       "title": "Evaporator not frost-free / not defrosting",
+       "meaning": "Evaporator not frost-free / not defrosting.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F47",
+       "title": "Sealed system vapor lock",
+       "meaning": "Sealed system vapor lock.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F48",
+       "title": "Ambient outside heat pump range",
+       "meaning": "Ambient outside heat pump range.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F49",
+       "title": "Control board over-temperature",
+       "meaning": "Control board over-temperature.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F50",
+       "title": "Inverter fault",
+       "meaning": "Inverter fault.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F51",
+       "title": "Inverter software fault",
+       "meaning": "Inverter software fault.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F52",
+       "title": "Discharge temperature low",
+       "meaning": "Discharge temperature low.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F54",
+       "title": "Superheat too low",
+       "meaning": "Superheat too low.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F55",
+       "title": "EEV out of range",
+       "meaning": "EEV out of range.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F56",
+       "title": "EEV out of range / leak test",
+       "meaning": "EEV out of range / leak test.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F57",
+       "title": "High current with concurrent load",
+       "meaning": "High current with concurrent load.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F60",
+       "title": "AC detection failure (wiring)",
+       "meaning": "AC detection failure (wiring).",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F61",
+       "title": "Tank water too hot (self-clears)",
+       "meaning": "Tank water too hot (self-clears).",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F62",
+       "title": "Incoming water too hot",
+       "meaning": "Incoming water too hot.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F70",
+       "title": "Sensing anode depleted",
+       "meaning": "Sensing anode depleted.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F73",
+       "title": "Condensate drain clogged",
+       "meaning": "Condensate drain clogged.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F74",
+       "title": "Dirty filter",
+       "meaning": "Dirty filter.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F75",
+       "title": "Dry tank",
+       "meaning": "Dry tank.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F76",
+       "title": "Voltage too low at power-up",
+       "meaning": "Voltage too low at power-up.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F77",
+       "title": "Stuck key",
+       "meaning": "Stuck key.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F78",
+       "title": "Leak sensor detected water",
+       "meaning": "Leak sensor detected water.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F81",
+       "title": "Leak sensor battery low",
+       "meaning": "Leak sensor battery low.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F90",
+       "title": "E2 module unplugged or damaged",
+       "meaning": "E2 module unplugged or damaged.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F91 / F92",
+       "title": "DataFlash fault",
+       "meaning": "DataFlash fault.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F93",
+       "title": "No personality in control board",
+       "meaning": "No personality in control board.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Refrigerant-side faults: leak check and sensor checks",
+        "Sensor faults: check connector and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F94",
+       "title": "Wi-Fi board failure",
+       "meaning": "Wi-Fi board failure.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F95",
+       "title": "CTA module software fault",
+       "meaning": "CTA module software fault.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F96",
+       "title": "CTA module disconnected or battery low",
+       "meaning": "CTA module disconnected or battery low.",
+       "causes": [
+        "See GE owner's manual fault table"
+       ],
+       "checks": [
+        "Check the related component/wiring"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GE Hybrid Heat Pump Owner's Manual & Installation (49-6000330)",
+       "url": "https://products-salsify.geappliances.com/image/upload/s--1nSveRrh--/0f6e458360ba6681f302cf8a8bb90c32e88b6fe6.pdf",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://products-salsify.geappliances.com/image/upload/s--1nSveRrh--/0f6e458360ba6681f302cf8a8bb90c32e88b6fe6.pdf (Fault Codes p.32)"
+     ],
+     "notes": "EMV = integrated electronic mixing valve models; some codes apply only to sensing-anode models."
+    }
+   ]
+  },
+  {
+   "id": "navien",
+   "name": "Navien",
+   "equipment": [
+    {
+     "id": "navien-nwp500",
+     "type": "water_heater",
+     "name": "NWP500 heat pump water heater",
+     "models": [
+      "NWP500-50",
+      "NWP500-65",
+      "NWP500-80",
+      "NWP500"
+     ],
+     "codeDisplay": "E-code with sub-code on the front panel (red flashing display and error icon).",
+     "codes": [
+      {
+       "code": "E096",
+       "title": "Upper element abnormal",
+       "meaning": "Upper element abnormal.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check element resistance and wiring; then relay/board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E097",
+       "title": "Lower element abnormal",
+       "meaning": "Lower element abnormal.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check element resistance and wiring; then relay/board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E326",
+       "title": "Dry fire",
+       "meaning": "Dry fire.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Refill until all air is expelled at a hot tap"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E407 (01/02)",
+       "title": "Hot water outlet sensor out of range low/high",
+       "meaning": "Hot water outlet sensor out of range low/high.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check and reconnect sensor wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E445 (01/02)",
+       "title": "Mixing valve abnormal open/close",
+       "meaning": "Mixing valve abnormal open/close.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Replace mixing valve if wiring good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E480 (01/02)",
+       "title": "Upper tank sensor out of range",
+       "meaning": "Upper tank sensor out of range.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check wiring; check in Service Mode; replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E481 (01/02)",
+       "title": "Lower tank sensor out of range",
+       "meaning": "Lower tank sensor out of range.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check wiring; replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E515 (25/26/27)",
+       "title": "Relay fault: 25 upper element, 26 lower element, 27 compressor",
+       "meaning": "Relay fault: 25 upper element, 26 lower element, 27 compressor.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check wiring; replace relay"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E517",
+       "title": "Abnormal DIP switch settings",
+       "meaning": "Abnormal DIP switch settings.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check and reset DIP switches"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E593",
+       "title": "Panel key abnormal",
+       "meaning": "Panel key abnormal.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Contact Navien technical support"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E594",
+       "title": "EEPROM abnormal",
+       "meaning": "EEPROM abnormal.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Contact Navien technical support"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E595",
+       "title": "Power meter abnormal",
+       "meaning": "Power meter abnormal.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check wiring; replace power meter"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E596",
+       "title": "Wi-Fi connection abnormal",
+       "meaning": "Wi-Fi connection abnormal.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Contact technical support"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E598",
+       "title": "Real-time clock abnormal",
+       "meaning": "Real-time clock abnormal.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Contact technical support"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E615 (04/27/28/29/30)",
+       "title": "Feedback fault: 04 ADC reference, 27 ECO, 28 compressor, 29 upper element, 30 lower element",
+       "meaning": "Feedback fault: 04 ADC reference, 27 ECO, 28 compressor, 29 upper element, 30 lower element.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check the related element/thermistor/wiring; replace board if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E743 (01/02)",
+       "title": "Recirc pump return sensor out of range",
+       "meaning": "Recirc pump return sensor out of range.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Replace recirculation pump kit"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E766",
+       "title": "Recirc pump kit communication",
+       "meaning": "Recirc pump kit communication.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E781",
+       "title": "CTA-2045 communication",
+       "meaning": "CTA-2045 communication.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check wiring; replace module"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E798",
+       "title": "Shut-off valve abnormal",
+       "meaning": "Shut-off valve abnormal.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E799",
+       "title": "Water leak detected",
+       "meaning": "Water leak detected.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check piping; tank leak = replace tank assembly"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E901",
+       "title": "ECO abnormal",
+       "meaning": "ECO abnormal.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check element, thermistor; replace board"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "E907",
+       "title": "Compressor power line connection",
+       "meaning": "Compressor power line connection.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check compressor wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E908",
+       "title": "Compressor abnormal operation",
+       "meaning": "Compressor abnormal operation.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Contact technical support"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E909",
+       "title": "Evaporator fan abnormal",
+       "meaning": "Evaporator fan abnormal.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check fan and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E910 (01/02)",
+       "title": "Discharge temperature sensor out of range",
+       "meaning": "Discharge temperature sensor out of range.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E911",
+       "title": "Discharge temperature too high",
+       "meaning": "Discharge temperature too high.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Contact technical support"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E912 (01/02)",
+       "title": "Suction temperature sensor out of range",
+       "meaning": "Suction temperature sensor out of range.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E913",
+       "title": "Suction temperature too low",
+       "meaning": "Suction temperature too low.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Contact technical support"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E914 (01/02)",
+       "title": "Evaporator temperature sensor out of range",
+       "meaning": "Evaporator temperature sensor out of range.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E915",
+       "title": "Abnormal discharge-suction temperature difference",
+       "meaning": "Abnormal discharge-suction temperature difference.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Contact technical support"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E916",
+       "title": "Abnormal evaporator temperature",
+       "meaning": "Abnormal evaporator temperature.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Contact technical support"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E920 (01/02)",
+       "title": "Ambient air sensor out of range",
+       "meaning": "Ambient air sensor out of range.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E940",
+       "title": "Refrigerant line blockage",
+       "meaning": "Refrigerant line blockage.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Check EEV for seizing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E990",
+       "title": "Condensate overflow",
+       "meaning": "Condensate overflow.",
+       "causes": [
+        "See Navien installation manual 7.2"
+       ],
+       "checks": [
+        "Clear condensate tubing before restarting"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "NWP500 Installation Manual",
+       "url": "https://www.navieninc.com/downloads/nwp500-installation-manual-en/download",
+       "kind": "install"
+      },
+      {
+       "title": "NWP500 User Information Manual",
+       "url": "https://www.navieninc.com/downloads/nwp500-user-information-manual-en/download",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://www.navieninc.com/downloads/nwp500-installation-manual-en/download (7.2 Understanding Error Codes pp.73-75)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bosch",
+   "name": "Bosch",
+   "equipment": [
+    {
+     "id": "bosch-compress-3000-hpwh",
+     "type": "water_heater",
+     "name": "Compress 3000 heat pump water heater (HP200-1, discontinued)",
+     "models": [
+      "HP200-1",
+      "HP200-1E",
+      "Compress 3000"
+     ],
+     "codeDisplay": "E (error) or P (protection) code on the display; running light flashes and alarm sounds.",
+     "codes": [
+      {
+       "code": "E0",
+       "title": "T2 tank sensor fault",
+       "meaning": "The control reads the t2 tank thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E1",
+       "title": "T3a evaporator inlet sensor fault",
+       "meaning": "The control reads the t3a evaporator inlet thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E4",
+       "title": "T3b evaporator outlet sensor fault",
+       "meaning": "The control reads the t3b evaporator outlet thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E5",
+       "title": "T4 compressor discharge sensor fault",
+       "meaning": "The control reads the t4 compressor discharge thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E6",
+       "title": "T5 ambient sensor fault",
+       "meaning": "The control reads the t5 ambient thermistor as open or shorted.",
+       "causes": [
+        "Loose or unplugged sensor connector",
+        "Damaged sensor wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Power off; reseat the sensor plug and inspect the wire",
+        "Measure thermistor resistance against the manual's table",
+        "Replace the sensor if out of range; replace the control only if the sensor checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E7",
+       "title": "Heat pump malfunction",
+       "meaning": "Heat pump cycled off on a fault.",
+       "causes": [
+        "See last three codes (spot inspection)"
+       ],
+       "checks": [
+        "Press LOCK + UP to view the last three codes"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E8",
+       "title": "Water too hot",
+       "meaning": "Tank (T2) above about 165°F.",
+       "causes": [
+        "T2 sensor",
+        "Control"
+       ],
+       "checks": [
+        "Power cycle; check actual water temperature; replace T2 if bad"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "P0",
+       "title": "Run condition C not met",
+       "meaning": "Evaporator inlet (T3a) too warm after 30 min.",
+       "causes": [
+        "Refrigerant/airflow"
+       ],
+       "checks": [
+        "Check sealed system and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "P1",
+       "title": "Run condition D not met",
+       "meaning": "Evaporator superheat (T3b-T3a) out of range.",
+       "causes": [
+        "Refrigerant/TXV"
+       ],
+       "checks": [
+        "Check sealed system"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "P2",
+       "title": "Run condition E not met",
+       "meaning": "Discharge (T4) over limit.",
+       "causes": [
+        "Refrigerant"
+       ],
+       "checks": [
+        "Check sealed system"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "P4",
+       "title": "Compressor current high",
+       "meaning": "Compressor drawing too much current.",
+       "causes": [
+        "High supply voltage",
+        "Compressor"
+       ],
+       "checks": [
+        "Check supply voltage and compressor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "P6",
+       "title": "Run condition A not met",
+       "meaning": "Discharge did not rise at start.",
+       "causes": [
+        "Compressor/refrigerant"
+       ],
+       "checks": [
+        "Check compressor and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "P7",
+       "title": "Run condition B not met",
+       "meaning": "Discharge too low after 30 min.",
+       "causes": [
+        "Compressor/refrigerant"
+       ],
+       "checks": [
+        "Check compressor and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "P8",
+       "title": "Upper element no current",
+       "meaning": "Upper element not drawing current.",
+       "causes": [
+        "Element",
+        "TCO",
+        "Wiring through current sensor"
+       ],
+       "checks": [
+        "Check voltage, wiring, TCOs and element"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "PA",
+       "title": "Lower element no current",
+       "meaning": "Lower element not drawing current.",
+       "causes": [
+        "Element",
+        "TCO",
+        "Wiring"
+       ],
+       "checks": [
+        "Check voltage, wiring, TCOs and element"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Compress 3000 Heat Pump Water Heater Manual",
+       "url": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-compress-heat-pump-water-heaters/compress3000_english_062011_us.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-compress-heat-pump-water-heaters/compress3000_english_062011_us.pdf (Troubleshooting Table 6 pp.28-30)"
+     ],
+     "notes": "Clear an alarm/malfunction with ENTER + DOWN for 1 second."
+    },
+    {
+     "id": "bosch-greentronic-7000t",
+     "type": "water_heater",
+     "name": "GreenTronic 7000 T hybrid electric water heater (TR7000T)",
+     "models": [
+      "TR7000T-50US",
+      "TR7000T-65US",
+      "TR7000T-80US",
+      "TR7000T-50CA",
+      "TR7000T-65CA",
+      "TR7000T-80CA"
+     ],
+     "codeDisplay": "Four-character error code on the display with error icon; history shows reference numbers.",
+     "codes": [
+      {
+       "code": "EC52",
+       "title": "T3 sensor not detected (elements only)",
+       "meaning": "T3 sensor not detected (elements only). In the error history this shows as reference number 8.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EC53",
+       "title": "T4 sensor not detected (elements only)",
+       "meaning": "T4 sensor not detected (elements only). In the error history this shows as reference number 7.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EC54",
+       "title": "TP sensor not detected (elements only)",
+       "meaning": "TP sensor not detected (elements only). In the error history this shows as reference number 5.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EH00",
+       "title": "Heat pump failure",
+       "meaning": "Heat pump failure. In the error history this shows as reference number 2.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EH03",
+       "title": "Fan error",
+       "meaning": "Fan error. In the error history this shows as reference number 3.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EH0b",
+       "title": "Display communication failure",
+       "meaning": "Display communication failure. In the error history this shows as reference number 1.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EH5d",
+       "title": "Heating elements open (heat pump only)",
+       "meaning": "Heating elements open (heat pump only). In the error history this shows as reference number 11.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EH5H",
+       "title": "TH sensor not detected (elements only)",
+       "meaning": "TH sensor not detected (elements only). In the error history this shows as reference number 6.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EH5L",
+       "title": "T5L sensor not detected (heat pump only)",
+       "meaning": "T5L sensor not detected (heat pump only). In the error history this shows as reference number 9.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EH5U",
+       "title": "T5U sensor not detected (heat pump only)",
+       "meaning": "T5U sensor not detected (heat pump only). In the error history this shows as reference number 10.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "EHHP",
+       "title": "Heat pump system fault (repeated PH20/PH21/PC30/PC06)",
+       "meaning": "Heat pump system fault (repeated PH20/PH21/PC30/PC06). In the error history this shows as reference number 12.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FC06",
+       "title": "Auto shut-off valve not detected",
+       "meaning": "Auto shut-off valve not detected. In the error history this shows as reference number 23.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "PC06",
+       "title": "High compressor discharge temperature (TP)",
+       "meaning": "High compressor discharge temperature (TP). In the error history this shows as reference number 19.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "PC30",
+       "title": "High refrigerant pressure",
+       "meaning": "High refrigerant pressure. In the error history this shows as reference number 18.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "PH15",
+       "title": "Electrical leakage detected",
+       "meaning": "Electrical leakage detected. In the error history this shows as reference number 4.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "PH20",
+       "title": "Compressor not heating refrigerant",
+       "meaning": "Compressor not heating refrigerant. In the error history this shows as reference number 14.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "PH21",
+       "title": "Compressor current too high",
+       "meaning": "Compressor current too high. In the error history this shows as reference number 15.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "PH22",
+       "title": "Leak sensor activated",
+       "meaning": "Leak sensor activated. In the error history this shows as reference number 16.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "PH24",
+       "title": "Frost protection active",
+       "meaning": "Frost protection active. In the error history this shows as reference number 17.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "PH91",
+       "title": "Evaporator temperature too low",
+       "meaning": "Evaporator temperature too low. In the error history this shows as reference number 22.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "PH9b",
+       "title": "Water above set point by 9°F",
+       "meaning": "Water above set point by 9°F. In the error history this shows as reference number 20.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "PHdH",
+       "title": "Dry-burn protection running",
+       "meaning": "Dry-burn protection running. In the error history this shows as reference number 13.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "PHL1",
+       "title": "Water in condensate tray",
+       "meaning": "Water in condensate tray. In the error history this shows as reference number 21.",
+       "causes": [
+        "See Bosch IOM table 22"
+       ],
+       "checks": [
+        "Check the named sensor/connector or component per the IOM"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GreenTronic 7000 T Installation and Operating Instructions",
+       "url": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/bosch_greentronic_7000t_iom_en_12.2024.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/bosch_greentronic_7000t_iom_en_12.2024.pdf (8.1 Error code table)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stiebel-eltron",
+   "name": "Stiebel Eltron",
+   "equipment": [
+    {
+     "id": "stiebel-accelera-e",
+     "type": "water_heater",
+     "name": "Accelera 220 E / 300 E heat pump water heater",
+     "models": [
+      "Accelera 220 E",
+      "Accelera 300 E",
+      "ACCELERA220E",
+      "ACCELERA300E"
+     ],
+     "codeDisplay": "Numeric fault code in the menu after the units screen; service/fault symbol steady (still heating) or flashing (not heating). Multiple faults are added together (e.g. 6 = 2 + 4).",
+     "codes": [
+      {
+       "code": "2",
+       "title": "Dome sensor failed",
+       "meaning": "Top (dome) tank sensor failed; unit keeps heating using the integral sensor; mixed-water readout is wrong.",
+       "causes": [
+        "Dome sensor or wiring"
+       ],
+       "checks": [
+        "Check dome sensor wiring and resistance; contact Stiebel Eltron"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "Integral sensor failed",
+       "meaning": "Integral (tank-length) sensor failed; unit keeps heating but mixed-water readout is wrong.",
+       "causes": [
+        "Integral sensor or wiring"
+       ],
+       "checks": [
+        "Check integral sensor; contact Stiebel Eltron"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "6",
+       "title": "Dome and integral sensors failed",
+       "meaning": "Both tank sensors failed (2 + 4); unit stops heating.",
+       "causes": [
+        "Sensors or wiring"
+       ],
+       "checks": [
+        "Check both sensors and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "8",
+       "title": "No heat for 13 hours",
+       "meaning": "Tank has not been heated for 13 hours despite demand.",
+       "causes": [
+        "Heat pump fault (pressure trip, compressor overload, refrigerant)"
+       ],
+       "checks": [
+        "Press Rapid heat-up 2 s to run electric emergency mode (fixed 104°F for 7 days)",
+        "Check pressure limiter reset, compressor overload and airflow"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "16",
+       "title": "Impressed-current anode fault",
+       "meaning": "Powered anode shorted or failed; tank not protected against corrosion.",
+       "causes": [
+        "Anode short",
+        "Anode wiring"
+       ],
+       "checks": [
+        "Check impressed-current anode connection and wiring promptly"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "32",
+       "title": "Empty tank / anode circuit open",
+       "meaning": "Running with an empty tank or the anode current is interrupted; no heating.",
+       "causes": [
+        "Tank not full",
+        "Anode wiring open"
+       ],
+       "checks": [
+        "Fill tank and purge air",
+        "Check anode connection and internal wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "128",
+       "title": "Display communication lost",
+       "meaning": "No communication between controller and display; last settings stay active.",
+       "causes": [
+        "Display cable/connection"
+       ],
+       "checks": [
+        "Check display-to-board connection"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "256",
+       "title": "Emergency mode active (added)",
+       "meaning": "256 is added to the code when electric emergency/backup mode was activated manually.",
+       "causes": [
+        "Manual backup mode after code 8"
+       ],
+       "checks": [
+        "Subtract 256 to read the underlying fault"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "E2",
+       "title": "Evaporator sensor faulty",
+       "meaning": "Evaporator temperature sensor faulty (fault menu 2).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check evaporator sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E16",
+       "title": "High-pressure limiter tripped",
+       "meaning": "High-pressure switch opened; compressor heating paused until pressure normalizes.",
+       "causes": [
+        "Operating above air-temperature limit",
+        "Controller not stopping heat pump"
+       ],
+       "checks": [
+        "Wait 5-15 min; reset the safety pressure limiter if it latched; find cause"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E32",
+       "title": "Electrical fault",
+       "meaning": "An electrical fault occurred (fault menu 2).",
+       "causes": [
+        "Electrical/control"
+       ],
+       "checks": [
+        "Contact Stiebel Eltron"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E64",
+       "title": "Evaporator too cold",
+       "meaning": "Evaporator below its minimum temperature.",
+       "causes": [
+        "Cold intake air",
+        "Airflow restriction",
+        "Refrigerant problem"
+       ],
+       "checks": [
+        "Check intake air temperature, fan and evaporator cleanliness"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E128",
+       "title": "Permanent pressure switch fault",
+       "meaning": "Pressure switch tripped repeatedly within the evaluation time; locked out.",
+       "causes": [
+        "Repeated high/low pressure trips"
+       ],
+       "checks": [
+        "Find pressure cause; check fan, evaporator, operating limits"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Accelera 220 E / 300 E Operation and Installation",
+       "url": "https://stiebel-eltron-usa.com/sites/default/files/pdf/install-accelera-e.pdf",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://stiebel-eltron-usa.com/sites/default/files/pdf/install-accelera-e.pdf (7.1 Fault codes; 15 Troubleshooting)"
+     ],
+     "notes": "Original Accelera 300 (non-E, mechanical thermostat) has no fault codes; it uses manual-reset high limit and pressure switch resets."
+    }
+   ]
+  },
+  {
+   "id": "lg",
+   "name": "LG",
+   "equipment": [
+    {
+     "id": "lg-hpwh-inverter",
+     "type": "water_heater",
+     "name": "Inverter heat pump water heater (APHWC501D/801D/501L/801L)",
+     "models": [
+      "APHWC501D",
+      "APHWC801D",
+      "APHWC501L",
+      "APHWC801L"
+     ],
+     "codeDisplay": "Code number or letters on the control display; status shows which heat source is still allowed.",
+     "codes": [
+      {
+       "code": "1",
+       "title": "Ambient temperature sensor failed",
+       "meaning": "Ambient temperature sensor failed; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "Condensate drain blocked",
+       "meaning": "Condensate drain blocked; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "6",
+       "title": "Lower tank temperature sensor failed",
+       "meaning": "Lower tank temperature sensor failed; the unit runs unit off.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Correct the condition (fill tank, clear leak, reset ECO after finding cause)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "8",
+       "title": "Water detection sensor found a leak",
+       "meaning": "Water detection sensor found a leak; the unit runs unit off.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Correct the condition (fill tank, clear leak, reset ECO after finding cause)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "9",
+       "title": "EEPROM error",
+       "meaning": "EEPROM error; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "12",
+       "title": "Mid-pipe temperature sensor failed",
+       "meaning": "Mid-pipe temperature sensor failed; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "19",
+       "title": "Upper element not working",
+       "meaning": "Upper element not working; the unit runs heat pump only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Correct the condition (fill tank, clear leak, reset ECO after finding cause)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "20",
+       "title": "Lower element not working",
+       "meaning": "Lower element not working; the unit runs heat pump only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Correct the condition (fill tank, clear leak, reset ECO after finding cause)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "21",
+       "title": "Inverter compressor IPM fault",
+       "meaning": "Inverter compressor IPM fault; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "22",
+       "title": "Inverter input over-current",
+       "meaning": "Inverter input over-current; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "23",
+       "title": "DC link voltage low/high",
+       "meaning": "DC link voltage low/high; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "26",
+       "title": "Compressor start failure",
+       "meaning": "Compressor start failure; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "29",
+       "title": "Compressor over-current",
+       "meaning": "Compressor over-current; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "32",
+       "title": "Discharge pipe overheated",
+       "meaning": "Discharge pipe overheated; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "41",
+       "title": "Discharge pipe sensor failed",
+       "meaning": "Discharge pipe sensor failed; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "46",
+       "title": "Suction pipe sensor failed",
+       "meaning": "Suction pipe sensor failed; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "52",
+       "title": "PCB communication error",
+       "meaning": "PCB communication error; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "60",
+       "title": "Inverter EEPROM checksum error",
+       "meaning": "Inverter EEPROM checksum error; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "61",
+       "title": "Condenser pipe temperature high",
+       "meaning": "Condenser pipe temperature high; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "62",
+       "title": "Heat sink temperature high",
+       "meaning": "Heat sink temperature high; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "65",
+       "title": "Heat sink sensor failed",
+       "meaning": "Heat sink sensor failed; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "67",
+       "title": "Fan motor (BLDC) locked",
+       "meaning": "Fan motor (BLDC) locked; the unit runs elements only.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Contact LG technical support for sealed-system/inverter faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DF",
+       "title": "Not enough water in tank (dry fire)",
+       "meaning": "Not enough water in tank (dry fire); the unit runs unit off.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Correct the condition (fill tank, clear leak, reset ECO after finding cause)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EC",
+       "title": "ECO tripped",
+       "meaning": "ECO tripped; the unit runs unit off.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Correct the condition (fill tank, clear leak, reset ECO after finding cause)"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "H1 / H2",
+       "title": "Water temperature too high",
+       "meaning": "Water temperature too high; the unit runs unit off.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Correct the condition (fill tank, clear leak, reset ECO after finding cause)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "L1",
+       "title": "Water temperature too low",
+       "meaning": "Water temperature too low; the unit runs unit off.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Correct the condition (fill tank, clear leak, reset ECO after finding cause)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "L2",
+       "title": "Water too cold or upper tank sensor failed",
+       "meaning": "Water too cold or upper tank sensor failed; the unit runs unit off.",
+       "causes": [
+        "See LG owner's & installation manual error table"
+       ],
+       "checks": [
+        "Correct the condition (fill tank, clear leak, reset ECO after finding cause)"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Heat Pump Water Heater Owner's & Installation Manual",
+       "url": "https://media.us.lg.com/m/18a1c6234b4e6836/original/HPWH-IM-pdf.pdf",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://media.us.lg.com/m/18a1c6234b4e6836/original/HPWH-IM-pdf.pdf (Error Code pp.35-36)"
+     ],
+     "notes": "Earlier APHWC501M not verified against this list. Use LG ThinQ self-diagnosis where available."
+    }
+   ]
+  }
+ ]
+}

@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "4793b9bb4488";
+const VERSION = "24ab68367e6d";
 const PRECACHE = [
-  ["./", "dc577e21166eb763", 47099],
+  ["./", "93d2a25ba8a6f49c", 47113],
   ["./about-tab.js", "d92b7e77fabc4ba0", 6350],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
@@ -23,10 +23,10 @@ const PRECACHE = [
   ["./barcode/LICENSE-zxing-wasm.txt", "8eec0f8ef302d4df", 1249],
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
-  ["./data.json", "1249251243797585", 759707],
+  ["./data.json", "1394c3b9c0aebcb7", 1190491],
   ["./decode-ui.js", "7d607ad1ceaaf29f", 192639],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
-  ["./decoders.json", "e7c09d7c2739db3a", 198661],
+  ["./decoders.json", "461ee4ffcc1096e4", 218104],
   ["./fonts/OFL-Archivo.txt", "c3c8402eec0e31dc", 4503],
   ["./fonts/archivo.woff2", "e3a28eade21a900c", 90104],
   ["./heic/LICENSE-heic-to.txt", "dbd7222d8026e5d6", 8177],
@@ -37,7 +37,7 @@ const PRECACHE = [
   ["./icon-maskable-512.png", "ebc0bc76e2679541", 15440],
   ["./icon.svg", "375c8c57a94a35f4", 405],
   ["./manifest.webmanifest", "2c56bbc25bdac9c5", 1371],
-  ["./manuals.json", "689b895fd4fc5118", 10220293],
+  ["./manuals.json", "537f990788030c06", 10535671],
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
   ["./ocr/eng-traineddata.js", "12c77fc6690dea2d", 3937274],
@@ -54,7 +54,7 @@ const PRECACHE = [
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],
   ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
   ["./pwa.js", "b6edaff629aa9f54", 18768],
-  ["./testmodes.json", "f3fecf1ba6e7594c", 180609],
+  ["./testmodes.json", "27f5882e5284790d", 241156],
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/parts-sources.json", "a9f61fe7d2e6d816", 63971],
@@ -64,6 +64,7 @@ const PRECACHE = [
   ["./tools/recalls.js", "6fa74bc94f9a3db8", 8745],
   ["./tools/recalls.json", "dffce75d304abdfe", 163883],
   ["./tools/warranty.json", "8476e82a639d9d4b", 21090],
+  ["./tools/xref.json", "b6bcab1e9935529c", 3322518],
   ["./unitinfo.js", "0d11e72bd4c4911f", 7464]
 ];
 // @@BUILD-END@@

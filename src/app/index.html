@@ -310,7 +310,7 @@ function search(text){
 }
 let M=null;
 const cleanM=x=>String(x||'').toUpperCase().replace(/[\s\-\/.]+/g,'');
-const KL={install:'Install',service:'Service',service_facts:'Service facts',parts:'Parts',wiring:'Wiring',product_data:'Product data',owner:'Owner'};
+const KL={install:'Install',service:'Service',service_facts:'Service facts',parts:'Parts',wiring:'Wiring',product_data:'Product data',owner:'Owner manual'};
 const manLink=m=>`<div class="man-row"><a href="${esc(m.u)}" rel="noopener"><span class="kind kind-${esc(m.k)}">${esc(KL[m.k]||m.k)}</span> ${esc(m.ti)}${m.d?`<br><span class="meta">${esc(m.d)}</span>`:''}</a>${window.OfflineDocs?OfflineDocs.button(m):''}</div>`;
 window.manualByUrl=u=>{const m=M&&M.find(x=>x.u===u);if(m)return{...m,kl:KL[m.k]||m.k};
  for(const e of Object.values(eqById))for(const x of e.manuals||[])if(x.url===u)return{u,ti:x.title,k:'service',kl:'Literature',bn:e._b.name,s:e.name};return null};
@@ -384,7 +384,7 @@ function render(){
   h.push(`<h2>Troubleshooting</h2><p class="meta">Yes/no walk-throughs. Kill power and gas before handling parts.</p>${sh&&!text?`<button class="go start-here" data-tree="start-here">${esc(sh.title)}</button>`:''}`+chips([[null,'All'],...[...new Set(D.trees.filter(t=>t.id!=='start-here').map(t=>t.type))].map(t=>[t,TYPES[t]||'Thermostats & controls'])],st.type,'data-type'));
   h.push(`<div class="list">${ts.filter(t=>!text||(t.title+' '+t.summary).toLowerCase().includes(text.toLowerCase())).map(t=>`<button class="row" data-tree="${esc(t.id)}"><span><span class="t">${esc(t.title)}</span><br><span class="s">${esc(t.summary||'')}</span></span></button>`).join('')||'<p class="empty">No troubleshooting trees match.</p>'}</div>`);
  } else {
-  const KN={install:'Install',service:'Service manual',service_facts:'Service facts',parts:'Parts',wiring:'Wiring',product_data:'Product data',owner:'Owner'};
+  const KN={install:'Install',service:'Service manual',service_facts:'Service facts',parts:'Parts',wiring:'Wiring',product_data:'Product data',owner:'Owner manual'};
   h.push(text?'<h2>Manuals</h2>':`<h2>Manuals</h2><p class="meta">Type a model number, series or brand above. Links open the manufacturer's own PDFs.</p>`);
   h.push(chips([[null,'All'],...Object.entries(KN)],st.mk,'data-mk','scroll'));
   // with a search typed, results come first and the saved list moves below them

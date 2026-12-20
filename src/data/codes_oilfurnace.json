@@ -1,0 +1,858 @@
+{
+ "brands": [
+  {
+   "id": "boiler-controls",
+   "name": "Boiler & oil burner controls (cross-brand)",
+   "family": [
+    "Beckett",
+    "Honeywell / Resideo",
+    "Carlin",
+    "Riello"
+   ],
+   "equipment": [
+    {
+     "id": "beckett-genisys-7575",
+     "type": "furnace",
+     "name": "Beckett GeniSys 7575 oil primary control (120 V)",
+     "models": [
+      "7575",
+      "7575A",
+      "7575B",
+      "7575P",
+      "GeniSys 7575"
+     ],
+     "codeDisplay": "Three status lights (red, green, yellow), same meanings as the 7505",
+     "codes": [
+      {
+       "code": "Red flashing",
+       "title": "Soft lockout",
+       "meaning": "Burner did not prove flame in the trial time (or flame seen at end of valve-on delay); click reset once after fixing.",
+       "causes": [
+        "Empty tank, closed valve or plugged oil filter",
+        "Air in the oil line / pump not primed",
+        "Plugged or worn nozzle",
+        "No spark: igniter, electrodes or wiring",
+        "Weak pump pressure or failed oil solenoid valve",
+        "Dirty or misaimed cad cell"
+       ],
+       "checks": [
+        "Check oil level, valves and filters",
+        "Check pump pressure and vacuum with gauges",
+        "Inspect nozzle, electrodes (gap/porcelain) and igniter output",
+        "Verify the oil valve opens (violet lead) after any valve-on delay",
+        "Read cad cell resistance with flame on (should be under about 1,600 ohms)",
+        "Clean the cad cell eye and check its sighting/bracket"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red steady",
+       "title": "Restricted (hard) lockout",
+       "meaning": "Repeated lockouts or a failed relay check; technician reset by holding the button 15 s.",
+       "causes": [
+        "Repeated no-ignition lockouts",
+        "Failed relay self-check"
+       ],
+       "checks": [
+        "Fix the root cause, clear oil/vapor from the chamber",
+        "Hold reset 15 s until the red light turns off"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Green flashing",
+       "title": "Recycle",
+       "meaning": "Flame lost during run; 60 s recycle delay then retry.",
+       "causes": [
+        "Air in oil line",
+        "Poor combustion or excess draft",
+        "Dirty cad cell"
+       ],
+       "checks": [
+        "Check oil line for leaks, combustion and draft",
+        "Check cad cell reading"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Green steady",
+       "title": "Flame sensed",
+       "meaning": "Normal during run; during standby it means the cad cell sees light.",
+       "causes": [
+        "Normal",
+        "Stray light"
+       ],
+       "checks": [
+        "Shield cad cell if lit in standby"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Yellow steady",
+       "title": "Pump prime / reset held",
+       "meaning": "Pump prime mode active or reset button held 15 s+.",
+       "causes": [
+        "Technician action"
+       ],
+       "checks": [
+        "Bleed pump; click reset to exit"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GeniSys 7575 product sheet (Beckett)",
+       "url": "https://www.beckettcorp.com/wp-content/uploads/2022/05/61920-7575-120V-GeniSys-Product-Sheet.pdf",
+       "kind": "literature"
+      }
+     ],
+     "sources": [
+      "https://www.beckettcorp.com/wp-content/uploads/2022/05/61920-7575-120V-GeniSys-Product-Sheet.pdf"
+     ],
+     "notes": "Companion to the GeniSys 7505 (equipment beckett-genisys-7505) with the same three-light scheme and 15-cycle history via the GeniSys display/Contractor Tool. Used on oil furnaces from Thermo Pride, Williamson, Olsen, Lennox/Armstrong/Ducane, Carrier/Bryant/ICP, Nordyne/Miller/Intertherm, York, Rheem/Ruud, Adams, Granby and others (burner-mounted primary)."
+    },
+    {
+     "id": "honeywell-r7184",
+     "type": "furnace",
+     "name": "Honeywell / Resideo / Beckett R7184 interrupted electronic oil primary",
+     "models": [
+      "R7184A",
+      "R7184B",
+      "R7184P",
+      "R7184U",
+      "R7184G",
+      "R7184",
+      "Beckett R7184 Series 5"
+     ],
+     "codeDisplay": "Single red LED next to the reset button (steady or flashing)",
+     "codes": [
+      {
+       "code": "Flashing 1/2 s on, 1/2 s off",
+       "title": "Lockout or restricted lockout",
+       "meaning": "No flame proven within the lockout time (15/30/45 s), flame out of sequence, or three recycles without finishing a heat call; after repeated resets the control goes into restricted mode.",
+       "causes": [
+        "Empty tank, closed valve or plugged oil filter",
+        "Air in the oil line / pump not primed",
+        "Plugged or worn nozzle",
+        "No spark: igniter, electrodes or wiring",
+        "Weak pump pressure or failed oil solenoid valve",
+        "Dirty or misaimed cad cell"
+       ],
+       "checks": [
+        "Check oil level, valves and filters",
+        "Check pump pressure and vacuum with gauges",
+        "Inspect nozzle, electrodes (gap/porcelain) and igniter output",
+        "Verify the oil valve opens (violet lead) after any valve-on delay",
+        "Read cad cell resistance with flame on (should be under about 1,600 ohms)",
+        "Clean the cad cell eye and check its sighting/bracket",
+        "Reset once (press and release); if it will not reset it is in restricted mode — hold reset 30 s until the LED flashes twice, only after repairs"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Flashing 2 s on, 2 s off",
+       "title": "Recycle",
+       "meaning": "Flame was lost after the lockout time expired; burner off for a 60 s recycle, then retries (max 3 recycles per call).",
+       "causes": [
+        "Air in the oil line",
+        "Nozzle/combustion problem",
+        "High draft",
+        "Dirty cad cell"
+       ],
+       "checks": [
+        "Check oil line and filter gasket for air leaks",
+        "Check combustion and draft",
+        "Check cad cell resistance (press/release reset while running)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "On steady",
+       "title": "Flame sensed",
+       "meaning": "Normal while firing. If on with no call for heat, the cad cell sees light or the circuit is shorted.",
+       "causes": [
+        "Normal",
+        "Stray light on cad cell",
+        "Shorted cad cell leads/bracket"
+       ],
+       "checks": [
+        "With burner off, shield the cad cell; if LED stays on, unplug cad cell leads to isolate cell vs control"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Off",
+       "title": "No flame sensed",
+       "meaning": "Normal in standby; during a call for heat with the burner running it means no flame is being seen.",
+       "causes": [
+        "Normal standby",
+        "No oil/flame",
+        "Cad cell open or dirty"
+       ],
+       "checks": [
+        "Check flame and cad cell"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "1 flash (cad check)",
+       "title": "Cad cell under 400 ohms",
+       "meaning": "Result of pressing and releasing reset while running: excellent flame signal.",
+       "causes": [],
+       "checks": [
+        "No action"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "2 flashes (cad check)",
+       "title": "Cad cell 400–800 ohms",
+       "meaning": "Good flame signal.",
+       "causes": [],
+       "checks": [
+        "No action"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3 flashes (cad check)",
+       "title": "Cad cell 800–1600 ohms",
+       "meaning": "Acceptable but weaker flame signal.",
+       "causes": [
+        "Dirty cad cell",
+        "Marginal combustion"
+       ],
+       "checks": [
+        "Clean cad cell, check combustion"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4 flashes (cad check)",
+       "title": "Cad cell over 1600 ohms",
+       "meaning": "Weak flame signal; nuisance lockouts likely.",
+       "causes": [
+        "Dirty or misaimed cad cell",
+        "Poor combustion/soot",
+        "Weak nozzle spray"
+       ],
+       "checks": [
+        "Clean/aim cad cell, check nozzle and combustion"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "R7184A,B,P,U installation instructions (69-1233)",
+       "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-1233.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "R7184 technician's quick reference (69-1384)",
+       "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-1384.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-1233.pdf",
+      "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-1384.pdf"
+     ],
+     "notes": "Lockout 15/30/45 s (factory set), recycle 60 s, ignition carryover 10 s. Pump prime: press and release reset during the ignition period (extends trial to 4 min, 45 s on early units). Beckett sells the same control as the Beckett R7184. Used on oil furnaces from Thermo Pride, Williamson, Olsen, Lennox/Armstrong/Ducane, Carrier/Bryant/ICP, Nordyne/Miller/Intertherm, York, Rheem/Ruud, Adams, Granby and others (burner-mounted primary)."
+    },
+    {
+     "id": "honeywell-r7284",
+     "type": "furnace",
+     "name": "Honeywell / Resideo R7284 electronic oil primary (EnviraCOM)",
+     "models": [
+      "R7284B",
+      "R7284P",
+      "R7284U",
+      "R7284G",
+      "R7284U1004"
+     ],
+     "codeDisplay": "Basic models: LED; press up/down arrow to blink stored error (1/4 s flashes). Advanced models: text display",
+     "codes": [
+      {
+       "code": "1",
+       "title": "No ignition / late ignition",
+       "meaning": "Burner did not light, or lit late in the trial for ignition (display: No Ignition, Flame Proven Late in Trial).",
+       "causes": [
+        "Empty tank, closed valve or plugged oil filter",
+        "Air in the oil line / pump not primed",
+        "Plugged or worn nozzle",
+        "No spark: igniter, electrodes or wiring",
+        "Weak pump pressure or failed oil solenoid valve",
+        "Dirty or misaimed cad cell"
+       ],
+       "checks": [
+        "Check oil level, valves and filters",
+        "Check pump pressure and vacuum with gauges",
+        "Inspect nozzle, electrodes (gap/porcelain) and igniter output",
+        "Verify the oil valve opens (violet lead) after any valve-on delay",
+        "Read cad cell resistance with flame on (should be under about 1,600 ohms)",
+        "Clean the cad cell eye and check its sighting/bracket"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2",
+       "title": "Max flame losses / cad cell high while running",
+       "meaning": "Flame lost more than the allowed number of recycles, or the cad cell resistance stayed high during run (display: Exceeded Max Recycles, Cad Cell High During Run).",
+       "causes": [
+        "Empty tank or air in lines",
+        "Low pump pressure",
+        "Dirty/misaligned cad cell",
+        "Soot or flue blockage"
+       ],
+       "checks": [
+        "Check fuel supply and prime",
+        "Check pump pressure and combustion",
+        "Clean and align cad cell",
+        "Check heat exchanger and flue for soot/blockage"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3",
+       "title": "Flame out of sequence",
+       "meaning": "Cad cell saw light when no flame should exist, or flame remained during valve-on / burner-off delay (display: Flame Proven Out of Sequence / During On Delay / During Off Delay).",
+       "causes": [
+        "Stray light on cad cell",
+        "Shorted cad cell",
+        "Oil valve leaking or no valve with delays enabled"
+       ],
+       "checks": [
+        "Shield/unplug cad cell to test",
+        "Check oil valve; set delays to 0 if no valve is fitted"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "4",
+       "title": "Low voltage / EnviraCOM error",
+       "meaning": "Supply voltage dropped too low or EnviraCOM communication failed (display: Low Voltage, EnviraCOM Error).",
+       "causes": [
+        "Low line voltage",
+        "Wiring fault on EnviraCOM terminals 1-2-3"
+       ],
+       "checks": [
+        "Measure line voltage",
+        "Unplug EnviraCOM devices and check about 24 VAC across terminals 2 and 3"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "5",
+       "title": "Internal error",
+       "meaning": "The control found an internal fault (display: Internal Error).",
+       "causes": [
+        "Failed control"
+       ],
+       "checks": [
+        "Reset; replace the control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LED 1/2 s on / 1/2 s off",
+       "title": "Lockout",
+       "meaning": "Control is locked out; read the stored error with the up arrow.",
+       "causes": [
+        "Empty tank, closed valve or plugged oil filter",
+        "Air in the oil line / pump not primed",
+        "Plugged or worn nozzle",
+        "No spark: igniter, electrodes or wiring",
+        "Weak pump pressure or failed oil solenoid valve",
+        "Dirty or misaimed cad cell"
+       ],
+       "checks": [
+        "Press up arrow to read last error",
+        "Hold i 2 s to reset hard lockout; 10 s for restricted lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LED 2 s on / 2 s off",
+       "title": "Recycle",
+       "meaning": "Flame lost while running; 60 s recycle.",
+       "causes": [
+        "Air in oil line",
+        "Combustion problem"
+       ],
+       "checks": [
+        "Check oil line and combustion"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "R7284 technician's quick reference guide (69-2500)",
+       "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2500.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "Resideo R7284B,P,U,G Installation Instructions (form 69-2467EFS-03)",
+      "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2500.pdf"
+     ],
+     "notes": "Basic interface keeps the last two errors; advanced display models show error history, cad cell and ignition-time trends and cycle counts. LED models: standby pulse, heartbeat on call for heat, steady when flame proven. Used on oil furnaces from Thermo Pride, Williamson, Olsen, Lennox/Armstrong/Ducane, Carrier/Bryant/ICP, Nordyne/Miller/Intertherm, York, Rheem/Ruud, Adams, Granby and others (burner-mounted primary)."
+    },
+    {
+     "id": "honeywell-r8184",
+     "type": "furnace",
+     "name": "Honeywell R8184G / R8184M Protectorelay (thermal safety switch)",
+     "models": [
+      "R8184G",
+      "R8184M",
+      "R8184"
+     ],
+     "codeDisplay": "No fault codes: red reset button pops out (R8184G with indicator LED that lights when the safety switch trips)",
+     "codes": [
+      {
+       "code": "Reset button out / LED on",
+       "title": "Safety switch tripped",
+       "meaning": "The thermal safety switch timed out because the cad cell did not see flame within the safety switch timing (or flame failed).",
+       "causes": [
+        "Empty tank, closed valve or plugged oil filter",
+        "Air in the oil line / pump not primed",
+        "Plugged or worn nozzle",
+        "No spark: igniter, electrodes or wiring",
+        "Weak pump pressure or failed oil solenoid valve",
+        "Dirty or misaimed cad cell"
+       ],
+       "checks": [
+        "Check oil level, valves and filters",
+        "Check pump pressure and vacuum with gauges",
+        "Inspect nozzle, electrodes (gap/porcelain) and igniter output",
+        "Verify the oil valve opens (violet lead) after any valve-on delay",
+        "Read cad cell resistance with flame on (should be under about 1,600 ohms)",
+        "Clean the cad cell eye and check its sighting/bracket",
+        "Push the red reset button in once after repairs; do not reset repeatedly with oil in the chamber"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "Resideo R8184G Protectorelay installation instructions (69-0617)"
+     ],
+     "notes": "Older thermal-switch primary; many were replaced with R7184/7505 controls. Used on oil furnaces from Thermo Pride, Williamson, Olsen, Lennox/Armstrong/Ducane, Carrier/Bryant/ICP, Nordyne/Miller/Intertherm, York, Rheem/Ruud, Adams, Granby and others (burner-mounted primary)."
+    },
+    {
+     "id": "carlin-60200",
+     "type": "furnace",
+     "name": "Carlin 60200 five-wire cad cell oil primary",
+     "models": [
+      "60200",
+      "60200-01",
+      "60200-02",
+      "602001"
+     ],
+     "codeDisplay": "Three LEDs: amber, green, red (steady or flashing)",
+     "codes": [
+      {
+       "code": "Red steady",
+       "title": "Lockout",
+       "meaning": "No flame within the trial for ignition time; alarm contacts close. Reset by holding the button 2 s.",
+       "causes": [
+        "Empty tank, closed valve or plugged oil filter",
+        "Air in the oil line / pump not primed",
+        "Plugged or worn nozzle",
+        "No spark: igniter, electrodes or wiring",
+        "Weak pump pressure or failed oil solenoid valve",
+        "Dirty or misaimed cad cell"
+       ],
+       "checks": [
+        "Check oil level, valves and filters",
+        "Check pump pressure and vacuum with gauges",
+        "Inspect nozzle, electrodes (gap/porcelain) and igniter output",
+        "Verify the oil valve opens (violet lead) after any valve-on delay",
+        "Read cad cell resistance with flame on (should be under about 1,600 ohms)",
+        "Clean the cad cell eye and check its sighting/bracket"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red + amber steady",
+       "title": "Latch-up",
+       "meaning": "Three lockouts during one call for heat. Technician reset: hold reset 10 s until amber flashes, keep holding about 20 s more until the LEDs go off.",
+       "causes": [
+        "Repeated no-ignition lockouts",
+        "Homeowner resets"
+       ],
+       "checks": [
+        "Fix the root cause and clear oil from the chamber first",
+        "Use the latch-up reset procedure"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Red flashing",
+       "title": "Flame failure / recycle",
+       "meaning": "Flame lost after the trial for ignition; burner off for about 65 s, then restarts.",
+       "causes": [
+        "Bad cad cell",
+        "Air leak in oil line or filter gasket",
+        "Bad nozzle",
+        "Excess airflow/draft",
+        "Flue or appliance sooting"
+       ],
+       "checks": [
+        "Check cad cell, oil line fittings, nozzle, air band and draft"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Amber 1 s on / 4 s off",
+       "title": "Self-test 2 failure (won't start)",
+       "meaning": "Control will not start: cad cell sees light, valve lead powered too early, internal fault or line voltage under 90 V.",
+       "causes": [
+        "Stray light or hot refractory seen by cad cell",
+        "Miswired valve lead",
+        "Low voltage",
+        "Internal fault"
+       ],
+       "checks": [
+        "Remove one cad cell lead: if amber stops, cell/light is the issue; if not, check valve lead and voltage, then replace control"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Amber 1 s, 1/2 s off, 1 s, 3 s off",
+       "title": "Low line voltage",
+       "meaning": "Line voltage under about 90 VAC.",
+       "causes": [
+        "Low supply voltage",
+        "Loose connection"
+       ],
+       "checks": [
+        "Measure line voltage at the control (should be 102–132 VAC)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Amber flashing (motor and igniter on)",
+       "title": "Pump prime",
+       "meaning": "Control is in pump prime (up to 60 s).",
+       "causes": [
+        "Technician action"
+       ],
+       "checks": [
+        "Bleed pump; press reset to exit"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Green flashing",
+       "title": "Weak or unstable flame",
+       "meaning": "Flame signal is weak while running; recycles likely.",
+       "causes": [
+        "Dirty cad cell",
+        "Poor combustion"
+       ],
+       "checks": [
+        "Check cad cell ohms and CO2"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Green steady",
+       "title": "Flame sensed",
+       "meaning": "Normal during run.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "Carlin 60200 5-wire/limit powered cad cell oil primary control data sheet (MN60200H 022415)"
+     ],
+     "notes": "Does not reset from lockout or latch-up by cycling power. Used on oil furnaces from Thermo Pride, Williamson, Olsen, Lennox/Armstrong/Ducane, Carrier/Bryant/ICP, Nordyne/Miller/Intertherm, York, Rheem/Ruud, Adams, Granby and others (burner-mounted primary)."
+    },
+    {
+     "id": "carlin-48245",
+     "type": "furnace",
+     "name": "Carlin 48245 cad cell oil primary with Smart Ignition",
+     "models": [
+      "48245",
+      "48245S",
+      "40200",
+      "42230",
+      "50200"
+     ],
+     "codeDisplay": "Three LEDs: amber, green, red",
+     "codes": [
+      {
+       "code": "Red steady",
+       "title": "Lockout",
+       "meaning": "No flame within the 45 s trial for ignition; reset by holding the button 2 s. Lockout is kept through power loss.",
+       "causes": [
+        "Empty tank, closed valve or plugged oil filter",
+        "Air in the oil line / pump not primed",
+        "Plugged or worn nozzle",
+        "No spark: igniter, electrodes or wiring",
+        "Weak pump pressure or failed oil solenoid valve",
+        "Dirty or misaimed cad cell"
+       ],
+       "checks": [
+        "Check oil level, valves and filters",
+        "Check pump pressure and vacuum with gauges",
+        "Inspect nozzle, electrodes (gap/porcelain) and igniter output",
+        "Verify the oil valve opens (violet lead) after any valve-on delay",
+        "Read cad cell resistance with flame on (should be under about 1,600 ohms)",
+        "Clean the cad cell eye and check its sighting/bracket"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red flashing",
+       "title": "Recycle (flame failure)",
+       "meaning": "Flame lost after the trial; burner off about 65 s, then restarts. After a recycle Smart Ignition runs intermittent ignition for 10 cycles.",
+       "causes": [
+        "Air leak in oil line",
+        "Bad cad cell or nozzle",
+        "Excess air/draft"
+       ],
+       "checks": [
+        "Check oil line, cad cell, nozzle, air band and draft"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Amber 1 s on / 4 s off",
+       "title": "Self-test failure (won't start)",
+       "meaning": "Cad cell sees light, internal failure, or line voltage under 90 V.",
+       "causes": [
+        "Stray light on cad cell",
+        "Low voltage",
+        "Internal fault"
+       ],
+       "checks": [
+        "Remove one cad cell lead to isolate cell vs control",
+        "Check line voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Amber 1 s, 1/2 s off, 1 s, 3 s off",
+       "title": "Low line voltage",
+       "meaning": "Line voltage under about 90 VAC.",
+       "causes": [
+        "Low supply"
+       ],
+       "checks": [
+        "Measure line voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Amber flashing (motor and igniter on)",
+       "title": "Pump prime",
+       "meaning": "Pump prime active (up to 60 s).",
+       "causes": [],
+       "checks": [
+        "Bleed pump"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Green flashing",
+       "title": "Weak or unstable flame",
+       "meaning": "Flame signal marginal.",
+       "causes": [
+        "Dirty cad cell",
+        "Poor combustion"
+       ],
+       "checks": [
+        "Check cad cell ohms and CO2"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "Carlin Model 48245 with Smart Ignition data sheet (MN48245E 022315)"
+     ],
+     "notes": "Codes above are for the 48245; older Carlin 40200/42230/50200 controls are listed as cross-reference models only — verify their LED behavior against their own sheet. Used on oil furnaces from Thermo Pride, Williamson, Olsen, Lennox/Armstrong/Ducane, Carrier/Bryant/ICP, Nordyne/Miller/Intertherm, York, Rheem/Ruud, Adams, Granby and others (burner-mounted primary)."
+    },
+    {
+     "id": "carlin-70200",
+     "type": "furnace",
+     "name": "Carlin 70200 universal oil primary (LCD display)",
+     "models": [
+      "70200",
+      "702001",
+      "70200S"
+     ],
+     "codeDisplay": "Backlit LCD text messages plus status icons (POWER, TT, LIMIT, IGNITOR, MOTOR, VALVE, BV, FAULT, FLAME)",
+     "codes": [
+      {
+       "code": "No Flame Chk Ign / No Flame Check Vlv",
+       "title": "Lockout — no flame in trial",
+       "meaning": "No flame proven during the trial for ignition; the message suggests checking ignition or the valve/oil supply. Reset: hold red button 1 s.",
+       "causes": [
+        "Empty tank, closed valve or plugged oil filter",
+        "Air in the oil line / pump not primed",
+        "Plugged or worn nozzle",
+        "No spark: igniter, electrodes or wiring",
+        "Weak pump pressure or failed oil solenoid valve",
+        "Dirty or misaimed cad cell"
+       ],
+       "checks": [
+        "Check oil level, valves and filters",
+        "Check pump pressure and vacuum with gauges",
+        "Inspect nozzle, electrodes (gap/porcelain) and igniter output",
+        "Verify the oil valve opens (violet lead) after any valve-on delay",
+        "Read cad cell resistance with flame on (should be under about 1,600 ohms)",
+        "Clean the cad cell eye and check its sighting/bracket"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Latch-Up",
+       "title": "Three lockouts in one call",
+       "meaning": "Control locked out 3 times during one call for heat. Technician reset: hold red button 30 s (power cycling does not reset).",
+       "causes": [
+        "Repeated ignition failures"
+       ],
+       "checks": [
+        "Fix the root cause, clear oil from chamber, then hold reset 30 s"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Flame sensed during pre-purge",
+       "title": "Immediate lockout",
+       "meaning": "Flame/light seen during valve-on delay (pre-purge) — immediate lockout.",
+       "causes": [
+        "Stray light",
+        "Leaking oil valve"
+       ],
+       "checks": [
+        "Check cad cell for stray light (dark >50 kΩ)",
+        "Check oil valve shutoff"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "POWER icon flashing",
+       "title": "Voltage out of range",
+       "meaning": "Line voltage too low or too high.",
+       "causes": [
+        "Supply problem"
+       ],
+       "checks": [
+        "Measure line voltage (102–132 VAC)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "IGNITOR icon flashing",
+       "title": "Igniter not detected",
+       "meaning": "The control does not see igniter current.",
+       "causes": [
+        "Open igniter or wiring"
+       ],
+       "checks": [
+        "Check igniter and blue lead"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "MOTOR icon flashing",
+       "title": "Motor not detected",
+       "meaning": "The control does not see motor current.",
+       "causes": [
+        "Open motor, thermal overload, wiring"
+       ],
+       "checks": [
+        "Check burner motor and orange lead"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "VALVE icon flashing",
+       "title": "Valve not detected",
+       "meaning": "Valve not detected on entry to pump prime.",
+       "causes": [
+        "Open coil or wiring"
+       ],
+       "checks": [
+        "Check oil valve coil and violet lead"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Blocked vent (BV)",
+       "title": "Vent / air switch open",
+       "meaning": "Vent input (intake or blocked-vent switch) opened; intake = recycle, exhaust after 30 s = lockout.",
+       "causes": [
+        "Blocked vent or intake"
+       ],
+       "checks": [
+        "Inspect venting and switch"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "Carlin Model 70200 Universal Oil Primary Control installation and operating instructions (MN70200B 051018)"
+     ],
+     "notes": "Stores the last 32 fault cycles (hold H+E 2 s). Shows the last fault for about five days after a reset. Two faults cause immediate lockout (flame during pre-purge, flame failure in trial); others recycle per the Allowed Recycles setting. Used on oil furnaces from Thermo Pride, Williamson, Olsen, Lennox/Armstrong/Ducane, Carrier/Bryant/ICP, Nordyne/Miller/Intertherm, York, Rheem/Ruud, Adams, Granby and others (burner-mounted primary)."
+    },
+    {
+     "id": "riello-40f-530se",
+     "type": "furnace",
+     "name": "Riello 40 F-series burner with 530SE/C primary control",
+     "models": [
+      "40F3",
+      "40F5",
+      "40F10",
+      "40BF3",
+      "40BF5",
+      "530SE",
+      "530SE/C",
+      "R40"
+     ],
+     "codeDisplay": "Single lockout lamp in the red reset button on the 530SE/C control box",
+     "codes": [
+      {
+       "code": "Lockout lamp on",
+       "title": "Burner lockout",
+       "meaning": "Flame was not proven within the safety time (about 5 s after the valve opens in Riello's start-up chart) so the control shut down and lit the reset button lamp.",
+       "causes": [
+        "Empty tank, closed valve or plugged oil filter",
+        "Air in the oil line / pump not primed",
+        "Plugged or worn nozzle",
+        "No spark: igniter, electrodes or wiring",
+        "Weak pump pressure or failed oil solenoid valve",
+        "Dirty or misaimed cad cell",
+        "Air shutter not opening (electronic air shutter units)"
+       ],
+       "checks": [
+        "Check oil level, valves and filters",
+        "Check pump pressure and vacuum with gauges",
+        "Inspect nozzle, electrodes (gap/porcelain) and igniter output",
+        "Verify the oil valve opens (violet lead) after any valve-on delay",
+        "Read cad cell resistance with flame on (should be under about 1,600 ohms)",
+        "Clean the cad cell eye and check its sighting/bracket",
+        "Press the reset button once after the cause is found"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "Riello 40 F Series installation & operating manual (530SE/C start-up cycle and lockout chart)"
+     ],
+     "notes": "The North American 530SE/C used on oil furnaces has only a lockout lamp; Riello's European gas/oil controls with multi-pulse diagnostic codes are different controls. Furnace OEMs using Riello: Thermo Pride, Lennox, Olsen/Williamson, Granby, ICP/Dettson and others."
+    }
+   ]
+  }
+ ]
+}

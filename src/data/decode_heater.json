@@ -1,0 +1,550 @@
+{
+ "brands": [
+  {
+   "id": "modine",
+   "name": "Modine",
+   "aliases": [
+    "Hot Dawg",
+    "Effinity",
+    "Modine Hot Dawg"
+   ],
+   "serial": [
+    {
+     "id": "modine-uh-serial-wwyy",
+     "label": "Modine gas unit heaters (Hot Dawg, PTC/PTS/PTP) – supplier codes + week + year",
+     "re": "^(?<spo>S)?(?<motor>\\d{2})(?<fan>\\d{2})(?<series>0[01])(?<control>0[1589]|17)(?<valve>0[159])(?<week>\\d{2})(?<year>\\d{2})(?<seq>\\d{4})(?<sponum>\\d{5})?$",
+     "from": 1995,
+     "to": 2030,
+     "decode": {
+      "year": {
+       "kind": "yy"
+      },
+      "week": {},
+      "control": {
+       "label": "Ignition control supplier",
+       "map": {
+        "01": "Robertshaw",
+        "05": "Honeywell",
+        "08": "Fenwal",
+        "09": "White-Rodgers",
+        "17": "United Technologies"
+       }
+      },
+      "valve": {
+       "label": "Gas valve supplier",
+       "map": {
+        "01": "Robertshaw",
+        "05": "Honeywell",
+        "09": "White-Rodgers"
+       }
+      },
+      "motor": {
+       "label": "Motor supplier code",
+       "map": {
+        "05": "Universal",
+        "15": "Marathon",
+        "18": "Franklin",
+        "38": "A.O. Smith"
+       }
+      },
+      "fan": {
+       "label": "Fan vendor code",
+       "map": {
+        "01": "Revcor",
+        "08": "Brookside",
+        "10": "Lau",
+        "19": "Air Drive",
+        "20": "Morrison"
+       }
+      },
+      "series": {
+       "label": "Unit series",
+       "map": {
+        "00": "Original",
+        "01": "Modified"
+       }
+      },
+      "spo": {
+       "label": "Special-order (SPO) unit",
+       "map": {
+        "S": "Yes (SPO model)"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Modine 6-583.23 HD/HDB installation & service manual, Fig. 29.1/29.2 (modine.worksmartsuite.com 6-583.pdf)",
+     "notes": "Layout from Modine's serial designation figure: [S] motor, fan, series, control, valve, week, year, 4-digit sequence, [5-digit SPO number]. Week follows Modine's planning calendar.",
+     "tests": [
+      {
+       "in": "S30010017091098123410000",
+       "years": [
+        1998
+       ],
+       "week": 10,
+       "fields": {
+        "Ignition control supplier": "United Technologies",
+        "Gas valve supplier": "White-Rodgers"
+       }
+      },
+      {
+       "in": "180100170525221234",
+       "years": [
+        2022
+       ],
+       "week": 25,
+       "fields": {
+        "Motor supplier code": "Franklin",
+        "Gas valve supplier": "Honeywell"
+       }
+      }
+     ]
+    }
+   ],
+   "model": [
+    {
+     "id": "modine-hotdawg-model",
+     "label": "Modine Hot Dawg HD/HDB/HDS/HDC gas unit heater",
+     "type": "Gas-fired unit heater (garage/shop)",
+     "re": "^(?<series>HDB|HDS|HDC|HD)(?<cap>30|45|60|75|100|125)(?<hx>[AS])(?<ign>S)(?<power>01)(?<gas>[12])(?<stage>[12])(?<guard>[NF])?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "HD": "Hot Dawg power-vented, propeller",
+        "HDB": "Hot Dawg power-vented, blower",
+        "HDS": "Hot Dawg separated combustion, propeller",
+        "HDC": "Hot Dawg separated combustion, blower"
+       }
+      },
+      "cap": {
+       "label": "Input (MBH)",
+       "kind": "kbtu"
+      },
+      "hx": {
+       "label": "Heat exchanger",
+       "map": {
+        "A": "Aluminized steel",
+        "S": "Stainless steel"
+       }
+      },
+      "ign": {
+       "label": "Ignition",
+       "map": {
+        "S": "Direct spark"
+       }
+      },
+      "power": {
+       "label": "Power code",
+       "map": {
+        "01": "115 V / 60 Hz / 1 ph"
+       }
+      },
+      "gas": {
+       "label": "Gas type",
+       "map": {
+        "1": "Natural gas",
+        "2": "Propane"
+       }
+      },
+      "stage": {
+       "label": "Gas valve stages",
+       "map": {
+        "1": "Single stage",
+        "2": "Two stage"
+       }
+      },
+      "guard": {
+       "label": "Fan guard",
+       "map": {
+        "N": "None (blower models)",
+        "F": "Fingerproof"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Modine 6-583.23 HD/HDB installation & service manual, Fig. 29.1/29.2 (modine.worksmartsuite.com 6-583.pdf); Modine 6-584.18 HDS/HDC manual, Fig. 23.1",
+     "tests": [
+      {
+       "in": "HD45AS0111SBAN",
+       "fields": {
+        "Input (MBH)": "45,000 BTU/h",
+        "Gas type": "Natural gas",
+        "Gas valve stages": "Single stage",
+        "Series": "Hot Dawg power-vented, propeller"
+       }
+      },
+      {
+       "in": "HDS75AS0122FBAN",
+       "fields": {
+        "Gas type": "Propane",
+        "Gas valve stages": "Two stage",
+        "Fan guard": "Fingerproof"
+       }
+      }
+     ]
+    },
+    {
+     "id": "modine-ptc-model",
+     "label": "Modine Effinity PTC/BTC high-efficiency separated-combustion unit heater",
+     "type": "Condensing gas unit heater",
+     "re": "^(?<series>PTC|BTC)(?<cap>55|65|85|110|135|156|180|215|260|310)(?<hx>[AS])(?<ign>S)(?<power>0[12])(?<ctl>11|21)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "PTC": "Effinity separated combustion, propeller",
+        "BTC": "Effinity separated combustion, blower"
+       }
+      },
+      "cap": {
+       "label": "Input (MBH)",
+       "kind": "kbtu"
+      },
+      "hx": {
+       "label": "Heat exchanger",
+       "map": {
+        "A": "Aluminized steel",
+        "S": "Stainless steel"
+       }
+      },
+      "power": {
+       "label": "Power code",
+       "map": {
+        "01": "115 V / 60 Hz / 1 ph",
+        "02": "230 V / 60 Hz / 1 ph"
+       }
+      },
+      "ctl": {
+       "label": "Control code (gas / stages)",
+       "map": {
+        "11": "Natural gas, single stage",
+        "21": "Propane, single stage"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Modine 6-563.17 PTC/BTC manual, Fig. 31.1",
+     "notes": "Size 156 is rated 155,000 Btu/h per Modine.",
+     "tests": [
+      {
+       "in": "PTC215AS0111SBAN",
+       "fields": {
+        "Input (MBH)": "215,000 BTU/h",
+        "Control code (gas / stages)": "Natural gas, single stage"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reznor",
+   "name": "Reznor",
+   "aliases": [
+    "Thomas & Betts Reznor",
+    "Nortek Reznor"
+   ],
+   "model": [
+    {
+     "id": "reznor-unit-heater-size",
+     "label": "Reznor gas-fired unit heater (series + input size)",
+     "type": "Gas-fired unit heater",
+     "re": "^(?<series>UDXC|UBXC|UDX|UBX|UDZ|UBZ|UEZ|UDAP|UDAS|UDBP|UDBS|UEAS)(?<cap>0?(?:30|45|55|60|75|85|100|110|125|150|175|200|225|250|300|350|400))",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "UDX": "Power-vented, fan (axial) type",
+        "UBX": "Power-vented, blower type",
+        "UDZ": "Separated-combustion, fan type",
+        "UBZ": "Separated-combustion, blower type",
+        "UDXC": "Power-vented fan type (current UDXC)",
+        "UBXC": "Power-vented blower type (current UBXC)",
+        "UEZ": "High-efficiency condensing separated-combustion",
+        "UDAP": "Power-vented, fan type (UDAP)",
+        "UDAS": "Separated-combustion, fan type (UDAS)",
+        "UDBP": "Power-vented, blower type (UDBP)",
+        "UDBS": "Separated-combustion, blower type (UDBS)",
+        "UEAS": "High-efficiency separated-combustion (UEAS)"
+       }
+      },
+      "cap": {
+       "label": "Input (MBH)",
+       "kind": "kbtu"
+      }
+     },
+     "confidence": "medium",
+     "source": "Reznor technical specification lists / IOMs (assets.reznorhvac.com): unit sizes given as BTUh input, e.g. UDX 30,000-400,000",
+     "notes": "Only series and size are decoded; option codes follow on the rating plate.",
+     "tests": [
+      {
+       "in": "UDX-125",
+       "fields": {
+        "Input (MBH)": "125,000 BTU/h",
+        "Series": "Power-vented, fan (axial) type"
+       }
+      },
+      {
+       "in": "UEZ085",
+       "fields": {
+        "Input (MBH)": "85,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mr-heater",
+   "name": "Mr. Heater (Enerco)",
+   "aliases": [
+    "Mr. Heater",
+    "Enerco",
+    "Heatstar",
+    "Big Maxx"
+   ],
+   "model": [
+    {
+     "id": "mrheater-bigmaxx",
+     "label": "Mr. Heater / Heatstar Big Maxx garage unit heater",
+     "type": "Gas-fired unit heater (garage)",
+     "re": "^(?<series>MHU|HSU)(?<cap>50|80|125)(?<fuel>NG|LP)?$",
+     "decode": {
+      "series": {
+       "label": "Brand line",
+       "map": {
+        "MHU": "Mr. Heater Big Maxx",
+        "HSU": "Heatstar (Enerco)"
+       }
+      },
+      "cap": {
+       "label": "Input (MBH)",
+       "kind": "kbtu"
+      },
+      "fuel": {
+       "label": "Fuel",
+       "map": {
+        "NG": "Natural gas",
+        "LP": "Propane"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Mr. Heater MHU50/MHU80/MHU125 owner's manual and Big Maxx fuel conversion manual (Enerco)",
+     "tests": [
+      {
+       "in": "MHU80NG",
+       "fields": {
+        "Input (MBH)": "80,000 BTU/h",
+        "Fuel": "Natural gas"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "empire",
+   "name": "Empire Comfort Systems",
+   "aliases": [
+    "Empire",
+    "Empire Zone Heat"
+   ],
+   "model": [
+    {
+     "id": "empire-wall-furnace",
+     "label": "Empire wall furnace / room heater",
+     "type": "Gas wall furnace or vented room heater",
+     "re": "^(?<series>DVC|DV|FAW|GWT|RH|PVS)(?:(?<small>210|215)|(?<cap>18|20|25|35|40|50|55|60|65))(?<rev1>\\d)?(?<ign>IPX|IP|SPPX|SPP|SGX|SG|E)?(?<style>W|C|CB|B|T)?(?<fuel>NAT|LP|N|P)?(?<rev>\\d)?$",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "DV": "Direct-vent wall furnace",
+        "DVC": "Direct-vent counterflow wall furnace",
+        "FAW": "Vented (B-vent) fan-type wall furnace",
+        "GWT": "Vented (B-vent) gravity wall furnace",
+        "RH": "Vented room heater",
+        "PVS": "Ultra Saver 90 Plus direct-vent condensing wall furnace"
+       }
+      },
+      "small": {
+       "label": "Input",
+       "map": {
+        "210": "10,000 BTU/h class (DV210)",
+        "215": "15,000 BTU/h class (DV215)"
+       }
+      },
+      "cap": {
+       "label": "Input (MBH)",
+       "kind": "kbtu"
+      },
+      "rev1": {
+       "label": "Model revision"
+      },
+      "ign": {
+       "label": "Ignition",
+       "map": {
+        "IP": "Intermittent pilot (electronic)",
+        "IPX": "Intermittent pilot (electronic)",
+        "SPP": "Standing pilot",
+        "SPPX": "Standing pilot",
+        "SG": "Self-generating (millivolt) standing pilot",
+        "SGX": "Self-generating (millivolt) standing pilot",
+        "E": "Electronic ignition (no pilot)"
+       }
+      },
+      "fuel": {
+       "label": "Fuel",
+       "map": {
+        "NAT": "Natural gas",
+        "N": "Natural gas",
+        "LP": "Propane",
+        "P": "Propane"
+       }
+      },
+      "rev": {
+       "label": "Revision"
+      }
+     },
+     "confidence": "medium",
+     "source": "Empire installation manuals on empireinsider.com / empirezoneheat.com: DV-25-5SG/DV-35-4SG, DV210SGXNAT-2, DVC35IPXNAT-1 / DVC35SPPXLP-1, FAW55IPX/SPPX-2, DV55E-6, PVS18(N,P)-3, RH-50C-3, GWT-25W-2",
+     "notes": "Size digits are the nominal input in thousands of Btu/h; ignition letters follow the size (or the revision digit).",
+     "tests": [
+      {
+       "in": "DVC35IPXNAT-1",
+       "fields": {
+        "Series": "Direct-vent counterflow wall furnace",
+        "Input (MBH)": "35,000 BTU/h",
+        "Ignition": "Intermittent pilot (electronic)",
+        "Fuel": "Natural gas"
+       }
+      },
+      {
+       "in": "DV-35-4SG",
+       "fields": {
+        "Input (MBH)": "35,000 BTU/h",
+        "Ignition": "Self-generating (millivolt) standing pilot"
+       }
+      },
+      {
+       "in": "DV210SGXLP-2",
+       "fields": {
+        "Input": "10,000 BTU/h class (DV210)",
+        "Fuel": "Propane"
+       }
+      },
+      {
+       "in": "PVS35N-3",
+       "fields": {
+        "Series": "Ultra Saver 90 Plus direct-vent condensing wall furnace",
+        "Fuel": "Natural gas"
+       }
+      },
+      {
+       "in": "DV55E-6",
+       "fields": {
+        "Ignition": "Electronic ignition (no pilot)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rinnai",
+   "name": "Rinnai",
+   "aliases": [],
+   "model": [
+    {
+     "id": "rinnai-rhfe-internal",
+     "label": "Rinnai EnergySaver wall furnace internal model (RHFE-)",
+     "type": "Direct-vent wall furnace",
+     "re": "^RHFE(?<code>202|265|434|559|1005|433|558|431|263|201|1004|551|1001)(?<sfx>[A-Z]{2,4}\\d?)?",
+     "decode": {
+      "code": {
+       "label": "Marketing model",
+       "map": {
+        "202": "EX08C / EX08CT",
+        "265": "EX11C / EX11CT",
+        "434": "EX17C / EX17CT",
+        "559": "EX22C / EX22CT",
+        "1005": "EX38C / EX38CT",
+        "433": "EX17 (RWTA)",
+        "558": "EX22 (RWTA)",
+        "431": "RHFE-431 EnergySaver (older)",
+        "263": "RHFE-263 EnergySaver (older)",
+        "201": "RHFE-201 EnergySaver (older)",
+        "1004": "RHFE-1004 EnergySaver (older)",
+        "551": "RHFE-551 EnergySaver (older)",
+        "1001": "RHFE-1001 EnergySaver (older)"
+       }
+      },
+      "sfx": {
+       "label": "Suffix"
+      }
+     },
+     "confidence": "high",
+     "source": "Rinnai manuals 200000073 (EX17CT, EX22CT = 434FTA, 559FTA), 200000074 (EX38CT = 1005FTA), 200000072 (EX08CT/EX11CT = 202FTA/265FTA), RHFE-433RWTA/558RWTA manual (media.rinnai.us)",
+     "tests": [
+      {
+       "in": "RHFE-434FTA",
+       "fields": {
+        "Marketing model": "EX17C / EX17CT"
+       }
+      },
+      {
+       "in": "RHFE-1005FTA",
+       "fields": {
+        "Marketing model": "EX38C / EX38CT"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "williams",
+   "name": "Williams Furnace Co.",
+   "aliases": [
+    "Williams"
+   ],
+   "model": [
+    {
+     "id": "williams-carmel",
+     "label": "Williams Carmel top-vent gas wall heater",
+     "type": "Gas wall heater (top vent)",
+     "re": "^(?<series>AC2030|AC3040|TG2030)(?<t>T)(?<fuel>[NP])(?<rev>A)?$",
+     "decode": {
+      "series": {
+       "label": "Model / input range",
+       "map": {
+        "AC2030": "Single-sided, 20,000-30,000 Btu/h",
+        "AC3040": "Dual-sided, 30,000-40,000 Btu/h",
+        "TG2030": "TG2030 (20,000-30,000 Btu/h)"
+       }
+      },
+      "fuel": {
+       "label": "Fuel",
+       "map": {
+        "N": "Natural gas",
+        "P": "Propane"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Williams D112079 thermostat UI settings (AC2030 single sided 20k-30k, AC3040 dual sided 30k-40k; AC2030TN/TP natural/propane), williamscomfort.com",
+     "tests": [
+      {
+       "in": "AC2030TN",
+       "fields": {
+        "Fuel": "Natural gas",
+        "Model / input range": "Single-sided, 20,000-30,000 Btu/h"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

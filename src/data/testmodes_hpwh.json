@@ -1,0 +1,654 @@
+{
+ "match": [
+  {
+   "equipmentId": "aosmith-hybrid-heat-pump",
+   "prefixes": [
+    "HPTU50",
+    "HPTU66",
+    "HPTU80",
+    "FPTU50",
+    "FPTU66",
+    "FPTU80",
+    "SHPT50",
+    "SHPT66",
+    "SHPT80",
+    "FHPT50",
+    "FHPT66",
+    "FHPT80",
+    "HPA050KD",
+    "HPA066KD",
+    "HPA080KD",
+    "HPA051KD",
+    "HPA067KD",
+    "HPA081KD",
+    "HPA052KD",
+    "HPA068KD",
+    "HPA082KD",
+    "1050DHPHT",
+    "1066DHPHT",
+    "1080DHPHT",
+    "650DHPHT",
+    "666DHPHT",
+    "HP650DHPT",
+    "HP666DHPT",
+    "HP680DHPT",
+    "HPX50DHPT",
+    "HPX66DHPT",
+    "HPX80DHPT",
+    "HPHE10250",
+    "HPHE10266",
+    "HPHE10280"
+   ],
+   "source": "https://assets.aosmith.com/damroot/Original/10004/100268628.pdf (models HPTU, FPTU, SHPT, FHPT); Lochinvar/Reliance/State/American Series 120/130 manuals in app/manuals.json"
+  },
+  {
+   "equipmentId": "aosmith-hpwh-series210",
+   "prefixes": [
+    "HPTS50",
+    "HPTS66",
+    "HPTS80",
+    "HPTA40",
+    "HPTA50",
+    "HPTA66",
+    "HPTA80",
+    "HPTV50",
+    "HPTV66",
+    "HPTV80",
+    "HPS1050",
+    "HPS1066",
+    "HPS1080",
+    "HPS10C",
+    "HPA1040",
+    "HPA1050",
+    "HPA1066",
+    "HPA1080",
+    "HPV1050",
+    "HPV1066",
+    "HPV1080",
+    "HPS10250",
+    "HPS10266",
+    "HPS10280",
+    "HPA10240",
+    "HPA10250",
+    "HPA10266",
+    "HPA10280",
+    "HPV10250",
+    "HPV10266",
+    "HPV10280",
+    "HPSA050KD",
+    "HPSA065KD",
+    "HPSA080KD",
+    "HPPA040KD",
+    "HPPA050KD",
+    "HPPA065KD",
+    "HPPA080KD",
+    "HPV050KD",
+    "HPV065KD",
+    "HPV080KD",
+    "1050DHPTS",
+    "1066DHPTS",
+    "1080DHPTS",
+    "1040DHPTA",
+    "1050DHPTA",
+    "1066DHPTA",
+    "1080DHPTA",
+    "1050DHPTV",
+    "1066DHPTV",
+    "1080DHPTV",
+    "HPSX50",
+    "HPSX66",
+    "HPSX80",
+    "HPAX40",
+    "HPAX50",
+    "HPAX66",
+    "HPAX80",
+    "HPVX50",
+    "HPVX66",
+    "HPVX80",
+    "CAHP40",
+    "CAHP50",
+    "CAHP66",
+    "CAHP80",
+    "CSHP40",
+    "CSHP50",
+    "CSHP66",
+    "CSHP80"
+   ],
+   "source": "https://assets.hotwater.com/damroot/Original/10017/2000620230.pdf (model table on cover)"
+  },
+  {
+   "equipmentId": "aosmith-voltex-phpt-gen1",
+   "prefixes": [
+    "PHPT60",
+    "PHPT80"
+   ],
+   "source": "https://assets.aosmith.com/damroot/Original/10004/321547-000.pdf"
+  },
+  {
+   "equipmentId": "bw-aerotherm-re2h-full",
+   "prefixes": [
+    "RE2H50S",
+    "RE2H65T",
+    "RE2H80T",
+    "RE2H50R"
+   ],
+   "source": "https://docs.bradfordwhite.com/Quick_Service_Guide/238-52395-00_A.pdf (RE2H50, RE2H65, RE2H80; personality table RE2H50S*-1NCWT ...)"
+  },
+  {
+   "equipmentId": "bw-aerotherm-g2",
+   "prefixes": [
+    "RE2HP50",
+    "RE2HP65",
+    "RE2HP80"
+   ],
+   "source": "https://docs.bradfordwhite.com/Quick_Service_Guide/238-55219-00_Current.pdf"
+  },
+  {
+   "equipmentId": "ge-geospring-hybrid",
+   "prefixes": [
+    "GEH50DEED",
+    "GEH50DEEJ",
+    "GEH50DFEJ",
+    "GEH80DEEJ",
+    "GEH80DFEJ"
+   ],
+   "source": "https://products-salsify.geappliances.com/image/upload/s--zLKvY-yQ--/523b27efd2ee97c32f32282374888877136445d1.pdf ; https://products-salsify.geappliances.com/image/upload/s--T-mcni4m--/d6c9b9e62fa3b212d2923ed5be509d00971e4d03.pdf"
+  },
+  {
+   "equipmentId": "ge-hybrid-ph-pf",
+   "prefixes": [
+    "PH40S10",
+    "PH50S10",
+    "PH65S10",
+    "PH80S10",
+    "PF40S10",
+    "PF50S10",
+    "PF65S10",
+    "PF80S10"
+   ],
+   "source": "https://products-salsify.geappliances.com/image/upload/s--1nSveRrh--/0f6e458360ba6681f302cf8a8bb90c32e88b6fe6.pdf (cover model list PF40S10FP* ... PH80S10BP*)"
+  },
+  {
+   "equipmentId": "navien-nwp500",
+   "prefixes": [
+    "NWP500"
+   ],
+   "source": "https://www.navieninc.com/downloads/nwp500-installation-manual-en/download"
+  },
+  {
+   "equipmentId": "bosch-compress-3000-hpwh",
+   "prefixes": [
+    "HP2001",
+    "COMPRESS3000"
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-compress-heat-pump-water-heaters/compress3000_english_062011_us.pdf"
+  },
+  {
+   "equipmentId": "bosch-greentronic-7000t",
+   "prefixes": [
+    "TR7000T"
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/bosch_greentronic_7000t_iom_en_12.2024.pdf"
+  },
+  {
+   "equipmentId": "stiebel-accelera-e",
+   "prefixes": [
+    "ACCELERA220E",
+    "ACCELERA300E"
+   ],
+   "source": "https://stiebel-eltron-usa.com/sites/default/files/pdf/install-accelera-e.pdf"
+  },
+  {
+   "equipmentId": "lg-hpwh-inverter",
+   "prefixes": [
+    "APHWC501D",
+    "APHWC801D",
+    "APHWC501L",
+    "APHWC801L"
+   ],
+   "source": "https://media.us.lg.com/m/18a1c6234b4e6836/original/HPWH-IM-pdf.pdf"
+  },
+  {
+   "equipmentId": "rheem-proterra-hybrid",
+   "prefixes": [
+    "PROPH40T0",
+    "PROPH50T0",
+    "PROPH65T0",
+    "PROPH80T0",
+    "XE50T10HM",
+    "XE65T10HM",
+    "XE80T10HM"
+   ],
+   "source": "https://media.rheem.com/media/uploads/iat/sites/36/2023/09/AP21914_PIHP_DC_UseCare.pdf (120V plug-in uses the same A/T alarm list, minus element codes)"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "aosmith-hybrid-heat-pump"
+   ],
+   "prefixes": [
+    "HPTU50",
+    "HPTU66",
+    "HPTU80",
+    "FPTU50",
+    "FPTU66",
+    "FPTU80",
+    "SHPT50",
+    "SHPT66",
+    "SHPT80",
+    "FHPT50",
+    "FHPT66",
+    "FHPT80",
+    "HPA050KD",
+    "HPA066KD",
+    "HPA080KD",
+    "HPA051KD",
+    "HPA067KD",
+    "HPA081KD",
+    "HPA052KD",
+    "HPA068KD",
+    "HPA082KD",
+    "1050DHPHT",
+    "1066DHPHT",
+    "1080DHPHT",
+    "650DHPHT",
+    "666DHPHT",
+    "HP650DHPT",
+    "HP666DHPT",
+    "HP680DHPT",
+    "HPX50DHPT",
+    "HPX66DHPT",
+    "HPX80DHPT",
+    "HPHE10250",
+    "HPHE10266",
+    "HPHE10280"
+   ],
+   "name": "Maintenance display (sensors + last 4 faults)",
+   "purpose": "Shows tank, coil, discharge and suction temperatures, EEV steps, element status, software version and fault history H1-H4.",
+   "steps": [
+    "Press Up and Down together and hold 3 seconds.",
+    "Display alternates between the item name (P1...P9, H1...H4) and its value.",
+    "Use Up/Down to step: P1 upper tank, P2 lower tank, P3 coil, P4 discharge, P5 suction, P6 EEV pulses, P7/P8 upper/lower element on (1) or off (0), P9 software, H1 newest fault, H2-H4 older faults."
+   ],
+   "exit": "Returns to normal after about 5 seconds with no button pressed.",
+   "source": "https://assets.aosmith.com/damroot/Original/10004/100268628.pdf (Accessing the Maintenance Display, Table 1, p.10)"
+  },
+  {
+   "equipmentIds": [
+    "aosmith-hpwh-series210"
+   ],
+   "prefixes": [
+    "HPTS50",
+    "HPTS66",
+    "HPTS80",
+    "HPTA40",
+    "HPTA50",
+    "HPTA66",
+    "HPTA80",
+    "HPTV50",
+    "HPTV66",
+    "HPTV80",
+    "HPS1050",
+    "HPS1066",
+    "HPS1080",
+    "HPS10C",
+    "HPA1040",
+    "HPA1050",
+    "HPA1066",
+    "HPA1080",
+    "HPV1050",
+    "HPV1066",
+    "HPV1080",
+    "HPS10250",
+    "HPS10266",
+    "HPS10280",
+    "HPA10240",
+    "HPA10250",
+    "HPA10266",
+    "HPA10280",
+    "HPV10250",
+    "HPV10266",
+    "HPV10280",
+    "HPSA050KD",
+    "HPSA065KD",
+    "HPSA080KD",
+    "HPPA040KD",
+    "HPPA050KD",
+    "HPPA065KD",
+    "HPPA080KD",
+    "HPV050KD",
+    "HPV065KD",
+    "HPV080KD",
+    "1050DHPTS",
+    "1066DHPTS",
+    "1080DHPTS",
+    "1040DHPTA",
+    "1050DHPTA",
+    "1066DHPTA",
+    "1080DHPTA",
+    "1050DHPTV",
+    "1066DHPTV",
+    "1080DHPTV",
+    "HPSX50",
+    "HPSX66",
+    "HPSX80",
+    "HPAX40",
+    "HPAX50",
+    "HPAX66",
+    "HPAX80",
+    "HPVX50",
+    "HPVX66",
+    "HPVX80",
+    "CAHP40",
+    "CAHP50",
+    "CAHP66",
+    "CAHP80",
+    "CSHP40",
+    "CSHP50",
+    "CSHP66",
+    "CSHP80"
+   ],
+   "name": "Maintenance display (sensors + last 4 faults)",
+   "purpose": "Shows tank, coil, discharge, suction and ambient temperatures, EEV steps, element status, software and fault history H1-H4.",
+   "steps": [
+    "Press Up and Down together and hold 3 seconds.",
+    "Display alternates between item name and value.",
+    "Up/Down to step: P1 upper tank, P2 lower tank, P3 coil, P4 discharge, P5 suction, P6 ambient, P7 EEV pulses, P8/P9 upper/lower element status, P10 software, H1 newest fault, H2-H4 older faults."
+   ],
+   "exit": "Returns to normal after about 15 seconds without a button press.",
+   "source": "https://assets.hotwater.com/damroot/Original/10017/2000620230.pdf (Accessing the Maintenance Display, Table 4, p.11)"
+  },
+  {
+   "equipmentIds": [
+    "aosmith-hpwh-series210"
+   ],
+   "prefixes": [
+    "HPTS50",
+    "HPTS66",
+    "HPTS80",
+    "HPTA40",
+    "HPTA50",
+    "HPTA66",
+    "HPTA80",
+    "HPTV50",
+    "HPTV66",
+    "HPTV80",
+    "HPS1050",
+    "HPS1066",
+    "HPS1080",
+    "HPS10C",
+    "HPA1040",
+    "HPA1050",
+    "HPA1066",
+    "HPA1080",
+    "HPV1050",
+    "HPV1066",
+    "HPV1080",
+    "HPS10250",
+    "HPS10266",
+    "HPS10280",
+    "HPA10240",
+    "HPA10250",
+    "HPA10266",
+    "HPA10280",
+    "HPV10250",
+    "HPV10266",
+    "HPV10280",
+    "HPSA050KD",
+    "HPSA065KD",
+    "HPSA080KD",
+    "HPPA040KD",
+    "HPPA050KD",
+    "HPPA065KD",
+    "HPPA080KD",
+    "HPV050KD",
+    "HPV065KD",
+    "HPV080KD",
+    "1050DHPTS",
+    "1066DHPTS",
+    "1080DHPTS",
+    "1040DHPTA",
+    "1050DHPTA",
+    "1066DHPTA",
+    "1080DHPTA",
+    "1050DHPTV",
+    "1066DHPTV",
+    "1080DHPTV",
+    "HPSX50",
+    "HPSX66",
+    "HPSX80",
+    "HPAX40",
+    "HPAX50",
+    "HPAX66",
+    "HPAX80",
+    "HPVX50",
+    "HPVX66",
+    "HPVX80",
+    "CAHP40",
+    "CAHP50",
+    "CAHP66",
+    "CAHP80",
+    "CSHP40",
+    "CSHP50",
+    "CSHP66",
+    "CSHP80"
+   ],
+   "name": "Power-up system diagnostic / dry-fire check",
+   "purpose": "Each power-up runs a 7-10 minute diagnostic (about 1 minute if the tank is already full of 115°F+ water) before normal operation.",
+   "steps": [
+    "Restore power (breaker or plug on 120 V models).",
+    "Display shows single alternating dashes during the check.",
+    "When finished the fan starts; any fault found shows as a 3-digit code."
+   ],
+   "exit": "Ends automatically.",
+   "source": "https://assets.hotwater.com/damroot/Original/10017/2000620230.pdf (Power Cycling / Dry-Fire Protection, p.14)",
+   "warnings": [
+    "Do not power up with a partly filled tank (code 001)."
+   ]
+  },
+  {
+   "equipmentIds": [
+    "aosmith-hybrid-heat-pump"
+   ],
+   "prefixes": [
+    "HPTU50",
+    "HPTU66",
+    "HPTU80",
+    "FPTU50",
+    "FPTU66",
+    "FPTU80",
+    "SHPT50",
+    "SHPT66",
+    "SHPT80",
+    "FHPT50",
+    "FHPT66",
+    "FHPT80",
+    "HPA050KD",
+    "HPA066KD",
+    "HPA080KD",
+    "HPA051KD",
+    "HPA067KD",
+    "HPA081KD",
+    "HPA052KD",
+    "HPA068KD",
+    "HPA082KD",
+    "1050DHPHT",
+    "1066DHPHT",
+    "1080DHPHT",
+    "650DHPHT",
+    "666DHPHT",
+    "HP650DHPT",
+    "HP666DHPT",
+    "HP680DHPT",
+    "HPX50DHPT",
+    "HPX66DHPT",
+    "HPX80DHPT",
+    "HPHE10250",
+    "HPHE10266",
+    "HPHE10280"
+   ],
+   "name": "Power-up system self-diagnostic",
+   "purpose": "Each power-up runs about an 8-minute self-check (scrolling dashes) before normal operation.",
+   "steps": [
+    "Restore power at the breaker.",
+    "Wait for the scrolling dashes to finish (about 8 minutes).",
+    "Any problem found is shown as a diagnostic code."
+   ],
+   "exit": "Ends automatically.",
+   "source": "https://assets.aosmith.com/damroot/Original/10004/100268628.pdf (Maintenance Display note, p.10)"
+  },
+  {
+   "equipmentIds": [
+    "aosmith-voltex-phpt-gen1"
+   ],
+   "prefixes": [
+    "PHPT60",
+    "PHPT80"
+   ],
+   "name": "Maintenance display (temperatures + fault history E01-E04)",
+   "purpose": "Shows ambient, average tank, upper/lower tank, discharge and coil temperatures and the last four fault codes.",
+   "steps": [
+    "Wake the display by touching any button.",
+    "Touch and hold Up and Down together for 3 seconds.",
+    "Up arrow steps through 10 screens: 6 temperatures, then E01 (newest/active) to E04; Down goes back."
+   ],
+   "exit": "Display returns to the user screen when left alone.",
+   "source": "https://assets.aosmith.com/damroot/Original/10004/321547-000.pdf (Accessing the Maintenance Display, p.21)"
+  },
+  {
+   "equipmentIds": [
+    "bw-aerotherm-re2h-full",
+    "bw-aerotherm"
+   ],
+   "prefixes": [
+    "RE2H50S",
+    "RE2H65T",
+    "RE2H80T",
+    "RE2H50R"
+   ],
+   "name": "Service mode",
+   "purpose": "Five technician functions: view thermistors, run components (elements, compressor+fan, EEV), view faults and fault counters, check personality, view software.",
+   "steps": [
+    "Press and hold Up and Enter together for 5 seconds (one beep, then a two-tone sound).",
+    "Mode button moves between functions; the mode LED shows which one: Hidden = thermistors, Heat Pump = component control, Hybrid = faults/counters, Electric = personality, Vacation = software.",
+    "Thermistors: Down steps through T2, T3a, T3b, T4, T5 with their temperatures.",
+    "Component control: Down selects LE, UE, Co (compressor with fan), Fn; Up/Enter toggles on/off (one component at a time; elements stay on 5 minutes). Press Down again for EEV; Enter opens it in steps of 10 (80-450).",
+    "Faults/counters: Down steps through active fault codes ('- - -' if none); FILTER shows the count for each."
+   ],
+   "exit": "Hold Up and Down together 5 seconds (two beeps), or wait 15 minutes without a button press.",
+   "source": "https://docs.bradfordwhite.com/Quick_Service_Guide/238-52395-00_A.pdf (Service Mode, p.2)",
+   "warnings": [
+    "Line voltage present inside the unit.",
+    "Compressor in component test is timed to 10 minutes."
+   ]
+  },
+  {
+   "equipmentIds": [
+    "navien-nwp500"
+   ],
+   "prefixes": [
+    "NWP500"
+   ],
+   "name": "Test mode (component tests)",
+   "purpose": "Runs individual components: evaporator fan ramp, EEV sweep, leak-detection shut-off valve, upper/lower heating element and recirculation pump.",
+   "steps": [
+    "Press and hold Menu and Back together for more than 5 seconds.",
+    "Select Test Mode.",
+    "Use Up/Down to pick: Evaporate Fan (ramps to 900 rpm and back), EEV (closes then opens; shows 'Sound Check'), Leak Detection System (valve open/close with feedback), Heating Element (choose UHE or LHE; cycles 5 s on/off three times, shows power and usage), Recirc Pump Kit.",
+    "Press OK to run the selected test."
+   ],
+   "exit": "Press Back to return to the previous menu.",
+   "source": "https://www.navieninc.com/downloads/nwp500-installation-manual-en/download (5.12 Diagnosing the Water Heater, pp.58-59)",
+   "warnings": [
+    "Recirc pump test stops after 5 min, or after 30 s with no flow."
+   ]
+  },
+  {
+   "equipmentIds": [
+    "navien-nwp500"
+   ],
+   "prefixes": [
+    "NWP500"
+   ],
+   "name": "Error history (last 10)",
+   "purpose": "Lists the 10 most recent errors, newest first, with details.",
+   "steps": [
+    "Press and hold Menu for more than 5 seconds.",
+    "Select Error History.",
+    "Up/Down scroll; OK opens details for an error."
+   ],
+   "exit": "Press Back.",
+   "source": "https://www.navieninc.com/downloads/nwp500-user-information-manual-en/download (3.8 Viewing Error History, p.20)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-greentronic-7000t"
+   ],
+   "prefixes": [
+    "TR7000T"
+   ],
+   "name": "Operating parameters readout",
+   "purpose": "Shows tank, refrigerant and intake temperatures, amp draw, fan speed, EEV opening, compressor status, software and the last three error history numbers.",
+   "steps": [
+    "Press the settings button once.",
+    "Press Down to step through items (temperatures, amps, fan RPM x10, EEV, compressor status, software, error history 1-3, maintenance days, set point)."
+   ],
+   "exit": "Scroll to the end of the menu or leave the control idle.",
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/bosch_greentronic_7000t_iom_en_12.2024.pdf (6.4.1 Operating Parameters)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-compress-3000-hpwh"
+   ],
+   "prefixes": [
+    "HP2001",
+    "COMPRESS3000"
+   ],
+   "name": "Spot inspection (last three codes)",
+   "purpose": "Shows the last three error codes for diagnosis.",
+   "steps": [
+    "Press LOCK and UP together to enter spot inspection."
+   ],
+   "exit": "Not stated; clear an alarm with ENTER + DOWN for 1 second.",
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-compress-heat-pump-water-heaters/compress3000_english_062011_us.pdf (Table 6, E7)"
+  },
+  {
+   "equipmentIds": [
+    "stiebel-accelera-e"
+   ],
+   "prefixes": [
+    "ACCELERA220E",
+    "ACCELERA300E"
+   ],
+   "name": "Fault code menu",
+   "purpose": "Shows the active (summed) fault code.",
+   "steps": [
+    "Press the Menu key repeatedly until the fault code screen appears after the units screen (only shown when a fault exists)."
+   ],
+   "exit": "Keep pressing Menu.",
+   "source": "https://stiebel-eltron-usa.com/sites/default/files/pdf/install-accelera-e.pdf (5.4 / 7.1 Fault codes)"
+  },
+  {
+   "equipmentIds": [
+    "stiebel-accelera-e"
+   ],
+   "prefixes": [
+    "ACCELERA220E",
+    "ACCELERA300E"
+   ],
+   "name": "Electric emergency (backup) mode",
+   "purpose": "Lets the booster element heat the tank (fixed 104°F, 7 days) after fault 8 while the heat pump is out.",
+   "steps": [
+    "With fault 8 flashing, press Rapid heat-up for 2 seconds.",
+    "Heat pump and booster symbols show; displayed code rises by 256."
+   ],
+   "exit": "Ends after 7 days or on power loss; can be restarted by pressing Rapid heat-up again.",
+   "source": "https://stiebel-eltron-usa.com/sites/default/files/pdf/install-accelera-e.pdf (5.5.2 Emergency back up mode)",
+   "warnings": [
+    "Only for fault 8; find and fix the heat pump fault."
+   ]
+  }
+ ],
+ "none": []
+}

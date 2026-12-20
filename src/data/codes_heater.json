@@ -1,0 +1,2330 @@
+{
+ "brands": [
+  {
+   "id": "rinnai",
+   "name": "Rinnai",
+   "equipment": [
+    {
+     "id": "rinnai-heater-energysaver-c-ct",
+     "type": "heater",
+     "name": "EnergySaver direct-vent wall furnaces (C / CT series and older RHFE digital panels)",
+     "models": [
+      "EX08C",
+      "EX11C",
+      "EX17C",
+      "EX22C",
+      "EX38C",
+      "EX08CT",
+      "EX11CT",
+      "EX17CT",
+      "EX22CT",
+      "EX38CT",
+      "RHFE-202FTA",
+      "RHFE-265FTA",
+      "RHFE-434FTA",
+      "RHFE-559FTA",
+      "RHFE-1005FTA",
+      "RHFE-431FA",
+      "RHFE-263FA",
+      "RHFE-201FA",
+      "RHFE-1004FA",
+      "RHFE-551FA",
+      "RHFE-1001FA",
+      "ES08",
+      "ES11",
+      "ES17",
+      "ES38"
+     ],
+     "codeDisplay": "Two-digit code flashing on the control-panel display (code 11 shows dim). Older analog-panel EnergySavers light temperature lamps instead (e.g. 60+64+68 = code 61).",
+     "codes": [
+      {
+       "code": "PF",
+       "title": "Power failure",
+       "meaning": "Power was lost while the unit was running (analog: LO through HI lamps).",
+       "causes": [
+        "Outage or tripped breaker",
+        "Blown unit fuse",
+        "Open overheat switch / thermal fuse",
+        "Failed transformer"
+       ],
+       "checks": [
+        "Check receptacle voltage and breaker",
+        "Check unit fuse and safety circuit",
+        "Check transformer windings"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "11",
+       "title": "No ignition",
+       "meaning": "Flame was not proven within the ignition trial (older analog-panel units show the 60 lamp). Unit retries after 1 hour; code shows dim.",
+       "causes": [
+        "Gas off or air in line",
+        "Low/high inlet pressure or wrong gas type setting",
+        "Blocked vent termination",
+        "Dirty/loose flame rod or igniter, bad ground"
+       ],
+       "checks": [
+        "Confirm gas on and inlet pressure on high fire matches rating plate",
+        "Check gas-type/altitude/vent-length setting",
+        "Check spark at igniter and flame rod condition, tightness and gasket",
+        "Verify unit is grounded and vent run is within limits"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "12",
+       "title": "Flame failure",
+       "meaning": "Flame was lost after ignition (analog panels: LO lamp).",
+       "causes": [
+        "Low gas pressure or regulator problem",
+        "Carbon or oxide on flame rod",
+        "Recirculated flue gas from poor vent termination",
+        "Loose flame rod wire"
+       ],
+       "checks": [
+        "Measure inlet and manifold pressure under full fire",
+        "Clean or replace flame rod, replace its gasket",
+        "Check vent terminal clearances and joints"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "14",
+       "title": "Overheat / thermal fuse",
+       "meaning": "High-limit thermistor or one-shot thermal fuse (fusible link) opened (analog: 68).",
+       "causes": [
+        "Clogged air filter",
+        "Over-firing or wrong gas conversion",
+        "Blocked convection airflow / clearances",
+        "Failed convection fan"
+       ],
+       "checks": [
+        "Clean filter and check clearances",
+        "Check safety circuit continuity with power off; find root cause before replacing the thermal fuse",
+        "Verify low/high manifold pressure"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "16",
+       "title": "Room over-temperature",
+       "meaning": "Room sensor read above about 104°F for more than 10 minutes (analog: HI).",
+       "causes": [
+        "Unit oversized or near heat source",
+        "Room thermistor damaged or mislocated",
+        "Blocked filter"
+       ],
+       "checks": [
+        "Check room temperature and filter",
+        "Check room thermistor resistance and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "31",
+       "title": "Room thermistor open",
+       "meaning": "Room temperature sensor circuit open (analog: 72+76).",
+       "causes": [
+        "Unplugged or broken thermistor lead",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check harness connections",
+        "Measure thermistor resistance against the service data",
+        "Look for cold drafts across the sensor behind the unit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "32",
+       "title": "Room thermistor shorted",
+       "meaning": "Room temperature sensor circuit shorted (analog: 76+80).",
+       "causes": [
+        "Pinched/shorted lead",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Inspect harness",
+        "Measure resistance; replace sensor if out of range"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "33",
+       "title": "High-limit thermistor open",
+       "meaning": "Overheat (high-limit) thermistor circuit open (analog: 64+68+72).",
+       "causes": [
+        "Loose plug or broken wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check filter, harness and thermistor resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "34",
+       "title": "High-limit thermistor shorted",
+       "meaning": "Overheat (high-limit) thermistor circuit shorted (analog: 68+72+76).",
+       "causes": [
+        "Shorted wiring",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check filter, harness and thermistor resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "49",
+       "title": "Pressure sensor fault",
+       "meaning": "Air pressure sensor/switch failed or disconnected.",
+       "causes": [
+        "Disconnected sensor plug",
+        "Blocked, cracked or loose sensing hoses",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check sensor wiring to board",
+        "Inspect hoses to combustion fan housing for blockage, cracks or spider webs",
+        "Replace sensor, then board if still present"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "53",
+       "title": "Abnormal spark",
+       "meaning": "Spark not sensed correctly during ignition, or sparker did not stop (analog: LO+60+64).",
+       "causes": [
+        "Loose/damaged igniter lead",
+        "Spark module not grounded to cabinet",
+        "Loose or carboned electrode, wrong gap",
+        "Dislodged burner"
+       ],
+       "checks": [
+        "Check igniter lead and module mounting screw (ground)",
+        "Check electrode tightness, condition and gap (about 3/16 in.)",
+        "Verify burners are seated"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "61",
+       "title": "Combustion fan fault",
+       "meaning": "Combustion fan speed abnormal (analog: 60+64+68).",
+       "causes": [
+        "Obstructed or binding fan wheel",
+        "Loose harness",
+        "Open motor winding",
+        "Board output failure"
+       ],
+       "checks": [
+        "With power off, check that the fan wheel spins freely",
+        "Check harness and motor winding resistance",
+        "Replace board only after motor checks good"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "62",
+       "title": "Convection fan fault",
+       "meaning": "Room-air (convection) fan fault.",
+       "causes": [
+        "Obstructed fan",
+        "Wiring fault",
+        "Failed fan motor"
+       ],
+       "checks": [
+        "Check fan for obstruction and wiring; test motor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "70",
+       "title": "ON/OFF switch fault",
+       "meaning": "ON/OFF (or Set Back) switch input fault (analog: 64+68).",
+       "causes": [
+        "Damaged switch harness",
+        "Failed switch"
+       ],
+       "checks": [
+        "Check harness from switch to board",
+        "Replace switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "71",
+       "title": "Gas valve solenoid fault",
+       "meaning": "Main or modulating solenoid circuit fault (analog: LO+60).",
+       "causes": [
+        "Loose solenoid wiring or crossed leads after valve change",
+        "Open solenoid coil",
+        "Board output failure"
+       ],
+       "checks": [
+        "Check voltage at each solenoid while trying to fire",
+        "Measure each coil resistance with leads off",
+        "Replace gas valve if a coil is open or valve sticks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "72",
+       "title": "Flame rod fault",
+       "meaning": "Flame rod failure (analog: 80).",
+       "causes": [
+        "Wrong or loose flame rod lead",
+        "Cracked ceramic",
+        "Damaged rod"
+       ],
+       "checks": [
+        "Check rod lead routing and connection",
+        "Inspect ceramic and rod; replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "73",
+       "title": "Communication error",
+       "meaning": "Internal data transfer (CPU to memory) failed (analog: 72+76+80+HI).",
+       "causes": [
+        "Board fault",
+        "Power disturbance"
+       ],
+       "checks": [
+        "Cycle power",
+        "Replace board if it returns; then set gas-type and pressure settings per the manual"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "99",
+       "title": "Flue blocked",
+       "meaning": "Air supply or exhaust blockage sensed.",
+       "causes": [
+        "Blocked vent terminal (snow, nests, debris)",
+        "Wrong vent parts or length",
+        "Vent joints loose"
+       ],
+       "checks": [
+        "Clear and inspect terminal and full vent run",
+        "Verify approved vent kit and length/elbow limits"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "30",
+       "title": "Overheat thermistor 2 open",
+       "meaning": "Second overheat thermistor circuit open.",
+       "causes": [
+        "Loose connector",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check wiring and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "35",
+       "title": "Overheat thermistor 2 shorted",
+       "meaning": "Second overheat thermistor circuit shorted.",
+       "causes": [
+        "Shorted wiring",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check wiring and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "81",
+       "title": "Solenoid valve",
+       "meaning": "Solenoid valve fault listed for EX38CT.",
+       "causes": [
+        "Valve or wiring fault"
+       ],
+       "checks": [
+        "Check valve coil wiring and resistance; service call"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Rinnai direct vent heaters troubleshooting manual",
+       "url": "https://media.rinnai.us/salsify_asset/s-0fa743e2-352e-4975-8388-6e040d3cf278/Direct%20Vent%20Furnace%20Detailed%20Troubleshooting%20Proceduces.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "EX17CT/EX22CT installation and operation manual",
+       "url": "https://media.rinnai.us/salsify_asset/s-6e9d8980-5562-48b7-8345-766061d17682/200000073-EX17CT,%20EX22CT%20(434FTA,%20559FTA)%20Installation%20and%20Operation%20Manual.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "EX38CT installation and operation manual",
+       "url": "https://media.rinnai.us/salsify_asset/s-0a4c5c74-f54c-41a7-8b19-da5a0c7ad973/200000074-EX38CT%20(1005FTA)%20Installation%20and%20Operation%20Manual.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://media.rinnai.us/salsify_asset/s-0fa743e2-352e-4975-8388-6e040d3cf278/Direct%20Vent%20Furnace%20Detailed%20Troubleshooting%20Proceduces.pdf",
+      "https://media.rinnai.us/salsify_asset/s-6e9d8980-5562-48b7-8345-766061d17682/200000073-EX17CT,%20EX22CT%20(434FTA,%20559FTA)%20Installation%20and%20Operation%20Manual.pdf",
+      "https://media.rinnai.us/salsify_asset/s-0a4c5c74-f54c-41a7-8b19-da5a0c7ad973/200000074-EX38CT%20(1005FTA)%20Installation%20and%20Operation%20Manual.pdf"
+     ],
+     "notes": "Codes 30, 35 and 81 are listed for EX38CT; 62 and 99 appear on CT manuals. Analog lamp equivalents come from Rinnai's troubleshooting manual. Codes 11 from the 1-hour restart are not stored in history."
+    },
+    {
+     "id": "rinnai-heater-energysaver-dt",
+     "type": "heater",
+     "name": "EnergySaver direct-vent wall furnaces (DT series)",
+     "models": [
+      "EX08DT",
+      "EX11DT",
+      "EX17DT",
+      "EX22DT",
+      "EX38DT"
+     ],
+     "codeDisplay": "Two-digit fault code flashing in the control-panel display (code 11 dim). Codes are not shown on a remote thermostat.",
+     "codes": [
+      {
+       "code": "11",
+       "title": "No ignition",
+       "meaning": "Flame was not proven within the ignition trial (older analog-panel units show the 60 lamp). Unit retries after 1 hour; code shows dim.",
+       "causes": [
+        "Gas off or air in line",
+        "Low/high inlet pressure or wrong gas type setting",
+        "Blocked vent termination",
+        "Dirty/loose flame rod or igniter, bad ground"
+       ],
+       "checks": [
+        "Confirm gas on and inlet pressure on high fire matches rating plate",
+        "Check gas-type/altitude/vent-length setting",
+        "Check spark at igniter and flame rod condition, tightness and gasket",
+        "Verify unit is grounded and vent run is within limits"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "14",
+       "title": "Overheat / thermal fuse",
+       "meaning": "High-limit thermistor or one-shot thermal fuse (fusible link) opened (analog: 68).",
+       "causes": [
+        "Clogged air filter",
+        "Over-firing or wrong gas conversion",
+        "Blocked convection airflow / clearances",
+        "Failed convection fan"
+       ],
+       "checks": [
+        "Clean filter and check clearances",
+        "Check safety circuit continuity with power off; find root cause before replacing the thermal fuse",
+        "Verify low/high manifold pressure"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "16",
+       "title": "Room over-temperature",
+       "meaning": "Room sensor read above about 104°F for more than 10 minutes (analog: HI).",
+       "causes": [
+        "Unit oversized or near heat source",
+        "Room thermistor damaged or mislocated",
+        "Blocked filter"
+       ],
+       "checks": [
+        "Check room temperature and filter",
+        "Check room thermistor resistance and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "31",
+       "title": "Room thermistor open",
+       "meaning": "Room temperature sensor circuit open (analog: 72+76).",
+       "causes": [
+        "Unplugged or broken thermistor lead",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check harness connections",
+        "Measure thermistor resistance against the service data",
+        "Look for cold drafts across the sensor behind the unit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "32",
+       "title": "Room thermistor shorted",
+       "meaning": "Room temperature sensor circuit shorted (analog: 76+80).",
+       "causes": [
+        "Pinched/shorted lead",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Inspect harness",
+        "Measure resistance; replace sensor if out of range"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "33",
+       "title": "High-limit thermistor open",
+       "meaning": "Overheat (high-limit) thermistor circuit open (analog: 64+68+72).",
+       "causes": [
+        "Loose plug or broken wire",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check filter, harness and thermistor resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "34",
+       "title": "High-limit thermistor shorted",
+       "meaning": "Overheat (high-limit) thermistor circuit shorted (analog: 68+72+76).",
+       "causes": [
+        "Shorted wiring",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check filter, harness and thermistor resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "49",
+       "title": "Pressure sensor fault",
+       "meaning": "Air pressure sensor/switch failed or disconnected.",
+       "causes": [
+        "Disconnected sensor plug",
+        "Blocked, cracked or loose sensing hoses",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check sensor wiring to board",
+        "Inspect hoses to combustion fan housing for blockage, cracks or spider webs",
+        "Replace sensor, then board if still present"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "53",
+       "title": "Abnormal spark",
+       "meaning": "Spark not sensed correctly during ignition, or sparker did not stop (analog: LO+60+64).",
+       "causes": [
+        "Loose/damaged igniter lead",
+        "Spark module not grounded to cabinet",
+        "Loose or carboned electrode, wrong gap",
+        "Dislodged burner"
+       ],
+       "checks": [
+        "Check igniter lead and module mounting screw (ground)",
+        "Check electrode tightness, condition and gap (about 3/16 in.)",
+        "Verify burners are seated"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "61",
+       "title": "Combustion fan fault",
+       "meaning": "Combustion fan speed abnormal (analog: 60+64+68).",
+       "causes": [
+        "Obstructed or binding fan wheel",
+        "Loose harness",
+        "Open motor winding",
+        "Board output failure"
+       ],
+       "checks": [
+        "With power off, check that the fan wheel spins freely",
+        "Check harness and motor winding resistance",
+        "Replace board only after motor checks good"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "62",
+       "title": "Convection fan fault",
+       "meaning": "Room-air (convection) fan fault.",
+       "causes": [
+        "Obstructed fan",
+        "Wiring fault",
+        "Failed fan motor"
+       ],
+       "checks": [
+        "Check fan for obstruction and wiring; test motor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "70",
+       "title": "ON/OFF switch fault",
+       "meaning": "ON/OFF (or Set Back) switch input fault (analog: 64+68).",
+       "causes": [
+        "Damaged switch harness",
+        "Failed switch"
+       ],
+       "checks": [
+        "Check harness from switch to board",
+        "Replace switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "71",
+       "title": "Gas valve solenoid fault",
+       "meaning": "Main or modulating solenoid circuit fault (analog: LO+60).",
+       "causes": [
+        "Loose solenoid wiring or crossed leads after valve change",
+        "Open solenoid coil",
+        "Board output failure"
+       ],
+       "checks": [
+        "Check voltage at each solenoid while trying to fire",
+        "Measure each coil resistance with leads off",
+        "Replace gas valve if a coil is open or valve sticks"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "72",
+       "title": "Flame rod fault",
+       "meaning": "Flame rod failure (analog: 80).",
+       "causes": [
+        "Wrong or loose flame rod lead",
+        "Cracked ceramic",
+        "Damaged rod"
+       ],
+       "checks": [
+        "Check rod lead routing and connection",
+        "Inspect ceramic and rod; replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "73",
+       "title": "Communication error",
+       "meaning": "Internal data transfer (CPU to memory) failed (analog: 72+76+80+HI).",
+       "causes": [
+        "Board fault",
+        "Power disturbance"
+       ],
+       "checks": [
+        "Cycle power",
+        "Replace board if it returns; then set gas-type and pressure settings per the manual"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "99",
+       "title": "Flue blocked",
+       "meaning": "Air supply or exhaust blockage sensed.",
+       "causes": [
+        "Blocked vent terminal (snow, nests, debris)",
+        "Wrong vent parts or length",
+        "Vent joints loose"
+       ],
+       "checks": [
+        "Clear and inspect terminal and full vent run",
+        "Verify approved vent kit and length/elbow limits"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "30",
+       "title": "Overheat thermistor 2 open",
+       "meaning": "Second overheat thermistor circuit open.",
+       "causes": [
+        "Loose connector",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check wiring and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "35",
+       "title": "Overheat thermistor 2 shorted",
+       "meaning": "Second overheat thermistor circuit shorted.",
+       "causes": [
+        "Shorted wiring",
+        "Failed thermistor"
+       ],
+       "checks": [
+        "Check wiring and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "40",
+       "title": "Pressure sensor tube fault",
+       "meaning": "Pressure sensing tube problem detected.",
+       "causes": [
+        "Kinked, cracked or detached sensing tube",
+        "Blocked tube"
+       ],
+       "checks": [
+        "Inspect and reseat sensing tubes"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "EX08DT/EX11DT installation and operation manual",
+       "url": "https://media.rinnai.us/salsify_asset/s-88718e30-113f-4824-9612-e5b4e0a1b0bb/200000083(01)%20EX08DT%20and%20EX11DT%20Installation%20and%20Operation%20Manual_ENGLISH.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "Rinnai direct vent heaters troubleshooting manual",
+       "url": "https://media.rinnai.us/salsify_asset/s-0fa743e2-352e-4975-8388-6e040d3cf278/Direct%20Vent%20Furnace%20Detailed%20Troubleshooting%20Proceduces.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://media.rinnai.us/salsify_asset/s-88718e30-113f-4824-9612-e5b4e0a1b0bb/200000083(01)%20EX08DT%20and%20EX11DT%20Installation%20and%20Operation%20Manual_ENGLISH.pdf",
+      "https://media.rinnai.us/salsify_asset/s-0fa743e2-352e-4975-8388-6e040d3cf278/Direct%20Vent%20Furnace%20Detailed%20Troubleshooting%20Proceduces.pdf"
+     ],
+     "notes": "Code 12 is not in the DT manual's table; see older-series entry. Filter-clog warning (red lamp + 5 beeps every 5 min) leads to code 14 if not cleaned."
+    }
+   ]
+  },
+  {
+   "id": "modine",
+   "name": "Modine",
+   "family": [
+    "Hot Dawg",
+    "Effinity"
+   ],
+   "equipment": [
+    {
+     "id": "modine-heater-hotdawg-dsi-1stage",
+     "type": "heater",
+     "name": "Hot Dawg HD/HDB/HDS/HDC unit heaters – single-stage direct-spark control",
+     "models": [
+      "HD30",
+      "HD45",
+      "HD60",
+      "HD75",
+      "HD100",
+      "HD125",
+      "HDB",
+      "HDS30",
+      "HDS45",
+      "HDS60",
+      "HDS75",
+      "HDS100",
+      "HDS125",
+      "HDC"
+     ],
+     "codeDisplay": "Green 'OK' LED flash count on the ignition control board (yellow 'FLAME' LED shows flame status); decal inside the unit.",
+     "codes": [
+      {
+       "code": "ON",
+       "title": "Normal, standby",
+       "meaning": "Green OK LED steady: power on, no call for heat.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "FAST",
+       "title": "Call for heat",
+       "meaning": "Green LED fast flash: normal operation with a call for heat.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "OFF",
+       "title": "No power / control fault",
+       "meaning": "Green LED off: no 24 V to the board, blown board fuse, or internal control fault.",
+       "causes": [
+        "No 115 V supply",
+        "Failed transformer",
+        "Blown board fuse",
+        "Failed board"
+       ],
+       "checks": [
+        "Check 115 V in and 24 V between SEC and COM",
+        "Test the board fuse for continuity (not just visually)",
+        "Replace transformer or board as found"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1",
+       "title": "Pressure switch not closing",
+       "meaning": "Pressure switch did not close within 30 s of the power exhauster starting. Control keeps the exhauster on and waits.",
+       "causes": [
+        "Exhauster motor not running (no 115 V from IND/NEUTRAL or failed motor)",
+        "Blocked vent or sensing tube",
+        "Wire off pressure switch",
+        "Failed pressure switch"
+       ],
+       "checks": [
+        "Confirm exhauster runs on a call for heat",
+        "Inspect vent and pressure-switch tubing",
+        "Check wiring and switch operation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2",
+       "title": "Pressure switch closed early",
+       "meaning": "Pressure switch was closed before the exhauster was energized; control waits for it to open.",
+       "causes": [
+        "Welded/stuck switch",
+        "Shorted yellow switch wires or misseated safety harness",
+        "Board fault"
+       ],
+       "checks": [
+        "Pull one switch wire: if the code clears, replace the switch",
+        "Check harness for shorts and seating",
+        "Replace board only after wiring checks good"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3",
+       "title": "Limit / rollout open",
+       "meaning": "Limit or flame rollout switch open during a call for heat; gas off, fan and exhauster run until it recloses.",
+       "causes": [
+        "Restricted airflow or failed fan motor",
+        "Over-firing (high gas pressure)",
+        "Manual-reset rollout or limit tripped",
+        "Loose wiring"
+       ],
+       "checks": [
+        "Check gas pressure and fan operation",
+        "Find the cause before resetting any manual-reset rollout/limit",
+        "Check limit string continuity with power off"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "4",
+       "title": "Ignition lockout",
+       "meaning": "No flame after 5 trials (or repeated flame loss). Soft lockout, auto-resets after 1 hour.",
+       "causes": [
+        "Gas valve switch off, low or high inlet pressure, air in line",
+        "No spark (igniter lead, igniter, board)",
+        "Reversed polarity or poor ground (lights then drops in ~10 s)",
+        "Dirty flame sensor"
+       ],
+       "checks": [
+        "Confirm gas supply and valve switch ON",
+        "Check for spark and the igniter",
+        "Check L1-to-case 115 V and neutral-to-case 0 V (polarity)",
+        "Clean sensor; proper flame signal is about 1-5 µA"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5",
+       "title": "Twin communication fault",
+       "meaning": "Twinned units are not communicating or their 24 V supplies are out of phase.",
+       "causes": [
+        "Twin wiring or phasing problem",
+        "Power off to one twin",
+        "Board fault if no twin is used"
+       ],
+       "checks": [
+        "Check twin wiring and transformer phasing",
+        "Verify power to both units"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "6",
+       "title": "Limit tripped 5 times",
+       "meaning": "Limit opened five times in one call for heat.",
+       "causes": [
+        "Over-firing",
+        "Blocked airflow or failed fan motor",
+        "Failed limit"
+       ],
+       "checks": [
+        "Check gas pressure and airflow",
+        "Check fan motor gets 115 V at HEAT/NEUTRAL",
+        "Verify limit with power off"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "7",
+       "title": "Five flame losses",
+       "meaning": "Flame lost five times in one call for heat; soft lockout.",
+       "causes": [
+        "Weak flame signal / dirty sensor",
+        "Gas pressure dropping",
+        "Polarity or ground problem",
+        "Vent/pressure-switch dropping out"
+       ],
+       "checks": [
+        "Measure flame current",
+        "Check gas pressure under fire",
+        "Check polarity, ground and pressure switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Y-SLOW",
+       "title": "Weak flame signal",
+       "meaning": "Yellow FLAME LED slow flash: flame current below about 1 µA.",
+       "causes": [
+        "Dirty or cracked flame sensor",
+        "Poor ground"
+       ],
+       "checks": [
+        "Clean sensor with fine emery, check ground and wire"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Y-FAST",
+       "title": "Flame with valve off",
+       "meaning": "Yellow FLAME LED fast flash: flame sensed while gas valve is off; exhauster and fan run, soft lockout.",
+       "causes": [
+        "Leaking or stuck gas valve",
+        "Sensor shorted to ground"
+       ],
+       "checks": [
+        "Shut gas; check valve for leak-through",
+        "Check sensor for shorts"
+       ],
+       "severity": "safety"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Hot Dawg troubleshooting guide (6-549)",
+       "url": "https://modine.worksmartsuite.com/PORTAL/io_modules/IOGETIMAGE.php?type=stream&filename=6-549.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "HD/HDB installation and service manual (6-583)",
+       "url": "https://modine.worksmartsuite.com/PORTAL/io_modules/IOGETIMAGE.php?type=stream&filename=6-583.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "HDS/HDC installation and service manual (6-584)",
+       "url": "https://modine.worksmartsuite.com/PORTAL/io_modules/IOGETIMAGE.php?type=stream&filename=6-584.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "Residential owner's manual HD/HDB/HDS/HDC (6-577)",
+       "url": "https://modine.worksmartsuite.com/PORTAL/io_modules/IOGETIMAGE.php?type=stream&filename=6-577.pdf",
+       "kind": "owner"
+      }
+     ],
+     "sources": [
+      "https://modine.worksmartsuite.com/PORTAL/io_modules/IOGETIMAGE.php?type=stream&filename=6-549.pdf",
+      "https://modine.worksmartsuite.com/PORTAL/io_modules/IOGETIMAGE.php?type=stream&filename=6-583.pdf"
+     ],
+     "notes": "Applies to bent-tube, direct-spark, single-stage boards (control code 11/21). Older HD units built before about 2006 used different controls (see 6-576); check the decal on your unit."
+    },
+    {
+     "id": "modine-heater-hotdawg-dsi-2stage",
+     "type": "heater",
+     "name": "Hot Dawg HD/HDB two-stage direct-spark control (control code 12/22)",
+     "models": [
+      "HD75",
+      "HD100",
+      "HD125 (two-stage)"
+     ],
+     "codeDisplay": "Red status LED flash count on the two-stage DSI board.",
+     "codes": [
+      {
+       "code": "HB",
+       "title": "Normal (heartbeat)",
+       "meaning": "Red LED heartbeat: normal operation.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "1",
+       "title": "Pressure switch open with inducer on",
+       "meaning": "Pressure switch not closed within 10 s of inducer start; inducer cycles 5 min on / 15 s off until it proves.",
+       "causes": [
+        "Blocked vent or tubing",
+        "Failed inducer or switch"
+       ],
+       "checks": [
+        "Check vent, tubing and switch"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2",
+       "title": "Pressure switch closed with inducer off",
+       "meaning": "Switch closed before inducer started; control waits.",
+       "causes": [
+        "Stuck switch",
+        "Shorted wiring"
+       ],
+       "checks": [
+        "Check switch and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3",
+       "title": "Limit open",
+       "meaning": "Limit switch open.",
+       "causes": [
+        "Airflow restriction",
+        "Over-firing"
+       ],
+       "checks": [
+        "Check airflow and gas pressure"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "4",
+       "title": "Ignition lockout",
+       "meaning": "Five failed ignition trials in one call for heat.",
+       "causes": [
+        "Gas supply",
+        "Ignition or flame sensing fault"
+       ],
+       "checks": [
+        "Check gas, spark and flame sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "7",
+       "title": "Too many flame losses",
+       "meaning": "Five flame losses in one call for heat.",
+       "causes": [
+        "Weak flame signal",
+        "Gas pressure dropping"
+       ],
+       "checks": [
+        "Check flame sensor, ground, gas pressure"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "HD/HDB installation and service manual (6-583)",
+       "url": "https://modine.worksmartsuite.com/PORTAL/io_modules/IOGETIMAGE.php?type=stream&filename=6-583.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://modine.worksmartsuite.com/PORTAL/io_modules/IOGETIMAGE.php?type=stream&filename=6-583.pdf"
+     ],
+     "notes": "5 flashes not used on this board."
+    }
+   ]
+  },
+  {
+   "id": "reznor",
+   "name": "Reznor",
+   "equipment": [
+    {
+     "id": "reznor-heater-dsi-ssd",
+     "type": "heater",
+     "name": "UDX/UBX/UDZ/UBZ, UDXC/UBXC and UEZ unit heaters – DSI module with seven-segment display",
+     "models": [
+      "UDX",
+      "UBX",
+      "UDZ",
+      "UBZ",
+      "UDXC",
+      "UBXC",
+      "UEZ"
+     ],
+     "codeDisplay": "Seven-segment display (SSD/DSP1) on the DSI control module (viewport on UBZ/UDZ; remove door on UDX/UBX/UEZ). Status LED on heater bottom: off = no power/fault, steady = OK, flashing = fault.",
+     "codes": [
+      {
+       "code": "—",
+       "title": "Standby",
+       "meaning": "Dash: normal, no call for heat.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "0",
+       "title": "Ignition sequence",
+       "meaning": "Steady 0: ignition sequence active.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "H",
+       "title": "Heating, strong flame",
+       "meaning": "Steady H: call for heat with a strong flame signal.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "2",
+       "title": "Heating, weak flame",
+       "meaning": "Steady 2: call for heat but flame signal is weak.",
+       "causes": [
+        "Dirty or mispositioned flame sensor",
+        "Poor burner ground",
+        "Low gas pressure"
+       ],
+       "checks": [
+        "Clean/position sensor; check ground and manifold pressure"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "L",
+       "title": "Lockout",
+       "meaning": "Flashing L: lockout after 4 failed ignition trials (initial + 3 retries) or flame loss; also shown during limit soft lockout.",
+       "causes": [
+        "No gas or low pressure",
+        "No spark / igniter fault",
+        "Dirty flame sensor",
+        "Moisture in burner"
+       ],
+       "checks": [
+        "Check gas supply and spark",
+        "Measure flame current",
+        "Check sensor position and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3",
+       "title": "Pressure switch not closing",
+       "meaning": "Flashing 3: pressure switch did not close within 30 s of venter start.",
+       "causes": [
+        "Blocked vent or intake",
+        "Failed venter motor",
+        "Cracked or plugged switch tubing",
+        "Failed switch"
+       ],
+       "checks": [
+        "Check venter runs and vent is clear",
+        "Inspect tubing and switch"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "Pressure switch closed early",
+       "meaning": "Flashing 4: pressure switch closed before venter energized; control waits.",
+       "causes": [
+        "Stuck switch",
+        "Wiring short"
+       ],
+       "checks": [
+        "Check switch and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "5",
+       "title": "Limit or rollout open",
+       "meaning": "Flashing 5: limit or flame rollout switch open.",
+       "causes": [
+        "Low airflow / fan motor fault",
+        "Over-firing",
+        "Blocked heat exchanger or vent"
+       ],
+       "checks": [
+        "Check fan motor and airflow",
+        "Check manifold pressure",
+        "Find cause before resetting any manual-reset rollout"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "6",
+       "title": "Undesired flame",
+       "meaning": "Flashing 6: flame sensed when gas valve should be off.",
+       "causes": [
+        "Leaking gas valve",
+        "Sensor short"
+       ],
+       "checks": [
+        "Shut gas and check valve leak-through; replace valve if leaking"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "7",
+       "title": "Polarity reversed",
+       "meaning": "Flashing 7: line voltage polarity reversed.",
+       "causes": [
+        "Hot and neutral swapped in supply wiring"
+       ],
+       "checks": [
+        "Correct supply polarity; verify ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OFF",
+       "title": "Internal fault / no power",
+       "meaning": "Display off: no power or control board fault.",
+       "causes": [
+        "No power",
+        "Blown 3 A ATC/ATO board fuse",
+        "Failed control"
+       ],
+       "checks": [
+        "Check 120 V and 24 V",
+        "Check board fuse (only replaceable part)"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "UBX/UBZ/UDX/UDZ installation, operation and maintenance",
+       "url": "https://assets.reznorhvac.com/download/d3261ae2-7153-11eb-8feb-0016e1e579b9/UBX-UBZ-UDX-UDZ-IOM%20%2805-26%29%201034344-M.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "UBXC/UDXC IOM",
+       "url": "https://assets.reznorhvac.com/download/2d3765b8-abda-11ee-93f1-0016e1e579b9/UBXC-UDXC-IOM%20%2812-26%29%201042980-K.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "UEZ IOM",
+       "url": "https://assets.reznorhvac.com/download/af49d672-71f8-11eb-8feb-0016e1e579b9/UEZ-IOM%20%2810-26%29%201034347-R.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://assets.reznorhvac.com/download/d3261ae2-7153-11eb-8feb-0016e1e579b9/UBX-UBZ-UDX-UDZ-IOM%20%2805-26%29%201034344-M.pdf (Table 20)",
+      "https://assets.reznorhvac.com/download/2d3765b8-abda-11ee-93f1-0016e1e579b9/UBXC-UDXC-IOM%20%2812-26%29%201042980-K.pdf (Table 27)",
+      "https://assets.reznorhvac.com/download/af49d672-71f8-11eb-8feb-0016e1e579b9/UEZ-IOM%20%2810-26%29%201034347-R.pdf (Table 27)"
+     ],
+     "notes": "Cycling power replays the last five stored fault codes, newest first."
+    },
+    {
+     "id": "reznor-heater-dsi-led-ud",
+     "type": "heater",
+     "name": "UDAP/UDAS/UDBP/UDBS (and APD) unit heaters – DSI module with green/yellow LEDs",
+     "models": [
+      "UDAP",
+      "UDAS",
+      "UDBP",
+      "UDBS",
+      "APD"
+     ],
+     "codeDisplay": "Green (control) and yellow (flame) LEDs on the DSI module; viewport on UDAS/UDBS, door removal on UDAP/UDBP/APD.",
+     "codes": [
+      {
+       "code": "G-ON",
+       "title": "Standby",
+       "meaning": "Green LED steady: normal, no call for heat.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "G-FAST",
+       "title": "Call for heat",
+       "meaning": "Green LED fast flash: normal operation with call for heat.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "1",
+       "title": "Flame lockout",
+       "meaning": "One flash: lockout, failed to detect or sustain flame.",
+       "causes": [
+        "Gas supply",
+        "Spark or sensor fault",
+        "Poor ground"
+       ],
+       "checks": [
+        "Check gas pressure, spark, flame current"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2",
+       "title": "Pressure switch not closing",
+       "meaning": "Two flashes: pressure switch did not close within 30 s of venter start.",
+       "causes": [
+        "Blocked vent",
+        "Venter or tubing fault"
+       ],
+       "checks": [
+        "Check venter, vent and tubing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3",
+       "title": "Limit or rollout open",
+       "meaning": "Three flashes: high limit or flame rollout switch open.",
+       "causes": [
+        "Airflow problem",
+        "Over-firing"
+       ],
+       "checks": [
+        "Check fan and gas pressure; find cause before resetting rollout"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "4",
+       "title": "Pressure switch closed early",
+       "meaning": "Four flashes: pressure switch closed before venter energized.",
+       "causes": [
+        "Stuck switch",
+        "Wiring short"
+       ],
+       "checks": [
+        "Check switch and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "G-OFF",
+       "title": "No power / board",
+       "meaning": "Green LED off: blown fuse, no power, or defective board.",
+       "causes": [
+        "No power",
+        "Blown fuse",
+        "Failed board"
+       ],
+       "checks": [
+        "Check power and fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Y-SLOW",
+       "title": "Weak flame",
+       "meaning": "Yellow LED slow flash: flame current below about 1 µA.",
+       "causes": [
+        "Dirty sensor",
+        "Poor ground"
+       ],
+       "checks": [
+        "Clean sensor, check ground"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Y-FAST",
+       "title": "Undesired flame",
+       "meaning": "Yellow LED fast flash: flame sensed with valve open and no call for heat.",
+       "causes": [
+        "Leaking/stuck valve"
+       ],
+       "checks": [
+        "Shut gas; check valve"
+       ],
+       "severity": "safety"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "UDAP/UDAS/UDBP/UDBS/APD installation, operation and maintenance",
+       "url": "https://assets.reznorhvac.com/download/9EE4C43D-6EC9-4221-BC3C-0D5C4A3212B1/UD-APD-IOM%20%2805-26%29%20195673-A.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://assets.reznorhvac.com/download/9EE4C43D-6EC9-4221-BC3C-0D5C4A3212B1/UD-APD-IOM%20%2805-26%29%20195673-A.pdf (Table 11)"
+     ],
+     "notes": "Current-production DSI module; older UDAP/UDAS built with standing pilot or intermittent-pilot modules have different (or no) codes."
+    }
+   ]
+  },
+  {
+   "id": "mr-heater",
+   "name": "Mr. Heater (Enerco)",
+   "family": [
+    "Enerco",
+    "Heatstar",
+    "Big Maxx"
+   ],
+   "equipment": [
+    {
+     "id": "mrheater-heater-bigmaxx",
+     "type": "heater",
+     "name": "Big Maxx MHU50/MHU80/MHU125 (and Heatstar HSU) garage unit heaters",
+     "models": [
+      "MHU50",
+      "MHU80",
+      "MHU125",
+      "MHU50NG",
+      "MHU80NG",
+      "HSU50",
+      "HSU80",
+      "HSU125",
+      "F260550",
+      "F260560"
+     ],
+     "codeDisplay": "Green LED flash count on the ignition control board.",
+     "codes": [
+      {
+       "code": "SLOW",
+       "title": "Standby",
+       "meaning": "Slow flash: normal, no call for heat (also slow flash in continuous-fan mode).",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "FAST",
+       "title": "Heating",
+       "meaning": "Fast flash: normal with call for heat; flame current 4-8 µA.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "2",
+       "title": "Flame lockout",
+       "meaning": "Two flashes: lockout, failed to detect or sustain flame (flame signal under 4 µA).",
+       "causes": [
+        "Gas off or low pressure",
+        "Dirty sensor",
+        "Spark gap out of 0.110-0.140 in.",
+        "Poor ground"
+       ],
+       "checks": [
+        "Check gas supply and pressure",
+        "Clean sensor; check electrode gap",
+        "Check ground and polarity"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3",
+       "title": "Pressure switch fault",
+       "meaning": "Three flashes: pressure switch closed before the combustion blower started, or failed to close after it started.",
+       "causes": [
+        "Blocked vent",
+        "Debris in exhaust-fan hose barb",
+        "Loose/cracked switch tube",
+        "Failed switch or blower"
+       ],
+       "checks": [
+        "Check vent for blockage",
+        "Clear the pressure-switch barb on the exhaust fan housing",
+        "Check tube and switch"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "High limit or rollout open",
+       "meaning": "Four flashes: high-limit or flame rollout switch open.",
+       "causes": [
+        "Low airflow",
+        "Combustion air problem",
+        "Over-firing"
+       ],
+       "checks": [
+        "Check fan and clearances",
+        "Check for adequate combustion air before resetting the rollout"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "5",
+       "title": "Flame without valve",
+       "meaning": "Five flashes: flame sensed while gas valve not energized.",
+       "causes": [
+        "Leaking valve",
+        "Sensor short"
+       ],
+       "checks": [
+        "Shut gas; check valve and sensor"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "OFF",
+       "title": "No power",
+       "meaning": "LED off: loss of power; check 3 A board fuse.",
+       "causes": [
+        "No 120 V",
+        "Blown 3 A fuse"
+       ],
+       "checks": [
+        "Check supply and fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ON",
+       "title": "Control failure",
+       "meaning": "LED steady on: ignition control failure.",
+       "causes": [
+        "Failed control"
+       ],
+       "checks": [
+        "Replace control after confirming supply voltage"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "Mr. Heater MHU50/MHU80/MHU125 Operating Instructions and Owner's Manual, Table 3 Ignition Control LED (manufacturer document; copy read from retailer host)"
+     ],
+     "notes": "No manufacturer-hosted PDF found (mrheater.com download link returns a web page)."
+    }
+   ]
+  },
+  {
+   "id": "empire",
+   "name": "Empire Comfort Systems",
+   "equipment": [
+    {
+     "id": "empire-heater-pvs-ultrasaver",
+     "type": "heater",
+     "name": "Ultra Saver 90 Plus PVS direct-vent condensing wall furnace",
+     "models": [
+      "PVS18N",
+      "PVS18P",
+      "PVS35N",
+      "PVS35P",
+      "PVS18(N,P)-3",
+      "PVS35(N,P)-3"
+     ],
+     "codeDisplay": "Two-character code on the furnace LCD display panel; control board green LED blinks the same number (red LED on during a fault).",
+     "codes": [
+      {
+       "code": "A1",
+       "title": "Ignition lockout",
+       "meaning": "Burner did not ignite or prove flame.",
+       "causes": [
+        "No gas",
+        "Dirty/misplaced flame probe",
+        "Ignition probe fault"
+       ],
+       "checks": [
+        "Check gas supply",
+        "Check flame and ignition probes"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A2",
+       "title": "High condensate level",
+       "meaning": "Water level in the condensate system is too high.",
+       "causes": [
+        "Clogged or kinked drain tube",
+        "Failed optional pump",
+        "Humidifier tray not level"
+       ],
+       "checks": [
+        "Clear drain tube",
+        "Check pump kit and tray"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A3",
+       "title": "Pressure transducer fault",
+       "meaning": "Air pressure sensor reading fault.",
+       "causes": [
+        "Loose sensor connection",
+        "Fan problem",
+        "Flue blockage"
+       ],
+       "checks": [
+        "Check sensor connection, fan and flue"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A4",
+       "title": "Pressure switch fault",
+       "meaning": "Pressure switch did not prove.",
+       "causes": [
+        "Loose transducer/switch connections",
+        "Inducer not running",
+        "Flue blockage"
+       ],
+       "checks": [
+        "Check connections, switch and inducer",
+        "Check flue"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A5",
+       "title": "Overheat lockout",
+       "meaning": "High temperature lockout.",
+       "causes": [
+        "Circulating blower not running",
+        "Dirty blower filter"
+       ],
+       "checks": [
+        "Check blower and filter"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "A7",
+       "title": "Low combustion airflow",
+       "meaning": "Inadequate combustion airflow.",
+       "causes": [
+        "Flue or intake restriction"
+       ],
+       "checks": [
+        "Inspect and clear vent/intake"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A8",
+       "title": "Room too hot",
+       "meaning": "Room temperature too high.",
+       "causes": [
+        "Thermostat problem"
+       ],
+       "checks": [
+        "Check thermostat function"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A9",
+       "title": "Room sensor failure",
+       "meaning": "Room temperature sensor fault.",
+       "causes": [
+        "Loose sensor connection",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check sensor connection"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FLAME",
+       "title": "Anomaly (shown as flame level)",
+       "meaning": "Display shows the flame level while green and red LEDs blink slowly together: parasitic flame, APT or APS failure.",
+       "causes": [
+        "Flame or air-pressure sensor anomaly"
+       ],
+       "checks": [
+        "Turn off power 30 s and retry; service if it repeats"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Ultra Saver 90 Plus (PVS) installation and owner's manual",
+       "url": "https://www.empireinsider.com/wp-content/uploads/2018/02/PVS-Ultra-Saver-90-Plus-Wall-Furnace.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.empireinsider.com/wp-content/uploads/2018/02/PVS-Ultra-Saver-90-Plus-Wall-Furnace.pdf (Troubleshooting LCD fault codes, p.39)"
+     ],
+     "notes": "Reset: press the MODE button until the unit cycles through OFF once. The manual prints A3 as two green blinks."
+    }
+   ]
+  },
+  {
+   "id": "williams",
+   "name": "Williams Furnace Co.",
+   "equipment": [
+    {
+     "id": "williams-heater-carmel-ac2030",
+     "type": "heater",
+     "name": "Carmel AC2030/AC3040/TG2030 top-vent wall heaters (electronic, wired thermostat)",
+     "models": [
+      "AC2030TN",
+      "AC2030TP",
+      "AC2030TNA",
+      "AC3040TN",
+      "AC3040TP",
+      "TG2030TN"
+     ],
+     "codeDisplay": "Error number on the wired wall thermostat/controller screen (red LED above the buttons blinks if the screen is asleep).",
+     "codes": [
+      {
+       "code": "33",
+       "title": "TEG sensor read error",
+       "meaning": "Thermoelectric generator temperature sensor cannot be read.",
+       "causes": [
+        "Sensor loose or failed"
+       ],
+       "checks": [
+        "Check sensor installation; replace sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "34",
+       "title": "Combustion sensor read error",
+       "meaning": "Combustion temperature sensor cannot be read.",
+       "causes": [
+        "Sensor loose or failed"
+       ],
+       "checks": [
+        "Check sensor installation; replace sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "35",
+       "title": "Limit switch alarm",
+       "meaning": "High limit tripped (overheating).",
+       "causes": [
+        "Blocked airflow",
+        "Failed limit"
+       ],
+       "checks": [
+        "Find overheating cause; check limit installation; replace if bad"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "36",
+       "title": "Thermostat offline",
+       "meaning": "Thermostat lost communication.",
+       "causes": [
+        "RJ45 (CAT-6) cable loose or damaged"
+       ],
+       "checks": [
+        "Reseat or replace thermostat cable"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "37",
+       "title": "Flameout after ignition",
+       "meaning": "Combustion temperature dropped below 600 °C after ignition; waits until below 300 °C to retry.",
+       "causes": [
+        "Flame loss",
+        "Combustion sensor fault"
+       ],
+       "checks": [
+        "Normally self-recovers next run; replace combustion sensor if repeated"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "38",
+       "title": "Ignition failure",
+       "meaning": "Three consecutive ignition failures.",
+       "causes": [
+        "No gas",
+        "Igniter not glowing"
+       ],
+       "checks": [
+        "Confirm gas supply; watch igniter through window; replace igniter"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "39",
+       "title": "TEG over-temperature",
+       "meaning": "TEG temperature too high.",
+       "causes": [
+        "Overheating",
+        "Sensor fault"
+       ],
+       "checks": [
+        "Check sensor and for overheating"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "47",
+       "title": "Controller low battery",
+       "meaning": "Controller battery low.",
+       "causes": [
+        "Battery not charging"
+       ],
+       "checks": [
+        "Connect external power supply; replace battery"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "AC2030/AC3040 top vent gas wall heater manual",
+       "url": "https://williamscomfort.com/wp-content/uploads/2023/09/P323738_B_AC2030T_AC3040T_EN_12_16_21.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "Carmel AC2030TNA manual",
+       "url": "https://williamscomfort.com/wp-content/uploads/2024/10/CARMEL_AC2030TNA_P324015_C_EN.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "Carmel TG2030TN manual",
+       "url": "https://williamscomfort.com/wp-content/uploads/2024/10/CARMEL_TG2030TN_P323880_IOM_E_EN.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://williamscomfort.com/wp-content/uploads/2023/09/P323738_B_AC2030T_AC3040T_EN_12_16_21.pdf (Troubleshooting error codes, p.34)",
+      "https://williamscomfort.com/wp-content/uploads/2024/10/CARMEL_AC2030TNA_P324015_C_EN.pdf",
+      "https://williamscomfort.com/wp-content/uploads/2024/10/CARMEL_TG2030TN_P323880_IOM_E_EN.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cozy",
+   "name": "Cozy (Louisville Tin & Stove)",
+   "equipment": [
+    {
+     "id": "cozy-heater-hedv-board",
+     "type": "heater",
+     "name": "Cozy HEDV403/HEDV404 high-efficiency direct-vent wall furnace – control board",
+     "models": [
+      "HEDV403",
+      "HEDV404",
+      "HEDV253",
+      "HEDV254"
+     ],
+     "codeDisplay": "Green LED on the control board: steady in standby/normal; on a fault it flashes N times, pauses, repeats.",
+     "codes": [
+      {
+       "code": "1",
+       "title": "Ignition lockout",
+       "meaning": "Three failed ignition tries; 1-hour lockout (reset by cycling the thermostat).",
+       "causes": [
+        "Gas supply",
+        "Igniter/flame sensing"
+       ],
+       "checks": [
+        "Check gas, ignition and flame sensing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2",
+       "title": "Pressure switch stuck closed",
+       "meaning": "Pressure switch closed when it should be open.",
+       "causes": [
+        "Stuck switch",
+        "Wiring short"
+       ],
+       "checks": [
+        "Check switch and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3",
+       "title": "Pressure switch not closing",
+       "meaning": "Pressure switch failed to close.",
+       "causes": [
+        "Blocked vent",
+        "Blower fault",
+        "Tubing problem"
+       ],
+       "checks": [
+        "Check vent, blower and tubing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "Limit open",
+       "meaning": "Limit switch circuit open.",
+       "causes": [
+        "Overheating",
+        "Failed limit"
+       ],
+       "checks": [
+        "Find cause; check limit circuit"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "5",
+       "title": "Valve on without call",
+       "meaning": "Gas valve energized with no call for heat.",
+       "causes": [
+        "Control or wiring fault"
+       ],
+       "checks": [
+        "Check wiring; replace board"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "6",
+       "title": "Polarity reversed",
+       "meaning": "Very rapid flashing: supply polarity reversed.",
+       "causes": [
+        "Hot/neutral swapped"
+       ],
+       "checks": [
+        "Correct polarity"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "Cozy HEDV403 installation & operating instructions, control board diagnostics (manufacturer manual read via ManualsLib copy; no manufacturer-hosted PDF found)"
+     ],
+     "notes": "HEDV253/254 listed by analogy of same board family; confirm against unit decal."
+    },
+    {
+     "id": "cozy-heater-wow-module",
+     "type": "heater",
+     "name": "Cozy WOW253/254/403/404 direct-vent wall furnaces – control module",
+     "models": [
+      "WOW253",
+      "WOW254",
+      "WOW403",
+      "WOW404"
+     ],
+     "codeDisplay": "Green indicator on the control module.",
+     "codes": [
+      {
+       "code": "SLOW",
+       "title": "Standby",
+       "meaning": "Slow flash: normal, no call for heat.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "FAST",
+       "title": "Heating",
+       "meaning": "Fast flash: normal with call for heat.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "2",
+       "title": "Flame lockout",
+       "meaning": "Failed to detect or sustain flame.",
+       "causes": [
+        "Gas supply",
+        "Flame sensing"
+       ],
+       "checks": [
+        "Check gas, ignition, sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3",
+       "title": "Pressure switch fault",
+       "meaning": "Pressure switch open or closed when it should not be.",
+       "causes": [
+        "Vent/blower/tubing problem",
+        "Failed switch"
+       ],
+       "checks": [
+        "Check vent, blower, tubing and switch"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "Limit open",
+       "meaning": "Limit switch opened.",
+       "causes": [
+        "Overheating"
+       ],
+       "checks": [
+        "Find cause; check limit"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "5",
+       "title": "Flame without valve",
+       "meaning": "Flame sensed with gas valve not energized.",
+       "causes": [
+        "Leaking valve"
+       ],
+       "checks": [
+        "Check valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "ON",
+       "title": "Internal failure",
+       "meaning": "Steady light: internal control failure.",
+       "causes": [
+        "Failed module"
+       ],
+       "checks": [
+        "Replace module"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "NONE",
+       "title": "Module failure",
+       "meaning": "No flashes at power-up: module failed its self-check.",
+       "causes": [
+        "Failed module",
+        "No power"
+       ],
+       "checks": [
+        "Check power; replace module"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "Cozy WOW253 installation & operating instructions, control module flash codes (manufacturer manual read via ManualsLib copy)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heater-ignition-controls",
+   "name": "Ignition controls (unit heaters & wall furnaces)",
+   "family": [
+    "Honeywell",
+    "Resideo"
+   ],
+   "equipment": [
+    {
+     "id": "ign-honeywell-s8600h",
+     "type": "heater",
+     "name": "Honeywell/Resideo S8600H intermittent-pilot module (LED models)",
+     "models": [
+      "S8600H",
+      "S8610H",
+      "Empire FAW55IPX",
+      "Empire DVC35IPX",
+      "Empire DVC55IPX",
+      "Empire FAW40IPX"
+     ],
+     "codeDisplay": "Green LED on the module. Single number = X flashes at 2 Hz, 2 s pause. X+Y = X flashes, 2 s off, Y flashes, 3 s off.",
+     "codes": [
+      {
+       "code": "OFF",
+       "title": "No call for heat",
+       "meaning": "LED off: no call for heat.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "FAST",
+       "title": "Flame-sense calibration",
+       "meaning": "Fast flash: start-up flame sense calibration.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "HB",
+       "title": "Normal",
+       "meaning": "Heartbeat (½ s bright / ½ s dim): normal operation.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "3",
+       "title": "Recycle",
+       "meaning": "Flame failed during run; control retries ignition.",
+       "causes": [
+        "Gas supply",
+        "Pilot burner fault",
+        "Contaminated flame rod",
+        "Poor burner ground"
+       ],
+       "checks": [
+        "Check gas, pilot, flame-sense wiring and ground"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "Flame out of sequence",
+       "meaning": "Flame sensed when it should not be (under 10 s).",
+       "causes": [
+        "Pilot valve leaking"
+       ],
+       "checks": [
+        "If pilot flame is present with no call, replace gas valve; else cycle call for heat"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "7",
+       "title": "Flame sense leakage",
+       "meaning": "Flame sense lead or rod leaking to ground; control waits.",
+       "causes": [
+        "Damaged sense lead",
+        "Rod out of position",
+        "Cracked/tracking ceramic"
+       ],
+       "checks": [
+        "Inspect lead, rod position and ceramic"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "8",
+       "title": "Low 24 V supply",
+       "meaning": "Secondary voltage below about 15.5 VAC; control waits.",
+       "causes": [
+        "Weak/overloaded transformer",
+        "Low line voltage"
+       ],
+       "checks": [
+        "Check transformer and line voltage under full load"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "6+2",
+       "title": "Ignition lockout",
+       "meaning": "Failed trial for ignition; locked out until call for heat is cycled.",
+       "causes": [
+        "Gas supply",
+        "Spark/sense wiring",
+        "Dirty or mispositioned rod",
+        "Ground"
+       ],
+       "checks": [
+        "Check gas, spark, rod and ground; cycle call for heat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "6+3",
+       "title": "Flame-failure lockout",
+       "meaning": "More than 5 flame failures in one call for heat.",
+       "causes": [
+        "Gas supply",
+        "Flame sense problem"
+       ],
+       "checks": [
+        "Check gas, pilot, sense wiring and ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "6+4",
+       "title": "Flame out of sequence >10 s",
+       "meaning": "Out-of-sequence flame over 10 s; soft lockout, auto-reset after 1 hour.",
+       "causes": [
+        "Leaking valve"
+       ],
+       "checks": [
+        "Check for pilot flame; replace valve if present"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "ON",
+       "title": "Self-check soft lockout",
+       "meaning": "Steady on: error found in self-check; auto-reset after 1 hour.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Cycle call for heat; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Empire FAW55IPX manual with S8600H troubleshooting guide",
+       "url": "https://www.empireinsider.com/wp-content/uploads/2025/03/45053-FAW55IPX-2-wall-furnace.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.empireinsider.com/wp-content/uploads/2025/03/45053-FAW55IPX-2-wall-furnace.pdf (S8600H troubleshooting guide, green LED status codes)",
+      "https://empirezoneheat.com/wp-content/uploads/2020/10/37403-5-0620-ENFR-DVC-55IPX-1.pdf"
+     ],
+     "notes": "Older S8600/S8610 modules without an LED give no codes; reset by turning off the valve or power for 1 minute."
+    },
+    {
+     "id": "ign-resideo-s8801",
+     "type": "heater",
+     "name": "Resideo S8801 direct-spark ignition module",
+     "models": [
+      "S8801"
+     ],
+     "codeDisplay": "Single LED on the module; X flashes at 2 Hz, then 2 s off.",
+     "codes": [
+      {
+       "code": "3FAST",
+       "title": "Calibration",
+       "meaning": "Three fast blinks at power-up: test/calibration.",
+       "causes": [],
+       "checks": [
+        "Replace control only if it persists"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "HB",
+       "title": "Normal",
+       "meaning": "Heartbeat: normal sequence.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "RUN",
+       "title": "Flame current readout",
+       "meaning": "About 4 s on, then X flashes = flame current to the nearest µA (run mode).",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "1",
+       "title": "Idle",
+       "meaning": "Control on, no call for heat (continuous-power models).",
+       "causes": [
+        "No W signal if a call is expected"
+       ],
+       "checks": [
+        "Check TH-W terminal and thermostat wiring"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "2",
+       "title": "Retry / ignition lockout",
+       "meaning": "Main burner not detected on trial; after allowed trials, 1-hour soft lockout.",
+       "causes": [
+        "Gas supply",
+        "Spark or sense wiring",
+        "Dirty/misplaced flame rod",
+        "Burner ground"
+       ],
+       "checks": [
+        "Check gas, spark, rod and ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3",
+       "title": "Recycle",
+       "meaning": "Flame lost during run; up to 5 recycles per call then 1-hour lockout.",
+       "causes": [
+        "Gas supply",
+        "Flame sense problem"
+       ],
+       "checks": [
+        "Check gas, flame rod, sense wiring, ground"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "Flame out of sequence",
+       "meaning": "Flame sensed when there should be none.",
+       "causes": [
+        "Leaking gas valve"
+       ],
+       "checks": [
+        "If burner flame present, replace valve; else cycle call; replace control if repeats"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "5",
+       "title": "Pressure switch error",
+       "meaning": "Pressure switch stuck open (blinks with inducer on) or stuck closed (blinks with inducer off).",
+       "causes": [
+        "Blocked vent or hose",
+        "Water in hose",
+        "Failed switch"
+       ],
+       "checks": [
+        "Check switch wiring, hoses and vent"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "6",
+       "title": "Internal error",
+       "meaning": "Internal error; waits for fault to clear.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Cycle call for heat; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "7",
+       "title": "Flame rod shorted",
+       "meaning": "Flame rod shorted to ground.",
+       "causes": [
+        "Damaged lead",
+        "Rod mispositioned",
+        "Cracked ceramic"
+       ],
+       "checks": [
+        "Inspect lead, rod and ceramic"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "8",
+       "title": "Low input voltage",
+       "meaning": "Low supply voltage.",
+       "causes": [
+        "Transformer or line problem"
+       ],
+       "checks": [
+        "Check voltage under full load"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ON",
+       "title": "Permanent lock",
+       "meaning": "Solid on: welded relay contacts detected; all outputs off.",
+       "causes": [
+        "Failed control"
+       ],
+       "checks": [
+        "Replace control"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "S8801 DSI control module installation manual",
+       "url": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/34-00000s/34-00058.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://customer.resideo.com/resources/Techlit/TechLitDocuments/34-00000s/34-00058.pdf (LED status codes, pp.17-18)"
+     ]
+    }
+   ]
+  }
+ ]
+}

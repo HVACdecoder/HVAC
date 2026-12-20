@@ -1,0 +1,343 @@
+{
+ "brands": [
+  {
+   "id": "icp",
+   "name": "ICP",
+   "aliases": [
+    "Heil",
+    "Tempstar",
+    "Comfortmaker",
+    "Arcoaire",
+    "KeepRite",
+    "Day & Night",
+    "Airquest"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "icp-oil-furnace",
+     "label": "ICP oil furnace (OMF/OMV, OLR/OLV and related)",
+     "type": "Oil furnace",
+     "re": "^O(?<grp>[UDHCTML])(?<series>[FRV])(?<input>0[5-9]\\d|1\\d\\d|2[0-5]\\d)(?<plenum>[ABCDEFGJK])(?<cfm>10|12|14|16|20)",
+     "decode": {
+      "grp": {
+       "label": "Configuration",
+       "map": {
+        "U": "Upflow",
+        "D": "Downflow",
+        "H": "Horizontal",
+        "C": "Downflow / horizontal",
+        "T": "Upflow / horizontal",
+        "M": "Multiposition (hi-boy)",
+        "L": "Lo-boy"
+       }
+      },
+      "series": {
+       "label": "Series",
+       "map": {
+        "F": "Front breech (flue)",
+        "R": "Rear breech (flue)",
+        "V": "Variable-speed blower motor"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "plenum": {
+       "label": "Supply plenum size",
+       "map": {
+        "A": "20 x 20 in",
+        "B": "24 x 24 in",
+        "C": "21-1/8 x 21-1/2 in",
+        "D": "19 x 20 in",
+        "E": "19 x 24 in",
+        "F": "20 x 24 in",
+        "G": "22 x 30 in",
+        "J": "16 x 19 in",
+        "K": "17-1/2 x 19 in"
+       }
+      },
+      "cfm": {
+       "label": "Airflow",
+       "map": {
+        "10": "1000 CFM",
+        "12": "1200 CFM",
+        "14": "1400 CFM",
+        "16": "1600 CFM",
+        "20": "2000 CFM"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "ICP OMF/OMV and OLR/OLV product specifications, Model Number Nomenclature (shareddocs.com 44521102801.pdf, 44521102901.pdf)",
+     "tests": [
+      {
+       "in": "OMF098J10",
+       "fields": {
+        "Configuration": "Multiposition (hi-boy)",
+        "Series": "Front breech (flue)",
+        "Heating input": "98,000 BTU/h",
+        "Supply plenum size": "16 x 19 in",
+        "Airflow": "1000 CFM"
+       }
+      },
+      {
+       "in": "OLR112A16",
+       "fields": {
+        "Configuration": "Lo-boy",
+        "Series": "Rear breech (flue)",
+        "Heating input": "112,000 BTU/h",
+        "Airflow": "1600 CFM"
+       }
+      },
+      {
+       "in": "OLV098A12A",
+       "fields": {
+        "Series": "Variable-speed blower motor",
+        "Supply plenum size": "20 x 20 in"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rheem",
+   "name": "Rheem",
+   "aliases": [
+    "Ruud"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "rheem-oil-furnace",
+     "label": "Rheem / Ruud oil furnace (ROCB / ROLB and related)",
+     "type": "Oil furnace",
+     "re": "^(?<brand>R)O(?<series>[LC])(?<design>[A-Z])(?<input>060|072|089|102|118|130)(?<motor>[PE])(?<cool>0[2-5])(?<burner>BF3|BF5|[BCR])?(?<var>M)?",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "R": "Rheem / Ruud"
+       }
+      },
+      "series": {
+       "label": "Configuration",
+       "map": {
+        "L": "Lowboy",
+        "C": "Highboy / horizontal"
+       }
+      },
+      "design": {
+       "label": "Design series"
+      },
+      "input": {
+       "label": "Heating designation (output)",
+       "kind": "kbtu"
+      },
+      "motor": {
+       "label": "Blower motor",
+       "map": {
+        "P": "PSC motor",
+        "*": "see spec sheet"
+       }
+      },
+      "cool": {
+       "label": "Max cooling airflow",
+       "map": {
+        "02": "Up to 2 tons",
+        "03": "Up to 3 tons",
+        "04": "Up to 4 tons",
+        "05": "Up to 5 tons"
+       }
+      },
+      "burner": {
+       "label": "Burner",
+       "map": {
+        "B": "Beckett",
+        "C": "Carlin",
+        "R": "Riello",
+        "BF3": "Riello BF3 direct-vent (DV072)",
+        "BF5": "Riello BF5 direct-vent (DV118)"
+       }
+      },
+      "var": {
+       "label": "Variation",
+       "map": {
+        "M": "Multi flue"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Rheem/Ruud ROCB/ROLB oil furnace specification sheets, Model Number Identification (files.myrheem.com FCCBA56B-5CB2-44D7-87E2-AB4098E5B31D.pdf, ADA3D638-E0EF-46ED-A6BF-CF75FDF1727F.pdf)",
+     "notes": "The burner letter tells you which primary control family to expect (Beckett, Carlin or Riello).",
+     "tests": [
+      {
+       "in": "ROLB072P04B",
+       "fields": {
+        "Configuration": "Lowboy",
+        "Heating designation (output)": "72,000 BTU/h",
+        "Blower motor": "PSC motor",
+        "Max cooling airflow": "Up to 4 tons",
+        "Burner": "Beckett"
+       }
+      },
+      {
+       "in": "ROCB118P05R",
+       "fields": {
+        "Configuration": "Highboy / horizontal",
+        "Heating designation (output)": "118,000 BTU/h",
+        "Burner": "Riello"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "williamson",
+   "name": "Williamson",
+   "aliases": [
+    "Williamson-Thermoflo",
+    "Thermoflo"
+   ],
+   "link": "https://www.williamson-thermoflo.com/williamson/products",
+   "serial": [],
+   "model": [
+    {
+     "id": "williamson-oil-furnace",
+     "label": "Williamson / Thermoflo oil furnace (CHB, CLB, PLB, PMP)",
+     "type": "Oil furnace",
+     "re": "^(?<series>CHB|CLB|PLB|PMP)(?<size>098|105|112|140|210)(?<flue>[FR](?![A-Z]))?(?<drive>VS|DD)?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "CHB": "Centennial high-boy",
+        "CLB": "Centennial low-boy",
+        "PLB": "Packaged low-boy",
+        "PMP": "Packaged multi-position"
+       }
+      },
+      "size": {
+       "label": "Size code (nominal input, x1000 BTU/h)",
+       "kind": "number"
+      },
+      "flue": {
+       "label": "Flue outlet",
+       "map": {
+        "F": "Front",
+        "R": "Rear"
+       }
+      },
+      "drive": {
+       "label": "Blower",
+       "map": {
+        "VS": "Variable-speed (ECM)",
+        "DD": "Multi-speed direct drive"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Williamson CHB/CLB, PLB, PMP oil furnace manuals (williamson-thermoflo.com, 2022-2026) — model designations and rating tables",
+     "notes": "Size code matches the rated input of the standard nozzle (e.g. CHB-105 = 105,000 BTU/h); some sizes have optional higher/lower firing rates.",
+     "tests": [
+      {
+       "in": "CLB-105-F",
+       "fields": {
+        "Series": "Centennial low-boy",
+        "Flue outlet": "Front"
+       }
+      },
+      {
+       "in": "PMP-098-VS",
+       "fields": {
+        "Series": "Packaged multi-position",
+        "Blower": "Variable-speed (ECM)"
+       }
+      },
+      {
+       "in": "PLB-210-DD-R-S2",
+       "fields": {
+        "Series": "Packaged low-boy"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nordyne",
+   "name": "Nordyne",
+   "aliases": [
+    "Intertherm",
+    "Miller",
+    "Frigidaire",
+    "Gibson",
+    "Maytag",
+    "Westinghouse"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "nordyne-oil-o4",
+     "label": "Nordyne / Intertherm / Miller O4 oil furnace",
+     "type": "Oil furnace",
+     "re": "^O4(?<cfg>[HLM])D(?<size>091|105|119|140|168|231)(?<rev>[A-Z])(?<blower>12|14|16|20)(?<flue>[FR])?",
+     "decode": {
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "H": "High boy (upflow/horizontal)",
+        "L": "Low boy",
+        "M": "Downflow / horizontal (multi)"
+       }
+      },
+      "size": {
+       "label": "Size code"
+      },
+      "rev": {
+       "label": "Revision"
+      },
+      "blower": {
+       "label": "Blower size code"
+      },
+      "flue": {
+       "label": "Flue outlet",
+       "map": {
+        "F": "Front",
+        "R": "Rear"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Nordyne O4 oil furnace technical specifications and installation manuals (literature.nordyne.com 295b, 220d, 012d; files.rheem.com a152B, a153B)",
+     "notes": "Series letters from Nordyne's own titles (O4HD High Boy, O4LD Low Boy, O4MD downflow/horizontal); the size and blower codes are shown raw because Nordyne doesn't publish a nomenclature chart for them.",
+     "tests": [
+      {
+       "in": "O4LD-091A-12-RA",
+       "fields": {
+        "Configuration": "Low boy",
+        "Flue outlet": "Rear"
+       }
+      },
+      {
+       "in": "O4HD-140A-14-FB",
+       "fields": {
+        "Configuration": "High boy (upflow/horizontal)",
+        "Flue outlet": "Front"
+       }
+      },
+      {
+       "in": "O4MD-091A-12-FA",
+       "fields": {
+        "Configuration": "Downflow / horizontal (multi)"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1706,7 +1706,7 @@
      "id": "rheem-2019-electric",
      "label": "Rheem Performance electric (XE, 2019 on)",
      "type": "Electric tank water heater",
-     "re": "^XE(?<gal>\\d{2})(?<ht>[TSM])(?<warr>\\d{2})[A-Z]{2}(?<kw>\\d{2})U",
+     "re": "^XE(?<gal>\\d{2})(?<ht>[TSM])(?<warr>\\d{2})[A-GI-Z][A-Z](?<kw>\\d{2})U",
      "decode": {
       "gal": {
        "label": "Capacity",

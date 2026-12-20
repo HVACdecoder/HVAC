@@ -1,0 +1,551 @@
+{
+ "match": [
+  {
+   "equipmentId": "carrier-pkg-res-igc",
+   "prefixes": [
+    "48NL",
+    "48NG",
+    "48NR",
+    "48VL",
+    "48VG",
+    "48VR",
+    "48VT",
+    "48ES",
+    "48EZ",
+    "577C",
+    "577E",
+    "575C",
+    "575E",
+    "677C",
+    "677E",
+    "675C",
+    "705C",
+    "707C",
+    "707E",
+    "PY4G",
+    "PY5G"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SM10-R454B-06.pdf"
+  },
+  {
+   "equipmentId": "carrier-pkg-a2l-dissipation",
+   "prefixes": [
+    "48NL",
+    "48NG",
+    "48NR",
+    "50NL",
+    "50NR",
+    "50NT",
+    "575C",
+    "605C",
+    "675C",
+    "705C",
+    "PY5G",
+    "PH5G"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SM10-R454B-06.pdf"
+  },
+  {
+   "equipmentId": "carrier-rtu-igc",
+   "prefixes": [
+    "48TC"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/48TC-1SM.pdf"
+  },
+  {
+   "equipmentId": "icp-pkg-res-igc",
+   "prefixes": [
+    "PGB4",
+    "PGB5",
+    "WPG5",
+    "PGD4",
+    "PDB4"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SM10-R454B-06.pdf"
+  },
+  {
+   "equipmentId": "icp-pkg-a2l-dissipation",
+   "prefixes": [
+    "PAB4",
+    "PDB4",
+    "PGB4",
+    "PHB4",
+    "WPA5",
+    "WPG5",
+    "WPH5"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SM10-R454B-06.pdf"
+  },
+  {
+   "equipmentId": "trane-pkg-res-ign",
+   "prefixes": [
+    "5YCC",
+    "5YCZ",
+    "4YCA",
+    "A5PG"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX004D-EN_04182026.pdf"
+  },
+  {
+   "equipmentId": "trane-pkg-res-a2l-mcb",
+   "prefixes": [
+    "5YCC",
+    "5YCZ",
+    "5WCC",
+    "5WCZ",
+    "5DCZ",
+    "A5PG",
+    "A5PH",
+    "A5PA"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX004D-EN_04182026.pdf"
+  },
+  {
+   "equipmentId": "trane-pkg-hp-demand-defrost",
+   "prefixes": [
+    "5WCZ",
+    "5DCZ"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX002D-EN_07292026.pdf"
+  },
+  {
+   "equipmentId": "trane-rtu-reliatel-ign",
+   "prefixes": [
+    "YSC",
+    "YHC",
+    "YZC"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/RT-SVX21AD-EN_06172022.pdf"
+  },
+  {
+   "equipmentId": "trane-rtu-reliatel-status",
+   "prefixes": [
+    "YSC",
+    "YHC",
+    "YZC",
+    "TSC",
+    "THC",
+    "TZC",
+    "WSC",
+    "WHC",
+    "WZC"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/RT-SVX21AD-EN_06172022.pdf"
+  },
+  {
+   "equipmentId": "trane-rtu-reliatel-economizer",
+   "prefixes": [
+    "YSC",
+    "YHC",
+    "YZC",
+    "TSC",
+    "THC",
+    "TZC",
+    "WSC",
+    "WHC",
+    "WZC"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/RT-SVX21AD-EN_06172022.pdf"
+  },
+  {
+   "equipmentId": "lennox-rtu-m3-prodigy2",
+   "prefixes": [
+    "LGH",
+    "LCH",
+    "LGT",
+    "LCT",
+    "SGH",
+    "SCH",
+    "SHP",
+    "LHT",
+    "LHH",
+    "KGA",
+    "KCA",
+    "KHA",
+    "KGB",
+    "KCB"
+   ],
+   "source": "https://www.lennox.com/dA/526b549aa6/507242-07f.pdf"
+  },
+  {
+   "equipmentId": "lennox-pkg-res-ignition",
+   "prefixes": [
+    "LRP13G",
+    "LRP14G",
+    "LRP15G",
+    "LRP16G",
+    "LRP14D",
+    "LRP16D"
+   ],
+   "source": "https://www.lennox.com/dA/3dd3167707/100199.pdf"
+  },
+  {
+   "equipmentId": "lennox-pkg-res-hp-defrost",
+   "prefixes": [
+    "LRP13H",
+    "LRP14H",
+    "LRP15H",
+    "LRP16H"
+   ],
+   "source": "https://www.lennox.com/dA/3dd3167707/100199.pdf"
+  },
+  {
+   "equipmentId": "allied-pkg-res-ignition",
+   "prefixes": [
+    "4PGE"
+   ],
+   "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_PACKAGEDUNITS_4PGE-SG13-4PGE-SG15_INSTALLATIONMANUALpdf"
+  },
+  {
+   "equipmentId": "goodman-pkg-pcbag123",
+   "prefixes": [
+    "GPG13",
+    "GPG14",
+    "GPG15",
+    "GPGM3",
+    "APG13",
+    "APG14",
+    "APG15",
+    "APGM3"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6300017.pdf"
+  },
+  {
+   "equipmentId": "goodman-pkg-pcbag127",
+   "prefixes": [
+    "GPGM5",
+    "APGM5",
+    "GPG16",
+    "APG16"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6300017.pdf"
+  },
+  {
+   "equipmentId": "goodman-pkg-r32-a2l",
+   "prefixes": [
+    "GPGM3",
+    "GPGM5",
+    "GPUM3",
+    "APGM3",
+    "APGM5",
+    "APUM3"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6300017.pdf"
+  },
+  {
+   "equipmentId": "daikin-pkg-dp-ignition",
+   "prefixes": [
+    "DP3GM",
+    "DP5GM",
+    "DP13GM",
+    "DP14GM",
+    "DP15GM",
+    "DP16GM"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6300017.pdf"
+  },
+  {
+   "equipmentId": "rheem-pkg-ifc",
+   "prefixes": [
+    "RKNL",
+    "RKPL",
+    "RKKL",
+    "RKKN",
+    "RKNN",
+    "RKPN",
+    "RRNL",
+    "RRPL",
+    "RRRL"
+   ],
+   "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/GE_Package/IO/92-23577-75-02_RKNL_RKPL.pdf"
+  },
+  {
+   "equipmentId": "rheem-pkg-comfort-alert",
+   "prefixes": [
+    "RRRL"
+   ],
+   "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/GE_Package/IO/92-21916-30-09_RRNL_RRPL_RRRL.pdf"
+  },
+  {
+   "equipmentId": "rheem-pkg-hp-defrost",
+   "prefixes": [
+    "RQPM",
+    "RQNM",
+    "RQRM"
+   ],
+   "source": "https://cdn.globalimageserver.com/FetchDocument.aspx?ID=6C601F9E-CEE1-460C-BBE1-B25EBA69E098"
+  },
+  {
+   "equipmentId": "rheem-rtu-renaissance-rtuc",
+   "prefixes": [
+    "RGED"
+   ],
+   "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/Renaissance/pdfs/GED/92-106166-01-04%20Rev%204.pdf"
+  },
+  {
+   "equipmentId": "york-pkg-res-dsi",
+   "prefixes": [
+    "PCG4",
+    "PG5"
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/pg5_1_230_installguide.pdf"
+  },
+  {
+   "equipmentId": "york-rtu-icb",
+   "prefixes": [
+    "ZJ037",
+    "ZJ049",
+    "ZJ061",
+    "ZJ078",
+    "ZJ090",
+    "ZJ102",
+    "ZJ120",
+    "ZJ150",
+    "ZF078",
+    "ZF090",
+    "ZF102",
+    "ZF120",
+    "ZF150"
+   ],
+   "source": "https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/ogbky9s9EiSWUCh95gnGhA/content"
+  },
+  {
+   "equipmentId": "york-rtu-icb-extended",
+   "prefixes": [
+    "ZXA7",
+    "ZX08",
+    "ZX10",
+    "ZX12",
+    "ZX14"
+   ],
+   "source": "https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/59W6Lw~IuTpIE~PJjxuiWw/content"
+  },
+  {
+   "equipmentId": "nordyne-pkg-r8ge-hsi",
+   "prefixes": [
+    "R8GE"
+   ],
+   "source": "https://files.rheem.com/hvaclitfiles/documents/zzzzzzzz.zzz/c0376fd3-95ac-b865-920f-e448f9182dff.pdf"
+  },
+  {
+   "equipmentId": "nordyne-pkg-r6gp-6ton",
+   "prefixes": [
+    "R6GP072"
+   ],
+   "source": "https://files.rheem.com/hvaclitfiles/documents/fn50lz1i.jtd/a19d4819-1e22-496e-8cfd-4bf3831bd9b2.pdf"
+  },
+  {
+   "equipmentId": "nordyne-pkg-r6gp-large",
+   "prefixes": [
+    "R6GP090",
+    "R6GP120"
+   ],
+   "source": "https://files.rheem.com/hvaclitfiles/documents/fn50lz1i.jtd/a19d4819-1e22-496e-8cfd-4bf3831bd9b2.pdf"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [],
+   "prefixes": [
+    "50NT",
+    "50VT",
+    "50VR",
+    "50ES",
+    "50EZ",
+    "605C",
+    "607C",
+    "607E",
+    "PH4G",
+    "PH5G",
+    "PHB4",
+    "WPH5"
+   ],
+   "name": "Defrost speed-up (forced defrost)",
+   "purpose": "Forces a defrost on the heat pump defrost board to check reversing valve, defrost relay and supplemental heat.",
+   "steps": [
+    "Run the unit in heat mode (T1 on the board must be energized).",
+    "Jumper the DFT input so the board sees a cold coil (or let the defrost thermostat close).",
+    "Short the two speed-up pins with an insulated screwdriver - timing runs 256x faster (30-min setting about 7 s, 90-min about 21 s).",
+    "Remove the short the moment the unit shifts into defrost, or the 10-minute defrost timer is sped through in about 2 s.",
+    "Check 24 V between C and W2 to confirm the defrost relay closed (W2 and O energized)."
+   ],
+   "exit": "Defrost ends when the defrost thermostat opens or after 10 minutes. Remove the DFT jumper afterwards.",
+   "warnings": [
+    "Board is in a live control box; shorting the speed-up pins to other terminals damages the board."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SM10-R454B-06.pdf (Defrost Control Board - Defrost Speedup)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-pkg-a2l-dissipation",
+    "icp-pkg-a2l-dissipation"
+   ],
+   "prefixes": [],
+   "name": "Dissipation system test (DSB test button)",
+   "purpose": "Runs the R-454B leak dissipation sequence for 60 s to verify blower on / compressor and heat off.",
+   "steps": [
+    "Remove the control access panel to reach the dissipation board (DSB).",
+    "Press the TEST button for about 1 second (1-4 s) - the board enters dissipation mode for 60 seconds.",
+    "Verify the required checks: with no call blower on; with cool call compressor off and blower on; with heat call heat off and blower on.",
+    "Do not hold the button 30 s or more (gives flash code 6)."
+   ],
+   "exit": "Ends automatically after 60 seconds.",
+   "warnings": [
+    "Holding the button longer than 4 s changes the function (5-29 s shows history; 3 quick presses clear history)."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/48NL-01SI.pdf (Test Button, Tables 3-4)"
+  },
+  {
+   "equipmentIds": [
+    "trane-pkg-res-a2l-mcb"
+   ],
+   "prefixes": [],
+   "name": "Refrigerant detection system verification",
+   "purpose": "Checks that the mitigation board actuates all mitigation actions (blower on, compressor/heat disabled).",
+   "steps": [
+    "Locate the mitigation control board (MCB) inside the unit.",
+    "Short the two TEST pins on the MCB header.",
+    "Verify the blower runs and compressor/heat are locked out.",
+    "If an action does not occur, check field wiring and read the MCB green/amber LED code."
+   ],
+   "exit": "Mitigation actions run for about 5 minutes and then end.",
+   "warnings": [],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX004D-EN_04182026.pdf (Verification of Mitigation Actions)"
+  },
+  {
+   "equipmentIds": [
+    "trane-pkg-hp-demand-defrost"
+   ],
+   "prefixes": [
+    "5WCZ",
+    "5DCZ"
+   ],
+   "name": "Forced defrost / test speed-up",
+   "purpose": "Starts a defrost or speeds board timings to check the demand defrost control.",
+   "steps": [
+    "With the unit running in heat, short FRC_DFT to TEST_COMMON for about 2 seconds to start a forced defrost; remove the short once defrost starts.",
+    "To speed up all defrost board timings, short TST to TEST_COMMON.",
+    "If defrost does not start with 24 V present at R-B and Y-B, replace the control."
+   ],
+   "exit": "Defrost ends on coil temperature or time; remove all test shorts.",
+   "warnings": [
+    "Leaving TST shorted makes the LED flash very fast / appear on."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX002D-EN_07292026.pdf (Defrost control PIN identification, Table 15)"
+  },
+  {
+   "equipmentIds": [
+    "trane-rtu-reliatel-ign",
+    "trane-rtu-reliatel-status",
+    "trane-rtu-reliatel-economizer"
+   ],
+   "prefixes": [
+    "YSC",
+    "YHC",
+    "YZC",
+    "TSC",
+    "THC",
+    "TZC",
+    "WSC",
+    "WHC",
+    "WZC"
+   ],
+   "name": "ReliaTel service test (step / resistance / auto)",
+   "purpose": "Runs fan, economizer, cooling stages, reheat and heating stages one at a time for start-up and troubleshooting.",
+   "steps": [
+    "Step test: momentarily short LTB TEST 1 and TEST 2 for 2-3 seconds; each short advances one step (fan/min vent, economizer open, cool 1, cool 2, cool 3, reheat, heat 1, heat 2). Up to 1 hour per step.",
+    "Resistance test: place a fixed resistor across TEST 1-TEST 2 to pick a step (2.2k fan, 3.3k econ, 4.7k cool 1, 6.8k cool 2, 8.2k cool 3, 33k reheat, 10k heat 1, 15k heat 2).",
+    "Auto test: leave a jumper across the test terminals - steps change every 30 seconds (not recommended for start-up).",
+    "The RTRM Liteport LED blinks while test mode is active; steps for options not installed are skipped."
+   ],
+   "exit": "Ends automatically after about 1 hour, or open the main disconnect. Liteport LED returns to steady and the unit goes back to normal control.",
+   "warnings": [
+    "Live electrical components - use proper PPE."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/RT-SVX21AD-EN_06172022.pdf (Test Modes, Table 16 Service test guide)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-rtu-m3-prodigy2"
+   ],
+   "prefixes": [],
+   "name": "M3 service test menu",
+   "purpose": "Energizes individual cooling, heating, blower, damper, fan and dehumidifier outputs from the controller.",
+   "steps": [
+    "On the M3 display press SELECT and go to SERVICE > TEST.",
+    "Pick COOL (1-4), HEAT (1-4), BLOWER (high/low), DAMPER position, EXHAUST, FANS, DEHUMIDIFIER or OUTPUTS > SERVICE RELAY.",
+    "Watch the readout (RAT/DAT and CFM if Smart Airflow is enabled) while the stage runs.",
+    "Heartbeat LED shows steady green while the unit is in configuration/test mode."
+   ],
+   "exit": "Press BACK to leave the test item; the controller returns to normal operation.",
+   "warnings": [],
+   "source": "https://www.lennox.com/dA/2b19b90e67/1069914%7E507241-07b.pdf (Table 6 Menu Interface - SERVICE > TEST)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-pkg-res-hp-defrost"
+   ],
+   "prefixes": [
+    "LRP13H",
+    "LRP15H",
+    "LRP14H",
+    "LRP16H"
+   ],
+   "name": "Defrost test (TEST pins)",
+   "purpose": "Forces a defrost on the heat pump defrost board and resets a pressure-switch lockout.",
+   "steps": [
+    "Unit must be in heating with the defrost thermostat closed or jumpered (time/temperature board).",
+    "Place the jumper across the TEST pins for 2 seconds - the control enters defrost.",
+    "Remove the jumper within 5 more seconds to let the defrost run until the defrost thermostat opens or 14 minutes pass.",
+    "On early boards set the defrost interval jumper to 90 minutes before testing.",
+    "A 0.5-2 second short on TEST pins also clears a 5-strike pressure switch lockout."
+   ],
+   "exit": "Defrost ends on the defrost thermostat or the 14-minute limit; leaving the jumper on longer than 7 s cancels the test until it is removed and reapplied.",
+   "warnings": [
+    "If an ambient or coil sensor fault exists the demand board will not run TEST mode."
+   ],
+   "source": "https://www.lennox.com/dA/3dd3167707/100199.pdf (Defrost Control / Demand Defrost System)"
+  },
+  {
+   "equipmentIds": [
+    "rheem-pkg-hp-defrost"
+   ],
+   "prefixes": [
+    "RQPM",
+    "RQNM",
+    "RQRM"
+   ],
+   "name": "Defrost test mode (TEST pins)",
+   "purpose": "Speeds all defrost timers 240x and forces a manual defrost.",
+   "steps": [
+    "Set the thermostat to heat with a call for heat.",
+    "Short the TEST pins on the demand defrost control - the enable temperature is ignored and timers run 240x faster.",
+    "Remove the short when the system switches into defrost.",
+    "Short the TEST pins again to end the defrost immediately if needed."
+   ],
+   "exit": "Defrost ends at 14 minutes or at the termination temperature (default 70 F).",
+   "warnings": [],
+   "source": "https://cdn.globalimageserver.com/FetchDocument.aspx?ID=6C601F9E-CEE1-460C-BBE1-B25EBA69E098 (Test Mode, Trouble shooting demand defrost)"
+  },
+  {
+   "equipmentIds": [],
+   "prefixes": [
+    "Q6SD"
+   ],
+   "name": "Defrost board test / speed-up",
+   "purpose": "Checks defrost operation on Nordyne package heat pumps.",
+   "steps": [
+    "Confirm 24 V between R and C on the defrost board.",
+    "Jumper the T2-DFT test pins so the board sees a closed defrost thermostat (with compressor running).",
+    "With the compressor running in heat, jumper TEST to C on the terminal strip - defrost starts in 5, 10 or 15 s depending on the 30/60/90-minute pin.",
+    "Removing the jumper early lets the board finish a normal defrost."
+   ],
+   "exit": "Defrost ends when the coil reaches about 68 F or after 10 minutes.",
+   "warnings": [
+    "The test bypasses the compressor off-delay."
+   ],
+   "source": "https://files.rheem.com/LiteratureArchive/708869a.pdf (Defrost control board operation and testing)"
+  }
+ ],
+ "none": []
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "part": "run capacitor",
+  "text": "Replace a PSC motor run capacitor with an exact microfarad (MFD) match within \u00b16% of the rating on the motor plate. The capacitor voltage rating may be equal to or higher than the motor requirement but never lower (most are 370 or 440 VAC), and the frequency rating must match the motor. Always replace the run capacitor when a PSC motor is replaced, and never assume two motors use the same capacitor rating.",
+  "source": "https://www.regalrexnord.com/-/media/project/rglb/regalbeloit/files/motor-mastery-university-training/motor-minute/run-capacitor-ratings-and-replacement.pdf"
+ },
+ {
+  "part": "blower motor",
+  "text": "Genteq Evergreen IM replaces a PSC direct-drive indoor blower motor (not an existing ECM other than another Evergreen IM). Choose the 1/2 HP unit for 1/5-1/2 HP PSC motors and the 1 HP unit for 1/2-1 HP; set 115 or 230 VAC with the supplied jumper; rotation is auto-sensed (defaults CCW); speed taps are driven by 24 VAC thermostat signals, not line voltage; NEMA 48 frame with belly-band mount.",
+  "source": "https://www.electricmotorwarehouse.com/content/PDF/EvergreenIMManual.pdf",
+  "note": "Genteq/Regal Beloit manual GTQ-8004; file is hosted by a distributor"
+ },
+ {
+  "part": "blower motor",
+  "text": "Genteq Endura PRO (1/3-1 HP; 115, 208-230 or 277 VAC; 600-1100 rpm; up to five 24 VAC constant-torque taps) is a direct drop-in replacement for the X13 constant-torque ECM, using the same connector block; X13 programs can be imported in ECM Toolbox.",
+  "source": "https://www.regalrexnord.com/-/media/project/rglb/regalbeloit/files/genteq-technical-files/endurapro.pdf"
+ },
+ {
+  "part": "condenser fan motor",
+  "text": "Nidec/US Motors RESCUE condenser fan and direct-drive blower motors are multi-horsepower rated, so one motor covers several horsepower applications; mounting options include all-angle, flex (Kit 44), belly band (Kit 17) and resilient (2.5 in hub rings). Match voltage, rpm and rotation to the original motor nameplate.",
+  "source": "https://acim.nidec.com/motors/usmotors/Industry-Applications/HVAC/HVAC-RESCUE-Motors"
+ },
+ {
+  "part": "inducer motor",
+  "text": "Mars draft inducer blower assemblies are built as drop-in, exact replacements for the listed OEM assembly numbers; match the OEM number (and its HP, voltage, rpm and capacitor) rather than substituting by size alone.",
+  "source": "https://rectorseal.bynder.com/m/943f92ce36c308ec/original/draft_inducers_new-pdf.pdf"
+ },
+ {
+  "part": "hot surface igniter",
+  "text": "White-Rodgers HotRod 21D64-2 and HotRod EX 21D64-44 are 120 V silicon nitride kits that replace most silicon carbide hot surface igniters (170+ and 275+ applications). Both include a universal and a standard bracket, ceramic wire nuts and stripped-end leads (15.5 in / 14.5 in) that are spliced in.",
+  "source": "https://copeland.com/documents/hotrod-universal-hot-surface-ignitors-spec-sheet-en-us-3583556.pdf"
+ },
+ {
+  "part": "control board",
+  "text": "White-Rodgers universal single-stage IFCs: 50M56X-843 (PSC and ECMx, includes 120 V ignitor, replaces 550+ part numbers), 50A55-843 (PSC), 50A65-843 (PSC, 80 V ignitor); two-stage 21M51U-843 (PSC) and 21V51U-843 (variable speed). Direct OEM-mounting versions (-707/-743/-751/-820 suffixes) exist for Goodman, Carrier/ICP, Trane, Lennox and York.",
+  "source": "https://d1-live.copeland.com/documents/furnace-controls-reference-guide-en-6264134.pdf"
+ },
+ {
+  "part": "ignition module",
+  "text": "White-Rodgers 50D50U-843 ALL-SPARK is a universal non-integrated module configurable for 24 V intermittent pilot (IP) or direct spark ignition (DSI) and replaces 1000+ part numbers; 50E47U-843 is the universal non-integrated hot surface ignition module (24 V, 120 V or 240 V ignitor).",
+  "source": "https://d1-live.copeland.com/documents/furnace-controls-reference-guide-en-6264134.pdf"
+ },
+ {
+  "part": "defrost board",
+  "text": "White-Rodgers 47D01U-843 is a universal single-stage heat pump defrost control with selectable demand or timed defrost, one-button setup for Carrier systems, and brownout and short-cycle protection (PSC outdoor fan).",
+  "source": "https://www.copeland.com/documents/white-rodgers-replacement-parts-for-carrier-icp-branded-equipment-en-7089106.pdf"
+ },
+ {
+  "part": "contactor",
+  "text": "White-Rodgers 49M11-843 SureSwitch is a sealed multi-volt contactor upgrade (24 VAC or 120/208/240 VAC coil, 50/60 Hz) for single-phase AC and refrigeration up to 5 tons/40 A, replacing 1, 1.5 or 2 pole contactors (1 switched, 1 shunt contact).",
+  "source": "https://www.copeland.com/documents/white-rodgers-replacement-parts-for-carrier-icp-branded-equipment-en-7089106.pdf"
+ },
+ {
+  "part": "gas valve",
+  "text": "Resideo publishes its gas valve cross-references as recommendations: confirm ignition type (standing pilot, intermittent pilot, HSI/DSI), stages, gas type and pipe size against the installation instructions before installing a universal valve. White-Rodgers 36J24-614/36J55-614/36C94-303 universal valves include LP conversion kits.",
+  "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/67-0000s/67-7518.pdf"
+ }
+]

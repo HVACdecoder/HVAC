@@ -1,0 +1,277 @@
+{
+ "brands": [
+  {
+   "id": "navien",
+   "name": "Navien",
+   "aliases": [],
+   "model": [
+    {
+     "id": "navien-nfb-boiler",
+     "label": "Navien NFB fire-tube boiler",
+     "type": "Gas condensing boiler (heat only)",
+     "re": "^(?<series>NFB)(?<input>301|399)(?<gen>C)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "NFB": "NFB fire-tube condensing boiler"
+       }
+      },
+      "input": {
+       "label": "Max heating input",
+       "kind": "kbtu"
+      },
+      "gen": {
+       "label": "Generation",
+       "map": {
+        "C": "C (commercial-size, touchscreen)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://www.navieninc.com/downloads/nfb-c-installation-and-operation-manual-en/download (Space Heating Specifications: NFB-301C 301 MBH max input)",
+     "tests": [
+      {
+       "in": "NFB-301C",
+       "fields": {
+        "Max heating input": "301,000 BTU/h"
+       }
+      },
+      {
+       "in": "NFB-399C",
+       "fields": {
+        "Generation": "C (commercial-size, touchscreen)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "navien-nfc-h-combi",
+     "label": "Navien NFC-H combi boiler",
+     "type": "Gas condensing combi boiler",
+     "re": "^(?<series>NFC)(?<dhw>250)(?<input>175|200)(?<gen>H)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "NFC": "NFC fire-tube combi boiler"
+       }
+      },
+      "dhw": {
+       "label": "DHW input",
+       "kind": "kbtu"
+      },
+      "input": {
+       "label": "Space heating input",
+       "kind": "kbtu"
+      },
+      "gen": {
+       "label": "Generation",
+       "map": {
+        "H": "H series"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://www.navieninc.com/downloads/nfc-h-series-installation-manual-en/download (models NFC-250/175H, NFC-250/200H)",
+     "tests": [
+      {
+       "in": "NFC-250/175H",
+       "fields": {
+        "Space heating input": "175,000 BTU/h",
+        "DHW input": "250,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aosmith",
+   "name": "A. O. Smith",
+   "aliases": [
+    "Lochinvar",
+    "Lochinvar Knight"
+   ],
+   "model": [
+    {
+     "id": "lochinvar-knight-kb-wb",
+     "label": "Lochinvar Knight boiler (floor KB / wall WB)",
+     "type": "Gas condensing boiler",
+     "re": "^(?<series>KB|WB)(?<gas>[NL])(?<input>051|080|081|105|106|150|151|210|211|285|286)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "KB": "Knight floor-standing boiler",
+        "WB": "Knight wall-mount boiler"
+       }
+      },
+      "gas": {
+       "label": "Gas type",
+       "map": {
+        "N": "Natural gas",
+        "L": "LP (propane)"
+       }
+      },
+      "input": {
+       "label": "Max input (MBH)",
+       "kind": "number",
+       "unit": "MBH"
+      }
+     },
+     "confidence": "high",
+     "source": "https://www.lochinvar.com/lit/KB-I-O-16.pdf (ratings table: KBN080 = 80 MBH; change N to L for LP); https://www.lochinvar.com/lit/WBII-I-O%20Rev%20J.pdf (WBN051-WBN211 ratings)",
+     "notes": "The number is close to, not exactly, the MBH input on some generations (e.g. WBN051 = 50 MBH).",
+     "tests": [
+      {
+       "in": "KBN080",
+       "fields": {
+        "Series": "Knight floor-standing boiler",
+        "Gas type": "Natural gas"
+       }
+      },
+      {
+       "in": "WBL151",
+       "fields": {
+        "Gas type": "LP (propane)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "burnham",
+   "name": "Burnham / U.S. Boiler Company",
+   "aliases": [
+    "Burnham",
+    "U.S. Boiler",
+    "US Boiler",
+    "U.S. Boiler Company",
+    "Burnham Hydronics"
+   ],
+   "model": [
+    {
+     "id": "burnham-alpine-commercial",
+     "label": "Alpine commercial condensing boiler",
+     "type": "Gas condensing boiler",
+     "re": "^(?<series>ALP)(?<input>399|500|600|700|800)(?<rev>C)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "ALP": "Alpine condensing boiler"
+       }
+      },
+      "input": {
+       "label": "Input",
+       "kind": "kbtu"
+      },
+      "rev": {
+       "label": "Model generation",
+       "map": {
+        "C": "C (commercial, Sage2.2)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://www.usboiler.net/wp-content/uploads/2020/06/Alpine-Commercial-Troubleshooting.pdf (cover: size range 399 MBH through 800 MBH, ALP399C-ALP800C)",
+     "tests": [
+      {
+       "in": "ALP399C",
+       "fields": {
+        "Input": "399,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weil-mclain",
+   "name": "Weil-McLain",
+   "aliases": [
+    "Weil McLain",
+    "WeilMcLain",
+    "Weil-Mclain"
+   ],
+   "model": [
+    {
+     "id": "weil-mclain-wm97",
+     "label": "Weil-McLain WM97+ condensing boiler",
+     "type": "Gas condensing boiler",
+     "re": "^(?<series>WM97)\\+?(?<input>70|110|155)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "WM97": "WM97+ condensing boiler"
+       }
+      },
+      "input": {
+       "label": "Input",
+       "kind": "kbtu"
+      }
+     },
+     "confidence": "high",
+     "source": "https://www.weil-mclain.com/wp-content/uploads/WM97-Series-2-Boiler-Manual.pdf (Ratings, Figure 147: 70-CT 70,000 / 110-CT 110,000 / 155-CT 155,000 Btuh)",
+     "tests": [
+      {
+       "in": "WM97+110",
+       "fields": {
+        "Input": "110,000 BTU/h"
+       }
+      },
+      {
+       "in": "WM97+70 CT",
+       "fields": {
+        "Input": "70,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rinnai",
+   "name": "Rinnai",
+   "aliases": [],
+   "model": [
+    {
+     "id": "rinnai-i-series-combi",
+     "label": "Rinnai I-Series condensing combi boiler",
+     "type": "Gas condensing combi boiler",
+     "re": "^I(?<ch>060|090|120)(?<kind>C)$",
+     "decode": {
+      "ch": {
+       "label": "Max CH input",
+       "map": {
+        "060": "60,000 BTU/h",
+        "090": "90,000 BTU/h",
+        "120": "120,000 BTU/h"
+       }
+      },
+      "kind": {
+       "label": "Type",
+       "map": {
+        "C": "Combi (CH + DHW)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://media.rinnai.us/salsify_asset/s-63ae550b-9d94-41b2-b003-efa62729ded5/800000111-I-Series%20Condensing%20Combi%20Boiler%20Installation%20and%20Operation%20Manual.pdf (specifications: CH max 60,000 / 90,000 / 120,000 Btu/h; DHW max 160,000 / 199,000)",
+     "tests": [
+      {
+       "in": "i090C",
+       "fields": {
+        "Max CH input": "90,000 BTU/h",
+        "Type": "Combi (CH + DHW)"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

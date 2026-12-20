@@ -1,0 +1,158 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "navien-boiler-nfc-h"
+   ],
+   "prefixes": [
+    "NFC250175H",
+    "NFC250200H"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Front panel display",
+   "how": [
+    "Press the Menu button.",
+    "Select 4. Error History.",
+    "The 10 most recent errors are listed, newest at the top."
+   ],
+   "source": "https://www.navieninc.com/downloads/nfc-h-series-installation-manual-en/download (11.5.4 Viewing Error History)"
+  },
+  {
+   "equipmentIds": [
+    "navien-boiler-nfb-c"
+   ],
+   "prefixes": [
+    "NFB301C",
+    "NFB399C"
+   ],
+   "status": "last-n",
+   "where": "Touchscreen",
+   "how": [
+    "Tap the status display when an error shows, then tap Open to see the history (code, time, total run time).",
+    "Or tap the EMS button, then Error at the top right."
+   ],
+   "source": "https://www.navieninc.com/downloads/nfb-c-installation-and-operation-manual-en/download (11.5.4 Viewing Error History, p.95-96)"
+  },
+  {
+   "equipmentIds": [
+    "triangle-prestige-ctrlmax"
+   ],
+   "status": "last-n",
+   "count": 8,
+   "where": "CTRLMax display - Lockout History",
+   "how": [
+    "From the menu, open Lockout History.",
+    "Six lines show at once: lockout description and how long ago it happened.",
+    "Use Up/Down to pick one and OK for Lockout Details (heating call, blower speed and other values at the time)."
+   ],
+   "source": "https://cdn.triangletube.com/wp-content/uploads/2021/08/10180622/2019-06-Prestige-Solo-Installation_Maintenance-Manual.pdf (9.12 Boiler Information / Lockout History, p.51)"
+  },
+  {
+   "equipmentIds": [
+    "viessmann-vitodens-100-b1ha"
+   ],
+   "status": "last-n",
+   "where": "Boiler control display",
+   "how": [
+    "Tap MODE.",
+    "Scroll until CONFI flashes, press OK (P shows at left).",
+    "Select 10 and press OK.",
+    "Scroll through the fault history with the arrows."
+   ],
+   "clear": [
+    "Press and hold R until R flashes."
+   ],
+   "source": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b1ha/vitodens_100-b1ha_is.pdf/_jcr_content/renditions/original.media_file.inline.file/vitodens_100-b1ha_is.pdf (Calling Up Fault History, p.62)"
+  },
+  {
+   "equipmentIds": [
+    "lochinvar-knight-kb-smart-2007"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "SMART SYSTEM display, parameter C4",
+   "how": [
+    "Enter the control's programming mode (user code 0704 or installer code 5309).",
+    "Open parameter C4 'Show Last 10 Errors' - each error has date and time."
+   ],
+   "clear": [
+    "Installer: parameter D1 'Reset Last 10 Errors', press RESET."
+   ],
+   "notes": "Also logs the last 10 turn-off (blocking) functions.",
+   "source": "https://lochinvar.com/lit/KB-SER-08.pdf (parameters C4 and D1, p.17-18) and KB-I-O-16 'Error logging'"
+  },
+  {
+   "equipmentIds": [
+    "weil-mclain-wm97-plus"
+   ],
+   "status": "last-n",
+   "count": 3,
+   "where": "Control display - DIAGNOSTICS > ERRORS",
+   "how": [
+    "Hold UP and DOWN 7 s for the installer menus.",
+    "Go to DIAGNOSTICS > ERRORS.",
+    "Open LOCKOUT HISTORY 1 (newest), 2 or 3 to see time/date, status, manual or auto reset, and the inputs, outputs and temperatures at that moment.",
+    "Manual Reset Cnt / Auto Reset Cnt show how many lockouts have occurred."
+   ],
+   "clear": [
+    "In DIAGNOSTICS, hold the left and right arrows 5 s - this deletes ALL history; reset counters one by one to keep the rest."
+   ],
+   "source": "https://www.weil-mclain.com/wp-content/uploads/WM97-Series-2-Boiler-Manual.pdf (Diagnostics menu table, p.88-90)"
+  },
+  {
+   "equipmentIds": [
+    "rinnai-i-series-boiler"
+   ],
+   "status": "last-n",
+   "count": 9,
+   "where": "Boiler controller display",
+   "how": [
+    "Hold the Domestic Hot Water button for 2 s, then also press Up (both together).",
+    "The last nine codes flash one after another.",
+    "FFF in the list marks where a technician recorded service."
+   ],
+   "clear": [],
+   "notes": "Exit the same way (hold DHW 2 s, then Up).",
+   "source": "https://media.rinnai.us/salsify_asset/s-63ae550b-9d94-41b2-b003-efa62729ded5/800000111-I-Series%20Condensing%20Combi%20Boiler%20Installation%20and%20Operation%20Manual.pdf (12.8 Diagnostic Codes, p.100)"
+  },
+  {
+   "equipmentIds": [
+    "burnham-alpine-commercial-sage22"
+   ],
+   "status": "current-only",
+   "where": "Touchscreen - blinking Help button",
+   "how": [
+    "When the display is red, tap the blinking Help button to see the active soft or hard lockout and its cause."
+   ],
+   "notes": "Only the active fault display is documented in this troubleshooting section; any lockout history screen is not described there.",
+   "source": "https://www.usboiler.net/wp-content/uploads/2020/06/Alpine-Commercial-Troubleshooting.pdf (XII.F/G)"
+  },
+  {
+   "equipmentIds": [
+    "beckett-genisys-7505"
+   ],
+   "status": "last-n",
+   "count": 15,
+   "where": "Beckett GeniSys Contractor Tool (52082U) display",
+   "how": [
+    "Connect the GeniSys Contractor Tool to the control.",
+    "View the burner cycle history (15 cycles) and current status/cad cell reading."
+   ],
+   "notes": "Without the tool only the status lights show the current state.",
+   "source": "https://www.beckettcorp.com/wp-content/uploads/2022/05/61658-GeniSys-7505-Product-Sheet-R13.pdf"
+  },
+  {
+   "equipmentIds": [
+    "resideo-s8910u-hsi"
+   ],
+   "status": "current-only",
+   "where": "Module status LED",
+   "how": [
+    "Look at the LED during the call for heat: heartbeat = normal; 1, 2 or 3 flashes = fault."
+   ],
+   "notes": "Status is lost when the call for heat ends or power is cut - read it before cycling the thermostat.",
+   "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-0845.pdf (Status LED, p.14)"
+  }
+ ]
+}
