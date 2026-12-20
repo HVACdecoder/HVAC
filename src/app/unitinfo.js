@@ -3,7 +3,9 @@
 (function () {
   let TM = null, D = null;
   const ready = [];
-  fetch('testmodes.json').then(r => r.json()).then(d => { TM = d; ready.splice(0).forEach(f => f()); }).catch(() => {});
+  let WIR = null;
+  const wirP = fetch('wiring.json').then(r => r.json()).then(d => { WIR = d; }).catch(() => {});
+  fetch('testmodes.json').then(r => r.json()).then(d => wirP.then(() => { TM = d; ready.splice(0).forEach(f => f()); })).catch(() => {});
   let DL = null; fetch('decoders.json').then(r => r.json()).then(d => { DL = d; }).catch(() => {});
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clean = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -144,6 +146,29 @@
       <p>${src}</p></details>`;
   }
 
+  // Wiring diagram and control-board chart (LED/flash codes, DIP switches) links, opened at the page found in the PDF
+  function wiringHtml(brandId, model) {
+    if (!WIR) return '';
+    const rows = WIR.w;
+    let hits = brandId ? best(rows.filter(r => r[0] === brandId), model, r => r[1]) : [];
+    if (!hits.length) hits = best(rows, model, r => r[1]).filter(r => r[1].some(p => p.length >= 5 && model.startsWith(p)));
+    if (!hits.length) return '';
+    // rank: title naming more of this exact model first; kits, accessories and checklists last
+    const lcp = (a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i; };
+    const score = r => { const toks = r[3].toUpperCase().replace(/[^A-Z0-9 ]/g, ' ').split(/\s+/).filter(t => t.length >= 4); let m = 0; for (const t of toks) m = Math.max(m, lcp(model, t)); return m - (/\bkit\b|accessor|checklist|thermostat|field wiring|propane|lp\/|high altitude/i.test(r[3]) ? 20 : 0) + (r[5] ? 0 : 0.5); };
+    hits = hits.map(r => [r, score(r)]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    const pick = kinds => { const seen = new Set(); return hits.filter(r => kinds.includes(r[2])).filter(r => { const k = WIR.u[r[4]] + '#' + r[5], k2 = r[3].toUpperCase(); if (seen.has(k) || seen.has(k2)) return false; seen.add(k2); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 3); };
+    const wir = pick(['w', 'x']), brd = pick(['b', 'x']);
+    const a = r => { const u = WIR.u[r[4]], pg = r[5]; return `<li><a href="${esc(u + (pg ? '#page=' + pg : ''))}" target="_blank" rel="noopener">${esc(r[3])}</a>${pg ? ` <span class="meta">— page ${pg}</span>` : ''}</li>`; };
+    const h = [];
+    if (wir.length) h.push(`<p><b>Wiring diagram</b></p><ul class="wir">${wir.map(a).join('')}</ul>`);
+    const brdOnly = brd.filter(r => !wir.includes(r));
+    if (brdOnly.length) h.push(`<p><b>Control board chart</b> <span class="meta">(LED / flash codes, DIP switches)</span></p><ul class="wir">${brdOnly.map(a).join('')}</ul>`);
+    else if (brd.length) h.push('<p class="meta">The board codes are on the same page as the wiring diagram.</p>');
+    h.push('<p class="meta">Links open the manufacturer\'s PDF at the page found automatically. If it isn\'t the diagram, look a page or two either side — the unit\'s own label is always the final word.</p>');
+    return h.join('');
+  }
+
   function html({ brandId, model }) {
     const mdl = clean(model);
     if (mdl.length < 4) return '';
@@ -186,6 +211,7 @@
         h.push(`<details class="box tm"${st.length === 1 ? ' open' : ''}><summary><b>${esc(head)}</b></summary>${body}${clr}${m.notes ? `<p class="meta">${esc(m.notes)}</p>` : ''}<p>${src}</p></details>`);
       }
     }
+    const wb = wiringHtml(brandId, mdl); if (wb) h.push('<h3>Wiring &amp; board chart</h3>' + wb);
     if (window.HVACParts) {
       const ids = brandId ? [brandId] : [...new Set(sets.map(x => x.b.id))];
       for (const id of ids) h.push(window.HVACParts.html(id));
@@ -199,5 +225,5 @@
     if (window.openEq) window.openEq(brand, eq);
   });
 
-  window.HVACUnit = { html, codeSets, modesFor, recallHtml, mfgDate, onReady: f => (TM ? f() : ready.push(f)) };
+  window.HVACUnit = { html, wiringHtml, codeSets, modesFor, recallHtml, mfgDate, onReady: f => (TM ? f() : ready.push(f)) };
 })();

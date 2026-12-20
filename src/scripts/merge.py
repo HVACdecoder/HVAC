@@ -334,3 +334,24 @@ if os.path.exists(_rp):
                    "recalls": _rout}, open(os.path.join(ROOT, "app", "tools", "recalls.json"), "w"), separators=(",", ":"), ensure_ascii=False)
         print("recalls:", len(_rout), "manual-only:", _manual, "newest:", _newest)
     except Exception as e: print("PROBLEM: recalls", e)
+
+# ---- wiring diagrams / board charts: data/wiring.json -> app/wiring.json (compact) ----
+_wp = os.path.join(ROOT, "data", "wiring.json")
+if os.path.exists(_wp):
+    try:
+        _w = json.load(open(_wp))["wiring"]
+        _urls, _ui, _rows, _bad = [], {}, [], 0
+        for e in _w:
+            u = e.get("url", "")
+            try: _ok = _src(u)
+            except Exception: _ok = u
+            if not u or not _ok: _bad += 1; continue
+            if u not in _ui: _ui[u] = len(_urls); _urls.append(u)
+            k = {"wiring": "w", "board": "b", "both": "x"}.get(e.get("kind"), "w")
+            m = [re.sub(r"[^A-Z0-9]", "", str(p).upper()) for p in e.get("match") or []]
+            m = [p for p in m if len(p) >= 3]
+            if not m: continue
+            _rows.append([e.get("brand", ""), m, k, e.get("title", ""), _ui[u], e.get("page") or 0])
+        json.dump({"u": _urls, "w": _rows}, open(os.path.join(ROOT, "app", "wiring.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        print("wiring:", len(_rows), "entries,", len(_urls), "documents, dropped", _bad)
+    except Exception as e: print("PROBLEM: wiring", e)
