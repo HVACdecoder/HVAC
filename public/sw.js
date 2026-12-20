@@ -13,10 +13,10 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "cf594a9492d4";
+const VERSION = "fb2a7e0ef68e";
 const PRECACHE = [
-  ["./", "6174b92e92a99c43", 47340],
-  ["./about-tab.js", "d92b7e77fabc4ba0", 6350],
+  ["./", "04f629e9510f1e1f", 47687],
+  ["./about-tab.js", "9a8aa29daef67426", 9316],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
   ["./barcode/LICENSE-zxing-cpp.txt", "ff2caf147ba5d1ec", 11696],
@@ -48,15 +48,19 @@ const PRECACHE = [
   ["./ocr/worker-wrap.js", "389b1c4bca4bf4bf", 566],
   ["./ocr/worker.min.js", "576b7df7e3393e13", 111307],
   ["./offline.js", "b1cfac64d12c2d9a", 13897],
-  ["./parts-ui.js", "f900a8247a14c7db", 3688],
+  ["./parts-ui.js", "3783f8e0929b45bd", 5534],
   ["./pdfjs/LICENSE-pdfjs.txt", "0d542e0c8804e39a", 10174],
   ["./pdfjs/pdf.min.mjs", "44ec6f011027ee77", 398237],
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],
   ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
+  ["./places.js", "e0be5965c3d36544", 5216],
   ["./pwa.js", "b6edaff629aa9f54", 18768],
   ["./testmodes.json", "43285af70ef59030", 356639],
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
+  ["./tools/geo-us.json", "eeef93e994f8825f", 1879032],
+  ["./tools/parts-branches.json", "5ab914530c52b78f", 740441],
+  ["./tools/parts-regional.json", "c3ea236983898a74", 28474],
   ["./tools/parts-sources.json", "c0ba91e00082bdb4", 96453],
   ["./tools/pt-data.json", "5bf00616a3be2a8a", 42090],
   ["./tools/pt.js", "ea1e69ff724ce1cf", 36261],

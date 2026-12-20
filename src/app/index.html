@@ -35,6 +35,7 @@ a{color:var(--blue2)}
 #stats{display:none}
 .parts-src ul{margin:4px 0 8px;padding-inline-start:20px}.parts-src li{margin:4px 0}.parts-src h4{margin:12px 0 4px}
 .xr ul{margin:6px 0 0;padding-inline-start:18px}.xr li{margin:3px 0}
+.br-list{list-style:none;padding:0;margin:6px 0}.br-list li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.br-list .star{font-size:22px;line-height:1;background:none;border:0;color:#e0a000;padding:2px 4px;min-width:36px;min-height:36px}
 </style>
 </head>
 <body>
@@ -284,7 +285,7 @@ let favs=store.get('hvac-favs',[]);
 const themeBtn=$('#theme'),THEMES=['auto','light','dark'],TL={auto:'Auto',light:'Light',dark:'Dark'};
 const applyTheme=t=>{if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;themeBtn.textContent=TL[t];themeBtn.setAttribute('aria-label','Theme: '+TL[t]+'. Tap to change.');store.set('hvac-theme-v',t);try{localStorage.setItem('hvac-theme',t)}catch(e){}};
 applyTheme(store.get('hvac-theme-v','auto'));
-window.setTheme=applyTheme;window.HVACStore=store;
+window.setTheme=applyTheme;window.HVACRender=()=>render();window.HVACStore=store;
 themeBtn.onclick=()=>{const c=store.get('hvac-theme-v','auto');applyTheme(THEMES[(THEMES.indexOf(c)+1)%3])};
 const setTab=t=>{if(t!==st.tab&&typeof tabQ!=='undefined'){tabQ[st.tab]=q.value;q.value=tabQ[t]||''}st.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===t));if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);render()};
 // each tab keeps its own search text, so a Troubleshoot search doesn't follow you to Codes
@@ -525,6 +526,7 @@ window.HVAC_REPORT=window.HVAC_REPORT||{url:'https://script.google.com/macros/s/
 <script src="tools/recall-tool.js"></script>
 <script src="tools/about.js"></script>
 <script src="unitinfo.js"></script>
+<script src="places.js"></script>
 <script src="parts-ui.js"></script>
 <script src="tools/xref-tool.js"></script>
 <script src="metrics.js"></script>

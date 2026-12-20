@@ -243,5 +243,29 @@ try:
     json.dump(_ps, open(_ps_path, "w"), indent=1, ensure_ascii=False)
 except Exception as e: print("PROBLEM: parts sources", e)
 print("stored-code entries:", len(tm["stored"]))
+# Supply-house branches -> app/tools/parts-branches.json (lat/lon filled from the Census ZIP table when missing)
+_bp = os.path.join(ROOT, "data", "parts_branches.json")
+if os.path.exists(_bp):
+    try:
+        _b = json.load(open(_bp)); _geo = json.load(open(os.path.join(ROOT, "app", "tools", "geo-us.json")))["zip"]
+        out_b = []
+        for x in _b.get("branches", []):
+            if x.get("lat") is None or x.get("lon") is None:
+                z = str(x.get("zip") or "")[:5]
+                if z in _geo: x["lat"], x["lon"] = _geo[z]
+            if x.get("lat") is None: continue
+            out_b.append({k: x.get(k) for k in ("company", "companyUrl", "name", "address", "city", "state", "zip", "phone", "lat", "lon", "url")})
+        json.dump({"checked": _b.get("checked", ""), "branches": out_b}, open(os.path.join(ROOT, "app", "tools", "parts-branches.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        print("supply-house branches:", len(out_b))
+    except Exception as e: print("PROBLEM: parts_branches", e)
+# Regional supply houses -> app/tools/parts-regional.json
+_rp = os.path.join(ROOT, "data", "parts_regional.json")
+if os.path.exists(_rp):
+    try:
+        _r = json.load(open(_rp))
+        json.dump({"checked": _r.get("checked", ""), "distributors": _r.get("distributors", [])}, open(os.path.join(ROOT, "app", "tools", "parts-regional.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        print("regional distributors:", len(_r.get("distributors", [])))
+    except Exception as e: print("PROBLEM: parts_regional", e)
+
 json.dump(tm, open(os.path.join(ROOT, "app", "testmodes.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 print("testmodes: match", len(tm["match"]), "modes", len(tm["modes"]), "none", len(tm["none"]))

@@ -342,3 +342,49 @@ The barcode scan runs in its own worker, in parallel, with a 1.5 s budget.
 Tests: `python3 site/test_share.py` (28 checks: off by default, card, Wi-Fi / cellular / unknown network, Send now,
 offline→online, 50-item and 25 MB caps, retryLater, crop without EXIF), prtest `ui.py`, `ui2.py`, `ui3.py`,
 `node scripts/test_decoders.js`, `python3 site/test_site_pwa.py` after `python3 scripts/build_site.py`.
+
+## 7. Tilted plates, photos taken at an angle, point mode on tilted text, labels glued to values
+
+### Test sets (all outside this repo; made-up values only in the synthetic ones)
+- real2 (53 full-resolution HEIC phone photos), the 510 px set, the synthetic set (145) as in section 6.
+- New synthetic tilt set: 60 plates (12 families), each tilted 5, 10, 15 or 20° (either way, mild perspective) or
+  keystoned (25–35° perspective about one axis + 4–10° turn); fonts, layouts and value styles as the synthetic set.
+- Two owner photos: a tilted (~12°) furnace plate with perspective, and a curved, angled water-heater label in a
+  monospace font with the value glued to its label ("Model No:XY250Q7Z" style).
+- Point mode measured through the UI itself (zoom viewer, Point to Model / Serial, taps with a few pixels of jitter): on
+  every model / serial spot of the tilt set and of real2 (at the box the scan found; when the scan was wrong, at the
+  scan's word box that looks most like the true value), 2 taps per spot; and 3 taps + 3 drawn boxes per field on the two
+  owner photos.
+
+### What changed (decode-ui.js)
+- **Text direction without reading** (`textTilt`): letter-sized ink blobs on a ~1100 px copy, tiles of the photo, a
+  projection-profile angle per tile, then a vanishing point fitted to the tile angles (a plain tilt comes out as a point
+  at infinity). ~20–40 ms, measured only when it can matter (no MODEL/SERIAL label read, or a number not sure).
+- **Straightening** (`warpPlan`, `warpCanvas`): one turn + perspective warp that levels every line, cut to the text
+  area, ≤ 4000 px; the whole-photo read of a straightened photo gets the lighting evened out first (`flattenPGM`).
+  Triggers: no label read and text ≥ 4° off level → read the straightened photo instead; or a number not sure and the
+  text at its label ≥ 3° off level → read the straightened photo too, with every read so far carried over and voted
+  together; a number the first read was already sure of is kept as it was. The viewer then shows the straightened
+  photo (`ds.warped`, note in the status line).
+- **Levels**: two close reads at different sizes that saw exactly the same value, no look-alike swaps, in a format
+  the library is sure of, count as backing (monospace print reads with low confidence even when right); letters under
+  ~14 px with I/O/S/Z/B are never *sure*.
+- **Point mode on tilted text** (`tiltedSpot`, `localLines`, `cropLine`, `readLine`): the letters around the tap (or
+  in the drawn box) give the local text angle and lines; the nearest line(s) are cut out along their own direction,
+  the lines above and below masked out, and read at several sizes / black-and-white / ±2–4° (more only when not sure);
+  when nothing fits, the box's line is tried at −20…20°. A tap on a label with nothing readable next to it also tries
+  the next two lines (a value printed under its label).
+- **Point mode levels and stability**: *sure* = fits a format the library is sure of, no swaps, ≥ 3 reads of the
+  spot saw exactly it and few near-misses; *check* / *guess* below that, with the message on the sheet, and a used
+  *check* stays marked. Reads of earlier points at the same spot are voted in at 0.6 weight (so repeated taps settle
+  on one answer), but they don't decide whether to read the line along its own direction and don't change the level.
+  With no brand on the plate, a serial is held to the brand family that the model in the box fits (as the scan does),
+  so it isn't "corrected" into another brand's format.
+- **8 / S loop check** (`holeCheck`, `loopsIn`, point mode and Re-check only): the reader can read a bold S as 8 with
+  high confidence. Each 8/B/S/5 inside a number-like word is looked at in the close-up: an "8" with no closed loop
+  becomes S, an "S" with two loops becomes 8. Skipped when the letter is small, isn't one solid stroke (dot-matrix),
+  or is mostly ink (a blurred 8). A value that needed it is never *sure*.
+- **Label glued to the value**: "SERIALNOAB1234567" keeps its value (the label is cut off instead of the word being
+  dropped as a label); "NOXY250Q7Z", "N°…", "1NOXY250Q7Z", "ALNO…" are cut after the N/NO, and every way of cutting
+  is weighed (the cut that fits exactly as read wins over one that needs swaps — "LNO1…" gave "O1…" before).
+

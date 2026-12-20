@@ -2,7 +2,24 @@
    Data: tools/parts-sources.json (checked against manufacturers' and distributors' own pages).
    window.HVACParts.html(brandId, opts) -> HTML ('' when nothing is known); also a Tools entry listing every brand. */
 (function () {
-  let P = null; const wait = [];
+  let P = null, R = null; const wait = [];
+  fetch('tools/parts-regional.json').then(r => r.ok ? r.json() : null).then(d => { R = d; try { window.redrawDecode && window.redrawDecode(); } catch (e) {} }).catch(() => {});
+  const myState = () => { try { return localStorage.getItem('parts.state') || ''; } catch (e) { return ''; } };
+  // Regional / independent supply houses that list this brand; the user's state first
+  function regional(b) {
+    if (!R || !R.distributors) return '';
+    const ids = new Set([b.id, ...(b.alsoIds || [])]);
+    const list = R.distributors.filter(d => (d.brandIds || []).some(i => ids.has(i)));
+    if (!list.length) return '';
+    const st = myState();
+    const near = st ? list.filter(d => (d.states || []).includes(st)) : [];
+    const rest = list.filter(d => !near.includes(d));
+    const li = d => `<li>${link(d.url, d.name)} <span class="meta">(${esc((d.states || []).join(', ') || d.region || 'regional')}${d.statesVerified === false && (d.states || []).length ? ', area approximate' : ''})</span></li>`;
+    let h = '';
+    if (near.length) h += `<p><b>Supply houses in ${esc(st)}:</b></p><ul>${near.map(li).join('')}</ul>`;
+    if (rest.length) h += `<details><summary>${st ? 'Other regional supply houses' : 'Regional supply houses'} (${rest.length})${st ? '' : ' — set your state in About to see local ones first'}</summary><ul>${rest.map(li).join('')}</ul></details>`;
+    return h;
+  }
   fetch('tools/parts-sources.json').then(r => r.json()).then(d => { P = d; wait.splice(0).forEach(f => f()); try { window.redrawDecode && window.redrawDecode(); } catch (e) {} }).catch(() => {});
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const find = id => P && id ? P.brands.filter(b => b.id === id || (b.alsoIds || []).includes(id)) : [];
@@ -18,6 +35,11 @@
       const items = ds.map(d => `<li>${link(d.url, d.name)}${d.scope ? ` <span class="meta">(${esc(d.scope)})</span>` : ''}</li>`).join('');
       h.push(compact ? `<details><summary>Distributors that list ${esc(b.names?.[0] || '')} (${ds.length})</summary><ul>${items}</ul></details>` : `<p><b>Distributors that list this brand:</b></p><ul>${items}</ul>`);
     }
+    if (window.HVACPlaces) {
+      const names = [...(b.oemParts || []).map(d => d.name), ...(b.distributors || []).map(d => d.name), ...((R && R.distributors) || []).filter(d => (d.brandIds || []).some(i => i === b.id || (b.alsoIds || []).includes(i))).map(d => d.name)];
+      const near = window.HVACPlaces.nearest(names, 6); if (near.length) h.push(window.HVACPlaces.branchHtml(near));
+    }
+    const rg = regional(b); if (rg) h.push(rg);
     if (b.notes) h.push(`<p class="meta">${esc(b.notes)}</p>`);
     return h.join('');
   }

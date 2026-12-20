@@ -42,6 +42,16 @@ iPhone photos wait until you tap Send now. Each photo is roughly 200–500 KB.</
 ${waiting}</div>`;
   }
 
+  function drawPlaces() {
+    const el = document.getElementById('abt-places'); if (!el || !window.HVACPlaces) return;
+    const P = window.HVACPlaces, l = P.list(), a = P.active();
+    el.innerHTML = `<p class="meta">Supply houses are sorted by distance from the place you pick. Saved on this phone only.</p>
+${l.map((p, i) => `<div class="tg" style="align-items:center"><label style="flex:1;display:flex;gap:10px;align-items:center"><input type="radio" name="abt-pl" data-pl-use="${i}"${a && a === l[i] || (a && a.name === p.name && a.lat === p.lat) ? ' checked' : ''}> ${esc(p.name)}</label><button class="chip" data-pl-del="${i}">Remove</button></div>`).join('')}
+<div class="tg" style="flex-wrap:wrap"><input id="abt-pl-q" placeholder="City, ST or ZIP (e.g. Tacoma, WA)" style="flex:1;min-width:160px;font:inherit;padding:8px;border-radius:10px;border:1.5px solid var(--edge,#888);background:transparent;color:inherit">
+<button class="chip" id="abt-pl-add">Add</button><button class="chip" id="abt-pl-gps">Use my location</button></div>
+<p class="meta" id="abt-pl-msg"></p>`;
+  }
+
   window.renderAbout = function (view) {
     css();
     const theme = (() => { try { return localStorage.getItem('hvac-theme') || 'auto'; } catch (e) { return 'auto'; } })();
@@ -52,9 +62,12 @@ ${waiting}</div>`;
 <h3>Settings</h3>
 <div class="card"><div class="tg" style="align-items:center"><span style="flex:1"><b>Appearance</b></span>
 <span class="seg" role="group" aria-label="Appearance">${['auto', 'light', 'dark'].map(t => `<button data-abt-theme="${t}" aria-pressed="${t === theme}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</span></div>
+<div class="tg" style="align-items:center"><span style="flex:1"><b>Your state</b><span class="meta">Shows nearby supply houses first under "Where to get parts". Stays on this phone.</span></span><select id="abt-state"><option value="">Not set</option>${['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'].map(x => `<option${x === (localStorage.getItem('parts.state') || '') ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
 <div class="tg"><span><b>Number colors</b><span class="meta">Change the colors used for each part of a model or serial number from Decode → Colors.</span></span></div></div>
+<h3>Saved places</h3><div class="card" id="abt-places"></div>
 <h3>Install &amp; offline</h3><div id="abt-install"></div>
 <h3>What the app does</h3><div id="abt-help"></div></div>`;
+    drawPlaces();
     const T = window.HVACTools || [], ctx = { esc, store: window.HVACStore || { get: (k, d) => d, set() {} } };
     for (const [id, host] of [['install', 'abt-install'], ['about', 'abt-help']]) {
       const t = T.find(x => x.id === id), el = document.getElementById(host);
@@ -69,12 +82,29 @@ ${waiting}</div>`;
       const w = document.getElementById('abt-wifi'); if (w) w.disabled = !e.target.checked;
       window.HVACMetrics && window.HVACMetrics.event(e.target.checked ? 'share-on' : 'share-off', e.target.checked ? 'Photo sharing turned on' : 'Photo sharing turned off');
       window.HVACShare && window.HVACShare.refresh && window.HVACShare.refresh();
+    } else if (id === 'abt-state') {
+      try { localStorage.setItem('parts.state', e.target.value); } catch (err) {}
     } else if (id === 'abt-wifi') {
       set('share.wifiOnly', e.target.checked);
       window.HVACShare && window.HVACShare.refresh && window.HVACShare.refresh();
     }
   });
-  document.addEventListener('click', e => {
+  document.addEventListener('click', async e => {
+    const pl = e.target.closest && e.target.closest('[data-pl-use],[data-pl-del],#abt-pl-add,#abt-pl-gps');
+    if (pl && window.HVACPlaces) {
+      const P = window.HVACPlaces, msg = document.getElementById('abt-pl-msg');
+      if (pl.dataset.plUse) P.setActive(+pl.dataset.plUse);
+      else if (pl.dataset.plDel) P.remove(+pl.dataset.plDel);
+      else if (pl.id === 'abt-pl-add') {
+        const q = document.getElementById('abt-pl-q').value, r = await P.resolve(q);
+        if (!r) { if (msg) msg.textContent = 'Couldn’t find that place. Try a 5-digit ZIP or "City, ST".'; return; }
+        P.add(r.name, r.lat, r.lon);
+      } else if (pl.id === 'abt-pl-gps') {
+        try { const r = await P.here(); const nm = prompt('Name this place', 'Home') || 'My location'; P.add(nm, r.lat, r.lon); }
+        catch (err) { if (msg) msg.textContent = 'Location isn’t available. Allow location for this site, or type a city or ZIP.'; return; }
+      }
+      drawPlaces(); return;
+    }
     const b = e.target.closest && e.target.closest('[data-abt-theme],#abt-send');
     if (!b) return;
     if (b.id === 'abt-send') {
