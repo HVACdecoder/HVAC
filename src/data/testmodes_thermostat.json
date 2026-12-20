@@ -145,6 +145,21 @@
     "THM5421R"
    ],
    "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2091EFS.pdf"
+  },
+  {
+   "equipmentId": "carrier-infinity-evolution-control",
+   "prefixes": [
+    "SYSTXCCITC",
+    "SYSTXCCITW",
+    "SYSTXCCWIC",
+    "SYSTXCCUIZ",
+    "SYSTXCCUID",
+    "SYSTXBBUID",
+    "SYSTXBBECC",
+    "SYSTXBBECW",
+    "SYSTXBBECN"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/08/SYSTXCCITC-07SI.pdf"
   }
  ],
  "modes": [
@@ -388,6 +403,92 @@
     "Minimum compressor off-time protection is bypassed during the test \u2013 avoid cycling the compressor quickly"
    ],
    "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2693.pdf"
+  },
+  {
+   "equipmentIds": [
+    "carrier-infinity-evolution-control"
+   ],
+   "prefixes": [
+    "SYSTXCCITC",
+    "SYSTXCCITW",
+    "SYSTXCCWIC",
+    "SYSTXBBECC",
+    "SYSTXBBECW",
+    "SYSTXBBECN"
+   ],
+   "name": "Service menu & Checkout (Infinity Touch / System Control / Evolution Connex)",
+   "purpose": "Opens the installer/service screens; Checkout exercises the furnace, electric heat, hydronic, AC/heat pump, humidifier, ventilator and zoning with set run times.",
+   "steps": [
+    "Touch MENU, then touch and hold the SERVICE icon for at least 10 seconds",
+    "Touch CHECKOUT to see installed equipment",
+    "Pick the equipment (Furnace, Electric Heat, AC, Heat Pump, Humidifier, Ventilator, Zoning\u2026) and set low/high run times (0\u2013120 min, default 5)",
+    "Touch START; the screen shows the ignition sequence/operating status. Use Change to alter stage/time on variable-speed units",
+    "Touch STOP/BACK to end; DONE exits the service menus"
+   ],
+   "exit": "Touch STOP, then DONE",
+   "warnings": [
+    "Airflow in Checkout is fixed to the Efficiency setting; it doesn't reflect normal comfort airflow"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/03/II-SYSTXBBEC-08.pdf"
+  },
+  {
+   "equipmentIds": [
+    "carrier-infinity-evolution-control"
+   ],
+   "prefixes": [
+    "SYSTXCCUIZ",
+    "SYSTXCCUID",
+    "SYSTXBBUID"
+   ],
+   "name": "Install/Service menu & Checkout (older Infinity/Evolution UI with buttons)",
+   "purpose": "Equipment summary, install (re-learn equipment), setup, CHECKOUT (equipment test) and SERVICE (fault history).",
+   "steps": [
+    "Press and hold the ADVANCED button for at least 10 seconds",
+    "Scroll to CHECKOUT to test equipment, or SERVICE for operating data and fault history",
+    "Use INSTALL to re-learn equipment after changes"
+   ],
+   "exit": "Choose EXIT; menu auto-exits after 60 minutes idle",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/07/UIZ01-07SI.pdf"
+  },
+  {
+   "equipmentIds": [
+    "carrier-infinity-evolution-control"
+   ],
+   "prefixes": [
+    "SYSTXCCUIZ"
+   ],
+   "name": "Service Tool Mode (-V model UI)",
+   "purpose": "A -V model UI (software 21+) attached anywhere on ABCD can take over as system controller to diagnose a system.",
+   "steps": [
+    "Connect the -V user interface to the ABCD bus (e.g. at indoor or outdoor unit)",
+    "At power-up answer Yes to enter service mode; the installed UI shows IN SERVICE MODE",
+    "The -V UI learns all equipment and runs the system",
+    "Remove it from ABCD to return control to the regular UI after about 2 minutes"
+   ],
+   "exit": "Disconnect the -V UI",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/07/UIZ01-07SI.pdf"
+  },
+  {
+   "equipmentIds": [],
+   "prefixes": [
+    "TPPAC",
+    "TPPHP",
+    "TPNAC",
+    "TPNHP",
+    "TPPRH",
+    "TPNRH"
+   ],
+   "name": "Installer Test Mode (Carrier Performance / Bryant Preferred AC/HP thermostats)",
+   "purpose": "Runs heat, cool or Em heat stages in timed 3-minute steps without delays.",
+   "steps": [
+    "Press and hold FAN: at 10 s the thermostat enters Configuration Mode; keep holding to 15 s for Installer Test Mode",
+    "Press MODE to choose Heat, Cool or Em Heat (Auto not available)",
+    "Stage 1 runs 3 minutes, then stage 1+2 for 3 more; the clock counts down 180 s per stage",
+    "Press FAN to toggle the fan On/Auto for a fan test",
+    "Press DONE to exit"
+   ],
+   "exit": "Press DONE, or 15 minutes with no key press",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/TP-PAC-07SI.pdf"
   }
  ],
  "none": []

@@ -1,6 +1,230 @@
 {
  "brands": [
   {
+   "id": "carrier",
+   "name": "Carrier",
+   "family": [
+    "Bryant",
+    "Payne"
+   ],
+   "equipment": [
+    {
+     "id": "carrier-infinity-evolution-control",
+     "type": "thermostat",
+     "name": "Infinity / Evolution communicating wall controls \u2013 control messages (Infinity Touch, Infinity System Control, Evolution Connex, Infinity Zone/UI)",
+     "models": [
+      "SYSTXCCITC01",
+      "SYSTXCCITW01",
+      "SYSTXCCWIC01",
+      "SYSTXCCUIZ01",
+      "SYSTXCCUID01",
+      "SYSTXBBUID01",
+      "SYSTXBBECC01",
+      "SYSTXBBECW01",
+      "SYSTXBBECN01",
+      "Infinity Touch",
+      "Evolution Connex"
+     ],
+     "codeDisplay": "Text messages on the wall control; equipment fault numbers (e.g. furnace 13, 14, 21; outdoor 83, 84) are shown in Last 10 System Events with a two-letter unit tag",
+     "codes": [
+      {
+       "code": "SYSTEM MALFUNCTION",
+       "title": "System malfunction (call technician)",
+       "meaning": "A critical fault in a communicating component; the event is logged in Last 10 System Events.",
+       "causes": [
+        "Furnace/fan coil/outdoor unit lockout (e.g. 13, 14, 21, 41, 45, 83, 84)",
+        "Communication fault",
+        "Control sensor fault"
+       ],
+       "checks": [
+        "Open Service > Last 10 System Events to see which unit and code caused it",
+        "Look up that unit's code in the equipment section"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "INDOOR UNIT NOT FOUND",
+       "title": "Indoor unit not found",
+       "meaning": "The wall control cannot find the communicating furnace/fan coil on the ABCD bus.",
+       "causes": [
+        "ABCD wiring error/open",
+        "No power to indoor unit",
+        "Blown indoor board fuse"
+       ],
+       "checks": [
+        "Check ABCD wiring colors match at every device",
+        "Check 24 VAC between C and D at the control",
+        "Isolate: connect the control directly to the indoor unit with a short wire, then add devices one at a time",
+        "Check amber LED on the indoor board and its fuse"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OUTDOOR UNIT NOT FOUND",
+       "title": "Outdoor unit not found",
+       "meaning": "A communicating outdoor unit is not seen on the ABCD bus.",
+       "causes": [
+        "ABCD wiring at outdoor unit",
+        "No 24 VAC C\u2013D at outdoor unit"
+       ],
+       "checks": [
+        "Recheck ABCD at outdoor unit",
+        "Measure 24 VAC C\u2013D at outdoor unit connector"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "NO SENSOR DATA",
+       "title": "Temperature sensor / smart sensor fault",
+       "meaning": "Control temperature sensor failed or smart sensor communication lost.",
+       "causes": [
+        "Failed internal sensor",
+        "Remote/smart sensor wiring"
+       ],
+       "checks": [
+        "Check remote sensor wiring/communication",
+        "Replace control if internal sensor failed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "INDOOR COMM FAULT",
+       "title": "Indoor unit communication fault",
+       "meaning": "Lost communication with the indoor unit.",
+       "causes": [
+        "ABCD wiring",
+        "Indoor control fault"
+       ],
+       "checks": [
+        "Check ABCD wiring colors match at every device",
+        "Check 24 VAC between C and D at the control",
+        "Isolate: connect the control directly to the indoor unit with a short wire, then add devices one at a time"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "OUTDOOR COMM FAULT",
+       "title": "Outdoor unit communication fault",
+       "meaning": "Lost communication with the outdoor unit.",
+       "causes": [
+        "ABCD wiring",
+        "Outdoor control unpowered"
+       ],
+       "checks": [
+        "Check ABCD wiring colors match at every device",
+        "Check 24 VAC between C and D at the control",
+        "Isolate: connect the control directly to the indoor unit with a short wire, then add devices one at a time"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "PACKAGED COMM FAULT",
+       "title": "Packaged unit communication fault",
+       "meaning": "Lost communication with the packaged unit.",
+       "causes": [
+        "ABCD wiring",
+        "Unit control unpowered"
+       ],
+       "checks": [
+        "Check ABCD wiring colors match at every device",
+        "Check 24 VAC between C and D at the control",
+        "Isolate: connect the control directly to the indoor unit with a short wire, then add devices one at a time"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "NIM COMM FAULT",
+       "title": "NIM communication fault",
+       "meaning": "Lost communication with the Network Interface Module (used with non-communicating equipment).",
+       "causes": [
+        "NIM wiring/power"
+       ],
+       "checks": [
+        "Check ABCD wiring colors match at every device",
+        "Check 24 VAC between C and D at the control",
+        "Isolate: connect the control directly to the indoor unit with a short wire, then add devices one at a time"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "SAM COMM FAULT",
+       "title": "SAM communication fault",
+       "meaning": "Lost communication with the System Access Module.",
+       "causes": [
+        "SAM wiring/power"
+       ],
+       "checks": [
+        "Check ABCD wiring colors match at every device",
+        "Check 24 VAC between C and D at the control",
+        "Isolate: connect the control directly to the indoor unit with a short wire, then add devices one at a time"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "POSSIBLE FROZEN COIL",
+       "title": "Possible frozen coil",
+       "meaning": "Static pressure rose sharply in cooling; cooling stops up to 1 hour, fan runs at reduced airflow and the event is logged.",
+       "causes": [
+        "Low airflow/dirty filter",
+        "Low charge",
+        "Dirty coil"
+       ],
+       "checks": [
+        "Check filter, blower and coil",
+        "Check refrigerant charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "HIGH ROOM TEMP",
+       "title": "High room temperature alert",
+       "meaning": "Room was at 100 \u00b0F (38 \u00b0C) or more for 10 minutes (clears at 98 \u00b0F).",
+       "causes": [
+        "Cooling failure",
+        "Sensor location"
+       ],
+       "checks": [
+        "Check cooling operation and faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LOW ROOM TEMP",
+       "title": "Low room temperature alert",
+       "meaning": "Room was at 38 \u00b0F (3 \u00b0C) or less for 10 minutes (clears at 40 \u00b0F).",
+       "causes": [
+        "Heating failure"
+       ],
+       "checks": [
+        "Check heating operation and equipment faults"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "HIGH HUMIDITY",
+       "title": "High humidity alert",
+       "meaning": "Humidity was 80% RH or more for 30 minutes (clears at 78%).",
+       "causes": [
+        "Dehumidification not running",
+        "Moisture source"
+       ],
+       "checks": [
+        "Check cooling/dehum operation"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://www.shareddocs.com/hvac/docs/1009/Public/07/UIZ01-07SI.pdf",
+      "https://www.shareddocs.com/hvac/docs/1009/Public/08/SYSTXCCITC-07SI.pdf",
+      "https://www.shareddocs.com/hvac/docs/1009/Public/03/II-SYSTXBBEC-08.pdf"
+     ],
+     "notes": "Equipment fault numbers come from the furnace/fan coil/outdoor boards \u2013 see those units' code sets. Codes 13, 14, 21 on a hybrid system switch to heat pump heat until cleared."
+    }
+   ]
+  },
+  {
    "id": "ecobee",
    "name": "ecobee",
    "family": [],

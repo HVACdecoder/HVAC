@@ -29,16 +29,22 @@
     "G00717",
     "G00718",
     "G00719",
-    "G00721"
+    "G00720",
+    "G007210",
+    "G007213"
    ],
-   "source": "Generac PDP manual lookup: G0062420 (0J9943 2013 Evolution manual), G0064610/G0067210/G0065530 (0K5801), G0070391/G0070432 (10000006551), G0071720/G0072100 (A0001846499/A0000973303); G00700–G00719 range inferred"
+   "source": "Generac PDP manual lookup: G0062420 (0J9943 2013 Evolution manual), G0064610/G0067210/G0065530 (0K5801), G0070391/G0070432 (10000006551), G0071720/G0072100 (A0001846499/A0000973303); G00700–G00719 range inferred; G0072090/G0072100/G0072130 24 kW Evolution"
   },
   {
    "equipmentId": "generac-hsb-nextgen",
    "prefixes": [
-    "G00726"
+    "G00725",
+    "G00726",
+    "G00728",
+    "G00732",
+    "G00733"
    ],
-   "source": "https://manfilemode-generacsoa.generac.com/api/manualfiles/G0072600/A0004332577/0"
+   "source": "Generac model descriptions G00725xx–G00733xx '…/459, /817, /997 GENERAC 240V' (next-gen 10–28 kW engines); https://manfilemode-generacsoa.generac.com/api/manualfiles/G0072600/A0004332577/0"
   },
   {
    "equipmentId": "generac-hsb-nexus",
@@ -254,9 +260,7 @@
    "equipmentIds": [
     "generac-hsb-nextgen"
    ],
-   "prefixes": [
-    "G00726"
-   ],
+   "prefixes": [],
    "name": "SERVICE mode",
    "purpose": "Suspends Mobile Link notifications and remote start/stop so the unit can be serviced or diagnosed; allows parameter edits from Field Pro.",
    "steps": [
@@ -276,9 +280,7 @@
    "equipmentIds": [
     "generac-hsb-nextgen"
    ],
-   "prefixes": [
-    "G00726"
-   ],
+   "prefixes": [],
    "name": "Exercise Now / Exercise Now with Transfer",
    "purpose": "Run an immediate exercise from the app, with or without transferring the house to generator power.",
    "steps": [
@@ -296,9 +298,7 @@
    "equipmentIds": [
     "generac-hsb-nextgen"
    ],
-   "prefixes": [
-    "G00726"
-   ],
+   "prefixes": [],
    "name": "Clear an alarm (LED-only keypad)",
    "purpose": "Reset an active alarm on the LED-only keypad.",
    "steps": [

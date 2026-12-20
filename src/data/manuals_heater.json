@@ -5,7 +5,12 @@
    "brandName": "Modine",
    "series": "HD/HDB",
    "prefixes": [
-    "HD",
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75",
     "HDB"
    ],
    "type": "heater",
@@ -20,8 +25,14 @@
    "brandName": "Modine",
    "series": "HDS/HDC",
    "prefixes": [
-    "HDS",
-    "HDC"
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75",
+    "HDC",
+    "HDS"
    ],
    "type": "heater",
    "kind": "install",
@@ -35,7 +46,12 @@
    "brandName": "Modine",
    "series": "HD (older)",
    "prefixes": [
-    "HD"
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75"
    ],
    "type": "heater",
    "kind": "install",
@@ -49,6 +65,12 @@
    "brandName": "Modine",
    "series": "HDS (older)",
    "prefixes": [
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75",
     "HDS"
    ],
    "type": "heater",
@@ -63,10 +85,15 @@
    "brandName": "Modine",
    "series": "HD/HDB/HDS/HDC",
    "prefixes": [
-    "HD",
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75",
     "HDB",
-    "HDS",
-    "HDC"
+    "HDC",
+    "HDS"
    ],
    "type": "heater",
    "kind": "owner",
@@ -80,10 +107,15 @@
    "brandName": "Modine",
    "series": "Hot Dawg",
    "prefixes": [
-    "HD",
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75",
     "HDB",
-    "HDS",
-    "HDC"
+    "HDC",
+    "HDS"
    ],
    "type": "heater",
    "kind": "service",
@@ -97,7 +129,12 @@
    "brandName": "Modine",
    "series": "Hot Dawg HD",
    "prefixes": [
-    "HD"
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75"
    ],
    "type": "heater",
    "kind": "service",
@@ -111,8 +148,8 @@
    "brandName": "Modine",
    "series": "PTC/BTC (Effinity)",
    "prefixes": [
-    "PTC",
-    "BTC"
+    "BTC",
+    "PTC"
    ],
    "type": "heater",
    "kind": "install",
@@ -126,8 +163,8 @@
    "brandName": "Modine",
    "series": "PTP/BTP",
    "prefixes": [
-    "PTP",
-    "BTP"
+    "BTP",
+    "PTP"
    ],
    "type": "heater",
    "kind": "install",
@@ -141,8 +178,8 @@
    "brandName": "Modine",
    "series": "PTS/BTS",
    "prefixes": [
-    "PTS",
-    "BTS"
+    "BTS",
+    "PTS"
    ],
    "type": "heater",
    "kind": "install",
@@ -156,8 +193,8 @@
    "brandName": "Modine",
    "series": "PDP/BDP",
    "prefixes": [
-    "PDP",
-    "BDP"
+    "BDP",
+    "PDP"
    ],
    "type": "heater",
    "kind": "install",
@@ -171,8 +208,8 @@
    "brandName": "Modine",
    "series": "PTX/BTX",
    "prefixes": [
-    "PTX",
-    "BTX"
+    "BTX",
+    "PTX"
    ],
    "type": "heater",
    "kind": "install",
@@ -186,8 +223,29 @@
    "brandName": "Modine",
    "series": "PD/BD",
    "prefixes": [
-    "PD",
-    "BD"
+    "BD100",
+    "BD125",
+    "BD150",
+    "BD175",
+    "BD200",
+    "BD250",
+    "BD300",
+    "BD350",
+    "BD400",
+    "BD50",
+    "BD75",
+    "PD100",
+    "PD125",
+    "PD150",
+    "PD175",
+    "PD200",
+    "PD250",
+    "PD30",
+    "PD300",
+    "PD350",
+    "PD400",
+    "PD50",
+    "PD75"
    ],
    "type": "heater",
    "kind": "install",
@@ -201,8 +259,29 @@
    "brandName": "Modine",
    "series": "PV/BV",
    "prefixes": [
-    "PV",
-    "BV"
+    "BV100",
+    "BV125",
+    "BV145",
+    "BV175",
+    "BV200",
+    "BV250",
+    "BV300",
+    "BV350",
+    "BV400",
+    "BV50",
+    "BV75",
+    "PV100",
+    "PV125",
+    "PV145",
+    "PV175",
+    "PV200",
+    "PV250",
+    "PV30",
+    "PV300",
+    "PV350",
+    "PV400",
+    "PV50",
+    "PV75"
    ],
    "type": "heater",
    "kind": "install",
@@ -216,8 +295,8 @@
    "brandName": "Modine",
    "series": "PAE/BAE",
    "prefixes": [
-    "PAE",
-    "BAE"
+    "BAE",
+    "PAE"
    ],
    "type": "heater",
    "kind": "install",
@@ -231,8 +310,8 @@
    "brandName": "Modine",
    "series": "PSH/BSH",
    "prefixes": [
-    "PSH",
-    "BSH"
+    "BSH",
+    "PSH"
    ],
    "type": "heater",
    "kind": "install",
@@ -246,14 +325,14 @@
    "brandName": "Modine",
    "series": "BMS controls",
    "prefixes": [
-    "PTP",
-    "BTP",
-    "PTC",
+    "BDP",
     "BTC",
-    "PTS",
+    "BTP",
     "BTS",
     "PDP",
-    "BDP"
+    "PTC",
+    "PTP",
+    "PTS"
    ],
    "type": "heater",
    "kind": "service",
@@ -267,12 +346,17 @@
    "brandName": "Modine",
    "series": "HD/HDS/PTS limit",
    "prefixes": [
-    "HD",
+    "BTS",
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75",
     "HDB",
-    "HDS",
     "HDC",
-    "PTS",
-    "BTS"
+    "HDS",
+    "PTS"
    ],
    "type": "heater",
    "kind": "service",
@@ -286,8 +370,8 @@
    "brandName": "Modine",
    "series": "PTC limit",
    "prefixes": [
-    "PTC",
-    "BTC"
+    "BTC",
+    "PTC"
    ],
    "type": "heater",
    "kind": "service",
@@ -301,12 +385,17 @@
    "brandName": "Modine",
    "series": "HD/HDS/PTS heat exchanger",
    "prefixes": [
-    "HD",
+    "BTS",
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75",
     "HDB",
-    "HDS",
     "HDC",
-    "PTS",
-    "BTS"
+    "HDS",
+    "PTS"
    ],
    "type": "heater",
    "kind": "service",
@@ -320,14 +409,10 @@
    "brandName": "Modine",
    "series": "PD/PDP/PV heat exchanger",
    "prefixes": [
-    "PD",
-    "BD",
-    "PDP",
+    "BAE",
     "BDP",
-    "PV",
-    "BV",
     "PAE",
-    "BAE"
+    "PDP"
    ],
    "type": "heater",
    "kind": "service",
@@ -341,7 +426,12 @@
    "brandName": "Modine",
    "series": "HD relay board",
    "prefixes": [
-    "HD"
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75"
    ],
    "type": "heater",
    "kind": "service",
@@ -355,10 +445,8 @@
    "brandName": "Modine",
    "series": "Burner/pilot",
    "prefixes": [
-    "PD",
-    "PDP",
-    "PV",
-    "PAE"
+    "PAE",
+    "PDP"
    ],
    "type": "heater",
    "kind": "service",
@@ -372,12 +460,8 @@
    "brandName": "Modine",
    "series": "Motors",
    "prefixes": [
-    "PA",
     "PAE",
-    "PD",
-    "PDP",
-    "PV",
-    "HD"
+    "PDP"
    ],
    "type": "heater",
    "kind": "parts",
@@ -391,10 +475,15 @@
    "brandName": "Modine",
    "series": "Summer/winter switch",
    "prefixes": [
-    "HD",
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75",
     "HDB",
-    "HDS",
     "HDC",
+    "HDS",
     "PDP"
    ],
    "type": "heater",
@@ -409,10 +498,15 @@
    "brandName": "Modine",
    "series": "On/off switch",
    "prefixes": [
-    "HD",
+    "BTP",
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75",
     "HDB",
-    "PTP",
-    "BTP"
+    "PTP"
    ],
    "type": "heater",
    "kind": "install",
@@ -426,13 +520,18 @@
    "brandName": "Modine",
    "series": "Transformer kit",
    "prefixes": [
-    "HD",
+    "HD100",
+    "HD125",
+    "HD30",
+    "HD45",
+    "HD60",
+    "HD75",
     "HDB",
-    "HDS",
     "HDC",
+    "HDS",
+    "PTC",
     "PTP",
-    "PTS",
-    "PTC"
+    "PTS"
    ],
    "type": "heater",
    "kind": "install",
@@ -446,8 +545,8 @@
    "brandName": "Modine",
    "series": "PTC condensate pump",
    "prefixes": [
-    "PTC",
-    "BTC"
+    "BTC",
+    "PTC"
    ],
    "type": "heater",
    "kind": "install",
@@ -596,10 +695,10 @@
    "brandName": "Reznor",
    "series": "UDX/UBX/UDZ/UBZ",
    "prefixes": [
-    "UDX",
     "UBX",
-    "UDZ",
-    "UBZ"
+    "UBZ",
+    "UDX",
+    "UDZ"
    ],
    "type": "heater",
    "kind": "install",
@@ -613,8 +712,8 @@
    "brandName": "Reznor",
    "series": "UDXC/UBXC",
    "prefixes": [
-    "UDXC",
-    "UBXC"
+    "UBXC",
+    "UDXC"
    ],
    "type": "heater",
    "kind": "install",
@@ -642,11 +741,11 @@
    "brandName": "Reznor",
    "series": "UDAP/UDAS/UDBP/UDBS",
    "prefixes": [
+    "APD",
     "UDAP",
     "UDAS",
     "UDBP",
-    "UDBS",
-    "APD"
+    "UDBS"
    ],
    "type": "heater",
    "kind": "install",
@@ -674,8 +773,13 @@
    "brandName": "Reznor",
    "series": "F/B",
    "prefixes": [
-    "F",
-    "B"
+    "B100",
+    "B125",
+    "B25",
+    "B300",
+    "B400",
+    "B50",
+    "F25"
    ],
    "type": "heater",
    "kind": "install",
@@ -689,8 +793,11 @@
    "brandName": "Reznor",
    "series": "FE/BE",
    "prefixes": [
-    "FE",
-    "BE"
+    "BE150",
+    "BE25",
+    "BE400",
+    "BE50",
+    "FE25"
    ],
    "type": "heater",
    "kind": "install",
@@ -704,7 +811,12 @@
    "brandName": "Reznor",
    "series": "FT",
    "prefixes": [
-    "FT"
+    "FT100",
+    "FT150",
+    "FT250",
+    "FT30",
+    "FT300",
+    "FT45"
    ],
    "type": "heater",
    "kind": "install",
@@ -718,10 +830,10 @@
    "brandName": "Reznor",
    "series": "UDX/UBX/UDZ/UBZ",
    "prefixes": [
-    "UDX",
     "UBX",
-    "UDZ",
-    "UBZ"
+    "UBZ",
+    "UDX",
+    "UDZ"
    ],
    "type": "heater",
    "kind": "parts",
@@ -735,8 +847,8 @@
    "brandName": "Reznor",
    "series": "UDXC/UBXC",
    "prefixes": [
-    "UDXC",
-    "UBXC"
+    "UBXC",
+    "UDXC"
    ],
    "type": "heater",
    "kind": "parts",
@@ -764,11 +876,11 @@
    "brandName": "Reznor",
    "series": "UDAP/UDAS/UDBP/UDBS",
    "prefixes": [
+    "APD",
     "UDAP",
     "UDAS",
     "UDBP",
-    "UDBS",
-    "APD"
+    "UDBS"
    ],
    "type": "heater",
    "kind": "parts",
@@ -796,10 +908,26 @@
    "brandName": "Reznor",
    "series": "F/B/FE/BE",
    "prefixes": [
-    "F",
-    "B",
-    "FE",
-    "BE"
+    "B200",
+    "B25",
+    "B250",
+    "B300",
+    "B400",
+    "B50",
+    "B75",
+    "BE25",
+    "BE400",
+    "BE50",
+    "BE75",
+    "F200",
+    "F25",
+    "F250",
+    "F300",
+    "F50",
+    "F75",
+    "FE100",
+    "FE25",
+    "FE75"
    ],
    "type": "heater",
    "kind": "parts",
@@ -813,7 +941,12 @@
    "brandName": "Reznor",
    "series": "FT",
    "prefixes": [
-    "FT"
+    "FT100",
+    "FT150",
+    "FT250",
+    "FT30",
+    "FT300",
+    "FT45"
    ],
    "type": "heater",
    "kind": "parts",
@@ -827,14 +960,17 @@
    "brandName": "Reznor",
    "series": "Gas controls",
    "prefixes": [
+    "B200",
+    "B25",
+    "B250",
+    "B300",
+    "B400",
+    "F250",
+    "F300",
     "UDAP",
     "UDAS",
     "UDBP",
-    "UDBS",
-    "F",
-    "FE",
-    "B",
-    "BE"
+    "UDBS"
    ],
    "type": "heater",
    "kind": "parts",
@@ -848,7 +984,12 @@
    "brandName": "Reznor",
    "series": "Fan & limit",
    "prefixes": [
-    "FT"
+    "FT30",
+    "FT45",
+    "FT100",
+    "FT150",
+    "FT250",
+    "FT300"
    ],
    "type": "heater",
    "kind": "parts",
@@ -862,16 +1003,16 @@
    "brandName": "Reznor",
    "series": "Gas conversion",
    "prefixes": [
-    "UDX",
     "UBX",
-    "UDZ",
-    "UBZ",
-    "UDXC",
     "UBXC",
+    "UBZ",
     "UDAP",
     "UDAS",
     "UDBP",
-    "UDBS"
+    "UDBS",
+    "UDX",
+    "UDXC",
+    "UDZ"
    ],
    "type": "heater",
    "kind": "install",
@@ -885,10 +1026,14 @@
    "brandName": "Reznor",
    "series": "Gas conversion",
    "prefixes": [
-    "F",
-    "FE",
-    "B",
-    "BE"
+    "BE100",
+    "BE200",
+    "BE25",
+    "BE250",
+    "BE300",
+    "BE400",
+    "BE50",
+    "BE75"
    ],
    "type": "heater",
    "kind": "install",
@@ -902,7 +1047,12 @@
    "brandName": "Reznor",
    "series": "Gas conversion",
    "prefixes": [
-    "FT"
+    "FT100",
+    "FT150",
+    "FT250",
+    "FT30",
+    "FT300",
+    "FT45"
    ],
    "type": "heater",
    "kind": "install",
@@ -916,8 +1066,8 @@
    "brandName": "Reznor",
    "series": "Venting",
    "prefixes": [
-    "UDX",
-    "UBX"
+    "UBX",
+    "UDX"
    ],
    "type": "heater",
    "kind": "install",
@@ -931,8 +1081,8 @@
    "brandName": "Reznor",
    "series": "Venting",
    "prefixes": [
-    "UDZ",
-    "UBZ"
+    "UBZ",
+    "UDZ"
    ],
    "type": "heater",
    "kind": "install",
@@ -1306,9 +1456,9 @@
    "brandName": "Empire",
    "series": "PVS remote",
    "prefixes": [
+    "FRBTPL",
     "PVS18",
-    "PVS35",
-    "FRBTPL"
+    "PVS35"
    ],
    "type": "heater",
    "kind": "owner",
@@ -1354,10 +1504,10 @@
    "brandName": "Empire",
    "series": "SR-6/10/18/30W",
    "prefixes": [
-    "SR6",
     "SR10",
     "SR18",
-    "SR30"
+    "SR30",
+    "SR6"
    ],
    "type": "heater",
    "kind": "owner",
@@ -1549,8 +1699,8 @@
    "brandName": "Empire",
    "series": "accessory",
    "prefixes": [
-    "FAW55",
-    "DVC55"
+    "DVC55",
+    "FAW55"
    ],
    "type": "heater",
    "kind": "install",
@@ -1564,8 +1714,8 @@
    "brandName": "Empire",
    "series": "accessory",
    "prefixes": [
-    "FAW55",
-    "DVC55"
+    "DVC55",
+    "FAW55"
    ],
    "type": "heater",
    "kind": "install",
@@ -1579,8 +1729,8 @@
    "brandName": "Empire",
    "series": "accessory",
    "prefixes": [
-    "FAW55",
-    "DVC55"
+    "DVC55",
+    "FAW55"
    ],
    "type": "heater",
    "kind": "install",
@@ -1594,8 +1744,8 @@
    "brandName": "Empire",
    "series": "accessory",
    "prefixes": [
-    "FAW55",
-    "DVC55"
+    "DVC55",
+    "FAW55"
    ],
    "type": "heater",
    "kind": "install",

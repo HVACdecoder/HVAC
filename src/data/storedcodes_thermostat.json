@@ -155,6 +155,41 @@
    ],
    "notes": "Only active alerts/reminders are listed; no history log is described.",
    "source": "https://digitalassets.resideo.com/damroot/Original/10018/33-00392EFS.pdf"
+  },
+  {
+   "equipmentIds": [
+    "carrier-infinity-evolution-control"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Wall control \u2013 Service menu > Last 10 System Events",
+   "how": [
+    "Set today's date in the service menu first so events are time-stamped correctly",
+    "Touch MENU, then touch and hold SERVICE for 10 s (button UIs: hold ADVANCED 10 s)",
+    "Open LAST 10 SYSTEM EVENTS; each entry shows date/time, the unit (two-letter tag, e.g. FN, HP) and the fault with an event count"
+   ],
+   "clear": [
+    "Thermostat Setup > Reset Factory Defaults > Last 10 Faults/Events"
+   ],
+   "notes": "Stored in the wall control's memory.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/03/II-SYSTXBBEC-08.pdf"
+  },
+  {
+   "equipmentIds": [
+    "carrier-infinity-evolution-control"
+   ],
+   "status": "full-history",
+   "where": "Wall control \u2013 Service menu > Run/Fault History (stored in each communicating unit's board)",
+   "how": [
+    "Enter the Service menu (hold SERVICE icon 10 s)",
+    "Open RUN/FAULT HISTORY, pick the indoor or outdoor unit",
+    "Read Resettable Faults (counters per fault), Cycle Counters and Run Times"
+   ],
+   "clear": [
+    "Resettable fault counters can be reset from that screen"
+   ],
+   "notes": "Lifetime counters live on the equipment board, so they move with the board.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/03/II-SYSTXBBEC-08.pdf"
   }
  ]
 }
