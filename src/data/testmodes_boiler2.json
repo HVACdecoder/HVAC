@@ -1,11 +1,28 @@
 {
  "match": [
   {
+   "equipmentId": "brute-ft-fthw",
+   "prefixes": [
+    "BMFTHW",
+    "FTHW"
+   ],
+   "source": "https://docs.bradfordwhite.com/I&O/1483_Current.pdf"
+  },
+  {
    "equipmentId": "buderus-gb162-uba3",
    "prefixes": [
     "GB162"
    ],
    "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/download-buderus-products/buderus-manuals/6720614965_05_gb162_service_instructions_en_11.2012_us-2.pdf"
+  },
+  {
+   "equipmentId": "buderus-ssb-85-160",
+   "prefixes": [
+    "SSB85",
+    "SSB120",
+    "SSB160"
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/download-buderus-products/buderus-manuals/6720866940_ssb85-120-160_service_manual_en_11.2017_us.pdf"
   },
   {
    "equipmentId": "burnham-alpine-residential-sage21",
@@ -177,8 +194,7 @@
   {
    "equipmentId": "peerless-purefire-pf50-399",
    "prefixes": [
-    "PF50",
-    "PF80",
+    "PUREFIRE",
     "PF110",
     "PF140",
     "PF200",
@@ -231,8 +247,7 @@
    "equipmentId": "weil-mclain-evergreen-ecotec-s2",
    "prefixes": [
     "EVG",
-    "ECOTEC",
-    "ECT"
+    "ECOTEC"
    ],
    "source": "https://www.weil-mclain.com/wp-content/uploads/Evergreen-Series-2-Boiler-Manual-0526.pdf"
   },
@@ -256,12 +271,38 @@
   {
    "equipmentId": "weil-mclain-cga-s3-spark",
    "prefixes": [
-    "CGA"
+    "CGA25",
+    "CGA3",
+    "CGA4",
+    "CGA5",
+    "CGA6",
+    "CGA7",
+    "CGA8"
    ],
    "source": "https://www.weil-mclain.com/wp-content/uploads/CGa-Series-3-Boiler-Manual-1025-2.pdf"
   }
  ],
  "modes": [
+  {
+   "equipmentIds": [
+    "brute-ft-fthw"
+   ],
+   "prefixes": [
+    "BMFTHW",
+    "FTHW"
+   ],
+   "name": "Max / Min fire via DIP switches",
+   "purpose": "Forces maximum or minimum fire for combustion checks.",
+   "steps": [
+    "Per Table B, set DIP switch 6 ON and 7 OFF for Max fire; wait for the analyzer to stabilize.",
+    "Set DIP 6 OFF and 7 ON for Min fire (adjust CO2 only at Min fire)."
+   ],
+   "exit": "Return DIP switches 6 and 7 to OFF for normal operation.",
+   "warnings": [
+    "Leaving max-fire switches on can cause errors 16 or 94"
+   ],
+   "source": "https://docs.bradfordwhite.com/I&O/1483_Current.pdf (Start-up, combustion steps 15-18, Table B)"
+  },
   {
    "equipmentIds": [
     "buderus-gb162-uba3"
@@ -284,10 +325,32 @@
   },
   {
    "equipmentIds": [
+    "buderus-ssb-85-160"
+   ],
+   "prefixes": [
+    "SSB85",
+    "SSB120",
+    "SSB160"
+   ],
+   "name": "System Test (High / Low Power)",
+   "purpose": "Runs the burner at maximum or minimum speed for combustion setup.",
+   "steps": [
+    "Press Menu, select System Test with the arrows, press OK.",
+    "Set Test State to High Power (max rpm) or Low Power."
+   ],
+   "exit": "Set Test State to Off; the boiler returns to standby.",
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/download-buderus-products/buderus-manuals/6720866940_ssb85-120-160_service_manual_en_11.2017_us.pdf (Combustion setup, System test menu Figs. 57-60)"
+  },
+  {
+   "equipmentIds": [
     "burnham-alpine-residential-sage21"
    ],
    "prefixes": [
-    "ALP"
+    "ALP080",
+    "ALP105",
+    "ALP150",
+    "ALP210",
+    "ALP285"
    ],
    "name": "Manual Speed Control (lock high / low fire)",
    "purpose": "Holds the burner at high or low fire for combustion testing.",
@@ -345,7 +408,10 @@
     "navien-nhb-h"
    ],
    "prefixes": [
-    "NHB"
+    "NHB055H",
+    "NHB080H",
+    "NHB110H",
+    "NHB150H"
    ],
    "name": "Special Operations (forced 1st/2nd stage MIN/MAX)",
    "purpose": "Locks the boiler at minimum or maximum firing for combustion checks.",
@@ -362,7 +428,10 @@
     "navien-nhb-h"
    ],
    "prefixes": [
-    "NHB"
+    "NHB055H",
+    "NHB080H",
+    "NHB110H",
+    "NHB150H"
    ],
    "name": "Air Purge Mode",
    "purpose": "Runs the pump to purge air from the space heating or DHW piping.",
@@ -460,7 +529,13 @@
     "peerless-purefire-pf50-399"
    ],
    "prefixes": [
-    "PF"
+    "PF110",
+    "PF140",
+    "PF200",
+    "PF210",
+    "PF300",
+    "PF399",
+    "PUREFIRE"
    ],
    "name": "System Test (Low / Ignition / Max power)",
    "purpose": "Forces low, ignition or maximum power for combustion readings.",
@@ -480,8 +555,17 @@
     "utica-mac-mah"
    ],
    "prefixes": [
-    "MAC",
-    "MAH"
+    "MAC75",
+    "MAC100",
+    "MAC115",
+    "MAC125",
+    "MAC150",
+    "MAC165",
+    "MAC205",
+    "MAH75",
+    "MAH100",
+    "MAH125",
+    "MAH165"
    ],
    "name": "Chimney Sweep Function",
    "purpose": "Lets you set boiler power manually for combustion checks.",
@@ -595,7 +679,9 @@
     "weil-mclain-aquabalance-s2"
    ],
    "prefixes": [
-    "AB"
+    "AB80",
+    "AB120",
+    "AB155"
    ],
    "name": "Test Mode (max/min rate)",
    "purpose": "Fires at 100% (and lets you drop to low fire) for combustion setup.",

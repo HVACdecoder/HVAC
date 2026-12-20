@@ -1,6 +1,395 @@
 {
  "brands": [
   {
+   "id": "bradford-white",
+   "name": "Bradford White",
+   "equipment": [
+    {
+     "id": "brute-ft-fthw",
+     "type": "boiler",
+     "name": "Brute FT wall-hung heat-only boiler (FTHW / BMFTHW 100-199)",
+     "models": [
+      "BMFTHW100",
+      "BMFTHW140",
+      "BMFTHW199",
+      "FTHW 100",
+      "FTHW 140",
+      "FTHW 199"
+     ],
+     "codeDisplay": "Control display shows Er:xx; hard lock = press Power to clear, soft lock clears itself",
+     "codes": [
+      {
+       "code": "10",
+       "title": "Flame lost 8 times",
+       "meaning": "Flame went out eight times; hard lock.",
+       "causes": [
+        "Gas pressure (NG 3.5-10.5, LP 8-13 in. w.c.)",
+        "Gas valve wire",
+        "Flame sensor",
+        "Blocked intake/exhaust",
+        "Unstable flame"
+       ],
+       "checks": [
+        "Check gas pressure, valve wire and flame sensor",
+        "Check terminations and burner",
+        "Force low fire and confirm stable flame/CO2"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "11",
+       "title": "Ignition failed 10 times",
+       "meaning": "Burner did not light after ten tries; hard lock.",
+       "causes": [
+        "Gas pressure",
+        "Valve wire",
+        "Flame sensor",
+        "Igniter transformer",
+        "Dirty/mis-gapped igniter (3-4 mm)"
+       ],
+       "checks": [
+        "Check gas and wiring",
+        "Clean or replace igniter"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "16",
+       "title": "Operating temp over 203 F",
+       "meaning": "Outlet sensor saw over 203 F; hard lock.",
+       "causes": [
+        "Max-fire DIP switches left on (6/7)",
+        "Blocked CH inlet / low flow",
+        "Sensor",
+        "Internal pump stuck"
+       ],
+       "checks": [
+        "Set DIP 6 and 7 OFF",
+        "Check flow and pump",
+        "Check sensor"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "20",
+       "title": "Condensate trap fault",
+       "meaning": "Condensate switch open; hard lock.",
+       "causes": [
+        "Blocked condensate line or vent",
+        "Hose off",
+        "Hard-piped drain without vent"
+       ],
+       "checks": [
+        "Clear drain and vent; check switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "28",
+       "title": "Overheat sensor open/short",
+       "meaning": "Soft lock; clears when CH temperature drops.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor and resistance"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "29",
+       "title": "Loose wire at PCB",
+       "meaning": "Blue wire in 16-pin plug shorted to ground or poor contact; hard lock.",
+       "causes": [
+        "Wiring"
+       ],
+       "checks": [
+        "Correct wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "32",
+       "title": "DHW sensor open/short",
+       "meaning": "Soft lock.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "33",
+       "title": "CH sensor open/short",
+       "meaning": "Soft lock.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "35",
+       "title": "Exhaust sensor open/short",
+       "meaning": "Soft lock.",
+       "causes": [
+        "Sensor/wiring",
+        "Vent blocked"
+       ],
+       "checks": [
+        "Check sensor and vent"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "37",
+       "title": "Abnormal supply frequency",
+       "meaning": "Soft lock.",
+       "causes": [
+        "Power supply"
+       ],
+       "checks": [
+        "Verify power source"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "38",
+       "title": "Data not saved",
+       "meaning": "Control could not store data; hard lock.",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Reset; contact tech support"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "40",
+       "title": "Gas leakage detected",
+       "meaning": "Gas detected for over 5 s or 3 times in 10 min; hard lock.",
+       "causes": [
+        "Gas leak",
+        "Cover not secure",
+        "Burner assembly"
+       ],
+       "checks": [
+        "If you smell gas, stop; leak-check connections; check cover and burner"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "41",
+       "title": "Fan speed too high with flame",
+       "meaning": "Hard lock.",
+       "causes": [
+        "Blocked vent/intake",
+        "Burner",
+        "Fan"
+       ],
+       "checks": [
+        "Check vent, intake, burner and fan"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "42",
+       "title": "LWCO jumper disconnected",
+       "meaning": "Soft lock.",
+       "causes": [
+        "Jumper off"
+       ],
+       "checks": [
+        "Reconnect LWCO jumper"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "43",
+       "title": "Burner overheat switch open",
+       "meaning": "Hard lock.",
+       "causes": [
+        "Switch tripped/wiring"
+       ],
+       "checks": [
+        "Check switch and connections"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "44",
+       "title": "Air pressure sensor fault",
+       "meaning": "Hard lock.",
+       "causes": [
+        "Blocked vent or intake",
+        "Debris in venturi/fan/burner",
+        "APS"
+       ],
+       "checks": [
+        "Clear vent/intake; inspect venturi and burner; replace APS"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "45",
+       "title": "APS open",
+       "meaning": "Soft lock.",
+       "causes": [
+        "APS wiring/switch"
+       ],
+       "checks": [
+        "Check APS connection; replace if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "61",
+       "title": "Fan speed feedback abnormal",
+       "meaning": "Soft lock.",
+       "causes": [
+        "Fan connections",
+        "Blockage",
+        "No AC 8-26.5 V to fan"
+       ],
+       "checks": [
+        "Check fan power and control output"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "70",
+       "title": "Internal memory/IO fault",
+       "meaning": "Soft lock.",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Power off/on; contact support"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "72",
+       "title": "Flame before ignition",
+       "meaning": "Soft lock.",
+       "causes": [
+        "Cover off (outside light)",
+        "Glowing debris on burner plate",
+        "Flame sensor"
+       ],
+       "checks": [
+        "Secure cover; clean burner plate; check sensor"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "76",
+       "title": "Display communication",
+       "meaning": "Soft lock.",
+       "causes": [
+        "Display cable"
+       ],
+       "checks": [
+        "Check connections; replace display"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "77",
+       "title": "Outdoor sensor error",
+       "meaning": "Soft lock.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check outdoor sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "78",
+       "title": "Cascade error",
+       "meaning": "Cascade problem.",
+       "causes": [
+        "Cascade setup"
+       ],
+       "checks": [
+        "See cascade document 1349"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "80",
+       "title": "Low water level (4 times)",
+       "meaning": "Low water detected four times in a row.",
+       "causes": [
+        "Closed valves/leak",
+        "Air",
+        "Sensor"
+       ],
+       "checks": [
+        "Open valves, purge air, check sensor"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "81",
+       "title": "Low water level circuit",
+       "meaning": "LWCO circuit fault.",
+       "causes": [
+        "Wiring/sensor"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "85",
+       "title": "Freeze protection",
+       "meaning": "Water under 34 F detected.",
+       "causes": [
+        "Cold location"
+       ],
+       "checks": [
+        "Protect from freezing; check valves"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "94",
+       "title": "Exhaust over 190 F",
+       "meaning": "Soft lock.",
+       "causes": [
+        "Max-fire DIP switches on",
+        "Sensor",
+        "Blocked vent"
+       ],
+       "checks": [
+        "Set DIP 6/7 OFF; check sensor and vent"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Brute FT Heating Only Boiler I&O (document 1483)",
+       "url": "https://docs.bradfordwhite.com/I&O/1483_Current.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://docs.bradfordwhite.com/I&O/1483_Current.pdf (Section 6.1 Error Code Table, p.67-70)"
+     ]
+    }
+   ]
+  },
+  {
    "id": "bosch",
    "name": "Bosch (heat pumps & furnaces)",
    "equipment": [
@@ -785,6 +1174,334 @@
       "https://www.bosch-homecomfort.com/us/media/country_pool/documents/download-buderus-products/buderus-manuals/6720614965_05_gb162_service_instructions_en_11.2012_us-2.pdf (section 32 Display codes and other symptoms, p.22-28)"
      ],
      "notes": "Codes are a 2-character display code plus a 3-digit fault code. C0 codes may read as CO on the display."
+    },
+    {
+     "id": "buderus-ssb-85-160",
+     "type": "boiler",
+     "name": "Buderus SSB 85/120/160 stainless floor-standing condensing boiler",
+     "models": [
+      "SSB85",
+      "SSB120",
+      "SSB160"
+     ],
+     "codeDisplay": "Display shows error text with internal number; lockout errors need RESET, blocking errors clear themselves",
+     "codes": [
+      {
+       "code": "Ignit Error (1)",
+       "title": "Ignition failed 3 times",
+       "meaning": "Three unsuccessful ignition attempts in a row (lockout).",
+       "causes": [
+        "Gas pressure",
+        "No spark / electrode position",
+        "Combustion air / vent obstruction",
+        "No 120 VAC at gas valve"
+       ],
+       "checks": [
+        "Check gas pressure and spark",
+        "Inspect vent",
+        "Check 120 VAC at gas valve; replace board if missing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Gv Relay Error / Not Open / Not Close (2-4)",
+       "title": "Gas valve relay fault",
+       "meaning": "Failure detected in the gas valve relay circuit.",
+       "causes": [
+        "Wiring",
+        "Gas valve",
+        "Power control board"
+       ],
+       "checks": [
+        "Check gas valve wiring; replace valve or board"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Safety Relay Error / Open / Closed (5-7)",
+       "title": "Safety relay fault",
+       "meaning": "Safety relay failure.",
+       "causes": [
+        "Power control board"
+       ],
+       "checks": [
+        "Replace power control board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Blocking Too Long Error (11)",
+       "title": "Blocking error over 20 h",
+       "meaning": "A blocking error lasted more than 20 hours.",
+       "causes": [
+        "Underlying blocking error"
+       ],
+       "checks": [
+        "Press RESET to see the blocking error; fix its cause"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Fan Error (12)",
+       "title": "Fan speed deviation",
+       "meaning": "Fan speed off for over 60 s.",
+       "causes": [
+        "No 120 VAC to fan",
+        "No PWM signal",
+        "Fan"
+       ],
+       "checks": [
+        "Check fan power and PWM; replace fan or board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Air Sw Not Open / Not Closed (22, 24)",
+       "title": "Air pressure switch fault",
+       "meaning": "Air pressure switch not working.",
+       "causes": [
+        "Switch/tubing",
+        "Vent"
+       ],
+       "checks": [
+        "Check air switch and vent"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Max. Thermostat Lock Error (25)",
+       "title": "External overheat protection",
+       "meaning": "High limit tripped.",
+       "causes": [
+        "Pump/flow",
+        "Closed valves",
+        "High limit switch"
+       ],
+       "checks": [
+        "Check pump and valves; reset high limit"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Flame Out Too Late Error (27)",
+       "title": "Flame after valve closed",
+       "meaning": "Flame still present 10 s after gas valve closed.",
+       "causes": [
+        "Gas valve"
+       ],
+       "checks": [
+        "Replace gas valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Flame Error 1 (28)",
+       "title": "Flame before ignition",
+       "meaning": "Flame detected before ignition.",
+       "causes": [
+        "Gas valve"
+       ],
+       "checks": [
+        "Replace gas valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Ram / Rom / E2Prom / State / WD errors (13-21, 23, 26, 29-30, 45-53, 68)",
+       "title": "Internal control error",
+       "meaning": "Internal software or memory error.",
+       "causes": [
+        "Power control board"
+       ],
+       "checks": [
+        "Replace power control board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Water Level Detect / Meas (55, 56)",
+       "title": "Low water level",
+       "meaning": "Low water level detected or measurement error.",
+       "causes": [
+        "Low water",
+        "Sensor"
+       ],
+       "checks": [
+        "Check water level and sensor"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Low Water Cutoff Error (57)",
+       "title": "LWCO sensor error",
+       "meaning": "Low water sensor error.",
+       "causes": [
+        "LWCO"
+       ],
+       "checks": [
+        "Check the LWCO"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Low Water Pressure Error / Sensor (58, 59)",
+       "title": "Low water pressure",
+       "meaning": "Low system pressure.",
+       "causes": [
+        "Leak",
+        "Sensor"
+       ],
+       "checks": [
+        "Refill; check sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Flue Gas Error (60) / Flue Press Error (108)",
+       "title": "Flue gas pressure error",
+       "meaning": "Flue gas pressure switch tripped.",
+       "causes": [
+        "Vent obstruction",
+        "Gas pressure"
+       ],
+       "checks": [
+        "Remove vent obstruction; check gas pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Return Temp Error (61)",
+       "title": "Return temperature error",
+       "meaning": "Return temperature fault.",
+       "causes": [
+        "Sensor/flow"
+       ],
+       "checks": [
+        "Check sensor values"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Blocked Drain Error (62)",
+       "title": "Blocked condensate drain",
+       "meaning": "Blocked drain switch active.",
+       "causes": [
+        "Drain blocked"
+       ],
+       "checks": [
+        "Clear condensate drain"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Phase Error (65)",
+       "title": "Hot/neutral reversed",
+       "meaning": "Supply polarity reversed.",
+       "causes": [
+        "Wiring"
+       ],
+       "checks": [
+        "Correct polarity"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Net Freq Error (66)",
+       "title": "Line frequency error",
+       "meaning": "Mains frequency error.",
+       "causes": [
+        "Power/board"
+       ],
+       "checks": [
+        "Check supply; replace board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Faulty Earth Error (67)",
+       "title": "Poor earth",
+       "meaning": "Faulty earth connection.",
+       "causes": [
+        "Ground"
+       ],
+       "checks": [
+        "Restore earth connection"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Overheat Error (70)",
+       "title": "Supply over limit",
+       "meaning": "Supply temperature exceeded limit.",
+       "causes": [
+        "Low flow",
+        "Sensor"
+       ],
+       "checks": [
+        "Check flow and sensor"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "T Supply / Return / Dhw Out / Flue Open or Shorted (72-86)",
+       "title": "Sensor open/shorted",
+       "meaning": "Named sensor open or shorted.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Reset Button Error (87)",
+       "title": "Reset button error",
+       "meaning": "Reset button fault.",
+       "causes": [
+        "Button"
+       ],
+       "checks": [
+        "Check reset button"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Appliance Selection (93)",
+       "title": "Appliance selection error",
+       "meaning": "Wrong appliance selection.",
+       "causes": [
+        "Board"
+       ],
+       "checks": [
+        "Replace power control board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Gas Pressure Error (107)",
+       "title": "Gas pressure out of range",
+       "meaning": "Gas pressure too low or too high.",
+       "causes": [
+        "Gas supply"
+       ],
+       "checks": [
+        "Check gas pressure"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "SSB85/120/160 Service Manual",
+       "url": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/download-buderus-products/buderus-manuals/6720866940_ssb85-120-160_service_manual_en_11.2017_us.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.bosch-homecomfort.com/us/media/country_pool/documents/download-buderus-products/buderus-manuals/6720866940_ssb85-120-160_service_manual_en_11.2017_us.pdf (9.9 Lockout errors list, Tab. 13, p.32-34)"
+     ],
+     "notes": "Blocking error list (9.10) not included here; see manual."
     }
    ]
   },

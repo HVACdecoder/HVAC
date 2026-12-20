@@ -2,6 +2,23 @@
  "stored": [
   {
    "equipmentIds": [
+    "brute-ft-fthw"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Control display - Installer parameter 1: EH",
+   "how": [
+    "Turn the display power OFF with button A.",
+    "Hold button B more than 5 s to enter Installer Mode.",
+    "Turn dial E to parameter 1: EH and tap dial E to view the last 10 error codes (E0-E9)."
+   ],
+   "clear": [
+    "Parameter 2: cE set to ON deletes the error history."
+   ],
+   "source": "https://docs.bradfordwhite.com/I&O/1483_Current.pdf (Installer parameters table, EH / cE)"
+  },
+  {
+   "equipmentIds": [
     "burnham-alpine-residential-sage21"
    ],
    "status": "last-n",

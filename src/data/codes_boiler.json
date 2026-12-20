@@ -4320,9 +4320,9 @@
      "codeDisplay": "Three status lights on the control: red = lockout, yellow = pump-prime / restricted-lockout reset feedback",
      "codes": [
       {
-       "code": "Red solid",
-       "title": "Lockout",
-       "meaning": "The control locked out after failing to prove flame (15 s lockout time).",
+       "code": "Red flashing",
+       "title": "Soft lockout",
+       "meaning": "The control locked out after failing to prove flame (15 s lockout time). Press and release reset to try again.",
        "causes": [
         "No oil / air in line",
         "Dirty cad cell",
@@ -4337,7 +4337,7 @@
        "severity": "lockout"
       },
       {
-       "code": "Restricted lockout",
+       "code": "Red solid",
        "title": "Restricted (hard) lockout",
        "meaning": "Three lockouts without a satisfied call, or failed motor relay check; homeowner reset is blocked.",
        "causes": [

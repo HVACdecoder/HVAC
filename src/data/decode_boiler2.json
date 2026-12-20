@@ -428,7 +428,7 @@
      "id": "peerless-purefire",
      "label": "Peerless PureFire",
      "type": "Gas condensing boiler",
-     "re": "^(?<series>PF)(?<input>50|80|110|140|200|210|300|399)(?![0-9])",
+     "re": "^(?<series>PF)(?<input>50|80|110|140|200|210|300|399)(?![0-9A-Z])",
      "decode": {
       "series": {
        "label": "Series",
