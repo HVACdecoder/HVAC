@@ -2628,7 +2628,9 @@ function buildReport(withPhoto) {
     passes: t.passes || [], reads: t.reads || null, dateCandidates: t.dates || [], earlier: t.earlier || null,
     userFixes: ds.userFixes || [], ocrText: ds.ocrText || '', closeups,
     // charging info as read (subcooling target / refrigerant candidates) and how long each step took
-    charging: { refrigerant: ds.refrig || null, scTarget: ds.scTarget || null, candidates: t.charge || null }, timing: t.perf || null
+    charging: { refrigerant: ds.refrig || null, scTarget: ds.scTarget || null, candidates: t.charge || null }, timing: t.perf || null,
+    // how the photo was taken with "Scan with camera" (checks at the moment of capture, size, takePhoto or video frame)
+    capture: ds.capture || null
   };
   const jpeg = ds.canvas ? jpegOf(ds.canvas, 2000, 0.85) : '';
   const jsonText = JSON.stringify(rep, null, 1);
@@ -3124,6 +3126,7 @@ function brandSelectValue() {
 window.renderDecode = function (view) {
   view.innerHTML = `<h2>Decode a unit</h2>
   <p class="meta">Photograph the rating plate, pick a photo you already took, or type the model and serial number.</p>
+  ${camOK() ? '<button type="button" class="dec-scanbtn dec-cam" id="dec-cam">Scan with camera</button>' : ''}
   <div class="dec-scanrow">
     <label class="dec-scanbtn"><input type="file" id="dec-file" accept="image/*" capture="environment" hidden>Take photo</label>
     <label class="dec-scanbtn dec-alt"><input type="file" id="dec-file2" accept="image/*" hidden>Choose saved photo</label>
@@ -3154,14 +3157,33 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'dec-brand') { const [id, name] = String(e.target.value || '').split('|'); ds.brand = id || ''; ds.brandName = name || ''; ds.brandSrc = 'picked'; draw(); }
-  if ((e.target.id === 'dec-file' || e.target.id === 'dec-file2') && e.target.files[0]) { const f0 = e.target.files[0]; e.target.value = ''; ds.rot = 0; ds.autoRot = 0; photoFile(f0).then(f => { if (f) scan(f); }); }
+  if ((e.target.id === 'dec-file' || e.target.id === 'dec-file2') && e.target.files[0]) { const f0 = e.target.files[0]; e.target.value = ''; ds.capture = null; takeFile(f0); }
 });
+// a chosen photo and a camera capture take the same road into the read (HEIC check, scan, the opt-in sharing hook)
+function takeFile(f0) { ds.rot = 0; ds.autoRot = 0; photoFile(f0).then(f => { if (f) scan(f); }); }
+// "Scan with camera": the guided live camera (camera.js). Not offered in the Android app's web view, which has no
+// camera permission (its "Take photo" opens the system camera app), or where the browser has no live camera at all.
+function camOK() { return !!(window.HVACCamera && !(window.HVACNative && !HVACNative.liveCamera)); }
+const CAM_FALLBACK = {
+  insecure: 'The live camera needs a secure (https) page, so the regular camera opened instead.',
+  unsupported: 'This browser has no live camera view, so the regular camera opened instead.'
+};
+function openCamera() {
+  const pick = () => { const i = document.getElementById('dec-file'); if (i) i.click(); };
+  if (!camOK()) return pick();
+  window.HVACCamera.open({
+    onPhoto: (file, info) => { ds.capture = info || null; takeFile(file); },
+    // called during a tap, so the photo picker can still open
+    onFallback: why => { if (CAM_FALLBACK[why]) { ds.status = CAM_FALLBACK[why]; draw(); } pick(); }
+  });
+}
 document.addEventListener('click', e => {
   // tap a table row or a colored part of the number: outline the matching characters / rows
   const mk = e.target.closest('.dec-card [data-a]'); if (mk) { markSeg(mk); return; }
   const t = e.target.closest('button'); if (!t) return;
   if (t.id === 'dec-clear') { shareFinish('clear'); shareScan = null; cancelScan(); Object.assign(ds, { refrig: null, scTarget: null, model: '', serial: '', brand: '', brandName: '', img: null, status: '', ocrText: '', file: null, photo: null, photoW: 0, crops: {}, boxes: {}, plateDate: null, alt: {}, busy: false, canvas: null, words: [], trace: null, scanned: null, userFixes: [], readAlts: {}, unsure: {}, guess: {}, autoRot: 0 }); draw(); }
   if (t.id === 'dec-cancel') { cancelScan(); ds.status = ds.photo ? 'Scan cancelled — kept the earlier read.' : 'Scan cancelled. Pick the photo again, or type the numbers in.'; if (!ds.photo) { ds.img = null; ds.ocrText = ''; } draw(); }
+  if (t.id === 'dec-cam') openCamera();
   if (t.id === 'dec-colors') colorsPanel();
   if (t.id === 'dec-report') openReport();
   if (t.dataset.point && ds.photo) openZoom(t.dataset.point, t.dataset.point);

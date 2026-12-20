@@ -435,3 +435,34 @@ and 2 on real2 (G read as 6 in a serial whose format takes either).
 Tests: prtest `ui.py`, `ui2.py`, `ui3.py`, `ui4.py` (label glued to its value, 8/S loop check, made-up values),
 `node scripts/test_decoders.js`, `python3 site/test_site_pwa.py` and `python3 site/test_share.py` after
 `python3 scripts/build_site.py`. Point-mode / benchmark harness: prtest `tilttools/` (ptbatch.py, pt.py, summ.py).
+
+## 6. Guided camera capture ("Scan with camera")
+
+New file `app/camera.js` (precached by `scripts/build_site.py` like every app file), styles in `index.html` (`.cam*`),
+glue in `decode-ui.js` (`openCamera`, `takeFile`). The old **Take photo** / **Choose saved photo** buttons are unchanged.
+
+- **Live view**: `getUserMedia`, back camera, asks for 4096×3072, then 3840×2160, 1920×1080, any. The whole camera
+  picture is shown (`object-fit: contain`): a cropped full-screen view hides ~40 % of a portrait photo's width, so
+  people would frame the plate too small. A 4:3 frame guide sits on the picture between the top and bottom bars.
+- **Checks** (5 per second, ~10 ms each on a desktop; slower phones check less often), on the part inside the frame
+  scaled to ≤ 400 px, plus a 1:1 patch where the letters are:
+  too dark (mean < 45 and 95th percentile < 90) → shaking (change from the last check) → glare (a grid cell mostly
+  clipped white, with no letters, in or next to the text — a plate that's just bright with dark letters is not glare;
+  the cells are hatched on screen) → letters (adaptive threshold + connected parts; too few → "Move closer", or
+  "Move back a little" when the few are huge; median letter height in the *saved photo* < 22 px → "Move closer") →
+  sharpness (Laplacian ÷ gradient energy, against the best of the last few seconds; reset when the view changes) →
+  text angle > 20° (nearest same-height letter) → "Looks good". A status must hold two checks before it shows.
+- **Capture**: after 0.8 s of "good" (auto-capture; off/on chip, `localStorage['hvac-cam-auto']`), or the shutter.
+  `ImageCapture.takePhoto()` at the largest size the camera offers, flash off unless the light is on; a photo that
+  comes back turned differently from the live view is turned back (thumbnail compare). Without ImageCapture (iPhone
+  Safari, Firefox) or if takePhoto fails/is smaller: the sharpest of 3 video frames at the track's real size, JPEG 0.95.
+- The file then goes through `takeFile` → `photoFile` → `scan`, the same road as a chosen photo (sharing hook too).
+  `ds.capture` (how, source, size, the checks at that moment) is added to read-error reports as `capture`.
+- **Stopping**: every track is stopped on capture, Close, Esc, Back (own history entry), tab change, `pagehide`;
+  while the app is hidden the camera is stopped and restarts when it's visible again.
+- **Errors**: permission denied / no camera / camera busy → a card with **Take photo instead** (opens the normal
+  picker from that tap) and Close (Try again when busy). No secure context or no `getUserMedia` → the normal picker
+  opens straight away with a one-line note. Not offered inside the Android app's WebView (it has no camera permission;
+  set `HVACNative.liveCamera = true` once the app grants `onPermissionRequest`).
+- Torch button only when the track reports `torch`; tap-to-focus only with `pointsOfInterest` / `single-shot` focus.
+- Test: `python3 site/test_camera.py [--shots DIR]` (fake camera fed a made-up plate video; 39 checks).
