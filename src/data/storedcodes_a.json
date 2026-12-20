@@ -1,0 +1,691 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "carrier-vs-r454b"
+   ],
+   "prefixes": [
+    "26VNA",
+    "27VNA",
+    "27VPA"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Outdoor PCM matrix display",
+   "how": [
+    "Turn outdoor unit power OFF.",
+    "Clip-wire across the Forced Defrost header pins.",
+    "Turn power back ON: display scrolls RECALL, then the stored code.",
+    "RECALL with no code = nothing logged in the last 240 run hours. Unit will not run during recall.",
+    "Power down and remove the clip (or recall ends on its own after 15 min)."
+   ],
+   "notes": "Keeps only the most recent highest-priority code (with expansion digits) from the last 240 run hours.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/ACHPVSR454-02SM.pdf (Diagnostic Code Recall)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-1stage-2digit"
+   ],
+   "prefixes": [
+    "58SC0A",
+    "58SC1A",
+    "58SB0A",
+    "58SB1A",
+    "59SC5B",
+    "915SB"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Furnace control status LED",
+   "how": [
+    "No thermostat call; blower-off delays finished.",
+    "Remove blower door; disconnect thermostat R at the control; hold the door switch closed.",
+    "Jumper COM-24V to TEST/TWIN about 2 s until the LED goes out, then remove (longer than 2 s = ignored).",
+    "LED flashes the previous code 4 times (11 = none), then the component test runs (no gas)."
+   ],
+   "notes": "Line voltage live with door off. Reconnect R and refit door after the test.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/58SC0A-05SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0B/II915SB-05.pdf (Component Self-Test)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-1stage-2digit"
+   ],
+   "prefixes": [
+    "58SC0A",
+    "58SC1A"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Furnace control status LED",
+   "how": [
+    "No thermostat call; leave 115 V on and the blower door in place.",
+    "Remove the outer door; note the current LED.",
+    "Briefly pull the wire off the draft safeguard switch until the LED goes out, then reconnect it.",
+    "LED flashes the stored code."
+   ],
+   "notes": "Don't leave the wire off more than 4 s (logs a code 33 and starts the blower). Stored code clears after 72 h.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/58SC0A-05SI.pdf (Troubleshooting – retrieve status code)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-2speed-legacy"
+   ],
+   "prefixes": [
+    "58TMA",
+    "58TUA"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Furnace control LED (through blower door)",
+   "how": [
+    "Do NOT turn off power or remove the blower door first – power loss erases memory.",
+    "No thermostat call; delays finished.",
+    "Pull one red main-limit wire for 1–4 s until the LED goes out, then reconnect.",
+    "Write down the code; repeat the disconnect/reconnect for each next code until 11 (no more)."
+   ],
+   "notes": "Codes kept up to 48 h and lost on power interruption. Leaving the limit wire off longer acts like an over-temp.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/58T-2SM.pdf (Status code recall)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-2stage-vs-modelplug"
+   ],
+   "prefixes": [
+    "59TN6B",
+    "59TN6A",
+    "58TN0A",
+    "58TN1A"
+   ],
+   "status": "last-n",
+   "count": 7,
+   "where": "Furnace control amber status LED",
+   "how": [
+    "No thermostat call; blower-off delays done; leave 115 V on.",
+    "Note the LED, remove blower door.",
+    "Turn setup switch SW1-1 ON and hold the door switch closed.",
+    "Up to 7 codes flash; the 8th is code 11.",
+    "Turn SW1-1 OFF; refit door."
+   ],
+   "notes": "Memory survives power loss. Pulling the limit wire does not recall codes on these boards.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/59TN6B-01SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/05/58TN0A-02SI.pdf (Retrieving Stored Fault Codes)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-furnace-major-minor"
+   ],
+   "prefixes": [
+    "58TN0B",
+    "58TN1B",
+    "59TN6C",
+    "926TC",
+    "58SC0B",
+    "58SC1B",
+    "59MN7C",
+    "59TP6C",
+    "59SC6A"
+   ],
+   "status": "last-n",
+   "count": 7,
+   "where": "3-digit display on furnace control",
+   "how": [
+    "No thermostat call; delays done; leave 115 V on.",
+    "Remove outer door (and blower door on 80% models); hold the door switch in.",
+    "Press MENU/SELECT until FLt shows.",
+    "Press NEXT/OPTION to step through faults (non = none)."
+   ],
+   "clear": [
+    "Scroll to Clr and press MENU/SELECT."
+   ],
+   "notes": "Faults also expire 72 h after the last one. Don't tape the door switch.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/59TN6C-04SI.pdf ; https://www.shareddocs.com/hvac/docs/1009/Public/0E/58TN0B-03SI.pdf (Retrieving Stored Fault Codes; Main Menu)"
+  },
+  {
+   "equipmentIds": [
+    "x1-icp-vs-ac-hp-aoc"
+   ],
+   "prefixes": [
+    "CVA9",
+    "HVA9",
+    "TVA9",
+    "CVH8",
+    "HVH8",
+    "TVH8"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Amber STATUS LED on outdoor AOC board",
+   "how": [
+    "Turn outdoor power OFF.",
+    "Clip-wire the force defrost connector (J2).",
+    "Turn power ON: amber LED flashes the stored code.",
+    "Unit won't heat or cool while shorted; power down and remove the clip when done."
+   ],
+   "notes": "Shows the most recent highest-priority code.",
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0D/42801570003.pdf ; https://www.shareddocs.com/hvac/docs/1011/Public/0A/42101590003.pdf (Status Code Recall Mode)"
+  },
+  {
+   "equipmentIds": [
+    "x1-icp-furnace-9mve-2stage-vs"
+   ],
+   "prefixes": [
+    "F9MVE",
+    "G9MVE"
+   ],
+   "status": "last-n",
+   "count": 7,
+   "where": "Furnace control amber LED",
+   "how": [
+    "No thermostat call; delays done; leave 115 V on.",
+    "Note LED, remove blower door.",
+    "Turn SW1-1 ON and hold the door switch closed.",
+    "Up to 7 codes flash; the 8th is a heartbeat.",
+    "Turn SW1-1 OFF; refit door."
+   ],
+   "notes": "Memory survives power loss.",
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/05/44004480104.pdf (Retrieving Stored Fault Codes)"
+  },
+  {
+   "equipmentIds": [
+    "icp-furnace-1stage-plus-codes"
+   ],
+   "prefixes": [
+    "N9MSE",
+    "F9MXE",
+    "G9MXE"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Furnace control green LED",
+   "how": [
+    "No thermostat call; delays done.",
+    "Remove blower door; disconnect R at the control; hold the door switch closed.",
+    "Jumper C to TEST/TWIN about 2 s until the LED goes off, then remove (over 2 s = code 10, no test).",
+    "Previous code shows 4 times, then the component test runs."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/04/44004440207.pdf ; https://www.shareddocs.com/hvac/docs/1011/Public/02/44004431112.pdf (Component Self-Test)"
+  },
+  {
+   "equipmentIds": [
+    "icp-furnace-1stage-plus-codes"
+   ],
+   "prefixes": [
+    "N9MSE",
+    "F9MXE",
+    "G9MXE"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Furnace control green LED",
+   "how": [
+    "No thermostat call; leave 115 V on.",
+    "Remove the upper main/control door.",
+    "Disconnect one main-limit wire for 2–3 s, then reconnect.",
+    "LED flashes the last code, then a component test runs."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/04/44004440207.pdf ; https://www.shareddocs.com/hvac/docs/1011/Public/02/44004431112.pdf (Retrieving Stored Fault Codes)"
+  },
+  {
+   "equipmentIds": [
+    "icp-furnace-vs-2digit"
+   ],
+   "prefixes": [
+    "N96VSN"
+   ],
+   "status": "last-n",
+   "count": 7,
+   "where": "Furnace control amber LED",
+   "how": [
+    "No thermostat call; blower-off delays done; remove blower door.",
+    "Turn SW1-1 ON and hold the door switch closed.",
+    "Up to 7 codes flash; the 8th is code 11.",
+    "Turn SW1-1 OFF; refit door."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0D/44001520000.pdf (Retrieving Stored Status Codes)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-ahc-7seg",
+    "x2-lennox-ahc-missing"
+   ],
+   "prefixes": [
+    "CBA38MV",
+    "CBK48MVT"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "AHC 7-segment display",
+   "how": [
+    "Control must be idle (no demand).",
+    "Hold the button until a solid E shows, then release.",
+    "Display steps through stored codes; E000 = none.",
+    "Hold until three bars show, then release to exit."
+   ],
+   "clear": [
+    "Keep holding past the three bars until a solid c shows, release; then hold 1 s while c blinks (shows 0000)."
+   ],
+   "source": "https://www.lennox.com/dA/c634162810/508662-01.pdf ; https://www.lennox.com/dA/3231e08a02/100113.pdf (AHC Error Code Recall Mode)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-furnace-surelight-xy"
+   ],
+   "prefixes": [
+    "G61MPV"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Red STATUS LED (X+Y flashes)",
+   "how": [
+    "Short R to terminal 1; LED goes solid within 1/2 s.",
+    "Keep the short about 5 s until the LED goes off.",
+    "Remove the short within 10 s of the LED going off.",
+    "LED flashes the last ten codes, then returns to normal."
+   ],
+   "clear": [
+    "Hold the short more than 10 s after the LED goes off, until it lights again, then remove."
+   ],
+   "notes": "Only SureLight boards 100869/100870.",
+   "source": "https://www.lennox.com/dA/8ab3c06805/0222a.pdf (Error Code Storage / Review, boards 100869 & 100870)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-furnace-1to9-flash"
+   ],
+   "prefixes": [
+    "ML180DF045P",
+    "ML180DF070P",
+    "ML180DF090P",
+    "ML180DF110P",
+    "ML193UH045P",
+    "ML193UH070P",
+    "ML193UH090P",
+    "ML193UH110P",
+    "ML193UH045XP",
+    "ML193UH070XP",
+    "ML193UH090XP",
+    "ML193UH110XP"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Integrated control LED",
+   "how": [
+    "Press the diagnostic push button less than 5 s and release.",
+    "LED flashes the stored codes, newest first, 2 s apart."
+   ],
+   "clear": [
+    "Hold the push button more than 5 s."
+   ],
+   "source": "https://www.lennox.com/dA/a932583118/507326d.pdf ; https://www.lennox.com/dA/491eea6b1d/Lennox_ML193UH_IOM.pdf (Integrated Control Diagnostic Codes note)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-furnace-1to13-flash"
+   ],
+   "prefixes": [
+    "ML180UH045E",
+    "ML180UH070E",
+    "ML180UH090E",
+    "ML180UH110E",
+    "ML180UH135E",
+    "ML180DF045E",
+    "ML180DF070E",
+    "ML180DF090E",
+    "ML180DF110E",
+    "EL195UH040NE",
+    "EL195UH060NE",
+    "EL195UH080NE",
+    "EL195UH100NE",
+    "ML193UH045XE",
+    "ML193UH070XE",
+    "ML193UH090XE",
+    "ML193UH110XE"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Red LED on integrated control",
+   "how": [
+    "Press and release the recall button.",
+    "Newest code flashes first, LED off 3 s, then the next."
+   ],
+   "clear": [
+    "Press and hold the button more than 5 s."
+   ],
+   "notes": "Kept through power loss.",
+   "source": "https://www.lennox.com/dA/b94334c4e1/1120.pdf ; https://www.lennox.com/dA/95e4116490/1801.pdf ; https://www.lennox.com/dA/cf90a38895/1905.pdf (Diagnostic codes note 3)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-furnace-7seg-2stage",
+    "lennox-furnace-7seg-vs",
+    "lennox-furnace-a2l-k"
+   ],
+   "prefixes": [
+    "EL280DF",
+    "EL296UH",
+    "EL296DF",
+    "SL280UH",
+    "SL280DF",
+    "ML180UH045E36AK",
+    "ML180UH070E36AK",
+    "ML180UH070E36BK",
+    "ML180UH090E48BK",
+    "ML180UH090E60CK",
+    "ML180UH110E60CK",
+    "ML180UH135E60DK",
+    "ML180DF045E36AK",
+    "ML180DF070E36AK",
+    "ML180DF070E36BK",
+    "ML180DF090E48BK",
+    "ML180DF110E60CK"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "7-segment display on furnace control",
+   "how": [
+    "Press and hold the diagnostic button; a new menu item shows every 5 s.",
+    "Release when a solid E shows.",
+    "Display steps through the stored codes.",
+    "Hold until three bars (≡) show to exit."
+   ],
+   "clear": [
+    "From the recall menu select c and press again while c flashes."
+   ],
+   "source": "https://www.lennox.com/dA/f5b14c53b8/1902.pdf ; https://www.lennox.com/dA/c39fdebb9d/1246k.pdf ; https://www.lennox.com/dA/c566e9660b/1117.pdf ; https://www.lennox.com/dA/65a4ebdb88/100161.pdf (Error Code Recall Mode)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-yzt-2stage-hp-7seg"
+   ],
+   "prefixes": [
+    "YZT",
+    "HC19B",
+    "HL19B"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Outdoor control 7-segment digits",
+   "how": [
+    "Remove any thermostat call (system OFF).",
+    "Press the push button 2–6 s and release; stored faults display.",
+    "An active fault must be cleared before stored faults show."
+   ],
+   "clear": [
+    "With no call, hold the button more than 6 s – clears stored (inactive) faults and resets counters."
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/yzt_installguide.pdf (Fault code storage; Table 42)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-demand-defrost-led"
+   ],
+   "prefixes": [
+    "YH4",
+    "XH4",
+    "RH4",
+    "YH5",
+    "XH5"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Outdoor STATUS LED",
+   "how": [
+    "No Y call present.",
+    "Short the two TEST pins 2–5 s and remove.",
+    "Stored codes flash newest first (3 quick flashes = none)."
+   ],
+   "clear": [
+    "Short TEST pins more than 5 s (6 quick flashes) – also resets the 6 h pressure-switch timer."
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/yh4_installguide.pdf ; https://www.yorknow.com/pub/media/documentation/yh5_installguide.pdf (Test input, Table 54)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-yzv-variable-capacity"
+   ],
+   "prefixes": [
+    "YZV",
+    "HC20",
+    "HL20"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Outdoor text display",
+   "how": [
+    "At the outdoor display use Menu and Select to go to MODES > FAULT MODE.",
+    "Pick CURRENT SYSTEM FAULTS or STORED SYSTEM FAULTS.",
+    "Hold Menu over 5 s to leave (auto after 5 min idle)."
+   ],
+   "clear": [
+    "FAULT MODE > CLEAR FAULT LOG."
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/yzv_installguide.pdf (Table 7 outdoor display menu; Fault code storage)"
+  },
+  {
+   "equipmentIds": [
+    "x1-york-y82v-z8vt-7seg-furnace"
+   ],
+   "prefixes": [
+    "Y82V",
+    "Z8VT"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Furnace 7-segment displays",
+   "how": [
+    "No active thermostat call.",
+    "Use Right and Select to go to L5F, press Select: newest fault shows (--- = none).",
+    "Press Right to step through the rest; Left/Back to exit."
+   ],
+   "clear": [
+    "Unlock (hold Left+Right 5 s until UnL), then hold Select 5 s; shows --- and 3 green flashes."
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/y82v_installguide.pdf (Viewing and clearing fault code history)"
+  },
+  {
+   "equipmentIds": [
+    "york-furnace-1stage-ecm"
+   ],
+   "prefixes": [
+    "TM8E",
+    "TMLE"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Furnace control tri-color LED",
+   "how": [
+    "End any heat, cool or continuous-fan call (recall won't work with a thermostat signal).",
+    "Press the LAST ERROR button on the control.",
+    "LED flashes stored codes newest first, 2 s between codes (2 green flashes = none).",
+    "LED returns to slow green after 5 s; press again to repeat."
+   ],
+   "clear": [
+    "Hold LAST ERROR more than 5 s – 3 green flashes confirm."
+   ],
+   "notes": "Memory kept through power loss.",
+   "source": "https://images.homedepot-static.com/catalog/pdfImages/89/8968ea43-418e-4341-811d-39bfc688b723.pdf (York/JCI Installation Manual TM8E/TMLE – Safety Controls, fault code memory)"
+  },
+  {
+   "equipmentIds": [
+    "york-furnace-2stage-vs"
+   ],
+   "prefixes": [
+    "TM9V"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Furnace control tri-color LED",
+   "how": [
+    "No heat, cool or continuous-fan call.",
+    "Press LAST ERROR; codes flash with 2 s between them (2 green flashes = none)."
+   ],
+   "clear": [
+    "Hold LAST ERROR over 5 s (3 green flashes)."
+   ],
+   "source": "https://www.yorknow.com/pub/media/documentation/tm9v_installguide.pdf (Fault code memory / LAST ERROR button)"
+  },
+  {
+   "equipmentIds": [
+    "x2-trane-s9x2-s9x1-s9b1",
+    "x2-trane-s8x2-s8x1"
+   ],
+   "prefixes": [
+    "S9X2",
+    "S9X1",
+    "S9B1",
+    "S8X2",
+    "S8X1"
+   ],
+   "status": "last-n",
+   "count": 6,
+   "where": "IFC 3-character display",
+   "how": [
+    "With the furnace idle (IdL), press MENU until L6F shows.",
+    "Press OPTION to step through the stored codes."
+   ],
+   "clear": [
+    "In L6F hold OPTION at least 5 s, release – three dashes flash 3 times."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX002C-EN_11212026.pdf (Integrated Furnace Control Menu, Fig. 175–178)"
+  },
+  {
+   "equipmentIds": [
+    "x2-trane-s9v2-vs-full"
+   ],
+   "prefixes": [
+    "S9V2"
+   ],
+   "status": "last-n",
+   "count": 6,
+   "where": "IFC 3-character display",
+   "how": [
+    "Press MENU until L6F (Last 6 Faults) shows.",
+    "Press OPTION to enter and read the stored faults."
+   ],
+   "clear": [
+    "In L6F hold OPTION at least 5 s, release – three dashes flash 3 times."
+   ],
+   "notes": "Don't hold MENU+OPTION together 15 s – that is a factory reset.",
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX001D-EN_11212026.pdf (Fault Code Recovery, p. 82)"
+  },
+  {
+   "equipmentIds": [
+    "trane-furnace-vs-inducer-ifc"
+   ],
+   "prefixes": [
+    "TUY",
+    "AUY",
+    "TDY",
+    "ADY"
+   ],
+   "status": "last-n",
+   "count": 4,
+   "where": "IFC red LED",
+   "how": [
+    "Turn furnace power off, then back on.",
+    "Red LED replays stored faults newest first, 2 s pause between codes (green stays solid).",
+    "Solid-red codes are not replayed."
+   ],
+   "notes": "Documented for the *UY/*DY KIT15017-15020 IFC only; the *UD2/*DD2 ACV kit instructions don't mention it.",
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH41D1-1_01012008 (Fault Code Recovery, p. 17)"
+  },
+  {
+   "equipmentIds": [
+    "trane-furnace-communicating-ifc"
+   ],
+   "prefixes": [
+    "TUHMC120",
+    "AUHMC120",
+    "CNT05141",
+    "CNT04829",
+    "CNT05457"
+   ],
+   "status": "last-n",
+   "count": 4,
+   "where": "IFC red alert LED",
+   "how": [
+    "Cycle power to the furnace.",
+    "Red LED replays the last 4 alerts newest first, 2 s pause between codes (solid-red codes not included)."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH46D1-2_08012009 (Diagnostic Features); same in 18-CH42D1-2 and 18-CH50D1-2"
+  },
+  {
+   "equipmentIds": [
+    "trane-furnace-communicating-ifc"
+   ],
+   "prefixes": [
+    "TUHMC120",
+    "AUHMC120",
+    "CNT05141",
+    "CNT04829",
+    "CNT05457"
+   ],
+   "status": "last-n",
+   "count": 4,
+   "where": "Communicating comfort control",
+   "how": [
+    "On the communicating comfort control open the 'Last Four Faults' menu item."
+   ],
+   "clear": [
+    "Alerts can be reset from the comfort control; IFC lights red and green LEDs 2 s to confirm."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CH46D1-2_08012009 (Diagnostic Features)"
+  },
+  {
+   "equipmentIds": [
+    "trane-link-comfortlink-outdoor",
+    "trane-link-comfortlink-indoor"
+   ],
+   "prefixes": [
+    "4TWV",
+    "4TTV",
+    "4A6V",
+    "4A7V",
+    "4TWL9",
+    "4A6L9",
+    "TAM8",
+    "TAM9",
+    "TEM8",
+    "AAM8"
+   ],
+   "status": "last-n",
+   "where": "ComfortLink II XL850 thermostat",
+   "how": [
+    "Menu > Service > Technician Access > Proceed.",
+    "Service Menu > Diagnostics.",
+    "Choose Current Alerts or Alert History; tap a code for details and likely causes."
+   ],
+   "notes": "Alert History holds alerts cleared in the last 30 days, with time stamps.",
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD73D1-9E-EN_08102023.pdf (8.3 Diagnostics, p. 20)"
+  },
+  {
+   "equipmentIds": [
+    "trane-link-comfortlink-outdoor"
+   ],
+   "prefixes": [
+    "4TWL9",
+    "4TWV0",
+    "4TTV0",
+    "4TWV8",
+    "4TTV8",
+    "4A6L9",
+    "4A6V0",
+    "4A7V0",
+    "4A6V8",
+    "4A7V8"
+   ],
+   "status": "last-n",
+   "where": "Outdoor unit Communicating Display Assembly (CDA)",
+   "how": [
+    "Find the CDA display with Up/Down/Left/Right/Enter buttons (wired to the control board in the outdoor control box).",
+    "Hold Up + Down together 5 s to enter the Technician Menus.",
+    "Arrow to Alert to see active alerts, or Alert History for alerts stored over time.",
+    "Hold Left + Right 5 s to go back to the top of a menu; hold Up + Down 5 s to exit to the Home Screen."
+   ],
+   "clear": [
+    "Clearing Alert History also clears the active alerts (button sequence not given in the installer's guide)."
+   ],
+   "notes": "Number of stored alerts isn't stated. Menu times out after 5 min idle (hold Enter 5 s for 20 min). American Standard 4A6V/4A7V/4A6L9 twins assumed the same – check the unit has the display.",
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC100D1-1D-EN_10012021.pdf (4TWL9 – Communicating Display Assembly, p. 25–26) ; https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC89D1-1M-EN_07202023.pdf (4TWV0/4TTV0 – CDA, p. 25) ; https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC92D1-1K-EN_04092020.pdf (4TWV8/4TTV8 – CDA, p. 25) ; https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC105D1-1E-EN_07202023.pdf (4TWV0X/4TTV0X – CANda, p. 27–28)"
+  }
+ ]
+}

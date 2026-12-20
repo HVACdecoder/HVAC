@@ -1,0 +1,496 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "goodman-comfortbridge-ah"
+   ],
+   "prefixes": [
+    "AVPTC",
+    "MBVC"
+   ],
+   "status": "last-n",
+   "count": 6,
+   "where": "Air handler control 7-segment display (L6F menu); B* board push buttons",
+   "how": [
+    "Power on; find the 3 push buttons (LEFT/CENTER/RIGHT) beside the 7-segment display on the air handler control.",
+    "From the status display press RIGHT once to reach 'L6F' (last 6 faults of the air handler/furnace side).",
+    "Press CENTER to enter, then LEFT/RIGHT to step through the six most recent codes."
+   ],
+   "clear": [
+    "Inside L6F, scroll to the clear option and press CENTER twice (first press stops the flashing, second confirms)."
+   ],
+   "notes": "Press any two buttons together or wait 30 s to return to status. Goodman recommends clearing history after a repair.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6200007R27.pdf (Air Handler Display (B*) menu table, p. 61; wiring diagram note 5)"
+  },
+  {
+   "equipmentIds": [
+    "goodman-comfortbridge-outdoor"
+   ],
+   "prefixes": [
+    "ASXC",
+    "ASZC",
+    "DSXC",
+    "DSZC",
+    "GSXC",
+    "GSZC"
+   ],
+   "status": "last-n",
+   "count": 6,
+   "where": "Matched ComfortBridge B* air handler 7-segment display (FCL menu)",
+   "how": [
+    "System must be fully communicating with a ComfortBridge B* air handler (AVPTC/MBVC).",
+    "At the air handler control, use LEFT/RIGHT to scroll the main menus until 'FCL' shows (fault codes, outdoor communicating unit).",
+    "Press CENTER to enter, then LEFT/RIGHT to read the six most recent outdoor-unit fault codes."
+   ],
+   "clear": [
+    "Inside FCL, choose the clear option and press CENTER twice to confirm."
+   ],
+   "notes": "The outdoor UC board's own display shows the active code; the service manual documents history only through the air handler's FCL menu. Legacy (non-communicating) wiring: history Unverified.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6200007R27.pdf (Air Handler Display (B*) menu table, p. 62 'FCL'; push-button use, p. 29)"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-gmvc96-ba"
+   ],
+   "prefixes": [
+    "GMVC96",
+    "AMVC96",
+    "GCVC96",
+    "ACVC96"
+   ],
+   "status": "last-n",
+   "count": 6,
+   "where": "Furnace control 7-segment display (L6F menu)",
+   "how": [
+    "From the Status menu press RIGHT (or LEFT) until 'L6F' shows.",
+    "Press CENTER to enter; use LEFT/RIGHT to read each stored code."
+   ],
+   "clear": [
+    "To clear: while in L6F hold CENTER 5 s – the display flashes three times when non-active faults are cleared."
+   ],
+   "notes": "Exit: Press any two buttons together or wait 30 s with no presses to return to the Status menu. A repeated fault is stored at most three times in a row.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612014R3.pdf (System Operation – Clearing Faults/Diagnostics, p. 34–35)"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-gmvm97-ba"
+   ],
+   "prefixes": [
+    "GMVM97",
+    "AMVM97",
+    "GCVM97",
+    "ACVM97"
+   ],
+   "status": "last-n",
+   "count": 6,
+   "where": "Furnace control 7-segment display (L6F menu)",
+   "how": [
+    "From the Status menu press RIGHT until 'L6F' shows.",
+    "Press CENTER to enter and scroll the stored codes with LEFT/RIGHT."
+   ],
+   "clear": [
+    "To clear: in L6F hold CENTER 5 s; the display flashes three times."
+   ],
+   "notes": "Exit: Press two buttons together or wait 30 s.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612015R9.pdf (Clearing Faults)"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-gmec96-tricolor"
+   ],
+   "prefixes": [
+    "GMEC96",
+    "AMEC96",
+    "GCEC96",
+    "ACEC96"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Furnace control tri-color LED (LAST ERROR button)",
+   "how": [
+    "Remove the thermostat call (standby).",
+    "Press LAST ERROR for more than 1/5 s and less than 5 s (LED solid green during that window), then release.",
+    "LED flashes up to five stored codes, newest first, 2 s between codes. Two green flashes = no codes stored."
+   ],
+   "clear": [
+    "To clear: hold LAST ERROR 5–10 s (rapid green flash), release – three green flashes confirm memory is cleared."
+   ],
+   "notes": "Exit: Automatic after the codes play. Solid LED codes are not stored/replayed.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612013R10.pdf (Fault Recall, p. 60)"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-9s-9c-3digit-full"
+   ],
+   "prefixes": [
+    "GM9S92",
+    "GM9S96",
+    "GC9S96",
+    "AM9S92",
+    "AM9S96",
+    "AC9S96",
+    "VM9S96",
+    "VC9S96",
+    "GR9S80",
+    "GD9S80",
+    "AR9S80",
+    "AD9S80",
+    "VR9S80",
+    "VD9S80",
+    "GM9C80",
+    "GC9C80",
+    "AM9C80",
+    "AC9C80"
+   ],
+   "status": "last-n",
+   "where": "Furnace control 3-digit display (L6F / F10 menu)",
+   "how": [
+    "Press LEFT or RIGHT until 'L6F' shows (GR9S80 menu table lists it as 'F10', last 10 faults).",
+    "Press CENTER to view the stored faults."
+   ],
+   "clear": [
+    "To erase: hold CENTER 5–30 s – the display flashes '- - -' three times and returns to the menu."
+   ],
+   "notes": "Exit: Scroll away with LEFT/RIGHT or leave it to time out. L6F holds 6 codes; GR9S80 literature calls the menu F10 (last 10).",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612022R1.pdf (To View & Clear Fault Codes, p. 29); https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621301.pdf; https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621007R2.pdf"
+  },
+  {
+   "equipmentIds": [
+    "x2-daikin-dr96tn-dr9xsn-full"
+   ],
+   "prefixes": [
+    "DR96TN",
+    "DD96TN",
+    "DR92SN",
+    "DR96SN",
+    "DD96SN",
+    "GR9T96",
+    "AR9T96",
+    "GD9T96",
+    "AD9T96",
+    "GR9S92",
+    "GR9S96",
+    "AR9S92",
+    "AR9S96",
+    "GD9S96",
+    "AD9S96"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Furnace control 3-digit display (F10 menu)",
+   "how": [
+    "Press LEFT or RIGHT until 'F10' shows ('Err' shows the active alarm).",
+    "Press CENTER to view stored faults."
+   ],
+   "clear": [
+    "To erase: hold CENTER 5–30 s – display flashes '- - -' three times and returns to F10."
+   ],
+   "notes": "Exit: Scroll away or let the display time out.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612304R1.pdf (To View & Clear Fault Codes); menu table also in https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612301R1.pdf"
+  },
+  {
+   "equipmentIds": [
+    "goodman-furnace-red-led-legacy"
+   ],
+   "prefixes": [
+    "GMS8",
+    "GMH8",
+    "GDS8",
+    "GDH8",
+    "GHS8",
+    "GME8",
+    "AMS8",
+    "AMH8",
+    "ADS8",
+    "ADH8"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Ignition control red LED (push button)",
+   "how": [
+    "Remove all thermostat inputs (standby).",
+    "Press the push button on the ignition control about 2 seconds; release when the LED goes off.",
+    "LED flashes the last five codes, most recent first."
+   ],
+   "clear": [
+    "To clear all codes, hold the push button 6 seconds."
+   ],
+   "notes": "Exit: Automatic after the codes play. Removing the blower door without holding the door switch in drops power and erases the current flash code display.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-359J.pdf (Fault Recall, p. 34)"
+  },
+  {
+   "equipmentIds": [
+    "goodman-furnace-comfortnet-pcbkf"
+   ],
+   "prefixes": [
+    "DM80VC",
+    "DC80VC",
+    "DD80VC",
+    "DM96VC",
+    "DC96VC",
+    "GMVC95",
+    "AMVC95",
+    "GCVC95",
+    "ACVC95",
+    "GMVC80",
+    "AMVC80",
+    "ADVC80"
+   ],
+   "status": "last-n",
+   "count": 6,
+   "where": "Furnace dual 7-segment display (push button); also ComfortNet CTK0* thermostat",
+   "how": [
+    "Remove all thermostat inputs (standby).",
+    "Press the push-button switch on the PCBKF control for more than 2 seconds.",
+    "The last six faults display, most recent to least recent.",
+    "With a ComfortNet CTK0* thermostat the fault history can also be viewed/cleared in its advanced menu (Clear Fault History = YES)."
+   ],
+   "notes": "Exit: Automatic after the codes play.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612010R7.pdf (wiring diagram note 5; ComfortNet menu 'Clear Fault History')"
+  },
+  {
+   "equipmentIds": [
+    "goodman-furnace-3digit-comfortbridge"
+   ],
+   "prefixes": [
+    "GRVT80",
+    "GDVT80",
+    "ARVT80",
+    "ADVT80",
+    "GRVT96",
+    "GDVT96",
+    "ARVT96",
+    "ADVT96"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Furnace control 3-digit display (F10 menu)",
+   "how": [
+    "From the Status menu press RIGHT until 'F10' (Last 10 Faults) shows.",
+    "Press CENTER to enter and scroll through codes with LEFT/RIGHT."
+   ],
+   "clear": [
+    "To clear: in F10 hold CENTER 5 s – display flashes three times."
+   ],
+   "notes": "Exit: Press two buttons together or wait 30 s. Older literature/labels call this menu L6F (last 6).",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6621305R2.pdf (System Operation – Last 10 Faults menu); also https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612305R1.pdf"
+  },
+  {
+   "equipmentIds": [
+    "daikin-fit"
+   ],
+   "prefixes": [
+    "DX6VSA",
+    "DX6VSS",
+    "DZ6VSA",
+    "DX6VS",
+    "DZ6VS"
+   ],
+   "status": "last-n",
+   "count": 6,
+   "where": "Outdoor control 7-segment display (Screen 1 via RECALL)",
+   "how": [
+    "At the outdoor control (Screen 0 shows the current fault), hold RECALL 5 s – display changes to Screen 1.",
+    "Press RECALL to show the most recent code; press again for each older code (six stored)."
+   ],
+   "notes": "Exit: Press LEARN to return to Screen 0. High voltage and inverter capacitors in the outdoor control box.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/SIUS612209EB.pdf (Setting the Mode Display, p. 36–38)"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-gmss9-red-led"
+   ],
+   "prefixes": [
+    "GMSS96",
+    "GCSS96",
+    "AMSS96",
+    "ACSS96"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Ignition control red diagnostic LED (FAULT RECALL switch) – 96% models",
+   "how": [
+    "Standby only – no heat, cool or fan call.",
+    "Press the FAULT RECALL switch about 2 s, until the LED goes off; release.",
+    "After a 2 s pause the LED flashes the stored codes, newest first, 2 s between codes.",
+    "When done the LED stays off 2 s, then comes back on (normal status). New thermostat calls are ignored during playback."
+   ],
+   "clear": [
+    "In standby, hold FAULT RECALL 5–10 s until the LED rapid-flashes, then release – LED goes off 2 s to confirm codes are erased. Held over 10 s, nothing is erased."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2009Q.pdf (Fault Recall / Fault Code Reset – 96% Models Only, p. 40)"
+  },
+  {
+   "equipmentIds": [
+    "x2-goodman-gmss9-red-led"
+   ],
+   "prefixes": [
+    "GMSS92",
+    "GCSS92",
+    "AMSS92",
+    "ACSS92"
+   ],
+   "status": "current-only",
+   "where": "Ignition control red diagnostic LED",
+   "how": [
+    "92% models have no fault-recall switch (the recall feature is listed for 96% models only).",
+    "Read the code while it is flashing: look through the blower-door sight glass, or hold the door switch closed if the door must come off – dropping power erases the code.",
+    "If the code was lost, re-cycling the control usually brings the same code back on the next attempt."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2009Q.pdf (Fault Recall – '96% Models Only', p. 40); https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6612012R8.pdf (Checking ignition control – loss of stored failure code)"
+  },
+  {
+   "equipmentIds": [
+    "x1-rheem-r96v-comm-7seg"
+   ],
+   "prefixes": [
+    "R96V",
+    "U96V",
+    "R96MDV",
+    "U96MDV"
+   ],
+   "status": "last-n",
+   "count": 6,
+   "where": "Furnace control dual 7-segment display (push-button status menu, FL)",
+   "how": [
+    "Press the push-button (S8) less than 2 s to enter the Status menu; 'FL' shows first.",
+    "FL plays up to six faults from the last week, newest first (e.g. 21-14-29), each shown 1 s.",
+    "Press again (<2 s) for the next item: AF (CFM), Fr (fire rate), UI (input/1000), tr (temp rise)."
+   ],
+   "clear": [
+    "To clear: while FL is showing, hold the button 5 s or more – segments flash three times when cleared."
+   ],
+   "notes": "Exit: Hold the button 2–5 s and release, or wait 60 s with no presses. Check display orientation dip switch S1-1 – an upside-down read gives wrong codes. Faults older than 168 powered hours drop off automatically.",
+   "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/92-24161-124-08_R96V_Multi_Reduced.pdf (Integrated Furnace Control – Pushbutton, p. 95–96)"
+  },
+  {
+   "equipmentIds": [
+    "rheem-furnace-7seg-single-stage"
+   ],
+   "prefixes": [
+    "R95P",
+    "U95P",
+    "R801T",
+    "U801T",
+    "S801T"
+   ],
+   "status": "last-n",
+   "count": 3,
+   "where": "Furnace control 7-segment display – replays at power-up",
+   "how": [
+    "Turn furnace power off, then back on (power reset).",
+    "Watch the display: the three most recent faults less than one week old flash in a row, newest to oldest.",
+    "After the replay the display returns to normal status."
+   ],
+   "clear": [
+    "Within 30 s, toggle dip switch SW4 on/off/on/off/on/off (or off/on/off/on/off/on) – the fault buffer clears.",
+    "Put SW4 back to its original/desired position afterwards."
+   ],
+   "notes": "Faults drop out of memory automatically after one week.",
+   "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/R801T_92-24161-144-09_UP.pdf (Fault Recall / Manual Fault Clear SW4, p. 42); https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/92-24161-111-17.pdf (Fault Recall / Fault Clear, p. 96–97)"
+  },
+  {
+   "equipmentIds": [
+    "copeland-comfort-alert"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "count": 1,
+   "where": "Comfort Alert module yellow ALERT LED – replays at power-up",
+   "how": [
+    "Cycle 24 V power to the Comfort Alert module off, then on.",
+    "For one minute after power-up the yellow ALERT LED flashes the last alert code that occurred before shutdown.",
+    "Write it down – after 60 s the LED returns to live status."
+   ],
+   "clear": [
+    "Alert codes clear automatically when conditions return to normal; manual reset is cycling module power (543-0010-01 / 943-0010-01: auto-reset only)."
+   ],
+   "notes": "Only the single most recent code is kept.",
+   "source": "https://d1-live.copeland.com/documents/comfort-alert-user-manual-en-2884458.pdf (Resetting Alert Codes / installation check, p. 9)"
+  },
+  {
+   "equipmentIds": [
+    "copeland-coresense-residential"
+   ],
+   "prefixes": [],
+   "status": "full-history",
+   "where": "CoreSense module memory – read on a PC/laptop through the module Data Port (LEDs show the current code only)",
+   "how": [
+    "Get Emerson kit 9989-0099-01 (HVACR Fault Finder PC Edition software + TTL-232R-5V-WE USB cable).",
+    "Plug the cable into the Data Port on the CoreSense module and the USB end into the laptop/PC.",
+    "Use Fault Finder PC Edition to download the module history: a 7-day operating history plus a permanent module history with fault counts and run time."
+   ],
+   "clear": [
+    "Holding the module reset button ≥1 s (pin or small screwdriver) clears the current lock code and the 7-day history – the permanent history is never cleared.",
+    "3-wire module 571-0067-00: cycling power (opening C) clears the code but keeps the 7-day history."
+   ],
+   "notes": "Download before pressing reset. Not for variable-speed or UltraTech compressors.",
+   "source": "https://www.emerson.com/documents/commercial-residential/coresense-diagnostics-for-copeland-scroll-air-conditioning-compressors-en-us-160844.pdf (Resetting Alert Codes / Module History Download, p. 6)"
+  },
+  {
+   "equipmentIds": [
+    "wr-50m56x-843"
+   ],
+   "prefixes": [
+    "50M56X843",
+    "50M56X"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Control 3-digit display (OPTION + SELECT)",
+   "how": [
+    "Control in standby (On).",
+    "Recall: hold OPTION and SELECT together 2–5 s; 'FLt' shows, then the codes. Press OPTION (<1 s) to step to the next code. 'Eno' = none stored.",
+    "Reset: hold OPTION and SELECT together 5–10 s; release when 'CLr' alternates with 'FLt' – 'CLr' flashes three times."
+   ],
+   "notes": "Exit: Pressing OPTION after the last code returns to status. Thermostat calls are ignored while in recall/reset. Codes are kept up to 14 days.",
+   "source": "https://media.copeland.com/7699e174-1750-402a-9b0b-b16b010c4c05/0037-7827001%20-%2050M56X-843%20installation%20Instructions%20(EF).pdf (Troubleshooting – Fault Code Recall, p. 12–13)"
+  },
+  {
+   "equipmentIds": [
+    "wr-50m56u-843"
+   ],
+   "prefixes": [
+    "50M56U843",
+    "50M56U"
+   ],
+   "status": "last-n",
+   "count": 5,
+   "where": "Control red diagnostic LED (FAULT RECALL switch)",
+   "how": [
+    "Standby only – no heat, cool or fan call.",
+    "Hold FAULT RECALL about 2 s until the LED turns off; release.",
+    "After 2 s dark, the stored codes flash newest first with 2 s between codes (up to five).",
+    "LED stays off 2 s after the last code, then comes on (normal). Thermostat calls are ignored during playback."
+   ],
+   "clear": [
+    "In standby hold FAULT RECALL 5–10 s until the LED rapid-flashes, release – LED off 2 s = erased. Held past 10 s, nothing is erased."
+   ],
+   "source": "https://climate.emerson.com/documents/50m56u-843-instructions-en-us-1569248.pdf (Operation – Fault Recall / Fault Code Reset, p. 7)"
+  },
+  {
+   "equipmentIds": [
+    "honeywell-s9200u1000"
+   ],
+   "prefixes": [
+    "S9200U1000",
+    "S9200U"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Red STATUS LED on the S9200U (thermostat terminals R/2 and D/1 used as the recall input)",
+   "how": [
+    "Place a jumper across thermostat screw terminals R/2 and D/1 – within 0.5 s the red LED goes solid (jumper sensed).",
+    "Keep it on; after about 5 s the red LED turns off (recall pending).",
+    "Within 10 s of the LED going off, REMOVE the jumper – recall starts.",
+    "Each saved code flashes once, newest first; if none are stored the LED goes straight back to normal. Repeat to be sure you saw them all."
+   ],
+   "clear": [
+    "Jumper R/2–D/1 and leave it: LED solid, off at 5 s, then solid again at about 10 s = history being erased.",
+    "When the LED returns to normal, remove the jumper. Cannot be undone."
+   ],
+   "notes": "If you leave the jumper on longer than 10 s after the LED goes off, the history is erased instead of shown. Some codes show as a 1+2 pattern during recall.",
+   "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2075EF.pdf (Status Codes History – Recalling / Clearing, p. 22)"
+  }
+ ]
+}

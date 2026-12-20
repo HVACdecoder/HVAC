@@ -271,7 +271,7 @@ details summary.meta{padding:12px 0;cursor:pointer}
 <script src="decoder.js"></script>
 <script>
 {
-const TYPES={furnace:'Gas furnaces',ac_hp:'AC & heat pumps',air_handler:'Air handlers',ductless:'Ductless',water_heater:'Water heaters',tankless:'Tankless',thermostat:'Thermostats',boiler:'Boilers',packaged:'Packaged units',fireplace:'Gas fireplaces',general:'General / comfort'};
+const TYPES={furnace:'Gas furnaces',ac_hp:'AC & heat pumps',air_handler:'Air handlers',ductless:'Ductless',water_heater:'Water heaters',tankless:'Tankless',thermostat:'Thermostats',boiler:'Boilers',packaged:'Packaged units',fireplace:'Gas fireplaces',generator:'Generators',heater:'Unit & wall heaters',general:'General / comfort'};
 const $=s=>document.querySelector(s), view=$('#view'), q=$('#q');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').toLowerCase().replace(/[\s\-_.]+/g,'');

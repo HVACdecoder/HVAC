@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "5982a2f842e1";
+const VERSION = "2657824f4447";
 const PRECACHE = [
-  ["./", "66e936b79cffe0b1", 47047],
+  ["./", "dc577e21166eb763", 47099],
   ["./about-tab.js", "d92b7e77fabc4ba0", 6350],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
@@ -23,7 +23,7 @@ const PRECACHE = [
   ["./barcode/LICENSE-zxing-wasm.txt", "8eec0f8ef302d4df", 1249],
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
-  ["./data.json", "7cac29b2f677a6d7", 759707],
+  ["./data.json", "1249251243797585", 759707],
   ["./decode-ui.js", "7d607ad1ceaaf29f", 192639],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "e7c09d7c2739db3a", 198661],
@@ -37,7 +37,7 @@ const PRECACHE = [
   ["./icon-maskable-512.png", "ebc0bc76e2679541", 15440],
   ["./icon.svg", "375c8c57a94a35f4", 405],
   ["./manifest.webmanifest", "2c56bbc25bdac9c5", 1371],
-  ["./manuals.json", "24af0e62b747ba9e", 10220337],
+  ["./manuals.json", "689b895fd4fc5118", 10220293],
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
   ["./ocr/eng-traineddata.js", "12c77fc6690dea2d", 3937274],
@@ -54,7 +54,7 @@ const PRECACHE = [
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],
   ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
   ["./pwa.js", "b6edaff629aa9f54", 18768],
-  ["./testmodes.json", "24cb98c22221f734", 125625],
+  ["./testmodes.json", "9033760f6ac6a115", 165457],
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/parts-sources.json", "a9f61fe7d2e6d816", 63971],
@@ -64,7 +64,7 @@ const PRECACHE = [
   ["./tools/recalls.js", "6fa74bc94f9a3db8", 8745],
   ["./tools/recalls.json", "dffce75d304abdfe", 163883],
   ["./tools/warranty.json", "8476e82a639d9d4b", 21090],
-  ["./unitinfo.js", "8f00b02efcdec901", 5565]
+  ["./unitinfo.js", "0d11e72bd4c4911f", 7464]
 ];
 // @@BUILD-END@@
 

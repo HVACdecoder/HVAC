@@ -1,0 +1,89 @@
+{
+ "match": [
+  {
+   "equipmentId": "trane-link-comfortlink-outdoor",
+   "prefixes": [
+    "4TWL9",
+    "4TWV0",
+    "4TTV0",
+    "4TWV8",
+    "4TTV8",
+    "4A6L9",
+    "4A6V0",
+    "4A7V0",
+    "4A6V8",
+    "4A7V8"
+   ],
+   "source": "Trane installer's guides 18-BC100D1 (4TWL9), 18-BC89D1 (4TWV0/4TTV0), 18-BC92D1 (4TWV8/4TTV8), 18-BC105D1 (4TWV0X/4TTV0X) – units with Communicating Display Assembly"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "trane-link-comfortlink-outdoor"
+   ],
+   "prefixes": [
+    "4TWL9",
+    "4TWV0",
+    "4TTV0",
+    "4TWV8",
+    "4TTV8",
+    "4A6L9",
+    "4A6V0",
+    "4A7V0",
+    "4A6V8",
+    "4A7V8"
+   ],
+   "name": "Outdoor display Technician Menu – Control tests (CDA)",
+   "purpose": "Runs unit function tests right at the outdoor unit: forced defrost, EEV test, evacuation, drive diagnostic test and outdoor fan test; Monitor shows system status, drive stats and tach.",
+   "steps": [
+    "Find the Communicating Display Assembly (CDA) with Up/Down/Left/Right/Enter buttons on the outdoor unit (wired to the control board in the outdoor control box).",
+    "Hold Up + Down together for 5 s to enter the Technician Menus.",
+    "Top menus: Monitor, Alert, Alert History, Config, Control.",
+    "Monitor: system status, drive stats, system tachometer.",
+    "Control: pick FRC DFT (forced defrost), EEV Test, Evacuation, Drive Diagnostic Test or OD Fan Test and press Enter to run.",
+    "FRC DFT: heat mode only, needs a thermostat demand; shows TEST IN PROGRESS + coil temp, ends on coil temp or 15 min max, then TEST COMPLETE for 10 s. On 4TWL9 side-discharge units the FRC DFT button on the AOC does the same.",
+    "Config (system parameters: load shed, min airflow, blower delays, custom airflow, PFC) – change only if needed; on X models only in ComfortLink II mode."
+   ],
+   "exit": "Hold Up + Down 5 s to return to the Home Screen (Left + Right 5 s = back to top of a menu). Auto-exits after 5 min idle; hold Enter 5 s to extend to 20 min.",
+   "warnings": [
+    "Line voltage in the outdoor control box – keep clear of terminals and the fan.",
+    "A defrost fault during FRC DFT ends the test and posts an alert.",
+    "Documented for 4TWV0/4TTV0 'C' and 'X', 4TWV8/4TTV8 'B' and 4TWL9 'B' units; American Standard twins and older revisions: confirm the display is present.",
+    "Step-by-step details of EEV/Evacuation/Drive/OD Fan tests are not in the installer's guide – follow the on-screen prompts and the unit Service Facts."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC100D1-1D-EN_10012021.pdf (4TWL9 – Communicating Display Assembly, p. 25–26) ; https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC89D1-1M-EN_07202023.pdf (4TWV0/4TTV0 – CDA, p. 25) ; https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC92D1-1K-EN_04092020.pdf (4TWV8/4TTV8 – CDA, p. 25) ; https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC105D1-1E-EN_07202023.pdf (4TWV0X/4TTV0X – CANda, p. 27–28)"
+  },
+  {
+   "equipmentIds": [
+    "trane-link-comfortlink-outdoor"
+   ],
+   "prefixes": [
+    "4TWL9",
+    "4TWV0",
+    "4TTV0",
+    "4TWV8",
+    "4TTV8",
+    "4A6L9",
+    "4A6V0",
+    "4A7V0",
+    "4A6V8",
+    "4A7V8"
+   ],
+   "name": "Outdoor display – Active alerts & Alert History (CDA)",
+   "purpose": "Views current alerts and alerts stored over time directly on the outdoor unit display.",
+   "steps": [
+    "Hold Up + Down together for 5 s to enter the Technician Menus.",
+    "Arrow to Alert for active alerts.",
+    "Arrow to Alert History for alerts stored over time.",
+    "Look up the alert ID in the unit Service Facts / the app's code list."
+   ],
+   "exit": "Hold Up + Down 5 s to return to the Home Screen; auto after 5 min idle.",
+   "warnings": [
+    "Clearing Alert History also clears active alerts – write codes down first."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC100D1-1D-EN_10012021.pdf (4TWL9 – Communicating Display Assembly, p. 25–26) ; https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC89D1-1M-EN_07202023.pdf (4TWV0/4TTV0 – CDA, p. 25) ; https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC92D1-1K-EN_04092020.pdf (4TWV8/4TTV8 – CDA, p. 25) ; https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-BC105D1-1E-EN_07202023.pdf (4TWV0X/4TTV0X – CANda, p. 27–28)"
+  }
+ ],
+ "none": []
+}

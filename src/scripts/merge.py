@@ -3,7 +3,7 @@ import json, glob, os, re, sys, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BAD_HOSTS = re.compile(r"drive\.google|docs\.google|manualslib|scribd|manualzz|pdfcoffee|yumpu|dokumen|issuu", re.I)
-TYPES = {"furnace", "ac_hp", "air_handler", "ductless", "water_heater", "tankless", "fireplace"}
+TYPES = {"furnace", "ac_hp", "air_handler", "ductless", "water_heater", "tankless", "fireplace", "boiler", "generator", "packaged", "thermostat", "heater"}
 SEV = {"info", "warning", "lockout", "safety"}
 
 brands, trees, problems = {}, [], []
@@ -88,7 +88,7 @@ for path in sorted(glob.glob(os.path.join(ROOT, "data", "decode_*.json"))):
         if b.get("link") and not t.get("link"): t["link"] = b["link"]
         for rb in b.get("related", []) or []:  # sister brands whose serial rules get a model-match boost
             if rb not in t.setdefault("related", []): t["related"].append(rb)
-        cat = "water" if re.search(r"tank_wh|tankless", path) else ("fireplace" if "fireplace" in path else "hvac")
+        cat = "water" if re.search(r"tank_wh|tankless", path) else ("fireplace" if "fireplace" in path else ("generator" if "generator" in path else ("boiler" if "boiler" in path else "hvac")))
         if b.get("notes") and not t.get("notes"): t["notes"] = b["notes"]
         for k in ("serial", "model"):
             for r in b.get(k, []):
@@ -167,6 +167,15 @@ for path in sorted(glob.glob(os.path.join(ROOT, "data", "manuals_gaps_*.json")))
         for m in _byu.get(_base(t.get("u", "")), []):
             if add - set(m["p"]): m["p"] = sorted(set(m["p"]) | add); _tagged += 1
 print("gap tags applied:", _tagged)
+_rt = 0
+for path in sorted(glob.glob(os.path.join(ROOT, "data", "manuals_*.json"))):
+    try: d = json.load(open(path))
+    except Exception: continue
+    for t in d.get("retype", []):
+        for m in _byu.get(_base(t.get("u", "")), []):
+            if t.get("type") and m["t"] != t["type"]: m["t"] = t["type"]; _rt += 1
+print("retyped:", _rt)
+
 json.dump({"manuals": lib}, open(os.path.join(ROOT, "app", "manuals.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 from collections import Counter
 print(f"manuals={len(lib)} rejected={rejected} by kind={dict(Counter(x['k'] for x in lib))}")
@@ -199,5 +208,27 @@ for f in sorted(_g.glob(os.path.join(ROOT, "data", "testmodes_*.json"))):
 # corrections from reviewers
 for m in tm["match"]:
     if "915SB" in m["p"] and m["e"] == "carrier-furnace-major-minor": m["p"].remove("915SB")
+# Stored / history fault codes (data/storedcodes_*.json) -> tm["stored"]
+tm["stored"] = []
+for f in sorted(_g.glob(os.path.join(ROOT, "data", "storedcodes_*.json"))):
+    try: d = json.load(open(f))
+    except Exception as e: print("PROBLEM:", os.path.basename(f), e); continue
+    for m in d.get("stored", []):
+        ids = [i for i in m.get("equipmentIds", []) if i in eq_ids]
+        if not ids or m.get("status") not in ("full-history", "last-n", "current-only", "none"): continue
+        r = dict(m); r["equipmentIds"] = ids
+        r["prefixes"] = sorted({_clean(p) for p in m.get("prefixes", []) if len(_clean(p)) >= 3})
+        r["source"] = _src(m.get("source", ""))
+        tm["stored"].append(r)
+# Parts sources from category files (data/parts_*.json) appended to app/tools/parts-sources.json
+_ps_path = os.path.join(ROOT, "app", "tools", "parts-sources.json")
+try:
+    _ps = json.load(open(_ps_path)); _have = {b["id"] for b in _ps["brands"]}
+    for f in sorted(_g.glob(os.path.join(ROOT, "data", "parts_*.json"))):
+        for b in json.load(open(f)).get("brands", []):
+            if b.get("id") and b["id"] not in _have: _ps["brands"].append(b); _have.add(b["id"])
+    json.dump(_ps, open(_ps_path, "w"), indent=1, ensure_ascii=False)
+except Exception as e: print("PROBLEM: parts sources", e)
+print("stored-code entries:", len(tm["stored"]))
 json.dump(tm, open(os.path.join(ROOT, "app", "testmodes.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 print("testmodes: match", len(tm["match"]), "modes", len(tm["modes"]), "none", len(tm["none"]))

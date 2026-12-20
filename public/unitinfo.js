@@ -57,6 +57,13 @@
     return { modes: pick(TM.modes), none: pick(TM.none) };
   }
 
+  function storedFor(model, eqIds) {
+    if (!TM || !TM.stored) return [];
+    const byPre = best(TM.stored.filter(m => m.prefixes.length), model, m => m.prefixes).filter(m => m.equipmentIds.some(i => eqIds.includes(i)));
+    const byEq = TM.stored.filter(m => !m.prefixes.length && m.equipmentIds.some(i => eqIds.includes(i)));
+    return [...new Set([...byPre, ...byEq])];
+  }
+
   function modeHtml(m) {
     const src = /https?:\/\//.test(m.source)
       ? `<a href="${esc(m.source.match(/https?:\/\/\S+/)[0].replace(/[),.]+$/, ''))}" rel="noopener">Source</a> <span class="meta">${esc(m.source.replace(/https?:\/\/\S+/, '').trim())}</span>`
@@ -93,6 +100,20 @@
       h.push(`<h3>Test &amp; diagnostic modes</h3><p>No test mode on this unit. ${esc(none[0].note || '')}</p>`);
     } else if (sets.length) {
       h.push(`<h3>Test &amp; diagnostic modes</h3><p class="meta">No test-mode procedure on file for this unit.</p>`);
+    }
+    // Stored / history codes: shown for every matched code set; "Unverified" when no documented procedure
+    if (sets.length) {
+      const st = storedFor(mdl, sets.map(x => x.e.id));
+      const LBL = { 'full-history': 'Keeps a full fault history', 'last-n': 'Keeps recent faults', 'current-only': 'Shows the current fault only — no history kept', 'none': 'No fault codes stored or shown' };
+      h.push('<h3>Stored fault codes</h3>');
+      if (!st.length) h.push('<div class="box"><b>Unverified</b><p class="meta">No manufacturer-documented way to view stored codes is on file for this unit yet. It may keep a history — check the control board label or service literature.</p></div>');
+      for (const m of st) {
+        const head = (LBL[m.status] || m.status) + (m.count ? ` (last ${m.count})` : '') + (m.where ? ` — ${m.where}` : '');
+        const src = /https?:\/\//.test(m.source || '') ? `<a href="${esc((m.source.match(/https?:\/\/\S+/) || [''])[0].replace(/[),.]+$/, ''))}" rel="noopener">Source</a>` : `<span class="meta">${esc(m.source || '')}</span>`;
+        const body = (m.how || []).length ? `<ol>${m.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '';
+        const clr = (m.clear || []).length ? `<p><b>Clear history:</b> ${m.clear.map(esc).join(' ')}</p>` : '';
+        h.push(`<details class="box tm"${st.length === 1 ? ' open' : ''}><summary><b>${esc(head)}</b></summary>${body}${clr}${m.notes ? `<p class="meta">${esc(m.notes)}</p>` : ''}<p>${src}</p></details>`);
+      }
     }
     if (window.HVACParts) {
       const ids = brandId ? [brandId] : [...new Set(sets.map(x => x.b.id))];

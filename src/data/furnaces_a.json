@@ -14,7 +14,8 @@
      "name": "Single-stage furnaces, 2-digit LED status codes",
      "models": [
       "58SC0A",
-      "58SC1A"
+      "58SC1A",
+      "Bryant 915SB"
      ],
      "codeDisplay": "Status LED (amber or red) flashes a 2-digit code: first digit = short flashes, second digit = long flashes. Fast flashing with no pause = polarity.",
      "codes": [
@@ -214,6 +215,11 @@
       {
        "title": "58SC0A/58SC1A Installation, Start-Up, Operating & Service Instructions",
        "url": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/58SC0A-04SI.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "Bryant 915SB Installation & Service Instructions",
+       "url": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/II915SB-05.pdf",
        "kind": "install"
       }
      ],
@@ -786,7 +792,6 @@
       "58TN0B",
       "58TN1B",
       "59TN6C",
-      "Bryant 915SB",
       "Bryant 926TC"
      ],
      "codeDisplay": "3-digit display on control shows Major.Minor code (e.g. 33.1); only the Major (first two digits) flashes on the LED seen through the door: first digit short flashes, second long flashes. Last 7 faults under FLT menu.",
@@ -1357,11 +1362,6 @@
       {
        "title": "59TN6C Installation, Start-up, Operating & Service Instructions",
        "url": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/59TN6C-04SI.pdf",
-       "kind": "install"
-      },
-      {
-       "title": "Bryant 915SB Installation & Service Instructions",
-       "url": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/II915SB-05.pdf",
        "kind": "install"
       },
       {
