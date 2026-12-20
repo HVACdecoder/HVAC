@@ -1,6 +1,351 @@
 {
  "brands": [
   {
+   "id": "lennox",
+   "name": "Lennox",
+   "aliases": [
+    "Allied Commercial"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "lennox-rtu-commercial",
+     "label": "Lennox / Raider commercial rooftop (Energence LGH/LCH/LHH, Model L, Enlight, Xion)",
+     "type": "Packaged rooftop unit",
+     "re": "^(?<brand>[LZ])(?<type>[CGHD])(?<fam>[HMTXD])(?<cap>024|036|048|060|072|074|078|092|102|120|150|156|180|210|240|242|300|302|360)(?<eff>[USH])(?<ref>[45])(?<blower>[MVBPETD])(?<heat>[A-Z])(?<minor>[1-3])(?<volt>[PYGJ])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "L": "Lennox",
+        "Z": "Raider"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "C": "Electric cooling / electric heat",
+        "G": "Gas heat / electric cooling",
+        "H": "Heat pump",
+        "D": "Dual fuel heat pump"
+       }
+      },
+      "fam": {
+       "label": "Family / design",
+       "map": {
+        "H": "Energence (1st generation design)",
+        "M": "Model L (LTM series)",
+        "T": "Enlight series",
+        "X": "Xion series",
+        "D": "4th generation"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "024": "2 ton",
+        "036": "3 ton",
+        "048": "4 ton",
+        "060": "5 ton",
+        "072": "6 ton",
+        "074": "6 ton",
+        "078": "6.5 ton",
+        "090": "7.5 ton",
+        "092": "7.5 ton",
+        "102": "8.5 ton",
+        "120": "10 ton",
+        "150": "12.5 ton",
+        "156": "13 ton",
+        "180": "15 ton",
+        "210": "17.5 ton",
+        "240": "20 ton",
+        "242": "20 ton",
+        "300": "25 ton",
+        "302": "25 ton",
+        "360": "30 ton"
+       },
+       "required": true
+      },
+      "eff": {
+       "label": "Efficiency",
+       "map": {
+        "U": "Ultra high efficiency",
+        "H": "High efficiency",
+        "S": "Standard efficiency"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A",
+        "5": "R-454B"
+       }
+      },
+      "blower": {
+       "label": "Blower",
+       "map": {
+        "M": "MSAV multi-stage air volume, belt drive",
+        "V": "Variable air volume, belt drive",
+        "B": "Belt drive, constant air volume",
+        "P": "VAV, direct drive ECM",
+        "E": "Direct drive ECM",
+        "T": "Belt drive, 2-speed",
+        "D": "Direct drive PSC"
+       }
+      },
+      "heat": {
+       "label": "Heat",
+       "map": {
+        "N": "No heat",
+        "S": "Standard gas heat, 2 stage",
+        "M": "Medium gas heat",
+        "H": "High gas heat, 2 stage",
+        "A": "Standard gas heat, 2 stage, Ultra Low NOx",
+        "F": "Medium gas heat, 2 stage, Ultra Low NOx",
+        "W": "Standard gas heat, 1 stage, Low NOx",
+        "B": "Standard gas heat, 2 stage, Low NOx",
+        "Y": "Medium gas heat, 1 stage, Low NOx",
+        "Q": "Medium gas heat, 2 stage, Low NOx",
+        "X": "High gas heat, 2 stage, Low NOx",
+        "C": "7.5 kW electric heat",
+        "E": "15 kW electric heat",
+        "G": "22.5 kW electric heat",
+        "J": "30 kW electric heat",
+        "K": "45 kW electric heat",
+        "L": "Low gas heat 1 stage (gas units) / 60 kW electric heat (electric units)",
+        "P": "90 kW electric heat"
+       }
+      },
+      "minor": {
+       "label": "Minor design",
+       "map": {
+        "1": "1st revision",
+        "2": "2nd revision",
+        "3": "3rd revision"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "P": "208/230-1-60",
+        "Y": "208/230-3-60",
+        "G": "460-3-60",
+        "J": "575-3-60"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://www.lennox.com/dA/4463733165/38Z29_Rooftop+Model+Number+Identifier+Sheet_LR.pdf (Rooftop Unit Model Number Identification, 2025); https://www.lennox.com/dA/6ef7261170/ehb_lgh_dbox_2309.pdf (Model Number Identification)",
+     "notes": "Gas heat letters vary slightly by cabinet size (the sheet groups them A-D); M is 1-stage on the smallest cabinet and 2-stage on larger ones.",
+     "tests": [
+      {
+       "in": "LGH300H4BS1Y",
+       "fields": {
+        "Unit type": "Gas heat / electric cooling",
+        "Family / design": "Energence (1st generation design)",
+        "Cooling capacity": "25 ton",
+        "Efficiency": "High efficiency",
+        "Refrigerant": "R-410A",
+        "Heat": "Standard gas heat, 2 stage",
+        "Voltage": "208/230-3-60"
+       }
+      },
+      {
+       "in": "LGM180U5MS1Y",
+       "fields": {
+        "Family / design": "Model L (LTM series)",
+        "Cooling capacity": "15 ton",
+        "Efficiency": "Ultra high efficiency",
+        "Refrigerant": "R-454B",
+        "Blower": "MSAV multi-stage air volume, belt drive"
+       }
+      },
+      {
+       "in": "LCT060H5EJ1G",
+       "fields": {
+        "Unit type": "Electric cooling / electric heat",
+        "Family / design": "Enlight series",
+        "Heat": "30 kW electric heat",
+        "Voltage": "460-3-60"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-lrp-res-pack",
+     "label": "Lennox LRP residential packaged unit (LRP13/14/15/16)",
+     "type": "Packaged unit (residential)",
+     "re": "^LRP(?<seer>1[3-6])(?<type>AC|HP|GE|GN|GX|DF)(?<cap>24|30|36|42|48|60)",
+     "decode": {
+      "seer": {
+       "label": "Series (nominal SEER class)",
+       "kind": "number"
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "AC": "Air conditioner (optional electric heat)",
+        "HP": "Heat pump",
+        "GE": "Gas heat / electric cooling",
+        "GX": "Gas heat / electric cooling (GX variant)",
+        "GN": "Gas heat / electric cooling (GN variant)",
+        "DF": "Dual fuel heat pump with gas heat"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      }
+     },
+     "confidence": "medium",
+     "source": "https://www.lennox.com/dA/3dd3167707/100199.pdf (LRP13/15 Unit Information - model lists, e.g. LRP13GE24, LRP15HP)",
+     "notes": "Field layout read from Lennox model lists (no printed nomenclature chart found).",
+     "tests": [
+      {
+       "in": "LRP13GE36",
+       "fields": {
+        "Unit type": "Gas heat / electric cooling",
+        "Cooling capacity": "3 ton (36,000 BTU/h)"
+       }
+      },
+      {
+       "in": "LRP15HP48",
+       "fields": {
+        "Unit type": "Heat pump",
+        "Cooling capacity": "4 ton (48,000 BTU/h)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rheem",
+   "name": "Rheem / Ruud",
+   "aliases": [
+    "Ruud"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "rheem-pack-2020s",
+     "label": "Rheem / Ruud packaged unit, newer format (Resipack, Renaissance, Resolute)",
+     "type": "Packaged unit / rooftop",
+     "re": "^(?<brand>[RU])(?<type>AC|HP|GE|DF)(?<cab>[XDGH])(?<ser>Y[BC]|Z[A-Z])(?<cap>024|036|048|060|072|078|090|102|120|150|180|210|240|300)(?<major>[A-Z])(?<volt>[JCDY])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "R": "Rheem",
+        "U": "Ruud"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "AC": "Packaged air conditioner",
+        "HP": "Packaged heat pump",
+        "GE": "Packaged gas / electric",
+        "DF": "Packaged dual fuel"
+       }
+      },
+      "cab": {
+       "label": "Cabinet / platform",
+       "map": {
+        "X": "Resipack (residential convertible)",
+        "D": "Medium commercial",
+        "G": "Large commercial",
+        "H": "Large commercial"
+       }
+      },
+      "ser": {
+       "label": "Refrigerant / tier",
+       "map": {
+        "YB": "R-454B, standard efficiency",
+        "YC": "R-454B, high / mid-tier efficiency",
+        "ZT": "R-410A, Tier 1 (Commercial Prestige)",
+        "*": "R-410A series (see spec sheet)"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "024": "2 ton",
+        "036": "3 ton",
+        "048": "4 ton",
+        "060": "5 ton",
+        "072": "6 ton",
+        "078": "6.5 ton",
+        "090": "7.5 ton",
+        "102": "8.5 ton",
+        "120": "10 ton",
+        "150": "12.5 ton",
+        "180": "15 ton",
+        "210": "17.5 ton",
+        "240": "20 ton",
+        "300": "25 ton"
+       }
+      },
+      "major": {
+       "label": "Major series",
+       "map": {
+        "A": "1st design"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "J": "208/230-1-60",
+        "C": "208/230-3-60",
+        "D": "460-3-60",
+        "Y": "575-3-60"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://files.myrheem.com/webpartners/ProductDocuments/C32C8AE4-92F9-483E-8B68-862ECA2FE6C5.pdf (RACG); https://files.myrheem.com/webpartners/ProductDocuments/1B424EF3-C45A-4A9F-9CB3-665E15FD8D81.pdf (RHPD); https://files.myrheem.com/webpartners/ProductDocuments/78A8DE92-91AE-41F8-B238-737B7B7B4DBE.pdf (RDFX); https://files.myrheem.com/webpartners/ProductDocuments/0ED1D290-56DF-4A01-A06A-F85B3502B962.pdf (RGEH); https://files.myrheem.com/webpartners/ProductDocuments/278ADF55-303C-468B-8767-317D69EE0B42.pdf (RGED)",
+     "notes": "Older Rheem packs (RKNL, RRNL, RKKL...) use a different format that is not decoded here.",
+     "tests": [
+      {
+       "in": "RACGYB180ACF000BAAA0A",
+       "fields": {
+        "Unit type": "Packaged air conditioner",
+        "Cabinet / platform": "Large commercial",
+        "Refrigerant / tier": "R-454B, standard efficiency",
+        "Cooling capacity": "15 ton",
+        "Voltage": "208/230-3-60"
+       }
+      },
+      {
+       "in": "RHPDYC090ACK000EA",
+       "fields": {
+        "Unit type": "Packaged heat pump",
+        "Cabinet / platform": "Medium commercial",
+        "Cooling capacity": "7.5 ton"
+       }
+      },
+      {
+       "in": "RDFXYC036AJV062CA",
+       "fields": {
+        "Unit type": "Packaged dual fuel",
+        "Cabinet / platform": "Resipack (residential convertible)",
+        "Refrigerant / tier": "R-454B, high / mid-tier efficiency",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "RGEDZT090ACA152AA",
+       "fields": {
+        "Unit type": "Packaged gas / electric",
+        "Refrigerant / tier": "R-410A, Tier 1 (Commercial Prestige)",
+        "Cooling capacity": "7.5 ton"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "icp",
    "name": "ICP (Heil, Tempstar, Comfortmaker, Arcoaire, KeepRite)",
    "aliases": [

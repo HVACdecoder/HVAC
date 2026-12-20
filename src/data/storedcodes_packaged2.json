@@ -70,6 +70,21 @@
   },
   {
    "equipmentIds": [
+    "lennox-rtu-core-alarms"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "where": "CORE Service mobile app",
+   "how": [
+    "Connect with the CORE Service app.",
+    "Open Data > Alarm History - active alarms plus a limited history, newest first, with time and troubleshooting info and number of occurrences in the past 30 days.",
+    "Use View and Clear Alarms for active alarms."
+   ],
+   "notes": "History size depends on controller storage (not stated). Trend data is kept up to two weeks.",
+   "source": "https://www.lennox.com/dA/24a8dd34f6/508111-03.pdf (11.2.1 Alarm History; Figure 20 Alarm Menu)"
+  },
+  {
+   "equipmentIds": [
     "lennox-rtu-m3-prodigy2-more",
     "lennox-rtu-energence-ultra-inverter"
    ],

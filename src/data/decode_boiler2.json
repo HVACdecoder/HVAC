@@ -176,6 +176,86 @@
    ]
   },
   {
+   "id": "crown",
+   "name": "Crown Boiler / Velocity Boiler Works",
+   "aliases": [
+    "Crown",
+    "Velocity Boiler Works"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "crown-phantom2",
+     "label": "Crown Phantom II",
+     "type": "Gas condensing boiler",
+     "re": "^(?<series>PHTM2)(?<input>080|120|150|180)(?<kind>H)(?<rev>B)?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "PHTM2": "Phantom II"
+       }
+      },
+      "input": {
+       "label": "Max input",
+       "kind": "kbtu"
+      },
+      "kind": {
+       "label": "Type",
+       "map": {
+        "H": "Heat only"
+       }
+      },
+      "rev": {
+       "label": "Revision",
+       "map": {
+        "B": "B"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://www.velocityboilerworks.com/documents/110332-07-%E2%80%93-9.25-Phantom-II-Heat-Only-IO-Manual.pdf (Ratings table)",
+     "tests": [
+      {
+       "in": "PHTM2150H",
+       "fields": {
+        "Max input": "150,000 BTU/h",
+        "Type": "Heat only"
+       }
+      }
+     ]
+    },
+    {
+     "id": "crown-aruba6",
+     "label": "Crown Aruba 6",
+     "type": "Gas cast-iron boiler",
+     "re": "^(?<series>AWR)(?<input>038|070|105|140|175)(?<conf>C)?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "AWR": "Aruba 6 water boiler"
+       }
+      },
+      "input": {
+       "label": "Input",
+       "kind": "kbtu"
+      }
+     },
+     "confidence": "medium",
+     "source": "https://www.velocityboilerworks.com/documents/112933-01-Aruba-AWR-IOS-7-25.pdf (model list)",
+     "tests": [
+      {
+       "in": "AWR105",
+       "fields": {
+        "Input": "105,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "navien",
    "name": "Navien",
    "aliases": [],
@@ -329,6 +409,45 @@
        "in": "WHB155",
        "fields": {
         "Max input": "155,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "peerless",
+   "name": "Peerless (PB Heat)",
+   "aliases": [
+    "PB Heat",
+    "Peerless Boilers"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "peerless-purefire",
+     "label": "Peerless PureFire",
+     "type": "Gas condensing boiler",
+     "re": "^(?<series>PF)(?<input>50|80|110|140|200|210|300|399)(?![0-9])",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "PF": "PureFire condensing boiler"
+       }
+      },
+      "input": {
+       "label": "Max input",
+       "kind": "kbtu"
+      }
+     },
+     "confidence": "medium",
+     "source": "https://www.peerlessboilers.com/wp-content/uploads/2023/04/PF8248-R10_PF50-399_IOM_web1226.pdf (model list PF-50 to PF-399)",
+     "tests": [
+      {
+       "in": "PF-140",
+       "fields": {
+        "Max input": "140,000 BTU/h"
        }
       }
      ]

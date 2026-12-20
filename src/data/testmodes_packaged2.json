@@ -1,6 +1,24 @@
 {
  "match": [
   {
+   "equipmentId": "allied-pkg-prp16-rpge13-ignition",
+   "prefixes": [
+    "PRPGE",
+    "PRPDF",
+    "PRP16",
+    "RPGE13",
+    "RGE13"
+   ],
+   "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_PACKAGEDUNITS_PRPGE16_SEER2_INSTALLATIONMANUALpdf"
+  },
+  {
+   "equipmentId": "allied-pkg-prpdf16-defrost",
+   "prefixes": [
+    "PRPDF16"
+   ],
+   "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_PACKAGEDUNITS_PRPDF16_SEER2_INSTALLATIONMANUALpdf"
+  },
+  {
    "equipmentId": "carrier-rtu-comfortlink",
    "prefixes": [
     "48HC",
@@ -64,15 +82,36 @@
    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf"
   },
   {
+   "equipmentId": "lennox-rtu-core-alarms",
+   "prefixes": [
+    "LGM",
+    "LCM",
+    "LHM",
+    "LGT",
+    "LCT",
+    "LHT"
+   ],
+   "source": "https://www.lennox.com/dA/24a8dd34f6/508111-03.pdf"
+  },
+  {
+   "equipmentId": "lennox-rtu-core-display",
+   "prefixes": [
+    "LGM",
+    "LCM",
+    "LHM",
+    "LGT",
+    "LCT",
+    "LHT"
+   ],
+   "source": "https://www.lennox.com/dA/24a8dd34f6/508111-03.pdf"
+  },
+  {
    "equipmentId": "lennox-rtu-m3-prodigy2-more",
    "prefixes": [
     "LGH",
     "LCH",
-    "LGT",
-    "LCT",
     "SGH",
     "SCH",
-    "LHT",
     "LHH",
     "KGA",
     "KCA",
@@ -194,6 +233,26 @@
  "modes": [
   {
    "equipmentIds": [
+    "allied-pkg-prpdf16-defrost"
+   ],
+   "prefixes": [
+    "PRPDF16"
+   ],
+   "name": "5-strike pressure switch lockout reset (TEST pins)",
+   "purpose": "Clears the defrost board pressure-switch lockout after the cause is fixed.",
+   "steps": [
+    "Fix the cause of the high or low pressure trips first.",
+    "Short the defrost board TEST pins for 1 to 2 seconds (or cycle 24 V power to the board OFF)."
+   ],
+   "exit": "Lockout clears; all timers (run times) are also reset.",
+   "warnings": [
+    "Live control box.",
+    "The board will not run TEST mode if an ambient or coil sensor fault is present."
+   ],
+   "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_PACKAGEDUNITS_PRPDF16_SEER2_INSTALLATIONMANUALpdf (5-Strike Lockout Feature)"
+  },
+  {
+   "equipmentIds": [
     "carrier-rtu-comfortlink"
    ],
    "prefixes": [],
@@ -310,6 +369,27 @@
     "Holding 5-29 s shows code history; 30 s or more gives code 6; 3 rapid presses clear history."
    ],
    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf (Leak Dissipation System Self-Test; Tables 8 and 10)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-rtu-core-alarms",
+    "lennox-rtu-core-display"
+   ],
+   "prefixes": [],
+   "name": "CORE component test (Service app) / thermostat test button",
+   "purpose": "Runs cooling stages, heat stages, heat pump (Enlight), blower speed, damper, outdoor fans, dehumidification, outputs and defrost to verify operation.",
+   "steps": [
+    "Connect the CORE Service app and go to Service > Component Test.",
+    "Pick a test (Cooling stage 1-4, Heat stage 1-4, HP only / HP + electric on Enlight, Blower speed, Damper position, Outdoor fans, Dehumidification, Outputs, Defrost) and start it.",
+    "Watch discharge/return temperatures, compressor status and demand (Model L also shows superheat and subcooling); blower speed can be changed during cooling test.",
+    "At the controller: a short press (2-5 s) of the white button starts thermostat test mode (tESt); the display shows tESt during any test."
+   ],
+   "exit": "Stop the test in the app. The heartbeat LED is steady green while in configuration/test mode and returns to slow flash in normal mode.",
+   "warnings": [
+    "Live electrical and rotating parts.",
+    "Black button short press clears delays; long press (5-8 s) resets the controller."
+   ],
+   "source": "https://www.lennox.com/dA/24a8dd34f6/508111-03.pdf (11.3.1 Component Test; Table 4 Push Button Codes; Table 3 LEDs)"
   },
   {
    "equipmentIds": [

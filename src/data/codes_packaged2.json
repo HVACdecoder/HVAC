@@ -1,6 +1,269 @@
 {
  "brands": [
   {
+   "id": "allied",
+   "name": "Allied Air (Armstrong, AirEase, Ducane, Concord)",
+   "family": [
+    "Armstrong Air",
+    "AirEase",
+    "Ducane",
+    "Concord"
+   ],
+   "equipment": [
+    {
+     "id": "allied-pkg-prp16-rpge13-ignition",
+     "type": "packaged",
+     "name": "*RP16GE/GX, *RP16DF and RPGE/RGE13 residential packs - ignition control LED",
+     "models": [
+      "PRPGE16",
+      "PRPGE14",
+      "PRP16GE",
+      "PRPDF16",
+      "RPGE13",
+      "RGE13",
+      "ARP16GE",
+      "Armstrong",
+      "AirEase",
+      "Ducane",
+      "Concord"
+     ],
+     "codeDisplay": "Ignition control LED: number of flashes with a 1-second pause.",
+     "manuals": [
+      {
+       "title": "*RP16G(E/X) Series Installation and Maintenance Instructions",
+       "url": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_PACKAGEDUNITS_PRPGE16_SEER2_INSTALLATIONMANUALpdf",
+       "kind": "install"
+      },
+      {
+       "title": "RPGE/RGE Series Gas/Electric Package Unit Installation Instructions",
+       "url": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_PACKAGEDUNITS_RGE13_INSTALLATIONMANUALpdf",
+       "kind": "install"
+      },
+      {
+       "title": "*RP16DF Series Installation and Maintenance Instructions",
+       "url": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_PACKAGEDUNITS_PRPDF16_SEER2_INSTALLATIONMANUALpdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_PACKAGEDUNITS_PRPGE16_SEER2_INSTALLATIONMANUALpdf (Table 4 Fault Codes)",
+      "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_PACKAGEDUNITS_RGE13_INSTALLATIONMANUALpdf (Control System Diagnostics, Table 4)",
+      "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_PACKAGEDUNITS_PRPDF16_SEER2_INSTALLATIONMANUALpdf"
+     ],
+     "notes": "RGE13/RPGE13 table has no 6-flash code and adds the auxiliary limit to code 3. * = brand letter.",
+     "codes": [
+      {
+       "code": "Slow flash",
+       "title": "Normal - no call for heat",
+       "meaning": "One flash per second.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Fast flash",
+       "title": "Normal - call for heat",
+       "meaning": "Two flashes per second.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "2",
+       "title": "System lockout - no flame",
+       "meaning": "Failed to detect or sustain flame after three trials; retries every hour. Reset by removing power or the thermostat call.",
+       "causes": [
+        "No gas / low pressure",
+        "Spark electrode or flame sensor fault",
+        "Gas valve not opening"
+       ],
+       "checks": [
+        "Check gas supply, spark and flame sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3",
+       "title": "Pressure switch / gas valve coil",
+       "meaning": "Pressure switch senses wrong pressure, or the gas valve coil is open (RGE13/RPGE13: or auxiliary limit open). At start, a closed pressure switch makes the inducer run high and code 3 flash until it opens.",
+       "causes": [
+        "Inducer or vent problem",
+        "Stuck pressure switch",
+        "Open gas valve coil",
+        "Auxiliary limit open (RGE13)"
+       ],
+       "checks": [
+        "Check inducer, vent, tubing and switch",
+        "Check gas valve coil"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4",
+       "title": "High limit or rollout switch open",
+       "meaning": "Limit (auto reset) or rollout switch open.",
+       "causes": [
+        "Low airflow / dirty filter",
+        "Burner rollout"
+       ],
+       "checks": [
+        "Check filter and blower",
+        "Inspect burners; reset rollout button only after repair"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "5",
+       "title": "Flame sensed, gas valve not energized",
+       "meaning": "Flame present with no gas valve signal.",
+       "causes": [
+        "Gas valve leaking through",
+        "Wiring fault"
+       ],
+       "checks": [
+        "Shut off gas; check valve and wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "6",
+       "title": "Rollout switch open",
+       "meaning": "Rollout switch on the burner box tripped (PRP16 series). Reset by pushing the button on top of the switch after repair.",
+       "causes": [
+        "Sustained burner rollout",
+        "Blocked heat exchanger/vent"
+       ],
+       "checks": [
+        "Inspect heat exchanger and vent before reset"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Steady",
+       "title": "Internal failure",
+       "meaning": "Micro-controller failure / self-check.",
+       "causes": [
+        "Failed ignition control"
+       ],
+       "checks": [
+        "Replace ignition control"
+       ],
+       "severity": "lockout"
+      }
+     ]
+    },
+    {
+     "id": "allied-pkg-prpdf16-defrost",
+     "type": "packaged",
+     "name": "*RP16DF dual-fuel packs - demand defrost control (CMC1) LEDs",
+     "models": [
+      "PRPDF16",
+      "*RP16DF"
+     ],
+     "codeDisplay": "Green DS2 and red DS1 LEDs on the defrost board.",
+     "manuals": [
+      {
+       "title": "*RP16DF Series Installation and Maintenance Instructions",
+       "url": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_PACKAGEDUNITS_PRPDF16_SEER2_INSTALLATIONMANUALpdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_PACKAGEDUNITS_PRPDF16_SEER2_INSTALLATIONMANUALpdf (Table 4 Defrost Control (CMC1) Diagnostic LEDs; 5-Strike Lockout)"
+     ],
+     "codes": [
+      {
+       "code": "Both off",
+       "title": "No power to control",
+       "meaning": "Green DS2 and red DS1 both off.",
+       "causes": [
+        "No 24 VAC"
+       ],
+       "checks": [
+        "Check transformer and R/C"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Simultaneous slow flash",
+       "title": "Normal operation",
+       "meaning": "Both LEDs flash slowly together.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Alternating slow flash",
+       "title": "5-minute anti-short-cycle delay",
+       "meaning": "LEDs alternate.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Green on, red slow flash",
+       "title": "Low pressure switch ignored (low ambient)",
+       "meaning": "Normal in low ambient.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Green off, red slow flash",
+       "title": "Low pressure switch fault",
+       "meaning": "Low pressure switch opened.",
+       "causes": [
+        "Low charge",
+        "Low airflow"
+       ],
+       "checks": [
+        "Check charge and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Green off, red on",
+       "title": "Low pressure switch lockout",
+       "meaning": "Fifth low pressure trip in one Y1 call; unit locked out.",
+       "causes": [
+        "Repeated low pressure"
+       ],
+       "checks": [
+        "Fix cause; reset by cycling 24 V or shorting TEST pins 1-2 s"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Green slow flash, red off",
+       "title": "High pressure switch fault",
+       "meaning": "High pressure switch opened.",
+       "causes": [
+        "Dirty coil",
+        "Fan failure",
+        "Overcharge"
+       ],
+       "checks": [
+        "Check outdoor fan, coil and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Green on, red off",
+       "title": "High pressure switch lockout",
+       "meaning": "Fifth high pressure trip in one Y1 call; unit locked out.",
+       "causes": [
+        "Repeated high head pressure"
+       ],
+       "checks": [
+        "Fix cause; reset by cycling 24 V or shorting TEST pins 1-2 s"
+       ],
+       "severity": "lockout"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "carrier",
    "name": "Carrier",
    "family": [
@@ -2871,17 +3134,2757 @@
    ],
    "equipment": [
     {
+     "id": "lennox-rtu-core-alarms",
+     "type": "packaged",
+     "name": "Model L / Enlight rooftops with Lennox CORE unit controller - alarm and event codes",
+     "models": [
+      "LGM",
+      "LCM",
+      "LHM",
+      "LGT",
+      "LCT",
+      "LHT",
+      "Model L",
+      "Enlight"
+     ],
+     "codeDisplay": "Alarm number and message in the CORE Service mobile app; the controller 4-character display shows LoUt / Eror when locked out or off on alarm. * alarms close the service relay.",
+     "manuals": [
+      {
+       "title": "Lennox CORE Control System Information Guide (508111-03)",
+       "url": "https://www.lennox.com/dA/24a8dd34f6/508111-03.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "Lennox CORE Control System (Low GWP) Application Guide (508685-01)",
+       "url": "https://www.lennox.com/dA/a685dd6f45/508685-01g.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.lennox.com/dA/24a8dd34f6/508111-03.pdf (Table 11 CORE Control System Alarm and Event Codes)",
+      "https://www.lennox.com/dA/a685dd6f45/508685-01g.pdf (Table 77 CORE (low GWP) alarm codes 257-272)"
+     ],
+     "notes": "Codes 257-272 are from the low-GWP (R-454B) CORE guide. CORE Lite (Xion) uses its own guide (508676). Reserved codes omitted. Several sensor/inverter codes give an 'alarming value' with more detail.",
+     "codes": [
+      {
+       "code": "1",
+       "title": "Erratic power (single phase)",
+       "meaning": "Power dropped for 50 ms or fell below 15 VAC; the controller shut down and reset to protect itself.",
+       "causes": [
+        "Dirty / low quality power",
+        "Loose connections"
+       ],
+       "checks": [
+        "Check power connections and supply quality"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "Smoke detected",
+       "meaning": "Smoke input (A173) closed; no heating, cooling or ventilation until it opens.",
+       "causes": [
+        "Smoke",
+        "Detector fault"
+       ],
+       "checks": [
+        "Find smoke source; check detector"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "5",
+       "title": "Blower - no airflow detected",
+       "meaning": "Air flow switch open 16 s after blower start; compressors, heat, damper and blower stop, then retry after the error off-delay.",
+       "causes": [
+        "Blower/belt failure",
+        "Switch or tubing fault"
+       ],
+       "checks": [
+        "Check blower, belt and air switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "6",
+       "title": "Dirty air filter",
+       "meaning": "Dirty filter switch (S27) closed.",
+       "causes": [
+        "Dirty filter"
+       ],
+       "checks": [
+        "Replace filter / check switch"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "8",
+       "title": "Strike 3 - blower no airflow",
+       "meaning": "Repeated alarm 5; unit locked out. Clear in the app or reset the controller after repair.",
+       "causes": [
+        "Repeated airflow loss"
+       ],
+       "checks": [
+        "Repair blower; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "12",
+       "title": "High pressure switch - compressor 1",
+       "meaning": "High pressure switch open; compressor off until it closes and the minimum off delay passes. Ultra-high efficiency: 12 alone may be the S5 high-temp switch.",
+       "causes": [
+        "Dirty condenser coil",
+        "Condenser fan problem",
+        "Overcharge"
+       ],
+       "checks": [
+        "Check charge, fans and coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "13",
+       "title": "High pressure strike 3 - compressor 1",
+       "meaning": "High pressure trips reached the strike count (default 3, adjustable 1-7); compressor locked out. Clears via the app, controller reset or end of cooling demand.",
+       "causes": [
+        "Repeated high head pressure"
+       ],
+       "checks": [
+        "Fix cause; clear lockout in RTU > SERVICE"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "14",
+       "title": "High pressure switch - compressor 2",
+       "meaning": "High pressure switch open; compressor off until it closes and the minimum off delay passes.",
+       "causes": [
+        "Dirty condenser coil",
+        "Condenser fan problem",
+        "Overcharge"
+       ],
+       "checks": [
+        "Check charge, fans and coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "15",
+       "title": "High pressure strike 3 - compressor 2",
+       "meaning": "High pressure trips reached the strike count (default 3, adjustable 1-7); compressor locked out. Clears via the app, controller reset or end of cooling demand.",
+       "causes": [
+        "Repeated high head pressure"
+       ],
+       "checks": [
+        "Fix cause; clear lockout in RTU > SERVICE"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "16",
+       "title": "High pressure switch - compressor 3",
+       "meaning": "High pressure switch open; compressor off until it closes and the minimum off delay passes.",
+       "causes": [
+        "Dirty condenser coil",
+        "Condenser fan problem",
+        "Overcharge"
+       ],
+       "checks": [
+        "Check charge, fans and coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "17",
+       "title": "High pressure strike 3 - compressor 3",
+       "meaning": "High pressure trips reached the strike count (default 3, adjustable 1-7); compressor locked out. Clears via the app, controller reset or end of cooling demand.",
+       "causes": [
+        "Repeated high head pressure"
+       ],
+       "checks": [
+        "Fix cause; clear lockout in RTU > SERVICE"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "18",
+       "title": "High pressure switch - compressor 4",
+       "meaning": "High pressure switch open; compressor off until it closes and the minimum off delay passes.",
+       "causes": [
+        "Dirty condenser coil",
+        "Condenser fan problem",
+        "Overcharge"
+       ],
+       "checks": [
+        "Check charge, fans and coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "19",
+       "title": "High pressure strike 3 - compressor 4",
+       "meaning": "High pressure trips reached the strike count (default 3, adjustable 1-7); compressor locked out. Clears via the app, controller reset or end of cooling demand.",
+       "causes": [
+        "Repeated high head pressure"
+       ],
+       "checks": [
+        "Fix cause; clear lockout in RTU > SERVICE"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "20",
+       "title": "Phase monitor fault",
+       "meaning": "External phase monitor reports a power problem.",
+       "causes": [
+        "Phase loss / imbalance / reversal"
+       ],
+       "checks": [
+        "Check line voltage and rotation"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "22",
+       "title": "Low pressure switch - compressor 1",
+       "meaning": "Low pressure switch open; compressor off.",
+       "causes": [
+        "Low charge",
+        "Low airflow",
+        "Frozen coil"
+       ],
+       "checks": [
+        "Check charge, fans, coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "23",
+       "title": "Strike 3 low pressure - compressor 1",
+       "meaning": "Low pressure trips reached the strike count (Parameter 99, default 3); compressor locked out.",
+       "causes": [
+        "Repeated low pressure"
+       ],
+       "checks": [
+        "Fix cause; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "24",
+       "title": "Low pressure switch - compressor 2",
+       "meaning": "Low pressure switch open; compressor off.",
+       "causes": [
+        "Low charge",
+        "Low airflow",
+        "Frozen coil"
+       ],
+       "checks": [
+        "Check charge, fans, coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "25",
+       "title": "Strike 3 low pressure - compressor 2",
+       "meaning": "Low pressure trips reached the strike count (Parameter 99, default 3); compressor locked out.",
+       "causes": [
+        "Repeated low pressure"
+       ],
+       "checks": [
+        "Fix cause; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "26",
+       "title": "Low pressure switch - compressor 3",
+       "meaning": "Low pressure switch open; compressor off.",
+       "causes": [
+        "Low charge",
+        "Low airflow",
+        "Frozen coil"
+       ],
+       "checks": [
+        "Check charge, fans, coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "27",
+       "title": "Strike 3 low pressure - compressor 3",
+       "meaning": "Low pressure trips reached the strike count (Parameter 99, default 3); compressor locked out.",
+       "causes": [
+        "Repeated low pressure"
+       ],
+       "checks": [
+        "Fix cause; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "28",
+       "title": "Low pressure switch - compressor 4",
+       "meaning": "Low pressure switch open; compressor off.",
+       "causes": [
+        "Low charge",
+        "Low airflow",
+        "Frozen coil"
+       ],
+       "checks": [
+        "Check charge, fans, coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "29",
+       "title": "Strike 3 low pressure - compressor 4",
+       "meaning": "Low pressure trips reached the strike count (Parameter 99, default 3); compressor locked out.",
+       "causes": [
+        "Repeated low pressure"
+       ],
+       "checks": [
+        "Fix cause; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "30",
+       "title": "Drain pan overflow switch",
+       "meaning": "Overflow switch open; compressors locked out until it closes, then restart after the error off-delay.",
+       "causes": [
+        "Blocked drain"
+       ],
+       "checks": [
+        "Clear drain line and pan; check switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "32",
+       "title": "Evaporator frozen - compressor 1",
+       "meaning": "Evaporator freeze detected (SST sensor); compressor off.",
+       "causes": [
+        "Low airflow / dirty filter",
+        "Low charge",
+        "Low outdoor temperature"
+       ],
+       "checks": [
+        "Check SST sensor, airflow, charge and filter"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "33",
+       "title": "Strike 3 evaporator frozen - compressor 1",
+       "meaning": "Freeze events reached the strike count (Parameter 81, default 3); compressor locked out.",
+       "causes": [
+        "Repeated freeze-ups"
+       ],
+       "checks": [
+        "Fix cause; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "34",
+       "title": "Evaporator frozen - compressor 2",
+       "meaning": "Evaporator freeze detected (SST sensor); compressor off.",
+       "causes": [
+        "Low airflow / dirty filter",
+        "Low charge",
+        "Low outdoor temperature"
+       ],
+       "checks": [
+        "Check SST sensor, airflow, charge and filter"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "35",
+       "title": "Strike 3 evaporator frozen - compressor 2",
+       "meaning": "Freeze events reached the strike count (Parameter 81, default 3); compressor locked out.",
+       "causes": [
+        "Repeated freeze-ups"
+       ],
+       "checks": [
+        "Fix cause; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "36",
+       "title": "Evaporator frozen - compressor 3",
+       "meaning": "Evaporator freeze detected (SST sensor); compressor off.",
+       "causes": [
+        "Low airflow / dirty filter",
+        "Low charge",
+        "Low outdoor temperature"
+       ],
+       "checks": [
+        "Check SST sensor, airflow, charge and filter"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "37",
+       "title": "Strike 3 evaporator frozen - compressor 3",
+       "meaning": "Freeze events reached the strike count (Parameter 81, default 3); compressor locked out.",
+       "causes": [
+        "Repeated freeze-ups"
+       ],
+       "checks": [
+        "Fix cause; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "38",
+       "title": "Evaporator frozen - compressor 4",
+       "meaning": "Evaporator freeze detected (SST sensor); compressor off.",
+       "causes": [
+        "Low airflow / dirty filter",
+        "Low charge",
+        "Low outdoor temperature"
+       ],
+       "checks": [
+        "Check SST sensor, airflow, charge and filter"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "39",
+       "title": "Strike 3 evaporator frozen - compressor 4",
+       "meaning": "Freeze events reached the strike count (Parameter 81, default 3); compressor locked out.",
+       "causes": [
+        "Repeated freeze-ups"
+       ],
+       "checks": [
+        "Fix cause; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "40",
+       "title": "Return air over heat limit",
+       "meaning": "Return air above the heat limit (Parameter 115).",
+       "causes": [],
+       "checks": [
+        "Check space conditions and sensors"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "41",
+       "title": "Return air under cool limit",
+       "meaning": "Return air below the cool limit (Parameter 114).",
+       "causes": [],
+       "checks": [
+        "Check space conditions and sensors"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "42",
+       "title": "Blower motor overload",
+       "meaning": "Blower motor overloaded; system shut down.",
+       "causes": [
+        "Motor overload",
+        "Belt/bearing problem"
+       ],
+       "checks": [
+        "Check motor amps and drive"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "44",
+       "title": "Gas valve on, no demand - GV1",
+       "meaning": "Gas valve 1 powered with no heat demand; unit off.",
+       "causes": [
+        "Miswired or stuck valve"
+       ],
+       "checks": [
+        "Check gas valve and wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "45",
+       "title": "Gas valve on, no demand - GV2",
+       "meaning": "Gas valve 2 powered with no heat demand; unit off.",
+       "causes": [
+        "Miswired or stuck valve"
+       ],
+       "checks": [
+        "Check gas valve and wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "49",
+       "title": "No 24 VAC power on C3",
+       "meaning": "No 24 VAC relay power on the add-on board input.",
+       "causes": [
+        "Missing 24 V to add-on board"
+       ],
+       "checks": [
+        "Check TB35-1 input and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "50",
+       "title": "Primary heat 1 limit open (S10)",
+       "meaning": "Heat section 1 primary limit open.",
+       "causes": [
+        "Low airflow / dirty filter"
+       ],
+       "checks": [
+        "Check airflow, filter, limit and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "51",
+       "title": "Strike 3 - primary heat 1 limit",
+       "meaning": "Limit trips reached the strike count; heat locked out.",
+       "causes": [
+        "Repeated limit trips"
+       ],
+       "checks": [
+        "Fix airflow; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "52",
+       "title": "Secondary heat 1 limit open (S21)",
+       "meaning": "Heat section 1 secondary limit open.",
+       "causes": [
+        "Low airflow"
+       ],
+       "checks": [
+        "Check airflow, limit and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "53",
+       "title": "Strike 3 - secondary heat limit",
+       "meaning": "Secondary limit opened 3 times (default) during a demand.",
+       "causes": [
+        "Repeated limit trips"
+       ],
+       "checks": [
+        "Fix airflow; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "54",
+       "title": "Heat 1 S15 limit or rollout open",
+       "meaning": "Heat section 1 electric heat limit (S15) or rollout open.",
+       "causes": [
+        "Low airflow",
+        "Rollout"
+       ],
+       "checks": [
+        "Check airflow, limit and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "55",
+       "title": "Strike 3 - heat 1 S15 limit or rollout",
+       "meaning": "Repeated heat 1 limit/rollout openings; check rollout switch S47.",
+       "causes": [
+        "Burner/vent problem",
+        "Low airflow"
+       ],
+       "checks": [
+        "Inspect burners and heat exchanger; check rollout switch"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "56",
+       "title": "Heat 1 combustion air switch (S18)",
+       "meaning": "Combustion air proving failed on heat section 1.",
+       "causes": [
+        "Inducer failure",
+        "Blocked tubing/vent"
+       ],
+       "checks": [
+        "Check combustion air motor and proof switch"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "57",
+       "title": "Strike 3 - heat 1 combustion air switch",
+       "meaning": "Repeated combustion air proving failures; locked out.",
+       "causes": [
+        "Inducer or switch fault"
+       ],
+       "checks": [
+        "Repair; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "58",
+       "title": "Heat 1 no proof GV1",
+       "meaning": "Heat section 1 flame/valve not proven.",
+       "causes": [
+        "No gas",
+        "Ignition control fault",
+        "Gas valve fault"
+       ],
+       "checks": [
+        "Check ignition control, flame proof, gas valve 1 and gas supply"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "59",
+       "title": "Strike 3 - heat 1 no proof GV1",
+       "meaning": "Repeated heat 1 ignition proof failures; locked out.",
+       "causes": [
+        "No gas / ignition fault"
+       ],
+       "checks": [
+        "Repair; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "60",
+       "title": "Primary heat 2 limit open (S99)",
+       "meaning": "Heat section 2 primary limit open.",
+       "causes": [
+        "Low airflow"
+       ],
+       "checks": [
+        "Check airflow, limit and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "61",
+       "title": "Strike 3 - primary heat 2 limit",
+       "meaning": "Heat 2 primary limit trips reached the strike count.",
+       "causes": [
+        "Repeated limit trips"
+       ],
+       "checks": [
+        "Fix airflow; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "62",
+       "title": "Secondary heat 2 limit open (S100)",
+       "meaning": "Heat section 2 secondary limit open.",
+       "causes": [
+        "Low airflow"
+       ],
+       "checks": [
+        "Check airflow, limit and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "63",
+       "title": "Strike 3 - secondary heat 2 limit",
+       "meaning": "Heat 2 secondary limit opened 3 times (default) during a demand.",
+       "causes": [
+        "Repeated limit trips"
+       ],
+       "checks": [
+        "Fix airflow; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "64",
+       "title": "Heat 2 rollout open",
+       "meaning": "Flames detected outside the heat section 2 fire box.",
+       "causes": [
+        "Blocked heat exchanger/vent",
+        "Gas pressure too high"
+       ],
+       "checks": [
+        "Inspect burners, heat exchanger and gas pressure"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "65",
+       "title": "Strike 3 - heat 2 rollout open",
+       "meaning": "Repeated heat 2 rollout; locked out.",
+       "causes": [
+        "Burner/vent problem"
+       ],
+       "checks": [
+        "Check rollout sensor and gas supply"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "66",
+       "title": "Heat 2 combustion air switch (S45)",
+       "meaning": "Combustion air proving failed on heat section 2.",
+       "causes": [
+        "Inducer failure",
+        "Blocked tubing"
+       ],
+       "checks": [
+        "Check combustion air motor and proof switch"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "67",
+       "title": "Strike 3 - heat 2 combustion air switch",
+       "meaning": "Repeated heat 2 combustion air failures; locked out.",
+       "causes": [
+        "Inducer or switch fault"
+       ],
+       "checks": [
+        "Repair; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "68",
+       "title": "Heat 2 no proof GV2",
+       "meaning": "Heat section 2 flame/valve not proven.",
+       "causes": [
+        "No gas",
+        "Ignition fault"
+       ],
+       "checks": [
+        "Check ignition control, flame proof, gas valve 2, gas supply"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "69",
+       "title": "Strike 3 - heat 2 no proof",
+       "meaning": "Repeated heat 2 ignition proof failures; locked out.",
+       "causes": [
+        "No gas / ignition fault"
+       ],
+       "checks": [
+        "Repair; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "73",
+       "title": "Network sensor",
+       "meaning": "Network sensor data problem.",
+       "causes": [
+        "Network refresh rate or wiring"
+       ],
+       "checks": [
+        "Check with integrator: refresh rate, status lights, wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "74",
+       "title": "Zone sensor",
+       "meaning": "Zone sensor out of range (open/short); unit switches to its backup mode until the sensor is valid.",
+       "causes": [
+        "Sensor or wiring fault"
+       ],
+       "checks": [
+        "Check zone sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "75",
+       "title": "Outdoor temp sensor",
+       "meaning": "Outdoor sensor out of range; clears when back in range.",
+       "causes": [
+        "Open/shorted sensor"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "76",
+       "title": "Humidity sensor",
+       "meaning": "RH sensor below range while RH dehumidification is enabled.",
+       "causes": [
+        "Sensor or wiring fault"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "77",
+       "title": "Discharge air temp sensor",
+       "meaning": "Discharge air sensor out of range; clears when back in range.",
+       "causes": [
+        "Open/shorted sensor"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "78",
+       "title": "Return air temp sensor",
+       "meaning": "Return air sensor out of range; clears when back in range.",
+       "causes": [
+        "Open/shorted sensor"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "79",
+       "title": "Add-on board problem",
+       "meaning": "Add-on board communication failed more than 30 s after retries; clears only on controller reset.",
+       "causes": [
+        "Add-on board or cable fault"
+       ],
+       "checks": [
+        "Check add-on board; reset controller"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "80",
+       "title": "Add-on board communication",
+       "meaning": "Cannot talk to an add-on board (C3/GP3); retries every 5 s and clears when restored.",
+       "causes": [
+        "Loose cable",
+        "Board not powered"
+       ],
+       "checks": [
+        "Check add-on board connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "81",
+       "title": "Reheat setup error",
+       "meaning": "Supermarket reheat set on a non-gas unit, or Humiditrol+ reheat on a heat pump.",
+       "causes": [
+        "Wrong configuration"
+       ],
+       "checks": [
+        "Correct reheat settings"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "82",
+       "title": "Controller reset",
+       "meaning": "Controller restarted; reason shown if known.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "83",
+       "title": "Incorrect settings",
+       "meaning": "System configuration error.",
+       "causes": [
+        "Wrong model / configuration IDs"
+       ],
+       "checks": [
+        "Check system configuration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "85",
+       "title": "Incorrect Humiditrol settings",
+       "meaning": "Configuration ID 1 position 1 is U; set N or H.",
+       "causes": [],
+       "checks": [
+        "Correct the configuration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "86",
+       "title": "Conflicting thermostat input",
+       "meaning": "Heat and cool inputs at the same time; resumes after the error off-delay once fixed.",
+       "causes": [
+        "Thermostat wiring"
+       ],
+       "checks": [
+        "Check thermostat inputs"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "91",
+       "title": "Outdoor enthalpy sensor",
+       "meaning": "Outdoor enthalpy sensor failed; free cooling disabled.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor, wiring and Parameters 160-163"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "92",
+       "title": "Indoor enthalpy sensor",
+       "meaning": "Indoor enthalpy sensor failed; free cooling disabled.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check A62 sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "93",
+       "title": "Unit operating in backup mode",
+       "meaning": "Running on the backup sensor after losing the room/network sensor; returns after reset or 300 s of valid data.",
+       "causes": [
+        "Network sensor lost"
+       ],
+       "checks": [
+        "Check network/room sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "94",
+       "title": "Zone set point error",
+       "meaning": "Heat/cool set points violate the auto-changeover deadband.",
+       "causes": [],
+       "checks": [
+        "Fix set points"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "99",
+       "title": "Outside air velocity sensor error",
+       "meaning": "A24 signal above 25% of range for 5 minutes with the blower off; outdoor air CFM control disabled.",
+       "causes": [
+        "Sensor or wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "103",
+       "title": "Advanced control setup error",
+       "meaning": "Configuration ID 1 settings invalid.",
+       "causes": [],
+       "checks": [
+        "Check Configuration ID 1"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "106",
+       "title": "Building pressure sensor problem",
+       "meaning": "Building pressure sensor fault.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "107",
+       "title": "Duct supply pressure sensor problem",
+       "meaning": "Supply static sensor above 4.9 in. w.c. for 30 s, or below 0.1 in. w.c. 20 s after blower start.",
+       "causes": [
+        "Sensor/tubing/wiring"
+       ],
+       "checks": [
+        "Check A30 sensor, tubing and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "108",
+       "title": "Supply duct pressure limit exceeded",
+       "meaning": "Static above the shutdown set point (Parameter 42) 20 s; unit off for the error off time.",
+       "causes": [
+        "Closed dampers/boxes"
+       ],
+       "checks": [
+        "Check ductwork and dampers"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "109",
+       "title": "Strike 3 - supply duct pressure limit",
+       "meaning": "Repeated alarms 107/108 reached the strike count (Parameter 43); unit locked out.",
+       "causes": [
+        "Repeated high static or sensor fault"
+       ],
+       "checks": [
+        "Fix cause; clear lockout"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "110",
+       "title": "Waiting on sensor data",
+       "meaning": "No data from network or comfort sensor.",
+       "causes": [
+        "Network/sensor wiring"
+       ],
+       "checks": [
+        "Check network or comfort sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "111",
+       "title": "Profile error",
+       "meaning": "Configuration profile unrecoverable; settings may have changed.",
+       "causes": [],
+       "checks": [
+        "Verify settings"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "121",
+       "title": "Line frequency mismatch",
+       "meaning": "Supply frequency does not match the model number; cycle power or reset to re-check.",
+       "causes": [
+        "Wrong model number entered",
+        "Wrong supply"
+       ],
+       "checks": [
+        "Verify model number and supply"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "122",
+       "title": "24 VAC primary voltage low",
+       "meaning": "Transformer T1 output below 18 VAC for 2 s; unit stops, then waits the error off-delay after recovery.",
+       "causes": [
+        "Low line voltage",
+        "Overloaded transformer"
+       ],
+       "checks": [
+        "Check transformer and line voltage"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "123",
+       "title": "24 VAC primary voltage high",
+       "meaning": "Transformer T1 output above 30 VAC; unit stops.",
+       "causes": [
+        "High line voltage",
+        "Wrong transformer tap"
+       ],
+       "checks": [
+        "Check transformer tap and line voltage"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "124",
+       "title": "24 VAC secondary voltage low",
+       "meaning": "Secondary 24 VAC below 18 VAC; unit stops.",
+       "causes": [
+        "Low voltage",
+        "Overload"
+       ],
+       "checks": [
+        "Check transformer and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "125",
+       "title": "24 VAC secondary voltage high",
+       "meaning": "Secondary 24 VAC above 30 VAC; unit stops.",
+       "causes": [
+        "High voltage"
+       ],
+       "checks": [
+        "Check transformer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "126",
+       "title": "Line phasing mismatch",
+       "meaning": "Single/3-phase mismatch or reverse rotation found at power-up.",
+       "causes": [
+        "Wrong phase / rotation"
+       ],
+       "checks": [
+        "Correct supply phasing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "129",
+       "title": "VFD shutdown",
+       "meaning": "Indoor blower VFD fault; unit stopped.",
+       "causes": [
+        "VFD fault",
+        "Belt / blower overload"
+       ],
+       "checks": [
+        "Fix VFD fault; cycle power"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "130",
+       "title": "VFD bypass engaged",
+       "meaning": "VFD bypass mode is engaged.",
+       "causes": [],
+       "checks": [
+        "Check why bypass is on"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "132",
+       "title": "VFD bypass unconfigured",
+       "meaning": "Bypass not selected; unit runs as if none installed.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "134",
+       "title": "Low supply airflow",
+       "meaning": "Airflow target cannot be reached.",
+       "causes": [
+        "Dirty filter",
+        "Duct restriction"
+       ],
+       "checks": [
+        "Check filters and ductwork"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "135",
+       "title": "No supply airflow",
+       "meaning": "Blower RPM too low - blower not working.",
+       "causes": [
+        "Blower failure"
+       ],
+       "checks": [
+        "Repair blower; reset controller"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "136",
+       "title": "OA damper mechanical fault",
+       "meaning": "Outdoor air damper stuck or actuator problem.",
+       "causes": [
+        "Stuck damper",
+        "Actuator"
+       ],
+       "checks": [
+        "Check damper and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "137",
+       "title": "Damper stuck closed",
+       "meaning": "Damper not opening to target (feedback 2 V under target for 2 min); less outdoor air.",
+       "causes": [
+        "Blocked damper",
+        "Actuator"
+       ],
+       "checks": [
+        "Inspect damper/actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "139",
+       "title": "Damper stuck open",
+       "meaning": "Damper not closing to target; more outdoor air than expected.",
+       "causes": [
+        "Blocked damper",
+        "Actuator"
+       ],
+       "checks": [
+        "Inspect damper/actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "140",
+       "title": "CFM target too low",
+       "meaning": "Requested CFM unattainable (too low).",
+       "causes": [
+        "MSAV settings"
+       ],
+       "checks": [
+        "Verify MSAV blower settings and targets"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "141",
+       "title": "CFM target too high",
+       "meaning": "Requested CFM unattainable (too high).",
+       "causes": [
+        "MSAV settings"
+       ],
+       "checks": [
+        "Verify MSAV blower settings and targets"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "143",
+       "title": "OA damper error",
+       "meaning": "Outdoor air differential pressure value out of range.",
+       "causes": [
+        "Tubing/sensor"
+       ],
+       "checks": [
+        "Check sensor and tubing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "146",
+       "title": "Service event",
+       "meaning": "Service event logged.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "147",
+       "title": "Damper feedback loss",
+       "meaning": "Damper not modulating during free cooling.",
+       "causes": [
+        "Actuator/feedback wiring"
+       ],
+       "checks": [
+        "Check actuator and feedback"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "148",
+       "title": "Advanced airflow configuration error",
+       "meaning": "Needs an economizer and ECM blower.",
+       "causes": [
+        "Wrong configuration"
+       ],
+       "checks": [
+        "Check configuration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "149",
+       "title": "OA differential pressure sensor error",
+       "meaning": "OA damper differential pressure sensor fault.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "150",
+       "title": "Not economizing when outdoor air suitable",
+       "meaning": "Damper did not open for free cooling.",
+       "causes": [
+        "Damper motor unplugged/disconnected"
+       ],
+       "checks": [
+        "Check actuator power/linkage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "151",
+       "title": "Economizing when outdoor air not suitable",
+       "meaning": "Damper open when it should be closed.",
+       "causes": [
+        "Damper blocked or stuck open"
+       ],
+       "checks": [
+        "Check damper and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "163",
+       "title": "Liquid pressure sensor open",
+       "meaning": "Liquid pressure sensor reading outside the valid range.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "164",
+       "title": "Strike 3 - liquid pressure sensor open",
+       "meaning": "Repeated liquid pressure sensor faults.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring; clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "165",
+       "title": "Economizer unconfigured",
+       "meaning": "Configuration ID 1 position 2 is U.",
+       "causes": [],
+       "checks": [
+        "Run setup wizard"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "166",
+       "title": "Combustion air switch not open - GV1",
+       "meaning": "Pressure switch S18 closed before the combustion blower started.",
+       "causes": [
+        "Stuck/jumpered switch"
+       ],
+       "checks": [
+        "Check S18 and tubing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "167",
+       "title": "Combustion air switch not open - GV2",
+       "meaning": "Pressure switch S45 closed before the combustion blower started.",
+       "causes": [
+        "Stuck/jumpered switch"
+       ],
+       "checks": [
+        "Check S45 and tubing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "168",
+       "title": "Combustion air switch not open - lockout GV1",
+       "meaning": "Heat 1 locked out for a stuck-closed combustion air switch.",
+       "causes": [
+        "Stuck switch"
+       ],
+       "checks": [
+        "Replace/repair; clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "169",
+       "title": "Combustion air switch not open - lockout GV2",
+       "meaning": "Heat 2 locked out for a stuck-closed combustion air switch.",
+       "causes": [
+        "Stuck switch"
+       ],
+       "checks": [
+        "Replace/repair; clear"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "170",
+       "title": "Power exhaust unconfigured",
+       "meaning": "Configuration ID 1 position 3 is U.",
+       "causes": [],
+       "checks": [
+        "Set power exhaust option"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "171",
+       "title": "Power exhaust configuration error",
+       "meaning": "Configuration ID 1 position 4 must be set when position 3 is.",
+       "causes": [],
+       "checks": [
+        "Correct configuration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "172",
+       "title": "EP unconfigured",
+       "meaning": "Economizer and ECM blower required for this option.",
+       "causes": [],
+       "checks": [
+        "Check configuration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "173",
+       "title": "Airflow switch configuration error",
+       "meaning": "Configuration ID 2 position 1 wrong.",
+       "causes": [],
+       "checks": [
+        "Correct configuration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "174",
+       "title": "Bypass damper configuration error",
+       "meaning": "Room bypass damper only allowed with CAV blower configuration.",
+       "causes": [],
+       "checks": [
+        "Correct configuration"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "175",
+       "title": "No input sharing",
+       "meaning": "Load shedding input shared with another option.",
+       "causes": [],
+       "checks": [
+        "Move to an unused input"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "176",
+       "title": "S-BUS obsolete M2 command",
+       "meaning": "Network sent an M2-style command; cleared at once and logged.",
+       "causes": [],
+       "checks": [
+        "Update network integration"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "177",
+       "title": "No model number",
+       "meaning": "Model configuration missing; run setup > install.",
+       "causes": [],
+       "checks": [
+        "Enter model number in setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "182",
+       "title": "Suction pressure sensor",
+       "meaning": "Suction pressure sensor reading out of range.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "183",
+       "title": "Compressor 1 sump temp sensor",
+       "meaning": "Sump temperature sensor out of range.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "184",
+       "title": "Compressor 2 sump temp sensor",
+       "meaning": "Sump temperature sensor out of range.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "185",
+       "title": "Ultra alarm",
+       "meaning": "Generic ultra-high-efficiency alarm; the alarming value identifies the issue.",
+       "causes": [],
+       "checks": [
+        "Read the alarming value; see service manual"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "186",
+       "title": "Blower motor fault",
+       "meaning": "DirectPlus/EBM blower fault 10 s after start; unit stops. Modbus blowers report a sum of bits: 1 phase/undervoltage, 4 power module hot, 8 comm error, 16 fan bad, 32 motor hot, 64 Hall sensor, 128 locked motor, 4096 DC-link low.",
+       "causes": [
+        "Motor fault",
+        "Communication"
+       ],
+       "checks": [
+        "Decode the alarming value; fix and reboot the controller"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "187",
+       "title": "Inverter minor",
+       "meaning": "Inverter slowing compressor; alarming value 12 high compressor current, 13 high heat sink temp, 14 high PFC current. Auto clears.",
+       "causes": [
+        "High ambient",
+        "Dirty coil/fan"
+       ],
+       "checks": [
+        "Check fan, charge and coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "188",
+       "title": "Inverter major",
+       "meaning": "Inverter fault; alarming value 21, 22, 23, 26, 28, 29, 61, 62 or 75. Ten in an hour gives alarm 189.",
+       "causes": [
+        "Power/compressor/inverter fault"
+       ],
+       "checks": [
+        "Look up the inverter code"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "189",
+       "title": "Inverter fatal",
+       "meaning": "Repeated inverter faults; manual reset required.",
+       "causes": [
+        "Same as 188"
+       ],
+       "checks": [
+        "Fix cause; manual reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "190",
+       "title": "Inverter communication error",
+       "meaning": "No communication with the inverter; compressor disabled.",
+       "causes": [
+        "Cable fault",
+        "Inverter/controller fault"
+       ],
+       "checks": [
+        "Replace comm cable; then controller or inverter"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "191",
+       "title": "Inverter voltage mismatch",
+       "meaning": "Wrong inverter fitted; compressor disabled.",
+       "causes": [
+        "Incorrect part"
+       ],
+       "checks": [
+        "Install the correct inverter"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "192",
+       "title": "High temperature (S7) - compressor 1",
+       "meaning": "Compressor top-cap temperature switch tripped; compressor off until it closes.",
+       "causes": [
+        "Low charge",
+        "High head",
+        "Fan problem"
+       ],
+       "checks": [
+        "Check switch, charge, fans and coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "193",
+       "title": "High temperature strike 3 - compressor 1",
+       "meaning": "Repeated temperature trips (default 3); compressor locked out until cooling demand is removed.",
+       "causes": [
+        "Repeated overheating"
+       ],
+       "checks": [
+        "Fix cause"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "194",
+       "title": "Critical loss of condenser airflow",
+       "meaning": "Coil temperature analysis shows a critical condenser airflow loss.",
+       "causes": [
+        "Condenser fan failure",
+        "Blocked coil"
+       ],
+       "checks": [
+        "Check condenser fans and coil"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "195",
+       "title": "Critical loss of charge - compressor 1",
+       "meaning": "Critical loss of charge (Model L uses coil temperature sensors).",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Leak-check and repair"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "196",
+       "title": "Critical loss of charge - compressor 2",
+       "meaning": "Critical loss of charge (Model L uses coil temperature sensors).",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Leak-check and repair"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "197",
+       "title": "Critical loss of charge - compressor 3",
+       "meaning": "Critical loss of charge (Model L uses coil temperature sensors).",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Leak-check and repair"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "198",
+       "title": "Critical loss of charge - compressor 4",
+       "meaning": "Critical loss of charge (Model L uses coil temperature sensors).",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Leak-check and repair"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "199",
+       "title": "Critical loss of evaporator airflow",
+       "meaning": "Critical evaporator airflow loss.",
+       "causes": [
+        "Blower/filter/duct problem"
+       ],
+       "checks": [
+        "Check blower, filters and ducts"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "200",
+       "title": "Compressor 1 not operating",
+       "meaning": "Coil temperatures not changing as expected - compressor apparently not running.",
+       "causes": [
+        "Compressor, contactor or protector fault"
+       ],
+       "checks": [
+        "Check compressor circuit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "201",
+       "title": "Compressor 2 not operating",
+       "meaning": "Coil temperatures not changing as expected - compressor apparently not running.",
+       "causes": [
+        "Compressor, contactor or protector fault"
+       ],
+       "checks": [
+        "Check compressor circuit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "202",
+       "title": "Compressor 3 not operating",
+       "meaning": "Coil temperatures not changing as expected - compressor apparently not running.",
+       "causes": [
+        "Compressor, contactor or protector fault"
+       ],
+       "checks": [
+        "Check compressor circuit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "203",
+       "title": "Compressor 4 not operating",
+       "meaning": "Coil temperatures not changing as expected - compressor apparently not running.",
+       "causes": [
+        "Compressor, contactor or protector fault"
+       ],
+       "checks": [
+        "Check compressor circuit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "204",
+       "title": "Compressor 1 TXV failed closed",
+       "meaning": "TXV appears failed closed.",
+       "causes": [
+        "Failed/stuck TXV",
+        "Restriction"
+       ],
+       "checks": [
+        "Check TXV and superheat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "205",
+       "title": "Compressor 2 TXV failed closed",
+       "meaning": "TXV appears failed closed.",
+       "causes": [
+        "Failed/stuck TXV",
+        "Restriction"
+       ],
+       "checks": [
+        "Check TXV and superheat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "206",
+       "title": "Compressor 3 TXV failed closed",
+       "meaning": "TXV appears failed closed.",
+       "causes": [
+        "Failed/stuck TXV",
+        "Restriction"
+       ],
+       "checks": [
+        "Check TXV and superheat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "207",
+       "title": "Compressor 4 TXV failed closed",
+       "meaning": "TXV appears failed closed.",
+       "causes": [
+        "Failed/stuck TXV",
+        "Restriction"
+       ],
+       "checks": [
+        "Check TXV and superheat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "208",
+       "title": "Major loss of charge - compressor 1",
+       "meaning": "Major refrigerant loss on this circuit.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Leak-check and repair"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "209",
+       "title": "Major loss of charge - compressor 2",
+       "meaning": "Major refrigerant loss on this circuit.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Leak-check and repair"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "210",
+       "title": "Major loss of charge - compressor 3",
+       "meaning": "Major refrigerant loss on this circuit.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Leak-check and repair"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "211",
+       "title": "Major loss of charge - compressor 4",
+       "meaning": "Major refrigerant loss on this circuit.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Leak-check and repair"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "212",
+       "title": "Major loss of condenser airflow",
+       "meaning": "Condenser airflow well below normal.",
+       "causes": [
+        "Fan or coil problem"
+       ],
+       "checks": [
+        "Check fans and coil"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "213",
+       "title": "Major loss of evaporator airflow",
+       "meaning": "Evaporator airflow well below normal.",
+       "causes": [
+        "Filter/blower/duct problem"
+       ],
+       "checks": [
+        "Check filters and blower"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "214",
+       "title": "Compressor flooding - compressor 1",
+       "meaning": "Liquid returning to compressor.",
+       "causes": [
+        "Overcharge",
+        "TXV overfeeding",
+        "Low airflow"
+       ],
+       "checks": [
+        "Check charge, TXV and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "215",
+       "title": "Compressor flooding - compressor 2",
+       "meaning": "Liquid returning to compressor.",
+       "causes": [
+        "Overcharge",
+        "TXV overfeeding",
+        "Low airflow"
+       ],
+       "checks": [
+        "Check charge, TXV and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "216",
+       "title": "Compressor flooding - compressor 3",
+       "meaning": "Liquid returning to compressor.",
+       "causes": [
+        "Overcharge",
+        "TXV overfeeding",
+        "Low airflow"
+       ],
+       "checks": [
+        "Check charge, TXV and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "217",
+       "title": "Compressor flooding - compressor 4",
+       "meaning": "Liquid returning to compressor.",
+       "causes": [
+        "Overcharge",
+        "TXV overfeeding",
+        "Low airflow"
+       ],
+       "checks": [
+        "Check charge, TXV and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "218",
+       "title": "SLT sensor failure - compressor 1",
+       "meaning": "Saturated liquid temp (condenser coil) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "219",
+       "title": "SLT sensor failure - compressor 2",
+       "meaning": "Saturated liquid temp (condenser coil) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "220",
+       "title": "SLT sensor failure - compressor 3",
+       "meaning": "Saturated liquid temp (condenser coil) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "221",
+       "title": "SLT sensor failure - compressor 4",
+       "meaning": "Saturated liquid temp (condenser coil) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "222",
+       "title": "LT sensor failure - compressor 1",
+       "meaning": "Liquid temp (condenser, Ultra Model L only) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "223",
+       "title": "LT sensor failure - compressor 2",
+       "meaning": "Liquid temp (condenser, Ultra Model L only) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "224",
+       "title": "LT sensor failure - compressor 3",
+       "meaning": "Liquid temp (condenser, Ultra Model L only) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "225",
+       "title": "LT sensor failure - compressor 4",
+       "meaning": "Liquid temp (condenser, Ultra Model L only) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "226",
+       "title": "SST sensor failure - compressor 1",
+       "meaning": "Saturated suction temp (evaporator coil) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "227",
+       "title": "SST sensor failure - compressor 2",
+       "meaning": "Saturated suction temp (evaporator coil) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "228",
+       "title": "SST sensor failure - compressor 3",
+       "meaning": "Saturated suction temp (evaporator coil) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "229",
+       "title": "SST sensor failure - compressor 4",
+       "meaning": "Saturated suction temp (evaporator coil) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "230",
+       "title": "ST sensor failure - compressor 1",
+       "meaning": "Suction temp (evaporator, Ultra Model L only) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "231",
+       "title": "ST sensor failure - compressor 2",
+       "meaning": "Suction temp (evaporator, Ultra Model L only) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "232",
+       "title": "ST sensor failure - compressor 3",
+       "meaning": "Suction temp (evaporator, Ultra Model L only) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "233",
+       "title": "ST sensor failure - compressor 4",
+       "meaning": "Suction temp (evaporator, Ultra Model L only) sensor not reading as expected. Alarm value 1 open, 2 short, 3 out of range (-40 to 150 F), 4 dislodged (clears on reset).",
+       "causes": [
+        "Open/shorted sensor",
+        "Sensor loose on fitting"
+       ],
+       "checks": [
+        "Check sensor, wiring and seating"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "234",
+       "title": "DSI board 1 error",
+       "meaning": "Direct spark ignition board 1 error.",
+       "causes": [
+        "Wiring",
+        "Board fault"
+       ],
+       "checks": [
+        "Restart DSI board 1; check wiring; replace if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "235",
+       "title": "DSI board 2 error",
+       "meaning": "Direct spark ignition board 2 error.",
+       "causes": [
+        "Wiring",
+        "Board fault"
+       ],
+       "checks": [
+        "Restart DSI board 2; check wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "236",
+       "title": "DSI board 1 flame loss",
+       "meaning": "Flame loss limit reached; board locked out 1 hour. Manual reset: remove power >1 s or remove heat call 1-20 s.",
+       "causes": [
+        "Gas valve / ignition / wiring problem"
+       ],
+       "checks": [
+        "Check gas valve, ignition and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "237",
+       "title": "DSI board 2 flame loss",
+       "meaning": "Board 2 flame loss limit; locked out 1 hour (same reset as 236).",
+       "causes": [
+        "Gas valve / ignition problem"
+       ],
+       "checks": [
+        "Check gas valve, ignition and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "238",
+       "title": "UTEC 1 Modbus fault",
+       "meaning": "DSI board 1 Modbus communication lost.",
+       "causes": [
+        "Wiring",
+        "Board fault"
+       ],
+       "checks": [
+        "Restart board; check wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "239",
+       "title": "UTEC 2 Modbus fault",
+       "meaning": "DSI board 2 Modbus communication lost.",
+       "causes": [
+        "Wiring",
+        "Board fault"
+       ],
+       "checks": [
+        "Restart board; check wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "240",
+       "title": "DSI board 1 valve fault",
+       "meaning": "Loss of gas valve 1 feedback; gas valve 1 locked out.",
+       "causes": [
+        "Gas valve or wiring"
+       ],
+       "checks": [
+        "Check gas valve and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "241",
+       "title": "DSI board 2 valve fault",
+       "meaning": "Loss of gas valve 2 feedback; gas valve 2 locked out.",
+       "causes": [
+        "Gas valve or wiring"
+       ],
+       "checks": [
+        "Check gas valve and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "242",
+       "title": "DSI board 1 lockout",
+       "meaning": "Multiple valve failures; gas valve 1 locked out.",
+       "causes": [
+        "Repeated ignition/valve faults"
+       ],
+       "checks": [
+        "Resolve ignition issues; restart unit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "243",
+       "title": "DSI board 2 lockout",
+       "meaning": "Multiple valve failures; gas valve 2 locked out.",
+       "causes": [
+        "Repeated ignition/valve faults"
+       ],
+       "checks": [
+        "Resolve ignition issues; restart unit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "244",
+       "title": "Blower differential pressure sensor error",
+       "meaning": "A/B box DirectPlus (E) blower pressure sensor error.",
+       "causes": [
+        "Failed sensor"
+       ],
+       "checks": [
+        "Replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "245",
+       "title": "Bipolar ionizer fault",
+       "meaning": "Ionizer reports a fault; clears when resolved.",
+       "causes": [
+        "Ionizer fault"
+       ],
+       "checks": [
+        "Check ionizer; replace if needed"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "256",
+       "title": "MCU/MPU comms loss",
+       "meaning": "Loss of communication between the M4 and W4 boards.",
+       "causes": [
+        "Board/cable fault"
+       ],
+       "checks": [
+        "Check board connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "513",
+       "title": "Error reading USB device",
+       "meaning": "USB device could not be read.",
+       "causes": [],
+       "checks": [
+        "Try another USB drive"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "514",
+       "title": "USB device not mounted",
+       "meaning": "USB device not mounted.",
+       "causes": [],
+       "checks": [
+        "Reinsert USB drive"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "515",
+       "title": "USB device full",
+       "meaning": "USB device full.",
+       "causes": [],
+       "checks": [
+        "Free space on USB drive"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "516",
+       "title": "Invalid DIN number",
+       "meaning": "DIN incompatibility reported by the controller.",
+       "causes": [],
+       "checks": [
+        "Check firmware/DIN compatibility"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "517",
+       "title": "Wireless sensor battery critical",
+       "meaning": "A paired wireless sensor battery below 2%.",
+       "causes": [],
+       "checks": [
+        "Replace sensor battery"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "518",
+       "title": "Wireless sensor battery low (10%)",
+       "meaning": "A paired wireless sensor battery below 10%.",
+       "causes": [],
+       "checks": [
+        "Replace sensor battery soon"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "519",
+       "title": "Wireless sensor battery low (20%)",
+       "meaning": "A paired wireless sensor battery below 20%.",
+       "causes": [],
+       "checks": [
+        "Plan battery replacement"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "520",
+       "title": "Firmware software mismatch",
+       "meaning": "Firmware update failed - CORE controller and W4 module software mismatch.",
+       "causes": [],
+       "checks": [
+        "Re-run firmware update"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "521",
+       "title": "W4 standalone",
+       "meaning": "W4 module cannot communicate with the CORE controller.",
+       "causes": [
+        "Cable/board fault"
+       ],
+       "checks": [
+        "Check W4 connection"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "522",
+       "title": "WCS connection lost",
+       "meaning": "W4 lost connection with all wireless sensors.",
+       "causes": [],
+       "checks": [
+        "Check wireless sensors and W4"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "523",
+       "title": "WIAQ return sensor error",
+       "meaning": "Wireless IAQ return sensor data out of range or internal error.",
+       "causes": [],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "524",
+       "title": "WIAQ discharge sensor error",
+       "meaning": "Wireless IAQ discharge sensor error.",
+       "causes": [],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "525",
+       "title": "WIAQ return sensor communication",
+       "meaning": "W4 lost the WIAQ return sensor.",
+       "causes": [],
+       "checks": [
+        "Check sensor power/pairing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "526",
+       "title": "WIAQ discharge sensor communication",
+       "meaning": "W4 lost the WIAQ discharge sensor.",
+       "causes": [],
+       "checks": [
+        "Check sensor power/pairing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "527",
+       "title": "WIAQ general error",
+       "meaning": "Too many WIAQ sensors: value 0 more than 2 total, 1 more than 1 return, 2 more than 1 discharge.",
+       "causes": [],
+       "checks": [
+        "Remove extra sensors"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "257",
+       "title": "A2L RDS sensor 1 fault",
+       "meaning": "R-454B units: refrigerant detection sensor 1 reports a leak or connection problem.",
+       "causes": [
+        "Refrigerant leak",
+        "Sensor connection fault"
+       ],
+       "checks": [
+        "Check for a leak and the sensor connection"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "258",
+       "title": "A2L RDS sensor 2 fault",
+       "meaning": "R-454B units: refrigerant detection sensor 2 reports a leak or connection problem.",
+       "causes": [
+        "Refrigerant leak",
+        "Sensor connection fault"
+       ],
+       "checks": [
+        "Check for a leak and the sensor connection"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "259",
+       "title": "A2L RDS sensor 3 fault",
+       "meaning": "R-454B units: refrigerant detection sensor 3 reports a leak or connection problem.",
+       "causes": [
+        "Refrigerant leak",
+        "Sensor connection fault"
+       ],
+       "checks": [
+        "Check for a leak and the sensor connection"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "260",
+       "title": "Discharge temp sensor fault - compressor 1",
+       "meaning": "Discharge temperature sensor open, shorted or out of range; compressor protection may be affected.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and sensor resistance; replace if bad"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "261",
+       "title": "Discharge temp sensor fault - compressor 2",
+       "meaning": "Discharge temperature sensor open, shorted or out of range; compressor protection may be affected.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and sensor resistance; replace if bad"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "264",
+       "title": "Liquid pressure sensor fault - compressor 1",
+       "meaning": "Liquid pressure sensor open, shorted or out of range.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and sensor; replace if bad"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "265",
+       "title": "Liquid pressure sensor fault - compressor 2",
+       "meaning": "Liquid pressure sensor open, shorted or out of range.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and sensor; replace if bad"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "266",
+       "title": "Suction pressure sensor fault - compressor 1",
+       "meaning": "Suction pressure sensor open, shorted or out of range.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and sensor; replace if bad"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "267",
+       "title": "Suction pressure sensor fault - compressor 2",
+       "meaning": "Suction pressure sensor open, shorted or out of range.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and sensor; replace if bad"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "268",
+       "title": "Discharge pressure sensor fault - compressor 1",
+       "meaning": "Discharge pressure sensor open, shorted or out of range.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and sensor; replace if bad"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "269",
+       "title": "Discharge pressure sensor fault - compressor 2",
+       "meaning": "Discharge pressure sensor open, shorted or out of range.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and sensor; replace if bad"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "272",
+       "title": "Mixed air temp sensor",
+       "meaning": "Mixed air sensor failed; modulating gas units use return air temperature instead and keep heating.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring and sensor resistance"
+       ],
+       "severity": "warning"
+      }
+     ]
+    },
+    {
+     "id": "lennox-rtu-core-display",
+     "type": "packaged",
+     "name": "Lennox CORE unit controller - 4-character display status codes and buttons",
+     "models": [
+      "LGM",
+      "LCM",
+      "LHM",
+      "LGT",
+      "LCT",
+      "LHT",
+      "Model L",
+      "Enlight"
+     ],
+     "codeDisplay": "Four-character seven-segment display on the CORE unit controller.",
+     "sources": [
+      "https://www.lennox.com/dA/24a8dd34f6/508111-03.pdf (Table 4 Push Button Codes; Table 5 Status Codes)"
+     ],
+     "codes": [
+      {
+       "code": "boot",
+       "title": "Booting",
+       "meaning": "Shown during the boot sequence.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "PnSt",
+       "title": "Pre-install",
+       "meaning": "Unit has not been set up (pre-install state).",
+       "causes": [],
+       "checks": [
+        "Run setup > install"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "tESt",
+       "title": "Testing in progress",
+       "meaning": "A test is running.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "A173",
+       "title": "Smoke",
+       "meaning": "Smoke input active.",
+       "causes": [],
+       "checks": [
+        "See alarm 4"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "LoUt",
+       "title": "Controller lockout",
+       "meaning": "Controller lockout active - read alarms in the CORE Service app.",
+       "causes": [],
+       "checks": [
+        "Read active alarms; clear after repair"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Eror",
+       "title": "Off on alarm",
+       "meaning": "Unit off due to an alarm.",
+       "causes": [],
+       "checks": [
+        "Read active alarms in the app"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "d300",
+       "title": "Delay up to 5 minutes",
+       "meaning": "Timed delay running (up to 5 min).",
+       "causes": [],
+       "checks": [
+        "Wait, or short-press the black button to clear delays (CLdL)"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "d020",
+       "title": "Delay up to 20 seconds",
+       "meaning": "Short delay running.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "dhUM",
+       "title": "Dehumidification",
+       "meaning": "Dehumidification running.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "ShEd",
+       "title": "Compressor load shedding",
+       "meaning": "Load shedding active.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Prht",
+       "title": "Morning warm-up",
+       "meaning": "Morning warm-up active.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Strt",
+       "title": "Start up",
+       "meaning": "Start-up sequence.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "EMht",
+       "title": "Emergency heating",
+       "meaning": "Emergency heat active.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "CLdL",
+       "title": "Clear delays",
+       "meaning": "Black button short press (2-5 s) clears delays/lockouts.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "rSt",
+       "title": "Reset",
+       "meaning": "Black button long press (5-8 s) resets the controller.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      }
+     ]
+    },
+    {
      "id": "lennox-rtu-m3-prodigy2-more",
      "type": "packaged",
      "name": "Prodigy 2.0 (M3) rooftops - additional alarm codes (less common)",
      "models": [
       "LGH",
       "LCH",
-      "LGT",
-      "LCT",
       "SGH",
       "SCH",
-      "LHT",
       "LHH",
       "KGA",
       "KCA",

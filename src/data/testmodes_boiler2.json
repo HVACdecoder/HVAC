@@ -81,6 +81,36 @@
    "source": "https://s3-us-west-2.amazonaws.com/catsy.782/V8H+Residential+IO+Manual.pdf"
   },
   {
+   "equipmentId": "resideo-s8610u-ip",
+   "prefixes": [
+    "S8610U"
+   ],
+   "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-1955.pdf"
+  },
+  {
+   "equipmentId": "beckett-genisys-7505-status",
+   "prefixes": [
+    "7505A",
+    "7505B",
+    "7505P"
+   ],
+   "source": "https://www.beckettcorp.com/wp-content/uploads/2022/05/61649-GeniSys-7505-Control-Manual.pdf"
+  },
+  {
+   "equipmentId": "crown-phantom-ii",
+   "prefixes": [
+    "PHTM2"
+   ],
+   "source": "https://www.velocityboilerworks.com/documents/110332-07-%E2%80%93-9.25-Phantom-II-Heat-Only-IO-Manual.pdf"
+  },
+  {
+   "equipmentId": "crown-iq-control-atmospheric",
+   "prefixes": [
+    "AWR"
+   ],
+   "source": "https://www.velocityboilerworks.com/documents/112933-01-Aruba-AWR-IOS-7-25.pdf"
+  },
+  {
    "equipmentId": "navien-nhb",
    "prefixes": [
     "NHB055",
@@ -126,6 +156,54 @@
     "WHB"
    ],
    "source": "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf"
+  },
+  {
+   "equipmentId": "nti-tftn-085-399",
+   "prefixes": [
+    "TFTN"
+   ],
+   "source": "https://www.ntiboilers.com/content/dam/nti/products/tftn/downloads/tftn085-399-installation-and-operation-manual.pdf"
+  },
+  {
+   "equipmentId": "rinnai-m-series-boiler",
+   "prefixes": [
+    "M060C",
+    "M090C",
+    "M120C",
+    "M160C"
+   ],
+   "source": "https://media.rinnai.us/salsify_asset/s-0259c210-86a5-4b4c-a9d8-0ecb0ed06d44/800000063(01)-M-Series%20Condensing%20Combi%20Boiler%20Installation%20and%20Operation%20Manual.pdf"
+  },
+  {
+   "equipmentId": "peerless-purefire-pf50-399",
+   "prefixes": [
+    "PF50",
+    "PF80",
+    "PF110",
+    "PF140",
+    "PF200",
+    "PF210",
+    "PF300",
+    "PF399"
+   ],
+   "source": "https://www.peerlessboilers.com/wp-content/uploads/2023/04/PF8248-R10_PF50-399_IOM_web1226.pdf"
+  },
+  {
+   "equipmentId": "utica-mac-mah",
+   "prefixes": [
+    "MAC75",
+    "MAC100",
+    "MAC115",
+    "MAC125",
+    "MAC150",
+    "MAC165",
+    "MAC205",
+    "MAH75",
+    "MAH100",
+    "MAH125",
+    "MAH165"
+   ],
+   "source": "https://uticaboilers.com/wp-content/uploads/2022/09/MAC-MAH-75-205-WALL-CONDENSING-BOILER-MANUALS-MGC-2209-REV-A.pdf"
   },
   {
    "equipmentId": "viessmann-vitotronic-b2hb-cu3a",
@@ -335,6 +413,85 @@
    ],
    "exit": "Ends after the Service Mode Delay (default 10 min) with no key presses.",
    "source": "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf (3 Combustion Analysis Procedure, p.49; Service Mode Delay p.21)"
+  },
+  {
+   "equipmentIds": [
+    "nti-tftn-085-399"
+   ],
+   "prefixes": [
+    "TFTN"
+   ],
+   "name": "Firing Rate Test Mode (Burner Test)",
+   "purpose": "Forces Max Power (100%) or Min Power (10%) for combustion setup.",
+   "steps": [
+    "On the home screen select Setup (password ntinet if asked).",
+    "Select Test Mode, then Burner Test.",
+    "Select Max Power; confirm Burner Power reaches 100% and set Max combustion with the throttle screw.",
+    "Select Min Power; confirm 10% and set Min combustion with the offset screw."
+   ],
+   "exit": "Select Press to Stop Test.",
+   "warnings": [
+    "If Burner Power is flashing, power limiting holds it at 50% for the first 5 minutes"
+   ],
+   "source": "https://www.ntiboilers.com/content/dam/nti/products/tftn/downloads/tftn085-399-installation-and-operation-manual.pdf (9.0 Figure 9-1 Placing the Boiler in Firing Rate Test Mode, p.37-38)"
+  },
+  {
+   "equipmentIds": [
+    "rinnai-m-series-boiler"
+   ],
+   "prefixes": [
+    "M060C",
+    "M090C",
+    "M120C",
+    "M160C"
+   ],
+   "name": "Chimney Active (service mode)",
+   "purpose": "Holds the boiler between low (0%) and full (100%) fire for O2 setup.",
+   "steps": [
+    "With a heat or DHW demand, hold the Chimney Active button about 7 seconds on the Home screen.",
+    "It starts at 100%; turn the selector wheel to set 0-100% and press OK.",
+    "Measure O2 at the flue gas test port."
+   ],
+   "exit": "Press Back until the Home screen appears.",
+   "source": "https://media.rinnai.us/salsify_asset/s-0259c210-86a5-4b4c-a9d8-0ecb0ed06d44/800000063(01)-M-Series%20Condensing%20Combi%20Boiler%20Installation%20and%20Operation%20Manual.pdf (Chimney Active (Service Mode), p.73; O2 setup p.55)"
+  },
+  {
+   "equipmentIds": [
+    "peerless-purefire-pf50-399"
+   ],
+   "prefixes": [
+    "PF"
+   ],
+   "name": "System Test (Low / Ignition / Max power)",
+   "purpose": "Forces low, ignition or maximum power for combustion readings.",
+   "steps": [
+    "Hold Menu and Select together 10 seconds to open the installer menu.",
+    "Arrow to System Test and press Select.",
+    "Choose Low Power, Ignition Power or Max Power and press Select."
+   ],
+   "exit": "Set System Test back to Off before leaving.",
+   "warnings": [
+    "Leaving System Test on causes cycling or poor heat"
+   ],
+   "source": "https://www.peerlessboilers.com/wp-content/uploads/2023/04/PF8248-R10_PF50-399_IOM_web1226.pdf (G. System Test, p.51)"
+  },
+  {
+   "equipmentIds": [
+    "utica-mac-mah"
+   ],
+   "prefixes": [
+    "MAC",
+    "MAH"
+   ],
+   "name": "Chimney Sweep Function",
+   "purpose": "Lets you set boiler power manually for combustion checks.",
+   "steps": [
+    "Press and hold the heating \"-\" button and the power/reset button together for 6 seconds.",
+    "Display shows On, then program row 303 alternating with % power.",
+    "Use heating \"-\" or \"+\" to change power in 1% steps."
+   ],
+   "exit": "Hold heating \"-\" and power/reset together for at least 6 seconds.",
+   "source": "https://uticaboilers.com/wp-content/uploads/2022/09/MAC-MAH-75-205-WALL-CONDENSING-BOILER-MANUALS-MGC-2209-REV-A.pdf (9.12 Chimney Sweep Function, p.55)"
   },
   {
    "equipmentIds": [

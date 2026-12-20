@@ -31,6 +31,23 @@
   },
   {
    "equipmentIds": [
+    "crown-phantom-ii"
+   ],
+   "status": "last-n",
+   "count": 8,
+   "where": "Control display - menu b (Lockout/Hold History)",
+   "how": [
+    "Press menu and use the arrows to reach the \"b\" menu.",
+    "b01 to b08 are lockout/hold records; b01 is the newest.",
+    "Detailed codes are shown in brackets, e.g. [1.0]."
+   ],
+   "clear": [
+    "Scroll to b01 and hold the reset button until b01 = 0."
+   ],
+   "source": "https://www.velocityboilerworks.com/documents/110332-07-%E2%80%93-9.25-Phantom-II-Heat-Only-IO-Manual.pdf (15 Operation - Menu b, Lockout/Hold History Menu, p.57)"
+  },
+  {
+   "equipmentIds": [
     "navien-nhb-h"
    ],
    "status": "last-n",
@@ -72,6 +89,51 @@
     "Installer parameter \"Reset Last 10 Errors\"."
    ],
    "source": "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf (1 Status Screen Functions p.6; Table 1-4 parameters)"
+  },
+  {
+   "equipmentIds": [
+    "nti-tftn-085-399"
+   ],
+   "status": "last-n",
+   "where": "Touchscreen - Errors menu > error history",
+   "how": [
+    "Open the Errors menu.",
+    "Choose Active Errors or error history; each line shows type, time stamp, description and which boiler."
+   ],
+   "clear": [
+    "On the history screen press Reset to remove old errors (active errors stay)."
+   ],
+   "source": "https://www.ntiboilers.com/content/dam/nti/products/tftn/downloads/tftn085-399-installation-and-operation-manual.pdf (16.7 Errors, p.102)"
+  },
+  {
+   "equipmentIds": [
+    "rinnai-m-series-boiler"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Controller - 8.6 Error History",
+   "how": [
+    "On the Home screen hold BACK and OK together 7 seconds.",
+    "Turn the wheel to technical code 007.",
+    "Open Complete Menu, then 8.6 Error History > 8.6.0 Last 10 Errors.",
+    "Scroll to see code, description, time and date."
+   ],
+   "source": "https://media.rinnai.us/salsify_asset/s-0259c210-86a5-4b4c-a9d8-0ecb0ed06d44/800000063(01)-M-Series%20Condensing%20Combi%20Boiler%20Installation%20and%20Operation%20Manual.pdf (View Error Code History, p.71)"
+  },
+  {
+   "equipmentIds": [
+    "peerless-purefire-pf50-399"
+   ],
+   "status": "last-n",
+   "count": 15,
+   "where": "Display - Installer menu > Status",
+   "how": [
+    "Hold Menu and Select together 10 seconds.",
+    "With the arrow on Status, press Select.",
+    "Step through with the arrow key to Last Block (#E code) and Last Lock (#A code); flame failures and ignition attempts are also shown."
+   ],
+   "notes": "Control stores the last 15 blocking and last 15 lockout errors.",
+   "source": "https://www.peerlessboilers.com/wp-content/uploads/2023/04/PF8248-R10_PF50-399_IOM_web1226.pdf (H. Status & Fault History, p.51)"
   },
   {
    "equipmentIds": [
