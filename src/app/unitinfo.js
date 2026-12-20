@@ -94,6 +94,10 @@
     } else if (sets.length) {
       h.push(`<h3>Test &amp; diagnostic modes</h3><p class="meta">No test-mode procedure on file for this unit.</p>`);
     }
+    if (window.HVACParts) {
+      const ids = brandId ? [brandId] : [...new Set(sets.map(x => x.b.id))];
+      for (const id of ids) h.push(window.HVACParts.html(id));
+    }
     return h.join('');
   }
 

@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "951f0b5aafa0";
+const VERSION = "5982a2f842e1";
 const PRECACHE = [
-  ["./", "ad0359ef318c7518", 46825],
+  ["./", "66e936b79cffe0b1", 47047],
   ["./about-tab.js", "d92b7e77fabc4ba0", 6350],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
@@ -48,6 +48,7 @@ const PRECACHE = [
   ["./ocr/worker-wrap.js", "389b1c4bca4bf4bf", 566],
   ["./ocr/worker.min.js", "576b7df7e3393e13", 111307],
   ["./offline.js", "b1cfac64d12c2d9a", 13897],
+  ["./parts-ui.js", "f900a8247a14c7db", 3688],
   ["./pdfjs/LICENSE-pdfjs.txt", "0d542e0c8804e39a", 10174],
   ["./pdfjs/pdf.min.mjs", "44ec6f011027ee77", 398237],
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],
@@ -56,13 +57,14 @@ const PRECACHE = [
   ["./testmodes.json", "24cb98c22221f734", 125625],
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
+  ["./tools/parts-sources.json", "a9f61fe7d2e6d816", 63971],
   ["./tools/pt-data.json", "5bf00616a3be2a8a", 42090],
   ["./tools/pt.js", "ea1e69ff724ce1cf", 36261],
   ["./tools/recall-tool.js", "6f05e270678eaa1e", 3069],
   ["./tools/recalls.js", "6fa74bc94f9a3db8", 8745],
   ["./tools/recalls.json", "dffce75d304abdfe", 163883],
   ["./tools/warranty.json", "8476e82a639d9d4b", 21090],
-  ["./unitinfo.js", "278e8abac07503ec", 5391]
+  ["./unitinfo.js", "8f00b02efcdec901", 5565]
 ];
 // @@BUILD-END@@
 

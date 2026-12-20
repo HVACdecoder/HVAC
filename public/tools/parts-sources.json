@@ -1,0 +1,2042 @@
+{
+ "checked": "2026-12-19",
+ "notes": "'carries' = brand appears on the distributor's own brand/manufacturer index (often parts/accessories, not necessarily equipment); stock varies by branch. alsoIds maps entries to other brand ids in data.json/decoders.json.",
+ "brands": [
+  {
+   "id": "carrier",
+   "names": [
+    "Carrier",
+    "Bryant",
+    "Payne",
+    "Totaline"
+   ],
+   "oemParts": [
+    {
+     "name": "Totaline (Carrier parts brand)",
+     "url": "https://totaline.hvacpartners.com/",
+     "note": "Carrier's parts/accessories site on HVACpartners"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Carrier Enterprise (Watsco)",
+     "scope": "regional (220 locations, 22 states, Puerto Rico, Canada)",
+     "url": "https://www.carrierenterprise.com",
+     "how": "Watsco states CE is an exclusive distributor of Carrier and Bryant residential/ductless/light-commercial products (https://www.watsco.com/business-units/carrierenterprise/)"
+    },
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Baker Distributing (Watsco)",
+     "scope": "regional (200+ locations, 23 states)",
+     "url": "https://www.bakerdist.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.bakerdist.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Carrier dealer locator (homeowners)",
+    "url": "https://www.carrier.com/us/en/residential/dealers/"
+   },
+   "dealerOnly": false,
+   "notes": "No public Carrier distributor locator found; Carrier/Bryant equipment & parts flow through Carrier distributors such as Carrier Enterprise. Johnstone/URI/Gemaire/Baker brand indexes list 'Carrier' (parts), not necessarily Bryant/Payne.",
+   "sources": [
+    "https://totaline.hvacpartners.com/",
+    "https://www.watsco.com/business-units/carrierenterprise/",
+    "https://www.carrier.com/us/en/residential/dealers/",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands",
+    "https://www.bakerdist.com/brands"
+   ]
+  },
+  {
+   "id": "icp",
+   "names": [
+    "Heil",
+    "Tempstar",
+    "Comfortmaker",
+    "Arcoaire",
+    "KeepRite",
+    "Day & Night",
+    "FAST Parts"
+   ],
+   "oemParts": [
+    {
+     "name": "FAST Parts (ICP)",
+     "url": "https://www.icpusa.com/en/us/",
+     "note": "ICP's parts business; ICP sells through independent wholesale distributors"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Baker Distributing (Watsco)",
+     "scope": "regional (200+ locations, 23 states)",
+     "url": "https://www.bakerdist.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.bakerdist.com/brands)"
+    }
+   ],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "ICP says it distributes through independent wholesale distributors; no public distributor locator found. Johnstone lists 'ICP' and 'Comfortmaker'; URI lists Comfortmaker, Arcoaire, KeepRite; Baker lists Heil, Tempstar, Comfortmaker equipment.",
+   "sources": [
+    "https://www.icpusa.com/en/us/",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.bakerdist.com/brands"
+   ]
+  },
+  {
+   "id": "lennox",
+   "names": [
+    "Lennox"
+   ],
+   "oemParts": [
+    {
+     "name": "LennoxPROs (Lennox stores)",
+     "url": "https://www.lennoxpros.com/",
+     "note": "Lennox's own pro ordering site & company stores; Repair Part Finder at /hvac-repair-part-finder; account required for pricing"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Shearer Supply",
+     "scope": "regional (TX/OK)",
+     "url": "https://www.shearersupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.shearersupply.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "LennoxPROs store locator",
+    "url": "https://www.lennoxpros.com/stores/all"
+   },
+   "dealerOnly": true,
+   "notes": "Lennox says it does not sell parts directly to consumers; homeowners go through a Lennox dealer. Pros buy at Lennox PartsPlus/LennoxPROs stores.",
+   "sources": [
+    "https://www.lennox.com/residential/support/faqs/repair-parts",
+    "https://www.lennoxpros.com/",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands",
+    "https://www.shearersupply.com/brands"
+   ]
+  },
+  {
+   "id": "allied",
+   "names": [
+    "Allied Air",
+    "Armstrong Air",
+    "AirEase",
+    "Ducane",
+    "Concord",
+    "Magic-Pak"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Shearer Supply",
+     "scope": "regional (TX/OK)",
+     "url": "https://www.shearersupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.shearersupply.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Armstrong Air dealer locator",
+    "url": "https://www.armstrongair.com/locate/"
+   },
+   "dealerOnly": false,
+   "notes": "Allied Air (a Lennox company) brand sites offer dealer locators only (Armstrong Air, AirEase); no public distributor or parts locator found. Johnstone lists 'Allied', URI 'Allied Air Enterprises', Shearer Armstrong Air & Ducane.",
+   "sources": [
+    "https://www.alliedair.com/",
+    "https://www.armstrongair.com/",
+    "https://www.airease.com/",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.shearersupply.com/brands"
+   ]
+  },
+  {
+   "id": "york",
+   "names": [
+    "York",
+    "Coleman",
+    "Luxaire",
+    "Source 1"
+   ],
+   "oemParts": [
+    {
+     "name": "Source 1 Parts (Johnson Controls)",
+     "url": "https://www.johnsoncontrols.com/Services-and-Support/Replacement-Parts-and-Supplies/Residential-and-Light-Commercial-Parts",
+     "note": "York calls Source 1 the exclusive supplier of parts for YORK residential equipment; sold via local Source 1 dealers/distributors"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "Johnstone lists 'York', 'York Parts' and 'Source 1'; URI and Gemaire list York. No public distributor locator URL confirmed (york.com blocks automated reads).",
+   "sources": [
+    "https://www.york.com/parts-equipment/residential-parts",
+    "https://www.johnsoncontrols.com/Services-and-Support/Replacement-Parts-and-Supplies/Residential-and-Light-Commercial-Parts",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "trane",
+   "names": [
+    "Trane",
+    "American Standard",
+    "Ameristar",
+    "RunTru"
+   ],
+   "oemParts": [
+    {
+     "name": "Trane Supply",
+     "url": "https://www.tranesupply.com/",
+     "note": "Trane's own parts/supply stores and e-commerce for pros; site links Trane, American Standard, Ameristar and RunTru"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Shearer Supply",
+     "scope": "regional (TX/OK)",
+     "url": "https://www.shearersupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.shearersupply.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Trane Supply store locator",
+    "url": "https://www.tranesupply.com/store-locator"
+   },
+   "dealerOnly": false,
+   "notes": "Trane support calls Trane Supply the designated channel for identifying/ordering Trane parts. Trane's dealer page also offers a distributor finder (partners.trane.com). URI lists Trane & American Standard; Gemaire Trane, American Standard, Ameristar; Shearer American Standard & Ameristar.",
+   "sources": [
+    "https://www.tranesupply.com/",
+    "https://support.trane.com/hc/en-us/articles/18140858459917-Trane-Supply-TraneSupply-com-Exclusive-Facilitator-for-Parts-Identification-Procurement-and-Expediting",
+    "https://www.trane.com/residential/en/for-dealers/",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands",
+    "https://www.shearersupply.com/brands"
+   ]
+  },
+  {
+   "id": "goodman",
+   "names": [
+    "Goodman",
+    "Amana",
+    "Janitrol",
+    "Daikin (ducted)"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": null,
+   "dealerOnly": true,
+   "notes": "No Goodman distributor locator found (goodmanmfg.com offers Find a Dealer only). Goodman states it does not sell parts or units to end users; dealers get parts from the local distributor. Johnstone, URI and Gemaire list Goodman and Amana.",
+   "sources": [
+    "https://www.goodmanmfg.com/about/contact-us",
+    "https://goodmanmfg.com/",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "daikin",
+   "names": [
+    "Daikin"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Daikin Find a Distributor",
+    "url": "https://daikincomfort.com/find-distributor"
+   },
+   "dealerOnly": false,
+   "notes": "Daikin residential/ductless parts via Daikin distributors. Johnstone, URI and Gemaire brand indexes list Daikin.",
+   "sources": [
+    "https://daikincomfort.com/find-a-distributor",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "rheem",
+   "names": [
+    "Rheem",
+    "Ruud",
+    "Richmond",
+    "WeatherKing",
+    "PROTECH"
+   ],
+   "oemParts": [
+    {
+     "name": "Rheem Parts (consumer)",
+     "url": "https://parts.rheem.com/",
+     "note": "linked as 'Parts'/'Replace a Part' from rheem.com"
+    },
+    {
+     "name": "Ruud Parts & Filters",
+     "url": "https://parts.ruud.com",
+     "note": "consumer parts store linked from ruud.com; business login at parts-business.ruud.com"
+    },
+    {
+     "name": "Rheem Parts portal (RPD / PROTECH)",
+     "url": "https://www.rheemparts.com/",
+     "note": "MyRheem login; wholesale accounts need tax-exempt certificate or business license"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Baker Distributing (Watsco)",
+     "scope": "regional (200+ locations, 23 states)",
+     "url": "https://www.bakerdist.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.bakerdist.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Richmond water heaters: where to buy",
+    "url": "https://www.richmondwaterheaters.com/where-to-buy/"
+   },
+   "dealerOnly": false,
+   "notes": "Rheem sells parts through its own online stores as well as distributors. URI and Gemaire list Rheem & Ruud; Gemaire also WeatherKing; Baker lists Rheem equipment. No public HVAC distributor locator found.",
+   "sources": [
+    "https://www.rheem.com/",
+    "https://www.ruud.com/",
+    "https://www.rheemparts.com/rpdalternatewholesale/home",
+    "https://www.richmondwaterheaters.com/",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands",
+    "https://www.bakerdist.com/brands"
+   ]
+  },
+  {
+   "id": "nordyne",
+   "names": [
+    "Nordyne",
+    "Nortek Global HVAC",
+    "Frigidaire",
+    "Gibson",
+    "Intertherm",
+    "Maytag",
+    "Miller",
+    "Partners Choice"
+   ],
+   "oemParts": [
+    {
+     "name": "Nordyne Supplemental Parts",
+     "url": "https://www.nordyne.com/business-segments/supplemental-parts/",
+     "note": "parts team supports contractors and distributors; sold through distribution partners"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Shearer Supply",
+     "scope": "regional (TX/OK)",
+     "url": "https://www.shearersupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.shearersupply.com/brands)"
+    }
+   ],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "Nordyne (formerly Nortek Global HVAC) brands: Frigidaire, Gibson, Intertherm, Maytag, Partners Choice. No public distributor locator (distributor login only). Johnstone lists Nordyne & Intertherm; URI/Shearer 'Nortek'; Gemaire Nordyne, Frigidaire, Intertherm, Maytag.",
+   "sources": [
+    "https://www.nordyne.com/distributors/",
+    "https://www.nordyne.com/business-segments/supplemental-parts/",
+    "https://nortekhvac.com",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands",
+    "https://www.shearersupply.com/brands"
+   ]
+  },
+  {
+   "id": "bosch",
+   "names": [
+    "Bosch",
+    "Buderus",
+    "FHP"
+   ],
+   "oemParts": [
+    {
+     "name": "Bosch Aftermarket Resource Center (Spare Parts Finder)",
+     "url": "https://arc.bosch-homecomfort.us/",
+     "note": "parts lookup, price & availability, warranty lookup"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Baker Distributing (Watsco)",
+     "scope": "regional (200+ locations, 23 states)",
+     "url": "https://www.bakerdist.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.bakerdist.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Bosch installer locator",
+    "url": "https://www.bosch-homecomfort.com/us/en/residential/service-support/installer-locator/"
+   },
+   "dealerOnly": false,
+   "notes": "Bosch offers installer and commercial rep locators, not a public distributor locator. Johnstone/URI/Gemaire list Bosch; Baker lists Bosch equipment. Buderus not verified separately.",
+   "sources": [
+    "https://www.bosch-homecomfort.com/us/en/residential/service/dealer-locator/dealersearch/",
+    "https://arc.bosch-homecomfort.us/",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands",
+    "https://www.bakerdist.com/brands"
+   ]
+  },
+  {
+   "id": "mitsubishi-electric",
+   "names": [
+    "Mitsubishi Electric",
+    "Trane/Mitsubishi (METUS)"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Shearer Supply",
+     "scope": "regional (TX/OK)",
+     "url": "https://www.shearersupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.shearersupply.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Mitsubishi Find a Distributor",
+    "url": "https://www.mitsubishicomfort.com/find-a-distributor"
+   },
+   "dealerOnly": false,
+   "notes": "Parts through Mitsubishi Electric distributors (nationwide network via locator).",
+   "sources": [
+    "https://www.mitsubishicomfort.com/find-a-distributor",
+    "https://www.gemaire.com/brands",
+    "https://www.shearersupply.com/brands"
+   ]
+  },
+  {
+   "id": "fujitsu",
+   "names": [
+    "Fujitsu",
+    "AIRSTAGE",
+    "Halcyon"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "AIRSTAGE Locate a Distributor",
+    "url": "https://contractors.airstagehvac.com/dist_locator/"
+   },
+   "dealerOnly": false,
+   "notes": "Fujitsu US site links 'Locate a Distributor' (AIRSTAGE). Johnstone and Gemaire list Fujitsu.",
+   "sources": [
+    "https://www.fujitsugeneral.com/us/",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "lg",
+   "names": [
+    "LG"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Baker Distributing (Watsco)",
+     "scope": "regional (200+ locations, 23 states)",
+     "url": "https://www.bakerdist.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.bakerdist.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "LG Professional Locator",
+    "url": "https://lghvac.com/where-to-buy/lg-professional-locator/"
+   },
+   "dealerOnly": false,
+   "notes": "LG's locator finds trained contractors; no public distributor locator found. Johnstone/URI/Gemaire list LG; Baker lists LG equipment.",
+   "sources": [
+    "https://lghvac.com/where-to-buy/lg-professional-locator/",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands",
+    "https://www.bakerdist.com/brands"
+   ]
+  },
+  {
+   "id": "samsung",
+   "names": [
+    "Samsung"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Samsung HVAC Locate a Pro",
+    "url": "https://www.samsunghvac.com/locator"
+   },
+   "dealerOnly": false,
+   "notes": "Samsung site offers a contractor locator only. Gemaire lists Samsung.",
+   "sources": [
+    "https://www.samsunghvac.com/locator",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "gree",
+   "names": [
+    "Gree"
+   ],
+   "oemParts": [
+    {
+     "name": "GREE Parts Lookup",
+     "url": "https://www.greecomfort.com/parts-lookup/",
+     "note": "parts lookup and parts manuals"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Baker Distributing (Watsco)",
+     "scope": "regional (200+ locations, 23 states)",
+     "url": "https://www.bakerdist.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.bakerdist.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "GREE Find a Distributor",
+    "url": "https://www.greecomfort.com/find-a-distributor/"
+   },
+   "dealerOnly": false,
+   "notes": "Gemaire lists Gree; Baker lists GREE equipment.",
+   "sources": [
+    "https://www.greecomfort.com/find-a-distributor/",
+    "https://www.greecomfort.com/parts-lookup/",
+    "https://www.gemaire.com/brands",
+    "https://www.bakerdist.com/brands"
+   ]
+  },
+  {
+   "id": "midea",
+   "names": [
+    "Midea",
+    "MRCOOL"
+   ],
+   "oemParts": [
+    {
+     "name": "Midea Parts & Accessories",
+     "url": "https://midea.encompass.com/",
+     "note": "linked from midea.com/us Support"
+    },
+    {
+     "name": "MRCOOL authorized parts distributors",
+     "url": "https://support.mrcool.com/hc/en-us/articles/28733842948884-Where-Can-I-Purchase-Parts-for-MRCOOL-Systems",
+     "note": "MRCOOL says first ask the seller/dealer, then its listed parts distributors (MRCOOL of Massachusetts, Gulf Coast, Los Angeles; Ingrams Water & Air; SupplyHouse.com for mini-split parts)"
+    }
+   ],
+   "distributors": [],
+   "locator": {
+    "name": "MRCOOL dealer locations",
+    "url": "https://www.mrcool.com/locations"
+   },
+   "dealerOnly": false,
+   "notes": "MRCOOL is a separate company from Midea; grouped here per app data. Midea's US site has a service locator but no HVAC distributor locator.",
+   "sources": [
+    "https://www.midea.com/us",
+    "https://support.mrcool.com/hc/en-us/articles/28733842948884-Where-Can-I-Purchase-Parts-for-MRCOOL-Systems",
+    "https://www.mrcool.com/locations"
+   ]
+  },
+  {
+   "id": "panasonic",
+   "names": [
+    "Panasonic"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Panasonic (pros) Where to Buy",
+    "url": "https://iaq.na.panasonic.com/professionals/where-to-buy"
+   },
+   "dealerOnly": false,
+   "notes": "Panasonic's pro page links a distributor finder; it doesn't say which product lines it covers. Johnstone/Gemaire list Panasonic; URI 'National/Panasonic'.",
+   "sources": [
+    "https://iaq.na.panasonic.com/hvac",
+    "https://iaq.na.panasonic.com/professionals/where-to-buy",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "senville",
+   "names": [
+    "Senville"
+   ],
+   "oemParts": [
+    {
+     "name": "Senville parts shop",
+     "url": "https://senville.com/parts/",
+     "note": "Senville sells parts directly online (boards, motors, sensors, valves, etc.)"
+    }
+   ],
+   "distributors": [],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "Direct-to-consumer brand; parts sold on its own site. Support: senville.com/support.",
+   "sources": [
+    "https://www.senville.com/"
+   ]
+  },
+  {
+   "id": "toshiba",
+   "names": [
+    "Toshiba Carrier"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "Toshiba Carrier is sold in the US by Carrier; Carrier's page points to Carrier dealers. No separate parts channel found. See Carrier.",
+   "sources": [
+    "https://www.carrier.com/residential/en/us/products/toshiba-carrier-vrf"
+   ]
+  },
+  {
+   "id": "heat-controller",
+   "names": [
+    "Heat Controller",
+    "Comfort-Aire",
+    "Century"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "Johnstone and URI list Heat Controller; Gemaire lists Comfort-Aire and Century. No manufacturer locator checked.",
+   "sources": [
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "bard",
+   "names": [
+    "Bard"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "URI lists Bard Manufacturing; Gemaire lists Bard. No manufacturer locator checked.",
+   "sources": [
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "john-wood",
+   "names": [
+    "John Wood",
+    "GSW"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "Not researched/verified — no sources found.",
+   "sources": []
+  },
+  {
+   "id": "aosmith",
+   "names": [
+    "A. O. Smith",
+    "State",
+    "American",
+    "Reliance",
+    "Lochinvar",
+    "Takagi (see own entry)"
+   ],
+   "oemParts": [
+    {
+     "name": "A. O. Smith replacement parts",
+     "url": "https://www.hotwater.com/support/parts.html",
+     "note": "order by phone or online; serial-number parts lookup (eportal.hotwater.com). Same parts pages on State, American and Reliance sites"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Lochinvar Find a Distributor",
+    "url": "https://www.lochinvar.com/en_US/stores?storeType=distributor"
+   },
+   "dealerOnly": false,
+   "notes": "State/American/A. O. Smith sites have sales-rep locators; Reliance and American have 'Where to Buy' pages. Johnstone lists AO Smith & American Water Heater; Gemaire lists AO Smith, Reliance and Lochinvar.",
+   "sources": [
+    "https://www.hotwater.com/",
+    "https://www.hotwater.com/support/parts.html",
+    "https://www.statewaterheaters.com/",
+    "https://www.americanwaterheater.com/",
+    "https://www.reliancewaterheaters.com/",
+    "https://www.lochinvar.com/",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "bradford-white",
+   "names": [
+    "Bradford White"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Bradford White rep locator",
+    "url": "https://forthepro.bradfordwhite.com/rep-locator/"
+   },
+   "dealerOnly": true,
+   "notes": "Bradford White says its products are available exclusively through plumbing professionals; site has no parts store. URI ('Bradford-White') and Gemaire list it.",
+   "sources": [
+    "https://www.bradfordwhite.com/",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "rinnai",
+   "names": [
+    "Rinnai"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    }
+   ],
+   "locator": {
+    "name": "Find a Rinnai PRO",
+    "url": "https://www.rinnai.us/find-pro"
+   },
+   "dealerOnly": false,
+   "notes": "No public parts store or distributor locator found on rinnai.us. Johnstone lists Rinnai.",
+   "sources": [
+    "https://www.rinnai.us/find-pro",
+    "https://www.rinnai.us/support/contact",
+    "https://www.johnstonesupply.com/manufacturer-list"
+   ]
+  },
+  {
+   "id": "navien",
+   "names": [
+    "Navien"
+   ],
+   "oemParts": [
+    {
+     "name": "Navien Portal & Brand Store",
+     "url": "https://www.navienportal.com/",
+     "note": "brand store/resource center (sign-in); parts lists at wpc.kdiwin.com"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    }
+   ],
+   "locator": {
+    "name": "Navien Find a Distributor",
+    "url": "https://www.navieninc.com/distributors"
+   },
+   "dealerOnly": false,
+   "notes": "Navien says buy from an authorized distributor to keep the limited warranty. Johnstone lists Navien.",
+   "sources": [
+    "https://www.navieninc.com/where-to-buy",
+    "https://www.navieninc.com/",
+    "https://www.johnstonesupply.com/manufacturer-list"
+   ]
+  },
+  {
+   "id": "noritz",
+   "names": [
+    "Noritz"
+   ],
+   "oemParts": [
+    {
+     "name": "Noritz Genuine Parts & Support",
+     "url": "https://support.noritz.com/",
+     "note": "Noritz's own online parts store (model/part search, cart)"
+    }
+   ],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    }
+   ],
+   "locator": {
+    "name": "Noritz Find a Distributor",
+    "url": "https://noritz.com/find-a-distributor"
+   },
+   "dealerOnly": false,
+   "notes": "Johnstone lists Noritz.",
+   "sources": [
+    "https://www.noritz.com/",
+    "https://support.noritz.com/",
+    "https://noritz.com/find-a-distributor",
+    "https://www.johnstonesupply.com/manufacturer-list"
+   ]
+  },
+  {
+   "id": "takagi",
+   "names": [
+    "Takagi"
+   ],
+   "oemParts": [
+    {
+     "name": "Replacement parts (A. O. Smith ePortal)",
+     "url": "https://eportal.hotwater.com/Commerce/PartsList#web-app",
+     "note": "Takagi site's 'Replacement Parts' link goes to A. O. Smith's parts ePortal"
+    }
+   ],
+   "distributors": [],
+   "locator": {
+    "name": "Takagi Where to Buy / Find a Distributor",
+    "url": "https://www.takagi.com/where-to-buy.aspx"
+   },
+   "dealerOnly": false,
+   "notes": "",
+   "sources": [
+    "https://www.takagi.com/"
+   ]
+  },
+  {
+   "id": "ge-water-heaters",
+   "names": [
+    "GE (water heaters)"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    }
+   ],
+   "locator": {
+    "name": "GE Appliances water heater support",
+    "url": "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16913"
+   },
+   "dealerOnly": false,
+   "notes": "GE Appliances routes water-heater info, warranty and parts by type/build date to different phone support lines (see article). Johnstone lists 'GE Appliances'.",
+   "sources": [
+    "https://products.geappliances.com/appliance/gea-support-search-content?contentId=16913",
+    "https://www.johnstonesupply.com/manufacturer-list"
+   ]
+  },
+  {
+   "id": "hht",
+   "names": [
+    "Heat & Glo",
+    "Heatilator",
+    "Majestic",
+    "Monessen",
+    "SimpliFire",
+    "Quadra-Fire",
+    "Harman",
+    "Vermont Castings"
+   ],
+   "oemParts": [
+    {
+     "name": "Forge & Flame (Vermont Castings, Harman, Quadra-Fire)",
+     "url": "https://forgenflame.com/pages/product-manuals",
+     "note": "HHT stove brand site; manuals & service parts info, plus PelPro/WoodPro"
+    }
+   ],
+   "distributors": [],
+   "locator": {
+    "name": "Heat & Glo where to buy",
+    "url": "https://www.heatnglo.com/where-to-buy"
+   },
+   "dealerOnly": true,
+   "notes": "HHT distributes through authorized distributors/dealers; brand 'Parts & Support' pages send owners to authorized dealers for repairs and replacement parts. Majestic, Monessen and Heatilator have their own /where-to-buy pages; stove brands use the Forge & Flame store locator (forgenflame.com/pages/forge-flame-store-locator).",
+   "sources": [
+    "https://hearthnhome.com/pages/brands",
+    "https://hearthnhome.com/pages/hearth-home-technologies-online-sales-policy",
+    "https://www.heatnglo.com/get-in-touch",
+    "https://www.majesticproducts.com/where-to-buy",
+    "https://www.monessenhearth.com/",
+    "https://www.heatilator.com/",
+    "https://forgenflame.com/pages/vermont-castings"
+   ]
+  },
+  {
+   "id": "napoleon",
+   "names": [
+    "Napoleon"
+   ],
+   "oemParts": [
+    {
+     "name": "Napoleon parts search (warranty portal)",
+     "url": "https://warranty.napoleon.com/en-us",
+     "note": "linked as Replacement Parts/Parts Search (shown under grills/outdoor; fireplace coverage not stated)"
+    }
+   ],
+   "distributors": [],
+   "locator": {
+    "name": "Napoleon fireplace dealer locator",
+    "url": "https://www.napoleon.com/en/us/fireplaces/dealer-locator"
+   },
+   "dealerOnly": false,
+   "notes": "",
+   "sources": [
+    "https://www.napoleon.com/en/us"
+   ]
+  },
+  {
+   "id": "regency",
+   "names": [
+    "Regency",
+    "FPI (Fireplace Products International)"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": {
+    "name": "Regency Find a Dealer",
+    "url": "https://www.regency-fire.com/en/Buyers/Purchase/Store-Locator"
+   },
+   "dealerOnly": true,
+   "notes": "Regency's warranty/parts/service page points owners to authorized dealers; a Find Service Center locator is also offered.",
+   "sources": [
+    "https://www.regency-fire.com/en-us/",
+    "https://www.regency-fire.com/en/Owners/Warranty-Claims/Parts-Service-Warranty"
+   ]
+  },
+  {
+   "id": "travis",
+   "names": [
+    "Travis Industries",
+    "Lopi",
+    "FireplaceX (FPX)",
+    "DaVinci",
+    "Avalon"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": {
+    "name": "Lopi where to buy (Travis locator)",
+    "url": "https://www.lopistoves.com/where-to-buy/"
+   },
+   "dealerOnly": true,
+   "notes": "Travis brands each have a dealer locator (FireplaceX: fireplacex.com/where-to-buy). No public parts store found; dealer portal only. Avalon site not reachable to verify.",
+   "sources": [
+    "https://www.travisindustries.com/",
+    "https://www.lopistoves.com/where-to-buy/",
+    "https://www.fireplacex.com/"
+   ]
+  },
+  {
+   "id": "valor",
+   "names": [
+    "Valor (Miles Industries)",
+    "Kingsman"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": {
+    "name": "Valor Find a Dealer",
+    "url": "https://www.valorfireplaces.com/contact/"
+   },
+   "dealerOnly": true,
+   "notes": "Valor says its dealers handle ownership and servicing. Kingsman has its own dealer finder (kingsmanind.com/contact/find-a-dealer/); corporate relation to Valor not verified.",
+   "sources": [
+    "https://www.valorfireplaces.com/contact/",
+    "https://kingsmanind.com/contact/find-a-dealer/"
+   ]
+  },
+  {
+   "id": "empire",
+   "names": [
+    "Empire Comfort Systems",
+    "White Mountain Hearth",
+    "American Hearth",
+    "Montigo",
+    "Empire Zone Heat"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    }
+   ],
+   "locator": {
+    "name": "Empire Hearth dealer locator",
+    "url": "https://empirehearth.com/dealer-locator/"
+   },
+   "dealerOnly": false,
+   "notes": "Empire's site lists Montigo among its brands. White Mountain Hearth 'Find a Dealer' uses the Empire Hearth locator. Montigo also lists authorized online resellers and residential parts drawings. URI lists 'Empire Comfort Systems'.",
+   "sources": [
+    "https://www.empirecomfort.com/",
+    "https://www.whitemountainhearth.com/",
+    "https://www.montigo.com/",
+    "https://www.uri.com/brand-index-cms-page.brandindex"
+   ]
+  },
+  {
+   "id": "ihp",
+   "names": [
+    "Superior Fireplaces",
+    "Astria",
+    "IronStrike",
+    "Lennox Hearth Products",
+    "FMI",
+    "Vantage Hearth",
+    "Comfort Flame",
+    "Marco",
+    "Country Stoves",
+    "Whitfield",
+    "Earth Stove",
+    "BIS",
+    "Design Dynamics"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Earth Sense Energy Systems",
+     "scope": "regional (Dale, WI)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "manufacturer's distributor list"
+    },
+    {
+     "name": "The Cozy Cabin Stove & Fireplace Shop",
+     "scope": "regional (Warrensburg, NY)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "manufacturer's distributor list"
+    },
+    {
+     "name": "West End Brick n' Fire",
+     "scope": "regional (Ontario, CA)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "manufacturer's distributor list"
+    },
+    {
+     "name": "CUI",
+     "scope": "regional (Simpsonville, SC)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "manufacturer's distributor list"
+    },
+    {
+     "name": "All Parts Equipment",
+     "scope": "regional (Martin, MI)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "manufacturer's distributor list"
+    },
+    {
+     "name": "Powrmatic of Canada",
+     "scope": "regional (QC, ON, NS – Canada)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "manufacturer's distributor list"
+    },
+    {
+     "name": "Mountain View Hearth Products",
+     "scope": "regional (Columbia Falls, MT)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "manufacturer's distributor list"
+    },
+    {
+     "name": "AF Distributors",
+     "scope": "regional (Phoenix, AZ)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "manufacturer's distributor list"
+    },
+    {
+     "name": "Stove Parts for Less",
+     "scope": "regional (Cataumet, MA)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "manufacturer's distributor list"
+    },
+    {
+     "name": "Woodstove-Fireplace Glass",
+     "scope": "regional (Quincy, IL)",
+     "url": "https://ihp.us.com/replacement-parts-distributors/",
+     "how": "manufacturer's distributor list"
+    }
+   ],
+   "locator": {
+    "name": "IHP replacement parts distributors",
+    "url": "https://ihp.us.com/replacement-parts-distributors/"
+   },
+   "dealerOnly": false,
+   "notes": "IHP publishes a replacement-parts distributor list covering Superior, Astria, IronStrike, Lennox Hearth and legacy brands.",
+   "sources": [
+    "https://ihp.us.com/replacement-parts-distributors/",
+    "https://ihp.us.com/"
+   ]
+  },
+  {
+   "id": "mendota",
+   "names": [
+    "Mendota"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": {
+    "name": "Mendota dealer locator",
+    "url": "https://mendotahearth.com/dealer-locator/"
+   },
+   "dealerOnly": true,
+   "notes": "Mendota says its products are sold through a dealer network.",
+   "sources": [
+    "https://mendotahearth.com/dealer-locator/"
+   ]
+  },
+  {
+   "id": "hearthstone",
+   "names": [
+    "HearthStone"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": {
+    "name": "HearthStone dealer locator",
+    "url": "https://www.hearthstonestoves.com/dealer-locator/"
+   },
+   "dealerOnly": false,
+   "notes": "",
+   "sources": [
+    "https://www.hearthstonestoves.com/"
+   ]
+  },
+  {
+   "id": "jotul",
+   "names": [
+    "Jøtul"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": {
+    "name": "Jøtul dealer finder (US)",
+    "url": "https://www.jotul.com/us/dealers"
+   },
+   "dealerOnly": false,
+   "notes": "",
+   "sources": [
+    "https://www.jotul.com/us/dealers"
+   ]
+  },
+  {
+   "id": "enviro",
+   "names": [
+    "Enviro (Sherwood Industries)"
+   ],
+   "oemParts": [
+    {
+     "name": "Enviro Parts Search",
+     "url": "https://enviro.com/resources/parts-search/",
+     "note": "parts lookup by model/item"
+    }
+   ],
+   "distributors": [],
+   "locator": {
+    "name": "Enviro dealer locator",
+    "url": "https://enviro.com/find-a-dealer/dealer-locater/"
+   },
+   "dealerOnly": false,
+   "notes": "",
+   "sources": [
+    "https://www.enviro.com/",
+    "https://enviro.com/resources/parts-search/"
+   ]
+  },
+  {
+   "id": "town-country",
+   "names": [
+    "Town & Country"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": {
+    "name": "Town & Country showroom finder",
+    "url": "https://townandcountryfireplaces.com/showroom-finder/"
+   },
+   "dealerOnly": true,
+   "notes": "Site footer credits Pacific Energy; sold and installed through partner dealers.",
+   "sources": [
+    "https://townandcountryfireplaces.com/"
+   ]
+  },
+  {
+   "id": "montigo",
+   "names": [
+    "Montigo"
+   ],
+   "oemParts": [
+    {
+     "name": "Montigo authorized online resellers",
+     "url": "https://www.montigo.com/authorized-online-resellers/",
+     "note": "plus residential parts drawings at /residential-fireplace-parts-drawings/"
+    }
+   ],
+   "distributors": [],
+   "locator": {
+    "name": "Montigo find a dealer",
+    "url": "https://www.montigo.com/find-a-dealer/"
+   },
+   "dealerOnly": false,
+   "notes": "Listed among Empire Comfort Systems brands.",
+   "sources": [
+    "https://www.montigo.com/",
+    "https://www.empirecomfort.com/"
+   ]
+  },
+  {
+   "id": "archgard",
+   "names": [
+    "Archgard"
+   ],
+   "oemParts": [],
+   "distributors": [],
+   "locator": {
+    "name": "Archgard dealer locations",
+    "url": "https://archgard.com/dealer-locations/"
+   },
+   "dealerOnly": false,
+   "notes": "Alberta, Canada manufacturer; support via info@archgard.com / 877-820-9800.",
+   "sources": [
+    "https://archgard.com/dealer-locations/"
+   ]
+  },
+  {
+   "id": "white-rodgers",
+   "names": [
+    "White-Rodgers",
+    "Copeland",
+    "Emerson"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "White-Rodgers where to buy (distributor locator)",
+    "url": "https://www.copeland.com/en-us/brands/white-rodgers/where-to-buy"
+   },
+   "dealerOnly": false,
+   "notes": "White-Rodgers is now a Copeland brand; locator covers HVAC distributors, contractors and retail partners. Johnstone/URI/Gemaire list White-Rodgers and Copeland.",
+   "sources": [
+    "https://www.white-rodgers.com/",
+    "https://www.copeland.com/en-us/brands/white-rodgers/where-to-buy",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ],
+   "alsoIds": [
+    "copeland",
+    "white-rodgers-wh",
+    "universal-boards"
+   ]
+  },
+  {
+   "id": "honeywell",
+   "names": [
+    "Honeywell Home",
+    "Resideo"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Shearer Supply",
+     "scope": "regional (TX/OK)",
+     "url": "https://www.shearersupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.shearersupply.com/brands)"
+    }
+   ],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "Resideo's pro site has distributor resources but no public locator confirmed. Johnstone/URI/Gemaire/Shearer list Honeywell and Resideo.",
+   "sources": [
+    "https://www.resideo.com/us/en/pro/resources/distributors/",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands",
+    "https://www.shearersupply.com/brands"
+   ],
+   "alsoIds": [
+    "universal-boards"
+   ]
+  },
+  {
+   "id": "mars",
+   "names": [
+    "MARS (RectorSeal)"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Shearer Supply",
+     "scope": "regional (TX/OK)",
+     "url": "https://www.shearersupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.shearersupply.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "RectorSeal find a distributor",
+    "url": "https://rectorseal.com/support/support-center/distributors"
+   },
+   "dealerOnly": false,
+   "notes": "marsdelivers.com now redirects to RectorSeal's MARS brand page.",
+   "sources": [
+    "https://rectorseal.com/brands/mars",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands",
+    "https://www.shearersupply.com/brands"
+   ]
+  },
+  {
+   "id": "supco",
+   "names": [
+    "Supco"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "Supco distributor locator",
+    "url": "https://www.supco.com/resources/distributor"
+   },
+   "dealerOnly": false,
+   "notes": "Supco notes selection varies by location; call the distributor.",
+   "sources": [
+    "https://www.supco.com/resources/distributor",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "packard",
+   "names": [
+    "Packard",
+    "Titan Pro"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    },
+    {
+     "name": "Shearer Supply",
+     "scope": "regional (TX/OK)",
+     "url": "https://www.shearersupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.shearersupply.com/brands)"
+    }
+   ],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "packardonline.com blocks automated reads; no locator verified. Johnstone lists Packard and Titan; Gemaire lists Packard and Titan HD.",
+   "sources": [
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands",
+    "https://www.shearersupply.com/brands"
+   ]
+  },
+  {
+   "id": "genteq",
+   "names": [
+    "Genteq (Regal Rexnord)"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "Manufacturer site blocks automated reads; no locator verified.",
+   "sources": [
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "fasco",
+   "names": [
+    "Fasco (Regal Rexnord)"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": null,
+   "dealerOnly": false,
+   "notes": "Manufacturer site blocks automated reads; no locator verified.",
+   "sources": [
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ]
+  },
+  {
+   "id": "us-motors",
+   "names": [
+    "US Motors (Nidec)"
+   ],
+   "oemParts": [],
+   "distributors": [
+    {
+     "name": "Johnstone Supply",
+     "scope": "national (co-op of independently owned stores)",
+     "url": "https://www.johnstonesupply.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.johnstonesupply.com/manufacturer-list)"
+    },
+    {
+     "name": "United Refrigeration (URI)",
+     "scope": "national",
+     "url": "https://www.uri.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.uri.com/brand-index-cms-page.brandindex)"
+    },
+    {
+     "name": "Gemaire Distributors (Watsco)",
+     "scope": "regional",
+     "url": "https://www.gemaire.com",
+     "how": "listed on distributor's brand/manufacturer index (https://www.gemaire.com/brands)"
+    }
+   ],
+   "locator": {
+    "name": "US Motors where to buy",
+    "url": "https://acim.nidec.com/motors/usmotors/where-to-buy"
+   },
+   "dealerOnly": false,
+   "notes": "",
+   "sources": [
+    "https://www.usmotors.com/",
+    "https://www.johnstonesupply.com/manufacturer-list",
+    "https://www.uri.com/brand-index-cms-page.brandindex",
+    "https://www.gemaire.com/brands"
+   ]
+  }
+ ],
+ "national": [
+  {
+   "name": "Johnstone Supply",
+   "url": "https://www.johnstonesupply.com",
+   "brandsUrl": "https://www.johnstonesupply.com/manufacturer-list",
+   "carries": [
+    "Allied",
+    "Amana",
+    "American Water Heater",
+    "AO Smith",
+    "Bosch",
+    "Comfortmaker",
+    "Copeland",
+    "Daikin",
+    "Fasco",
+    "Fujitsu",
+    "GE Appliances",
+    "Genteq",
+    "Goodman",
+    "Heat Controller",
+    "Honeywell",
+    "ICP",
+    "Intertherm",
+    "Lennox",
+    "LG",
+    "MARS",
+    "Navien",
+    "Nordyne",
+    "Noritz",
+    "Packard",
+    "Panasonic",
+    "Resideo",
+    "Rinnai",
+    "Source 1",
+    "Supco",
+    "Titan",
+    "US Motors",
+    "White-Rodgers",
+    "York"
+   ]
+  },
+  {
+   "name": "United Refrigeration (URI)",
+   "url": "https://www.uri.com",
+   "brandsUrl": "https://www.uri.com/brand-index-cms-page.brandindex",
+   "carries": [
+    "Allied Air Enterprises",
+    "Amana",
+    "American Standard",
+    "Arcoaire",
+    "Bard",
+    "Bosch",
+    "Bradford White",
+    "Carrier",
+    "Comfortmaker",
+    "Copeland",
+    "Daikin",
+    "Empire Comfort Systems",
+    "Fasco",
+    "Genteq",
+    "Goodman",
+    "Heat Controller",
+    "Honeywell",
+    "KeepRite",
+    "Lennox",
+    "LG",
+    "MARS",
+    "Nortek Global HVAC",
+    "Packard",
+    "Panasonic",
+    "Resideo",
+    "Rheem",
+    "Ruud",
+    "Supco",
+    "Trane",
+    "U.S. Motors",
+    "White-Rodgers",
+    "York"
+   ]
+  },
+  {
+   "name": "Carrier Enterprise",
+   "url": "https://www.carrierenterprise.com",
+   "brandsUrl": "https://www.watsco.com/business-units/carrierenterprise/",
+   "carries": [
+    "Carrier",
+    "Bryant"
+   ]
+  },
+  {
+   "name": "Gemaire Distributors",
+   "url": "https://www.gemaire.com",
+   "brandsUrl": "https://www.gemaire.com/brands",
+   "carries": [
+    "Amana",
+    "American Standard",
+    "Ameristar",
+    "AO Smith",
+    "Bard",
+    "Bosch",
+    "Bradford White",
+    "Carrier",
+    "Comfort-Aire",
+    "Comfortmaker",
+    "Copeland",
+    "Daikin",
+    "Fasco",
+    "Frigidaire",
+    "Fujitsu",
+    "Genteq",
+    "Goodman",
+    "Gree",
+    "Honeywell",
+    "Intertherm",
+    "Lennox",
+    "LG",
+    "Lochinvar",
+    "MARS",
+    "Maytag",
+    "Mitsubishi",
+    "Nordyne",
+    "Packard",
+    "Panasonic",
+    "Reliance",
+    "Resideo",
+    "Rheem",
+    "Ruud",
+    "Samsung",
+    "Supco",
+    "Tempstar",
+    "Titan HD",
+    "Totaline",
+    "Trane",
+    "U.S. Motors",
+    "WeatherKing",
+    "White-Rodgers",
+    "York"
+   ]
+  },
+  {
+   "name": "Baker Distributing",
+   "url": "https://www.bakerdist.com",
+   "brandsUrl": "https://www.bakerdist.com/brands",
+   "carries": [
+    "Bosch",
+    "Comfortmaker",
+    "GrandAire",
+    "Gree",
+    "Heil",
+    "LG",
+    "Rheem",
+    "Tempstar"
+   ]
+  },
+  {
+   "name": "Shearer Supply",
+   "url": "https://www.shearersupply.com",
+   "brandsUrl": "https://www.shearersupply.com/brands",
+   "carries": [
+    "American Standard",
+    "Ameristar",
+    "Armstrong Air",
+    "Ducane",
+    "Lennox",
+    "Nortek",
+    "Honeywell",
+    "Resideo",
+    "MARS",
+    "Packard"
+   ]
+  },
+  {
+   "name": "Trane Supply",
+   "url": "https://www.tranesupply.com",
+   "brandsUrl": "https://www.tranesupply.com/",
+   "carries": [
+    "Trane",
+    "American Standard",
+    "Ameristar",
+    "RunTru"
+   ]
+  },
+  {
+   "name": "LennoxPROs",
+   "url": "https://www.lennoxpros.com",
+   "brandsUrl": "https://www.lennoxpros.com/stores/all",
+   "carries": [
+    "Lennox"
+   ]
+  }
+ ]
+}

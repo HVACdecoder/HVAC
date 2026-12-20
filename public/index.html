@@ -33,6 +33,7 @@ a{color:var(--blue2)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .man-brand{display:flex;align-items:center;gap:.6rem;margin:.8rem 0 .4rem;font-weight:600}.man-brand select{flex:1;min-width:0;font:inherit;font-weight:500;padding:.55rem .6rem;border-radius:10px;border:1.5px solid var(--line,#999);background:var(--card,transparent);color:inherit}
 #stats{display:none}
+.parts-src ul{margin:4px 0 8px;padding-inline-start:20px}.parts-src li{margin:4px 0}.parts-src h4{margin:12px 0 4px}
 </style>
 </head>
 <body>
@@ -368,6 +369,7 @@ function render(){
   } else if(st.brand){const b=brandById[st.brand];
    h.push(`<button class="back" data-back="brand">← All brands</button><h2>${esc(b.name)}</h2>${b.family?.length?`<p class="meta">Also sold as ${esc(b.family.join(', '))}</p>`:''}`);
    h.push(`<div class="list">${b.equipment.filter(e=>!st.type||e.type===st.type).map(e=>`<button class="row" data-eq="${esc(e.id)}"><span><span class="t">${esc(e.name)}</span><br><span class="s">${esc(TYPES[e.type]||e.type)} · ${(e.codes||[]).length} codes${e.models?.length?' · '+esc(e.models.slice(0,4).join(', ')):''}</span></span></button>`).join('')}</div>`);
+   if(window.HVACParts)h.push(HVACParts.html(b.id,{compact:false}));
   } else {
    const fv=favs.map(k=>recs.find(r=>r.key===k)).filter(Boolean);
    if(fv.length)h.push(`<h3>Saved codes</h3><div class="list">${fv.map(codeRow).join('')}</div>`);
@@ -522,6 +524,7 @@ window.HVAC_REPORT=window.HVAC_REPORT||{url:'https://script.google.com/macros/s/
 <script src="tools/recall-tool.js"></script>
 <script src="tools/about.js"></script>
 <script src="unitinfo.js"></script>
+<script src="parts-ui.js"></script>
 <script src="metrics.js"></script>
 <script src="pwa.js"></script>
 <script src="about-tab.js"></script>
