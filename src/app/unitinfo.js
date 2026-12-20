@@ -4,6 +4,7 @@
   let TM = null, D = null;
   const ready = [];
   fetch('testmodes.json').then(r => r.json()).then(d => { TM = d; ready.splice(0).forEach(f => f()); }).catch(() => {});
+  let DL = null; fetch('decoders.json').then(r => r.json()).then(d => { DL = d; }).catch(() => {});
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const clean = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
@@ -64,6 +65,31 @@
     return [...new Set([...byPre, ...byEq])];
   }
 
+  // Unit age from the printed manufacture date (preferred) or the decoded serial date
+  function ageHtml(brandId, model) {
+    const st = typeof window.__hvacDecodeState === 'function' ? window.__hvacDecodeState() : null;
+    let y = null, mo = null, from = '';
+    if (st && st.plateDate && st.plateDate.y) { y = st.plateDate.y; mo = st.plateDate.mo; from = 'printed on the plate'; }
+    else if (DL && window.HVACDecoder && st && st.serial) {
+      try {
+        const r = window.HVACDecoder.decode(DL, { model: model || st.model || '', serial: st.serial });
+        const top = (brandId ? r.serials.filter(x => x.brand.id === brandId) : r.serials)[0] || r.serials[0];
+        if (top && top.years && top.years.length === 1) { y = top.years[0]; mo = top.month || null; from = 'decoded from the serial'; }
+      } catch (e) {}
+    }
+    if (!y) return '';
+    const now = new Date(), months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - (mo || 6));
+    if (months < -2) return '';
+    const yrs = Math.max(0, months / 12), age = yrs < 1 ? 'Less than a year old' : `About ${Math.floor(yrs)} year${Math.floor(yrs) === 1 ? '' : 's'} old`;
+    const when = (mo ? new Date(y, mo - 1).toLocaleString('en-US', { month: 'long' }) + ' ' : '') + y;
+    let w;
+    if (yrs < 5) w = 'Inside the usual parts-warranty window for most current residential equipment (commonly 5 years, often 10 if registered).';
+    else if (yrs < 10) w = 'Past a 5-year base parts warranty; may still be covered if it was registered for an extended (often 10-year) warranty.';
+    else if (yrs < 12) w = 'Near or past the end of a typical 10-year registered parts warranty; some heat exchangers and water heater tanks carry longer terms.';
+    else w = 'Likely past most standard parts warranties, except long-term heat exchanger, compressor or tank coverage on some models.';
+    return `<div class="dec-card"><b>${age}</b> <span class="meta">(made ${when}, ${from})</span><p class="meta">${w} Check the exact coverage with the warranty lookup below — terms vary by brand, model, registration and install date.</p></div>`;
+  }
+
   function modeHtml(m) {
     const src = /https?:\/\//.test(m.source)
       ? `<a href="${esc(m.source.match(/https?:\/\/\S+/)[0].replace(/[),.]+$/, ''))}" rel="noopener">Source</a> <span class="meta">${esc(m.source.replace(/https?:\/\/\S+/, '').trim())}</span>`
@@ -82,6 +108,7 @@
     const sets = codeSets(mdl, brandId);
     const { modes, none } = modesFor(mdl, sets.map(x => x.e.id));
     const h = [];
+    const ageBox = ageHtml(brandId, mdl); if (ageBox) h.push('<h3>Unit age</h3>' + ageBox);
     if (sets.length) {
       h.push(`<h3>Error codes for this unit</h3>`);
       for (const { b, e } of sets) {
