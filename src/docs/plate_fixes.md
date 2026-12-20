@@ -372,8 +372,11 @@ offline→online, 50-item and 25 MB caps, retryLater, crop without EXIF), prtest
 - **Point mode on tilted text** (`tiltedSpot`, `localLines`, `cropLine`, `readLine`): the letters around the tap (or
   in the drawn box) give the local text angle and lines; the nearest line(s) are cut out along their own direction,
   the lines above and below masked out, and read at several sizes / black-and-white / ±2–4° (more only when not sure);
-  when nothing fits, the box's line is tried at −20…20°. A tap on a label with nothing readable next to it also tries
-  the next two lines (a value printed under its label).
+  when nothing fits, the box's line is tried at −20…20° (used only when the plain reads found nothing in a known
+  format). A drawn box goes along the lines from 2° off level; a tap from 5° (below that the plain reads of the scan's
+  word line come first, with the letters' line as fallback — steadier on busy real photos), and only when the tap is
+  on or right next to a line of letters. A tap on a label with nothing readable next to it also tries the next two
+  lines (a value printed under its label).
 - **Point mode levels and stability**: *sure* = fits a format the library is sure of, no swaps, ≥ 3 reads of the
   spot saw exactly it and few near-misses; *check* / *guess* below that, with the message on the sheet, and a used
   *check* stays marked. A tap on a number an earlier tap already read in a known format reads that same line again
