@@ -40,6 +40,36 @@
   },
   {
    "equipmentIds": [
+    "icp-rtu-igc"
+   ],
+   "prefixes": [],
+   "status": "current-only",
+   "where": "IGC board LED",
+   "how": [
+    "Keep unit power ON and watch the IGC LED - all active codes flash in numeric order with a 3-second pause."
+   ],
+   "notes": "Codes are lost when unit power is interrupted.",
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf (Table 7 notes)"
+  },
+  {
+   "equipmentIds": [
+    "icp-rtu-a2l-rdb"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "where": "RDB yellow status LED",
+   "how": [
+    "Remove the RDB dust cover.",
+    "Hold the Test button 5-29 seconds and release - flash code history is shown."
+   ],
+   "clear": [
+    "Press the Test button 3 times rapidly."
+   ],
+   "notes": "Number of stored codes not stated.",
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf (Table 8 Dissipation Board Test Button Functions)"
+  },
+  {
+   "equipmentIds": [
     "lennox-rtu-m3-prodigy2-more",
     "lennox-rtu-energence-ultra-inverter"
    ],
@@ -56,6 +86,20 @@
    ],
    "notes": "Same history as the common M3 list. Alarm 176 is cleared at once but kept in history. Number of entries kept is not stated.",
    "source": "https://www.lennox.com/dA/2b19b90e67/1069914%7E507241-07b.pdf (Alarm Status Display; Menu Interface - DATA); https://www.lennox.com/dA/526b549aa6/507242-07f.pdf (28.3)"
+  },
+  {
+   "equipmentIds": [
+    "nordyne-pkg-q4se-comfort-alert"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "count": 1,
+   "where": "Comfort Alert yellow ALERT LED",
+   "how": [
+    "Cycle 24 VAC power to the Comfort Alert module.",
+    "On power-up the last ALERT code before shutdown flashes for one minute."
+   ],
+   "source": "https://files.rheem.com/LiteratureArchive/708626b.pdf (Interpreting the Diagnostic LEDs)"
   },
   {
    "equipmentIds": [

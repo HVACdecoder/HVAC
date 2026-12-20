@@ -75,6 +75,37 @@
   },
   {
    "equipmentIds": [
+    "viessmann-vitotronic-b2hb-cu3a"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Control display - Service > Diagnosis > Fault history",
+   "how": [
+    "Press OK and the Menu button together for about 4 seconds.",
+    "Select \"Fault history\", then \"Display?\".",
+    "The 10 most recent faults (including fixed ones) are listed by date; press OK for the code."
+   ],
+   "source": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b2hb/vitodens_200-b2hb_19-35_si.pdf/_jcr_content/renditions/original./vitodens_200-b2hb_19-35_si.pdf (Fault Display - Calling up fault codes from the fault memory, p.75)"
+  },
+  {
+   "equipmentIds": [
+    "viessmann-vitodens-200-b2he"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Touch display - Service > Message history",
+   "how": [
+    "Tap the menu icon, then Service.",
+    "Enter password viservice and confirm.",
+    "Tap Message history > Faults."
+   ],
+   "clear": [
+    "In the fault list tap the delete icon and confirm."
+   ],
+   "source": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b2he/vitodens_200-b2he_si.pdf/_jcr_content/renditions/original./vitodens_200-b2he_si.pdf (Calling up fault messages from the fault memory / message history)"
+  },
+  {
+   "equipmentIds": [
     "weil-mclain-ultra-s3"
    ],
    "status": "last-n",

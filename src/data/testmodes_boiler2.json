@@ -1,6 +1,13 @@
 {
  "match": [
   {
+   "equipmentId": "buderus-gb162-uba3",
+   "prefixes": [
+    "GB162"
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/download-buderus-products/buderus-manuals/6720614965_05_gb162_service_instructions_en_11.2012_us-2.pdf"
+  },
+  {
    "equipmentId": "burnham-alpine-residential-sage21",
    "prefixes": [
     "ALP080B",
@@ -121,6 +128,21 @@
    "source": "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf"
   },
   {
+   "equipmentId": "viessmann-vitotronic-b2hb-cu3a",
+   "prefixes": [
+    "B2HB",
+    "CU3A"
+   ],
+   "source": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b2hb/vitodens_200-b2hb_19-35_si.pdf/_jcr_content/renditions/original./vitodens_200-b2hb_19-35_si.pdf"
+  },
+  {
+   "equipmentId": "viessmann-vitodens-200-b2he",
+   "prefixes": [
+    "B2HE"
+   ],
+   "source": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b2he/vitodens_200-b2he_si.pdf/_jcr_content/renditions/original./vitodens_200-b2he_si.pdf"
+  },
+  {
    "equipmentId": "weil-mclain-ultra-s3",
    "prefixes": [
     "ULTRA"
@@ -162,6 +184,26 @@
   }
  ],
  "modes": [
+  {
+   "equipmentIds": [
+    "buderus-gb162-uba3"
+   ],
+   "prefixes": [
+    "GB162"
+   ],
+   "name": "Flue gas test (chimney sweep button)",
+   "purpose": "Runs the boiler at 100% heating output for up to 30 minutes for combustion testing.",
+   "steps": [
+    "Press and hold the chimney-sweep button for more than 2 but less than 5 seconds.",
+    "A steady (non-flashing) dot in the lower right of the display shows the test is active.",
+    "DHW mode is not available during the test."
+   ],
+   "exit": "Hold the chimney-sweep button more than 2 s until the dot disappears, or it ends after 30 minutes.",
+   "warnings": [
+    "Max supply temperature set on the BC10 still applies"
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/download-buderus-products/buderus-manuals/6720614965_05_gb162_service_instructions_en_11.2012_us-2.pdf (section 23 Flue Gas Test menu, p.13)"
+  },
   {
    "equipmentIds": [
     "burnham-alpine-residential-sage21"
@@ -293,6 +335,63 @@
    ],
    "exit": "Ends after the Service Mode Delay (default 10 min) with no key presses.",
    "source": "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf (3 Combustion Analysis Procedure, p.49; Service Mode Delay p.21)"
+  },
+  {
+   "equipmentIds": [
+    "viessmann-vitotronic-b2hb-cu3a"
+   ],
+   "prefixes": [
+    "B2HB",
+    "CU3A"
+   ],
+   "name": "Actuator test (base load / full load)",
+   "purpose": "Forces burner to minimum or maximum output and switches outputs one by one.",
+   "steps": [
+    "Press OK and the Menu button together for about 4 seconds.",
+    "Select \"Actuator test\".",
+    "Choose Base load (min fire) or Full load (max fire) for combustion checks, or another output to test it."
+   ],
+   "exit": "Press the back arrow to leave the actuator test; the service level ends after 30 minutes.",
+   "source": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b2hb/vitodens_200-b2hb_19-35_si.pdf/_jcr_content/renditions/original./vitodens_200-b2hb_19-35_si.pdf (Checking Outputs (relay test), p.74)"
+  },
+  {
+   "equipmentIds": [
+    "viessmann-vitodens-200-b2he"
+   ],
+   "prefixes": [
+    "B2HE"
+   ],
+   "name": "Emissions test mode",
+   "purpose": "Runs the boiler in test mode for flue gas measurement.",
+   "steps": [
+    "Tap the menu icon, then Service.",
+    "Enter password viservice and confirm.",
+    "Tap Test modes > Test mode and confirm."
+   ],
+   "exit": "Use the back/stop button to end Test mode.",
+   "warnings": [
+    "Ensure adequate heat transfer"
+   ],
+   "source": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b2he/vitodens_200-b2he_si.pdf/_jcr_content/renditions/original./vitodens_200-b2he_si.pdf (Emissions Test Mode, p.37)"
+  },
+  {
+   "equipmentIds": [
+    "viessmann-vitodens-200-b2he"
+   ],
+   "prefixes": [
+    "B2HE"
+   ],
+   "name": "High limit safety cut-out test",
+   "purpose": "Tests the high limit safety cut-out.",
+   "steps": [
+    "Tap the menu icon, then Service, password viservice.",
+    "Tap Test modes > High limit safety cut-out test and confirm."
+   ],
+   "exit": "Use the back/stop button to end the test.",
+   "warnings": [
+    "Ensure adequate heat transfer"
+   ],
+   "source": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b2he/vitodens_200-b2he_si.pdf/_jcr_content/renditions/original./vitodens_200-b2he_si.pdf (High Limit Safety Cut-out Test, p.37)"
   },
   {
    "equipmentIds": [

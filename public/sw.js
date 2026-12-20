@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "9579d7301d01";
+const VERSION = "1d0347336d53";
 const PRECACHE = [
   ["./", "6174b92e92a99c43", 47340],
   ["./about-tab.js", "d92b7e77fabc4ba0", 6350],
@@ -23,10 +23,10 @@ const PRECACHE = [
   ["./barcode/LICENSE-zxing-wasm.txt", "8eec0f8ef302d4df", 1249],
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
-  ["./data.json", "af6a868d2192d4a1", 1515623],
+  ["./data.json", "4c8145abac06f064", 1563308],
   ["./decode-ui.js", "7d607ad1ceaaf29f", 192639],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
-  ["./decoders.json", "c283c03d865c7c65", 257396],
+  ["./decoders.json", "367ed82e7f3a6a8c", 259030],
   ["./fonts/OFL-Archivo.txt", "c3c8402eec0e31dc", 4503],
   ["./fonts/archivo.woff2", "e3a28eade21a900c", 90104],
   ["./heic/LICENSE-heic-to.txt", "dbd7222d8026e5d6", 8177],
@@ -54,7 +54,7 @@ const PRECACHE = [
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],
   ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
   ["./pwa.js", "b6edaff629aa9f54", 18768],
-  ["./testmodes.json", "93f982e269a99826", 333936],
+  ["./testmodes.json", "ff20707a23bc598a", 346220],
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/parts-sources.json", "153179d9376e6be6", 90541],

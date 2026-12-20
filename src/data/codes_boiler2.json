@@ -1,6 +1,794 @@
 {
  "brands": [
   {
+   "id": "bosch",
+   "name": "Bosch (heat pumps & furnaces)",
+   "equipment": [
+    {
+     "id": "buderus-gb162-uba3",
+     "type": "boiler",
+     "name": "Buderus Logamax plus GB162 wall-mount condensing boiler (UBA 3)",
+     "models": [
+      "GB162-80",
+      "GB162-100",
+      "GB162"
+     ],
+     "codeDisplay": "Display code (2 characters) plus 3-digit fault code; locking faults flash and need Reset, blocking faults clear themselves",
+     "codes": [
+      {
+       "code": "0A 202",
+       "title": "Switch optimization (operating)",
+       "meaning": "Anti-cycling program active; normal.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "0A 305",
+       "title": "Wait after DHW (operating)",
+       "meaning": "Boiler briefly cannot start heating after DHW mode.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "0C 283",
+       "title": "Preparing burner start",
+       "meaning": "Boiler is getting ready to start.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "0E 265",
+       "title": "Time-proportional program",
+       "meaning": "Boiler held off by low-load program.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "0H 203",
+       "title": "Standby",
+       "meaning": "No heat demand.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "0L 284",
+       "title": "Gas valve open",
+       "meaning": "Gas valve activated during ignition.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "0U 270",
+       "title": "Start-up after power on",
+       "meaning": "Boiler starting after mains power restored.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "0Y 204",
+       "title": "Supply at target",
+       "meaning": "Supply sensor reached the target; burner off.",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "0Y 276",
+       "title": "Supply over 203 F (blocking)",
+       "meaning": "Supply sensor over 203 F.",
+       "causes": [
+        "Closed service valves",
+        "Low flow / pump",
+        "Air"
+       ],
+       "checks": [
+        "Open valves; check pump and flow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "0Y 277",
+       "title": "Safety sensor over 203 F (blocking)",
+       "meaning": "Safety sensor over 203 F.",
+       "causes": [
+        "Low flow"
+       ],
+       "checks": [
+        "Check pump and flow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "0Y 285",
+       "title": "Return over 203 F (blocking)",
+       "meaning": "Return sensor over 203 F.",
+       "causes": [
+        "Low flow"
+       ],
+       "checks": [
+        "Check pump and flow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1A 316",
+       "title": "Flue gas too hot",
+       "meaning": "Flue gas sensor temperature too high (locking).",
+       "causes": [
+        "Dirty heat exchanger",
+        "Over-firing"
+       ],
+       "checks": [
+        "Clean heat exchanger; check gas/air"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "1C 210",
+       "title": "Flue/safety thermostat tripped",
+       "meaning": "Safety temperature switch measured too high a temperature (locking).",
+       "causes": [
+        "Dirty heat exchanger",
+        "Flue problem"
+       ],
+       "checks": [
+        "Inspect heat exchanger and flue"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "1U 317",
+       "title": "Flue sensor shorted",
+       "meaning": "Flue gas sensor contacts shorted (locking).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure and replace sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1Y 318",
+       "title": "Flue sensor open",
+       "meaning": "Flue gas sensor contacts open (locking).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure and replace sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2E 207",
+       "title": "Low water pressure",
+       "meaning": "System pressure under about 3 psi (blocking).",
+       "causes": [
+        "Leak",
+        "Low fill"
+       ],
+       "checks": [
+        "Refill to proper pressure; find leak"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2F 260",
+       "title": "No temperature rise",
+       "meaning": "Supply sensor saw no rise after burner start (blocking).",
+       "causes": [
+        "No flow",
+        "Sensor not seated"
+       ],
+       "checks": [
+        "Check pump, valves and sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2F 271",
+       "title": "Supply/safety sensor mismatch",
+       "meaning": "Difference between supply and safety sensors too big.",
+       "causes": [
+        "Sensor fault"
+       ],
+       "checks": [
+        "Measure sensors"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2L 266",
+       "title": "Pressure sensor fault",
+       "meaning": "Pressure sensor failed to measure (locking).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check pressure sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2P 212",
+       "title": "Supply rising too fast",
+       "meaning": "Supply rose more than 9 F per second (blocking).",
+       "causes": [
+        "Low flow",
+        "Air"
+       ],
+       "checks": [
+        "Check pump and purge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2U 213",
+       "title": "Supply-return difference too high",
+       "meaning": "Supply minus return over 90 F (blocking).",
+       "causes": [
+        "Low flow"
+       ],
+       "checks": [
+        "Check pump, valves and piping"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2Y 281",
+       "title": "Pump speed wrong",
+       "meaning": "Pump speed too high or low at start.",
+       "causes": [
+        "Pump/air"
+       ],
+       "checks": [
+        "Check pump"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2Y 282",
+       "title": "Pump tach missing",
+       "meaning": "No pump tacho signal.",
+       "causes": [
+        "Pump wiring/pump"
+       ],
+       "checks": [
+        "Check pump and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3A 264",
+       "title": "Fan signal/voltage lost (blocking)",
+       "meaning": "Fan tach signal or fan voltage missing during operation.",
+       "causes": [
+        "Fan wiring",
+        "Fan"
+       ],
+       "checks": [
+        "Check fan plug and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3C 217",
+       "title": "Fan irregular at start",
+       "meaning": "Fan running irregularly while starting (locking).",
+       "causes": [
+        "Fan"
+       ],
+       "checks": [
+        "Check fan"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3F 273",
+       "title": "24 h safety restart",
+       "meaning": "Boiler switched off briefly after 24 h continuous run (blocking).",
+       "causes": [
+        "Normal"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3L 214",
+       "title": "Fan signal/voltage lost (locking)",
+       "meaning": "Fan tacho signal or main voltage missing during start (locking).",
+       "causes": [
+        "Fan wiring"
+       ],
+       "checks": [
+        "Check fan plug and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3P 216",
+       "title": "Fan too slow",
+       "meaning": "Fan running too slowly (locking).",
+       "causes": [
+        "Fan dirty/failing",
+        "Wiring"
+       ],
+       "checks": [
+        "Check fan"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3Y 215",
+       "title": "Fan too fast",
+       "meaning": "Fan running too fast (locking).",
+       "causes": [
+        "Vent leak or disconnected",
+        "Fan"
+       ],
+       "checks": [
+        "Check vent and fan"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4A 218",
+       "title": "Supply over 221 F",
+       "meaning": "Supply sensor over 221 F (locking).",
+       "causes": [
+        "Closed valves",
+        "No flow"
+       ],
+       "checks": [
+        "Open valves; check pump"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "4C 224",
+       "title": "Safety switch tripped",
+       "meaning": "Safety temperature switch measured excessive temperature (locking).",
+       "causes": [
+        "No flow",
+        "Dry fire"
+       ],
+       "checks": [
+        "Check flow and water"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "4E 278",
+       "title": "Sensor test failed",
+       "meaning": "Sensor self-test failed (locking).",
+       "causes": [
+        "Sensor/UBA"
+       ],
+       "checks": [
+        "Check sensors"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4F 219",
+       "title": "Safety sensor over 221 F",
+       "meaning": "Safety sensor over 221 F (locking).",
+       "causes": [
+        "No flow"
+       ],
+       "checks": [
+        "Check pump and valves"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "4L 220",
+       "title": "Safety sensor shorted",
+       "meaning": "Safety temperature sensor contacts shorted (locking).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure and replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4P 221",
+       "title": "Safety sensor open",
+       "meaning": "Safety temperature sensor contacts open (locking).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure and replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4U 222",
+       "title": "Supply sensor shorted",
+       "meaning": "Supply sensor contacts shorted (locking).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure and replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4Y 223",
+       "title": "Supply sensor open",
+       "meaning": "Supply sensor contacts open (locking).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure and replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5C 268",
+       "title": "Service Tool connected",
+       "meaning": "Service tool connected (operating).",
+       "causes": [
+        "Service tool"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "5H 268",
+       "title": "Component test",
+       "meaning": "Component test running via Service Tool.",
+       "causes": [
+        "Service tool"
+       ],
+       "checks": [
+        "None"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "6A 227",
+       "title": "No flame at ignition (blocking)",
+       "meaning": "Too little ionization current during ignition.",
+       "causes": [
+        "Gas supply",
+        "Ignitor",
+        "Ionization electrode",
+        "Gas/air ratio",
+        "Wrong orifice"
+       ],
+       "checks": [
+        "Check gas pressure and ignitor",
+        "Check gas valve opens",
+        "Check ratio and orifice"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "6C 228",
+       "title": "Flame before demand",
+       "meaning": "Flame (ionization) seen after a heat demand before ignition (locking).",
+       "causes": [
+        "Gas valve leaking",
+        "Electrode"
+       ],
+       "checks": [
+        "Check gas valve and electrode"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "6C 306",
+       "title": "Flame after shutdown",
+       "meaning": "Flame seen after switching off the gas valve (locking).",
+       "causes": [
+        "Gas valve leaking"
+       ],
+       "checks": [
+        "Check gas valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "6L 229",
+       "title": "Flame lost (blocking)",
+       "meaning": "Too little ionization during operation.",
+       "causes": [
+        "Gas supply",
+        "Electrode",
+        "Flue recirculation"
+       ],
+       "checks": [
+        "Check gas, electrode and vent"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "6P 269",
+       "title": "Ignitor on too long",
+       "meaning": "Glow ignitor activated too long (locking).",
+       "causes": [
+        "Repeated ignition failures"
+       ],
+       "checks": [
+        "Check ignition and gas"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "7C 231",
+       "title": "Power lost during lockout",
+       "meaning": "Power was interrupted while in a locking fault (locking).",
+       "causes": [
+        "Power cut during fault"
+       ],
+       "checks": [
+        "Press Reset; find original fault"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "7H 328",
+       "title": "Brief power interruption",
+       "meaning": "Mains voltage briefly interrupted (blocking).",
+       "causes": [
+        "Power supply"
+       ],
+       "checks": [
+        "Check supply"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "7L 261",
+       "title": "UBA 3 defective",
+       "meaning": "Control (UBA 3) fault (locking).",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Reset; replace UBA 3 if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "7L 280",
+       "title": "UBA 3 defective",
+       "meaning": "Control (UBA 3) fault (locking).",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Reset; replace UBA 3 if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "8Y 232",
+       "title": "External switch open",
+       "meaning": "External switch contact opened (e.g. external limit).",
+       "causes": [
+        "External device/jumper"
+       ],
+       "checks": [
+        "Check external contact"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "9A 235",
+       "title": "KIM too new",
+       "meaning": "KIM module too new for the UBA 3 (locking).",
+       "causes": [
+        "Parts mismatch"
+       ],
+       "checks": [
+        "Match UBA 3 and KIM"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "9H 237/267/272",
+       "title": "UBA 3 or KIM defective",
+       "meaning": "Control or KIM fault (locking).",
+       "causes": [
+        "Control/KIM"
+       ],
+       "checks": [
+        "Reset; replace part"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "9L 234",
+       "title": "Gas valve contacts open",
+       "meaning": "Gas valve coil circuit open (locking).",
+       "causes": [
+        "Gas valve plug/coil"
+       ],
+       "checks": [
+        "Check gas valve plug and coil"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "9L 238",
+       "title": "UBA 3 or KIM defective",
+       "meaning": "Control or KIM fault (locking).",
+       "causes": [
+        "Control/KIM"
+       ],
+       "checks": [
+        "Reset; replace part"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "9P 239",
+       "title": "UBA 3 or KIM defective",
+       "meaning": "Control or KIM fault (locking).",
+       "causes": [
+        "Control/KIM"
+       ],
+       "checks": [
+        "Reset; replace part"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "9U 233",
+       "title": "UBA 3 or KIM defective",
+       "meaning": "Control or KIM fault (locking).",
+       "causes": [
+        "Control/KIM"
+       ],
+       "checks": [
+        "Reset; replace part"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "CA 286",
+       "title": "Return over 221 F",
+       "meaning": "Return sensor over 221 F (locking).",
+       "causes": [
+        "Low flow"
+       ],
+       "checks": [
+        "Check pump and valves"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "C0 288",
+       "title": "Pressure sensor open",
+       "meaning": "Pressure sensor contacts open (locking).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "C0 289",
+       "title": "Pressure sensor shorted",
+       "meaning": "Pressure sensor contacts shorted (locking).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "CU 240",
+       "title": "Return sensor shorted",
+       "meaning": "Return sensor contacts shorted (locking).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure and replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "CY 241",
+       "title": "Return sensor open",
+       "meaning": "Return sensor contacts open (locking).",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Measure and replace"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EL 290",
+       "title": "UBA 3 or KIM defective (blocking)",
+       "meaning": "Control or KIM fault.",
+       "causes": [
+        "Control/KIM"
+       ],
+       "checks": [
+        "Replace part"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GB162 Service Instructions",
+       "url": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/download-buderus-products/buderus-manuals/6720614965_05_gb162_service_instructions_en_11.2012_us-2.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "GB162 Installation Instructions",
+       "url": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/download-buderus-products/buderus-manuals/gb162_installation_instructions_en_us.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.bosch-homecomfort.com/us/media/country_pool/documents/download-buderus-products/buderus-manuals/6720614965_05_gb162_service_instructions_en_11.2012_us-2.pdf (section 32 Display codes and other symptoms, p.22-28)"
+     ],
+     "notes": "Codes are a 2-character display code plus a 3-digit fault code. C0 codes may read as CO on the display."
+    }
+   ]
+  },
+  {
    "id": "burnham",
    "name": "Burnham / U.S. Boiler Company",
    "equipment": [
@@ -3565,6 +4353,1230 @@
       "https://assets.lochinvar.com/damroot/Original/10014/100305279_2000558130_Rev%20E_KHB%20SERVICE%20MANUAL%20(55201).pdf (3 Troubleshooting, Table 3-4, p.41-48)",
       "https://assets.lochinvar.com/damroot/Original/10017/100305187_2000558071_Rev%20G_WHB%20Service%20Manual%20(67405).pdf (Troubleshooting chart)"
      ]
+    }
+   ]
+  },
+  {
+   "id": "viessmann",
+   "name": "Viessmann",
+   "equipment": [
+    {
+     "id": "viessmann-vitotronic-b2hb-cu3a",
+     "type": "boiler",
+     "name": "Vitodens 200-W B2HB / Vitocrossal 300 CU3A (Vitotronic 2-digit fault codes)",
+     "models": [
+      "B2HB",
+      "CU3A",
+      "Vitodens 200-W B2HB 19-35",
+      "Vitocrossal 300 CU3A"
+     ],
+     "codeDisplay": "Red fault light flashes; display shows 2-character code (detailed code at coding address 38)",
+     "codes": [
+      {
+       "code": "0F",
+       "title": "Service due",
+       "meaning": "Maintenance reminder only.",
+       "causes": [
+        "Service interval reached"
+       ],
+       "checks": [
+        "Service the boiler and reset the reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "10",
+       "title": "Outdoor sensor shorted",
+       "meaning": "Boiler runs as if outdoor is 32 F.",
+       "causes": [
+        "Outdoor sensor or cable shorted"
+       ],
+       "checks": [
+        "Check outdoor sensor and cable"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "18",
+       "title": "Outdoor sensor open",
+       "meaning": "Boiler runs as if outdoor is 32 F.",
+       "causes": [
+        "Outdoor sensor or cable broken"
+       ],
+       "checks": [
+        "Check outdoor sensor and cable"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "1A",
+       "title": "Flow sensor 1 faulty",
+       "meaning": "Burner blocked.",
+       "causes": [
+        "Flow sensor 1"
+       ],
+       "checks": [
+        "Replace sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1B",
+       "title": "Flow sensor 2 faulty",
+       "meaning": "Burner blocked.",
+       "causes": [
+        "Flow sensor 2"
+       ],
+       "checks": [
+        "Replace sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1F",
+       "title": "Flow-rate difference",
+       "meaning": "Burner blocked: differential flow fault.",
+       "causes": [
+        "Scaled/blocked heat exchanger"
+       ],
+       "checks": [
+        "Clean heat exchanger"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "20",
+       "title": "System supply sensor shorted",
+       "meaning": "Runs without the system (low-loss header) sensor.",
+       "causes": [
+        "Sensor/cable"
+       ],
+       "checks": [
+        "Check low-loss header sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "28",
+       "title": "System supply sensor open",
+       "meaning": "Runs without the system (low-loss header) sensor.",
+       "causes": [
+        "Sensor/cable"
+       ],
+       "checks": [
+        "Check low-loss header sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "30",
+       "title": "Boiler water sensor shorted",
+       "meaning": "Burner blocked (detail 140).",
+       "causes": [
+        "Boiler sensor/cable"
+       ],
+       "checks": [
+        "Check boiler water temperature sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "38",
+       "title": "Boiler water sensor open",
+       "meaning": "Burner blocked (detail 140).",
+       "causes": [
+        "Boiler sensor/cable"
+       ],
+       "checks": [
+        "Check boiler water temperature sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "40 / 44 / 48 / 4C",
+       "title": "Mixing-valve circuit supply sensor",
+       "meaning": "Supply sensor for a mixing-valve heating circuit shorted or open; valve closes.",
+       "causes": [
+        "Sensor/cable"
+       ],
+       "checks": [
+        "Check the circuit supply sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "50",
+       "title": "DHW sensor shorted",
+       "meaning": "No DHW heating.",
+       "causes": [
+        "Tank sensor"
+       ],
+       "checks": [
+        "Check DHW sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "58",
+       "title": "DHW sensor open",
+       "meaning": "No DHW heating.",
+       "causes": [
+        "Tank sensor"
+       ],
+       "checks": [
+        "Check DHW sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A3",
+       "title": "Flue sensor not seated",
+       "meaning": "Burner blocked: flue gas temperature sensor not correctly installed.",
+       "causes": [
+        "Sensor installation"
+       ],
+       "checks": [
+        "Install flue gas sensor properly"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A7",
+       "title": "Programming unit faulty",
+       "meaning": "Control keeps running in its last state.",
+       "causes": [
+        "Programming unit"
+       ],
+       "checks": [
+        "Replace programming unit"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "B0",
+       "title": "Flue gas sensor fault",
+       "meaning": "Burner blocked (detail 141).",
+       "causes": [
+        "Flue sensor shorted"
+       ],
+       "checks": [
+        "Check flue gas sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "B1",
+       "title": "Programming unit communication",
+       "meaning": "Communication fault with the programming unit.",
+       "causes": [
+        "Connections"
+       ],
+       "checks": [
+        "Check connections; replace programming unit"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "B5",
+       "title": "Internal fault",
+       "meaning": "Internal control fault.",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Replace control unit"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "B7",
+       "title": "Coding card fault",
+       "meaning": "Burner blocked: boiler coding card missing/faulty.",
+       "causes": [
+        "Coding card"
+       ],
+       "checks": [
+        "Plug in or replace boiler coding card"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "B8",
+       "title": "Flue gas sensor open",
+       "meaning": "Burner blocked (detail 141).",
+       "causes": [
+        "Flue sensor cable broken"
+       ],
+       "checks": [
+        "Check flue gas sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "BA / BB / BC / BD / BE",
+       "title": "Extension / remote communication",
+       "meaning": "Communication lost with a mixing-valve extension or remote control.",
+       "causes": [
+        "Cable/connection",
+        "Settings"
+       ],
+       "checks": [
+        "Check connections, cable and coding address"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "C1 - CF",
+       "title": "Accessory communication fault",
+       "meaning": "Communication fault with an accessory (EA1, solar, AM1, OpenTherm, Vitocom, LON).",
+       "causes": [
+        "Wiring/module"
+       ],
+       "checks": [
+        "Check the named accessory connections"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "D6 / D7 / D8",
+       "title": "External input fault",
+       "meaning": "Input DE1/DE2/DE3 on extension EA1 reports a fault.",
+       "causes": [
+        "External appliance fault"
+       ],
+       "checks": [
+        "Fix fault at connected appliance"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "DA - DF",
+       "title": "Room sensor fault",
+       "meaning": "Room sensor shorted (DA-DC) or open (DD-DF) for heating circuits 1-3.",
+       "causes": [
+        "Room sensor/cable",
+        "Remote control settings"
+       ],
+       "checks": [
+        "Check room sensor and remote settings"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E0",
+       "title": "External LON participant fault",
+       "meaning": "Fault on a LON participant.",
+       "causes": [
+        "LON network"
+       ],
+       "checks": [
+        "Check connections and LON participants"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "E1",
+       "title": "Ionization too high in calibration",
+       "meaning": "Ionization current too high during calibration (detail 202); manual reset.",
+       "causes": [
+        "Electrode too close to burner",
+        "Dusty combustion air"
+       ],
+       "checks": [
+        "Check electrode gap",
+        "Press reset R"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E2",
+       "title": "Low flow in calibration",
+       "meaning": "Heating water flow too low during calibration (detail 201).",
+       "causes": [
+        "Low circulation",
+        "Scale/blockage"
+       ],
+       "checks": [
+        "Check pump flow",
+        "Press reset R"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E3",
+       "title": "Heat transfer too low in calibration",
+       "meaning": "Temperature limiter shut down during calibration (detail 204).",
+       "causes": [
+        "Not enough heat demand"
+       ],
+       "checks": [
+        "Ensure heat transfer",
+        "Press reset R"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E4",
+       "title": "24 V supply fault",
+       "meaning": "Burner blocked.",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Replace control unit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E5",
+       "title": "Flame amplifier fault",
+       "meaning": "Burner blocked (detail 226).",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Replace control unit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E7",
+       "title": "Ionization too low in calibration",
+       "meaning": "Detail 192; manual reset.",
+       "causes": [
+        "Electrode distance/contamination",
+        "Cable",
+        "Flue recirculation"
+       ],
+       "checks": [
+        "Check electrode and cable",
+        "Check flue"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "E8",
+       "title": "Ionization out of range",
+       "meaning": "Detail 189; manual reset.",
+       "causes": [
+        "Gas pressure / gas flow limiter",
+        "Gas valve",
+        "Wrong gas type setting",
+        "Electrode"
+       ],
+       "checks": [
+        "Check gas supply and valve",
+        "Check gas type and electrode",
+        "Press reset R"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EA",
+       "title": "Ionization drift in calibration",
+       "meaning": "Ionization deviates too much from previous level (detail 193).",
+       "causes": [
+        "Flue recirculation",
+        "Dusty air"
+       ],
+       "checks": [
+        "Check flue; press R; replace coding card after repeated failures"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EB",
+       "title": "Repeated flame loss in calibration",
+       "meaning": "Detail 194; manual reset.",
+       "causes": [
+        "Electrode gap",
+        "Gas type",
+        "Flue recirculation"
+       ],
+       "checks": [
+        "Check electrode, gas type and flue"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EC",
+       "title": "Parameter fault in calibration",
+       "meaning": "Detail 67 or 195.",
+       "causes": [
+        "Parameter/coding card"
+       ],
+       "checks": [
+        "Press R; replace coding card if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "ED",
+       "title": "Internal fault",
+       "meaning": "Detail 191.",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Replace control unit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EE",
+       "title": "No flame signal at start",
+       "meaning": "Flame signal missing or weak at burner start (detail 132).",
+       "causes": [
+        "Gas pressure / regulator",
+        "Ignition lead or electrode gap",
+        "Ionization electrode",
+        "Blocked condensate"
+       ],
+       "checks": [
+        "Check gas, ignition and ionization",
+        "Check condensate drain",
+        "Press R"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "EF",
+       "title": "Flame lost right after ignition",
+       "meaning": "Flame lost during safety time (detail 138).",
+       "causes": [
+        "Gas supply",
+        "Flue recirculation",
+        "Ionization electrode"
+       ],
+       "checks": [
+        "Check gas, flue and electrode",
+        "Press R"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F0",
+       "title": "Internal fault",
+       "meaning": "Burner blocked.",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Replace control unit"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F1",
+       "title": "Flue gas over 230 F",
+       "meaning": "Max flue temperature exceeded (detail 135).",
+       "causes": [
+        "Low water / air",
+        "Pump",
+        "Boiler sensor"
+       ],
+       "checks": [
+        "Check fill, bleed air, check pump and sensor",
+        "Press R after vent cools"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F2",
+       "title": "Fixed high limit open",
+       "meaning": "High limit switch tripped (detail 129).",
+       "causes": [
+        "Low water",
+        "Pump",
+        "Air"
+       ],
+       "checks": [
+        "Check fill, pump, bleed air, check limit wiring",
+        "Press R"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F3",
+       "title": "Flame at burner start",
+       "meaning": "Flame signal present before start (detail 139).",
+       "causes": [
+        "Ionization electrode/cable"
+       ],
+       "checks": [
+        "Check electrode and cable",
+        "Press R"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F8",
+       "title": "Gas valve closes late",
+       "meaning": "Detail 148.",
+       "causes": [
+        "Gas valve",
+        "Wiring"
+       ],
+       "checks": [
+        "Check gas valve and wiring",
+        "Press R"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F9",
+       "title": "Fan speed too low at start",
+       "meaning": "Detail 151/152.",
+       "causes": [
+        "Fan, cable or supply"
+       ],
+       "checks": [
+        "Check fan, cables and fan control",
+        "Press R"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FA",
+       "title": "Fan not stopping",
+       "meaning": "Fan not at standstill (detail 154).",
+       "causes": [
+        "Fan/control"
+       ],
+       "checks": [
+        "Check fan, cables and control",
+        "Press R"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FC",
+       "title": "Gas/modulation valve or vent blocked",
+       "meaning": "Detail 190.",
+       "causes": [
+        "Gas valve",
+        "Modulation control",
+        "Blocked vent"
+       ],
+       "checks": [
+        "Check gas valve and vent system",
+        "Press R"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FD",
+       "title": "Coding card missing",
+       "meaning": "Detail 227; B7 also shown.",
+       "causes": [
+        "Coding card"
+       ],
+       "checks": [
+        "Insert coding card, press R; replace control if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FE",
+       "title": "Coding card damaged/incorrect",
+       "meaning": "Detail 158/159 etc.",
+       "causes": [
+        "Coding card / PCB"
+       ],
+       "checks": [
+        "Press R; replace coding card or control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FF",
+       "title": "Internal fault or reset blocked",
+       "meaning": "Detail 224.",
+       "causes": [
+        "Control"
+       ],
+       "checks": [
+        "Restart; replace control if it persists"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Vitodens 200-W B2HB 19-35 Service Instructions",
+       "url": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b2hb/vitodens_200-b2hb_19-35_si.pdf/_jcr_content/renditions/original./vitodens_200-b2hb_19-35_si.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "Vitocrossal 300 CU3A Service Instructions",
+       "url": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/cu3a/vitocrossal_300-cu3a_si.pdf/_jcr_content/renditions/original./vitocrossal_300-cu3a_si.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b2hb/vitodens_200-b2hb_19-35_si.pdf/_jcr_content/renditions/original./vitodens_200-b2hb_19-35_si.pdf (Troubleshooting - Fault Codes, p.75-82)",
+      "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/cu3a/vitocrossal_300-cu3a_si.pdf/_jcr_content/renditions/original./vitocrossal_300-cu3a_si.pdf (Troubleshooting - Fault Codes)"
+     ],
+     "notes": "Solar (9x) and some accessory codes are grouped. \"Burner in fault mode\" = manual reset (R); \"burner blocked\" = clears when fixed."
+    },
+    {
+     "id": "viessmann-vitodens-200-b2he",
+     "type": "boiler",
+     "name": "Vitodens 200-W B2HE (touch HMI, F.xxx codes)",
+     "models": [
+      "B2HE",
+      "Vitodens 200-W B2HE"
+     ],
+     "codeDisplay": "Touch display shows F.### fault with affected subscriber number",
+     "codes": [
+      {
+       "code": "F.5",
+       "title": "Sensor lead break/short",
+       "meaning": "System continues; sensor on plug 33/X6 open or shorted.",
+       "causes": [
+        "Sensor/cable"
+       ],
+       "checks": [
+        "Check plug and cable"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F.7 / F.8",
+       "title": "DHW tank sensor open/shorted",
+       "meaning": "No DHW heating.",
+       "causes": [
+        "Tank sensor/cable"
+       ],
+       "checks": [
+        "Check tank sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F.13 / F.14",
+       "title": "Outdoor sensor open/shorted",
+       "meaning": "Regulates as if outdoor 32 F.",
+       "causes": [
+        "Outdoor sensor/cable"
+       ],
+       "checks": [
+        "Check outdoor sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F.29 / F.30",
+       "title": "Low-loss header sensor open/shorted",
+       "meaning": "Regulates without supply sensor.",
+       "causes": [
+        "Sensor/cable"
+       ],
+       "checks": [
+        "Check header sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F.49 / F.50",
+       "title": "Flue gas sensor open/shorted",
+       "meaning": "Burner in fault state.",
+       "causes": [
+        "Flue sensor/cable"
+       ],
+       "checks": [
+        "Check flue gas sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.57 / F.58",
+       "title": "Room sensor open/shorted",
+       "meaning": "Runs without room influence.",
+       "causes": [
+        "Room sensor/cable"
+       ],
+       "checks": [
+        "Check room sensor and settings"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F.59",
+       "title": "Low supply voltage",
+       "meaning": "Burner locked out.",
+       "causes": [
+        "Mains voltage low"
+       ],
+       "checks": [
+        "Check mains voltage"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F.62",
+       "title": "High limit tripped",
+       "meaning": "High limit safety cut-out activated.",
+       "causes": [
+        "Low water",
+        "Pump",
+        "Air"
+       ],
+       "checks": [
+        "Check fill, pump and air"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F.63",
+       "title": "Flue gas temperature limit",
+       "meaning": "Flue gas temperature limiter tripped.",
+       "causes": [
+        "Low water/flow",
+        "Dirty heat exchanger"
+       ],
+       "checks": [
+        "Check fill level and flow"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F.67",
+       "title": "Ionization fault (gas)",
+       "meaning": "Ionization current problem.",
+       "causes": [
+        "Gas pressure",
+        "Gas solenoid valve"
+       ],
+       "checks": [
+        "Check gas supply and valve"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.68",
+       "title": "Flame signal with gas off",
+       "meaning": "Flame signal present when it should not be.",
+       "causes": [
+        "Ionization circuit"
+       ],
+       "checks": [
+        "Close gas valve and check signal per manual"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F.69",
+       "title": "Ionization current fault",
+       "meaning": "Ionization electrode problem.",
+       "causes": [
+        "Electrode gap/contamination"
+       ],
+       "checks": [
+        "Check ionization electrode"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.70",
+       "title": "Burner control internal fault",
+       "meaning": "BCU internal error.",
+       "causes": [
+        "BCU"
+       ],
+       "checks": [
+        "Replace BCU"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.71",
+       "title": "Fan speed too low",
+       "meaning": "Fan not reaching speed.",
+       "causes": [
+        "Blocked fan",
+        "Cable"
+       ],
+       "checks": [
+        "Check fan for blockage and cable"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.72",
+       "title": "Fan not idle",
+       "meaning": "Fan does not reach standstill.",
+       "causes": [
+        "Fan/draft"
+       ],
+       "checks": [
+        "Reset; check fan"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.74",
+       "title": "Water pressure too low",
+       "meaning": "Burner locked out.",
+       "causes": [
+        "Low system pressure"
+       ],
+       "checks": [
+        "Top up water; find leak"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.89",
+       "title": "Internal pump fault",
+       "meaning": "No heating/DHW.",
+       "causes": [
+        "Circulation pump"
+       ],
+       "checks": [
+        "Check pump"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.104",
+       "title": "External fault",
+       "meaning": "External device reports a fault.",
+       "causes": [
+        "External device"
+       ],
+       "checks": [
+        "Check connected device"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F.142 / F.143",
+       "title": "Fan communication / overheating",
+       "meaning": "Fan unit communication error or fan overheated.",
+       "causes": [
+        "Fan unit"
+       ],
+       "checks": [
+        "Check fan unit; reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.180",
+       "title": "Gas pressure too low",
+       "meaning": "Gas pressure switch reports low pressure.",
+       "causes": [
+        "Gas supply"
+       ],
+       "checks": [
+        "Check gas pressure; call utility if low"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.184 / F.185",
+       "title": "Supply/high-limit sensor shorted/open",
+       "meaning": "Burner in fault state.",
+       "causes": [
+        "Sensor/cable"
+       ],
+       "checks": [
+        "Check supply/high limit sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.345",
+       "title": "Temperature limiter tripped",
+       "meaning": "Burner locked out; heat transfer too low.",
+       "causes": [
+        "Low heat demand / flow"
+       ],
+       "checks": [
+        "Ensure heat transfer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.346",
+       "title": "Ionization current fault",
+       "meaning": "Burner in fault state.",
+       "causes": [
+        "Gas supply pressure"
+       ],
+       "checks": [
+        "Check gas pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.348",
+       "title": "Gas modulation valve fault",
+       "meaning": "Common flue: check backflow preventers.",
+       "causes": [
+        "Valve / common flue"
+       ],
+       "checks": [
+        "Check gas valve and flue"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.349",
+       "title": "Air mass flow fault",
+       "meaning": "Air flow sensor problem.",
+       "causes": [
+        "Dust in combustion air"
+       ],
+       "checks": [
+        "Check for dust contamination"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.352",
+       "title": "CO limit exceeded",
+       "meaning": "CO limit within a set period exceeded.",
+       "causes": [
+        "Flue gas path problem"
+       ],
+       "checks": [
+        "Check entire flue path, burner and heat exchanger"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F.353 / F.357",
+       "title": "Insufficient gas supply",
+       "meaning": "Burner shut down for low gas.",
+       "causes": [
+        "Gas valve closed",
+        "Low gas pressure"
+       ],
+       "checks": [
+        "Open gas valve; check pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.359",
+       "title": "No ignition spark",
+       "meaning": "No spark detected.",
+       "causes": [
+        "Ignition electrode insulation/gap"
+       ],
+       "checks": [
+        "Check ignition electrode"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.361",
+       "title": "Flame signal not detected",
+       "meaning": "Flame not proved.",
+       "causes": [
+        "Ionization electrode/cable"
+       ],
+       "checks": [
+        "Check electrode and cable"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.369",
+       "title": "Flame loss after ignition",
+       "meaning": "Flame lost immediately.",
+       "causes": [
+        "Gas pressure"
+       ],
+       "checks": [
+        "Check gas supply"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.372",
+       "title": "Repeated flame loss",
+       "meaning": "Flame lost repeatedly.",
+       "causes": [
+        "Electrode/cable",
+        "Flue recirculation"
+       ],
+       "checks": [
+        "Check electrode and flue"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.373",
+       "title": "Heat transfer too low",
+       "meaning": "Not enough heat taken away.",
+       "causes": [
+        "Low flow / low demand"
+       ],
+       "checks": [
+        "Ensure heat transfer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.378 / F.380 / F.381",
+       "title": "Flame loss",
+       "meaning": "Flame lost during operation or calibration.",
+       "causes": [
+        "Gas pressure",
+        "Flue recirculation"
+       ],
+       "checks": [
+        "Check gas supply and flue"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.382",
+       "title": "Error counter exceeded",
+       "meaning": "Too many errors; check fault history.",
+       "causes": [
+        "Repeated faults"
+       ],
+       "checks": [
+        "Reset and work through fault history"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.383 / F.384",
+       "title": "Gas line contamination",
+       "meaning": "Possible contamination of gas line.",
+       "causes": [
+        "Debris in gas line"
+       ],
+       "checks": [
+        "Check gas line and supply pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.385 / F.387",
+       "title": "Ionization short / ground fault",
+       "meaning": "Ionization signal shorted or grounded.",
+       "causes": [
+        "Electrode/cable"
+       ],
+       "checks": [
+        "Check ionization electrode and cable"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.395 - F.405",
+       "title": "Electrode ground fault",
+       "meaning": "Ignition/ionization electrode ground fault.",
+       "causes": [
+        "Electrode/cable"
+       ],
+       "checks": [
+        "Check electrode for ground fault; replace BCU if persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.416",
+       "title": "Flue sensor not fitted",
+       "meaning": "Flue gas temperature sensor not fitted correctly.",
+       "causes": [
+        "Sensor installation"
+       ],
+       "checks": [
+        "Fit flue sensor correctly"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.463",
+       "title": "Contaminated flue/heat exchanger",
+       "meaning": "Flue system or heat exchanger contaminated.",
+       "causes": [
+        "Flue/HX fouling"
+       ],
+       "checks": [
+        "Check flue system and heat exchanger"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.464 / F.468",
+       "title": "Ionization current too low/high",
+       "meaning": "Ionization out of range.",
+       "causes": [
+        "Electrode gap/cable"
+       ],
+       "checks": [
+        "Check electrode and gap"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.467",
+       "title": "Gas supply insufficient",
+       "meaning": "Static or flow gas pressure too low.",
+       "causes": [
+        "Gas supply"
+       ],
+       "checks": [
+        "Test static and flow pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.540",
+       "title": "Condensate backup",
+       "meaning": "Condensate backing up in boiler.",
+       "causes": [
+        "Blocked drain/trap"
+       ],
+       "checks": [
+        "Clear condensate system"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.762",
+       "title": "System pressure too low",
+       "meaning": "System in fault state.",
+       "causes": [
+        "Low pressure"
+       ],
+       "checks": [
+        "Top up and vent system"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F.763",
+       "title": "Gas pressure too high",
+       "meaning": "Inlet gas pressure too high.",
+       "causes": [
+        "Gas regulator"
+       ],
+       "checks": [
+        "Check gas supply pressure"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Vitodens 200-W B2HE Service Instructions",
+       "url": "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b2he/vitodens_200-b2he_si.pdf/_jcr_content/renditions/original./vitodens_200-b2he_si.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.viessmann.ca/content/dam/public-brands/ca/pdfs/doc/b2he/vitodens_200-b2he_si.pdf/_jcr_content/renditions/original./vitodens_200-b2he_si.pdf (Troubleshooting - fault messages table)"
+     ],
+     "notes": "Solar, mixing-valve and electronics-module codes not listed here; see manual."
     }
    ]
   },

@@ -2479,6 +2479,391 @@
    ]
   },
   {
+   "id": "icp",
+   "name": "ICP (Heil, Tempstar, Comfortmaker, Arcoaire, KeepRite)",
+   "family": [
+    "Heil",
+    "Tempstar",
+    "Comfortmaker",
+    "Arcoaire",
+    "KeepRite",
+    "Day & Night"
+   ],
+   "equipment": [
+    {
+     "id": "icp-rtu-igc",
+     "type": "packaged",
+     "name": "Commercial rooftops (RGG/RDG/RGF/RGW/RGS gas heat) - IGC LED alarm codes",
+     "models": [
+      "RGG",
+      "RAG",
+      "RDG",
+      "RHG",
+      "RGF",
+      "RAF",
+      "RHF",
+      "RGW",
+      "RAW",
+      "RHV",
+      "RGS",
+      "RAS",
+      "KeepRite",
+      "Day & Night",
+      "Heil",
+      "Tempstar",
+      "Comfortmaker"
+     ],
+     "codeDisplay": "Single LED on the integrated gas controller (IGC); 3-second pause between codes, all active codes shown in numeric order.",
+     "manuals": [
+      {
+       "title": "RGG 3-5 ton Gas Heating/Electric Cooling Rooftop Installation Instructions",
+       "url": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "RDG072-102 Dual Fuel Rooftop Installation Instructions",
+       "url": "https://www.shareddocs.com/hvac/docs/1011/Public/0E/RDG-072-102-02SI.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf (Table 7 IGC Board LED Alarm Codes)"
+     ],
+     "notes": "If the inducer pressure switch is stuck closed on a W1 call the unit sits idle and the IGC shows no code. Same IGC table as Carrier 48TC.",
+     "codes": [
+      {
+       "code": "On",
+       "title": "Normal operation",
+       "meaning": "LED steady on.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Off",
+       "title": "Hardware failure / no power",
+       "meaning": "No gas heat.",
+       "causes": [
+        "Blown 5 A IGC fuse",
+        "No unit power or tripped 24 V breaker",
+        "Transformer or wiring fault"
+       ],
+       "checks": [
+        "Check fuse, breaker, transformer and wiring to the IGC"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1",
+       "title": "Indoor fan on/off delay modified",
+       "meaning": "Limit opened during warm-up before fan-on, or within 10 minutes of heat call ending; control shortens fan-on delay 5 s and lengthens off delay 5 s (3 min max). Power reset clears.",
+       "causes": [
+        "Limit trips early - see code 2"
+       ],
+       "checks": [
+        "Check airflow and temperature rise"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "2",
+       "title": "Limit switch fault",
+       "meaning": "High limit open; gas valve and igniter off, fans on. Resets when the limit closes or the heat call ends.",
+       "causes": [
+        "Indoor fan motor problem",
+        "Temperature rise out of range",
+        "Wiring or limit fault"
+       ],
+       "checks": [
+        "Check indoor fan and filters",
+        "Measure rise vs nameplate",
+        "Check limit and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3",
+       "title": "Flame sense fault",
+       "meaning": "Flame sensed when the gas valve should be closed; fans run. Power reset clears the LED.",
+       "causes": [
+        "Gas valve leaking/slow to close",
+        "Wiring or flame sensor fault"
+       ],
+       "checks": [
+        "Check wiring, flame sensor and gas valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "4",
+       "title": "Four consecutive limit faults",
+       "meaning": "Four limit trips in one heat call; no gas heat until W is removed or power reset.",
+       "causes": [
+        "Same as code 2"
+       ],
+       "checks": [
+        "Fix the airflow problem; see code 2"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5",
+       "title": "Ignition fault",
+       "meaning": "Ignition failed for 15 minutes; no gas heat until W off or power reset.",
+       "causes": [
+        "Igniter or flame sensor gap/position",
+        "Wiring",
+        "Gas valve or gas supply"
+       ],
+       "checks": [
+        "Check igniter and flame sensor spacing and wiring",
+        "Check gas valve and supply pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "6",
+       "title": "Induced draft motor / pressure switch fault",
+       "meaning": "Inducer sense on with no heat call, or off during a heat call; no heat (gas valve off, inducer on if heating).",
+       "causes": [
+        "Inducer motor fault",
+        "Flue gas pressure switch fault",
+        "Wiring/voltage"
+       ],
+       "checks": [
+        "Check inducer motor, voltage and pressure switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "7",
+       "title": "Rollout switch lockout",
+       "meaning": "Rollout switch opened; gas valve and igniter off, fans on. Power reset needed.",
+       "causes": [
+        "Gas valve problem",
+        "Inducer wheel loose on shaft",
+        "Blocked heat exchanger"
+       ],
+       "checks": [
+        "Check gas valve and inducer wheel; inspect heat exchanger"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "8",
+       "title": "Internal control lockout",
+       "meaning": "IGC hardware/software error; no gas heat.",
+       "causes": [
+        "Bad gas valve",
+        "Failed IGC"
+       ],
+       "checks": [
+        "Reset 24 V power; check gas valve; replace IGC if it returns"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "9",
+       "title": "Temporary software lockout",
+       "meaning": "Electrical interference disrupted the IGC software; no gas heat for up to one hour (auto reset) or until power reset.",
+       "causes": [
+        "Electrical noise"
+       ],
+       "checks": [
+        "Check grounding and wiring routing"
+       ],
+       "severity": "warning"
+      }
+     ]
+    },
+    {
+     "id": "icp-rtu-a2l-rdb",
+     "type": "packaged",
+     "name": "R-454B commercial rooftops (RGG/RAG/RDG/RHG/RGF/RAF) - refrigerant dissipation board (RDB) flash codes",
+     "models": [
+      "RGG",
+      "RAG",
+      "RDG",
+      "RHG",
+      "RGF",
+      "RAF",
+      "RHF",
+      "RGGG",
+      "RGFG",
+      "RDGG"
+     ],
+     "codeDisplay": "Yellow status LED on the RDB (behind its dust cover): number of flashes. For any code, first try cycling power.",
+     "manuals": [
+      {
+       "title": "RGG 3-5 ton Installation Instructions (Leak Dissipation System)",
+       "url": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf (Leak Dissipation System; Table 8; Table 11 Status LED Troubleshooting)",
+      "https://www.shareddocs.com/hvac/docs/1011/Public/0E/RDG-072-102-02SI.pdf"
+     ],
+     "codes": [
+      {
+       "code": "Steady",
+       "title": "Normal",
+       "meaning": "Yellow status LED steady.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "1",
+       "title": "Sensor 1 at or above 20% LFL",
+       "meaning": "Refrigerant dissipation active: heating/cooling stopped, blower runs.",
+       "causes": [
+        "Refrigerant leak"
+       ],
+       "checks": [
+        "Ventilate; leak-check the unit"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "2",
+       "title": "Sensor 1 open",
+       "meaning": "Dissipation active because the sensor reads open.",
+       "causes": [
+        "Sensor unplugged or harness/ground fault"
+       ],
+       "checks": [
+        "Check sensor plug and ground harness"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3",
+       "title": "Dissipation off-delay",
+       "meaning": "Sensor back below 20% LFL; blower runs 5 more minutes, then normal operation.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "4",
+       "title": "Blower output not operating",
+       "meaning": "0 VAC on the G output while dissipating.",
+       "causes": [
+        "Blower output/wiring fault"
+       ],
+       "checks": [
+        "Check G output wiring and blower"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5",
+       "title": "Refrigerant sensor fault",
+       "meaning": "Fault with the A2L digital sensor; dissipation active.",
+       "causes": [
+        "Failed sensor"
+       ],
+       "checks": [
+        "Power cycle; replace sensor if it returns"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "6",
+       "title": "Test button stuck",
+       "meaning": "Test button held 30 s or more; stops continuous dissipation.",
+       "causes": [
+        "Stuck button"
+       ],
+       "checks": [
+        "Release/check the test button"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "7",
+       "title": "Y or W wiring inverted",
+       "meaning": "Y out swapped with Y in, or W out with W in.",
+       "causes": [
+        "Miswired RDB harness"
+       ],
+       "checks": [
+        "Correct Y/W in/out wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "8",
+       "title": "Y or W output shorted to input",
+       "meaning": "Relay sees both sides high.",
+       "causes": [
+        "Shorted wiring"
+       ],
+       "checks": [
+        "Check Y/W wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "9",
+       "title": "Sensor 2 at or above 20% LFL",
+       "meaning": "Second sensor leak (only one sensor is fitted on these units - may mean a board fault).",
+       "causes": [],
+       "checks": [
+        "Check board"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "10",
+       "title": "Sensor 2 open",
+       "meaning": "Second sensor open (single-sensor units - may mean a board fault).",
+       "causes": [],
+       "checks": [
+        "Check board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "11",
+       "title": "Sensor 2 fault",
+       "meaning": "Second sensor fault (single-sensor units - may mean a board fault).",
+       "causes": [],
+       "checks": [
+        "Check board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "12",
+       "title": "Overcurrent / incorrect sensor",
+       "meaning": "High temperature sensor attached on commercial unit.",
+       "causes": [
+        "Wrong sensor type"
+       ],
+       "checks": [
+        "Fit the correct A2L sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "13",
+       "title": "External safety override",
+       "meaning": "G input signal lost - another unit safety is overriding dissipation.",
+       "causes": [
+        "Another safety open (e.g., smoke/fan)"
+       ],
+       "checks": [
+        "Check unit safeties feeding G"
+       ],
+       "severity": "warning"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "lennox",
    "name": "Lennox",
    "family": [
@@ -3302,6 +3687,426 @@
         "Check supply voltage and connections"
        ],
        "severity": "lockout"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nordyne",
+   "name": "Nortek / Nordyne",
+   "family": [
+    "Frigidaire",
+    "Maytag",
+    "Westinghouse",
+    "Broan",
+    "Gibson",
+    "Tappan",
+    "Intertherm",
+    "Miller",
+    "Philco",
+    "Kelvinator"
+   ],
+   "equipment": [
+    {
+     "id": "nordyne-pkg-r4-r6gd-hsi",
+     "type": "packaged",
+     "name": "(*)R4 / GR4GM / R6GD gas packs and DF6SE dual-fuel packs - integrated control red/yellow status lights",
+     "models": [
+      "R4GA",
+      "R4GC",
+      "R4GD",
+      "R4GE",
+      "R4GM",
+      "GR4GM",
+      "R6GD",
+      "DF6SE",
+      "Intertherm",
+      "Miller",
+      "Frigidaire",
+      "Maytag"
+     ],
+     "codeDisplay": "Red STATUS light: number of flashes = fault. Yellow light: flame status.",
+     "manuals": [
+      {
+       "title": "(*)R4 Series Gas Heating/Electric Cooling Installation Instructions",
+       "url": "https://files.rheem.com/LiteratureArchive/7082130.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "R6GD Single Package Gas Heating/Electric Cooling Installation Instructions",
+       "url": "https://files.rheem.com/LiteratureArchive/7090250.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "DF6SE 14 SEER Dual Fuel Packaged System Installation Instructions",
+       "url": "https://files.rheem.com/LiteratureArchive/708744b.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://files.rheem.com/LiteratureArchive/7082130.pdf (Table 9 Diagnostic Codes)",
+      "https://files.rheem.com/LiteratureArchive/7090250.pdf (Table 9 Diagnostic Codes)",
+      "https://files.rheem.com/LiteratureArchive/708229a.pdf",
+      "https://files.rheem.com/LiteratureArchive/708744b.pdf (Table 9 Diagnostic Codes)"
+     ],
+     "notes": "Also printed on the unit wiring diagram. (*) = brand prefix letter.",
+     "codes": [
+      {
+       "code": "Red on",
+       "title": "Power on - normal",
+       "meaning": "Red status light steady on: control powered.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Red off",
+       "title": "Power off",
+       "meaning": "No power to the integrated control.",
+       "causes": [
+        "No 24 VAC",
+        "Blown 3/5 A fuse"
+       ],
+       "checks": [
+        "Check transformer, fuse and power"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 1",
+       "title": "Limit circuit open",
+       "meaning": "Over-temperature limit or flame roll-out control is open; blowers keep running until it closes.",
+       "causes": [
+        "Dirty filter / low airflow",
+        "Roll-out from blocked heat exchanger or vent"
+       ],
+       "checks": [
+        "Check filters and blower",
+        "Inspect burners/heat exchanger; reset roll-out only after repair"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Red 2",
+       "title": "Pressure switch stuck open",
+       "meaning": "Pressure switch did not close within 10 s of inducer start; control locks out (R6GD: 'with inducer on').",
+       "causes": [
+        "Blocked vent or tubing",
+        "Failed inducer",
+        "Bad switch"
+       ],
+       "checks": [
+        "Check vent cover, tubing, inducer and switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 3",
+       "title": "Pressure switch stuck closed",
+       "meaning": "Pressure switch closed at the start of the cycle; inducer runs 30 s then control locks out (R6GD: 'with inducer off').",
+       "causes": [
+        "Welded/jumpered switch",
+        "Tubing holding pressure"
+       ],
+       "checks": [
+        "Check the switch opens with inducer off"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 4",
+       "title": "Ignition failure (check ground)",
+       "meaning": "Flame not proven after the ignition attempts; soft lockout, retries every hour while the thermostat calls.",
+       "causes": [
+        "No gas / closed valve",
+        "Bad igniter or flame sensor",
+        "Poor ground"
+       ],
+       "checks": [
+        "Check gas, igniter and flame sensor",
+        "Check unit ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 5",
+       "title": "230 VAC and neutral reversed or no ground",
+       "meaning": "Line polarity reversed or ground missing.",
+       "causes": [
+        "Reversed line/neutral",
+        "Missing ground"
+       ],
+       "checks": [
+        "Correct supply wiring and ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red continuous",
+       "title": "False flame or gas relay shorted",
+       "meaning": "Flame sensed when it should not be, or gas valve relay shorted.",
+       "causes": [
+        "Gas valve leaking through",
+        "Failed control"
+       ],
+       "checks": [
+        "Shut off gas; check valve and control"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Yellow flash",
+       "title": "Low flame sensor signal",
+       "meaning": "Yellow light flashing: flame signal is weak.",
+       "causes": [
+        "Dirty flame sensor",
+        "Poor ground",
+        "Low gas pressure"
+       ],
+       "checks": [
+        "Clean flame sensor; check ground and gas pressure"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow on",
+       "title": "Flame present",
+       "meaning": "Yellow light steady: flame is sensed.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      }
+     ]
+    },
+    {
+     "id": "nordyne-pkg-r4gn-dsi",
+     "type": "packaged",
+     "name": "(*)R4GN-090/120 7.5-10 ton gas pack rooftops - integrated control red status light",
+     "models": [
+      "R4GN-090",
+      "R4GN-120",
+      "R4GN090",
+      "R4GN120",
+      "GR4GN"
+     ],
+     "codeDisplay": "Red STATUS light on the integrated (direct spark) control.",
+     "manuals": [
+      {
+       "title": "(*)R4GN-090/120 Installation Instructions",
+       "url": "https://files.rheem.com/LiteratureArchive/708243f.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://files.rheem.com/LiteratureArchive/708243f.pdf (Table 4 Diagnostic Codes)"
+     ],
+     "codes": [
+      {
+       "code": "Continuous on",
+       "title": "Internal control failure",
+       "meaning": "Red status light steady on.",
+       "causes": [
+        "Failed control"
+       ],
+       "checks": [
+        "Replace the integrated control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2",
+       "title": "Flame sense problem",
+       "meaning": "Flame not sensed properly.",
+       "causes": [
+        "Dirty or misplaced flame sensor",
+        "Poor ground"
+       ],
+       "checks": [
+        "Clean/check flame sensor and ground"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3",
+       "title": "Ignition lockout",
+       "meaning": "Flame not proven after three tries; soft lockout, retries every hour or after 24 VAC is removed 5 s.",
+       "causes": [
+        "No gas",
+        "Spark igniter fault",
+        "Flame sensor"
+       ],
+       "checks": [
+        "Check gas supply, spark and flame sensor"
+       ],
+       "severity": "lockout"
+      }
+     ]
+    },
+    {
+     "id": "nordyne-pkg-q4se-comfort-alert",
+     "type": "packaged",
+     "name": "Q4SE 14 SEER packaged heat pumps - Comfort Alert compressor diagnostics",
+     "models": [
+      "Q4SE",
+      "GQ4SE"
+     ],
+     "codeDisplay": "Comfort Alert module: green POWER, red TRIP, yellow ALERT (number of flashes, pause, repeat). TRIP and ALERT flashing together = control voltage too low.",
+     "manuals": [
+      {
+       "title": "Q4SE 14 SEER Single Package Heat Pump Installation Instructions",
+       "url": "https://files.rheem.com/LiteratureArchive/708626b.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://files.rheem.com/LiteratureArchive/708626b.pdf (Comfort Alert Diagnostics; status LED tables)"
+     ],
+     "notes": "Comfort Alert only monitors - it cannot shut the compressor down by itself.",
+     "codes": [
+      {
+       "code": "Trip (red)",
+       "title": "Compressor demand but no current",
+       "meaning": "Y call present but compressor not running.",
+       "causes": [
+        "Compressor protector open",
+        "Power disconnect / breaker open",
+        "Contactor failed open",
+        "Low pressure switch open"
+       ],
+       "checks": [
+        "Check head pressure and compressor voltage",
+        "Check contactor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "1",
+       "title": "Long run time",
+       "meaning": "Compressor running extremely long cycles.",
+       "causes": [
+        "Low charge",
+        "Indoor blower not running",
+        "Frozen coil",
+        "Faulty metering device",
+        "Dirty condenser coil",
+        "Y2/solenoid wiring"
+       ],
+       "checks": [
+        "Check charge, airflow and TXV",
+        "Check Y2 and solenoid plug"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2",
+       "title": "System pressure trip",
+       "meaning": "Discharge or suction pressure out of limits, or compressor overloaded.",
+       "causes": [
+        "High head pressure / overcharge",
+        "Dirty or blocked condenser coil",
+        "Condenser fan not running"
+       ],
+       "checks": [
+        "Check fan, coil and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3",
+       "title": "Short cycling",
+       "meaning": "Compressor runs only briefly.",
+       "causes": [
+        "Intermittent thermostat demand",
+        "Bad time delay relay or control board"
+       ],
+       "checks": [
+        "Check thermostat wiring and control"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "Locked rotor",
+       "meaning": "Compressor not starting.",
+       "causes": [
+        "Failed run capacitor",
+        "Low line voltage",
+        "Liquid in compressor",
+        "Seized bearings"
+       ],
+       "checks": [
+        "Check capacitor and voltage"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "5",
+       "title": "Open circuit",
+       "meaning": "No compressor current.",
+       "causes": [
+        "Disconnect or breaker open",
+        "Contactor failed open",
+        "Manual-reset HPS open",
+        "Damaged windings"
+       ],
+       "checks": [
+        "Check power path and windings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "6",
+       "title": "Open start circuit",
+       "meaning": "Current only in run circuit.",
+       "causes": [
+        "Failed run capacitor",
+        "Open start wiring",
+        "Damaged start winding"
+       ],
+       "checks": [
+        "Check capacitor, S wiring and windings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "7",
+       "title": "Open run circuit",
+       "meaning": "Current only in start circuit.",
+       "causes": [
+        "Open run wiring",
+        "Damaged run winding"
+       ],
+       "checks": [
+        "Check R wiring and windings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "8",
+       "title": "Welded contactor",
+       "meaning": "Compressor runs all the time.",
+       "causes": [
+        "Contactor failed closed",
+        "Thermostat demand not connected to module"
+       ],
+       "checks": [
+        "Replace contactor; check Y wiring to module"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "9",
+       "title": "Low voltage",
+       "meaning": "Control circuit below 17 VAC.",
+       "causes": [
+        "Overloaded transformer",
+        "Low line voltage"
+       ],
+       "checks": [
+        "Check transformer load and line voltage"
+       ],
+       "severity": "warning"
       }
      ]
     }

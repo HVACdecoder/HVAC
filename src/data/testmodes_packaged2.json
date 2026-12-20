@@ -40,6 +40,30 @@
    "source": "https://tahoeweb.daikinapplied.com/api/general/DownloadDocumentByName/media/OM1407.pdf/"
   },
   {
+   "equipmentId": "icp-rtu-igc",
+   "prefixes": [
+    "RGG",
+    "RDG",
+    "RGF",
+    "RGW",
+    "RGS"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf"
+  },
+  {
+   "equipmentId": "icp-rtu-a2l-rdb",
+   "prefixes": [
+    "RGG",
+    "RAG",
+    "RDG",
+    "RHG",
+    "RGF",
+    "RAF",
+    "RHF"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf"
+  },
+  {
    "equipmentId": "lennox-rtu-m3-prodigy2-more",
    "prefixes": [
     "LGH",
@@ -73,6 +97,36 @@
     "LCH074U"
    ],
    "source": "https://www.lennox.com/dA/526b549aa6/507242-07f.pdf (2.2.5.1 Energence LC/LG -036 through -074U: fully variable compressor)"
+  },
+  {
+   "equipmentId": "nordyne-pkg-r4-r6gd-hsi",
+   "prefixes": [
+    "R4GA",
+    "R4GC",
+    "R4GD",
+    "R4GE",
+    "R4GM",
+    "GR4GM",
+    "R6GD",
+    "DF6SE"
+   ],
+   "source": "https://files.rheem.com/LiteratureArchive/7082130.pdf"
+  },
+  {
+   "equipmentId": "nordyne-pkg-r4gn-dsi",
+   "prefixes": [
+    "R4GN",
+    "GR4GN"
+   ],
+   "source": "https://files.rheem.com/LiteratureArchive/708243f.pdf"
+  },
+  {
+   "equipmentId": "nordyne-pkg-q4se-comfort-alert",
+   "prefixes": [
+    "Q4SE",
+    "GQ4SE"
+   ],
+   "source": "https://files.rheem.com/LiteratureArchive/708626b.pdf"
   },
   {
    "equipmentId": "trane-rtu-symbio700-diagnostics",
@@ -240,6 +294,25 @@
   },
   {
    "equipmentIds": [
+    "icp-rtu-a2l-rdb"
+   ],
+   "prefixes": [],
+   "name": "Leak dissipation system self-test (RDB Test button)",
+   "purpose": "Runs dissipation mode for 60 seconds to confirm the blower runs and heat/cool are locked out.",
+   "steps": [
+    "Power the unit; the RDB yellow LED must be steady (test only works with no RDB faults).",
+    "Remove the RDB dust cover; the Test button is above the COMM LED.",
+    "Press Test for about ONE second - dissipation mode runs 60 s.",
+    "Check: no call = fan on; cool call = compressor off, fan on; heat call = heat off, fan on."
+   ],
+   "exit": "Ends automatically after 60 seconds.",
+   "warnings": [
+    "Holding 5-29 s shows code history; 30 s or more gives code 6; 3 rapid presses clear history."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf (Leak Dissipation System Self-Test; Tables 8 and 10)"
+  },
+  {
+   "equipmentIds": [
     "lennox-rtu-m3-prodigy2-more",
     "lennox-rtu-energence-ultra-inverter"
    ],
@@ -256,6 +329,49 @@
     "Live electrical and rotating parts with panels open."
    ],
    "source": "https://www.lennox.com/dA/2b19b90e67/1069914%7E507241-07b.pdf (Menu Interface - SERVICE > TEST)"
+  },
+  {
+   "equipmentIds": [
+    "nordyne-pkg-q4se-comfort-alert"
+   ],
+   "prefixes": [
+    "Q4SE",
+    "GQ4SE"
+   ],
+   "name": "Forced defrost (TEST terminals)",
+   "purpose": "Puts the heat pump into defrost on demand to check the reversing valve and defrost operation.",
+   "steps": [
+    "Run the unit in heating (Y call present).",
+    "Short the two TEST terminals on the demand defrost board together for more than 9 seconds - the coil sensor does not need to be cold.",
+    "Remove the short."
+   ],
+   "exit": "Defrost ends after 13.7 minutes, when the coil reaches the terminate temperature, or when Y is removed.",
+   "warnings": [
+    "Live control box; short only the TEST terminals.",
+    "Board has a 5-minute anti-short-cycle delay."
+   ],
+   "source": "https://files.rheem.com/LiteratureArchive/708626b.pdf (Demand Defrost Control)"
+  },
+  {
+   "equipmentIds": [
+    "nordyne-pkg-q4se-comfort-alert"
+   ],
+   "prefixes": [
+    "Q4SE",
+    "GQ4SE"
+   ],
+   "name": "Comfort Alert installation check",
+   "purpose": "Verifies the Comfort Alert module sees compressor current and Y demand.",
+   "steps": [
+    "Remove power from the compressor and call for cooling - the red TRIP LED should light if 24 VAC is at Y.",
+    "Remove power from compressor and module, pull the wire from the module Y terminal, restore power and call for cooling - yellow ALERT should flash code 8.",
+    "Power down, reconnect Y, power up - the module flashes the previous code 8 for 1 minute, then goes out."
+   ],
+   "exit": "Restore normal wiring; the stored code clears after its 1-minute display.",
+   "warnings": [
+    "Disconnect power before moving wires."
+   ],
+   "source": "https://files.rheem.com/LiteratureArchive/708626b.pdf (Installation Verification)"
   },
   {
    "equipmentIds": [

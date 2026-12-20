@@ -1,3 +1,133 @@
 {
- "brands": []
+ "brands": [
+  {
+   "id": "icp",
+   "name": "ICP (Heil, Tempstar, Comfortmaker, Arcoaire, KeepRite)",
+   "aliases": [
+    "Heil",
+    "Tempstar",
+    "Comfortmaker",
+    "Arcoaire",
+    "KeepRite"
+   ],
+   "serial": [],
+   "model": [
+    {
+     "id": "icp-rtu-xvane",
+     "label": "ICP / KeepRite / Day & Night commercial rooftop (RGG, RAG, RDG, RHG, RGF, RGW, RHV...)",
+     "type": "Packaged rooftop unit",
+     "re": "^R(?<type>[GADH])(?<eff>[GFWV])(?<uln>G)?(?<cap>036|037|048|049|060|061|072|090|102|120|150|181|210|240|300|336)(?<volt>[KHLS])(?<heat>[0DEFGHLSRT])?",
+     "decode": {
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "G": "Gas heat / electric cooling",
+        "A": "Electric cooling (optional electric heat)",
+        "D": "Dual fuel heat pump with gas heat",
+        "H": "Heat pump"
+       }
+      },
+      "eff": {
+       "label": "Efficiency",
+       "map": {
+        "G": "High efficiency, X-Vane fan",
+        "F": "Standard efficiency, X-Vane fan",
+        "W": "High efficiency (17.4 SEER / 16.5 SEER2)",
+        "V": "Standard efficiency (14 SEER / 13.4 SEER2)"
+       }
+      },
+      "uln": {
+       "label": "Emissions",
+       "map": {
+        "G": "Ultra Low NOx (14 ng/J)"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "036": "3 ton",
+        "037": "3 ton",
+        "048": "4 ton",
+        "049": "4 ton",
+        "060": "5 ton",
+        "061": "5 ton",
+        "072": "6 ton",
+        "090": "7.5 ton",
+        "102": "8.5 ton",
+        "120": "10 ton",
+        "150": "12.5 ton",
+        "181": "15 ton",
+        "210": "17.5 ton",
+        "240": "20 ton",
+        "300": "25 ton",
+        "336": "27.5 ton"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "K": "208/230-1-60",
+        "H": "208/230-3-60",
+        "L": "460-3-60",
+        "S": "575-3-60"
+       }
+      },
+      "heat": {
+       "label": "Heating",
+       "map": {
+        "0": "No heat",
+        "D": "Low gas heat",
+        "E": "Medium gas heat",
+        "F": "High gas heat",
+        "G": "Ultra Low NOx low heat",
+        "H": "Ultra Low NOx high heat",
+        "L": "Low NOx low heat",
+        "S": "Low gas heat, stainless heat exchanger",
+        "R": "Medium gas heat, stainless heat exchanger",
+        "T": "High gas heat, stainless heat exchanger"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/RGG-036-060-02SI.pdf (Fig. 1 nomenclature); https://www.shareddocs.com/hvac/docs/1011/Public/0E/RDG-072-102-02SI.pdf (Fig. 1); https://www.shareddocs.com/hvac/docs/1011/Public/08/RGF-RAF21-210-336-01PD.pdf; https://www.shareddocs.com/hvac/docs/1011/Public/09/RGW-RAW21-037-061-03PD.pdf; https://www.shareddocs.com/hvac/docs/1011/Public/0B/RHV21-036-072-04PD.pdf",
+     "notes": "Heating letters depend on unit type (gas codes shown); check the unit nomenclature for electric heat units.",
+     "tests": [
+      {
+       "in": "RGG036LD2A0AAA",
+       "fields": {
+        "Unit type": "Gas heat / electric cooling",
+        "Efficiency": "High efficiency, X-Vane fan",
+        "Cooling capacity": "3 ton",
+        "Voltage": "460-3-60",
+        "Heating": "Low gas heat"
+       }
+      },
+      {
+       "in": "RDG072LS2A0AAE",
+       "fields": {
+        "Unit type": "Dual fuel heat pump with gas heat",
+        "Cooling capacity": "6 ton",
+        "Heating": "Low gas heat, stainless heat exchanger"
+       }
+      },
+      {
+       "in": "RGF210LD2A0AA",
+       "fields": {
+        "Efficiency": "Standard efficiency, X-Vane fan",
+        "Cooling capacity": "17.5 ton"
+       }
+      },
+      {
+       "in": "RHV060L0DA0A",
+       "fields": {
+        "Unit type": "Heat pump",
+        "Efficiency": "Standard efficiency (14 SEER / 13.4 SEER2)",
+        "Heating": "No heat"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }
