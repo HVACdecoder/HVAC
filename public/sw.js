@@ -13,10 +13,10 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "d8d431aec995";
+const VERSION = "12aea0fff0d8";
 const PRECACHE = [
-  ["./", "1f661706927b411f", 54382],
-  ["./about-tab.js", "9a8aa29daef67426", 9316],
+  ["./", "722dbf4ba9cff9a1", 54415],
+  ["./about-tab.js", "a0f85a0539dfff38", 10562],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
   ["./barcode/LICENSE-zxing-cpp.txt", "ff2caf147ba5d1ec", 11696],
@@ -25,7 +25,7 @@ const PRECACHE = [
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
   ["./data.json", "f47b779ba1db66a1", 1681658],
-  ["./decode-ui.js", "d25246dfb0e95deb", 239396],
+  ["./decode-ui.js", "8de7e50fea2d86f2", 248532],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "8036efe26f2d6ba5", 265077],
   ["./fonts/OFL-Archivo.txt", "c3c8402eec0e31dc", 4503],
@@ -37,6 +37,7 @@ const PRECACHE = [
   ["./icon-maskable-192.png", "1a434d06acd7ca56", 5435],
   ["./icon-maskable-512.png", "ebc0bc76e2679541", 15440],
   ["./icon.svg", "375c8c57a94a35f4", 405],
+  ["./learn.js", "9637edfbc4d3df8d", 8317],
   ["./manifest.webmanifest", "2c56bbc25bdac9c5", 1371],
   ["./manuals.json", "e67f826e3e9a8e33", 12225939],
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],

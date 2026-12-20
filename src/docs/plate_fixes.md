@@ -466,3 +466,63 @@ glue in `decode-ui.js` (`openCamera`, `takeFile`). The old **Take photo** / **Ch
   set `HVACNative.liveCamera = true` once the app grants `onPermissionRequest`).
 - Torch button only when the track reports `torch`; tap-to-focus only with `pointsOfInterest` / `single-shot` focus.
 - Test: `python3 site/test_camera.py [--shots DIR]` (fake camera fed a made-up plate video; 39 checks).
+
+## 8. Fix-it feedback: the scanner learns from the person's own corrections (app/learn.js)
+
+**What it does.** When a model or serial filled in from a photo is changed by the person and then used, and the
+change looks like a misread of what was read, the app remembers the mix-up on this phone and watches for it on later
+photos of that brand.
+
+- **Detecting a correction** (`learnCommit` in decode-ui.js). `ds.readOf[field]` holds what the photo read put in
+  the field: `read`, `raw` (the reader's own text, when the general look-alike fix changed it), `level` (ok / check /
+  guess), `conf` (the weighted backing of the read, `levelWhy.support`; in point mode, the count of exact reads),
+  `how` (`auto`, `camera` for "Scan with camera", `tap` or `box` for point mode) and the brand family. A correction
+  is committed when the person changed the field and then left it (`change`), picked the next photo, tapped Clear or
+  left Decode (all through `shareFinish`), or edited a point read before **Use this …**. Only changes the person made
+  count (a field still holding an earlier unit's number isn't one). Editing the same field again replaces the earlier
+  correction for it, so it never counts twice.
+- **Only plausible misreads** (`HVACLearn.diff`): the same length with 1–3 characters changed (and no more than a
+  third of the characters), or exactly one character added or dropped. Anything else — another unit typed over it —
+  is ignored. Values shorter than 4 characters are ignored.
+- **Stored** (`localStorage['learn.v1']`): the last 300 corrections (`field, brandFamily, read, corrected, level,
+  ocrConfidence, how, kind, pairs`) and aggregated counts keyed `family|field|slot|from>to`. The slot is `L` when the
+  brand's formats only allow a letter there, `D` for a digit only, `X` for either or when the corrected value fits no
+  format (`slotClass`: the corrected value with that character swapped for a few letters and digits, checked against
+  the brand's formats). When the general look-alike fix had changed the character before it was shown (the reader saw
+  "8", the field showed "B", the person typed "S"), the reader's own pair (8 → S) is counted too. Brand family: the
+  brand on the plate or picked, else the one family the model fits, else the one family the corrected value fits, else `any`.
+- **Using it** (`learnedSwap` → `HVACLearn.suggest`). Only for a number that isn't sure (`level !== 'ok'`, and not a
+  value carried over as sure from an earlier read). Swaps learned for that family and field are tried most-backed first:
+  the 8 best single swaps and their pairs (≤ 36 candidates, no extra reads). Backing: same family and slot counts 1,
+  same family in an unknown slot 0.75, another slot 0.5, another family 0.25; a swap needs ≥ 0.5 to be tried. A
+  candidate is taken when it fits the brand's formats (and printed date, for a serial) better than the read; or, when
+  both fit equally, if every swap was backed at least once (≥ 0.75) and more often than the opposite fix, or if the
+  general look-alike fix had changed that character anyway. Fewer swaps win, then the better fit, then more backing.
+  - The result is **"check" at most** — never "sure". A read that was "guess" becomes "check" only if it had the backing
+    a "check" needs (2+ agreeing reads or support ≥ 2.3); otherwise it stays an offered "Possible serial".
+  - Status: "Changed the serial from 4518B76543 to 4518S76543 — you've fixed B vs S before." The read as seen stays one
+    tap away ("Use the read of the serial as seen: …"). Putting the original character back counts that learned pair
+    one less (`HVACLearn.weaken`) and is itself learned as a correction.
+  - Point mode does the same for a point read that isn't sure; the result sheet says "Read as … — changed to fit your earlier fixes".
+  - The scan's trace has `learned: {field: {from, to, swaps, levelBefore}}`.
+- **UI.** When a correction is learned, a small note at the bottom for 5 s: "Got it — will watch for B vs S on
+  Carrier serials." (for an added/dropped character: "Got it — noted the missed character in that serial."). About →
+  Settings has **Reading fixes remembered**: "N corrections remembered on this phone." with **Forget corrections**
+  (clears `learn.v1`; disabled when there is nothing to forget).
+- **Sharing.** Nothing is sent for learning by itself. When photo sharing is on, the training sample queued for that
+  photo carries `corrections: [{field, brandFamily, read, corrected, kind, pairs: ['B>S'], level, ocrConfidence, how}]`
+  and `learnedSwaps` (the scan's `trace.learned`, or null) in its JSON. Wi-Fi only and the queue work exactly as before;
+  with sharing off nothing is queued or sent (corrections are still remembered on the phone). Read-error reports also
+  include `corrections`. **Receiver:** `report-receiver/Code.gs` saves the posted JSON as `data.json` unchanged, so
+  the corrections are already stored with each sample — no redeploy needed. They don't appear in the log Sheet. To
+  get a column there, the change would be: in `doPost`, add
+  `(data.corrections || []).map(c => c.field + ' ' + c.read + '→' + c.corrected + ' (' + c.level + ', ' + c.how + ')').join('; ')`
+  to the `log(...)` row, and add a 'Corrections' header in `log()`. (Existing Sheets would need the header added by hand.)
+- **Files.** `app/learn.js` (new; loaded before decode-ui.js in index.html; precached by the build like every app
+  file), `app/decode-ui.js` (`slotClass`, `learnedSwap`, `learnCommit`, `learnNote`, the hook after the "how sure"
+  step in `scan`, point mode, `shareFinish`, `buildReport`), `app/about-tab.js` (Settings row).
+- **Test:** `python3 site/test_learn.py` (made-up Carrier-style plates drawn on the fly; 32 checks): diff rules;
+  read → edit → leave the field records the correction with family, read, corrected, level, confidence, how and a
+  letter slot; the note; a typed-over number isn't learned; a second, different plate with the same mix-up gets the
+  learned swap as "check" with the read-as-seen chip; a sure read is never changed; About count and Forget; sharing on
+  (held on cellular with Wi-Fi only, sent on Wi-Fi, JSON carries the correction) and sharing off (nothing sent).

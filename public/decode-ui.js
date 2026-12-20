@@ -541,6 +541,70 @@ function fitBrands(kind, v) {
   for (const b of LIB.brands) for (const r of b[kind] || []) if (kind === 'model' ? HVACDecoder.applyModel(r, v) : HVACDecoder.applySerial(r, v)) { out.add(b.id); break; }
   return out;
 }
+// ---------- fix-it feedback (learn.js): the person's own corrections of photo reads ----------
+// The slot class of position i of v in the brand's formats: 'D' only digits fit there, 'L' only letters, 'X' either
+// (or v fits no format, so it can't be told).
+function slotClass(kind, v, brand, i) {
+  if (!LIB || !(fitsRule(kind, v, brand) > 0)) return 'X';
+  const t = c => c === v[i] || fitsRule(kind, v.slice(0, i) + c + v.slice(i + 1), brand) > 0;
+  const d = [...'0158'].some(t) || /\d/.test(v[i]), l = [...'ASBOE'].some(t) || /[A-Z]/.test(v[i]);
+  return d && !l ? 'D' : l && !d ? 'L' : 'X';
+}
+// A learned look-alike swap for a read that isn't sure: taken when it fits the brand's formats better than the read,
+// or at least as well when the person's fixes back it (or the general look-alike fix had already changed that
+// character: the reader's own "8" shown as "B"). Never for a sure value (callers skip those), never more than "check".
+function learnedSwap(kind, c, brand, pd) {
+  if (!window.HVACLearn || !HVACLearn.count() || !c || !c.v) return null;
+  const fit = x => { const f = fieldsFit(kind, x, brand); return f > 0 ? f + (kind === 'serial' ? dateFit(x, brand, pd) : 0) : 0; };
+  const slot = (x, i) => slotClass(kind, x, brand, i), cur = fit(c.v);
+  const raw = c.fixedFrom && c.fixedFrom !== c.v ? HVACDecoder.clean(c.fixedFrom) : '';
+  const hit = HVACLearn.suggest(kind, c.v, brand || '', fit, slot);
+  if (hit && hit.v !== c.v) {
+    const generic = raw && raw.length === c.v.length && hit.swaps.every(s => raw[s.i] !== c.v[s.i]);
+    // (a read that fits as well either way: the person's fixes decide when each swap was made at least once for this
+    // brand family, and more often than the opposite fix)
+    const backed = hit.swaps.every(s => s.w >= 0.75 && s.w > HVACLearn.weight(kind, brand || '', s.to, s.from, slot(c.v, s.i)));
+    if (cur <= 0 ? hit.fit > 0 : hit.fit > cur + 0.3 || (hit.fit >= cur - 1e-9 && (generic || backed))) return hit;
+  }
+  if (raw) {
+    const h2 = HVACLearn.suggest(kind, raw, brand || '', fit, slot);
+    if (h2 && h2.v !== c.v && h2.fit > 0 && h2.fit >= cur - 1e-9) return h2;
+  }
+  return null;
+}
+const famLabel = id => { const b = LIB && id && LIB.brands.find(x => x.id === id); return b ? b.name.replace(/\s*\(.*?\)\s*/g, ' ').split('/')[0].trim() : ''; };
+// A field filled in from a photo read was changed and then used (left the field, picked the next photo, Clear, left
+// Decode): when the change looks like a misread of it, remember it. Editing the same field again replaces the earlier one.
+function learnCommit(k) {
+  const ro = ds.readOf && ds.readOf[k]; if (!ro || !window.HVACLearn) return;
+  const v = HVACDecoder.clean(ds[k] || '');
+  if (v === ro.lastV) return;
+  ro.lastV = v;
+  if (ro.entry) { HVACLearn.undo(ro.entry.id); ds.corrections = (ds.corrections || []).filter(x => x.id !== ro.entry.id); ro.entry = null; }
+  // (only a change the person made: a field still holding an earlier unit's number after a read that wasn't filled in isn't one)
+  if (!v || v === ro.read || !ro.touched) return;
+  const d = HVACLearn.diff(ro.read, v); if (!d) return;
+  let fam = ds.brand || ro.brand || '';
+  if (!fam && k === 'serial' && ds.model) { const fb = fitBrands('model', HVACDecoder.clean(ds.model)); if (fb.size === 1) fam = [...fb][0]; }
+  if (!fam) { const fb = fitBrands(k, v); if (fb.size === 1) fam = [...fb][0]; }
+  // a learned swap the person put back: that pair counts one less
+  for (const s of ro.learnedSwaps || []) if (v.length === ro.read.length && v[s.i] === s.from) HVACLearn.weaken(k, fam, s.from, s.to);
+  const slots = d.pairs.map(p => slotClass(k, v, fam, p.i));
+  const rawPairs = ro.raw && ro.raw.length === ro.read.length && d.kind === 'swap' ? d.pairs.filter(p => ro.raw[p.i] !== ro.read[p.i] && ro.raw[p.i] !== p.to).map((p, j) => ({ i: p.i, from: ro.raw[p.i], to: p.to, cls: slots[d.pairs.indexOf(p)] })) : [];
+  const e = HVACLearn.record({ field: k, brandFamily: fam, read: ro.read, corrected: v, level: ro.level, ocrConfidence: ro.conf, how: ro.how, slots, rawPairs });
+  if (!e) return;
+  ro.entry = e; (ds.corrections ||= []).push(e);
+  const where = (famLabel(fam) ? famLabel(fam) + ' ' : '') + k + 's';
+  learnNote(e.pairs.length ? `Got it — will watch for ${e.pairs.map(p => `${p.from} vs ${p.to}`).join(' and ')} on ${where}.` : `Got it — noted the ${e.kind === 'missed' ? 'missed' : 'extra'} character in that ${k}.`);
+}
+function learnNote(text) {
+  let el = document.getElementById('dec-learn-note');
+  if (!el) { el = document.createElement('div'); el.id = 'dec-learn-note'; el.setAttribute('role', 'status'); el.className = 'dec-learn-note';
+    el.style.cssText = 'position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:max-content;max-width:min(92vw,460px);padding:10px 14px;border-radius:12px;background:#073F2C;color:#fff;font-size:14px;line-height:1.35;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none';
+    document.body.appendChild(el); }
+  el.textContent = text; el.hidden = false;
+  clearTimeout(learnNote.t); learnNote.t = setTimeout(() => { el.hidden = true; }, 5000);
+}
 // ---------- rule-guided correction ----------
 // Rule-guided OCR correction: the cheapest string a decoder regex accepts, choosing each character from what was read
 // or a look-alike (cost per swap). Regex subset: literals, [..] classes, \d, groups (named / non-capturing),
@@ -1361,7 +1425,12 @@ async function runPoint(kind, bb, tap) {
     }
     live();
     bb = box;
-    zv.res = { kind, bb, ...res };
+    // fix-it feedback: the person's learned look-alike swaps, for a point read that isn't sure ("check" at most)
+    if (res.v && res.level !== 'ok') {
+      const hit = learnedSwap(kind, res, spotBrand(kind), ds.plateDate);
+      if (hit) res = { ...res, v: hit.v, fixedFrom: res.fixedFrom || res.v, fit: hit.fit, learned: hit, learnedFrom: res.v, level: res.level === 'check' || res.exact >= 1 ? 'check' : 'guess', alts: [res.v, ...res.alts.filter(a => a !== hit.v && a !== res.v)] };
+    }
+    zv.res = { kind, bb, tap: !!tap, ...res };
     if (self.__hvacDbg) self.__zvLast = { level: res.level, v: res.v, fixedFrom: res.fixedFrom, alts: res.alts, texts: res.texts, reads: res.reads.map(r => [r.v, +(r.w || 0).toFixed(2), r.src]), tilted: !!line, brand: ds.brand, crop: res.crop && res.crop.url, syms: (rs || []).map(r => (r.syms || []).map(x => x.c + Math.round(x.conf) + (x.loops != null ? "/" + x.loops : "")).join(" ")) };
     if (res.v) hist.push({ bb: box, reads: res.reads.filter(r => r.src === 'spot'), tap, line, fit: res.level === 'ok' || res.level === 'check' });
     if (!res.v) {
@@ -1371,7 +1440,7 @@ async function runPoint(kind, bb, tap) {
         : `<p class="zv-msg"><b>Couldn’t read it clearly</b> — ${res.fit > 0 ? 'this is the closest number in a known format' : `it doesn’t fit a known ${kind} format`}. Check every character against the close-up, or zoom in and point again.</p>`;
       sheet(`<div class="zv-res"><img class="zv-res-img" src="${esc(res.crop.url)}" alt="Close-up of the spot you picked">
         <label class="zv-res-l">${kind === 'model' ? 'Model' : 'Serial'} read here<input id="zv-val" value="${esc(res.v)}" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-        ${note}${res.fixedFrom ? `<p class="zv-msg">Read as ${esc(res.fixedFrom)} — corrected to fit a known ${kind} format.</p>` : ''}
+        ${note}${res.learned ? `<p class="zv-msg">Read as ${esc(res.learnedFrom)} — changed to fit your earlier fixes (${esc(res.learned.swaps.map(s => s.from + ' vs ' + s.to).join(', '))}).</p>` : res.fixedFrom ? `<p class="zv-msg">Read as ${esc(res.fixedFrom)} — corrected to fit a known ${kind} format.</p>` : ''}
         <div class="zv-row"><button class="zv-b zv-use" data-zv="use">Use this ${kind}</button><button class="zv-b" data-zv="again">Try again</button></div>
         ${res.alts.length ? `<div class="zv-alts"><span class="zv-msg">Other reads (tap to put in the box):</span>${res.alts.slice(0, 3).map(a => `<button class="zv-b zv-alt" data-zv-alt="${esc(a)}">${esc(a)}</button>`).join('')}</div>` : ''}</div>`);
       keepSelVisible();
@@ -1403,6 +1472,10 @@ document.addEventListener('click', e => {
     const r = zv.res, i = zv.o.querySelector('#zv-val'); if (!r) return;
     const v = i ? i.value : r.v, same = HVACDecoder.clean(v) === r.v;
     setField(r.kind, v, same ? r.box : r.bb, same ? r.crop : cropURL(ds.canvas, r.bb), 'point', { read: r.v, alts: r.alts, reads: r.texts, level: r.level });
+    // fix-it feedback: this point read is now what the field was "read" as; an edit in the sheet before Use is a fix of it
+    (ds.readOf ||= {})[r.kind] = { read: r.v, raw: r.fixedFrom ? HVACDecoder.clean(r.fixedFrom) : '', level: r.level, conf: r.exact || 0, how: r.tap ? 'tap' : 'box', brand: spotBrand(r.kind),
+      learnedSwaps: r.learned && r.learnedFrom && r.learnedFrom.length === r.v.length ? r.learned.swaps : null, touched: !same };
+    if (!same) learnCommit(r.kind);
     // a point read that wasn't sure stays marked for checking until it is edited (typing a different value counts)
     if (same && r.level && r.level !== 'ok') { (ds.unsure ||= {})[r.kind] = 'check'; draw(); }
     closeZoom();
@@ -1798,7 +1871,7 @@ async function photoFile(file) {
   }
 }
 async function scan(file, opts = {}) {
-  if (!opts.rotate && !opts.autoRot && !opts.tilt) { shareFinish('new photo'); SH.justOn = false; }
+  if (!opts.rotate && !opts.autoRot && !opts.tilt) { shareFinish('new photo'); SH.justOn = false; ds.corrections = []; ds.readOf = {}; }
   cancelScan();                                   // a new photo or a rotation replaces any scan still running
   const my = scanId, live = () => { if (my !== scanId) throw STALE; };
   // Rotating re-reads the same photo: remember the current read so a worse rotated read can't replace it.
@@ -2284,6 +2357,17 @@ async function scan(file, opts = {}) {
         return scan(file, { ...opts, first: null, tilt, carry: { why: `not sure, text at the labels ${aMax.toFixed(0)}° off level`, reads, dateCands, texts, brand: got.brand, boxes: sb, level: { ...level } } });
       }
     }
+    // Fix-it feedback: a number that isn't sure (or fits nothing) tries the person's own learned look-alike swaps,
+    // most-backed first. Taken only when it fits the brand's formats better; it is "check" at most, never "sure".
+    for (const k of ['model', 'serial']) {
+      const c = pick[k]; if (!c || !c.v || level[k] === 'ok' || locked[k]) continue;
+      const hit = learnedSwap(k, c, k === 'serial' ? serBrand : got.brand, pickDate(dateCands, null)); if (!hit) continue;
+      const lw = (trace.levelWhy || {})[k] || {};
+      (trace.learned ||= {})[k] = { from: c.v, to: hit.v, swaps: hit.swaps, levelBefore: level[k] };
+      pick[k] = { ...c, v: hit.v, fixedFrom: c.fixedFrom || c.v, fit: hit.fit, learned: hit, learnedFrom: c.v };
+      got[k] = hit.v;
+      level[k] = level[k] === 'check' || lw.n >= 2 || lw.support >= 2.3 ? 'check' : 'guess';
+    }
     const serDec = got.serial && HVACDecoder.decode(LIB, { serial: got.serial, brand: got.brand || '' }).serials[0];
     got.plateDate = pickDate(dateCands, serDec);
     trace.dates = dateCands;
@@ -2292,7 +2376,8 @@ async function scan(file, opts = {}) {
     for (const k of ['model', 'serial']) {
       const pk = pick[k]; raw[k] = pk && pk.fixedFrom || got[k];
       ds.readAlts[k] = pk ? pk.alts : [];
-      if (pk && pk.fixedFrom && pk.fixedFrom !== pk.v) fixNote += `Corrected the ${k} from ${pk.fixedFrom} to ${pk.v} to fit ${k === 'model' ? 'a known model format' : 'a known serial format'}. `;
+      if (pk && pk.learned) fixNote += `Changed the ${k} from ${pk.fixedFrom} to ${pk.v} — you’ve fixed ${pk.learned.swaps.map(s => s.from + ' vs ' + s.to).join(' and ')} before. `;
+      else if (pk && pk.fixedFrom && pk.fixedFrom !== pk.v) fixNote += `Corrected the ${k} from ${pk.fixedFrom} to ${pk.v} to fit ${k === 'model' ? 'a known model format' : 'a known serial format'}. `;
     }
     trace.reads = reads; trace.fixNote = fixNote; trace.picked = { model: got.model, serial: got.serial, brand: got.brand || '', plateDate: got.plateDate || null };
     // Close-ups come from the value's own characters (closest read first), never from a guess.
@@ -2347,14 +2432,20 @@ async function scan(file, opts = {}) {
     trace.boxes = boxes;
     if (prev && ds.trace) trace.earlier = ds.trace.earlier || { passes: ds.trace.passes, final: ds.trace.final, rotation: ds.trace.rotation };
     ds.trace = trace;   // the same object: the background step below adds to it
-    ds.unsure = {}; ds.guess = {}; ds.guessFits = {};
+    ds.unsure = {}; ds.guess = {}; ds.guessFits = {}; ds.readOf = {};
     for (const k of ['model', 'serial']) {
       if (!got[k]) continue;
       const same = prev && got[k] === prev[k] && prev.level;
       const lv = same ? ((pick[k] && pick[k].v === got[k] && level[k] === 'ok') || prev.level[k] === 'ok' ? 'ok' : 'check') : level[k] || 'check';
+      const lw = (trace.levelWhy || {})[k] || {}, pk = pick[k];
+      // what the photo read put here, for fix-it feedback (learnCommit) when the person changes it
+      ds.readOf[k] = { read: got[k], raw: pk && pk.fixedFrom ? HVACDecoder.clean(pk.fixedFrom) : '', level: lv, conf: +(lw.support || 0).toFixed(2), how: ds.capture ? 'camera' : 'auto',
+        brand: (k === 'serial' ? serBrand : got.brand) || got.brand || '', learnedSwaps: pk && pk.learned && pk.v === got[k] && pk.learnedFrom && pk.learnedFrom.length === got[k].length ? pk.learned.swaps : null };
       if (lv === 'guess') { ds.guess[k] = got[k]; ds.guessFits[k] = !!(pick[k] && pick[k].fit > 0); continue; }
       ds[k] = got[k];
       if (lv === 'check') ds.unsure[k] = 'check';
+      // a learned swap changed it: the read as the reader saw it stays one tap away
+      if (pk && pk.learned && pk.v === got[k] && pk.learnedFrom && !ds.alt[k]) ds.alt[k] = { v: pk.learnedFrom, box: boxes[k], crop: crops[k], asRead: true };
     }
     ds.scanned = { model: ds.model, serial: ds.serial };
     if (got.brand) { ds.brand = got.brand; ds.brandSrc = 'plate'; ds.brandName = ''; }
@@ -2626,7 +2717,7 @@ function buildReport(withPhoto) {
     fixNote: t.fixNote || '', status: ds.status || '',
     image: t.image ? { ...t.image, rotation: ds.photoRot || 0 } : null, boxes: Object.fromEntries(Object.entries(ds.boxes || {}).map(([k, b]) => [k, roundBox(b)])),
     passes: t.passes || [], reads: t.reads || null, dateCandidates: t.dates || [], earlier: t.earlier || null,
-    userFixes: ds.userFixes || [], ocrText: ds.ocrText || '', closeups,
+    userFixes: ds.userFixes || [], corrections: ds.corrections || [], ocrText: ds.ocrText || '', closeups,
     // charging info as read (subcooling target / refrigerant candidates) and how long each step took
     charging: { refrigerant: ds.refrig || null, scTarget: ds.scTarget || null, candidates: t.charge || null }, timing: t.perf || null,
     // how the photo was taken with "Scan with camera" (checks at the moment of capture, size, takePhoto or video frame)
@@ -2883,7 +2974,7 @@ function draw() {
     st.innerHTML = `${thumb}<div class="dec-prog"><p id="ocr-st" class="meta" role="status">${esc(progText())}</p><progress id="ocr-bar" max="1" value="${ds.overall || 0}" aria-label="Scan progress"></progress><button class="chip" id="dec-cancel">Cancel</button></div>`;
   } else {
     const alts = Object.entries(ds.alt || {}).filter(([k]) => ds.alt[k] && ds.alt[k].v !== ds[k]);
-    st.innerHTML = ds.status ? `${thumb}${ds.photo ? '<button class="chip" data-zoom="all">View whole photo · zoom</button> ' : ''}<p id="ocr-st" class="meta">${esc(ds.status)}</p>${ds.refining ? '<p class="meta dec-refine" role="status"><span class="dec-spin" aria-hidden="true"></span>Checking details… (date and charging info may still update)</p>' : ''}${alts.map(([k, a]) => `<button class="chip" data-use-alt="${k}">Use the rotated read of the ${k}: ${esc(a.v)}</button> `).join('')}${ds.file ? '<button class="chip" id="dec-rot">Rotate and read again</button>' : ''}${ds.ocrText ? `<details><summary class="meta">Text the reader saw</summary><pre class="dec-pre">${esc(ds.ocrText)}</pre></details>` : ''}` : '';
+    st.innerHTML = ds.status ? `${thumb}${ds.photo ? '<button class="chip" data-zoom="all">View whole photo · zoom</button> ' : ''}<p id="ocr-st" class="meta">${esc(ds.status)}</p>${ds.refining ? '<p class="meta dec-refine" role="status"><span class="dec-spin" aria-hidden="true"></span>Checking details… (date and charging info may still update)</p>' : ''}${alts.map(([k, a]) => `<button class="chip" data-use-alt="${k}">Use the ${a.asRead ? '' : 'rotated '}read of the ${k}${a.asRead ? ' as seen' : ''}: ${esc(a.v)}</button> `).join('')}${ds.file ? '<button class="chip" id="dec-rot">Rotate and read again</button>' : ''}${ds.ocrText ? `<details><summary class="meta">Text the reader saw</summary><pre class="dec-pre">${esc(ds.ocrText)}</pre></details>` : ''}` : '';
   }
   for (const k of ['model', 'serial']) {
     const el = document.getElementById('dec-' + k); if (el && document.activeElement !== el) el.value = ds[k];
@@ -2983,6 +3074,7 @@ function shareStart() {
   shareScan = ds.trace && (ds.model || ds.serial) ? { at: Date.now(), touched: false, done: false, read: { model: (ds.scanned && ds.scanned.model) || '', serial: (ds.scanned && ds.scanned.serial) || '' }, guess: { ...(ds.guess || {}) } } : null;
 }
 function shareFinish(why) {
+  learnCommit('model'); learnCommit('serial');
   const s = shareScan; if (!s || s.done || !shareOn() || !ds.canvas) return;
   if (!(ds.model || ds.serial)) return;
   if (!s.touched && Date.now() - s.at < 20000) return;   // not confirmed yet
@@ -2995,6 +3087,9 @@ function shareFinish(why) {
     brand: ds.brand || fin.brand || '', read: { model: s.read.model || s.guess.model || '', serial: s.read.serial || s.guess.serial || '' }, confirmed: conf,
     edited: { model: conf.model !== HVACDecoder.clean(s.read.model || ''), serial: conf.serial !== HVACDecoder.clean(s.read.serial || '') },
     readSource: (fin.src) || { model: 'ocr', serial: 'ocr' }, level: t.level || null, trigger: why,
+    // fix-it feedback: the person's changes to what the photo read, when they looked like misreads (learn.js)
+    corrections: (ds.corrections || []).map(c => ({ field: c.field, brandFamily: c.brandFamily, read: c.read, corrected: c.corrected, kind: c.kind, pairs: c.pairs.map(p => p.from + '>' + p.to), level: c.level, ocrConfidence: c.ocrConfidence, how: c.how })),
+    learnedSwaps: t.learned || null,
     conditions: { image: t.image || null, rotation: ds.photoRot || 0, autoRotated: !!ds.autoRot, crop: { w: crop.w, h: crop.h, box: crop.box }, path: t.perf && t.perf.path || '' },
     timing: t.perf ? { toResult: t.perf.toResult || 0, total: t.perf.total || 0, reads: t.perf.reads || 0 } : null,
     device: { platform: (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '', userAgent: navigator.userAgent, screen: `${screen.width}x${screen.height}@${devicePixelRatio || 1}` }
@@ -3077,7 +3172,7 @@ window.HVACShare = {
 window.redrawDecode = () => draw();
 window.__hvacDecodeState = () => ds;   // for tests and diagnostics
 window.__hvacT = {   // internals for the test scripts
-  getWorker, prepImage, rec, wordsOf, plateRead, textTilt, localLines, cropLine, readLine, warpPlan, warpCanvas, holeCheck, unglue, loadLib, MODEL_LABEL, SERIAL_LABEL, chargeInfo, readSpot, cropForRead, fixConfusions, cheapest, chooseValue, valuesIn, shareEnqueue: x => shareEnqueue(x), shareState: () => SH };
+  getWorker, prepImage, rec, wordsOf, plateRead, textTilt, localLines, cropLine, readLine, warpPlan, warpCanvas, holeCheck, unglue, loadLib, MODEL_LABEL, SERIAL_LABEL, chargeInfo, readSpot, cropForRead, fixConfusions, cheapest, chooseValue, valuesIn, shareEnqueue: x => shareEnqueue(x), shareState: () => SH, slotClass, learnedSwap };
 // Brand picker: one entry per brand name (Carrier, Bryant, Payne, Heil, Tempstar…), each selecting its decoder
 // family. Names come from each family's name and aliases; company-name variants ("Rheem Manufacturing Company") and
 // product lines ("Infinity", "Performance") are left out. A name in two families gets a short qualifier.
@@ -3153,9 +3248,10 @@ window.renderDecode = function (view) {
 };
 
 document.addEventListener('input', e => {
-  if (e.target.id === 'dec-model' || e.target.id === 'dec-serial') { const k = e.target.id.slice(4); ds[k] = e.target.value; if (ds.alt) delete ds.alt[k]; if (ds.unsure) delete ds.unsure[k]; if (ds.guess) delete ds.guess[k]; e.target.classList.remove('dec-unsure'); if (shareScan) shareScan.touched = true; clearTimeout(ds.t); ds.t = setTimeout(draw, 150); }
+  if (e.target.id === 'dec-model' || e.target.id === 'dec-serial') { const k = e.target.id.slice(4); ds[k] = e.target.value; if (ds.readOf && ds.readOf[k]) ds.readOf[k].touched = true; if (ds.alt) delete ds.alt[k]; if (ds.unsure) delete ds.unsure[k]; if (ds.guess) delete ds.guess[k]; e.target.classList.remove('dec-unsure'); if (shareScan) shareScan.touched = true; clearTimeout(ds.t); ds.t = setTimeout(draw, 150); }
 });
 document.addEventListener('change', e => {
+  if (e.target.id === 'dec-model' || e.target.id === 'dec-serial') learnCommit(e.target.id.slice(4));
   if (e.target.id === 'dec-brand') { const [id, name] = String(e.target.value || '').split('|'); ds.brand = id || ''; ds.brandName = name || ''; ds.brandSrc = 'picked'; draw(); }
   if ((e.target.id === 'dec-file' || e.target.id === 'dec-file2') && e.target.files[0]) { const f0 = e.target.files[0]; e.target.value = ''; ds.capture = null; takeFile(f0); }
 });
@@ -3181,7 +3277,7 @@ document.addEventListener('click', e => {
   // tap a table row or a colored part of the number: outline the matching characters / rows
   const mk = e.target.closest('.dec-card [data-a]'); if (mk) { markSeg(mk); return; }
   const t = e.target.closest('button'); if (!t) return;
-  if (t.id === 'dec-clear') { shareFinish('clear'); shareScan = null; cancelScan(); Object.assign(ds, { refrig: null, scTarget: null, model: '', serial: '', brand: '', brandName: '', img: null, status: '', ocrText: '', file: null, photo: null, photoW: 0, crops: {}, boxes: {}, plateDate: null, alt: {}, busy: false, canvas: null, words: [], trace: null, scanned: null, userFixes: [], readAlts: {}, unsure: {}, guess: {}, autoRot: 0 }); draw(); }
+  if (t.id === 'dec-clear') { shareFinish('clear'); shareScan = null; cancelScan(); Object.assign(ds, { readOf: {}, corrections: [], refrig: null, scTarget: null, model: '', serial: '', brand: '', brandName: '', img: null, status: '', ocrText: '', file: null, photo: null, photoW: 0, crops: {}, boxes: {}, plateDate: null, alt: {}, busy: false, canvas: null, words: [], trace: null, scanned: null, userFixes: [], readAlts: {}, unsure: {}, guess: {}, autoRot: 0 }); draw(); }
   if (t.id === 'dec-cancel') { cancelScan(); ds.status = ds.photo ? 'Scan cancelled — kept the earlier read.' : 'Scan cancelled. Pick the photo again, or type the numbers in.'; if (!ds.photo) { ds.img = null; ds.ocrText = ''; } draw(); }
   if (t.id === 'dec-cam') openCamera();
   if (t.id === 'dec-colors') colorsPanel();
@@ -3192,7 +3288,7 @@ document.addEventListener('click', e => {
     window.openTool && window.openTool('pt-chart');
   }
   if (t.dataset.zoom) openZoom(t.dataset.zoom === 'all' ? null : t.dataset.zoom);
-  if (t.dataset.useAlt) { const k = t.dataset.useAlt, a = ds.alt && ds.alt[k]; if (a) { ds[k] = a.v; ds.boxes[k] = a.box; ds.crops[k] = a.crop; delete ds.alt[k]; ds.status = `Using the rotated read of the ${k}. ` + ds.status.replace(/^.*?(Check the numbers)/, '$1'); draw(); } }
+  if (t.dataset.useAlt) { const k = t.dataset.useAlt, a = ds.alt && ds.alt[k]; if (a) { ds[k] = a.v; if (ds.readOf && ds.readOf[k]) ds.readOf[k].touched = true; ds.boxes[k] = a.box; ds.crops[k] = a.crop; delete ds.alt[k]; ds.status = `Using the ${a.asRead ? 'read of the ' + k + ' as seen' : 'rotated read of the ' + k}. ` + ds.status.replace(/^.*?(Check the numbers)/, '$1'); draw(); } }
   if (t.id === 'dec-rot' && ds.file && !ds.busy) { ds.rot = (ds.rot + 90) % 360; scan(ds.file, { rotate: true }); }
   if (t.dataset.useGuess) { const k = t.dataset.useGuess, g = ds.guess && ds.guess[k]; if (g) { ds[k] = g; delete ds.guess[k]; if (ds.unsure) delete ds.unsure[k]; (ds.userFixes ||= []).push({ field: k, how: 'guess', from: '', to: g, time: new Date().toISOString() }); if (shareScan) shareScan.touched = true; draw(); } }
   if (t.dataset.codes) window.openBrand && window.openBrand(t.dataset.codes);

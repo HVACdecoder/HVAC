@@ -1,4 +1,5 @@
-/* About tab: a note from the developer, photo-sharing and other settings, install & offline, and help.
+/* About tab: a note from the developer, photo-sharing and other settings (incl. the fix-it corrections count and
+   "Forget corrections", window.HVACLearn from learn.js), install & offline, and help.
    Photo-sharing settings live in localStorage ('share.enabled', default off; 'share.wifiOnly', default on).
    decode-ui.js reads the same keys and, when present, window.HVACShare provides { status(), sendNow(), refresh() }. */
 (function () {
@@ -42,6 +43,22 @@ iPhone photos wait until you tap Send now. Each photo is roughly 200–500 KB.</
 ${waiting}</div>`;
   }
 
+  // Fix-it feedback (learn.js): how many of the person's own read corrections this phone remembers
+  function learnRow() {
+    const L = window.HVACLearn; if (!L) return '';
+    const n = L.count();
+    return `<div class="tg" id="abt-learn" style="align-items:center"><span style="flex:1"><b>Reading fixes remembered</b>
+<span class="meta" id="abt-learn-n">${n ? `${n} correction${n === 1 ? '' : 's'} remembered on this phone.` : 'No corrections remembered yet.'} When you fix a misread model or serial,
+the scanner remembers the mix-up (like 8 vs S) for that brand and checks for it on later photos. Stays on this phone.</span></span>
+<button class="chip" id="abt-learn-forget"${n ? '' : ' disabled'}>Forget corrections</button></div>`;
+  }
+  document.addEventListener('click', e => {
+    if (!(e.target.closest && e.target.closest('#abt-learn-forget')) || !window.HVACLearn) return;
+    window.HVACLearn.forget();
+    const r = document.getElementById('abt-learn'); if (r) r.outerHTML = learnRow();
+    const m = document.getElementById('abt-learn-n'); if (m) m.textContent = 'Forgotten — no corrections remembered now.';
+  });
+
   function drawPlaces() {
     const el = document.getElementById('abt-places'); if (!el || !window.HVACPlaces) return;
     const P = window.HVACPlaces, l = P.list(), a = P.active();
@@ -63,6 +80,7 @@ ${l.map((p, i) => `<div class="tg" style="align-items:center"><label style="flex
 <div class="card"><div class="tg" style="align-items:center"><span style="flex:1"><b>Appearance</b></span>
 <span class="seg" role="group" aria-label="Appearance">${['auto', 'light', 'dark'].map(t => `<button data-abt-theme="${t}" aria-pressed="${t === theme}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</span></div>
 <div class="tg" style="align-items:center"><span style="flex:1"><b>Your state</b><span class="meta">Shows nearby supply houses first under "Where to get parts". Stays on this phone.</span></span><select id="abt-state"><option value="">Not set</option>${['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'].map(x => `<option${x === (localStorage.getItem('parts.state') || '') ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
+${learnRow()}
 <div class="tg"><span><b>Number colors</b><span class="meta">Change the colors used for each part of a model or serial number from Decode → Colors.</span></span></div></div>
 <h3>Saved places</h3><div class="card" id="abt-places"></div>
 <h3>Install &amp; offline</h3><div id="abt-install"></div>
