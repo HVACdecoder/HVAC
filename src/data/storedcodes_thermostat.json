@@ -190,6 +190,23 @@
    ],
    "notes": "Lifetime counters live on the equipment board, so they move with the board.",
    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/03/II-SYSTXBBEC-08.pdf"
+  },
+  {
+   "equipmentIds": [
+    "lennox-smart-thermostat-system-alerts"
+   ],
+   "status": "full-history",
+   "where": "Thermostat Notifications \u2013 active and cleared alerts (Dealer Control Center / Service Support Center)",
+   "how": [
+    "Menu > Settings > Advanced Settings > View Dealer Control Center (S40: View Service Support Center) > Notifications",
+    "Review both Active and Cleared alerts; open one for its code, description and unit",
+    "Homeowner view: Notifications screen"
+   ],
+   "clear": [
+    "Alerts that need manual clearing: select the code in Dealer Control Center > Notifications and press Clear"
+   ],
+   "notes": "Count of stored cleared alerts isn't stated; dealer emails/LennoxPros dashboard also log alerts when enabled.",
+   "source": "https://www.lennox.com/dA/362e5e320f/507536-08d.pdf"
   }
  ]
 }

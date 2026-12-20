@@ -2062,6 +2062,581 @@
    ]
   },
   {
+   "id": "lennox",
+   "name": "Lennox",
+   "family": [
+    "Allied",
+    "Armstrong Air",
+    "Ducane"
+   ],
+   "equipment": [
+    {
+     "id": "lennox-smart-thermostat-system-alerts",
+     "type": "thermostat",
+     "name": "Lennox iComfort / Smart thermostats (S30, E30, M30, S40, E40, M40, L40) \u2013 system & thermostat alert codes",
+     "models": [
+      "S30",
+      "E30",
+      "M30",
+      "S40",
+      "E40",
+      "M40",
+      "L40",
+      "19V30",
+      "20A65",
+      "15Z69",
+      "22V25",
+      "iComfort S30",
+      "iComfort E30",
+      "iComfort M30"
+     ],
+     "codeDisplay": "Alert code with text in Notifications (homeowner screen) and Dealer Control Center/Service Support Center > Notifications; smart hub status LED",
+     "codes": [
+      {
+       "code": "10",
+       "title": "Unknown device detected",
+       "meaning": "A new communicating device appeared after commissioning; the thermostat soft-disables it (double lines on 7-segment displays, 3 s on/1 s off green LED on EIM/damper module).",
+       "causes": [
+        "Device added after setup"
+       ],
+       "checks": [
+        "Re-detect equipment: S30/E30/M30 Menu > Settings > Advanced Settings > View Dealer Control Center > Equipment > Reset All Equipment; S40/E40/M40/L40 View Service Support Center > Equipment Setting > Reset > Reset HVAC Equipment"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "11",
+       "title": "Missing device",
+       "meaning": "The thermostat can't find a previously installed component.",
+       "causes": [
+        "Device unpowered",
+        "Comm wiring open",
+        "Non-Lennox-communicating device"
+       ],
+       "checks": [
+        "Check R, i+, i-, C at the thermostat/mag-mount, smart hub and every communicating device",
+        "Ohm the wires for continuity",
+        "Cycle power \u2013 indoor unit first, then thermostat",
+        "Re-detect equipment: S30/E30/M30 Menu > Settings > Advanced Settings > View Dealer Control Center > Equipment > Reset All Equipment; S40/E40/M40/L40 View Service Support Center > Equipment Setting > Reset > Reset HVAC Equipment"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "12",
+       "title": "Indoor unit not detected",
+       "meaning": "No Lennox communicating indoor unit found.",
+       "causes": [
+        "Indoor unit unpowered",
+        "R/i+/i-/C wiring fault",
+        "EIM not configured as furnace/air handler"
+       ],
+       "checks": [
+        "Check R, i+, i-, C at the thermostat/mag-mount, smart hub and every communicating device",
+        "Ohm the wires for continuity",
+        "Cycle power \u2013 indoor unit first, then thermostat",
+        "Verify EIM configuration with non-communicating indoor units",
+        "Re-detect equipment: S30/E30/M30 Menu > Settings > Advanced Settings > View Dealer Control Center > Equipment > Reset All Equipment; S40/E40/M40/L40 View Service Support Center > Equipment Setting > Reset > Reset HVAC Equipment"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "13",
+       "title": "Duplicate comfort sensor ID",
+       "meaning": "More than one thermostat/indoor/outdoor unit of the same type found ('Too Many Devices of the Same Type').",
+       "causes": [
+        "Duplicate equipment on the bus"
+       ],
+       "checks": [
+        "Remove duplicate device",
+        "Re-detect equipment: S30/E30/M30 Menu > Settings > Advanced Settings > View Dealer Control Center > Equipment > Reset All Equipment; S40/E40/M40/L40 View Service Support Center > Equipment Setting > Reset > Reset HVAC Equipment"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "14",
+       "title": "Too many devices of the same type",
+       "meaning": "More than one thermostat, indoor or outdoor unit is on the system.",
+       "causes": [
+        "Duplicate equipment on the bus"
+       ],
+       "checks": [
+        "Remove duplicate device",
+        "Re-detect equipment: S30/E30/M30 Menu > Settings > Advanced Settings > View Dealer Control Center > Equipment > Reset All Equipment; S40/E40/M40/L40 View Service Support Center > Equipment Setting > Reset > Reset HVAC Equipment"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "15",
+       "title": "Parameter mismatch",
+       "meaning": "Incorrect parameter settings detected (dealer information).",
+       "causes": [
+        "Bad configuration"
+       ],
+       "checks": [
+        "Reset and recommission the system"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "20",
+       "title": "Protocol upgrade required",
+       "meaning": "Thermostat firmware must be updated to work with a system device.",
+       "causes": [
+        "Old firmware"
+       ],
+       "checks": [
+        "Update thermostat firmware"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "21",
+       "title": "Incompatible equipment",
+       "meaning": "Components can't work together (e.g. single-stage non-variable furnace with a modulating outdoor unit).",
+       "causes": [
+        "Incompatible matchup"
+       ],
+       "checks": [
+        "Use compatible equipment"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "29",
+       "title": "High temperature protection",
+       "meaning": "Heating is blocked because indoor temperature is very high (above 90 \u00b0F).",
+       "causes": [
+        "Heating stuck on (e.g. reversing valve)",
+        "Sensor inaccurate"
+       ],
+       "checks": [
+        "Check heating equipment is not stuck on",
+        "Check thermostat sensor accuracy"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "30",
+       "title": "Low temperature protection",
+       "meaning": "Cooling is blocked until indoor temperature is above 40 \u00b0F.",
+       "causes": [
+        "Cooling stuck on",
+        "Sensor inaccurate"
+       ],
+       "checks": [
+        "Check cooling equipment is not stuck on",
+        "Check thermostat sensor accuracy"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "31",
+       "title": "Lost communication with device",
+       "meaning": "A component (indoor, EIM, damper module, outdoor) hasn't communicated for 3+ minutes.",
+       "causes": [
+        "Comm wiring",
+        "Float switch in series with R tripped",
+        "Freezestat open"
+       ],
+       "checks": [
+        "Check R, i+, i-, C at the thermostat/mag-mount, smart hub and every communicating device",
+        "Ohm the wires for continuity",
+        "Cycle power \u2013 indoor unit first, then thermostat",
+        "Check condensate float switch and freezestat"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "32",
+       "title": "Device resetting",
+       "meaning": "A component is resetting itself (power outage/fluctuation).",
+       "causes": [
+        "Overloaded transformer",
+        "Low 24 VAC"
+       ],
+       "checks": [
+        "Check transformer amp draw and 24 VAC at the device",
+        "Replace control if it keeps resetting"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "34",
+       "title": "Must program unit capacity",
+       "meaning": "Thermostat doesn't know the indoor/outdoor unit tonnage.",
+       "causes": [
+        "Unit control missing capacity setting"
+       ],
+       "checks": [
+        "Power down thermostat, program capacity at the unit control, reconnect",
+        "Re-detect equipment: S30/E30/M30 Menu > Settings > Advanced Settings > View Dealer Control Center > Equipment > Reset All Equipment; S40/E40/M40/L40 View Service Support Center > Equipment Setting > Reset > Reset HVAC Equipment"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "35",
+       "title": "Incorrect operation of device",
+       "meaning": "A device was disabled by its own lockout, or electrical noise when the contactor coil energizes.",
+       "causes": [
+        "Unit lockout",
+        "Contactor coil noise"
+       ],
+       "checks": [
+        "Check the unit's own code",
+        "Add a transient voltage suppressor across the contactor coil (per Lennox note)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "36",
+       "title": "Heating when not requested",
+       "meaning": "Heat has run 15+ minutes with no heat demand.",
+       "causes": [
+        "Stuck relay/valve",
+        "Mis-wiring"
+       ],
+       "checks": [
+        "Run Diagnostics and compare with actual operation",
+        "Check heating equipment"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "37",
+       "title": "Cooling when not requested",
+       "meaning": "Cooling has run 15+ minutes with no cooling demand.",
+       "causes": [
+        "Stuck contactor",
+        "Mis-wiring"
+       ],
+       "checks": [
+        "Run Diagnostics and compare with actual operation",
+        "Check cooling equipment"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "38",
+       "title": "Not heating when requested",
+       "meaning": "Heating couldn't start for 45+ minutes; system goes off-line 60 min then retries.",
+       "causes": [
+        "Heating equipment lockout"
+       ],
+       "checks": [
+        "Run Diagnostics",
+        "Check for other alert codes and the heating equipment"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "39",
+       "title": "No cooling when requested",
+       "meaning": "Cooling couldn't start for 45+ minutes; system goes off-line 60 min then retries.",
+       "causes": [
+        "Cooling equipment lockout"
+       ],
+       "checks": [
+        "Run Diagnostics",
+        "Check for other alert codes and the cooling equipment"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "105",
+       "title": "Wiring issue / communication problem",
+       "meaning": "Communication errors on the bus.",
+       "causes": [
+        "Loose/poorly spliced wires",
+        "Unused conductors not tied to C",
+        "Induced voltage from line-voltage runs",
+        "Float switch wiring"
+       ],
+       "checks": [
+        "Tie unused conductors to C at indoor board",
+        "Check terminals and splices",
+        "Disconnect devices and add back one at a time",
+        "Measure induced AC voltage to C (over 1.2 VAC must be fixed); rewire with shielded or separate 18/2 if needed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "115",
+       "title": "Low secondary (24 VAC) voltage",
+       "meaning": "24 VAC at a component is below 18\u201330 VAC range.",
+       "causes": [
+        "Overloaded transformer",
+        "Power-robbing accessories"
+       ],
+       "checks": [
+        "Measure 24 VAC",
+        "Remove extra loads or add a larger transformer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "116",
+       "title": "High secondary (24 VAC) voltage",
+       "meaning": "24 VAC at the furnace/air handler is too high.",
+       "causes": [
+        "Line voltage high",
+        "Wrong transformer tap"
+       ],
+       "checks": [
+        "Check line voltage and transformer"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "117",
+       "title": "Poor ground",
+       "meaning": "Reporting unit has poor earth ground.",
+       "causes": [
+        "Bad ground"
+       ],
+       "checks": [
+        "Provide proper earth ground"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "120",
+       "title": "Unresponsive device",
+       "meaning": "A component was slow to respond (often the outdoor unit); usually clears by itself.",
+       "causes": [
+        "Voltage leaking in the cable bundle"
+       ],
+       "checks": [
+        "Land only R, then check other conductors to C in AC volts (over 1.2 VAC needs fixing)"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "124",
+       "title": "Thermostat lost communication to Smart Hub",
+       "meaning": "Thermostat lost communication with a component for 3+ minutes; operations stop until heartbeat returns.",
+       "causes": [
+        "Wiring",
+        "Float switch breaking common to outdoor unit"
+       ],
+       "checks": [
+        "Check R, i+, i-, C at the thermostat/mag-mount, smart hub and every communicating device",
+        "Ohm the wires for continuity",
+        "Cycle power \u2013 indoor unit first, then thermostat",
+        "Use an isolation relay for float switches"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "125",
+       "title": "Control hardware problem",
+       "meaning": "Hardware problem on a component control.",
+       "causes": [
+        "EIM jumper R\u2013W2 present",
+        "PureAir jumper missing",
+        "Failed control"
+       ],
+       "checks": [
+        "Check jumpers",
+        "Replace control if persistent"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "126",
+       "title": "Control internal communication problem",
+       "meaning": "Internal problem on a component control (or zone persistently away from setpoint).",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Usually self-resets; replace control if persistent"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "130",
+       "title": "Configuration jumper missing",
+       "meaning": "Configuration jumper missing on EIM or air handler board (non-communicating applications).",
+       "causes": [
+        "Jumper missing"
+       ],
+       "checks": [
+        "Install the jumper; set EIM as heat pump, furnace or air handler"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "610",
+       "title": "Low room temperature detected",
+       "meaning": "Room is below the freeze-alert setting (30\u201350 \u00b0F, default 40 \u00b0F); homeowner and dealer notified.",
+       "causes": [
+        "Heating failure"
+       ],
+       "checks": [
+        "Check heating operation"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "611",
+       "title": "High room temperature detected",
+       "meaning": "Room is above the heat-alert setting (80\u2013100 \u00b0F, default 90 \u00b0F).",
+       "causes": [
+        "Cooling failure"
+       ],
+       "checks": [
+        "Check cooling operation"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "700",
+       "title": "Thermostat temperature sensor problem",
+       "meaning": "HD display internal temperature sensor not working right.",
+       "causes": [
+        "Draft from wall cavity",
+        "Display fault"
+       ],
+       "checks": [
+        "Reseat display on mag-mount",
+        "Seal hole behind mag-mount",
+        "Run Reset All; replace HD display if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "701",
+       "title": "Thermostat temperature above limit",
+       "meaning": "Display reads above its fixed 99 \u00b0F limit.",
+       "causes": [
+        "Hot location",
+        "Sensor fault"
+       ],
+       "checks": [
+        "Cool the thermostat area",
+        "Run Reset All; replace display/mag-mount if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "703",
+       "title": "Thermostat humidity sensor problem",
+       "meaning": "Humidity sensor damaged or data corrupted.",
+       "causes": [
+        "Sensor fault"
+       ],
+       "checks": [
+        "System reset; replace thermostat if it persists"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "3000",
+       "title": "Replace filter 1",
+       "meaning": "Filter 1 maintenance reminder.",
+       "causes": [
+        "Reminder timer"
+       ],
+       "checks": [
+        "Replace filter; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3001",
+       "title": "Replace filter 2",
+       "meaning": "Filter 2 maintenance reminder.",
+       "causes": [
+        "Reminder timer"
+       ],
+       "checks": [
+        "Replace filter; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3002",
+       "title": "Replace humidifier pad",
+       "meaning": "Humidifier pad reminder.",
+       "causes": [
+        "Reminder timer"
+       ],
+       "checks": [
+        "Replace pad; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3003",
+       "title": "Replace UV bulb",
+       "meaning": "UV lamp reminder.",
+       "causes": [
+        "Reminder timer"
+       ],
+       "checks": [
+        "Replace bulb; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3004",
+       "title": "Maintenance reminder",
+       "meaning": "General maintenance reminder.",
+       "causes": [
+        "Reminder timer"
+       ],
+       "checks": [
+        "Schedule service; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "3005",
+       "title": "PureAir maintenance",
+       "meaning": "PureAir maintenance reminder.",
+       "causes": [
+        "Reminder timer"
+       ],
+       "checks": [
+        "Service PureAir; reset reminder"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "65537",
+       "title": "Missing base",
+       "meaning": "Mag-mount/base not detected and alarm 65538 raised 30+ times; amber LED on smart hub.",
+       "causes": [
+        "Mag-mount not wired/mounted before power-up"
+       ],
+       "checks": [
+        "Mount and wire mag-mount before powering the smart hub"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "65538",
+       "title": "Missing base (dealer info)",
+       "meaning": "Base not detected for 30 s; amber LED on smart hub.",
+       "causes": [
+        "Display not on base"
+       ],
+       "checks": [
+        "Seat display on mag-mount"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://www.lennox.com/dA/d89d9db1dd/100017c.pdf",
+      "https://www.lennox.com/dA/362e5e320f/507536-08d.pdf"
+     ],
+     "notes": "Equipment alert codes (furnace, air handler, outdoor unit, e.g. 200s\u2013400s) are in the Lennox equipment code sets. Some codes need manual clearing in Dealer Control Center > Notifications."
+    }
+   ]
+  },
+  {
    "id": "google-nest",
    "name": "Google Nest",
    "family": [

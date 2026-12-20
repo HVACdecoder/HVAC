@@ -160,6 +160,18 @@
     "SYSTXBBECN"
    ],
    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/08/SYSTXCCITC-07SI.pdf"
+  },
+  {
+   "equipmentId": "lennox-smart-thermostat-system-alerts",
+   "prefixes": [
+    "19V30",
+    "20A65",
+    "15Z69",
+    "12X98",
+    "15X98",
+    "12X99"
+   ],
+   "source": "https://www.lennox.com/dA/362e5e320f/507536-08d.pdf"
   }
  ],
  "modes": [
@@ -489,6 +501,39 @@
    ],
    "exit": "Press DONE, or 15 minutes with no key press",
    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/TP-PAC-07SI.pdf"
+  },
+  {
+   "equipmentIds": [
+    "lennox-smart-thermostat-system-alerts"
+   ],
+   "prefixes": [
+    "19V30",
+    "20A65",
+    "15Z69"
+   ],
+   "name": "Dealer Control Center \u2013 Tests & Diagnostics (S30/E30/M30)",
+   "purpose": "Automated or manual system tests (results saved to the installation report) and live diagnostics of indoor, outdoor and zoning components.",
+   "steps": [
+    "Home screen: Menu > Settings > Advanced Settings > View Dealer Control Center (Wi-Fi models: press and hold the Lennox logo 5 s)",
+    "Tests: choose Automated (runs unattended, report goes to LennoxPros) or Manual (results show next to each item; Continue to the next set)",
+    "Diagnostics: start diagnostics to run and watch each communicating component; Stop Diagnostics pauses"
+   ],
+   "exit": "Done, then the back arrow to leave the Dealer Control Center",
+   "source": "https://www.lennox.com/dA/362e5e320f/507536-08d.pdf"
+  },
+  {
+   "equipmentIds": [
+    "lennox-smart-thermostat-system-alerts"
+   ],
+   "prefixes": [],
+   "name": "Service Support Center \u2013 Diagnostics (S40/E40/M40)",
+   "purpose": "Runs the system in diagnostic mode to confirm equipment matches the commanded operation.",
+   "steps": [
+    "Menu > Settings > Advanced Settings > View Service Support Center",
+    "Open Diagnostics, Select All, then Start"
+   ],
+   "exit": "Stop diagnostics and back out",
+   "source": "https://www.lennox.com/dA/d89d9db1dd/100017c.pdf"
   }
  ],
  "none": []
