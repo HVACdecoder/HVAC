@@ -2336,6 +2336,11 @@ async function scan(file, opts = {}) {
         level[k] = sure ? 'ok' : c.fit > 0 && c.swaps < 3 && backed ? 'check' : 'guess';
         // a model in a format the library doesn't know yet, read the same way again and again: filled in, marked
         if (level[k] === 'guess' && k === 'model' && !c.fit && (n >= 3 || (n >= 2 && (c.support || 0) >= 4)) && /[A-Z]/.test(c.v) && /\d/.test(c.v) && c.v.length >= 6 && (c.v.match(/[OISZQ]/g) || []).length < 3) level[k] = 'check';
+        // the same for a serial: a number the brand's serial formats don't cover (new or unlisted formats), read exactly
+        // the same way by three or more reads with strong backing, is filled in but marked — never "sure". (A lone or
+        // twice-read number stays only offered: those were wrong far more often than right.)
+        if (level[k] === 'guess' && k === 'serial' && !c.fit && n >= 3 && (c.support || 0) >= 4 && c.v.length >= 7 && c.v.length <= 16 &&
+            (c.v.match(/\d/g) || []).length >= 5 && (c.v.match(/[OISZQ]/g) || []).length < 2 && !(pick.model && pick.model.v === c.v)) level[k] = 'check';
         // a code that passed the checks above is an exact digital read of this number
         if (bcUsed[k] && c.v === bcUsed[k].value && c.fit > 0) level[k] = bcUsed[k].agrees || bcUsed[k].near ? 'ok' : 'check';
         if (locked[k] && c.v === locked[k]) level[k] = 'ok';

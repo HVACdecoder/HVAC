@@ -526,3 +526,41 @@ photos of that brand.
   letter slot; the note; a typed-over number isn't learned; a second, different plate with the same mix-up gets the
   learned swap as "check" with the read-as-seen chip; a sure read is never changed; About count and Forget; sharing on
   (held on cellular with Wi-Fi only, sent on Wi-Fi, JSON carries the correction) and sharing off (nothing sent).
+
+## 9. Nightly run 2026-12-20: serials in formats the library doesn't list
+
+**What changed (decode-ui.js, the "how sure" step).** A serial that fits none of the brand's serial formats used to be
+only offered ("Possible serial", not filled in), however many reads agreed. Models already had a rule for this (a model
+in an unknown format read the same way again and again is filled in, marked *check*). Serials now get the same, a
+little stricter: no format fits, **3 or more reads saw exactly that value**, the weighted backing is ≥ 4, it is 7–16
+characters with at least 5 digits, fewer than 2 of O/I/S/Z/Q, and it isn't the model number. Such a serial is filled in
+as *check* (amber, "Not sure of this read"), **never "sure"**. Typical cases: newer Daikin ductless serials and other
+formats not yet in decoders.json. A serial read only once or twice stays offered: those were wrong far more often than right.
+
+**Results** (field exact, right / readable fields; "ws" = wrong but shown as sure; same machine, published → now):
+| set | model | serial |
+|---|---|---|
+| real2 (53 HEIC photos) | 25/51 → 25/51 (ws 0 → 0) | 26/49 → 28/49 (ws 2 → 2) |
+| 510 px set (66) | 8/61 → 8/61 (ws 1 → 1) | 11/53 → 13/53 (ws 2 → 1)* |
+| owner photos (2) | 2/2 → 2/2 | 1/2 → 1/2 |
+| shared samples with confirmed numbers (5) | 2/4 → 2/4 (ws 2 → 2) | 4/5 → 4/5 (ws 1 → 1) |
+| synthetic, fresh seed (38 of 75) | 19/38 → 19/38 (ws 0 → 0) | 20/38 → 20/38 (ws 0 → 0) |
+| synthetic tilt, fresh seed (23 of 45) | 18/23 → 18/23 (ws 0 → 0) | 17/23 → 17/23 (ws 0 → 0; one blank became a wrong *check*) |
+
+Time to first result (bench.py, 4× CPU throttle, 8 photos — 4 HEIC, 2 at 510 px, 2 synthetic — interleaved):
+median 11.0 s → 10.2 s (the rule costs nothing measurable; the difference is noise).
+
+Tests: `node scripts/test_decoders.js`, `site/test_site_pwa.py`, `test_share.py`, `test_camera.py`, `test_learn.py`,
+prtest `ui.py`–`ui4.py`.
+
+\* The two real2 gains are the new rule (both unknown-format serials, now *check*). On the 510 px set the changes are
+run-to-run variation (the baseline ran with another job sharing the CPU; the same photos changed the same way on an
+unrelated run), not this rule.
+
+**Tried and not kept (same night):** using the letter-shape check (`textTilt().sideways`) to trigger the sideways
+re-read even when a label or two was read, reading the turned copy at full size. It found every 90°-turned photo in
+both real sets, but at 510 px the turned reads find nothing either, and on 12 MP it only turned one more photo whose
+serial was already right (*check* → *sure*). No gain in right fields, and each hinted photo costs one more full read.
+
+**Next:** formats for the unknown serials (Daikin ductless, Nordyne G6R…, State/GE water heaters) so they can reach
+*sure*; upside-down photos (180° is never tried); 510 px photos remain limited by letter size.
