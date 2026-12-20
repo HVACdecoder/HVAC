@@ -66,5 +66,45 @@
       draw(); if (!P) wait.push(draw);
     }
   });
+  // Find a supply house without a model/serial: equipment type -> manufacturer -> parts sources + nearest branches
+  const TYPEL = { furnace: 'Furnaces (gas & oil)', ac_hp: 'AC & heat pumps', air_handler: 'Air handlers & coils', packaged: 'Package & rooftop units', ductless: 'Ductless mini-splits',
+    water_heater: 'Water heaters (incl. heat pump)', tankless: 'Tankless water heaters', boiler: 'Boilers', fireplace: 'Gas fireplaces', heater: 'Unit & wall heaters',
+    generator: 'Generators', thermostat: 'Thermostats & controls', parts: 'Universal parts & controls' };
+  const UNIVERSAL = ['white-rodgers', 'honeywell', 'mars', 'supco', 'packard', 'genteq', 'fasco', 'us-motors', 'icm', 'beckett', 'copeland'];
+  function brandsFor(type) {
+    const D = window.HVAC_DATA, out = new Map();
+    if (type === 'parts') { for (const b of P.brands) if (UNIVERSAL.includes(b.id) || (b.alsoIds || []).some(i => UNIVERSAL.includes(i))) out.set(b.id, (b.names || [b.id]).join(' / ')); return out; }
+    if (D) for (const b of D.brands) if (b.equipment.some(e => e.type === type || (type === 'water_heater' && e.type === 'tankless' && false))) out.set(b.id, [b.name, ...(b.family || [])].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4).join(' / '));
+    for (const b of P.brands) if (!out.has(b.id) && (b.types || []).includes(type)) out.set(b.id, (b.names || [b.id]).join(' / '));
+    return out;
+  }
+  (window.HVACTools = window.HVACTools || []).push({
+    id: 'find-supply', title: 'Find a supply house', order: 39,
+    summary: 'By equipment type and manufacturer — no model or serial needed. Nearest branches, favorites',
+    render(el) {
+      const draw = () => {
+        if (!P || !window.HVAC_DATA) { el.innerHTML = '<p class="empty">Loading…</p>'; setTimeout(draw, 400); return; }
+        let type = '', brand = '';
+        try { type = localStorage.getItem('fs.type') || ''; brand = localStorage.getItem('fs.brand') || ''; } catch (e) {}
+        const pl = window.HVACPlaces ? window.HVACPlaces.list() : [], act = window.HVACPlaces && window.HVACPlaces.active();
+        const bm = type ? brandsFor(type) : new Map();
+        if (brand && !bm.has(brand)) brand = '';
+        el.innerHTML = `<label class="man-brand">Equipment <select id="fs-type"><option value="">Choose…</option>${Object.entries(TYPEL).map(([k, v]) => `<option value="${k}"${k === type ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+<label class="man-brand">Manufacturer <select id="fs-brand"${type ? '' : ' disabled'}><option value="">${type ? 'Choose…' : 'Pick equipment first'}</option>${[...bm.entries()].sort((a, b) => a[1].localeCompare(b[1])).map(([id, n]) => `<option value="${esc(id)}"${id === brand ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+<label class="man-brand">Near <select id="fs-place">${pl.length ? pl.map((p, i) => `<option value="${i}"${act && act.name === p.name && act.lat === p.lat ? ' selected' : ''}>${esc(p.name)}</option>`).join('') : '<option value="">No saved places — add one in About</option>'}</select></label>
+<div id="fs-out">${brand ? html(brand, { compact: false }) || '<p class="empty">No parts sources on file for this manufacturer yet.</p>' : '<p class="meta">Pick the equipment type and manufacturer. Add saved places (home, shop, a city or ZIP) in About to sort branches by distance; tap ☆ to keep a branch at the top.</p>'}</div>`;
+      };
+      el.addEventListener('change', e => {
+        try {
+          if (e.target.id === 'fs-type') { localStorage.setItem('fs.type', e.target.value); localStorage.setItem('fs.brand', ''); }
+          if (e.target.id === 'fs-brand') localStorage.setItem('fs.brand', e.target.value);
+          if (e.target.id === 'fs-place' && window.HVACPlaces && e.target.value !== '') window.HVACPlaces.setActive(+e.target.value);
+        } catch (err) {}
+        draw();
+      });
+      el.addEventListener('click', e => { if (e.target.closest('[data-fav]')) setTimeout(draw, 0); });
+      draw();
+    }
+  });
   window.HVACParts = { html, onReady: f => (P ? f() : wait.push(f)) };
 })();

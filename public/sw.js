@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "fb2a7e0ef68e";
+const VERSION = "94b0684c1813";
 const PRECACHE = [
   ["./", "04f629e9510f1e1f", 47687],
   ["./about-tab.js", "9a8aa29daef67426", 9316],
@@ -48,7 +48,7 @@ const PRECACHE = [
   ["./ocr/worker-wrap.js", "389b1c4bca4bf4bf", 566],
   ["./ocr/worker.min.js", "576b7df7e3393e13", 111307],
   ["./offline.js", "b1cfac64d12c2d9a", 13897],
-  ["./parts-ui.js", "3783f8e0929b45bd", 5534],
+  ["./parts-ui.js", "8db3a091ab22ac93", 9549],
   ["./pdfjs/LICENSE-pdfjs.txt", "0d542e0c8804e39a", 10174],
   ["./pdfjs/pdf.min.mjs", "44ec6f011027ee77", 398237],
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],
@@ -59,7 +59,7 @@ const PRECACHE = [
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/geo-us.json", "eeef93e994f8825f", 1879032],
-  ["./tools/parts-branches.json", "5ab914530c52b78f", 740441],
+  ["./tools/parts-branches.json", "d81d538667f305b4", 1016048],
   ["./tools/parts-regional.json", "c3ea236983898a74", 28474],
   ["./tools/parts-sources.json", "c0ba91e00082bdb4", 96453],
   ["./tools/pt-data.json", "5bf00616a3be2a8a", 42090],
