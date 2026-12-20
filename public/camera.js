@@ -63,6 +63,7 @@
       <div class="cam-top">
         <h2 id="cam-title" class="cam-tip">Fit the rating plate in the frame — get close enough that the model and serial fill it.</h2>
         <button type="button" class="cam-chip" data-cam="auto" aria-pressed="${autoOn()}">Auto-capture</button>
+        <button type="button" class="cam-chip cam-lens" data-cam="lens" hidden aria-label="Switch camera lens">Lens</button>
       </div>
       <div class="cam-bottom">
         <p class="cam-status" role="status" aria-live="polite">${MSG.start}</p>
@@ -107,11 +108,28 @@
     { facingMode: 'environment' },
     true
   ];
+  // Lens choice: phones with several back cameras can hand us the ultra-wide (or a multi-lens "Dual/Triple" camera that
+  // switches to the ultra-wide up close), which makes plate text tiny. Prefer the main back camera; the Lens button
+  // cycles through the back cameras and the choice is remembered.
+  const LS_LENS = 'hvac-cam-lens';
+  const BAD_LENS = /ultra|wide[- ]?angle|0[.,]5|macro|tele|depth|infra|\bir\b|dual|triple/i;
+  const isBack = d => /back|rear|environment|facing back|후면|arrière|trasera|rück/i.test(d.label || '');
+  async function backCams() {
+    try { return (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && d.deviceId && isBack(d)); } catch (e) { return []; }
+  }
+  function mainCam(list) {
+    const saved = lsGet(LS_LENS); const s = saved && list.find(d => d.deviceId === saved); if (s) return s;
+    const exact = list.find(d => /^back camera$/i.test((d.label || '').trim())); if (exact) return exact;          // iPhone main lens
+    const ok = list.filter(d => !BAD_LENS.test(d.label || ''));
+    const num = d => { const m = /camera2?\s*(\d+)/i.exec(d.label || ''); return m ? +m[1] : 99; };              // Android: lowest id is the main lens
+    return (ok.length ? ok : list).slice().sort((a, b) => num(a) - num(b))[0] || null;
+  }
+  const asksFor = id => id ? ASKS.slice(0, 4).map(v => Object.assign({}, v, { facingMode: undefined, deviceId: { exact: id } })).concat([{ deviceId: { exact: id } }]) : ASKS;
   async function start(c) {
     const my = ++c.startN;
     setStatus(c, MSG.start, 'start');
     let err = null;
-    for (const v of ASKS) {
+    for (const v of asksFor(c.deviceId)) {
       try {
         const s = await navigator.mediaDevices.getUserMedia({ video: v, audio: false });
         if (C !== c || my !== c.startN || c.paused) { s.getTracks().forEach(t => t.stop()); return; }
@@ -123,7 +141,18 @@
       }
     }
     if (C !== c) return;
+    if (!c.stream && c.deviceId) { c.deviceId = null; lsSet(LS_LENS, ''); return start(c); }   // saved lens gone: let the browser pick
     if (!c.stream) return fail(c, err);
+    // first start: labels are only readable once the camera is allowed; switch to the main lens if we got another one
+    if (!c.lensChecked) {
+      c.lensChecked = true;
+      c.lenses = await backCams();
+      if (C !== c || my !== c.startN) return;
+      const t0 = c.stream.getVideoTracks()[0], cur = t0 && t0.getSettings ? t0.getSettings().deviceId : '';
+      const want = mainCam(c.lenses);
+      if (want && cur && want.deviceId !== cur) { c.stream.getTracks().forEach(t => t.stop()); c.stream = null; c.deviceId = want.deviceId; return start(c); }
+      if (cur) c.deviceId = cur;
+    }
     c.track = c.stream.getVideoTracks()[0];
     c.track.addEventListener('ended', () => { if (C === c && !c.capturing && !c.paused) fail(c, { name: 'NotReadableError' }); });
     c.video.muted = true; c.video.setAttribute('playsinline', ''); c.video.setAttribute('muted', '');
@@ -141,6 +170,9 @@
     const torchBtn = q('[data-cam="torch"]'), spacer = q('.cam-spacer');
     const showTorch = ok => { torchBtn.hidden = !ok; spacer.hidden = ok; };
     showTorch(!!c.caps.torch);
+    // multi-lens cameras that expose zoom below 1x (0.5x = ultra-wide): start at 1x
+    if (c.caps.zoom && c.caps.zoom.min < 1 && c.caps.zoom.max >= 1) { const z = (t.getSettings ? t.getSettings() : {}).zoom; if (!(z >= 1)) t.applyConstraints({ advanced: [{ zoom: 1 }] }).catch(() => {}); }
+    const lensBtn = q('[data-cam="lens"]'); if (lensBtn) lensBtn.hidden = !(c.lenses && c.lenses.length > 1);
     if (c.caps.focusMode && c.caps.focusMode.includes('continuous')) t.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
     // ImageCapture: the photo size we'll get (so "Move closer" can judge the letters in the photo, not the preview);
     // on some phones the torch capability only shows up after this call
@@ -209,6 +241,10 @@
       else if (a === 'shoot') capture(c, 'manual');
       else if (a === 'auto') { const on = !autoOn(); lsSet(LS_AUTO, on ? '1' : '0'); b.setAttribute('aria-pressed', on); c.goodSince = 0; c.goodN = 0; ring(c, 0); c.shown = ''; }
       else if (a === 'torch') setTorch(c, !c.torch);
+      else if (a === 'lens' && c.lenses && c.lenses.length > 1) {
+        const i = c.lenses.findIndex(d => d.deviceId === c.deviceId), next = c.lenses[(i + 1) % c.lenses.length];
+        lsSet(LS_LENS, next.deviceId); stopStream(c); c.deviceId = next.deviceId; c.torch = false; start(c);
+      }
       else if (a === 'picker') { const f = c.opts.onFallback; close(); if (f) f('picker'); }   // a tap: the file picker may open
       else if (a === 'retry' || a === 'resume') { q('.cam-msg').hidden = true; c.paused = false; start(c); }
     });
