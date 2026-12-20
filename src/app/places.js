@@ -38,7 +38,8 @@
   function nearest(companies, n = 6) {
     if (!BR || !BR.branches) return [];
     const want = new Set(companies.map(norm).filter(Boolean)), f = favs(), here = active();
-    const bs = BR.branches.filter(b => want.has(norm(b.company)) || [...want].some(w => w.length > 4 && norm(b.company).startsWith(w)));
+    const hit = c => { const n = norm(c); return want.has(n) || [...want].some(w => w.length > 4 && (n.startsWith(w) || w.startsWith(n) && n.length > 4)); };
+    const bs = BR.branches.filter(b => hit(b.company) || (b.aliases || []).some(hit));
     for (const b of bs) { b._key = b.company + '|' + (b.address || b.name); b._d = here && b.lat != null ? miles(here, b) : null; b._fav = f.has(b._key); }
     bs.sort((a, b) => (b._fav - a._fav) || ((a._d ?? 1e9) - (b._d ?? 1e9)));
     return bs.slice(0, n);
@@ -48,7 +49,7 @@
     if (!bs.length) return '';
     return `<p><b>Nearest branches${p ? ` to ${esc(p.name)}` : ''}:</b>${p ? '' : ' <span class="meta">(add a saved place in About to sort by distance)</span>'}</p>
 <ul class="br-list">${bs.map(b => `<li><button class="star" data-fav="${esc(b._key)}" aria-pressed="${b._fav}" aria-label="${b._fav ? 'Remove from' : 'Add to'} favorites">${b._fav ? '★' : '☆'}</button>
-<span><b>${esc(b.name || b.company)}</b>${b._d != null ? ` <span class="meta">${b._d < 10 ? b._d.toFixed(1) : Math.round(b._d)} mi</span>` : ''}<br>
+<span><b>${esc(b.name || b.company)}</b>${b._d != null ? ` <span class="meta">${b._d < 1 ? "under 1" : b._d < 10 ? b._d.toFixed(1) : Math.round(b._d)} mi</span>` : ''}<br>
 <span class="meta">${esc([b.address, b.city, b.state].filter(Boolean).join(', '))}</span><br>
 ${b.lat != null ? `<a href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lon}" rel="noopener">Directions</a>` : ''}${b.phone ? ` · <a href="tel:${esc(String(b.phone).replace(/[^0-9+]/g, ''))}">${esc(b.phone)}</a>` : ''}${b.url ? ` · <a href="${esc(b.url)}" rel="noopener">Branch page</a>` : ''}</span></li>`).join('')}</ul>`;
   }

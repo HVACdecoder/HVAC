@@ -270,7 +270,7 @@ if os.path.exists(_bp):
                 z = str(x.get("zip") or "")[:5]
                 if z in _geo: x["lat"], x["lon"] = _geo[z]
             if x.get("lat") is None: continue
-            out_b.append({k: x.get(k) for k in ("company", "companyUrl", "name", "address", "city", "state", "zip", "phone", "lat", "lon", "url")})
+            out_b.append({k: x.get(k) for k in ("company", "companyUrl", "name", "address", "city", "state", "zip", "phone", "lat", "lon", "url", "aliases")})
         json.dump({"checked": _b.get("checked", ""), "branches": out_b}, open(os.path.join(ROOT, "app", "tools", "parts-branches.json"), "w"), separators=(",", ":"), ensure_ascii=False)
         print("supply-house branches:", len(out_b))
     except Exception as e: print("PROBLEM: parts_branches", e)
