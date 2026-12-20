@@ -1,6 +1,69 @@
 {
  "brands": [
   {
+   "id": "braeburn",
+   "name": "Braeburn",
+   "family": [
+    "BlueLink"
+   ],
+   "equipment": [
+    {
+     "id": "braeburn-wifi-thermostat-messages",
+     "type": "thermostat",
+     "name": "Braeburn BlueLink Wi-Fi thermostats (8205, 7205, 7300/7305, 7320) \u2013 Wi-Fi setup messages",
+     "models": [
+      "8205",
+      "7205",
+      "7300",
+      "7305",
+      "7320"
+     ],
+     "codeDisplay": "Text message on the thermostat display during Wi-Fi setup",
+     "codes": [
+      {
+       "code": "NO POWER",
+       "title": "Not enough power for Wi-Fi",
+       "meaning": "The thermostat doesn't have enough power to run Wi-Fi.",
+       "causes": [
+        "Thermostat not seated on sub-base",
+        "Equipment power off",
+        "No C wire"
+       ],
+       "checks": [
+        "Snap thermostat firmly onto the sub-base",
+        "Check power to the HVAC equipment",
+        "Add a C wire if none"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "CONNECT FAIL",
+       "title": "Wi-Fi connection failed",
+       "meaning": "The thermostat could not join the Wi-Fi network.",
+       "causes": [
+        "Wrong network name/password",
+        "5 GHz network",
+        "Router security (MAC filter/firewall)",
+        "No internet"
+       ],
+       "checks": [
+        "Re-enter SSID/password (use a space for open networks)",
+        "Use a 2.4 GHz network",
+        "Temporarily disable MAC filtering/advanced security",
+        "Confirm internet on other devices"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [],
+     "sources": [
+      "https://braeburnonline.com/wp-content/uploads/2025/01/8205-Installer-Manual.pdf"
+     ],
+     "notes": "Braeburn thermostats have no numbered fault codes in the installer documents reviewed."
+    }
+   ]
+  },
+  {
    "id": "carrier",
    "name": "Carrier",
    "family": [

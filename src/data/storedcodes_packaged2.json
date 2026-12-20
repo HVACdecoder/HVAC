@@ -2,6 +2,44 @@
  "stored": [
   {
    "equipmentIds": [
+    "carrier-rtu-comfortlink"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "count": 20,
+   "where": "Scrolling Marquee / Navigator display (also CCN)",
+   "how": [
+    "Active alarms: Alarms > CURR, press ENTER and scroll with the arrow keys (numeric order).",
+    "History: Alarms > HIST, press ENTER and scroll - up to 20 alarms in order of occurrence with time and date.",
+    "Press ESCAPE and ENTER together on a code to read its full description."
+   ],
+   "clear": [
+    "Active alarms: Alarms > R.CURR = YES (cycling power also clears active alarms).",
+    "History: Alarms > R.HIST = YES (power off does NOT clear history)."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/48-50HC-C04T.pdf (Viewing and Clearing Unit Alarms)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-rtu-systemvu"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "count": 20,
+   "where": "SystemVu display (also BACnet/CCN)",
+   "how": [
+    "ALERTS/FAULTS menu > ACTIVE FAULTS or ACTIVE ALERTS for current items.",
+    "ALERTS/FAULTS > HISTORY lists active and past faults/alerts in order with date and time (up to 20).",
+    "Press ENTER on an alarm to see up to 3 stamped data points."
+   ],
+   "clear": [
+    "ALERTS/FAULTS > RESET FAULT/ALERT = Yes resets current alarms.",
+    "Alarm history can be cleared from the network point Clear Alarm History (ALHISCLR)."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1005/Public/07/48-50FC-GC-05T.pdf (Viewing and Clearing Unit Alarms; Appendix A Alerts/Faults menu; history ALHIS001-ALHIS020)"
+  },
+  {
+   "equipmentIds": [
     "lennox-rtu-m3-prodigy2-more",
     "lennox-rtu-energence-ultra-inverter"
    ],
@@ -18,6 +56,21 @@
    ],
    "notes": "Same history as the common M3 list. Alarm 176 is cleared at once but kept in history. Number of entries kept is not stated.",
    "source": "https://www.lennox.com/dA/2b19b90e67/1069914%7E507241-07b.pdf (Alarm Status Display; Menu Interface - DATA); https://www.lennox.com/dA/526b549aa6/507242-07f.pdf (28.3)"
+  },
+  {
+   "equipmentIds": [
+    "trane-rtu-symbio700-diagnostics"
+   ],
+   "prefixes": [],
+   "status": "last-n",
+   "where": "Symbio Service & Installation app (Bluetooth) / Tracer TU",
+   "how": [
+    "Connect to the controller with the Symbio Service & Installation app.",
+    "On Home, swipe at the top to see active alarms; tap the Alarm icon for historical and active alarms.",
+    "Sort the alarm history by Severity, Date or Source; tap a group for details, or Active alarms for current ones."
+   ],
+   "notes": "Size of the history is not stated. Lockout diagnostics need a manual reset after repair.",
+   "source": "https://www.trane.com/content/dam/Trane/Commercial/global/building-management-&-automation-systems/symbio/BAS-SVU054C-EN_11052022.pdf (Viewing Alarms)"
   }
  ]
 }

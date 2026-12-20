@@ -147,6 +147,17 @@
    "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2091EFS.pdf"
   },
   {
+   "equipmentId": "braeburn-wifi-thermostat-messages",
+   "prefixes": [
+    "8205",
+    "7205",
+    "7300",
+    "7305",
+    "7320"
+   ],
+   "source": "https://braeburnonline.com/wp-content/uploads/2025/01/8205-Installer-Manual.pdf"
+  },
+  {
    "equipmentId": "carrier-infinity-evolution-control",
    "prefixes": [
     "SYSTXCCITC",
@@ -444,6 +455,54 @@
     "Minimum compressor off-time protection is bypassed during the test \u2013 avoid cycling the compressor quickly"
    ],
    "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2693.pdf"
+  },
+  {
+   "equipmentIds": [
+    "braeburn-wifi-thermostat-messages"
+   ],
+   "prefixes": [
+    "8205",
+    "7205",
+    "7300",
+    "7305",
+    "7320",
+    "7500",
+    "8500",
+    "6100",
+    "6300",
+    "6400",
+    "6425",
+    "5020",
+    "5025",
+    "5300",
+    "5400",
+    "2232",
+    "1232",
+    "2030",
+    "2230",
+    "1030",
+    "1230",
+    "3020",
+    "3220",
+    "4030",
+    "4235"
+   ],
+   "name": "System Testing (Braeburn installer guides)",
+   "purpose": "Checks heat, cool and fan by setpoint changes (Braeburn has no forced-output test menu).",
+   "steps": [
+    "Press SYSTEM to HEAT and raise the setpoint at least 3\u00b0 above room temperature; heat should start within seconds (gas fan may lag)",
+    "Press SYSTEM to OFF and let heat shut down",
+    "Press SYSTEM to COOL and lower the setpoint at least 3\u00b0 below room; cooling starts unless compressor protection delay is active",
+    "Press SYSTEM to OFF; then FAN ON to check the blower, back to FAN AUTO",
+    "Adjust settings to test accessories (humidifier etc.)"
+   ],
+   "exit": "Return SYSTEM/FAN to normal settings",
+   "warnings": [
+    "Don't jumper terminals on the gas valve or control board to test the thermostat",
+    "Don't run COOL below 50 \u00b0F (10 \u00b0C) outdoors",
+    "Compressor short-cycle delay can be bypassed only by the documented method (Reset button \u2013 resets user settings \u2013 or installer setting on some models)"
+   ],
+   "source": "https://braeburnonline.com/wp-content/uploads/2025/01/8205-Installer-Manual.pdf"
   },
   {
    "equipmentIds": [

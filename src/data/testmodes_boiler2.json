@@ -72,6 +72,46 @@
     "3250PLUS"
    ],
    "source": "https://s3-us-west-2.amazonaws.com/catsy.782/V8H+Residential+IO+Manual.pdf"
+  },
+  {
+   "equipmentId": "weil-mclain-ultra-s3",
+   "prefixes": [
+    "ULTRA"
+   ],
+   "source": "https://www.weil-mclain.com/wp-content/uploads/ultra-series-3-manual_1.pdf"
+  },
+  {
+   "equipmentId": "weil-mclain-evergreen-ecotec-s2",
+   "prefixes": [
+    "EVG",
+    "ECOTEC",
+    "ECT"
+   ],
+   "source": "https://www.weil-mclain.com/wp-content/uploads/Evergreen-Series-2-Boiler-Manual-0526.pdf"
+  },
+  {
+   "equipmentId": "weil-mclain-aquabalance-s2",
+   "prefixes": [
+    "AB80",
+    "AB120",
+    "AB155",
+    "AQUABALANCE"
+   ],
+   "source": "https://www.weil-mclain.com/wp-content/uploads/AquaBalance-Series-2-Boiler-Manual-0924.pdf"
+  },
+  {
+   "equipmentId": "weil-mclain-gv90-s2",
+   "prefixes": [
+    "GV90"
+   ],
+   "source": "https://www.weil-mclain.com/wp-content/uploads/GV90-S2-Boiler-Manual-0324.pdf"
+  },
+  {
+   "equipmentId": "weil-mclain-cga-s3-spark",
+   "prefixes": [
+    "CGA"
+   ],
+   "source": "https://www.weil-mclain.com/wp-content/uploads/CGa-Series-3-Boiler-Manual-1025-2.pdf"
   }
  ],
  "modes": [
@@ -132,6 +172,63 @@
     "Only works with a Hydrolevel Electro-Well"
    ],
    "source": "https://s3-us-west-2.amazonaws.com/catsy.782/V8H+Residential+IO+Manual.pdf (11 Operating, TEST/TESTING button, p.41-42)"
+  },
+  {
+   "equipmentIds": [
+    "weil-mclain-ultra-s3"
+   ],
+   "prefixes": [
+    "ULTRA"
+   ],
+   "name": "Manual Test Mode (Force Rate)",
+   "purpose": "Forces low, medium or high firing rate during a call for heat for combustion checks.",
+   "steps": [
+    "Start a call for heat.",
+    "On the U-Control open Diagnostics > Manual Test Mode.",
+    "Set FORCE RATE to Low, Med or High.",
+    "Read flame signal, blower RPM and temperatures on the same screen while testing."
+   ],
+   "exit": "Set FORCE RATE back to Auto.",
+   "source": "https://www.weil-mclain.com/wp-content/uploads/ultra-series-3-manual_1.pdf (Diagnostics menu, Manual Test Mode, p.65-67)"
+  },
+  {
+   "equipmentIds": [
+    "weil-mclain-evergreen-ecotec-s2"
+   ],
+   "prefixes": [
+    "EVG",
+    "ECOTEC"
+   ],
+   "name": "Manual Test Mode (Force Rate)",
+   "purpose": "Forces the firing rate to low or high for combustion and blower speed checks.",
+   "steps": [
+    "Start a call for heat.",
+    "Hold the WM logo (top left) 5 s on the homeowner screen to enter installer menus.",
+    "Go to DIAGNOSTICS > Manual Test Mode.",
+    "Set Force Rate to HIGH (or LOW) and test with an analyzer at the flue adapter port."
+   ],
+   "exit": "Set Force Rate back to Auto.",
+   "warnings": [
+    "Only adjust the gas valve throttle/offset with a calibrated analyzer"
+   ],
+   "source": "https://www.weil-mclain.com/wp-content/uploads/ECOTecS2-BoilerManual-0924.pdf (Startup - Check flame & combustion, p.121-122)"
+  },
+  {
+   "equipmentIds": [
+    "weil-mclain-aquabalance-s2"
+   ],
+   "prefixes": [
+    "AB"
+   ],
+   "name": "Test Mode (max/min rate)",
+   "purpose": "Fires at 100% (and lets you drop to low fire) for combustion setup.",
+   "steps": [
+    "Create a heat or DHW demand.",
+    "Press the CH - and + keys together 5 s; boiler lights at 100%.",
+    "Press the DHW - key to drop to low fire."
+   ],
+   "exit": "Press the CH keys together 5 s, or it ends after 15 minutes.",
+   "source": "https://www.weil-mclain.com/wp-content/uploads/AquaBalance-Series-2-Boiler-Manual-0924.pdf (System start - Test Mode Operation, p.78-79)"
   }
  ],
  "none": []

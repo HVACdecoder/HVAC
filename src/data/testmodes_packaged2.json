@@ -1,6 +1,37 @@
 {
  "match": [
   {
+   "equipmentId": "carrier-rtu-comfortlink",
+   "prefixes": [
+    "48HC",
+    "50HC",
+    "48LC",
+    "50LC"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/48-50HC-C04T.pdf"
+  },
+  {
+   "equipmentId": "carrier-rtu-systemvu",
+   "prefixes": [
+    "48FC",
+    "50FC",
+    "48GC",
+    "50GC",
+    "50FEQ",
+    "50GEQ",
+    "48QE"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1005/Public/07/48-50FC-GC-05T.pdf"
+  },
+  {
+   "equipmentId": "carrier-rtu-open-alarms",
+   "prefixes": [
+    "48TC",
+    "50TC"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/08/48TC-04SM.pdf"
+  },
+  {
    "equipmentId": "lennox-rtu-m3-prodigy2-more",
    "prefixes": [
     "LGH",
@@ -34,9 +65,153 @@
     "LCH074U"
    ],
    "source": "https://www.lennox.com/dA/526b549aa6/507242-07f.pdf (2.2.5.1 Energence LC/LG -036 through -074U: fully variable compressor)"
+  },
+  {
+   "equipmentId": "trane-rtu-symbio700-diagnostics",
+   "prefixes": [
+    "YSC",
+    "YHC",
+    "YZC",
+    "TSC",
+    "THC",
+    "TZC",
+    "WSC",
+    "WHC",
+    "WZC"
+   ],
+   "source": "https://www.trane.com/content/dam/Trane/Commercial/global/building-management-&-automation-systems/symbio/BAS-SVU054C-EN_11052022.pdf"
+  },
+  {
+   "equipmentId": "trane-rtu-symbio700-ign",
+   "prefixes": [
+    "YSC",
+    "YHC",
+    "YZC"
+   ],
+   "source": "https://support.trane.com/hc/en-us/articles/12588925977101"
+  },
+  {
+   "equipmentId": "york-rtu-smart-equipment-ucb",
+   "prefixes": [
+    "ZJ037",
+    "ZJ049",
+    "ZJ061",
+    "ZJ078",
+    "ZJ090",
+    "ZJ102",
+    "ZJ120",
+    "ZJ150",
+    "ZF078",
+    "ZF090",
+    "ZF102",
+    "ZF120",
+    "ZF150"
+   ],
+   "source": "https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/0Ob03TE20JbkGij1mew6xQ/content"
+  },
+  {
+   "equipmentId": "york-rtu-smart-equipment-leds",
+   "prefixes": [
+    "ZJ037",
+    "ZJ049",
+    "ZJ061",
+    "ZJ078",
+    "ZJ090",
+    "ZJ102",
+    "ZJ120",
+    "ZJ150",
+    "ZF078",
+    "ZF090",
+    "ZF102",
+    "ZF120",
+    "ZF150"
+   ],
+   "source": "https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/0Ob03TE20JbkGij1mew6xQ/content"
   }
  ],
  "modes": [
+  {
+   "equipmentIds": [
+    "carrier-rtu-comfortlink"
+   ],
+   "prefixes": [],
+   "name": "ComfortLink Service Test",
+   "purpose": "Manually runs compressors, heat stages, indoor fan, power exhaust, economizer, crankcase heaters and the alarm relay to check them.",
+   "steps": [
+    "Clear active alarms first (Alarms > R.CURR = YES) - alarms must be reset before Service Test can run the function.",
+    "On the Scrolling Marquee go to Service Test > TEST and set it ON (password, default 1111, may be needed).",
+    "Use INDP for economizer / power exhaust / crankcase heat / alarm relay (E.CAL runs economizer calibration), FANS for the indoor fan, COOL for compressors, HEAT for heat stages.",
+    "For heat tests terminal R must be jumpered to W1 on the terminal board (alert T410 reminds you).",
+    "In Service Test, OAT limits are ignored, time guards drop to 30 s or less and circuits lock out after 1 strike; alarms show 'SERVICE TEST' in their text."
+   ],
+   "exit": "Set Service Test > TEST to OFF; all outputs return to normal. Remove the R-W1 jumper if the unit runs from a thermostat.",
+   "warnings": [
+    "Service Test can only be turned on/off at the unit display.",
+    "Remove the R-W1 jumper after testing on thermostat-controlled units."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/48-50HC-C04T.pdf (Service Test; Table 4 Service Test Modes and Submodes)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-rtu-systemvu"
+   ],
+   "prefixes": [],
+   "name": "SystemVu Service Test",
+   "purpose": "Manually runs compressors, heat, indoor/outdoor fans, Humidi-MiZer, economizer, power exhaust, crankcase heaters and alarm relay; includes automatic test routines.",
+   "steps": [
+    "Press TEST on the SystemVu display (enter password if asked; default 1111).",
+    "Set TEST MODE to ON - it can take up to 30 s to enter.",
+    "Use INDEPENDENTS (economizer, valves, exhaust, crankcase heat, alarm relay, compressor bump test), FAN TESTS (IDF SPEED TEST), COOL TESTS and HEAT TESTS, or the automatic tests.",
+    "In test, OAT limits are ignored, time guards drop to 1 minute or less and circuit strike-out time is 1 minute."
+   ],
+   "exit": "Set TEST MODE to OFF, or it turns off after keypad inactivity per TEST MODE TIMEOUT.",
+   "warnings": [
+    "Service Test can only be turned on/off at the unit display."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1005/Public/07/48-50FC-GC-05T.pdf (Service Test; Table 4 Test Mode Unit Test Directory)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-rtu-systemvu"
+   ],
+   "prefixes": [
+    "50FEQ",
+    "50GEQ",
+    "48QE"
+   ],
+   "name": "Leak dissipation system test (RDB test button)",
+   "purpose": "Checks that the R-454B leak dissipation system works and the indoor fan delivers dissipation airflow.",
+   "steps": [
+    "Find the dissipation control board (RDB) in the return air section and remove its cover.",
+    "Press the RDB test button 1-2 seconds and release - the RDB flashes in test mode for 1 minute.",
+    "SystemVu goes to safety mode, shows F220 and runs the indoor fan at a fixed speed; verify airflow against the base unit installation table."
+   ],
+   "exit": "RDB returns to normal after 1 minute; SystemVu stays in safety mode 5 more minutes.",
+   "warnings": [
+    "Refer to the base unit installation instructions for the airflow table."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1005/Public/0C/SYSVU-FEQGEQQE-2T.pdf (Leak Dissipation System)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-rtu-open-alarms",
+    "carrier-rtu-open-leds"
+   ],
+   "prefixes": [],
+   "name": "RTU Open / RTU-MP Field Service Test",
+   "purpose": "Forces compressors, heat stages, supply fan, power exhaust, economizer and dehumidification outputs from the controller.",
+   "steps": [
+    "Connect a BACview / Equipment Touch (or use the BAS / i-Vu).",
+    "Go to the Service Test (Test Mode) point and set it ON (password protected at the display).",
+    "Use the independent outputs (fan, economizer, power exhaust), Cooling and Heating submenus to run each stage.",
+    "In test, OAT limits and compressor time guards are ignored; alarms except fire and safety chain are ignored but still broadcast."
+   ],
+   "exit": "Set Test Mode to OFF; all outputs return to normal.",
+   "warnings": [
+    "Circuit A always runs with circuit B (outdoor fan control) - test circuit A first and leave it on."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/08/48TC-04SM.pdf (Start-up, RTU-MP Control - Field Service Test); https://www.shareddocs.com/hvac/docs/1000/Public/0B/11-808-521-01.pdf (Service Test point BV:81000)"
+  },
   {
    "equipmentIds": [
     "lennox-rtu-m3-prodigy2-more",
@@ -55,6 +230,26 @@
     "Live electrical and rotating parts with panels open."
    ],
    "source": "https://www.lennox.com/dA/2b19b90e67/1069914%7E507241-07b.pdf (Menu Interface - SERVICE > TEST)"
+  },
+  {
+   "equipmentIds": [
+    "trane-rtu-symbio700-diagnostics",
+    "trane-rtu-symbio700-ign"
+   ],
+   "prefixes": [],
+   "name": "Symbio 700 Service Test Mode",
+   "purpose": "Energizes system components (fans, compressors, heat, etc.) for start-up checks and troubleshooting.",
+   "steps": [
+    "App: Home > Tools icon > Service Test Mode, then tap the play icon of the test to run; the active test shows highlighted.",
+    "Onboard display: press Home, scroll Down to Service and press Enter, scroll Down to Test.",
+    "Select Service Test State Request, press Enter, choose the test, press Enter again to start it.",
+    "MZVAV units wait 6 minutes before a test can be enabled."
+   ],
+   "exit": "App: tap the stop icon next to the active test. Otherwise the test ends after the Service Test Timeout (60 minutes default) or when power is cycled.",
+   "warnings": [
+    "Only qualified personnel; live electrical and moving parts."
+   ],
+   "source": "https://support.trane.com/hc/en-us/articles/12622113194637-Symbio-700-Service-Test-Mode; https://www.trane.com/content/dam/Trane/Commercial/global/building-management-&-automation-systems/symbio/BAS-SVU054C-EN_11052022.pdf (Service Test Mode)"
   }
  ],
  "none": []

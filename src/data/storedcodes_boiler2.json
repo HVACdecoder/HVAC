@@ -28,6 +28,53 @@
    ],
    "notes": "First-in, first-out.",
    "source": "https://s3-us-west-2.amazonaws.com/catsy.782/K2FT+IO.pdf (XII sequence; XIV.D Help Screen Diagnostic Features)"
+  },
+  {
+   "equipmentIds": [
+    "weil-mclain-ultra-s3"
+   ],
+   "status": "last-n",
+   "count": 3,
+   "where": "U-Control display - Diagnostics > Errors",
+   "how": [
+    "Open Diagnostics > Errors.",
+    "See counts (control faults, ignition retries, manual/auto reset counts).",
+    "Open Lockout History 1 (newest), 2 or 3 to see time/date, status, inputs, outputs and temperatures at the time."
+   ],
+   "source": "https://www.weil-mclain.com/wp-content/uploads/ultra-series-3-manual_1.pdf (Diagnostics menu, Errors, p.65-67)"
+  },
+  {
+   "equipmentIds": [
+    "weil-mclain-evergreen-ecotec-s2"
+   ],
+   "status": "last-n",
+   "count": 6,
+   "where": "Touchscreen - DIAGNOSTICS > FAULT HISTORY",
+   "how": [
+    "Press DIAGNOSTICS.",
+    "Select FAULT HISTORY and press the right arrow.",
+    "Note Ignition Retries, Manual Reset Count and Auto Reset Count.",
+    "Select LOCKOUT HISTORY # and press right arrow for fault type, time, status and temperatures."
+   ],
+   "clear": [
+    "On the FAULT HISTORY screen hold the reset button until cleared (clears all history), or reset counters one at a time."
+   ],
+   "source": "https://www.weil-mclain.com/wp-content/uploads/Evergreen-Series-2-Boiler-Manual-0526.pdf (Figure 122 Control Error Condition Log, p.156)"
+  },
+  {
+   "equipmentIds": [
+    "weil-mclain-aquabalance-s2"
+   ],
+   "status": "last-n",
+   "where": "Boiler LCD - HI (history) menu",
+   "how": [
+    "Hold Reset 20 s until TS flashes.",
+    "Press heating - until IN flashes, then again until HI flashes.",
+    "Press Reset once.",
+    "Press + to scroll stored error codes."
+   ],
+   "notes": "Exit by holding Reset 20 s.",
+   "source": "https://www.weil-mclain.com/wp-content/uploads/AquaBalance-Series-2-Boiler-Manual-0924.pdf (37 Troubleshooting - before troubleshooting, p.91)"
   }
  ]
 }

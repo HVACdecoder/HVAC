@@ -1681,6 +1681,1691 @@
      "notes": "Used on many oil and gas boilers (U.S. Boiler V8H, etc.). LWCO only works with a Hydrolevel Electro-Well."
     }
    ]
+  },
+  {
+   "id": "weil-mclain",
+   "name": "Weil-McLain",
+   "equipment": [
+    {
+     "id": "weil-mclain-ultra-s3",
+     "type": "boiler",
+     "name": "Ultra Gas Series 3 (U-Control)",
+     "models": [
+      "Ultra-80",
+      "Ultra-105",
+      "Ultra-155",
+      "Ultra-230",
+      "Ultra-310",
+      "Ultra-399"
+     ],
+     "codeDisplay": "U-Control screen: constant red = auto-reset condition; red/gray flashing = manual-reset lockout with message",
+     "codes": [
+      {
+       "code": "Display fault",
+       "title": "Display communication lost",
+       "meaning": "Display has not talked to the U-Control for 30 s; auto-resets when restored.",
+       "causes": [
+        "Loose display cable"
+       ],
+       "checks": [
+        "Check RS485 display harness at P9"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Automatic reset limit open",
+       "title": "Auto-reset limit open",
+       "meaning": "An automatic-reset external limit opened; resets 2.5 min after it closes.",
+       "causes": [
+        "External limit tripped",
+        "Missing jumper"
+       ],
+       "checks": [
+        "Find why the limit opened; check jumper if no limit is used"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Supply water temperature high",
+       "title": "Supply over 200 F (auto)",
+       "meaning": "Supply water passed 200 F.",
+       "causes": [
+        "Low flow",
+        "Circulator off",
+        "Air in system"
+       ],
+       "checks": [
+        "Check circulators and flow; purge air"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Return water temperature high",
+       "title": "Heat exchanger inlet over 200 F",
+       "meaning": "Return (HX inlet) water passed 200 F.",
+       "causes": [
+        "Low flow",
+        "Wrong piping"
+       ],
+       "checks": [
+        "Check piping and circulator"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Return > supply",
+       "title": "Return hotter than supply",
+       "meaning": "HX inlet more than 10 F hotter than outlet.",
+       "causes": [
+        "Reversed flow",
+        "Swapped sensors"
+       ],
+       "checks": [
+        "Check circulator direction and sensor locations"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Supply water rising too fast",
+       "title": "Temperature rise too fast",
+       "meaning": "Supply rose faster than 2 F per second; 5 times since power-up makes it a manual-reset lockout.",
+       "causes": [
+        "Low boiler flow",
+        "Undersized circulator"
+       ],
+       "checks": [
+        "Verify boiler circulator and piping sizing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Supply > return by 58 F",
+       "title": "Temperature rise too high",
+       "meaning": "Outlet more than 58 F above inlet; 20 times since power-up makes it a manual-reset lockout.",
+       "causes": [
+        "Low flow"
+       ],
+       "checks": [
+        "Verify flow through the boiler"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Temperature sensors",
+       "title": "Sensor open/short or dual sensors disagree",
+       "meaning": "Supply, return, HX or flue sensor open/shorted, or dual sensors differ by more than 10 F.",
+       "causes": [
+        "Bad sensor",
+        "Loose harness"
+       ],
+       "checks": [
+        "Check sensor ohms against the manual table",
+        "Check harness at P7/P8/P14"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Flue temperature high",
+       "title": "Flue over 210 F / 220 F",
+       "meaning": "Over 210 F the boiler stops and auto-resets; over 220 F it locks out.",
+       "causes": [
+        "Dirty heat exchanger",
+        "Over-firing"
+       ],
+       "checks": [
+        "Clean heat exchanger; check combustion"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Manual reset limit open",
+       "title": "Manual-reset limit open",
+       "meaning": "The manual-reset limit circuit opened.",
+       "causes": [
+        "External manual-reset limit tripped"
+       ],
+       "checks": [
+        "Find cause; reset at control"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Heat exchanger temp high",
+       "title": "Heat exchanger over 200 F",
+       "meaning": "HX inlet or outlet over 200 F; manual reset.",
+       "causes": [
+        "No flow",
+        "Air-bound heat exchanger"
+       ],
+       "checks": [
+        "Check flow and purge air"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Flame fault",
+       "title": "False flame",
+       "meaning": "Flame seen when there should be none (or flame circuit fault).",
+       "causes": [
+        "Gas valve leaking",
+        "Flame circuit hardware fault"
+       ],
+       "checks": [
+        "Watch flame signal after shutdown; check valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Ignition fault",
+       "title": "Ignition failed",
+       "meaning": "More than 5 ignition retries; auto-retries after 1 hour or power cycle.",
+       "causes": [
+        "Gas supply",
+        "Electrode",
+        "Condensate blockage",
+        "Combustion setup"
+       ],
+       "checks": [
+        "Check gas pressure, electrode, trap and combustion"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Hardware fault",
+       "title": "Control hardware fault",
+       "meaning": "Flame-detect hardware or RAM/ROM check failed.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Reset; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Gas valve fault",
+       "title": "Gas valve circuit fault",
+       "meaning": "Gas valve drive did not open or close as expected.",
+       "causes": [
+        "Valve wiring",
+        "Control fault"
+       ],
+       "checks": [
+        "Check valve harness at P6; reset"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Blower fault",
+       "title": "Blower speed fault",
+       "meaning": "RPM seen when blower should be off, speed not within 100 rpm before ignition, or no RPM feedback.",
+       "causes": [
+        "Blower harness",
+        "Failed blower"
+       ],
+       "checks": [
+        "Check blower power and P5 signal harness"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LWCO fault",
+       "title": "Low water",
+       "meaning": "LWCO open more than 1 s; manual reset.",
+       "causes": [
+        "Low water",
+        "LWCO wiring"
+       ],
+       "checks": [
+        "Restore water; check LWCO and jumper on P12"
+       ],
+       "severity": "safety"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Ultra Gas Series 3 Boiler Manual",
+       "url": "https://www.weil-mclain.com/wp-content/uploads/ultra-series-3-manual_1.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.weil-mclain.com/wp-content/uploads/ultra-series-3-manual_1.pdf (Troubleshooting, Figures 94 and 95, p.85-86)"
+     ],
+     "notes": "Ultra Series 3 CT uses a similar U-Control; check its own manual."
+    },
+    {
+     "id": "weil-mclain-evergreen-ecotec-s2",
+     "type": "boiler",
+     "name": "Evergreen Series 2 and ECO Tec Series 2 (touchscreen control)",
+     "models": [
+      "EVG 110",
+      "EVG 155",
+      "EVG 220",
+      "EVG 299",
+      "EVG 300",
+      "EVG 399",
+      "ECO Tec 80",
+      "ECO Tec 110",
+      "ECO Tec 150",
+      "ECO Tec 199"
+     ],
+     "codeDisplay": "Touchscreen red banner with fault name; constant red = auto reset, flashing = manual reset",
+     "codes": [
+      {
+       "code": "Boiler In / Out / Flue sensor open or short",
+       "title": "Temperature sensor fault",
+       "meaning": "The named sensor reads open or shorted; clears when fixed.",
+       "causes": [
+        "Loose/damaged wire",
+        "Bad sensor"
+       ],
+       "checks": [
+        "Check sensor wiring",
+        "Measure resistance vs. manual table",
+        "Replace sensor, then control"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Temperature Sensor (Boiler Output / Flue)",
+       "title": "Dual sensor mismatch",
+       "meaning": "Dual sensor halves differ by more than 10 F.",
+       "causes": [
+        "Failing sensor"
+       ],
+       "checks": [
+        "Measure both elements; replace sensor if apart"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Outdoor Sensor Error",
+       "title": "Outdoor sensor open/short",
+       "meaning": "Warning: boiler targets max temperature until fixed.",
+       "causes": [
+        "Sensor or wiring fault"
+       ],
+       "checks": [
+        "Measure sensor and wiring continuity"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Return Sensor / Supply Sensor",
+       "title": "System sensor fault (modulation sensor)",
+       "meaning": "A system sensor used for modulation is open or shorted.",
+       "causes": [
+        "Sensor/wiring fault"
+       ],
+       "checks": [
+        "Check Diagnostics > Temperatures; measure sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "AIR PRESSURE Switch Open",
+       "title": "High flue pressure switch open",
+       "meaning": "High flue pressure switch opened (220-399; 110/155 use a jumper at J22). Manual reset.",
+       "causes": [
+        "Blocked vent/intake or too long",
+        "Plugged condensate trap",
+        "Wrong boiler size selected"
+       ],
+       "checks": [
+        "Check boiler size setting",
+        "Inspect vent, intake, termination and trap",
+        "Check switch and tubing"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Blower Fault 1",
+       "title": "Blower will not stop",
+       "meaning": "Blower did not reach zero RPM within 4 min in standby.",
+       "causes": [
+        "Low-voltage blower harness"
+       ],
+       "checks": [
+        "Check blower low-voltage wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Blower Fault 2",
+       "title": "Blower cannot reach purge/ignition speed",
+       "meaning": "Blower could not reach required speed or finish calibration.",
+       "causes": [
+        "Blower harness",
+        "Blower fuse",
+        "Calibration"
+       ],
+       "checks": [
+        "Check harnesses and in-line fuse",
+        "Re-calibrate blower in Boiler Settings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Blower Fault 3",
+       "title": "Blower out of range",
+       "meaning": "Blower outside min/max speed for 10 s.",
+       "causes": [
+        "Wiring",
+        "Calibration"
+       ],
+       "checks": [
+        "Check harness; re-calibrate"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Blower Fault 4",
+       "title": "Blower stopped while firing",
+       "meaning": "Blower dropped to zero RPM with burner on.",
+       "causes": [
+        "Wiring",
+        "Power quality"
+       ],
+       "checks": [
+        "Check harnesses, 120/24 VAC and 24 VDC at blower pin 1"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Boiler In > Out",
+       "title": "Inlet hotter than outlet",
+       "meaning": "Boiler In more than 10 F above Boiler Out for 30 s after light-off.",
+       "causes": [
+        "Reversed circulator",
+        "Priority switching inrush"
+       ],
+       "checks": [
+        "Verify boiler circulator direction"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Clock Fault",
+       "title": "Real-time clock fault",
+       "meaning": "Clock chip cannot be read.",
+       "causes": [
+        "Display fault"
+       ],
+       "checks": [
+        "Set time/date; replace display if it repeats"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Closure Switch fault",
+       "title": "Proof of closure open",
+       "meaning": "J18 pins 2-3 open (flow switch, damper or missing jumper). Soft lockouts repeat, then manual lockout.",
+       "causes": [
+        "Flow switch not closing",
+        "Damper not open",
+        "Jumper missing"
+       ],
+       "checks": [
+        "Check pump/flow switch, damper or jumper"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Communication errors",
+       "title": "Display/control communication lost",
+       "meaning": "No communication for 30 s.",
+       "causes": [
+        "Loose connector"
+       ],
+       "checks": [
+        "Check plug at control and back of display"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Configuration fault",
+       "title": "Configuration mismatch",
+       "meaning": "Safety micro and application micro settings differ.",
+       "causes": [
+        "Bad settings"
+       ],
+       "checks": [
+        "Recheck settings, cycle power, or do a factory default reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Control fault",
+       "title": "RAM/ROM error",
+       "meaning": "Main board micro reports RAM or ROM error.",
+       "causes": [
+        "Board fault"
+       ],
+       "checks": [
+        "Manual reset; replace board if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FALSE FLAME",
+       "title": "False flame",
+       "meaning": "Flame detected when there should be none.",
+       "causes": [
+        "Burner too hot from bad combustion",
+        "Gas valve leaking"
+       ],
+       "checks": [
+        "Run combustion test at high fire",
+        "Watch flame signal drop to 0 when valve closes; replace valve if flame continues"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Flame Circuit Fault",
+       "title": "Flame circuit fault",
+       "meaning": "Digital flame input did not discharge correctly.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Power cycle; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FLAME LOSS FAULT",
+       "title": "Flame lost while running",
+       "meaning": "Flame signal fell below proof threshold; auto-resets after 1 hour.",
+       "causes": [
+        "Plugged condensate trap",
+        "Fouled igniter/flame rod",
+        "Flue gas recirculation",
+        "Dirty burner/heat exchanger",
+        "Gas pressure/combustion"
+       ],
+       "checks": [
+        "Clean trap; inspect igniter/rod gap",
+        "Check vent for recirculation",
+        "Check combustion and gas pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "FLUE TEMP TOO HIGH",
+       "title": "Flue temperature high",
+       "meaning": "Over 210 F warning (auto-reset); over 220 F manual-reset lockout.",
+       "causes": [
+        "Dirty heat exchanger",
+        "Vent problem"
+       ],
+       "checks": [
+        "Inspect heat exchanger and vent"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "GAS RELAY FAULT 1-4",
+       "title": "Gas valve output fault",
+       "meaning": "Gas valve circuit problem; retries, then lockout.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Manual reset; replace control if it repeats"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Hardware A2D Fault",
+       "title": "Internal reference fault",
+       "meaning": "Internal voltage reference out of range twice.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Power cycle; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "HIGH TEMP LIMIT",
+       "title": "High temperature limit",
+       "meaning": "Boiler sensor reached the high limit setting; manual reset.",
+       "causes": [
+        "Closed valves / no flow",
+        "Circulator settings",
+        "Limit set too close to target"
+       ],
+       "checks": [
+        "Keep limit at least 10 F above max target plus differential",
+        "Check valves and circulator setup"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "IGNITION 1 FAULT",
+       "title": "No flame proved",
+       "meaning": "Five tries with no flame or flame below 0.8 uA proof.",
+       "causes": [
+        "Condensate blockage",
+        "Ignition cable",
+        "Flame rod harness"
+       ],
+       "checks": [
+        "Clear trap; check cable and rod connections"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "IGNITION 2 FAULT",
+       "title": "Weak flame after ignition",
+       "meaning": "Five tries without reaching running flame level in 10 s.",
+       "causes": [
+        "Fouled/bent igniter",
+        "Dirty burner",
+        "Gas pressure/combustion"
+       ],
+       "checks": [
+        "Inspect igniter gap; clean burner; check combustion"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Internal Clock Fault",
+       "title": "Control clock out of sync",
+       "meaning": "Internal clock count invalid.",
+       "causes": [
+        "Display wiring",
+        "Display fault"
+       ],
+       "checks": [
+        "Power cycle; check display wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LIMIT OPEN",
+       "title": "External limit open",
+       "meaning": "Auto limit (resets 2.5 min after closing) or manual limit (manual reset) opened.",
+       "causes": [
+        "External limit tripped",
+        "Missing jumper on MAN/AUTO LIMIT"
+       ],
+       "checks": [
+        "Troubleshoot external limit; confirm jumpers"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LOW FLAME SHUTDOWN",
+       "title": "Weak flame",
+       "meaning": "Flame quality dropped below running threshold without going out.",
+       "causes": [
+        "Fouled igniter/rod",
+        "Recirculation",
+        "Dirty burner"
+       ],
+       "checks": [
+        "Same checks as flame loss"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LOW WATER / LWCO J9 OPEN",
+       "title": "Low water (supplied sensor)",
+       "meaning": "LWCO sensor sees no water; manual reset.",
+       "causes": [
+        "Low water",
+        "Stuck sensor test button"
+       ],
+       "checks": [
+        "Repair water loss; replace control if test button stuck"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "LOW WTR CUTOFF OPEN / LWCO J21 OPEN",
+       "title": "Low water (alternate LWCO)",
+       "meaning": "Alternate LWCO contacts open; manual reset.",
+       "causes": [
+        "Low water",
+        "Dirty probe",
+        "Wiring"
+       ],
+       "checks": [
+        "Check Diagnostics > Inputs; clean probe"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "LOW WTR CUTOFF WARNING",
+       "title": "LWCO needs cleaning",
+       "meaning": "LWCO probe needs maintenance.",
+       "causes": [
+        "Coated probe"
+       ],
+       "checks": [
+        "Clean LWCO probe"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Software Incompatible",
+       "title": "Software mismatch",
+       "meaning": "Control and display software do not match.",
+       "causes": [
+        "Mixed part versions"
+       ],
+       "checks": [
+        "Check versions; replace the mismatched part"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Supply 60F > Return",
+       "title": "Temperature rise over 60 F",
+       "meaning": "Outlet more than 60 F above inlet early in the cycle; retries with growing wait.",
+       "causes": [
+        "Low flow",
+        "Undersized circulator"
+       ],
+       "checks": [
+        "Check flow and circulator wiring/sizing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "TEMP RISE TOO QUICKLY",
+       "title": "Temperature rise too fast",
+       "meaning": "HX water rose over 10 F/s; 5 auto-resets in one demand makes it manual reset.",
+       "causes": [
+        "Low flow",
+        "Circulator speed"
+       ],
+       "checks": [
+        "Verify piping and circulator"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Unconfigured Net 1 or Net 2 Demand",
+       "title": "Network demand not configured",
+       "meaning": "Net input active but priority not set up.",
+       "causes": [
+        "Setup incomplete"
+       ],
+       "checks": [
+        "Configure Net priority in System Settings"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Virtual Input Active",
+       "title": "Modbus virtual call active",
+       "meaning": "Modbus is driving a virtual TT input.",
+       "causes": [
+        "BMS command"
+       ],
+       "checks": [
+        "Check Modbus device"
+       ],
+       "severity": "info"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Evergreen Series 2 Boiler Manual",
+       "url": "https://www.weil-mclain.com/wp-content/uploads/Evergreen-Series-2-Boiler-Manual-0526.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "Evergreen Series 2 Advanced Manual",
+       "url": "https://www.weil-mclain.com/wp-content/uploads/Evergreen-S2-550100581_0325-Advanced-Manual.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "ECO Tec Series 2 Boiler Manual",
+       "url": "https://www.weil-mclain.com/wp-content/uploads/ECOTecS2-BoilerManual-0924.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.weil-mclain.com/wp-content/uploads/Evergreen-Series-2-Boiler-Manual-0526.pdf (Troubleshooting Tables 13-20, p.157-164)",
+      "https://www.weil-mclain.com/wp-content/uploads/ECOTecS2-BoilerManual-0924.pdf (Troubleshooting Figures 123-133, p.138-146)"
+     ],
+     "notes": "ECO Tec uses the same fault list minus the air pressure switch details for larger Evergreen sizes."
+    },
+    {
+     "id": "weil-mclain-aquabalance-s2",
+     "type": "boiler",
+     "name": "AquaBalance Series 2 wall-mount boiler / combi",
+     "models": [
+      "AB-80",
+      "AB-120",
+      "AB-155",
+      "AB-80C",
+      "AB-120C",
+      "AB-155C",
+      "AB-80H",
+      "AB-120H",
+      "AB-155H"
+     ],
+     "codeDisplay": "LCD: \"A\" codes = manual-reset lockout (press Reset 1 s), \"F\" codes = auto-reset blocking faults",
+     "codes": [
+      {
+       "code": "A01",
+       "title": "No ignition after 5 tries",
+       "meaning": "Burner did not light after five attempts; press Reset.",
+       "causes": [
+        "No gas / air in line",
+        "Electrode fault or gap",
+        "Bad combustion setup",
+        "Gas valve",
+        "Low gas pressure",
+        "Blocked condensate trap"
+       ],
+       "checks": [
+        "Check gas supply and pressure",
+        "Check electrode wiring and 5/32 in. gap",
+        "Clean trap",
+        "Check combustion"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A02",
+       "title": "False flame",
+       "meaning": "Flame signal with burner off.",
+       "causes": [
+        "Electrode fault",
+        "Ignition cable"
+       ],
+       "checks": [
+        "Check electrode and cable"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "A03",
+       "title": "Over-temperature",
+       "meaning": "High limit: no circulation or pump not running.",
+       "causes": [
+        "Bad heating sensor",
+        "No circulation",
+        "Air in system"
+       ],
+       "checks": [
+        "Check circulator; purge air; check sensor"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "A04",
+       "title": "Repeated flue over-temp",
+       "meaning": "F07 happened 3 times in 24 h.",
+       "causes": [
+        "See F07"
+       ],
+       "checks": [
+        "See F07"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "A05",
+       "title": "Fan protection",
+       "meaning": "F15 present for 1 hour.",
+       "causes": [
+        "See F15"
+       ],
+       "checks": [
+        "See F15"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A06",
+       "title": "Flame lost 6 times in 4 min",
+       "meaning": "Flame repeatedly lost after ignition.",
+       "causes": [
+        "Electrode",
+        "Unstable burner",
+        "Offset adjustment",
+        "Blocked vent/intake",
+        "Blocked trap"
+       ],
+       "checks": [
+        "Check electrode, burner, offset at min power, vent and trap"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A16",
+       "title": "Outdoor sensor missing",
+       "meaning": "Outdoor sensor not connected (heat-only setting may show at power-up).",
+       "causes": [
+        "Sensor disconnected"
+       ],
+       "checks": [
+        "Connect or disable outdoor reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A23",
+       "title": "Water pressure not reached",
+       "meaning": "System pressure not reached in allowed time.",
+       "causes": [
+        "Low fill pressure"
+       ],
+       "checks": [
+        "Fill system; check pressure sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A26",
+       "title": "Repeated high pressure",
+       "meaning": "F40 happened 3 times in 1 hour.",
+       "causes": [
+        "Over-pressure"
+       ],
+       "checks": [
+        "Check system pressure and expansion tank"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A41",
+       "title": "Supply sensor off pipe (CH)",
+       "meaning": "Supply sensor not reading the pipe correctly.",
+       "causes": [
+        "Sensor loose on pipe"
+       ],
+       "checks": [
+        "Reposition sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A42",
+       "title": "Supply sensors disagree",
+       "meaning": "Two CH supply sensors differ too much.",
+       "causes": [
+        "Bad sensor"
+       ],
+       "checks": [
+        "Replace sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A44",
+       "title": "DHW sensor off pipe",
+       "meaning": "DHW temperature sensor not attached properly.",
+       "causes": [
+        "Sensor loose"
+       ],
+       "checks": [
+        "Check sensor mounting"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A61",
+       "title": "Flame circuit error",
+       "meaning": "Controller internal error.",
+       "causes": [
+        "Ground fault",
+        "Controller fault"
+       ],
+       "checks": [
+        "Check ground; replace controller if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A62",
+       "title": "Gas valve circuit",
+       "meaning": "Controller cannot communicate with gas valve.",
+       "causes": [
+        "Valve disconnected",
+        "Valve damaged"
+       ],
+       "checks": [
+        "Reconnect or replace valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "A63",
+       "title": "EEPROM error",
+       "meaning": "Controller memory error.",
+       "causes": [
+        "Controller fault"
+       ],
+       "checks": [
+        "Check ground; replace controller if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A65",
+       "title": "ADC circuit error",
+       "meaning": "Controller analog circuit error.",
+       "causes": [
+        "Controller fault"
+       ],
+       "checks": [
+        "Check ground; replace controller if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F07",
+       "title": "Flue temperature high",
+       "meaning": "Exhaust too hot for more than 5 s; waits 15 min.",
+       "causes": [
+        "Dirty exchanger",
+        "Air in HX",
+        "Bad combustion",
+        "Low water flow"
+       ],
+       "checks": [
+        "Check exchanger, purge air, check combustion and pump sizing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F10",
+       "title": "Supply sensor 1 fault",
+       "meaning": "Supply sensor open or shorted.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring or replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F11",
+       "title": "Return sensor fault",
+       "meaning": "Return sensor open or shorted.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring or replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F12",
+       "title": "DHW sensor fault",
+       "meaning": "DHW sensor open or shorted.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring or replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F13",
+       "title": "Flue sensor fault",
+       "meaning": "Exhaust probe open or shorted.",
+       "causes": [
+        "Probe/wiring"
+       ],
+       "checks": [
+        "Check wiring or replace probe"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F14",
+       "title": "Supply sensor 2 fault",
+       "meaning": "Second supply sensor open or shorted.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Check wiring or replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F15",
+       "title": "Fan fault",
+       "meaning": "Fan speed feedback out of range.",
+       "causes": [
+        "No 120 V to fan",
+        "Tach signal lost",
+        "Bad fan",
+        "Blocked trap"
+       ],
+       "checks": [
+        "Check 8-pin fan connector",
+        "Check fan and trap"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F20",
+       "title": "Pressure near low limit",
+       "meaning": "System pressure close to low limit.",
+       "causes": [
+        "Low pressure"
+       ],
+       "checks": [
+        "Add water; check parameters"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F21",
+       "title": "Pressure near high limit",
+       "meaning": "System pressure close to high limit.",
+       "causes": [
+        "Over-pressure"
+       ],
+       "checks": [
+        "Check expansion tank"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F27",
+       "title": "Flue temp high for vent type",
+       "meaning": "Flue too hot for the vent material selected.",
+       "causes": [
+        "Wrong vent material setting"
+       ],
+       "checks": [
+        "Confirm vent material parameter"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F34",
+       "title": "Low supply voltage",
+       "meaning": "Mains under about 100 V.",
+       "causes": [
+        "Electrical problem",
+        "Extra pumps on boiler circuit"
+       ],
+       "checks": [
+        "Check supply; only one pump on boiler"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F35",
+       "title": "Frequency error",
+       "meaning": "Mains frequency wrong.",
+       "causes": [
+        "Electrical supply"
+       ],
+       "checks": [
+        "Check supply"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F37",
+       "title": "Low water pressure",
+       "meaning": "System pressure too low (switch set about 9 psi).",
+       "causes": [
+        "Low fill",
+        "Pressure switch",
+        "Primary pump pumping wrong way (heat-only)"
+       ],
+       "checks": [
+        "Fill system",
+        "Check switch and pump direction"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F39",
+       "title": "Outdoor sensor fault",
+       "meaning": "Outdoor sensor open/short or removed after enabling reset.",
+       "causes": [
+        "Sensor/wiring"
+       ],
+       "checks": [
+        "Fix sensor or disable outdoor reset"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F40",
+       "title": "Pressure too high / control",
+       "meaning": "System pressure too high or control fault.",
+       "causes": [
+        "Over-pressure"
+       ],
+       "checks": [
+        "Check tank and fill valve"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F43",
+       "title": "Heat exchanger protection",
+       "meaning": "No circulation or air in system.",
+       "causes": [
+        "Pump",
+        "Air"
+       ],
+       "checks": [
+        "Check pump; vent system"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F47",
+       "title": "Pressure sensor not connected",
+       "meaning": "Water pressure sensor missing.",
+       "causes": [
+        "Wiring"
+       ],
+       "checks": [
+        "Reconnect sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F50",
+       "title": "Variable input open",
+       "meaning": "Variable input switch contact open.",
+       "causes": [
+        "External contact open"
+       ],
+       "checks": [
+        "Check external device"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F51",
+       "title": "Low water",
+       "meaning": "Low water detected.",
+       "causes": [
+        "Low water"
+       ],
+       "checks": [
+        "Check water level and installation"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F52",
+       "title": "Supply sensors disagree",
+       "meaning": "Two CH supply sensors differ too much.",
+       "causes": [
+        "Bad sensor"
+       ],
+       "checks": [
+        "Replace sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F53",
+       "title": "High limit input error",
+       "meaning": "High-limit thermostat input error.",
+       "causes": [
+        "Sensor/installation"
+       ],
+       "checks": [
+        "Check sensor and installation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F64",
+       "title": "Controller resets",
+       "meaning": "5 controller resets in 15 min.",
+       "causes": [
+        "Ground/controller"
+       ],
+       "checks": [
+        "Check ground; replace controller if needed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F66",
+       "title": "Software mismatch",
+       "meaning": "Software versions do not match.",
+       "causes": [
+        "Parts mismatch"
+       ],
+       "checks": [
+        "Check parameters / parts"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "AquaBalance Series 2 Boiler Manual",
+       "url": "https://www.weil-mclain.com/wp-content/uploads/AquaBalance-Series-2-Boiler-Manual-0924.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.weil-mclain.com/wp-content/uploads/AquaBalance-Series-2-Boiler-Manual-0924.pdf (37 Troubleshooting, Tables 3-4 and Figures 118-121, p.92-95)"
+     ],
+     "notes": "Reset is limited to 5 per 24 h; cycling power allows 5 more."
+    },
+    {
+     "id": "weil-mclain-gv90-s2",
+     "type": "boiler",
+     "name": "GV90+ Series 2 cast-iron condensing boiler (IBC)",
+     "models": [
+      "GV90+3",
+      "GV90+4",
+      "GV90+5",
+      "GV90+6",
+      "GV90+"
+     ],
+     "codeDisplay": "Indicator LEDs on the Integrated Boiler Control (POWER, TSTAT/CIRC, LIMIT, PRESS SWITCH, FLAME, LWCO)",
+     "codes": [
+      {
+       "code": "POWER flashing (1/s)",
+       "title": "Reversed polarity / poor ground",
+       "meaning": "120 VAC polarity reversed or not enough earth ground.",
+       "causes": [
+        "Hot and neutral swapped",
+        "Bad ground"
+       ],
+       "checks": [
+        "Check polarity and ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER flash code 2",
+       "title": "Internal fault - micro/memory",
+       "meaning": "Control internal fault.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Cycle power; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER flash code 3",
+       "title": "LWCO circuit fault",
+       "meaning": "Fault in LWCO circuit.",
+       "causes": [
+        "LWCO sensor/circuit"
+       ],
+       "checks": [
+        "Check LWCO sensor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER flash code 5",
+       "title": "Water thermistors disagree",
+       "meaning": "Internal water temperature sensors disagree.",
+       "causes": [
+        "Sensor fault"
+       ],
+       "checks": [
+        "Check sensor; replace if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER flash code 6",
+       "title": "Gas valve circuit fault",
+       "meaning": "Internal fault in gas valve circuit.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Replace control if it repeats"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Solid LWCO",
+       "title": "Low water",
+       "meaning": "Low water condition occurred.",
+       "causes": [
+        "Low water"
+       ],
+       "checks": [
+        "Find leak and refill when cool"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "LWCO 3 rapid flashes",
+       "title": "LWCO needs maintenance",
+       "meaning": "LWCO sensor needs cleaning.",
+       "causes": [
+        "Coated sensor"
+       ],
+       "checks": [
+        "Clean LWCO sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "POWER + TSTAT/CIRC flashing",
+       "title": "Stray voltage / cold return",
+       "meaning": "Stray voltage on thermostat wires, or return water did not reach 130 F within 30 min.",
+       "causes": [
+        "Stray voltage on TT",
+        "Too much cold return"
+       ],
+       "checks": [
+        "Check thermostat wiring",
+        "Check bypass/return temperature"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER + PRESS SWITCH flashing",
+       "title": "Pressure switch fault",
+       "meaning": "Pressure switch closed when it should be open, or failed to close within 5 min of blower start.",
+       "causes": [
+        "Blocked vent/intake",
+        "Bad switch or tubing",
+        "Blower"
+       ],
+       "checks": [
+        "Inspect vent, intake and switch tubing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER + FLAME flashing",
+       "title": "Ignition lockout / false flame",
+       "meaning": "Three failed ignitions, or flame sensed when it should not be.",
+       "causes": [
+        "Ignition problem",
+        "Poor ground"
+       ],
+       "checks": [
+        "Check igniter, gas and ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER + LIMIT flashing",
+       "title": "Over-temperature lockout",
+       "meaning": "Over-temperature lockout; resets only after 120 VAC removed 45 s and return below 240 F.",
+       "causes": [
+        "No flow",
+        "Low water"
+       ],
+       "checks": [
+        "Find cause before reset"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "FLAME flashing",
+       "title": "Flame loss",
+       "meaning": "Flame lost or not sensed during trial for ignition.",
+       "causes": [
+        "Poor ground",
+        "Igniter/sensor"
+       ],
+       "checks": [
+        "Check ground and flame sensing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "TSTAT/CIRC flashing alone",
+       "title": "Freeze protection",
+       "meaning": "Return sensor under 40 F; circulators run until it warms.",
+       "causes": [
+        "Cold boiler"
+       ],
+       "checks": [
+        "None - normal protection"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "LIMIT flashing alone",
+       "title": "Sensor open/shorted",
+       "meaning": "Return or supply/LWCO sensor open or shorted.",
+       "causes": [
+        "Sensor fault"
+       ],
+       "checks": [
+        "Check sensor and harness"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "GV90+ Series 2 Boiler Manual",
+       "url": "https://www.weil-mclain.com/wp-content/uploads/GV90-S2-Boiler-Manual-0324.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.weil-mclain.com/wp-content/uploads/GV90-S2-Boiler-Manual-0324.pdf (Troubleshooting, IBC indicator lights, p.79)"
+     ],
+     "notes": "Hard lockouts clear by removing 120 VAC >2 s or after 1 hour auto restart."
+    },
+    {
+     "id": "weil-mclain-cga-s3-spark",
+     "type": "boiler",
+     "name": "CGa Series 3 spark-ignited pilot boilers (ignition control LEDs)",
+     "models": [
+      "CGa-25",
+      "CGa-3",
+      "CGa-4",
+      "CGa-5",
+      "CGa-6",
+      "CGa-7",
+      "CGa-8",
+      "CGa"
+     ],
+     "codeDisplay": "Ignition control LEDs: POWER flash codes (hard lockout) and LED combinations (soft lockout / caution)",
+     "codes": [
+      {
+       "code": "POWER flashing (1/s)",
+       "title": "Reversed polarity / poor ground",
+       "meaning": "120 VAC polarity reversed or not enough earth ground.",
+       "causes": [
+        "Hot and neutral swapped",
+        "Bad ground"
+       ],
+       "checks": [
+        "Check polarity and ground"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER flash code 2",
+       "title": "Internal fault - micro/memory",
+       "meaning": "Control internal fault.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Cycle power; replace control if it repeats"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER flash code 3",
+       "title": "LWCO circuit fault",
+       "meaning": "Fault in LWCO circuit.",
+       "causes": [
+        "LWCO sensor/circuit"
+       ],
+       "checks": [
+        "Check LWCO sensor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER flash code 5",
+       "title": "Water thermistors disagree",
+       "meaning": "Internal water temperature sensors disagree.",
+       "causes": [
+        "Sensor fault"
+       ],
+       "checks": [
+        "Check sensor; replace if needed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER flash code 6",
+       "title": "Gas valve circuit fault",
+       "meaning": "Internal fault in gas valve circuit.",
+       "causes": [
+        "Control fault"
+       ],
+       "checks": [
+        "Replace control if it repeats"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "All LEDs flashing",
+       "title": "Pilot failed to light",
+       "meaning": "No pilot flame after 4 attempts (hard lockout).",
+       "causes": [
+        "Gas off",
+        "Pilot orifice/spark problem"
+       ],
+       "checks": [
+        "Check gas, pilot and spark"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Solid LWCO",
+       "title": "Low water",
+       "meaning": "Low water condition occurred.",
+       "causes": [
+        "Low water"
+       ],
+       "checks": [
+        "Find leak and refill when cool"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "POWER + TSTAT/CIRC (soft)",
+       "title": "High voltage on thermostat circuit",
+       "meaning": "High voltage seen on TSTAT circuit.",
+       "causes": [
+        "Wiring fault"
+       ],
+       "checks": [
+        "Check thermostat wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER + DAMPER (soft)",
+       "title": "Damper fault",
+       "meaning": "Damper stuck closed or end switch did not make within 45 s.",
+       "causes": [
+        "Damper motor/end switch"
+       ],
+       "checks": [
+        "Check damper and harness"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "POWER + FLAME (soft)",
+       "title": "False flame",
+       "meaning": "Flame sensed with no call or out of sequence.",
+       "causes": [
+        "Valve leak-through"
+       ],
+       "checks": [
+        "Check gas valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "DAMPER flashing",
+       "title": "Damper end switch opened",
+       "meaning": "Damper end switch opened after being proven.",
+       "causes": [
+        "Damper fault"
+       ],
+       "checks": [
+        "Check damper"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LIMIT flashing",
+       "title": "Temperature sensing fault",
+       "meaning": "Fault in temperature sensing hardware.",
+       "causes": [
+        "Sensor/harness"
+       ],
+       "checks": [
+        "Check sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "FLAME flashing",
+       "title": "Flame loss",
+       "meaning": "Flame lost or not sensed during trial.",
+       "causes": [
+        "Pilot/flame sense"
+       ],
+       "checks": [
+        "Check pilot and ground"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LWCO flashing",
+       "title": "LWCO approaching lockout / needs maintenance",
+       "meaning": "LWCO circuit nearing lockout; 3 flashes = clean sensor.",
+       "causes": [
+        "Coated sensor",
+        "Low water"
+       ],
+       "checks": [
+        "Clean sensor; check water"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "CGa Series 3 Boiler Manual",
+       "url": "https://www.weil-mclain.com/wp-content/uploads/CGa-Series-3-Boiler-Manual-1025-2.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.weil-mclain.com/wp-content/uploads/CGa-Series-3-Boiler-Manual-1025-2.pdf (11b Troubleshooting - spark-pilot boilers, p.49)"
+     ],
+     "notes": "Applies to spark-ignited pilot CGa only, not standing-pilot models."
+    }
+   ]
   }
  ]
 }

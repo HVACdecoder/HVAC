@@ -1,6 +1,2410 @@
 {
  "brands": [
   {
+   "id": "carrier",
+   "name": "Carrier",
+   "family": [
+    "Bryant",
+    "Payne"
+   ],
+   "equipment": [
+    {
+     "id": "carrier-rtu-comfortlink",
+     "type": "packaged",
+     "name": "WeatherMaker 48/50HC and 48/50LC rooftops with ComfortLink controls - alarm/alert codes",
+     "models": [
+      "48HC",
+      "50HC",
+      "48LC",
+      "50LC",
+      "48HC*04-28",
+      "50HC*04-28",
+      "48LC*04-06",
+      "50LC*04-06"
+     ],
+     "codeDisplay": "Scrolling Marquee or Navigator display: T### = alert, A### = alarm. Press ENTER+ESC on a code to read the expanded text (some codes have several meanings).",
+     "manuals": [
+      {
+       "title": "48/50HC 04-28 ComfortLink Controls, Start-Up, Operation and Troubleshooting",
+       "url": "https://www.shareddocs.com/hvac/docs/1009/Public/05/48-50HC-C04T.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "48/50LC 04-06 ComfortLink Controls, Start-Up, Operation and Troubleshooting",
+       "url": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/48-50LC-C01T.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.shareddocs.com/hvac/docs/1009/Public/05/48-50HC-C04T.pdf (Table 9 ComfortLink Alarm Codes)",
+      "https://www.shareddocs.com/hvac/docs/1009/Public/0D/48-50LC-C01T.pdf"
+     ],
+     "notes": "Applies to units built with the factory ComfortLink option (Scrolling Marquee display). Units with RTU Open, SystemVu or electromechanical controls use other code sets. LC (single circuit) units do not use the circuit B codes.",
+     "codes": [
+      {
+       "code": "T051",
+       "title": "Compressor A1 safety trip / detected after turnoff",
+       "meaning": "Expand the alert for the exact text. Safety trip: compressor A1 stopped unexpectedly (strike added, auto reset). Detected after turnoff: compressor still running when commanded off; all compressors turned off.",
+       "causes": [
+        "High-pressure switch open",
+        "Condensate overflow switch open",
+        "Compressor internal protector open",
+        "Wiring error",
+        "Welded contactor (after-turnoff text)"
+       ],
+       "checks": [
+        "Press ENTER+ESC on the alarm to read the expanded text",
+        "Check HPS, COFS and compressor protector",
+        "Check contactor for welded contacts"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T055",
+       "title": "Compressor B1 safety trip / detected after turnoff",
+       "meaning": "Same as T051 for compressor B1.",
+       "causes": [
+        "High-pressure switch open",
+        "Condensate overflow switch open",
+        "Compressor internal protector open",
+        "Welded contactor"
+       ],
+       "checks": [
+        "Read the expanded text",
+        "Check HPS, COFS, protector and contactor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T064",
+       "title": "Circuit A saturated condensing temp thermistor failure",
+       "meaning": "Condensing thermistor reading outside -40 to 240 F; limited diagnostics.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T065",
+       "title": "Circuit B saturated condensing temp thermistor failure",
+       "meaning": "Condensing thermistor B out of range; limited diagnostics.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T066",
+       "title": "Circuit A saturated suction temp thermistor failure",
+       "meaning": "Circuit A suction reading invalid; no circuit A cooling.",
+       "causes": [
+        "Suction transducer forced inactive / failed"
+       ],
+       "checks": [
+        "Check transducer 5 V supply and signal",
+        "Check connector and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T067",
+       "title": "Circuit B saturated suction temp thermistor failure",
+       "meaning": "Circuit B suction reading invalid; no circuit B cooling.",
+       "causes": [
+        "Suction transducer forced inactive / failed"
+       ],
+       "checks": [
+        "Check transducer 5 V supply and signal",
+        "Check connector and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T073",
+       "title": "Outdoor air thermistor failure",
+       "meaning": "OAT sensor fault; no economizer cooling.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T074",
+       "title": "Space temperature thermistor failure",
+       "meaning": "Space sensor fault; in space-sensor control mode the unit will not heat or cool.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T075",
+       "title": "Supply air thermistor failure",
+       "meaning": "SAT sensor fault; no economizer cooling and no adaptive compressor staging.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T076",
+       "title": "Return air thermistor failure",
+       "meaning": "RAT sensor fault; no differential dry-bulb control.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T077",
+       "title": "Space relative humidity sensor failure",
+       "meaning": "RH sensor fault; no indoor humidity control.",
+       "causes": [
+        "Faulty, shorted or open sensor",
+        "Wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T092",
+       "title": "Circuit A suction pressure transducer failure",
+       "meaning": "Board cannot read the circuit A transducer; circuit A locked out (manual reset).",
+       "causes": [
+        "Faulty transducer",
+        "Faulty 5 V supply",
+        "Loose connection"
+       ],
+       "checks": [
+        "Check transducer 5 V supply and signal",
+        "Check connector and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T093",
+       "title": "Circuit B suction pressure transducer failure",
+       "meaning": "Board cannot read the circuit B transducer; circuit B locked out (manual reset).",
+       "causes": [
+        "Faulty transducer",
+        "Faulty 5 V supply",
+        "Loose connection"
+       ],
+       "checks": [
+        "Check transducer 5 V supply and signal",
+        "Check connector and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T102",
+       "title": "Compressor A1 current sensor failure",
+       "meaning": "Current sensor output stuck high; no T051 current-based diagnostics.",
+       "causes": [
+        "Faulty sensor",
+        "Loose connection"
+       ],
+       "checks": [
+        "Check field-installed current sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T103",
+       "title": "Compressor B1 current sensor failure",
+       "meaning": "Current sensor output stuck high; no T055 current-based diagnostics.",
+       "causes": [
+        "Faulty sensor",
+        "Loose connection"
+       ],
+       "checks": [
+        "Check current sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T110",
+       "title": "Circuit A loss of charge",
+       "meaning": "Circuit A pressure too low to run; locked out (manual reset).",
+       "causes": [
+        "Low refrigerant charge",
+        "Faulty suction transducer"
+       ],
+       "checks": [
+        "Leak-check and recharge",
+        "Verify transducer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T111",
+       "title": "Circuit B loss of charge",
+       "meaning": "Circuit B pressure too low; locked out (manual reset).",
+       "causes": [
+        "Low refrigerant charge",
+        "Faulty transducer"
+       ],
+       "checks": [
+        "Leak-check and recharge",
+        "Verify transducer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T126",
+       "title": "Circuit A high discharge pressure",
+       "meaning": "Circuit A shut down on high discharge pressure (auto reset).",
+       "causes": [
+        "Overcharge",
+        "High ambient with dirty condenser coil",
+        "Plugged filter drier",
+        "Faulty high-pressure switch"
+       ],
+       "checks": [
+        "Clean coil, check fans and charge",
+        "Check filter drier"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T127",
+       "title": "Circuit B high discharge pressure",
+       "meaning": "Circuit B shut down on high discharge pressure.",
+       "causes": [
+        "Overcharge",
+        "Dirty condenser coil",
+        "Plugged filter drier"
+       ],
+       "checks": [
+        "Clean coil, check fans and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T133",
+       "title": "Circuit A low refrigerant pressure",
+       "meaning": "Low suction on circuit A; strike added.",
+       "causes": [
+        "Low charge",
+        "Dirty filters",
+        "Indoor fan backwards or belt slipping",
+        "Plugged filter drier",
+        "Very cold return air or stuck-open economizer"
+       ],
+       "checks": [
+        "Check airflow, belt and filters",
+        "Check charge and filter drier"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T134",
+       "title": "Circuit B low refrigerant pressure",
+       "meaning": "Low suction on circuit B; strike added.",
+       "causes": [
+        "Low charge",
+        "Low airflow",
+        "Plugged filter drier"
+       ],
+       "checks": [
+        "Check airflow and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T143",
+       "title": "Circuit A failure to pressurize",
+       "meaning": "Compressor A did not build pressure; strike added.",
+       "causes": [
+        "Reverse rotation (3-phase wiring)",
+        "Faulty compressor"
+       ],
+       "checks": [
+        "Check phase rotation",
+        "Check compressor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T144",
+       "title": "Circuit B failure to pressurize",
+       "meaning": "Compressor B did not build pressure; strike added.",
+       "causes": [
+        "Reverse rotation",
+        "Faulty compressor"
+       ],
+       "checks": [
+        "Check phase rotation",
+        "Check compressor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T153",
+       "title": "Real time clock hardware failure",
+       "meaning": "No time/date schedule operation.",
+       "causes": [
+        "Time/date not set",
+        "Software or MBB failure"
+       ],
+       "checks": [
+        "Set time and date",
+        "Reload software / replace MBB"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A154",
+       "title": "Serial EEPROM hardware failure",
+       "meaning": "Main base board memory fault; unit shut down.",
+       "causes": [
+        "Software or MBB failure"
+       ],
+       "checks": [
+        "Cycle power; reload software or replace MBB"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T155",
+       "title": "Serial EEPROM storage failure",
+       "meaning": "Memory storage error; unit may operate incorrectly.",
+       "causes": [
+        "Software or MBB failure"
+       ],
+       "checks": [
+        "Reload software or replace MBB"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A156",
+       "title": "Critical serial EEPROM storage failure",
+       "meaning": "Critical memory error; unit shut down.",
+       "causes": [
+        "Software or MBB failure"
+       ],
+       "checks": [
+        "Reload software or replace MBB"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A157",
+       "title": "A/D hardware failure",
+       "meaning": "Analog input hardware fault on the MBB; unit shut down.",
+       "causes": [
+        "Software or MBB failure"
+       ],
+       "checks": [
+        "Replace MBB"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A163",
+       "title": "Circuit A down due to failure",
+       "meaning": "Circuit A has 3 strikes or was locked out by another alarm (manual reset).",
+       "causes": [
+        "Repeated circuit alerts (see history)"
+       ],
+       "checks": [
+        "Check alarm history for the cause",
+        "Reset after repair"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A164",
+       "title": "Circuit B down due to failure",
+       "meaning": "Circuit B has 3 strikes or was locked out by another alarm (manual reset).",
+       "causes": [
+        "Repeated circuit alerts"
+       ],
+       "checks": [
+        "Check alarm history",
+        "Reset after repair"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T173",
+       "title": "Loss of communication with energy management module",
+       "meaning": "No communication with the EMM.",
+       "causes": [
+        "MBB software failure",
+        "EMM wiring"
+       ],
+       "checks": [
+        "Reload software or replace board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T175",
+       "title": "Loss of communication with VFD",
+       "meaning": "Supply fan VFD not communicating; unit shut down.",
+       "causes": [
+        "Bad or miswired communication connection",
+        "VFD misconfigured"
+       ],
+       "checks": [
+        "Check VFD comm wiring and settings"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T179",
+       "title": "Loss of communication with economizer control board",
+       "meaning": "No economizer operation.",
+       "causes": [
+        "Comm wiring to ECB",
+        "Faulty MBB or ECB"
+       ],
+       "checks": [
+        "Check LEN wiring and ECB DIP switches"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T180",
+       "title": "Loss of communication with economizer actuator",
+       "meaning": "No economizer operation.",
+       "causes": [
+        "Actuator comm wiring"
+       ],
+       "checks": [
+        "Check actuator wiring and address"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T181",
+       "title": "Loss of communication with outside air unit",
+       "meaning": "OAU (EnergyX) data reset.",
+       "causes": [
+        "Wiring problem",
+        "OAU comm failure"
+       ],
+       "checks": [
+        "Check OAU wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A200",
+       "title": "Linkage timeout - communication failure",
+       "meaning": "Linkage data stopped; unit falls back to its local space sensor.",
+       "causes": [
+        "Linkage master stopped sending"
+       ],
+       "checks": [
+        "Check CCN/linkage network"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A404",
+       "title": "Fire shutdown",
+       "meaning": "Smoke detector / fire input active; unit shut down.",
+       "causes": [
+        "Smoke detected",
+        "Input configuration wrong"
+       ],
+       "checks": [
+        "Check smoke detector and fire input setting"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "T408",
+       "title": "Dirty air filter",
+       "meaning": "Filter status switch indicates a dirty filter.",
+       "causes": [
+        "Dirty filter"
+       ],
+       "checks": [
+        "Replace filters; check switch"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "T409",
+       "title": "Fan status switch error",
+       "meaning": "Expanded text tells which: fan status ON with fan commanded off, or OFF with fan commanded on. If IDF.F = Yes the unit shuts down (manual reset).",
+       "causes": [
+        "Bad fan status switch",
+        "Broken belt or failed fan motor",
+        "Tripped breaker",
+        "Configuration wrong"
+       ],
+       "checks": [
+        "Check belt, motor and breaker",
+        "Check fan status switch and configuration"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "T410",
+       "title": "R-W1 jumper missing",
+       "meaning": "In space-sensor mode (or to test heat in Service Test) terminal R must be jumpered to W1; heat cannot run.",
+       "causes": [
+        "Missing jumper"
+       ],
+       "checks": [
+        "Install R-W1 jumper; remove it after Service Test if the unit uses a thermostat"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T411",
+       "title": "Thermostat Y2 without Y1",
+       "meaning": "Y2 on without Y1; unit runs as if both are on.",
+       "causes": [
+        "Thermostat or wiring fault"
+       ],
+       "checks": [
+        "Check thermostat and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T412",
+       "title": "Thermostat W2 without W1",
+       "meaning": "W2 on without W1; unit runs as if both are on.",
+       "causes": [
+        "Thermostat or wiring fault"
+       ],
+       "checks": [
+        "Check thermostat and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T413",
+       "title": "Thermostat Y and W at the same time",
+       "meaning": "Heat and cool calls together; unit runs the mode activated first.",
+       "causes": [
+        "Thermostat or wiring fault"
+       ],
+       "checks": [
+        "Check thermostat and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T414",
+       "title": "Economizer actuator / operation fault",
+       "meaning": "Expanded text gives the fault: out of calibration, torque above load limit, hunting, stuck or jammed, mechanical failure, direction switch wrong, excess outdoor air, economizing when it should not, not economizing when it should, damper not modulating.",
+       "causes": [
+        "Damper binding or blocked",
+        "Actuator failure",
+        "CW/CCW switch wrong",
+        "Calibration needed"
+       ],
+       "checks": [
+        "Run economizer calibration (Service Test > INDP > E.CAL)",
+        "Check damper blades, linkage and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T415",
+       "title": "IAQ input out of range",
+       "meaning": "No IAQ (CO2) control.",
+       "causes": [
+        "Bad sensor or wiring",
+        "Wrong configuration"
+       ],
+       "checks": [
+        "Check sensor 4-20 mA signal and setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T416",
+       "title": "OAQ input out of range",
+       "meaning": "No OAQ control.",
+       "causes": [
+        "Bad sensor or wiring",
+        "Wrong configuration"
+       ],
+       "checks": [
+        "Check sensor and setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "T418",
+       "title": "Outside air unit alert",
+       "meaning": "Expanded text: OAU motor failure, dirty filter, low CFM or general alarm.",
+       "causes": [
+        "OAU motor, filter or airflow problem"
+       ],
+       "checks": [
+        "Check the OAU (EnergyX) motors, filters and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A420",
+       "title": "Supply VFD fault",
+       "meaning": "Supply fan VFD faulted; unit shut down.",
+       "causes": [
+        "VFD fault"
+       ],
+       "checks": [
+        "Read the fault on the VFD keypad"
+       ],
+       "severity": "lockout"
+      }
+     ]
+    },
+    {
+     "id": "carrier-rtu-systemvu",
+     "type": "packaged",
+     "name": "WeatherMaker 48/50FC, 48/50GC, 50FEQ/50GEQ/48QE rooftops with SystemVu controls - fault/alert codes",
+     "models": [
+      "48FC",
+      "50FC",
+      "48GC",
+      "50GC",
+      "50FEQ",
+      "50GEQ",
+      "48QE",
+      "SystemVu"
+     ],
+     "codeDisplay": "SystemVu display: F### = fault (red FAULT light), A### = alert (yellow ALERT light). Press ENTER on an alarm to see up to 3 data points with date/time.",
+     "manuals": [
+      {
+       "title": "48/50FC 04-30, 48/50GC 04-28 SystemVu Controls, Start-Up, Operation and Troubleshooting",
+       "url": "https://www.shareddocs.com/hvac/docs/1005/Public/07/48-50FC-GC-05T.pdf",
+       "kind": "service"
+      },
+      {
+       "title": "50FEQ/50GEQ/48QE SystemVu (R-454B) Controls, Start-Up, Operation and Troubleshooting",
+       "url": "https://www.shareddocs.com/hvac/docs/1005/Public/0C/SYSVU-FEQGEQQE-2T.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.shareddocs.com/hvac/docs/1005/Public/07/48-50FC-GC-05T.pdf (Table 17 SystemVu Controller Alarm Codes)",
+      "https://www.shareddocs.com/hvac/docs/1005/Public/0C/SYSVU-FEQGEQQE-2T.pdf (alarm table; A207, F220)"
+     ],
+     "notes": "A207 and F220 apply to R-454B SystemVu units. Gas heat units also show IGC LED codes (see the 48TC IGC set).",
+     "codes": [
+      {
+       "code": "F010",
+       "title": "MBB low voltage",
+       "meaning": "Board supply below about 17 VAC; unit shut down until it recovers.",
+       "causes": [
+        "Brownout or low supply voltage",
+        "Missing phase"
+       ],
+       "checks": [
+        "Measure transformer secondary and line voltage"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F011",
+       "title": "MBB reference voltage",
+       "meaning": "Internal reference voltage fault; unit shut down.",
+       "causes": [
+        "MBB failure",
+        "Low supply voltage"
+       ],
+       "checks": [
+        "Check supply voltage; replace MBB if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A012",
+       "title": "MBB zero crossing",
+       "meaning": "Board cannot see a valid AC frequency.",
+       "causes": [
+        "MBB failure",
+        "Supply frequency out of range"
+       ],
+       "checks": [
+        "Check supply power"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F013",
+       "title": "MBB fuse 2 open",
+       "meaning": "Switch-input fuse open; unit shut down.",
+       "causes": [
+        "Wiring error on a switch input",
+        "Switch drawing too much current"
+       ],
+       "checks": [
+        "Find the shorted input wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F014",
+       "title": "MBB fuse 3 open",
+       "meaning": "Switch-input fuse open; unit shut down.",
+       "causes": [
+        "Wiring error on a switch input"
+       ],
+       "checks": [
+        "Find the shorted input wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A015",
+       "title": "MBB Rnet voltage range",
+       "meaning": "Rnet supply out of range; accessories on Rnet may not work.",
+       "causes": [
+        "MBB failure",
+        "Low supply voltage"
+       ],
+       "checks": [
+        "Check supply voltage and Rnet devices"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A016",
+       "title": "MBB 24 VDC range",
+       "meaning": "24 VDC output below 17 V; 4-20 mA inputs (AI 6-8) go to error.",
+       "causes": [
+        "Shorted AI 6/7/8 device",
+        "Low transformer voltage",
+        "MBB regulator failure"
+       ],
+       "checks": [
+        "Unplug AI 6-8 devices one at a time",
+        "Check transformer"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A017",
+       "title": "MBB 5 VDC range",
+       "meaning": "5 VDC output below 4.5 V; pressure transducer inputs go to error.",
+       "causes": [
+        "MBB failure",
+        "Supply voltage out of range"
+       ],
+       "checks": [
+        "Check supply; disconnect transducers to isolate"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F018",
+       "title": "MBB EEPROM failure",
+       "meaning": "Configuration memory not responding; unit shut down.",
+       "causes": [
+        "Software or MBB failure"
+       ],
+       "checks": [
+        "Cycle power first; replace MBB if it returns"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A019",
+       "title": "MBB clock failure",
+       "meaning": "No time, date or schedule operation.",
+       "causes": [
+        "Software or MBB failure"
+       ],
+       "checks": [
+        "Set clock; replace MBB if it persists"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F020",
+       "title": "Software error",
+       "meaning": "Corrupt or failed software; unit shut down.",
+       "causes": [
+        "Corrupt software"
+       ],
+       "checks": [
+        "Reload software"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A100",
+       "title": "SAT sensor error",
+       "meaning": "No free cooling and no SAT limit protection.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A101",
+       "title": "FST sensor range",
+       "meaning": "Fan/supply sensor reads an invalid resistance.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A102",
+       "title": "FST open sensor",
+       "meaning": "Sensor missing or open.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A103",
+       "title": "FST shorted sensor",
+       "meaning": "Sensor shorted.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A104",
+       "title": "OAT sensor range",
+       "meaning": "No free cooling or low-ambient operation.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A105",
+       "title": "OAT open sensor",
+       "meaning": "No free cooling or low-ambient operation.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A106",
+       "title": "OAT shorted sensor",
+       "meaning": "No free cooling or low-ambient operation.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A107",
+       "title": "RAT sensor range",
+       "meaning": "No differential dry-bulb changeover.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A108",
+       "title": "RAT open sensor",
+       "meaning": "No differential dry-bulb changeover.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A109",
+       "title": "RAT shorted sensor",
+       "meaning": "No differential dry-bulb changeover.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A110",
+       "title": "SPT sensor range",
+       "meaning": "Space sensor invalid; no heating or cooling.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A111",
+       "title": "SPT open sensor",
+       "meaning": "Space sensor open; no heating or cooling.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A112",
+       "title": "SPT shorted sensor",
+       "meaning": "Space sensor shorted; no heating or cooling.",
+       "causes": [
+        "Faulty, shorted or open thermistor",
+        "Wiring error or loose connection"
+       ],
+       "checks": [
+        "Check thermistor resistance against the table",
+        "Check wiring and plug at the board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A130",
+       "title": "Circuit A suction pressure sensor range",
+       "meaning": "Circuit A shut down.",
+       "causes": [
+        "Faulty transducer",
+        "Faulty 5 V supply",
+        "Loose connection"
+       ],
+       "checks": [
+        "Check transducer 5 V supply and signal",
+        "Check connector and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A131",
+       "title": "Circuit A suction pressure open sensor",
+       "meaning": "Circuit A shut down.",
+       "causes": [
+        "Faulty transducer",
+        "Faulty 5 V supply",
+        "Loose connection"
+       ],
+       "checks": [
+        "Check transducer 5 V supply and signal",
+        "Check connector and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A132",
+       "title": "Circuit A suction pressure shorted sensor",
+       "meaning": "Circuit A shut down.",
+       "causes": [
+        "Faulty transducer",
+        "Faulty 5 V supply",
+        "Loose connection"
+       ],
+       "checks": [
+        "Check transducer 5 V supply and signal",
+        "Check connector and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A133",
+       "title": "Circuit A discharge pressure sensor range",
+       "meaning": "Circuit A shut down.",
+       "causes": [
+        "Faulty transducer",
+        "Faulty 5 V supply",
+        "Loose connection"
+       ],
+       "checks": [
+        "Check transducer 5 V supply and signal",
+        "Check connector and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A134",
+       "title": "Circuit A discharge pressure open sensor",
+       "meaning": "Circuit A shut down.",
+       "causes": [
+        "Faulty transducer",
+        "Faulty 5 V supply",
+        "Loose connection"
+       ],
+       "checks": [
+        "Check transducer 5 V supply and signal",
+        "Check connector and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A135",
+       "title": "Circuit A discharge pressure shorted sensor",
+       "meaning": "Circuit A shut down.",
+       "causes": [
+        "Faulty transducer",
+        "Faulty 5 V supply",
+        "Loose connection"
+       ],
+       "checks": [
+        "Check transducer 5 V supply and signal",
+        "Check connector and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A150",
+       "title": "Outdoor airflow sensor open",
+       "meaning": "No outdoor air CFM control.",
+       "causes": [
+        "Wiring problem",
+        "Configuration error"
+       ],
+       "checks": [
+        "Check OA CFM sensor wiring and setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A151",
+       "title": "Outdoor airflow sensor shorted",
+       "meaning": "No outdoor air CFM control.",
+       "causes": [
+        "Wiring problem",
+        "Configuration error"
+       ],
+       "checks": [
+        "Check OA CFM sensor wiring and setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A160",
+       "title": "Outdoor RH sensor open",
+       "meaning": "No enthalpy changeover.",
+       "causes": [
+        "Bad sensor or wiring",
+        "Wrong configuration"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A161",
+       "title": "Outdoor RH sensor shorted",
+       "meaning": "No enthalpy changeover.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A162",
+       "title": "Return RH sensor open",
+       "meaning": "No differential enthalpy changeover.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A163",
+       "title": "Return RH sensor shorted",
+       "meaning": "No differential enthalpy changeover.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A164",
+       "title": "IAQ sensor open",
+       "meaning": "No IAQ operation.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Check CO2 sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A165",
+       "title": "IAQ sensor shorted",
+       "meaning": "No IAQ operation.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Check CO2 sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A166",
+       "title": "OAQ sensor open",
+       "meaning": "No OAQ operation.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A167",
+       "title": "OAQ sensor shorted",
+       "meaning": "No OAQ operation.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A168",
+       "title": "Space RH sensor open",
+       "meaning": "No dehumidification.",
+       "causes": [
+        "Bad sensor or wiring",
+        "Lost communication to SIOB"
+       ],
+       "checks": [
+        "Check sensor, wiring and SIOB"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A169",
+       "title": "Space RH sensor shorted",
+       "meaning": "No dehumidification.",
+       "causes": [
+        "Bad sensor or wiring",
+        "Lost communication to SIOB"
+       ],
+       "checks": [
+        "Check sensor, wiring and SIOB"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A170",
+       "title": "Economizer feedback range",
+       "meaning": "No economizer diagnostics.",
+       "causes": [
+        "Actuator wiring",
+        "Configuration error"
+       ],
+       "checks": [
+        "Check actuator feedback wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A171",
+       "title": "Economizer feedback open",
+       "meaning": "No economizer diagnostics.",
+       "causes": [
+        "Actuator wiring"
+       ],
+       "checks": [
+        "Check actuator feedback wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A172",
+       "title": "Economizer feedback shorted",
+       "meaning": "No economizer diagnostics.",
+       "causes": [
+        "Actuator wiring"
+       ],
+       "checks": [
+        "Check actuator feedback wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A190",
+       "title": "Thermostat heat and cool calls together",
+       "meaning": "Unit runs the mode activated first.",
+       "causes": [
+        "Thermostat or wiring fault"
+       ],
+       "checks": [
+        "Check thermostat and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A191",
+       "title": "Thermostat improper cool call",
+       "meaning": "Unit cools per the number of active inputs.",
+       "causes": [
+        "Thermostat or wiring fault"
+       ],
+       "checks": [
+        "Check Y1/Y2 wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A192",
+       "title": "Thermostat improper heat call",
+       "meaning": "Unit heats per the number of active inputs.",
+       "causes": [
+        "Thermostat or wiring fault"
+       ],
+       "checks": [
+        "Check W1/W2 wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F200",
+       "title": "Fire shutdown",
+       "meaning": "Smoke detector input active; unit shut down.",
+       "causes": [
+        "Smoke detected"
+       ],
+       "checks": [
+        "Check smoke detector and input setup"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F201",
+       "title": "Condensate overflow",
+       "meaning": "Cooling shut down on high condensate.",
+       "causes": [
+        "Plugged drain pan",
+        "Sensor error",
+        "Configuration"
+       ],
+       "checks": [
+        "Clear the drain; check the switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F202",
+       "title": "Freeze protection",
+       "meaning": "Supply air too cold; safety shutdown.",
+       "causes": [
+        "Cold outdoor air",
+        "Low airflow",
+        "Cooling stuck on"
+       ],
+       "checks": [
+        "Check airflow, economizer and compressor control"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "A203",
+       "title": "Dirty filter",
+       "meaning": "Filter switch or filter timer.",
+       "causes": [
+        "Dirty filter",
+        "Timer expired"
+       ],
+       "checks": [
+        "Replace filter; reset timer"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F204",
+       "title": "Remote shutdown",
+       "meaning": "Remote shutdown switch active; unit off.",
+       "causes": [
+        "Remote switch closed/open"
+       ],
+       "checks": [
+        "Check remote shutdown input"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "F205",
+       "title": "Indoor fan manual limit trip",
+       "meaning": "Limit on the indoor fan motor tripped on high temperature; unit shut down.",
+       "causes": [
+        "Overheated fan motor"
+       ],
+       "checks": [
+        "Check motor, bearings and airflow"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F206",
+       "title": "Phase monitor trip",
+       "meaning": "Power phase missing or out of sequence; unit shut down.",
+       "causes": [
+        "Lost phase",
+        "Wrong phase rotation"
+       ],
+       "checks": [
+        "Check line voltage on all phases and rotation"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A207",
+       "title": "Door interlock active",
+       "meaning": "Door/window switch open; cooling and heating prevented (R-454B SystemVu units).",
+       "causes": [
+        "Door or window open in the space"
+       ],
+       "checks": [
+        "Close the door/window; check the switch"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "A210",
+       "title": "General status alert",
+       "meaning": "General status switch active.",
+       "causes": [
+        "Switch activation",
+        "Wrong configuration"
+       ],
+       "checks": [
+        "Check the general status input"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F211",
+       "title": "General status fault",
+       "meaning": "General status switch active; unit shut down.",
+       "causes": [
+        "Switch activation",
+        "Wrong configuration"
+       ],
+       "checks": [
+        "Check the general status input"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F220",
+       "title": "Refrigerant dissipation",
+       "meaning": "R-454B leak dissipation system active (leak, sensor fault, sensor communication problem or RDB test); unit in safety mode with indoor fan at a fixed speed. Stays in safety mode 5 minutes after the system clears.",
+       "causes": [
+        "Refrigerant leak",
+        "Leak sensor fault or communication loss",
+        "RDB test button pressed"
+       ],
+       "checks": [
+        "Ventilate and leak-check",
+        "Check the leak sensor and RDB board"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F310",
+       "title": "Circuit A down due to failure",
+       "meaning": "Circuit locked out after 3 strikes or another alarm (manual reset).",
+       "causes": [
+        "Repeated circuit alerts"
+       ],
+       "checks": [
+        "Check history for the cause; reset after repair"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F311",
+       "title": "Circuit A low charge",
+       "meaning": "Circuit locked out on low charge (manual reset).",
+       "causes": [
+        "Low refrigerant",
+        "Faulty pressure transducer"
+       ],
+       "checks": [
+        "Leak-check and recharge; verify transducer"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A312",
+       "title": "Circuit A unexpected off",
+       "meaning": "Compressor stopped unexpectedly; strike added.",
+       "causes": [
+        "Compressor failure",
+        "Transducer failure",
+        "Nuisance conditions"
+       ],
+       "checks": [
+        "Check compressor and safeties"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A313",
+       "title": "Circuit A high discharge",
+       "meaning": "High discharge pressure; compression unloaded / outdoor fan sped up.",
+       "causes": [
+        "Overcharge",
+        "Dirty outdoor coil in high ambient",
+        "Plugged filter drier",
+        "Low outdoor airflow"
+       ],
+       "checks": [
+        "Clean coil, check fans and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A314",
+       "title": "Circuit A high-pressure switch trip",
+       "meaning": "HPS opened; compressor strike added.",
+       "causes": [
+        "Overcharge",
+        "Dirty outdoor coil",
+        "Plugged filter drier",
+        "Low outdoor airflow"
+       ],
+       "checks": [
+        "Clean coil, check fans and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A315",
+       "title": "Circuit A low discharge",
+       "meaning": "Discharge pressure too low; strike added.",
+       "causes": [
+        "Undercharge",
+        "Low ambient with high outdoor airflow"
+       ],
+       "checks": [
+        "Check charge and fan control"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A316",
+       "title": "Circuit A low suction",
+       "meaning": "Suction too low; strike added.",
+       "causes": [
+        "Low charge",
+        "Dirty filters",
+        "Fan backwards or loose belt",
+        "Plugged filter drier",
+        "Very cold return air or stuck-open economizer"
+       ],
+       "checks": [
+        "Check airflow and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A317",
+       "title": "Circuit A pressure ratio",
+       "meaning": "Compression ratio out of range; strike added.",
+       "causes": [
+        "Low charge",
+        "Plugged filter drier",
+        "Outdoor fan too fast in low ambient"
+       ],
+       "checks": [
+        "Check charge and fan speed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F318",
+       "title": "Compressor stuck on",
+       "meaning": "Compressor running when commanded off; safety shutdown (manual reset).",
+       "causes": [
+        "Welded contactor",
+        "Stuck relay on MBB"
+       ],
+       "checks": [
+        "Check contactor and MBB relay"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F319",
+       "title": "Compressor A1 down due to failure",
+       "meaning": "Compressor A1 locked out (3 strikes or another alarm).",
+       "causes": [
+        "Repeated compressor alerts"
+       ],
+       "checks": [
+        "Check history; reset after repair"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A320",
+       "title": "Compressor A1 reverse rotation",
+       "meaning": "Strike added for A1.",
+       "causes": [
+        "Reverse phase wiring",
+        "Faulty compressor"
+       ],
+       "checks": [
+        "Check phase rotation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A321",
+       "title": "Compressor A1 failure to pressurize",
+       "meaning": "Strike added for A1.",
+       "causes": [
+        "Reverse rotation",
+        "Faulty compressor"
+       ],
+       "checks": [
+        "Check phase rotation and compressor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F322",
+       "title": "Compressor A2 down due to failure",
+       "meaning": "Compressor A2 locked out (3 strikes or another alarm).",
+       "causes": [
+        "Repeated compressor alerts"
+       ],
+       "checks": [
+        "Check history; reset after repair"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A323",
+       "title": "Compressor A2 reverse rotation",
+       "meaning": "Strike added for A2.",
+       "causes": [
+        "Reverse phase wiring",
+        "Faulty compressor"
+       ],
+       "checks": [
+        "Check phase rotation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A324",
+       "title": "Compressor A2 failure to pressurize",
+       "meaning": "Strike added for A2.",
+       "causes": [
+        "Reverse rotation",
+        "Faulty compressor"
+       ],
+       "checks": [
+        "Check phase rotation and compressor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A410",
+       "title": "IGC ignition failure",
+       "meaning": "Gas heat locked out.",
+       "causes": [
+        "IGC wiring",
+        "Failed or stuck inducer pressure switch",
+        "No gas flow",
+        "Wrong configuration"
+       ],
+       "checks": [
+        "Check the IGC LED code",
+        "Check gas supply and pressure switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F411",
+       "title": "Rollout without heat",
+       "meaning": "Rollout switch tripped with no heat call; safety shutdown.",
+       "causes": [
+        "IGC wiring",
+        "Rollout switch trip"
+       ],
+       "checks": [
+        "Inspect burners/heat exchanger; check rollout switch and wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "F412",
+       "title": "Run-away heat",
+       "meaning": "Heat stuck on causing high supply air; safety shutdown.",
+       "causes": [
+        "Gas valve or heat relay stuck on",
+        "Low airflow"
+       ],
+       "checks": [
+        "Check gas valve, heat outputs and airflow"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "A510",
+       "title": "Indoor fan status",
+       "meaning": "Fan status does not match.",
+       "causes": [
+        "Motor failure",
+        "Configuration error"
+       ],
+       "checks": [
+        "Check fan motor and status setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "F511",
+       "title": "Indoor fan off when commanded on",
+       "meaning": "Unit shut down (manual reset).",
+       "causes": [
+        "Fan failed to run",
+        "Configuration incorrect"
+       ],
+       "checks": [
+        "Check fan, breaker and status switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "F512",
+       "title": "Indoor fan on when commanded off",
+       "meaning": "Unit shut down (manual reset).",
+       "causes": [
+        "Tripped breaker / fan stuck on",
+        "Bad motor",
+        "Configuration"
+       ],
+       "checks": [
+        "Check fan control and status switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "A700",
+       "title": "Economizer not modulating",
+       "meaning": "Economizer FDD alert.",
+       "causes": [
+        "Damper/actuator not moving",
+        "CW/CCW switch wrong"
+       ],
+       "checks": [
+        "Check damper blades, gears and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A701",
+       "title": "Economizer stuck closed",
+       "meaning": "Economizer FDD alert.",
+       "causes": [
+        "Damper/actuator stuck"
+       ],
+       "checks": [
+        "Check damper and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A702",
+       "title": "Economizer stuck open",
+       "meaning": "Economizer FDD alert.",
+       "causes": [
+        "Damper/actuator stuck"
+       ],
+       "checks": [
+        "Check damper and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A703",
+       "title": "Economizer mechanically disconnected",
+       "meaning": "Economizer FDD alert (manual reset).",
+       "causes": [
+        "Linkage disconnected"
+       ],
+       "checks": [
+        "Check linkage and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A710",
+       "title": "Economizer not cooling",
+       "meaning": "Economizer FDD alert.",
+       "causes": [
+        "Damper not opening"
+       ],
+       "checks": [
+        "Check damper and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A711",
+       "title": "Economizer improper cooling",
+       "meaning": "Economizer FDD alert.",
+       "causes": [
+        "Damper open when it should not be"
+       ],
+       "checks": [
+        "Check damper and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "A712",
+       "title": "Excessive outdoor air",
+       "meaning": "Economizer FDD alert.",
+       "causes": [
+        "Damper open too far"
+       ],
+       "checks": [
+        "Check damper and actuator"
+       ],
+       "severity": "warning"
+      }
+     ]
+    },
+    {
+     "id": "carrier-rtu-open-alarms",
+     "type": "packaged",
+     "name": "Rooftops with RTU Open / RTU-MP controller - named alarms",
+     "models": [
+      "RTU Open",
+      "OPN-RTUM2",
+      "RTU-MP",
+      "48TC",
+      "50TC",
+      "48HC",
+      "50HC",
+      "48LC",
+      "50LC"
+     ],
+     "codeDisplay": "Alarm names on the BACview / Equipment Touch display, i-Vu or the BAS (no numeric codes). Only alarms for configured inputs appear.",
+     "manuals": [
+      {
+       "title": "RTU Open v3 Integration Guide",
+       "url": "https://www.shareddocs.com/hvac/docs/1000/Public/0B/11-808-521-01.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.shareddocs.com/hvac/docs/1000/Public/0B/11-808-521-01.pdf (Alarms; Troubleshooting LEDs)",
+      "https://www.shareddocs.com/hvac/docs/1009/Public/08/48TC-04SM.pdf (Table 23 Troubleshooting Alarms, RTU-MP)"
+     ],
+     "notes": "RTU Open is a factory or field option on many Carrier/Bryant rooftops - confirm the controller is installed.",
+     "codes": [
+      {
+       "code": "Safety Chain",
+       "title": "Safety chain alarm",
+       "meaning": "Safety chain input open (e.g., fan overload, electric heat limit, freezestat/firestat); cooling, heating and fan stop. Auto reset.",
+       "causes": [
+        "Indoor fan overload",
+        "Electric heat overheat",
+        "Freezestat/firestat trip"
+       ],
+       "checks": [
+        "Check the device that opened the safety chain"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Fire Shutdown",
+       "title": "Fire / smoke shutdown",
+       "meaning": "Smoke detector or fire relay input active; all operation stops at once.",
+       "causes": [
+        "Smoke detected",
+        "Input configuration wrong"
+       ],
+       "checks": [
+        "Reset the fire/smoke device; check input configuration"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Gas Valve",
+       "title": "Gas valve failure",
+       "meaning": "IGC flame input still active 1 minute after the heat call ended - possible stuck gas valve.",
+       "causes": [
+        "Gas valve stuck open",
+        "IGC input wiring"
+       ],
+       "checks": [
+        "Shut off gas and check the valve",
+        "Check IGC wiring"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Compressor Status",
+       "title": "Compressor safety alarm",
+       "meaning": "Base unit compressor safety circuit active; compressor not running.",
+       "causes": [
+        "Compressor safety tripped (HPS/LPS, overload)"
+       ],
+       "checks": [
+        "Check unit compressor safeties"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Space Temperature",
+       "title": "High / low space temperature",
+       "meaning": "Space temperature outside the configured alarm limits.",
+       "causes": [
+        "Load too high/low",
+        "Equipment not keeping up"
+       ],
+       "checks": [
+        "Check unit operation and set points"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "SPT Sensor",
+       "title": "SPT sensor communication",
+       "meaning": "A communicating SPT sensor stopped responding.",
+       "causes": [
+        "Rnet wiring",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check Rnet wiring and sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ZS Sensor",
+       "title": "ZS sensor communication",
+       "meaning": "A ZS sensor stopped communicating.",
+       "causes": [
+        "Rnet wiring",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check Rnet wiring and sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "ZS Configuration",
+       "title": "ZS configuration",
+       "meaning": "A ZS sensor in the Sensor Binder is not communicating.",
+       "causes": [
+        "Sensor missing or misaddressed"
+       ],
+       "checks": [
+        "Check sensor address and binder setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Space Temp Sensor",
+       "title": "Space temperature sensor failure",
+       "meaning": "Hard-wired space sensor invalid; cooling, heating and fan stop.",
+       "causes": [
+        "Open/shorted sensor",
+        "Wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Supply Air Temperature",
+       "title": "Supply air temperature out of limits",
+       "meaning": "SAT outside configured limits (after 15 min of fan run).",
+       "causes": [
+        "Equipment fault",
+        "Limits too tight"
+       ],
+       "checks": [
+        "Check heating/cooling operation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Supply Air Temp Sensor",
+       "title": "SAT sensor failure",
+       "meaning": "Open or shorted SAT sensor; cooling, heating and fan stop.",
+       "causes": [
+        "Open/shorted sensor",
+        "Wiring"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Indoor Air Quality",
+       "title": "High CO2",
+       "meaning": "CO2 above the configured limit.",
+       "causes": [
+        "High occupancy",
+        "Low ventilation"
+       ],
+       "checks": [
+        "Check ventilation / damper minimum"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Indoor Air Quality Sensor",
+       "title": "IAQ sensor failure",
+       "meaning": "CO2 signal below 3.5 mA or above 21 mA (or network value lost); IAQ control disabled.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Check sensor signal"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Space Relative Humidity",
+       "title": "Space RH out of limits",
+       "meaning": "Space humidity outside the configured limits.",
+       "causes": [
+        "Load or dehumidification issue"
+       ],
+       "checks": [
+        "Check dehumidification operation"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Space Relative Humidity Sensor",
+       "title": "Space RH sensor failure",
+       "meaning": "RH signal invalid; dehumidification output disabled.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Check sensor signal"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Filter",
+       "title": "Dirty filter / filter timer",
+       "meaning": "Filter switch tripped or filter runtime timer expired.",
+       "causes": [
+        "Dirty filter"
+       ],
+       "checks": [
+        "Replace filter; reset via Maintenance > Reset Filter Runtime Alarm"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Local OAT Sensor",
+       "title": "Local OAT sensor failure",
+       "meaning": "Open or shorted local outdoor air sensor.",
+       "causes": [
+        "Open/shorted sensor"
+       ],
+       "checks": [
+        "Check sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Outdoor Air Temp Sensor",
+       "title": "OAT value unavailable",
+       "meaning": "No valid OAT (local or network); OAT lockouts disabled.",
+       "causes": [
+        "Failed sensor",
+        "Network value lost"
+       ],
+       "checks": [
+        "Check sensor or network source"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Economizer Operation",
+       "title": "Economizer fault (FDD)",
+       "meaning": "Economizer fault detection: failed to fully open, failed to open, failed to close, or stuck open.",
+       "causes": [
+        "Damper or actuator fault"
+       ],
+       "checks": [
+        "Check damper, linkage and actuator"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Outdoor Air Quality Sensor",
+       "title": "OAQ sensor failure",
+       "meaning": "OAQ signal invalid; 400 ppm used instead.",
+       "causes": [
+        "Bad sensor or wiring"
+       ],
+       "checks": [
+        "Check sensor signal"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Setpoint Slider",
+       "title": "Set point slider open",
+       "meaning": "Open circuit at Input 11 with a T56 sensor configured.",
+       "causes": [
+        "Open slider circuit"
+       ],
+       "checks": [
+        "Check T56 sensor wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Switch Configuration",
+       "title": "Switch configuration",
+       "meaning": "Two of inputs 3, 5, 8 or 9 are set to the same function.",
+       "causes": [
+        "Duplicate input setup"
+       ],
+       "checks": [
+        "Correct input function setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Analog Input Configuration",
+       "title": "Analog input configuration",
+       "meaning": "Inputs 1 and 2 are set to the same function.",
+       "causes": [
+        "Duplicate input setup"
+       ],
+       "checks": [
+        "Correct input function setup"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Supply Fan Runtime",
+       "title": "Supply fan service timer",
+       "meaning": "Fan runtime passed the service timer.",
+       "causes": [
+        "Maintenance interval reached"
+       ],
+       "checks": [
+        "Service, then Maintenance > Reset Supply Fan Runtime Alarm"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Compressor 1 Runtime",
+       "title": "Compressor 1 service timer",
+       "meaning": "Compressor 1 runtime passed the service timer.",
+       "causes": [
+        "Maintenance interval reached"
+       ],
+       "checks": [
+        "Service, then reset the runtime alarm"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Compressor 2 Runtime",
+       "title": "Compressor 2 service timer",
+       "meaning": "Compressor 2 runtime passed the service timer.",
+       "causes": [
+        "Maintenance interval reached"
+       ],
+       "checks": [
+        "Service, then reset the runtime alarm"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Airside Linkage",
+       "title": "Airside linkage alarm",
+       "meaning": "Lost linkage with the VVT master, or more than one master.",
+       "causes": [
+        "MS/TP network problem",
+        "Two masters configured"
+       ],
+       "checks": [
+        "Check the zoning network"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Supply Fan Failed to Start",
+       "title": "Supply fan failed (RTU-MP)",
+       "meaning": "Fan status not proven; operation stopped.",
+       "causes": [
+        "Tripped breaker",
+        "Broken belt",
+        "Bad fan motor",
+        "Bad fan status switch"
+       ],
+       "checks": [
+        "Check fan, belt and status switch"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Supply Fan in Hand",
+       "title": "Supply fan in hand (RTU-MP)",
+       "meaning": "Fan status shows on while commanded off.",
+       "causes": [
+        "Bad fan status switch",
+        "Configuration"
+       ],
+       "checks": [
+        "Check fan status switch"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "High/Low Supply Air Temp",
+       "title": "SAT high/low (RTU-MP)",
+       "meaning": "SAT above 160 F or below 35 F for 5 minutes.",
+       "causes": [
+        "Heat stuck on / low airflow",
+        "Freezing coil"
+       ],
+       "checks": [
+        "Check heating, cooling and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "High Carbon Dioxide",
+       "title": "High CO2 (RTU-MP)",
+       "meaning": "CO2 above 1200 ppm.",
+       "causes": [
+        "Low ventilation"
+       ],
+       "checks": [
+        "Check ventilation"
+       ],
+       "severity": "warning"
+      }
+     ]
+    },
+    {
+     "id": "carrier-rtu-open-leds",
+     "type": "packaged",
+     "name": "RTU Open controller - Run / Error LED status",
+     "models": [
+      "RTU Open",
+      "OPN-RTUM2"
+     ],
+     "codeDisplay": "Run and Error LEDs on the RTU Open board (flash rate per second).",
+     "manuals": [
+      {
+       "title": "RTU Open v3 Integration Guide",
+       "url": "https://www.shareddocs.com/hvac/docs/1000/Public/0B/11-808-521-01.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://www.shareddocs.com/hvac/docs/1000/Public/0B/11-808-521-01.pdf (Troubleshooting - LEDs)"
+     ],
+     "codes": [
+      {
+       "code": "Run 2/s, Error off",
+       "title": "Normal",
+       "meaning": "Controller running normally.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Run 2/s, Error 2 flashes",
+       "title": "Restart delay after system error",
+       "meaning": "Five-minute auto-restart delay after a system error.",
+       "causes": [],
+       "checks": [
+        "Wait; if repeated, check power and firmware"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Run 2/s, Error 3 flashes then off",
+       "title": "Controller just formatted",
+       "meaning": "Memory was formatted; reload the program.",
+       "causes": [],
+       "checks": [
+        "Download/reload the control program"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Run 2/s, Error on",
+       "title": "Duplicate address or halted",
+       "meaning": "Two or more devices share this network address, or firmware halted after repeated errors.",
+       "causes": [
+        "Duplicate MAC address",
+        "Program halted"
+       ],
+       "checks": [
+        "Check rotary address switches",
+        "Cycle power; reload firmware"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Run 5/s, Error off",
+       "title": "Firmware transfer",
+       "meaning": "Firmware transfer in progress / boot running.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Run 7/s, Error 7/s",
+       "title": "Brownout recovery",
+       "meaning": "Ten-second recovery after a brownout.",
+       "causes": [
+        "Low supply voltage"
+       ],
+       "checks": [
+        "Check 24 VAC supply"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Run 14/s, Error 14/s",
+       "title": "Brownout",
+       "meaning": "Supply voltage is too low.",
+       "causes": [
+        "Low 24 VAC",
+        "Overloaded transformer"
+       ],
+       "checks": [
+        "Check transformer and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Run on, Error on",
+       "title": "Controller failure",
+       "meaning": "Hardware failure.",
+       "causes": [],
+       "checks": [
+        "Cycle power; replace the RTU Open if it stays"
+       ],
+       "severity": "lockout"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "lennox",
    "name": "Lennox",
    "family": [
@@ -824,6 +3228,1011 @@
         "Check supply voltage and connections"
        ],
        "severity": "lockout"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trane",
+   "name": "Trane / American Standard",
+   "family": [
+    "American Standard",
+    "Ameristar",
+    "RunTru"
+   ],
+   "equipment": [
+    {
+     "id": "trane-rtu-symbio700-diagnostics",
+     "type": "packaged",
+     "name": "Precedent / Foundation / Odyssey with Symbio 700 controls - diagnostics (text)",
+     "models": [
+      "Precedent (Symbio 700)",
+      "Foundation (Symbio 700)",
+      "Odyssey (Symbio 700)",
+      "Voyager 3 (Symbio 700)",
+      "YSC",
+      "YHC",
+      "YZC",
+      "TSC",
+      "THC",
+      "TZC",
+      "WSC",
+      "WHC",
+      "WZC"
+     ],
+     "codeDisplay": "Text diagnostics on the Symbio 700 2x16 display, in the Symbio Service & Installation app (Alarms) or Tracer TU. Status LED 10 blinks red when any object is not normal.",
+     "manuals": [
+      {
+       "title": "Symbio 700 Controller User Guide (BAS-SVU054C)",
+       "url": "https://www.trane.com/content/dam/Trane/Commercial/global/building-management-&-automation-systems/symbio/BAS-SVU054C-EN_11052022.pdf",
+       "kind": "service"
+      }
+     ],
+     "sources": [
+      "https://support.trane.com/hc/en-us/articles/40694224718733-Cooling-Troubleshooting-for-Precedent-Odyssey-Foundation-Units-with-Symbio-700-Controls",
+      "https://support.trane.com/hc/en-us/articles/40080574995981",
+      "https://www.trane.com/content/dam/Trane/Commercial/global/building-management-&-automation-systems/symbio/BAS-SVU054C-EN_11052022.pdf"
+     ],
+     "notes": "Common cooling and gas-heat diagnostics from Trane service articles; Symbio 700 has many more (economizer FDD, supply fan, A2L). Only for units with the Symbio 700 controller - ReliaTel units use a different set.",
+     "codes": [
+      {
+       "code": "Compressor 1 Proving Trip",
+       "title": "Compressor 1 proving trip",
+       "meaning": "HPC or discharge temperature limit opened while compressor 1 ran; both compressors stop 15 minutes, then restart (auto reset, up to 3 times).",
+       "causes": [
+        "Dirty condenser coil",
+        "Condenser fan problem",
+        "TXV problem / high head pressure",
+        "Restriction (filter drier)",
+        "Low refrigerant flow (DTL)"
+       ],
+       "checks": [
+        "Clean/inspect condenser coil and fans",
+        "Check TXV and bulb",
+        "Compare pressures to the chart in the compressor panel"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Compressor 2 Proving Trip",
+       "title": "Compressor 2 proving trip",
+       "meaning": "Same as compressor 1 proving trip, for compressor 2.",
+       "causes": [
+        "Dirty condenser coil",
+        "Fan problem",
+        "Restriction"
+       ],
+       "checks": [
+        "Check coil, fans, TXV and pressures"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Compressor 1 Proving Lockout",
+       "title": "Compressor 1 proving lockout",
+       "meaning": "Fourth proving trip in a row; compressor operation locked out (manual reset).",
+       "causes": [
+        "Repeated HPC/DTL trips"
+       ],
+       "checks": [
+        "Find the cause of the trips, then reset diagnostics"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Compressor 2 Proving Lockout",
+       "title": "Compressor 2 proving lockout",
+       "meaning": "Fourth proving trip in a row on compressor 2; locked out (manual reset).",
+       "causes": [
+        "Repeated HPC/DTL trips"
+       ],
+       "checks": [
+        "Find the cause, then reset"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Circuit 1 LPC Trip",
+       "title": "Circuit 1 low pressure cutout trip",
+       "meaning": "LPC opened while running; compressors stop 3 minutes (auto reset, up to 3 times).",
+       "causes": [
+        "Low airflow",
+        "Dirty filter or evaporator coil",
+        "TXV problem",
+        "Low charge"
+       ],
+       "checks": [
+        "Check filters, coil, airflow and fan setting",
+        "Check TXV and pressures"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Circuit 2 LPC Trip",
+       "title": "Circuit 2 low pressure cutout trip",
+       "meaning": "LPC on circuit 2 opened while running (auto reset, up to 3 times).",
+       "causes": [
+        "Low airflow",
+        "Low charge"
+       ],
+       "checks": [
+        "Check airflow and pressures"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Circuit 1 LPC Lockout",
+       "title": "Circuit 1 LPC lockout",
+       "meaning": "Fourth LPC trip; circuit locked out (manual reset).",
+       "causes": [
+        "Repeated low pressure"
+       ],
+       "checks": [
+        "Fix cause; reset diagnostics"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Circuit 2 LPC Lockout",
+       "title": "Circuit 2 LPC lockout",
+       "meaning": "Fourth LPC trip on circuit 2; locked out (manual reset).",
+       "causes": [
+        "Repeated low pressure"
+       ],
+       "checks": [
+        "Fix cause; reset diagnostics"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Frostat Trip",
+       "title": "Evaporator frostat trip",
+       "meaning": "Coil frost protection tripped; compressors stop and the fan runs to thaw the coil. Auto reset, no lockout. (On some Odyssey SZVAV air handlers this input is a VFD high-temperature limit.)",
+       "causes": [
+        "Low airflow",
+        "Low charge",
+        "Low entering air temperature"
+       ],
+       "checks": [
+        "Check filters, coil and airflow",
+        "Check charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "High Condensate Level",
+       "title": "High condensate level detected",
+       "meaning": "Condensate float switch tripped; all operation including the fan stops until it clears (auto reset, 2 trips in 72 h).",
+       "causes": [
+        "Plugged drain or trap"
+       ],
+       "checks": [
+        "Clear the condensate drain"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Condensate Overflow Lockout",
+       "title": "Condensate overflow lockout",
+       "meaning": "Third condensate trip within 72 hours; unit locked out (manual reset).",
+       "causes": [
+        "Plugged drain"
+       ],
+       "checks": [
+        "Clear drain; reset diagnostics"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Space Temperature Active",
+       "title": "Space temperature sensor missing",
+       "meaning": "Unit is set for a zone sensor but none is connected (value shows 1,000,001 F).",
+       "causes": [
+        "Zone sensor not connected",
+        "Unit should be on thermostat control"
+       ],
+       "checks": [
+        "Connect the zone sensor or change the unit to thermostat control"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Heat Failure",
+       "title": "Heat failure (with IGN1 diagnostic)",
+       "meaning": "General heat failure; read the IGN1 diagnostic and ignition module LED for the cause.",
+       "causes": [],
+       "checks": [
+        "See the IGN1 diagnostics / LED flash code"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Gas Heat Ignition Module 1 Communication Status",
+       "title": "Ignition module communication lost",
+       "meaning": "Symbio 700 lost Modbus communication with the ignition module (LED 1 flash).",
+       "causes": [
+        "Modbus wiring fault",
+        "Shorted device on the bus"
+       ],
+       "checks": [
+        "Measure Modbus voltages at the ignition board",
+        "Disconnect other Modbus devices one at a time"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "IGN1 Module Lockout",
+       "title": "Ignition lockout - no flame",
+       "meaning": "Failed to detect or sustain flame (LED 2 flashes).",
+       "causes": [
+        "No gas / low inlet pressure",
+        "Gas valve not opening",
+        "No spark",
+        "Weak flame signal"
+       ],
+       "checks": [
+        "Check inlet (4.5-14 in. w.c.) and manifold pressure",
+        "Check spark and flame current (about 4.5 uA nominal, 1.2 uA minimum)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "IGN1 No Flame Sensed on Ignition",
+       "title": "No flame sensed on ignition",
+       "meaning": "Flame not proven during trial for ignition (LED 2 flashes).",
+       "causes": [
+        "No gas",
+        "No spark",
+        "Dirty flame sensor"
+       ],
+       "checks": [
+        "Check gas, spark and flame sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "IGN1 Inducer Proving Switch Fail Open",
+       "title": "Inducer pressure switch failed open",
+       "meaning": "Pressure switch did not close or stay closed (LED 3 flashes).",
+       "causes": [
+        "Combustion fan not running",
+        "Blocked or wet tubing",
+        "Wiring disconnected"
+       ],
+       "checks": [
+        "Check inducer power, tubing and switch (trips about 0.15 in. w.c.)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "IGN1 Inducer Proving Switch Fail Closed",
+       "title": "Inducer pressure switch failed closed",
+       "meaning": "Switch closed with no call for heat (LED 3 flashes).",
+       "causes": [
+        "Stuck switch",
+        "Jumpered switch"
+       ],
+       "checks": [
+        "Remove wires; replace switch if it still reads closed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "IGN1 Heating High Temp Limit Open",
+       "title": "High limit (TCO) open",
+       "meaning": "Limit open (LED 4 flashes); auto reset.",
+       "causes": [
+        "Low airflow",
+        "Damaged TCO, wiring or sensing tube"
+       ],
+       "checks": [
+        "Check 24 VAC through TCO1/TCO2",
+        "Check airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "IGN1 Flame Sensed w/Gas Valve Off",
+       "title": "Flame sensed with gas valve off",
+       "meaning": "Flame present with no call / valve off (LED 5 flashes).",
+       "causes": [
+        "Gas valve not closing",
+        "Failing flame sensor"
+       ],
+       "checks": [
+        "Shut off gas immediately if the valve is open",
+        "Check flame sensor and board"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "IGN1 Flame Rollout Switch Open",
+       "title": "Flame rollout switch open",
+       "meaning": "Rollout switch open (LED 6 flashes); manual reset at the switch.",
+       "causes": [
+        "Cracked or blocked heat exchanger",
+        "Gas pressure too high",
+        "Combustion fan problem"
+       ],
+       "checks": [
+        "Inspect heat exchanger and burners",
+        "Check gas pressures and inducer",
+        "Reset switch only after repair"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "IGN1 Weak Flame",
+       "title": "Weak flame (warning)",
+       "meaning": "Flame signal near the 1.2 uA minimum for long periods (LED 7 flashes); warning only.",
+       "causes": [
+        "Dirty or corroded flame sensor",
+        "Wrong gas pressure",
+        "Sensor position"
+       ],
+       "checks": [
+        "Clean sensor; check gas pressures and sensor placement"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "IGN1 Module Failure",
+       "title": "Ignition module internal failure",
+       "meaning": "Internal board error (LED 8 flashes); no repair - replace the board.",
+       "causes": [
+        "Failed or water-damaged board"
+       ],
+       "checks": [
+        "Replace the ignition module"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "IGN1 Gas Valve Error",
+       "title": "Gas valve on error",
+       "meaning": "Gas valve detected on when it should be off (LED 9 flashes).",
+       "causes": [
+        "Valve or board fault"
+       ],
+       "checks": [
+        "Close/isolate gas immediately; check valve and board"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "IGN1 Low Ambient Lockout",
+       "title": "Low NOx low ambient limit",
+       "meaning": "Low NOx units only: burner-section low ambient limit tripped (about 32 F, LED 10 flashes); heat held off at least one hour.",
+       "causes": [
+        "Very low ambient"
+       ],
+       "checks": [
+        "Wait for warmer conditions; check the limit"
+       ],
+       "severity": "info"
+      }
+     ]
+    },
+    {
+     "id": "trane-rtu-symbio700-ign",
+     "type": "packaged",
+     "name": "Precedent / Foundation with Symbio 700 - gas ignition module LED 1 codes",
+     "models": [
+      "Precedent (Symbio 700)",
+      "Foundation (Symbio 700)",
+      "Odyssey (Symbio 700)",
+      "Voyager 3 (Symbio 700)",
+      "YSC",
+      "YHC",
+      "YZC",
+      "TSC",
+      "THC",
+      "TZC",
+      "WSC",
+      "WHC",
+      "WZC"
+     ],
+     "codeDisplay": "LED 1 on the gas heat ignition module: number of flashes.",
+     "sources": [
+      "https://support.trane.com/hc/en-us/articles/12588925977101",
+      "https://support.trane.com/hc/en-us/articles/40080574995981"
+     ],
+     "codes": [
+      {
+       "code": "Off",
+       "title": "No power / internal failure",
+       "meaning": "Ignition module LED 1 steady off.",
+       "causes": [
+        "No 24 V",
+        "Failed module"
+       ],
+       "checks": [
+        "Check power to the module"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "On",
+       "title": "Normal - no call for heat",
+       "meaning": "LED 1 steady on.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Slow flash",
+       "title": "Normal - call for heat",
+       "meaning": "LED 1 3/4 s on, 1/4 s off.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "1",
+       "title": "Loss of communication",
+       "meaning": "No Modbus communication with Symbio 700.",
+       "causes": [
+        "Modbus wiring"
+       ],
+       "checks": [
+        "Check Modbus wiring and devices"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "2",
+       "title": "System lockout",
+       "meaning": "Failed to detect or sustain flame.",
+       "causes": [
+        "No ignition",
+        "No spark",
+        "Low or no gas pressure"
+       ],
+       "checks": [
+        "Check gas, spark and flame sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3",
+       "title": "Pressure switch problem",
+       "meaning": "No vent airflow, bad combustion blower, or switch closed at the start of a call; auto reset.",
+       "causes": [
+        "Blocked vent/tubing",
+        "Inducer failure",
+        "Stuck switch"
+       ],
+       "checks": [
+        "Check inducer, tubing and switch"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "4",
+       "title": "High limit open",
+       "meaning": "Excess heat in the combustion chamber or low airflow; auto reset.",
+       "causes": [
+        "Low airflow"
+       ],
+       "checks": [
+        "Check airflow and limit"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "5",
+       "title": "Flame with valve off / no call",
+       "meaning": "Flame sensed when the gas valve is not energized.",
+       "causes": [
+        "Leaking valve"
+       ],
+       "checks": [
+        "Shut off gas; check valve"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "6",
+       "title": "Flame rollout switch open",
+       "meaning": "Requires manual reset of the rollout switch.",
+       "causes": [
+        "Inducer failure",
+        "Wrong gas pressure",
+        "Wrong primary air"
+       ],
+       "checks": [
+        "Inspect burner and heat exchanger before reset"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "7",
+       "title": "Weak flame",
+       "meaning": "Flame signal weak.",
+       "causes": [
+        "Dirty sensor"
+       ],
+       "checks": [
+        "Clean/check flame sensor"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "8",
+       "title": "Internal error",
+       "meaning": "Module internal error.",
+       "causes": [],
+       "checks": [
+        "Replace module"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "9",
+       "title": "Gas valve on error",
+       "meaning": "Gas valve energized when it should be off.",
+       "causes": [],
+       "checks": [
+        "Isolate gas; check valve and module"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "10",
+       "title": "Low temperature limit",
+       "meaning": "Low NOx units only: low ambient limit.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "york",
+   "name": "York / Johnson Controls (Coleman, Luxaire)",
+   "family": [
+    "Coleman",
+    "Luxaire",
+    "Champion",
+    "Fraser-Johnston"
+   ],
+   "equipment": [
+    {
+     "id": "york-rtu-smart-equipment-ucb",
+     "type": "packaged",
+     "name": "Sun Pro / Sunline ZJ, ZF, ZH, ZR, XN, XP rooftops with Smart Equipment UCB - alarms",
+     "models": [
+      "ZJ",
+      "ZF",
+      "ZH",
+      "ZR",
+      "XN",
+      "XP",
+      "Smart Equipment",
+      "Luxaire",
+      "Coleman"
+     ],
+     "codeDisplay": "Alarm names on the UCB LCD, Mobile Access Portal (MAP) gateway or BAS. Red FAULT LED flashes 1/2 s when an alarm is active.",
+     "manuals": [
+      {
+       "title": "ZF Series w/Smart Equipment 6.5-12.5 ton Installation Manual",
+       "url": "https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/0Ob03TE20JbkGij1mew6xQ/content",
+       "kind": "install"
+      },
+      {
+       "title": "ZJ Series w/Smart Equipment 3-5 ton Installation Manual",
+       "url": "https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/ogbky9s9EiSWUCh95gnGhA/content",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/0Ob03TE20JbkGij1mew6xQ/content (Smart Equipment UCB details)",
+      "https://docs.johnsoncontrols.com/bas/r/Verasys/en-US/Verasys-Alarms-Summary-Technical-Bulletin/4.0/Smart-Equipment-Rooftop-Unit-RTU-Controller",
+      "https://docs.johnsoncontrols.com/bas/r/Johnson-Controls/en-US/Smart-Equipment-Controls-Sequence-of-Operation-Technical-Bulletin/5.0/Alarms/Service-priority-alarms"
+     ],
+     "notes": "Named alarms (no numbers). Gas heat ignition problems also show on the ignition control board LED (see the York Sun Pro ICB set).",
+     "codes": [
+      {
+       "code": "HPS Lockout",
+       "title": "High pressure switch 1-4 lockout",
+       "meaning": "Three HPS trips in two hours on that circuit; compressor held off until the alarm is reset.",
+       "causes": [
+        "Dirty condenser coil",
+        "Condenser fan failure",
+        "Overcharge or restriction"
+       ],
+       "checks": [
+        "Clean coil, check fans and charge",
+        "Reset the alarm at the UCB after repair"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "HPS Shutdown",
+       "title": "High pressure switch trip",
+       "meaning": "Single HPS trip; compressor stops (counts toward lockout).",
+       "causes": [
+        "High head pressure"
+       ],
+       "checks": [
+        "Check condenser airflow and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "LPS Lockout",
+       "title": "Low pressure switch 1-4 lockout",
+       "meaning": "Three LPS trips in one hour (input checked after 30 s of run); compressor held off until reset.",
+       "causes": [
+        "Low charge",
+        "Low indoor airflow / dirty filter",
+        "Frozen coil"
+       ],
+       "checks": [
+        "Check charge, filters, belt and coil"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "LPS Shutdown",
+       "title": "Low pressure switch trip",
+       "meaning": "Single LPS trip; compressor stops.",
+       "causes": [
+        "Low charge",
+        "Low airflow"
+       ],
+       "checks": [
+        "Check charge and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Coil Freeze Lockout",
+       "title": "Evaporator coil freeze lockout (C1-C4)",
+       "meaning": "Three freeze-stat trips in two hours with coil temperature below the cutout set point (26 F default).",
+       "causes": [
+        "Low airflow",
+        "Low charge",
+        "Low ambient operation"
+       ],
+       "checks": [
+        "Check filters, blower, charge"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Fan Overload Lockout",
+       "title": "Supply fan overload lockout",
+       "meaning": "One FAN OVR trip longer than 5 minutes, or three trips in two hours; unit stopped until reset.",
+       "causes": [
+        "Blower motor overload",
+        "Belt/bearing problem"
+       ],
+       "checks": [
+        "Check motor amps, belt and bearings",
+        "Reset the alarm"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Fan Overload Shutdown",
+       "title": "Supply fan overload shutdown",
+       "meaning": "Fan overload tripped (fewer than three times in an hour).",
+       "causes": [
+        "Motor overload"
+       ],
+       "checks": [
+        "Check motor and drive"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Limit Switch Lockout",
+       "title": "Heat limit switch lockout (HS1-HS3)",
+       "meaning": "Three limit trips in one hour on a heat section.",
+       "causes": [
+        "Low airflow",
+        "Dirty filter",
+        "Over-fire"
+       ],
+       "checks": [
+        "Check airflow, filters and gas pressure"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Smoke Shutdown",
+       "title": "Unit shutdown due to smoke",
+       "meaning": "SD input lost 24 VAC; unit shut down.",
+       "causes": [
+        "Smoke detector tripped",
+        "SD jumper missing"
+       ],
+       "checks": [
+        "Check smoke detector / SD-24 jumper"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "VFD Fault",
+       "title": "Supply fan VFD fault",
+       "meaning": "VFD alarm contact sent 24 VAC to the UCB; unit shut down.",
+       "causes": [
+        "VFD fault"
+       ],
+       "checks": [
+        "Read the fault on the VFD keypad"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Exhaust VFD Fault",
+       "title": "Exhaust fan VFD failure",
+       "meaning": "Exhaust VFD fault input tripped.",
+       "causes": [
+        "Exhaust VFD fault"
+       ],
+       "checks": [
+        "Check the exhaust VFD"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Ignition Failure",
+       "title": "Ignition failure (gas valve not proven)",
+       "meaning": "No gas valve input within 5 minutes after the H1 heat output.",
+       "causes": [
+        "No ignition / ICB lockout",
+        "Gas supply off",
+        "Wiring from gas valve"
+       ],
+       "checks": [
+        "Check the ignition control board flash code",
+        "Check gas supply"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Gas Valve Mis-wire",
+       "title": "Gas valve mis-wire / gas valve failure",
+       "meaning": "Gas valve input present more than 5 minutes without an H1 output (or valve on without a heat signal).",
+       "causes": [
+        "Miswired gas valve",
+        "Valve stuck open"
+       ],
+       "checks": [
+        "Check gas valve wiring; shut off gas if the valve is stuck"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "APS Open",
+       "title": "Air proving switch open",
+       "meaning": "Air proving switch did not close within 30 s of blower start, or opened >10 s while running; heat/cool stopped. Three in 1.5 h locks out the unit.",
+       "causes": [
+        "Blower/belt failure",
+        "Tubing or switch fault"
+       ],
+       "checks": [
+        "Check blower, belt, APS and tubing"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "APS Stuck Closed",
+       "title": "Air proving switch stuck closed",
+       "meaning": "APS did not open within 30 s after the blower stopped (notification).",
+       "causes": [
+        "Stuck switch",
+        "Tubing"
+       ],
+       "checks": [
+        "Check switch and tubing"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Dirty Filter",
+       "title": "Dirty filter",
+       "meaning": "Dirty filter switch closed more than 15 s during blower operation (notification).",
+       "causes": [
+        "Dirty filter"
+       ],
+       "checks": [
+        "Replace filters"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "High Duct Pressure Lockout",
+       "title": "High duct static lockout",
+       "meaning": "Duct static pressure above the high duct static set point (VAV units).",
+       "causes": [
+        "Closed dampers / VAV boxes",
+        "Sensor fault"
+       ],
+       "checks": [
+        "Check duct dampers and pressure sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Unreliable Space Temp",
+       "title": "No heat/cool - unreliable space temperature",
+       "meaning": "Space temperature input is unreliable; no heating or cooling.",
+       "causes": [
+        "Sensor fault",
+        "Wiring / network sensor lost"
+       ],
+       "checks": [
+        "Check space sensor and wiring"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Comm Failure",
+       "title": "4-stage / economizer / FDD board communication failure",
+       "meaning": "An SA bus board went offline.",
+       "causes": [
+        "SA bus wiring or polarity",
+        "Board unpowered"
+       ],
+       "checks": [
+        "Check SA bus wiring and board power LEDs"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Low Voltage",
+       "title": "Outputs disabled - low input voltage / brownout",
+       "meaning": "24 VAC supply too low: outputs disabled (blackout) or limited (brownout).",
+       "causes": [
+        "Low line voltage",
+        "Overloaded transformer"
+       ],
+       "checks": [
+        "Measure transformer secondary under load"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Sensor Failure",
+       "title": "Sensor failure (coil, SAT, RAT, OAT, building/duct pressure, humidity, IAQ)",
+       "meaning": "A sensor input is unreliable; related functions are limited.",
+       "causes": [
+        "Open/shorted sensor",
+        "Wiring"
+       ],
+       "checks": [
+        "Check the named sensor and wiring"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "High Discharge Pressure",
+       "title": "Compressor high discharge pressure (FDD)",
+       "meaning": "Discharge pressure above about 600 psi on units with FDD sensors.",
+       "causes": [
+        "Dirty condenser coil",
+        "Overcharge",
+        "Fan failure"
+       ],
+       "checks": [
+        "Check coil, fans and charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Low Suction Pressure",
+       "title": "Compressor low suction pressure (FDD)",
+       "meaning": "Suction pressure below about 80 psi on units with FDD sensors.",
+       "causes": [
+        "Low charge",
+        "Low airflow"
+       ],
+       "checks": [
+        "Check charge and airflow"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Calibration Error",
+       "title": "Board calibration error",
+       "meaning": "Main, economizer, 4-stage or FDD board is missing calibration data.",
+       "causes": [
+        "Board fault"
+       ],
+       "checks": [
+        "Contact support; replace board if needed"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Firmware Mismatch",
+       "title": "Firmware versions do not match",
+       "meaning": "Two or more connected controllers have different firmware.",
+       "causes": [
+        "Board replaced without update"
+       ],
+       "checks": [
+        "Update firmware from a USB flash drive"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Economizer Fault",
+       "title": "Economizer FDD alarm",
+       "meaning": "Economizing when it should not, not economizing when it should, damper not modulating, or excess outdoor air.",
+       "causes": [
+        "Damper/actuator fault"
+       ],
+       "checks": [
+        "Check damper, linkage and actuator"
+       ],
+       "severity": "warning"
+      }
+     ]
+    },
+    {
+     "id": "york-rtu-smart-equipment-leds",
+     "type": "packaged",
+     "name": "Smart Equipment UCB - status LEDs",
+     "models": [
+      "ZJ",
+      "ZF",
+      "ZH",
+      "ZR",
+      "XN",
+      "XP",
+      "Smart Equipment"
+     ],
+     "codeDisplay": "POWER, FAULT and SA BUS LEDs on the unit control board.",
+     "sources": [
+      "https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/0Ob03TE20JbkGij1mew6xQ/content (Smart Equipment UCB - LEDs)"
+     ],
+     "codes": [
+      {
+       "code": "Power on",
+       "title": "UCB powered",
+       "meaning": "Green POWER LED lit: 24 VAC present at C and 24V.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "FAULT 1/2 s",
+       "title": "Alarm active",
+       "meaning": "Red FAULT LED flashing 1/2 s on/off: one or more alarms are active - read them on the UCB display.",
+       "causes": [],
+       "checks": [
+        "Read the active alarm on the LCD"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "FAULT 1/10 s",
+       "title": "Network or firmware error",
+       "meaning": "Red FAULT LED flashing fast (1/10 s): networking error (polarity, addressing) or firmware error.",
+       "causes": [
+        "SA bus polarity/addressing",
+        "Corrupt firmware"
+       ],
+       "checks": [
+        "Check SA bus wiring",
+        "Reload firmware from a USB flash drive"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "SA BUS",
+       "title": "SA bus activity",
+       "meaning": "Green SA BUS LED lit/flickering = communicating; off = waiting for SA bus communication.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
       }
      ]
     }
