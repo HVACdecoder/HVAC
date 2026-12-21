@@ -7,8 +7,7 @@
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch (e) {} };
 
-  const ASK = `If you can, please turn on photo sharing below. Every rating plate you confirm helps the scanner read more
-brands and tougher photos correctly — for you and everyone else using it.`;
+  const ASK = `Turning on photo sharing helps the app get better at reading model and serial numbers from photos.`;
 
   function css() {
     if (document.getElementById('abt-css')) return;
