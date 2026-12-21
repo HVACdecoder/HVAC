@@ -7,9 +7,6 @@
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch (e) {} };
 
-  const NOTE = `I'm an HVAC service technician, and I built HVAC Tools because I wanted one place for error codes,
-model and serial decoding, manuals and field calculators that still works in an attic or crawlspace with no signal.
-It's free, and I have no plans to put ads in it or charge for it — it's meant to be a useful tool for techs.`;
   const ASK = `If you can, please turn on photo sharing below. Every rating plate you confirm helps the scanner read more
 brands and tougher photos correctly — for you and everyone else using it.`;
 
@@ -73,7 +70,6 @@ ${l.map((p, i) => `<div class="tg" style="align-items:center"><label style="flex
     css();
     const theme = (() => { try { return localStorage.getItem('hvac-theme') || 'auto'; } catch (e) { return 'auto'; } })();
     view.innerHTML = `<div class="abt"><h2>About</h2>
-<p class="note">${esc(NOTE)}</p>
 <p class="note"><b>${esc(ASK)}</b></p>
 <h3>Help improve scanning</h3>${shareCard()}
 <h3>Settings</h3>
