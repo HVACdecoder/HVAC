@@ -900,6 +900,46 @@
        }
       }
      ]
+    },
+    {
+     "id": "aosmith-gcv",
+     "label": "A.O. Smith GCV / GCVT residential gas water heater (series + gallons + design series)",
+     "type": "Gas tank water heater",
+     "re": "^(?<series>GCVT|GCV)(?<gal>30|40|50|65|75)(?<sn>[1-5]00)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "GCV": "GCV atmospheric-vent gas",
+        "GCVT": "GCVT (tall) atmospheric-vent gas"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal (nominal)"
+      },
+      "sn": {
+       "label": "Design series (not decoded)"
+      }
+     },
+     "confidence": "medium",
+     "source": "A.O. Smith technical documents for GCV-30, GCV-40, GCV-50, GCV-65 and GCVT-40/50 (model listings; plates print the 3-digit design series after the gallons, e.g. 'GCV-40 100')",
+     "tests": [
+      {
+       "in": "GCV40200",
+       "fields": {
+        "Capacity": "40 gal (nominal)"
+       }
+      },
+      {
+       "in": "GCVT40100",
+       "fields": {
+        "Capacity": "40 gal (nominal)"
+       }
+      }
+     ],
+     "notes": "Only the full model with its 3-digit design series (e.g. 'GCV-40 100') is matched, so a read cut short after the gallons doesn't count as a fit."
     }
    ]
   },
@@ -2105,6 +2145,108 @@
        "fields": {
         "Capacity": "50 gal (nominal)",
         "Input (natural gas)": "40,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ge-smartwater-gas",
+     "label": "GE SmartWater gas tank water heater (SG + gallons + height + warranty)",
+     "type": "Gas tank water heater",
+     "re": "^SG(?<gal>[2-9]\\d)(?<ht>[TS])(?<warr>06|08|09|10|12)(?<rev>[A-Z]{2,3})(?<sfx>\\d{2})?$",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal (nominal)"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short"
+       }
+      },
+      "warr": {
+       "label": "Warranty",
+       "kind": "number",
+       "unit": "years (tank)"
+      },
+      "rev": {
+       "label": "Design / revision letters (not decoded)"
+      },
+      "sfx": {
+       "label": "Revision digits (not decoded)"
+      }
+     },
+     "confidence": "medium",
+     "source": "GE appliances spec/support pages for SG50T12AVF, SG50T12AQJ00 and SG50T12TVT (GE SmartWater gas, 50 gal, tall, 12-year); Rheem-made under GE license",
+     "notes": "Same layout as the GE GG/GP gas models (gallons, T/S height, tank warranty years). Built by Rheem for GE; serials follow the Rheem month-year layout.",
+     "tests": [
+      {
+       "in": "SG50T12AVF",
+       "fields": {
+        "Capacity": "50 gal (nominal)",
+        "Height": "Tall",
+        "Warranty": "12 years (tank)"
+       }
+      },
+      {
+       "in": "SG40T06AVH00",
+       "fields": {
+        "Capacity": "40 gal (nominal)",
+        "Warranty": "6 years (tank)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ge-smartwater-electric",
+     "label": "GE SmartWater electric tank water heater (PE + gallons + height + warranty)",
+     "type": "Electric tank water heater",
+     "re": "^PE(?<gal>[2-9]\\d)(?<ht>[TSM])(?<warr>06|09|10|12)(?<rev>[A-Z]{2,3})(?<sfx>\\d{2})?$",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal (nominal)"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short"
+       }
+      },
+      "warr": {
+       "label": "Warranty",
+       "kind": "number",
+       "unit": "years (tank)"
+      },
+      "rev": {
+       "label": "Design / revision letters (not decoded)"
+      },
+      "sfx": {
+       "label": "Revision digits (not decoded)"
+      }
+     },
+     "confidence": "medium",
+     "source": "GE SmartWater electric models PE50T09AAG, PE50T09AAH and PE50M09AAH (GE support/spec pages and energy guides); Rheem-made under GE license",
+     "notes": "Third letter group after the gallons is the height (T tall, S short; GE also lists an 'M' height, not decoded here).",
+     "tests": [
+      {
+       "in": "PE50T09AAG",
+       "fields": {
+        "Capacity": "50 gal (nominal)",
+        "Height": "Tall",
+        "Warranty": "9 years (tank)"
+       }
+      },
+      {
+       "in": "PE50M09AAH",
+       "fields": {
+        "Capacity": "50 gal (nominal)",
+        "Warranty": "9 years (tank)"
        }
       }
      ]

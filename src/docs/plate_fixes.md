@@ -649,3 +649,57 @@ Tests: `node scripts/test_decoders.js` (702), `site/test_site_pwa.py` (32), `tes
   fix do it.
 - Nordyne G6R… models/serials and State water-heater models are still missing from the formats (data, not reader).
 - Upside-down photos with small or strongly angled text stay unread: the 180° check uses a half-size copy.
+
+## 11. Nightly run 2026-12-21: water-heater model formats the library didn't have
+
+**What changed (data only: `data/decode_tank_wh.json` → `app/decoders.json`).** Several water-heater plates were read
+almost right but never filled in, because the model fits no format in the library, so the look-alike fix (S/5, G/6,
+D/0…) had nothing to aim at and the value stayed an offered guess. Three documented model layouts were added:
+- **GE SmartWater gas** (made by Rheem): `SG` + gallons + T/S height + tank-warranty years + design letters, with the
+  two trailing revision digits allowed and nothing after them (example layout: SG40T06AVH00).
+- **GE SmartWater electric**: `PE` + gallons + T/S/M height + warranty + design letters (+ 2 digits).
+- **A.O. Smith GCV / GCVT**: series + gallons + the 3-digit design series printed after it ("GCV-40 100" style). The
+  design series is required: a first version matched the series + gallons alone, and a read cut short after the gallons
+  was then shown as **sure** on one plate. With the series required that plate reads the whole model, sure.
+Each rule has tests (`node scripts/test_decoders.js`: 727 pass).
+
+**Method.** Published build vs this build, every photo read in a fresh page with the nightly runner that also records
+sure / check / offered. Real sets read once each with both builds; every photo whose result differed was read 2–3 more
+times with each build, alternating, to separate the change from run-to-run variation. Synthetic plates made fresh
+(new seeds, 45 + 30 tilted) and read by both builds.
+
+**Results** (right / readable fields; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos (119, labelled 2026-12-21) | 39/118 → 42/118 (ws 1 → 1) | 62/116 → 62/116 (ws 0 → 0)* |
+| owner job photos added tonight (32) | 11/32 → 11/32 (ws 2 → 2) | 19/32 → 19/32 (ws 0 → 0) |
+| real2 (53 HEIC photos) | 25/51 → 25/51 (ws 0 → 0) | 27/49 → 27/49 (ws 1 → 1) |
+| 510 px set (66) | 8/61 → 8/61 (ws 0 → 0)** | 14/53 → 14/53 (ws 1 → 1)* |
+| owner photos (2) | 2/2 → 2/2 | 1/2 → 1/2 |
+| shared samples, user-confirmed (8) | 5/8 → 5/8 (ws 0 → 0) | 6/8 → 6/8 (ws 0 → 0) |
+| synthetic, fresh seeds (75) | 40/75 → 40/75 (ws 1 → 1) | 46/75 → 46/75 (ws 0 → 0) |
+
+What the change did (the same in every repeat read): three water-heater models now filled in and right (two GE
+SmartWater models after one look-alike swap each, marked *check*; one A.O. Smith GCV, sure), and on two of those plates
+the serial went from *check* to sure because the brand is now known from the model.
+\* Single full run showed one serial lost on the job photos and one gained on the 510 px set; both photos read the same
+with both builds in the repeat reads (run-to-run variation).
+\** The single full run showed one wrong-but-sure model on the 510 px set: the Mitsubishi QR "-U1" service reference
+case from section 10. The published build showed it in 2 of 3 repeat reads too (timing, not this change; that brand's
+formats are unchanged).
+
+Time to first result (bench.py, 4× CPU throttle, 6 photos — 2 owner job photos, 2 HEIC, one 510 px, one synthetic —
+each read twice per build, alternating): median 8.2 s → 8.3 s (+0.7 %; data only, no reader code changed).
+
+Tests: `node scripts/test_decoders.js` (727), `site/test_site_pwa.py` (32), `test_share.py` (28), `test_camera.py` (41),
+`test_learn.py` (32), `test_recalls_ui.py` (6), `test_wiring_ui.py` (4), prtest `ui.py`–`ui4.py`: all pass.
+
+**Looked at, not changed tonight:** the "corrected to fit a known format" step. On the job photos almost all of its
+wrong corrections end up as offered values (not filled in), and offered values were right only about 1 time in 14, so
+restricting it would not change what is filled in; filling offered values more often would be wrong far more often
+than right.
+
+**Next:** formats still missing for labelled plates (counts of photos): Fujitsu serials (three letters + six digits,
+~10), Carrier/Bryant packaged and furnace models (PG8/PG9, C8MPT, FC8S, CK5A, 552A, 40MUAA), Trane/American Standard
+air handlers (A4AC/M4AC/M4AH/M4HP, TUD), Rinnai R-series tankless (R50/R75/R94-LSi, RL94i, REU-VA), Hi-Velocity, Lennox
+A95UH. Each needs a manufacturer source first.
