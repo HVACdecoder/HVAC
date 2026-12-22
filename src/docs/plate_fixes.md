@@ -564,3 +564,88 @@ serial was already right (*check* → *sure*). No gain in right fields, and each
 
 **Next:** formats for the unknown serials (Daikin ductless, Nordyne G6R…, State/GE water heaters) so they can reach
 *sure*; upside-down photos (180° is never tried); 510 px photos remain limited by letter size.
+
+## 10. Weekly run 2026-12-21: fewer wrong numbers shown as sure, table headers, upside-down photos
+
+**What changed (decode-ui.js only).**
+- **Table layouts: the value under a centred header.** `valueWords` already took the line under a label when nothing
+  usable sat to its right, but only if the value started near the label's left edge. In a table the header ("SERIAL
+  NUMBER") is centred over its value, which can start several letter-heights further left. A value under the label
+  that spans the label's middle (6+ characters) now counts too. On a water-heater plate laid out as a grid this was the
+  difference between the serial and the "ITEM ID" number next to it (which fits a plain 10-digit format and was shown
+  as sure).
+- **Dates printed as month/day/year.** The date-area read took "03/14/2009" as March 2014 (the day as the year). A full
+  m/d/yyyy date now gives the month and the 4-digit year.
+- **Serial checks that use the words' places** (after the "how sure" step, before the tilt re-read):
+  - *Letter slot* (`letterSlotDoubt`): a digit at a spot where the **same** serial format also takes a letter followed
+    only by digits (2/Z, 5/S, 8/B, 0/O, 1/I, 6/G — e.g. the optional letter after the month/year in a Rheem/GE water
+    heater serial) can't be told apart by the format, so the serial is never "sure" (marked *check*). Not applied to a
+    value a barcode gave.
+  - *Another label's number* (`otherLabelNear`): a serial printed beside or under ITEM / ID / PART / P/N / CODE / CAT /
+    LOT / REF / STYLE / PRODUCT … with no SERIAL label as close is never "sure". (A guard; it did not fire on the test
+    sets once the table fix above picked the right number.)
+  - *I and O in a serial* (`ioDigit`): in a serial that isn't sure, I → 1 and O → 0 where the brand's format still fits
+    at least as well. Serials hardly ever use I or O, and small print can't tell them apart (a Trane-style "…KT1BF" read as
+    "…KTIBF"). Stays *check* at most.
+- **Listing-mark numbers are never the serial** (`listingMark`): a number under or beside INTERTEK / ETL / CONTROL
+  (the listing's control number, 7 digits, which fits plain all-digit serial formats) has its reads dropped and the
+  serial is picked again from the rest (or left empty).
+- **Part labels are not the unit's labels** (`partLabel`): "Blower (Ventilateur) Model: 123456", "Motor model",
+  "Coil model" — a MODEL/SERIAL label with a part word just before it on the same line is skipped when finding the
+  unit's model/serial and when planning the line reads.
+- **Upside-down photos.** The sideways check (whole-photo read found no label and little plate wording) now also tries
+  180°, only when neither quarter turn reads like a plate. Costs one more half-size read on those photos only.
+- `trace.levelWhy.serial` records `letterSlot` / `otherLabel` / `ioDigit`; `trace.dropped` the dropped listing number;
+  `trace.sideways` the scores of the turns tried.
+
+**Method.** Same kit as section 9: published build vs this build, each photo read in a fresh page (runner records
+sure / check / offered). Real sets read once each; every photo whose result differed between the two builds was read
+3 more times with each build, alternating, to separate the changes from run-to-run variation (barcode passes and
+close reads depend on load). Synthetic sets were made fresh (new seeds) and read by both builds.
+
+**Results** (right / readable fields; "ws" = wrong but shown as sure; published → this build, single full run):
+| set | model | serial |
+|---|---|---|
+| real2 (53 HEIC photos) | 25/51 → 25/51 (ws 0 → 0) | 27/49 → 28/49 (ws 2 → 1) |
+| 510 px set (66) | 8/61 → 8/61 (ws 0 → 1)* | 12/53 → 14/53 (ws 1 → 1) |
+| owner photos (2) | 2/2 → 2/2 | 1/2 → 1/2 |
+| shared samples, user-confirmed (8 unique photos) | 4/7 → 4/7 (ws 0 → 0) | 5/8 → 6/8 (ws 1 → 0) |
+| synthetic, fresh seed (45) | 24/45 → 24/45 (ws 0 → 0) | 23/45 → 23/45 (ws 0 → 0) |
+| synthetic tilt, fresh seed (30) | 18/30 → 18/30 (ws 2 → 2) | 21/30 → 21/30 (ws 1 → 1) |
+| synthetic turned upside down (8) | 0/8 → 5/8 | 0/8 → 3/8 (the same as those plates upright) |
+
+What the changes did (stable over the repeated reads): two 510 px Trane serials I → 1 (wrong *check* → right *check*);
+one water-heater serial (ITEM ID shown as sure → the real serial, sure); one Rheem-made serial with the 2/Z letter slot
+(wrong *sure* → wrong *check*); two listing-mark numbers no longer filled in as the serial (wrong *check* → empty or
+offered). The real2 serial gain (28 vs 27) is one photo that goes either way from run to run with both builds.
+\* Not this change: a Mitsubishi QR code holds the service reference (model + "-U1"); when the barcode pass gets its
+full time budget the QR value is used as the model and shown as sure, with both builds (seen in 1 of 6 repeated reads
+of the published build too). The hand label is the model without the suffix (see "Next").
+
+Totals across real2 + 510 px + owner photos: 75 → 78 right (deterministic part +2 serials; the third is the
+run-to-run photo above); with the shared samples 84 → 88. Wrong-but-sure: serial 2 → 1 (real2), 1 → 0 (shared).
+
+Time to first result (bench.py, 4× CPU throttle, 8 photos — 4 HEIC, 2 at 510 px, 2 synthetic — each read twice per
+build, alternating): median 10.0 s → 10.5 s (sum over all 16 reads +3 %; within run-to-run spread). The new checks are
+word scans; the 180° read only runs on photos where no label was found and neither quarter turn read like a plate.
+
+Tests: `node scripts/test_decoders.js` (702), `site/test_site_pwa.py` (32), `test_share.py` (28), `test_camera.py` (41),
+`test_learn.py` (32), prtest `ui.py`–`ui4.py`: all pass.
+
+**Tried and not kept (same run):**
+- Joining a short letter prefix printed apart from the serial ("RH" + the rest) when the joined value still fits: never
+  fired on any set (the one plate it was meant for has a barcode that holds the serial without the prefix).
+- Reading the line *above* a MODEL/SERIAL label when nothing is beside or under it (plates in a row of boxes with the
+  caption under the number): the strip lands on the number, but the reads of it were still wrong; no gain, one more read.
+- Cutting a short service suffix ("-U1") off a model taken from a QR code: reverses the documented choice in BARCODE.md
+  (the code's value is the more complete one); left for the owner to decide (see Next).
+
+**Next:**
+- Decide the convention for suffixes that the plate and its QR code carry but the hand labels leave off or keep:
+  the Mitsubishi model's "-U1" (service reference) and the serial's trailing letter "T" (the labels disagree with each
+  other on the trailing T). Until then those fields count as wrong (and once as wrong-but-sure) whenever the QR is read.
+- Trane 2010+ serials: S read as 8 inside the letters-and-digits part (seen in three sets and in one of the person's
+  own corrections). The format allows either there, so nothing can catch it; a tighter format would let the look-alike
+  fix do it.
+- Nordyne G6R… models/serials and State water-heater models are still missing from the formats (data, not reader).
+- Upside-down photos with small or strongly angled text stay unread: the 180° check uses a half-size copy.

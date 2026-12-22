@@ -183,6 +183,20 @@ expect({ model: '840' }, 'cpsc-96-028', null, null, 'Revco 840');
 expect({ model: 'ZA124' }, 'cpsc-00-070', null, null, 'Cadet ZA');
 expect({ model: '8' }, 'cpsc-05-566', null, null, 'B&G no. 8');
 expect({ model: '110199' }, 'cpsc-05-566', 'model', 'possible', 'B&G part number, no date given');
+// 2026-12-21 update: Apollo America 51000-600 (Vivint) smoke/CO detectors, sold Jun-Oct 2024
+expect({ model: '51000-600' }, 'cpsc-25-322', 'model', 'likely');
+expect({ model: '51000600', year: 2024, month: 8 }, 'cpsc-25-322', 'model', 'likely', 'Apollo sold window');
+expect({ model: '51000-600', year: 2025, month: 3 }, 'cpsc-25-322', null, null, 'Apollo made after sale window');
+expect({ model: '51000-610' }, 'cpsc-25-322', null, null, 'Apollo other model');
+// Treatlife smoke/CO detector: no model published -> listed only, never auto-matched
+ok(data.recalls.some(r => r.id === 'cpsc-26-582' && r.manual), 'Treatlife notice is manual-only');
+expect({ model: 'XR3' }, 'cpsc-26-582', null, null, 'Treatlife manual');
+// Steadfast Haven KH158 / GC03 plug-in CO + gas detectors (Zenara)
+expect({ model: 'KH158' }, 'cpsc-27-109', 'model', 'likely');
+expect({ model: 'GC-03' }, 'cpsc-27-109', 'model', 'likely', 'GC03 dash cleaned');
+expect({ model: 'GC0312' }, 'cpsc-27-109', null, null, 'GC03 is exact only');
+expect({ model: 'KH168' }, 'cpsc-27-109', null, null, 'Steadfast other model');
+expect({ model: 'KH158', year: 2026, month: 11 }, 'cpsc-27-109', null, null, 'Steadfast made after sale window');
 // Nothing for an empty query
 ok(check({}).length === 0, 'empty query returns []');
 ok(check({ brand: 'goodman', model: 'GSX140361' }).every(h => h.recall.id !== 'cpsc-17-103'), 'unrelated Goodman model');

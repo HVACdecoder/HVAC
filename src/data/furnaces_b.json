@@ -3188,11 +3188,13 @@
     {
      "id": "nordyne-furnace-g6r-utec",
      "type": "furnace",
-     "name": "G6RC / G6RD / G6RL condensing furnaces – integrated control with red status and yellow flame LEDs",
+     "name": "G6RA / G6RK / G6RC / G6RD / G6RL furnaces – integrated control 903106 with red status and yellow flame LEDs",
      "models": [
       "G6RC",
       "G6RD",
-      "G6RL"
+      "G6RL",
+      "G6RA (80+ upflow/horizontal, same 903106 control)",
+      "G6RK (80+ downflow, same 903106 control)"
      ],
      "codeDisplay": "Red STATUS LED flash count; yellow FLAME LED shows flame status.",
      "codes": [
@@ -3350,9 +3352,11 @@
      ],
      "manuals": [],
      "sources": [
-      "Nordyne G6RC/G6RD/G6RL installation instructions (manufacturer document)"
+      "Nordyne G6RC/G6RD/G6RL installation instructions (manufacturer document)",
+      "https://files.rheem.com/LiteratureArchive/707874.pdf (G6RC/G6RD/G6RL install instructions, control board diagnostic table)",
+      "https://files.rheem.com/LiteratureArchive/707784a.pdf (G6 series parts list: G6RA/G6RK/G6RC/G6RD/G6RL integrated control 903106)"
      ],
-     "notes": "Reset lockout by opening the thermostat at least 10 s. Other Nortek families (FG7, KG7, M7, etc.) use different boards and codes – check the board label."
+     "notes": "G6RA / G6RK: the G6 replacement parts list (files.rheem.com 707784a) gives the same integrated control 903106 as G6RC/G6RD/G6RL; very early units listed with a box control (903108) may differ. Reset lockout by opening the thermostat at least 10 s. Other Nortek families (FG7, KG7, M7, etc.) use different boards and codes – check the board label."
     }
    ]
   },
@@ -3899,13 +3903,7 @@
        "severity": "lockout"
       }
      ],
-     "manuals": [
-      {
-       "title": "50M56U-843 installation instructions (Emerson)",
-       "url": "https://climate.emerson.com/documents/50m56u-843-instructions-en-us-1569248.pdf",
-       "kind": "install"
-      }
-     ],
+     "manuals": [],
      "sources": [
       "https://climate.emerson.com/documents/50m56u-843-instructions-en-us-1569248.pdf"
      ],
@@ -4183,12 +4181,12 @@
      "manuals": [
       {
        "title": "50M56X-843 installation instructions (Emerson)",
-       "url": "https://climate.emerson.com/documents/50m56x-843-installation-instructions-en-8535114.pdf",
+       "url": "https://media.copeland.com/7699e174-1750-402a-9b0b-b16b010c4c05/0037-7827001%20-%2050M56X-843%20installation%20Instructions%20(EF).pdf",
        "kind": "install"
       }
      ],
      "sources": [
-      "https://climate.emerson.com/documents/50m56x-843-installation-instructions-en-8535114.pdf"
+      "https://media.copeland.com/7699e174-1750-402a-9b0b-b16b010c4c05/0037-7827001%20-%2050M56X-843%20installation%20Instructions%20(EF).pdf"
      ],
      "notes": "The manual also lists line-frequency/internal fault, pressure switch open, flame without call, open fuse, rollout open and pressure switch stuck closed as 'E0x'-style codes; their exact characters could not be confirmed from the text, so check the sheet. Replaces Honeywell S9200U/H9200U, ICM2812 and White-Rodgers 50M56U/50X57 in Goodman, Trane, Carrier, Lennox, Nordyne, Rheem, York furnaces."
     },

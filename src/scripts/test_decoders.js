@@ -40,5 +40,38 @@ if (process.argv.includes('--cross') || process.argv.includes('--all')) {
   }
   console.log(`cross-brand matches: ${cross}`);
 }
+if (process.argv[2] === undefined || process.argv[2].startsWith('--')) {
+  // Whole-library checks for model families seen in the field (made-up numbers in the published formats):
+  // the model must decode to the brand, and the best serial match must be that brand with the expected year(s).
+  const lib = { brands: [] }, byId = {};
+  for (const { b } of all) {
+    const t = byId[b.id] || (byId[b.id] = (lib.brands.push({ id: b.id, name: b.name, related: [], serial: [], model: [] }), lib.brands[lib.brands.length - 1]));
+    for (const rb of b.related || []) if (!t.related.includes(rb)) t.related.push(rb);
+    t.serial.push(...(b.serial || [])); t.model.push(...(b.model || []));
+  }
+  const FAM = [
+    { model: 'PDX2-40T6FBN', serial: 'TD12345678', brand: 'bradford-white', years: [2019], month: 4 },
+    { model: 'GR9T960603BNAA', serial: '2207123456', brand: 'goodman', years: [2022], month: 7 },
+    { model: '4TWL9024A1000AA', serial: '2215301ABF', brand: 'trane', years: [2022], week: 15 },
+    { model: 'GS6-40-HBRT', serial: 'K06A1234567', brand: 'aosmith', years: [2006], month: 10 },
+    { model: 'GS6 40 YBRT', serial: '1512A123456', brand: 'aosmith', years: [2015], week: 12 },
+    { model: 'TUH2B080A9V3VB', serial: '19245312LA', brand: 'trane', years: [2019], week: 24 },
+    { model: 'G6RA-080C-16', serial: 'G6R-1004-12345', brand: 'nordyne', years: [2010], month: 4 },
+    { model: 'G6RA-080C-16', serial: 'G6R084512345', brand: 'nordyne', years: [2008] },
+    { model: 'PH50S10HBM', serial: 'LS123456A', brand: 'ge-appliances', years: [2009, 2021], month: 6 }
+  ];
+  for (const f of FAM) {
+    const r = D.decode(lib, { model: f.model, serial: f.serial }), errs = [];
+    if (!r.models.length || r.models[0].brand.id !== f.brand) errs.push(`model brand ${r.models[0]?.brand.id} != ${f.brand}`);
+    const s = r.serials[0];
+    if (!s || s.brand.id !== f.brand) errs.push(`serial brand ${s?.brand.id} != ${f.brand}`);
+    else {
+      if (JSON.stringify(s.years) !== JSON.stringify(f.years)) errs.push(`years ${JSON.stringify(s.years)} != ${JSON.stringify(f.years)}`);
+      if (f.month != null && s.month !== f.month) errs.push(`month ${s.month} != ${f.month}`);
+      if (f.week != null && s.week !== f.week) errs.push(`week ${s.week} != ${f.week}`);
+    }
+    if (errs.length) { fail++; console.log(`FAIL family ${f.model} / ${f.serial}: ${errs.join('; ')}`); } else pass++;
+  }
+}
 console.log(`passed ${pass}, failed ${fail}`);
 process.exit(fail ? 1 : 0);

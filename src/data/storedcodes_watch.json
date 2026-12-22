@@ -1,0 +1,67 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "trane-furnace-uh2-dh2-vs-inducer"
+   ],
+   "prefixes": [
+    "AUH2",
+    "TUH2",
+    "ADH2",
+    "TDH2"
+   ],
+   "status": "last-n",
+   "count": 4,
+   "where": "IFC red LitePort LED",
+   "how": [
+    "Turn furnace power off, then back on.",
+    "At power-up the red LED flashes the last 4 faults, newest first, with a 2 s gap between codes; the green LED stays solid while it replays.",
+    "Solid-red conditions are not replayed."
+   ],
+   "clear": [
+    "Power the control up with G (fan) energized, then apply R to W1 three times within 6 s.",
+    "The red LED lights for 2 s to confirm the history was erased."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CD26D1-23-EN_02012019 (Fault Code Recovery / Fault Code Reset, p. 44)"
+  },
+  {
+   "equipmentIds": [
+    "trane-coil-a2l-mcb"
+   ],
+   "prefixes": [
+    "5TXC"
+   ],
+   "status": "last-n",
+   "where": "Green STATUS LED on the coil's mitigation control board",
+   "how": [
+    "Read the green LED flash count: 4 = past refrigerant alarm, 5 = past sensor communication error, 6 = past sensor error.",
+    "Past alarms keep flashing for 30 days after they happen; an active alarm (3) shows instead while present."
+   ],
+   "notes": "Only the past-alarm type is shown, not a list or times.",
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-AD45D1-1B-EN_01292024.pdf (T: Flash codes, p. 13)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-fancoil-a2l-dissipation"
+   ],
+   "prefixes": [
+    "FE5B",
+    "FCMA5",
+    "FJ5",
+    "F5MA5",
+    "CVAMA"
+   ],
+   "status": "last-n",
+   "where": "Yellow STATUS LED on the leak dissipation board",
+   "how": [
+    "Press and hold the TEST button 5 to 29 seconds, then release.",
+    "The yellow LED flashes the stored flash-code history."
+   ],
+   "clear": [
+    "Press the TEST button three times rapidly."
+   ],
+   "notes": "Number of stored codes isn't stated. Holding 1-4 s starts the 60 s dissipation test instead; 30 s or more sets code 6.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/IM-FE5B-03.pdf (Table 2 - Dissipation Board Test Button Functions, p. 12)"
+  }
+ ]
+}

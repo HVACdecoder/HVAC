@@ -16,7 +16,7 @@
      "label": "Mitsubishi Electric ductless (year digit + month code + unit letter + 5-digit sequence)",
      "re": "^(?<year>\\d)(?<month>[1-9XYZ])(?<unit>[A-Z])(?<seq>\\d{5})[A-Z]?$",
      "from": 2000,
-     "to": 2026,
+     "to": 2027,
      "decode": {
       "year": {
        "kind": "y"
@@ -75,7 +75,7 @@
      "label": "Mitsubishi Electric, 7 digits (often followed by T; Thailand-built)",
      "re": "^(?<year>\\d)\\d{6}(?<plant>T)?$",
      "from": 2000,
-     "to": 2026,
+     "to": 2027,
      "decode": {
       "year": {
        "kind": "y"
@@ -1130,7 +1130,7 @@
      "label": "LG, 12 characters: year digit + 2-digit month + origin letter + 8 characters",
      "re": "^(?<year>\\d)(?<month>0[1-9]|1[0-2])(?<origin>[A-Z])[A-Z0-9]{8}$",
      "from": 2000,
-     "to": 2026,
+     "to": 2027,
      "decode": {
       "year": {
        "kind": "y"
@@ -1341,7 +1341,7 @@
      "label": "Samsung 15-character serial (year letter = 8th, month = 9th)",
      "re": "^[A-Z0-9]{7}(?<year>[BCDFGHJKLMNPQRSTWXYZ])(?<month>[1-9ABC])\\d{5}[A-Z]$",
      "from": 2001,
-     "to": 2026,
+     "to": 2027,
      "decode": {
       "year": {
        "map": {
@@ -1799,7 +1799,7 @@
      "label": "Midea-built mini-split 22-character barcode serial (12th = year digit, 13th = month, 14-15 = day)",
      "re": "^\\d{11}(?<year>\\d)(?<month>[1-9ABC])(?<day>0[1-9]|[12]\\d|3[01])\\d{7}$",
      "from": 2010,
-     "to": 2026,
+     "to": 2027,
      "decode": {
       "year": {
        "kind": "y"
@@ -1844,7 +1844,8 @@
       {
        "in": "2403666610977150160249",
        "years": [
-        2017
+        2017,
+        2027
        ],
        "month": 7
       }

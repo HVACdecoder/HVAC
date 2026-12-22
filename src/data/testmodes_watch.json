@@ -1,0 +1,207 @@
+{
+ "match": [
+  {
+   "equipmentId": "trane-furnace-uh2-dh2-vs-inducer",
+   "prefixes": [
+    "AUH2",
+    "TUH2",
+    "ADH2",
+    "TDH2"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CD26D1-23-EN_02012019 (model list, cover)"
+  },
+  {
+   "equipmentId": "bw-icon-power-vent",
+   "prefixes": [
+    "PDX240T6F",
+    "PDX250T6F",
+    "PDX265T6F",
+    "PDX275T6F",
+    "PDX140S6F",
+    "PDX150S6F"
+   ],
+   "source": "https://docs.bradfordwhite.com/Spec_Sheets/102_0713.pdf and https://docs.bradfordwhite.com/Spec_Sheets/116_0713.pdf (PDX2 / PDX1 FVIR Defender models with the ICON System); pre-FVIR PDX2 models without the F (e.g. PDX2-50T6BN, before March 2007) used hot-surface pilot ignition instead (https://docs.bradfordwhite.com/Spec_Sheets/102_1204.pdf) and are not matched"
+  },
+  {
+   "equipmentId": "nordyne-furnace-g6r-utec",
+   "prefixes": [
+    "G6RA",
+    "G6RK"
+   ],
+   "source": "https://files.rheem.com/LiteratureArchive/707784a.pdf (G6 series replacement parts list: G6RA, G6RK, G6RC/G6RD and G6RL all list integrated control 903106; 'Control, Box (G3)' 903108 is listed for early G3 units)"
+  },
+  {
+   "equipmentId": "trane-coil-a2l-mcb",
+   "prefixes": [
+    "5TXC"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-AD45D1-1B-EN_01292024.pdf (model list)"
+  },
+  {
+   "equipmentId": "carrier-fancoil-a2l-dissipation",
+   "prefixes": [
+    "FE5B",
+    "FCMA5",
+    "FJ5",
+    "F5MA5",
+    "CVAMA"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/IM-FE5B-03.pdf; https://www.shareddocs.com/hvac/docs/1009/Public/05/IM-FCMA5-04.pdf; https://www.shareddocs.com/hvac/docs/1009/Public/07/IM-FJ5-04.pdf; https://www.shareddocs.com/hvac/docs/1009/Public/04/IM-F5MA5-03.pdf; https://www.shareddocs.com/hvac/docs/1009/Public/08/IM-CVAMA-01.pdf"
+  },
+  {
+   "equipmentId": "lennox-rds-noncomm-board",
+   "prefixes": [
+    "CK40CT",
+    "CK40HT",
+    "CK40DT",
+    "CBK45UHPT",
+    "CBK45UHET",
+    "CBK45UHVT",
+    "CK47UHET"
+   ],
+   "source": "https://www.lennox.com/dA/0d5a57e504/508426-01d.pdf (indoor unit / sensor table, p. 8)"
+  },
+  {
+   "equipmentId": "goodman-ah-r32-a2l-pcb",
+   "prefixes": [
+    "AWST"
+   ],
+   "source": "https://daikincomfort.com/docs/default-source/awst-(r-32)/im-io-4010a.pdf"
+  },
+  {
+   "equipmentId": "trane-coil-5mxc-mitigation-kit",
+   "prefixes": [
+    "5MXC"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/COR-SVX001B-EN_07242026.pdf"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "trane-coil-a2l-mcb"
+   ],
+   "prefixes": [
+    "5TXC"
+   ],
+   "name": "Leak-detection mitigation test (MCB test pins)",
+   "purpose": "Checks that the refrigerant detection system triggers every mitigation action: indoor blower on, zoning dampers fully open, outdoor compressor off, connected ignition sources off (and an alarm if fitted).",
+   "steps": [
+    "Complete all field wiring between the coil's MCB, the furnace, thermostat and outdoor unit and power the system.",
+    "Short the two TEST pins on the mitigation control board header (manufacturer-documented test pins).",
+    "Confirm every mitigating action happens; the test runs about 5 minutes.",
+    "If an action does not happen, check the field wiring against the wiring diagrams and read the MCB LED codes."
+   ],
+   "exit": "Ends automatically after about 5 minutes.",
+   "warnings": [
+    "Line voltage may be present in the furnace/air handler while testing."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-AD45D1-1B-EN_01292024.pdf (verifying mitigating actions, p. 12)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-fancoil-a2l-dissipation"
+   ],
+   "prefixes": [
+    "FE5B",
+    "FCMA5",
+    "FJ5",
+    "F5MA5",
+    "CVAMA"
+   ],
+   "name": "Leak dissipation self-test (TEST button)",
+   "purpose": "Runs the dissipation mode for 60 s to confirm the board, blower and wiring respond to a leak signal.",
+   "steps": [
+    "Power the unit; the test only works when the board has no active fault (yellow LED solid).",
+    "Press the TEST button on the dissipation board for about 1 second (1-4 s).",
+    "The system enters dissipation mode for 60 s: confirm the blower runs and can reach the minimum dissipation airflow for the system charge (table in the instructions).",
+    "Do not hold the button 30 s or more: that sets flash code 6 (button stuck)."
+   ],
+   "exit": "Returns to normal automatically after 60 s.",
+   "warnings": [
+    "Holding the button 5-29 s shows the code history instead; three rapid presses clear the history."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/IM-FE5B-03.pdf (Table 2 - Dissipation Board Test Button Functions, p. 12)"
+  },
+  {
+   "equipmentIds": [
+    "lennox-rds-noncomm-board"
+   ],
+   "prefixes": [
+    "CK40CT",
+    "CK40HT",
+    "CK40DT",
+    "CBK45UHPT",
+    "CBK45UHET",
+    "CBK45UHVT",
+    "CK47UHET"
+   ],
+   "name": "RDS test / reset (TEST button)",
+   "purpose": "In normal mode, triggers a refrigerant-detection response to prove the indoor unit, outdoor unit and heat sources are wired through the RDS board correctly; after an alarm or fault, resets the board.",
+   "steps": [
+    "Normal mode (green solid): press the TEST button on the RDS Non-Communicating Control Board.",
+    "Confirm the response: outdoor unit and heat sources shut off and the indoor blower runs on high.",
+    "After a refrigerant alarm has been purged and the leak handled, press TEST to return the board to normal.",
+    "After fixing a fault, press TEST to reset; if the fault isn't fixed the board goes back to Fault mode."
+   ],
+   "exit": "The guide doesn't give a time for the test response; press TEST again in the detected/fault state to reset the board to normal.",
+   "warnings": [
+    "The board must stay powered at all times except for service."
+   ],
+   "source": "https://www.lennox.com/dA/0d5a57e504/508426-01d.pdf (Table 4 Test Button Function, p. 15)"
+  },
+  {
+   "equipmentIds": [
+    "goodman-ah-r32-a2l-pcb"
+   ],
+   "prefixes": [
+    "AWST"
+   ],
+   "name": "System verification mode (simulated R-32 leak)",
+   "purpose": "Simulates an R-32 leak alarm so you can confirm the mitigation actions work.",
+   "steps": [
+    "With the board in normal operation (slow red flash), press the button on the A2L control 2 times within 5 seconds.",
+    "The control enters a simulated leak alarm (fast red flash) for up to 5 minutes.",
+    "Confirm the blower runs for air circulation and the electric heater switches off."
+   ],
+   "exit": "Returns to normal automatically after 5 minutes; press the button once to end early.",
+   "source": "https://daikincomfort.com/docs/default-source/awst-(r-32)/im-io-4010a.pdf (Table 9, mode 4 System Verification, p. 18)"
+  },
+  {
+   "equipmentIds": [
+    "trane-coil-5mxc-mitigation-kit"
+   ],
+   "prefixes": [
+    "5MXC"
+   ],
+   "name": "Refrigerant detection system verification",
+   "purpose": "Confirms the leak detection system triggers its alerts and mitigation actions after installation.",
+   "steps": [
+    "After the sensor is connected, the kit runs a self-check at power-up; any problem shows as an LED1 green flash code.",
+    "With the unit powered off, unplug the refrigerant sensor.",
+    "Power the unit on: the audible and visual alerts should activate and the mitigation actions should run.",
+    "Power off, plug the sensor back into CN26 and power on again.",
+    "If any action does not happen, check the field wiring against the wiring diagrams and read LED1."
+   ],
+   "exit": "Reconnect the sensor and cycle power.",
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/COR-SVX001B-EN_07242026.pdf (Refrigerant Detection System Verification, p. 17)"
+  }
+ ],
+ "none": [
+  {
+   "equipmentIds": [
+    "bw-icon-power-vent"
+   ],
+   "prefixes": [
+    "PDX240T6F",
+    "PDX250T6F",
+    "PDX265T6F",
+    "PDX275T6F",
+    "PDX140S6F",
+    "PDX150S6F"
+   ],
+   "note": "No test mode on the ICON valve; read the status LED flash code (1 short flash every 4 s = standby, bright/dim = heating).",
+   "source": "https://s3.amazonaws.com/bradfordwhitecorp/wp-content/uploads/commercial_gas_natural_light_duty_power_direct_vent_pdx_defender_prior_naeca_archived_qsguide_icon_power_vent_and_power_direct_vent.pdf"
+  }
+ ]
+}

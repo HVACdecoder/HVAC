@@ -1,0 +1,847 @@
+{
+ "brands": [
+  {
+   "id": "trane",
+   "name": "Trane",
+   "family": [
+    "American Standard"
+   ],
+   "equipment": [
+    {
+     "id": "trane-furnace-uh2-dh2-vs-inducer",
+     "type": "furnace",
+     "name": "*UH2 / *DH2 two-stage condensing furnaces with variable-speed inducer (AUH2, TUH2, ADH2, TDH2)",
+     "models": [
+      "AUH2",
+      "TUH2",
+      "ADH2",
+      "TDH2",
+      "AUH2B060A9V3VB",
+      "TUH2B080A9V3VB",
+      "ADH2C100A9V4VB",
+      "TDH2D120A9V5VB"
+     ],
+     "codeDisplay": "Red LitePort LED flash count (2-9) with a pause; green STATUS LED slow flash = idle, fast flash = call for heat. Last 4 faults replay on the red LED at power-up, newest first.",
+     "codes": [
+      {
+       "code": "Red 1 / 20 s",
+       "title": "LitePort data (normal)",
+       "meaning": "Single red flash every 20 seconds is normal LitePort data, not a fault.",
+       "causes": [],
+       "checks": [
+        "Read the green STATUS LED for operating state"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Red 2",
+       "title": "Retries or recycles exceeded (lockout)",
+       "meaning": "Ignition retries or flame-loss recycles ran out; the control locked out.",
+       "causes": [
+        "No or low gas supply / gas valve off",
+        "Dirty or poorly grounded flame sensor",
+        "Ignitor weak or cracked",
+        "Flame lost from flue or combustion-air problems"
+       ],
+       "checks": [
+        "Confirm gas supply and inlet/manifold pressure",
+        "Watch a trial for ignition: ignitor glow, valve opening, flame proving",
+        "Clean the flame sensor and measure flame current",
+        "Check burner ground and polarity"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 3",
+       "title": "Inducer or pressure switch error",
+       "meaning": "Pressure switch did not prove (or did not open) with the inducer as expected.",
+       "causes": [
+        "Blocked vent or intake pipe",
+        "Plugged condensate trap or drain",
+        "Cracked/kinked pressure switch hose",
+        "Failed inducer or pressure switch"
+       ],
+       "checks": [
+        "Inspect vent/intake terminations and pipe slope",
+        "Clear and refill the condensate trap",
+        "Check switch hoses and measure draft against the switch rating",
+        "Verify inducer runs at the commanded speed"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 4",
+       "title": "Open limit or rollout switch",
+       "meaning": "Main limit or a flame rollout switch is open.",
+       "causes": [
+        "Dirty filter or restricted airflow",
+        "Blower problem or low heat airflow setting",
+        "Over-firing",
+        "Flame rollout from blocked heat exchanger or vent (rollout is manual reset)"
+       ],
+       "checks": [
+        "Check filter, coil and duct static",
+        "Measure temperature rise against the rating plate",
+        "Check manifold pressure",
+        "Find the cause of a rollout trip before resetting it"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Red 5",
+       "title": "Flame sensed with no call",
+       "meaning": "Control senses flame when the gas valve should be closed.",
+       "causes": [
+        "Gas valve leaking through or stuck open",
+        "Shorted flame sensor circuit"
+       ],
+       "checks": [
+        "Shut off gas and confirm flame goes out",
+        "Check gas valve for leak-through",
+        "Inspect flame sensor wiring for shorts to ground"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Red 6",
+       "title": "Line voltage polarity reversed",
+       "meaning": "Hot and neutral reversed, or poor ground at the furnace.",
+       "causes": [
+        "Reversed 115 V wiring",
+        "Missing or poor ground"
+       ],
+       "checks": [
+        "With power off, verify hot/neutral wiring at the junction box",
+        "Check ground continuity to the furnace chassis"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 7",
+       "title": "Gas valve circuit error",
+       "meaning": "Control detected a fault in the gas valve circuit.",
+       "causes": [
+        "Open gas valve coil or loose valve wiring",
+        "Control relay fault"
+       ],
+       "checks": [
+        "Check valve wiring and connector",
+        "Measure valve coil resistance with power off",
+        "Replace the control only after the valve and wiring check good"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 8",
+       "title": "Weak flame",
+       "meaning": "Flame signal is low.",
+       "causes": [
+        "Dirty or oxidized flame sensor",
+        "Poor burner ground",
+        "Low gas pressure or poor flame contact on the sensor"
+       ],
+       "checks": [
+        "Clean the flame sensor",
+        "Measure flame current",
+        "Check burner ground and manifold pressure"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Red 9",
+       "title": "Open inducer limit",
+       "meaning": "The inducer limit switch is open.",
+       "causes": [
+        "Blocked vent causing high flue temperature",
+        "Inducer problem",
+        "Failed inducer limit"
+       ],
+       "checks": [
+        "Inspect vent and inducer",
+        "With power off and the unit cool, check the inducer limit for continuity"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Green slow",
+       "title": "Normal, no call for heat",
+       "meaning": "Green STATUS LED flashing slowly: standby.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Green fast",
+       "title": "Normal, call for heat",
+       "meaning": "Green STATUS LED flashing fast: heat call present.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Red & green solid",
+       "title": "Fuse open or internal control failure",
+       "meaning": "Both LEDs on continuously: low-voltage fuse open or control failure.",
+       "causes": [
+        "Shorted 24 V wiring blew the fuse",
+        "Failed integrated furnace control"
+       ],
+       "checks": [
+        "With power off, check the board fuse and look for a 24 V short",
+        "Replace the control if the fuse and wiring are good"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Installer's Guide 18-CD26D1-23 (AUH2 / TUH2 / ADH2 / TDH2), Table 21 LED flash codes",
+       "url": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CD26D1-23-EN_02012019",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CD26D1-23-EN_02012019 (Table 21 / Table 22, Fault Code Recovery, Fault Code Reset, p. 44)"
+     ],
+     "notes": "Table from the VB-revision installer's guide (18-CD26D1-23, Feb 2019, supersedes -22). Earlier VA units are covered by earlier issues of the same guide; check the label inside the blower door if the codes differ."
+    },
+    {
+     "id": "trane-coil-a2l-mcb",
+     "type": "air_handler",
+     "name": "R-454B cased coils with refrigerant leak detection - mitigation control board (MCB) LEDs (5TXC)",
+     "models": [
+      "5TXC",
+      "5TXCB004AS3HCA",
+      "5TXCD010AS3HCA"
+     ],
+     "codeDisplay": "Green MCB STATUS LED (flash count) and amber MCB COMM LED on the coil's mitigation control board. Past-alarm codes stay for 30 days.",
+     "codes": [
+      {
+       "code": "Green off",
+       "title": "No power",
+       "meaning": "MCB status LED off: board has no power or is off.",
+       "causes": [
+        "No 24 V from the furnace/air handler",
+        "Loose MCB harness"
+       ],
+       "checks": [
+        "Check 24 V at the MCB and the harness to the furnace"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Green on",
+       "title": "Start-up",
+       "meaning": "Status LED on steady while the board starts up.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Green slow blink",
+       "title": "Normal operation",
+       "meaning": "No active refrigerant or sensor alarm.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Green 3",
+       "title": "Active alarm: refrigerant leak or sensor fault",
+       "meaning": "Refrigerant detected, or the sensor has a communication error or fault; mitigation is running (indoor blower on, zone dampers open, compressor and ignition sources off).",
+       "causes": [
+        "Refrigerant leak at the coil or line set",
+        "Sensor harness loose or damaged",
+        "Failed refrigerant sensor"
+       ],
+       "checks": [
+        "Leak-check the system with an A2L-rated detector",
+        "Check the sensor harness at the MCB and the sensor; wait about 20 s to see if mitigation clears",
+        "After a real leak is repaired, the 5-minute mitigation timer can be reset by cycling power"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Green 4",
+       "title": "Past refrigerant detected alarm",
+       "meaning": "A refrigerant alarm happened in the last 30 days and has cleared.",
+       "causes": [
+        "Earlier leak or refrigerant release (e.g. during service)"
+       ],
+       "checks": [
+        "Leak-check the system before assuming the alarm was false"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Green 5",
+       "title": "Past sensor communication error",
+       "meaning": "The board lost communication with the sensor at some point in the last 30 days.",
+       "causes": [
+        "Intermittent sensor harness connection"
+       ],
+       "checks": [
+        "Inspect and reseat the sensor harness"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Green 6",
+       "title": "Past sensor error",
+       "meaning": "The sensor reported an error in the last 30 days.",
+       "causes": [
+        "Sensor fault or contamination"
+       ],
+       "checks": [
+        "Inspect the sensor and its mounting on the drain pan; replace if the fault returns"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Amber off",
+       "title": "No power / off, or 24 V mode",
+       "meaning": "COMM LED off: board off, or wired in non-communicating 24 V mode.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Amber on",
+       "title": "24 V mode active",
+       "meaning": "Board is running in 24 V (non-communicating) mode.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Amber node count",
+       "title": "Communicating mode normal",
+       "meaning": "Amber flashes the node count when communication mode is active and normal.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Amber fast blink",
+       "title": "CAN communication lost",
+       "meaning": "Board lost communication with the communicating system.",
+       "causes": [
+        "Loose or miswired CAN connection to the furnace/HUB"
+       ],
+       "checks": [
+        "Check CAN wiring and connectors between the MCB and the furnace or HUB"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Installer's Guide 18-AD45D1-1B, cased aluminum convertible coil (5TXC) - MCB flash codes",
+       "url": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-AD45D1-1B-EN_01292024.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-AD45D1-1B-EN_01292024.pdf (R: Troubleshooting the refrigerant detection system; T: Flash codes, p. 13)"
+     ],
+     "notes": "The coil's MCB must be wired to the furnace, thermostat and outdoor unit. Codes 4-6 are past alarms shown for 30 days after they happen."
+    },
+    {
+     "id": "trane-coil-5mxc-mitigation-kit",
+     "type": "air_handler",
+     "name": "R-454B multi-position cased coils with leak mitigation kit (5MXC) - kit board LED1 green flashes",
+     "models": [
+      "5MXC",
+      "5MXCA003AC3HCA",
+      "5MXCB004AC3HCA",
+      "5MXCC005AC3HCA",
+      "5MXCD010AC3HCA"
+     ],
+     "codeDisplay": "LED1 on the leak mitigation kit (KIT) board: number of green flashes.",
+     "codes": [
+      {
+       "code": "Green 1",
+       "title": "Refrigerant sensor communication failure",
+       "meaning": "No communication with the refrigerant sensor for 30 s in a row, or the sensor is faulty. Outdoor unit/compressor signal off, furnace heat off for 5 min, furnace blower forced on at maximum airflow.",
+       "causes": [
+        "Sensor cable not connected to CN26 on the kit board",
+        "Damaged sensor wire",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check the sensor cable at CN26 and along its route",
+        "Contact manufacturer support if it persists"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Green 2",
+       "title": "Refrigerant concentration over the alarm limit",
+       "meaning": "A refrigerant leak was detected. Outdoor unit/compressor signal off, furnace heat off for 5 min, furnace blower forced on at maximum airflow. Runs until the concentration is back to a safe level.",
+       "causes": [
+        "Refrigerant leak at the coil or connections"
+       ],
+       "checks": [
+        "Keep the area ventilated, avoid open flames",
+        "Leak-check with an R-454B-rated detector and repair"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Green 3",
+       "title": "Refrigerant sensor faulty",
+       "meaning": "The sensor reported its own fault (internal communication error or reading out of range). Outdoor unit/compressor signal off, furnace heat off for 5 min, furnace blower forced on at maximum airflow.",
+       "causes": [
+        "Failed sensor"
+       ],
+       "checks": [
+        "Replace the refrigerant sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Green 4",
+       "title": "Sensor life reminder (expired)",
+       "meaning": "The refrigerant sensor has reached the end of its service life (15 years). Outdoor unit/compressor signal off, furnace heat off for 5 min, furnace blower forced on at maximum airflow.",
+       "causes": [
+        "Sensor past its 15-year life"
+       ],
+       "checks": [
+        "Replace the refrigerant sensor"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Multi-position cased coils with leak mitigation kit IOM COR-SVX001B (Table 7 mitigation control board codes)",
+       "url": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/COR-SVX001B-EN_07242026.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/COR-SVX001B-EN_07242026.pdf (Table 7 Function description of the mitigation control board, p. 16; Refrigerant Detection System Verification, p. 17)"
+     ],
+     "notes": "The sensor is factory-installed in the coil; do not reposition it. Furnace discharge air above 200 F can make the sensor malfunction."
+    }
+   ]
+  },
+  {
+   "id": "carrier",
+   "name": "Carrier",
+   "family": [
+    "Bryant",
+    "Payne"
+   ],
+   "equipment": [
+    {
+     "id": "carrier-fancoil-a2l-dissipation",
+     "type": "air_handler",
+     "name": "R-454B (Puron Advance) fan coils and cased coils - leak dissipation board LED (FE5B, FCMA5, FJ5, F5MA5, CVAMA)",
+     "models": [
+      "FE5B",
+      "FCMA5",
+      "FJ5",
+      "F5MA5",
+      "CVAMA"
+     ],
+     "codeDisplay": "Yellow STATUS LED on the leak dissipation board: solid = normal, flash count = fault (the communicating LED is solid green when normal). For every code, power-cycle first.",
+     "codes": [
+      {
+       "code": "Yellow solid",
+       "title": "Normal operation",
+       "meaning": "Dissipation board status LED solid yellow (communicating LED solid green): no leak detected.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Yellow 1",
+       "title": "Refrigerant detected (sensor at or above 20% LFL)",
+       "meaning": "The A2L sensor reached its R-454B threshold; the system is in dissipation mode.",
+       "causes": [
+        "Refrigerant leak at the indoor coil or nearby piping"
+       ],
+       "checks": [
+        "Power-cycle the system to see if the code clears",
+        "Leak-check with a separate R-454B-rated detector; if no leak is found, replace the sensor"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Yellow 2",
+       "title": "Sensor open",
+       "meaning": "Board does not see the sensor; dissipation mode runs.",
+       "causes": [
+        "Sensor harness unplugged or damaged",
+        "Failed sensor"
+       ],
+       "checks": [
+        "Check both ends of the sensor harness",
+        "Power-cycle; if the code returns, replace the sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 3",
+       "title": "Normal mitigation after a leak",
+       "meaning": "Dissipation continuing after a detected leak.",
+       "causes": [
+        "Recent refrigerant leak"
+       ],
+       "checks": [
+        "Leak-check with a separate R-454B detector"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Yellow 4",
+       "title": "No power to G output (dissipation without blower)",
+       "meaning": "Board is in dissipation but cannot run the blower.",
+       "causes": [
+        "Board G output fault or wiring"
+       ],
+       "checks": [
+        "Power-cycle; if the code stays, replace the dissipation board"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 5",
+       "title": "A2L digital sensor fault",
+       "meaning": "The digital refrigerant sensor reports a fault; dissipation runs.",
+       "causes": [
+        "Failed sensor"
+       ],
+       "checks": [
+        "Power-cycle; if the code stays, replace the sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Yellow 6",
+       "title": "Test button stuck (over 30 s)",
+       "meaning": "Test button held or stuck for more than 30 s; dissipation runs.",
+       "causes": [
+        "Stuck button or something pressing it"
+       ],
+       "checks": [
+        "Press the test button several times and power-cycle; replace the board if it won't release"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 7",
+       "title": "Y or W wiring inverted",
+       "meaning": "Thermostat Y/W wiring to the board is reversed; unit runs normally.",
+       "causes": [
+        "Miswired Y and W at the dissipation board"
+       ],
+       "checks": [
+        "Check all Y and W wires against the wiring diagram"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "Yellow 8",
+       "title": "Y or W shorted",
+       "meaning": "A short on the Y or W wiring; unit runs normally.",
+       "causes": [
+        "Shorted thermostat wire"
+       ],
+       "checks": [
+        "Check all Y and W wires against the wiring diagram"
+       ],
+       "severity": "warning"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "FE5B installation instructions (dissipation board flash codes)",
+       "url": "https://www.shareddocs.com/hvac/docs/1009/Public/00/IM-FE5B-03.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "FCMA5 installation instructions (dissipation board flash codes)",
+       "url": "https://www.shareddocs.com/hvac/docs/1009/Public/05/IM-FCMA5-04.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "FJ5 installation instructions (dissipation board flash codes)",
+       "url": "https://www.shareddocs.com/hvac/docs/1009/Public/07/IM-FJ5-04.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "F5MA5 installation instructions (dissipation board flash codes)",
+       "url": "https://www.shareddocs.com/hvac/docs/1009/Public/04/IM-F5MA5-03.pdf",
+       "kind": "install"
+      },
+      {
+       "title": "CVAMA installation instructions (dissipation board flash codes)",
+       "url": "https://www.shareddocs.com/hvac/docs/1009/Public/08/IM-CVAMA-01.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.shareddocs.com/hvac/docs/1009/Public/00/IM-FE5B-03.pdf (Leak Dissipation System Self-Test; Troubleshooting; Flash Code Chart)",
+      "https://www.shareddocs.com/hvac/docs/1009/Public/05/IM-FCMA5-04.pdf (Leak Dissipation System Self-Test; Troubleshooting; Flash Code Chart)",
+      "https://www.shareddocs.com/hvac/docs/1009/Public/07/IM-FJ5-04.pdf (Leak Dissipation System Self-Test; Troubleshooting; Flash Code Chart)",
+      "https://www.shareddocs.com/hvac/docs/1009/Public/04/IM-F5MA5-03.pdf (Leak Dissipation System Self-Test; Troubleshooting; Flash Code Chart)",
+      "https://www.shareddocs.com/hvac/docs/1009/Public/08/IM-CVAMA-01.pdf (Leak Dissipation System Self-Test; Troubleshooting; Flash Code Chart)"
+     ],
+     "notes": "Same dissipation-board table in all five installation instructions. Make sure the thermostat and outdoor unit software are current; older versions may not work with the dissipation system."
+    }
+   ]
+  },
+  {
+   "id": "lennox",
+   "name": "Lennox",
+   "family": [],
+   "equipment": [
+    {
+     "id": "lennox-rds-noncomm-board",
+     "type": "air_handler",
+     "name": "R-454B coils and air handlers - RDS Non-Communicating Control Board multicolor LED (CK40, CBK45, CK47)",
+     "models": [
+      "CK40CT",
+      "CK40HT",
+      "CK40DT",
+      "CBK45UHPT",
+      "CBK45UHET",
+      "CBK45UHVT",
+      "CK47UHET"
+     ],
+     "codeDisplay": "Multicolor LED on the RDS Non-Communicating Control Board: green = initializing/monitoring, flashing blue = refrigerant detected (mitigating), solid blue with red flash count = fault (yellow flashes then show which sensor).",
+     "codes": [
+      {
+       "code": "Green flashing",
+       "title": "Initializing",
+       "meaning": "Board starting up (a rapid green flash means it is enumerating sensors).",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Green solid",
+       "title": "Monitoring (normal)",
+       "meaning": "Normal monitoring; a blue flash between greens means a purge happened earlier.",
+       "causes": [],
+       "checks": [
+        "If blue flashes appear, ask about or check for an earlier refrigerant alarm"
+       ],
+       "severity": "info"
+      },
+      {
+       "code": "Blue flashing",
+       "title": "Mitigating - refrigerant detected",
+       "meaning": "Sensor detected R-454B: outdoor unit and heat sources (gas/electric heat) are shut off and the blower runs on high to purge; once levels fall below the threshold the blower keeps running about 7 more minutes, then normal operation resumes.",
+       "causes": [
+        "Refrigerant leak at the indoor coil or line set"
+       ],
+       "checks": [
+        "Leak-check the coil and connections",
+        "Repair the leak and restart the equipment; use the TEST button to reset the board after the purge"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Blue solid + red",
+       "title": "Fault / service",
+       "meaning": "Solid blue interrupted by a red flash count (and yellow flashes for which sensor): board fault; blower held on until it is cleared.",
+       "causes": [
+        "See the red flash count"
+       ],
+       "checks": [
+        "Count the red flashes, then the yellow flashes (sensor 1 or 2)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 1",
+       "title": "Sensor indicates a fault",
+       "meaning": "The refrigerant sensor reports an internal fault.",
+       "causes": [
+        "Failed sensor"
+       ],
+       "checks": [
+        "Replace the sensor (replacement sensor kit listed in the guide)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 3",
+       "title": "Incompatible sensor type",
+       "meaning": "Sensor fitted is not a compatible type for this board.",
+       "causes": [
+        "Wrong or non-Lennox sensor"
+       ],
+       "checks": [
+        "Replace with a compatible Lennox RDS sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 4",
+       "title": "Sensor communications issue",
+       "meaning": "Board cannot talk to the sensor (heat/cool may be allowed, blower runs continuously at high speed).",
+       "causes": [
+        "Sensor not connected or loose",
+        "Wrong DIP switch sensor count",
+        "Dirty or damaged connector"
+       ],
+       "checks": [
+        "Verify the sensor DIP switch settings",
+        "Check the sensor connection is secure, clean and undamaged"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 5",
+       "title": "Indoor unit wired to the TSTAT terminal strip",
+       "meaning": "Indoor unit wiring landed on the black TSTAT strip instead of the blue INDOOR strip.",
+       "causes": [
+        "Field wiring error"
+       ],
+       "checks": [
+        "Move indoor unit wires to the blue INDOOR strip and thermostat wires to the black TSTAT strip"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "Red 6",
+       "title": "Invalid sensor-count configuration",
+       "meaning": "DIP switches don't match the number of sensors connected (default expects two).",
+       "causes": [
+        "DIP switches left at default with only one sensor"
+       ],
+       "checks": [
+        "Set the DIP switches to match the number of installed sensors"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "Refrigerant Detection System (RDS) Non-Communicating installation and setup guide 508426-01",
+       "url": "https://www.lennox.com/dA/0d5a57e504/508426-01d.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://www.lennox.com/dA/0d5a57e504/508426-01d.pdf (Table 2 LED Diagnostic Codes, Table 3 Red LED Diagnostic Codes, Table 4 Test Button Function, pp. 13-15; sensor table p. 8)"
+     ],
+     "notes": "Red code 2 is unused (spare). Communicating Lennox systems show RDS alerts on the thermostat instead (see the furnace/air handler alert lists)."
+    }
+   ]
+  },
+  {
+   "id": "goodman",
+   "name": "Goodman",
+   "family": [
+    "Amana",
+    "Daikin"
+   ],
+   "equipment": [
+    {
+     "id": "goodman-ah-r32-a2l-pcb",
+     "type": "air_handler",
+     "name": "R-32 wall-mount air handlers (AWST) - A2L leak-detection PCB red LED",
+     "models": [
+      "AWST",
+      "AWST18SU13",
+      "AWST24SU13",
+      "AWST30LU13",
+      "AWST36LU13"
+     ],
+     "codeDisplay": "Red LED on the A2L PCB, seen through the round window on the top access panel; a fault-code label is on the blower access panel. Patterns repeat after a 5 s off period.",
+     "codes": [
+      {
+       "code": "Slow flash",
+       "title": "Normal operation",
+       "meaning": "Red LED 2 s on / 2 s off: no faults.",
+       "causes": [],
+       "checks": [],
+       "severity": "info"
+      },
+      {
+       "code": "Fast flash",
+       "title": "R-32 leak alarm (or system verification test)",
+       "meaning": "Sensor is detecting R-32 now; mitigation runs (blower on, electric heat off). The same pattern shows during the contractor's 5-minute verification test.",
+       "causes": [
+        "Refrigerant leak at the indoor coil or piping"
+       ],
+       "checks": [
+        "Do not open the unit or switch it off while the alarm is active",
+        "Find and repair the leak once it is safe"
+       ],
+       "severity": "safety"
+      },
+      {
+       "code": "Solid on",
+       "title": "Delay mode",
+       "meaning": "Alarm or fault has cleared; the unit stays in mitigation 5 minutes before returning to normal.",
+       "causes": [
+        "Leak cleared, false alarm, or a fault that went away"
+       ],
+       "checks": [
+        "Wait 5 minutes; if a real leak occurred, the system may be low on charge"
+       ],
+       "severity": "warning"
+      },
+      {
+       "code": "2 flashes",
+       "title": "Control board internal fault",
+       "meaning": "Board found a problem in the R-32 detection system (relay failure or a short in sensor communications).",
+       "causes": [
+        "On-board relay failure",
+        "Short in sensor wiring or on the board"
+       ],
+       "checks": [
+        "Unplug and replug the sensor and cycle power",
+        "If still faulted, unplug the sensor, cycle power: still 2 flashes = replace the board; 3 flashes = replace the sensor"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "3 flashes",
+       "title": "R-32 sensor communication fault",
+       "meaning": "Board can't communicate with the sensor.",
+       "causes": [
+        "Sensor connector loose",
+        "Sensor harness or board problem"
+       ],
+       "checks": [
+        "Unplug and replug the sensor and cycle power",
+        "If it stays, replace both the sensor and the board (the guide gives no other field test)"
+       ],
+       "severity": "lockout"
+      },
+      {
+       "code": "4 flashes",
+       "title": "R-32 sensor fault",
+       "meaning": "Sensor reports an internal fault (communication is fine).",
+       "causes": [
+        "Failed sensor"
+       ],
+       "checks": [
+        "Replace the R-32 sensor"
+       ],
+       "severity": "lockout"
+      }
+     ],
+     "manuals": [
+      {
+       "title": "AWST wall-mount air handler installation & operating instructions IO-4010A (A2L PCB fault codes, Tables 8-9)",
+       "url": "https://daikincomfort.com/docs/default-source/awst-(r-32)/im-io-4010a.pdf",
+       "kind": "install"
+      }
+     ],
+     "sources": [
+      "https://daikincomfort.com/docs/default-source/awst-(r-32)/im-io-4010a.pdf (15.5 A2L PCB servicing; Table 8 A2L PCB fault code label; Table 9 recommended actions, pp. 16-18)"
+     ],
+     "notes": "After any alarm or fault the unit stays in mitigation for 5 minutes. R-32 coils (CAPTA/CHPTA) refer to the furnace or accessory instructions for sensor codes."
+    }
+   ]
+  }
+ ]
+}

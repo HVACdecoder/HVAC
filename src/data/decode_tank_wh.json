@@ -144,9 +144,9 @@
       },
       "week": {}
      },
-     "confidence": "medium",
+     "confidence": "low",
      "source": "Energy Trust of Oregon 'Serial Number Decoder - Water Heater' (insider.energytrust.org CPF_Serial_Water_Heater.pdf) (example 9746... = week 46 of 1997); The Inspector's Journal water heater serial decoder (2006); InterNACHI water heater dating chart (nachi.org/water-heater-dating-chart.htm) (8906... = week 6 of 1989); CPSC 2001 American Water Heater burner recall (serials starting 0124-0127, units sold June-Sept 2001); cross-checked against building-center.org",
-     "notes": "building-center.org reads the 3rd-4th digits of some older 10-digit American serials as a month; the Energy Trust, Inspector's Journal, InterNACHI and the 2001 CPSC recall all read them as a week. If digits 3-4 are 01-12, the month reading is also possible. John Wood / GSW and old Rheem serials can also be 10 plain digits: confirm the brand.",
+     "notes": "Set to low (Dec 2026): ten plain digits is a very common shape (also other numbers on the plate), and State / A. O. Smith-built tanks use the 11- and 13-character serials or the older month-letter serials, so a 10-digit read on a State or A. O. Smith plate should be checked, not trusted. building-center.org reads the 3rd-4th digits of some older 10-digit American serials as a month; the Energy Trust, Inspector's Journal, InterNACHI and the 2001 CPSC recall all read them as a week. If digits 3-4 are 01-12, the month reading is also possible. John Wood / GSW and old Rheem serials can also be 10 plain digits: confirm the brand.",
      "tests": [
       {
        "in": "9950123040",
@@ -746,6 +746,51 @@
        "in": "G82-40S40R",
        "fields": {
         "Height": "Short"
+       }
+      }
+     ]
+    },
+    {
+     "id": "state-electric",
+     "label": "State residential electric (ES6 / EG6 / ESX, ProLine and Select)",
+     "type": "Electric tank water heater",
+     "re": "^E(?<line>[SG])[6X](?<gal>\\d{1,3})(?<code>[A-Z]{3})(?<ht>[TS])",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "State ProLine electric spec sheet SRESS00118 (EG6-40-DXRT / EG6-50-DXRT under 'Tall Models', EG6-40-DXRS / EG6-50-DXRS under 'Short Models', nominal 40 / 50 gal); State product pages ES6-6-SOMS (6 gal compact) and ES6-50-DORS (50 gal).",
+     "notes": "The three letters after the gallons (element / option code) are not explained in State's sheets and are not decoded. Most residential electric tanks have no fault codes.",
+     "tests": [
+      {
+       "in": "EG6-40-DXRT",
+       "fields": {
+        "Capacity": "40 gal",
+        "Height": "Tall"
+       }
+      },
+      {
+       "in": "ES6-50-DORS",
+       "fields": {
+        "Capacity": "50 gal",
+        "Height": "Short"
+       }
+      },
+      {
+       "in": "ES6-6-SOMS",
+       "fields": {
+        "Capacity": "6 gal"
        }
       }
      ]
@@ -1750,6 +1795,60 @@
        "fields": {
         "Height": "Medium",
         "Element wattage": "3800 W"
+       }
+      }
+     ]
+    },
+    {
+     "id": "rheem-professional-electric",
+     "label": "Rheem / Ruud Professional Classic electric (PROE)",
+     "type": "Electric tank water heater",
+     "re": "^PROE(?<gal>\\d{2})(?<ht>[TMS])(?<elem>[12])RH",
+     "decode": {
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "M": "Medium",
+        "S": "Short"
+       }
+      },
+      "elem": {
+       "label": "Heating elements",
+       "map": {
+        "2": "Two elements (4,500 W standard, 240 V)",
+        "1": "One element (special order)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Rheem Professional Classic electric specifications, form PROE RH N Rev. 14 (10/23) (https://res.cloudinary.com/dzhpkjoqj/RheemNew/PROE_C_Spec): PROE30/40/50 T2 RH95 tall, PROE30/40/50 M2 RH95 medium, PROE20-47 S2 short; standard 4,500 W upper and lower elements at 240 V; 'substitute 1 for 2' for single-element models.",
+     "notes": "The number is nominal gallons. The RH.. digits after it are a design code and are not decoded.",
+     "tests": [
+      {
+       "in": "PROE40 T2 RH95",
+       "fields": {
+        "Capacity": "40 gal",
+        "Height": "Tall",
+        "Heating elements": "Two elements (4,500 W standard, 240 V)"
+       }
+      },
+      {
+       "in": "PROE36 S2 RH95",
+       "fields": {
+        "Height": "Short"
+       }
+      },
+      {
+       "in": "PROE50 M1 RH95",
+       "fields": {
+        "Height": "Medium",
+        "Heating elements": "One element (special order)"
        }
       }
      ]

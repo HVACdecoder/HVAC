@@ -284,6 +284,110 @@
     "GE GeoSpring",
     "GE Profile"
    ],
+   "serial": [
+    {
+     "id": "ge-appliances-month-year-letters",
+     "label": "GE Appliances: month letter + year letter + 6 digits + letter (GeoSpring and other GE Appliances-built units)",
+     "re": "^(?<month>[ADFGHLMRSTVZ])(?<year>[ADFGHLMRSTVZ])\\d{6}[A-Z]$",
+     "from": 2000,
+     "to": 2027,
+     "decode": {
+      "month": {
+       "map": {
+        "A": 1,
+        "D": 2,
+        "F": 3,
+        "G": 4,
+        "H": 5,
+        "L": 6,
+        "M": 7,
+        "R": 8,
+        "S": 9,
+        "T": 10,
+        "V": 11,
+        "Z": 12
+       }
+      },
+      "year": {
+       "map": {
+        "A": [
+         2001,
+         2013,
+         2025
+        ],
+        "D": [
+         2002,
+         2014,
+         2026
+        ],
+        "F": [
+         2003,
+         2015
+        ],
+        "G": [
+         2004,
+         2016
+        ],
+        "H": [
+         2005,
+         2017
+        ],
+        "L": [
+         2006,
+         2018
+        ],
+        "M": [
+         2007,
+         2019
+        ],
+        "R": [
+         2008,
+         2020
+        ],
+        "S": [
+         2009,
+         2021
+        ],
+        "T": [
+         2010,
+         2022
+        ],
+        "V": [
+         2011,
+         2023
+        ],
+        "Z": [
+         2000,
+         2012,
+         2024
+        ]
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "GE Appliances support: 'How to Determine the Age or Manufacture Date' (https://products.geappliances.com/appliance/gea-support-search-content?contentId=16195): two letters, six digits, a letter; first letter = month, second = year (letters repeat about every 12 years).",
+     "notes": "Year letters repeat (e.g. A = 2001, 2013 or 2025): use the print date of the owner's manual or the unit's age to pick one. GE-branded gas tanks built by Rheem use the Rheem-style 'GE' + month + year serial instead (Rheem rules).",
+     "tests": [
+      {
+       "in": "GA123456Q",
+       "years": [
+        2001,
+        2013,
+        2025
+       ],
+       "month": 4
+      },
+      {
+       "in": "ZM654321B",
+       "years": [
+        2007,
+        2019
+       ],
+       "month": 12
+      }
+     ]
+    }
+   ],
    "model": [
     {
      "id": "ge-geospring",

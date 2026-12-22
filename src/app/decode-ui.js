@@ -470,6 +470,16 @@ function rightOf(words, i) {
     return Math.abs((w.bb.y0 + w.bb.y1) / 2 - cy) < h * 0.6 || (hw < h * 2.6 && ov > Math.min(h, hw) * 0.45);
   }).sort((x, y) => x.bb.x0 - y.bb.x0);
 }
+// A MODEL / SERIAL label that belongs to a part, not the unit: "Blower (Ventilateur) Model: 123456", "Motor model",
+// "Coil model" — a part word just before it on the same line.
+const PART_WORD = /^(BLOWER|VENTILATEUR|MOTOR|MOTEUR|COMPRESSOR|COMPRESSEUR|FAN|COIL|SERPENTIN|KIT|FILTER|FILTRE|IGNITER|IGNITOR|BURNER|BRULEUR|THERMOSTAT|INDUCER|EVAPORATOR|CONDENSER|CAPACITOR|VALVE|PUMP|POMPE|ELEMENT)$/;
+function partLabel(words, lab) {
+  if (!lab || !lab.bb) return false;
+  const h = lab.bb.y1 - lab.bb.y0, cy = (lab.bb.y0 + lab.bb.y1) / 2;
+  const left = words.filter(x => x !== lab && x.bb && x.bb.x1 <= lab.bb.x0 + h * 0.3 && lab.bb.x0 - x.bb.x1 < h * 9 && Math.abs((x.bb.y0 + x.bb.y1) / 2 - cy) < h * 0.6)
+    .sort((a, b) => b.bb.x1 - a.bb.x1).slice(0, 3);
+  return left.some(x => PART_WORD.test(x.n));
+}
 // The number that belongs to a label: the words right of it on its line, or — when nothing with a digit is there —
 // the line just under it (plates that print "M/N" or "MODEL NUMBER" small, with the number below).
 function valueWords(words, i) {
@@ -487,8 +497,12 @@ function valueWords(words, i) {
   const right = rightOf(words, i).filter(x => !LABEL_WORD.test(x.n) && x.n.length >= 1);
   const k0 = right.findIndex(x => hasDigit(x.n) && x.n.length >= 2);
   if (k0 >= 0 && k0 <= 2) { const r = run(right, k0); if (r.map(x => x.n).join('').length >= 4) return { words: r, below: false }; }
+  // (in a table the header is often centred over its value, which then starts well left of the label: a value
+  // under the label that spans the label's middle counts too)
+  const lmid = (lab.bb.x0 + lab.bb.x1) / 2;
   const under = words.filter(x => x !== lab && x.bb.y0 > lab.bb.y0 + h * 0.5 && x.bb.y0 < lab.bb.y1 + h * 2.2 &&
-    x.bb.x0 > lab.bb.x0 - h * 1.5 && x.bb.x0 < lab.bb.x0 + h * 4 && x.bb.y1 - x.bb.y0 < h * 2.6 && hasDigit(x.n) && x.n.length >= 3)
+    ((x.bb.x0 > lab.bb.x0 - h * 1.5 && x.bb.x0 < lab.bb.x0 + h * 4) || (x.bb.x0 > lab.bb.x0 - h * 9 && x.bb.x0 < lmid && x.bb.x1 > lmid && x.n.length >= 6)) &&
+    x.bb.y1 - x.bb.y0 < h * 2.6 && hasDigit(x.n) && x.n.length >= 3)
     .sort((p, q) => p.bb.y0 - q.bb.y0);
   if (under[0]) {
     const u = under[0], uh = u.bb.y1 - u.bb.y0, cy = (u.bb.y0 + u.bb.y1) / 2;
@@ -540,6 +554,80 @@ function fitBrands(kind, v) {
   const out = new Set(); if (!LIB || !v) return out;
   for (const b of LIB.brands) for (const r of b[kind] || []) if (kind === 'model' ? HVACDecoder.applyModel(r, v) : HVACDecoder.applySerial(r, v)) { out.add(b.id); break; }
   return out;
+}
+// The words (of any reading pass) that hold exactly this value, or end with it.
+function wordsHolding(passes, v) {
+  const out = [];
+  for (const words of passes) for (const w of words || []) if (w && w.bb && w.n && w.n.length >= 4 && (w.n === v || (v.endsWith(w.n) && w.n.length >= v.length - 4))) out.push({ w, words });
+  return out;
+}
+// A digit at a spot where the same serial format also takes a letter followed only by digits — e.g. the optional
+// letter after the month and year in a water-heater serial such as "GELN0915Z04321". Returns the letter reading, or ''.
+const DIGIT_LETTER = { '2': 'Z', '5': 'S', '8': 'B', '0': 'O', '1': 'I', '6': 'G' };
+function letterSlotDoubt(v, brand) {
+  if (!LIB || !v) return '';
+  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b.serial || []) {
+    if (!HVACDecoder.applySerial(r, v)) continue;
+    for (let i = 2; i < v.length - 3; i++) {
+      const L = DIGIT_LETTER[v[i]]; if (!L || !/^\d+$/.test(v.slice(i + 1)) || !/\d/.test(v[i - 1])) continue;
+      const v2 = v.slice(0, i) + L + v.slice(i + 1);
+      if (HVACDecoder.applySerial(r, v2)) return v2;
+    }
+  }
+  return '';
+}
+// The value is printed beside (same line, to the right) or under another label — ITEM ID, PART NO., CODE, CAT. NO. … —
+// and no SERIAL label is as close: returns that label, or ''.
+const OTHER_LABEL = /^(ITEM|ID|PART|PN|P\/N|CAT|CATALOG|CODE|LOT|REF|STYLE|PRODUCT|ORDER|SKU|UPC|EAN|DWG|DRAWING|PATENTS?|PAT)$/;
+function otherLabelNear(passes, v) {
+  for (const { w, words } of wordsHolding(passes, v)) {
+    const h = w.bb.y1 - w.bb.y0, cy = (w.bb.y0 + w.bb.y1) / 2;
+    const dist = x => {
+      const xc = (x.bb.y0 + x.bb.y1) / 2;
+      // same line, to the left
+      if (Math.abs(xc - cy) < h * 0.6 && x.bb.x1 <= w.bb.x0 + h * 0.3 && w.bb.x0 - x.bb.x1 < h * 10) return w.bb.x0 - x.bb.x1;
+      // just above, over the value
+      if (x.bb.y1 <= w.bb.y0 + h * 0.3 && w.bb.y0 - x.bb.y1 < h * 2 && x.bb.x1 > w.bb.x0 - h && x.bb.x0 < w.bb.x1 + h) return (w.bb.y0 - x.bb.y1) * 2 + h;
+      return Infinity;
+    };
+    let dOther = Infinity, dSer = Infinity, lab = '';
+    for (const x of words) {
+      if (x === w || !x.bb) continue;
+      const d = dist(x); if (d === Infinity) continue;
+      if (SERIAL_LABEL.test(x.t) || /^S\/?N$/.test(x.n)) dSer = Math.min(dSer, d);
+      else if (OTHER_LABEL.test(x.t.replace(/[.:#]+$/, ''))) { if (d < dOther) { dOther = d; lab = x.t; } }
+    }
+    if (dOther < dSer) return lab;
+  }
+  return '';
+}
+// A listing mark's own number: the value sits under or beside INTERTEK / ETL / "CONTROL NO." — returns the mark, or ''.
+const LISTING_WORD = /^(INTERTEK|ETL|CETL|ETLUS|CONTROL|CTRL)$/;
+function listingMark(passes, v) {
+  for (const { w, words } of wordsHolding(passes, v)) {
+    const h = w.bb.y1 - w.bb.y0, cy = (w.bb.y0 + w.bb.y1) / 2;
+    for (const x of words) {
+      if (x === w || !x.bb || !LISTING_WORD.test(x.n)) continue;
+      const xc = (x.bb.y0 + x.bb.y1) / 2;
+      const left = Math.abs(xc - cy) < h * 0.7 && x.bb.x1 <= w.bb.x0 + h * 0.3 && w.bb.x0 - x.bb.x1 < h * 4;
+      const above = x.bb.y1 <= w.bb.y0 + h * 0.4 && w.bb.y0 - x.bb.y1 < h * 1.6 && x.bb.x1 > w.bb.x0 - h && x.bb.x0 < w.bb.x1 + h;
+      if (left || above) return x.n;
+    }
+  }
+  return '';
+}
+// I → 1 and O → 0 where the serial still fits the brand's formats at least as well: the digit reading, or ''.
+function ioDigit(v, brand) {
+  if (!LIB || !v || !/[IO]/.test(v)) return '';
+  const f0 = fitsRule('serial', v, brand); if (!(f0 > 0)) return '';
+  const all = v.replace(/I/g, '1').replace(/O/g, '0');
+  if (fitsRule('serial', all, brand) >= f0) return all;
+  let best = '';
+  for (let i = 0; i < v.length; i++) if (v[i] === 'I' || v[i] === 'O') {
+    const v2 = v.slice(0, i) + (v[i] === 'I' ? '1' : '0') + v.slice(i + 1);
+    if (fitsRule('serial', v2, brand) >= f0 && !best) best = v2;
+  }
+  return best;
 }
 // ---------- fix-it feedback (learn.js): the person's own corrections of photo reads ----------
 // The slot class of position i of v in the brand's formats: 'D' only digits fit there, 'L' only letters, 'X' either
@@ -797,7 +885,7 @@ function plateRead(data, text) {
     const cands = [];
     // 1) the word to the right of the label on the same line
     words.forEach((w, i) => {
-      if (!labelRe.test(w.t)) return;
+      if (!labelRe.test(w.t) || partLabel(words, w)) return;
       const right = rightOf(words, i).filter(x => !LABEL_WORD.test(x.n) && x.n.length >= 1);
       const k0 = right.findIndex(x => hasDigit(x.n) || x.n.length >= 4);
       if (k0 < 0) return;
@@ -812,7 +900,7 @@ function plateRead(data, text) {
     });
     // 1b) the line under the label, when nothing usable sits to its right
     words.forEach((w, i) => {
-      if (!labelRe.test(w.t)) return;
+      if (!labelRe.test(w.t) || partLabel(words, w)) return;
       const vw = valueWords(words, i);
       if (vw && vw.below) { const v = vw.words.map(x => x.n).join(''); cands.push({ v, bb: unionBox(vw.words), sc: 4.5 }); }
     });
@@ -1926,11 +2014,14 @@ async function scan(file, opts = {}) {
         let best = null;
         // (a half-size copy is enough to tell which way up reads like a plate, at a quarter of the cost)
         const hs = Math.min(1, 1300 / Math.max(small.width, small.height));
-        for (const r of [90, 270]) {
-          const c = document.createElement('canvas'); c.width = Math.round(small.height * hs); c.height = Math.round(small.width * hs);
+        // (upside down is tried last, only when neither quarter turn reads like a plate)
+        for (const r of [90, 270, 180]) {
+          if (r === 180 && best && best.sc >= s0 + 3 && best.sc >= 4) break;
+          const c = document.createElement('canvas'); c.width = Math.round((r === 180 ? small.width : small.height) * hs); c.height = Math.round((r === 180 ? small.height : small.width) * hs);
           const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.translate(c.width / 2, c.height / 2); g.rotate(r * Math.PI / 180); g.drawImage(small, -small.width * hs / 2, -small.height * hs / 2, small.width * hs, small.height * hs);
           const d2 = (await T('1b sideways check', bigRead(w, c, { tessedit_do_invert: '0' }))).data; live(); perf.reads++;
           const sc = sideScore(d2, d2.text || '');
+          (trace.sideways ||= { s0, tried: [] }).tried.push([r, sc]);
           if (!best || sc > best.sc) best = { r, sc, d2, cw: c.width, ch: c.height, hs };
         }
         if (best && best.sc >= s0 + 3 && best.sc >= 4) {
@@ -2041,7 +2132,9 @@ async function scan(file, opts = {}) {
     };
     const dateSizes = new Set();
     const parseDate = (td, src) => {
-      const md = td.match(/(?:^|[^0-9])([01]?\d)\s*[\/\-.]\s*((?:19|20)\d{2}|\d{2})(?![0-9])/);
+      // a full month/day/year ("03/14/2009"): the year is the last part, not the day
+      const mdy = td.match(/(?:^|[^0-9])([01]?\d)\s*[\/\-.]\s*([0-3]?\d)\s*[\/\-.]\s*((?:19|20)\d{2})(?![0-9])/);
+      const md = mdy ? [mdy[0], mdy[1], mdy[3]] : td.match(/(?:^|[^0-9])([01]?\d)\s*[\/\-.]\s*((?:19|20)\d{2}|\d{2})(?![0-9])/);
       if (!md) return null;
       const mo = +md[1], y = md[2].length === 2 ? 2000 + +md[2] : +md[2];
       if (!(y > 1960 && y <= new Date().getFullYear() + 1)) return null;
@@ -2095,7 +2188,7 @@ async function scan(file, opts = {}) {
     const readAnchors = [];
     const sameSpot = (a, b) => { const h = a.bb.y1 - a.bb.y0; return Math.abs(a.bb.y0 - b.bb.y0) < h * 0.5 && Math.abs(a.bb.x0 - b.bb.x0) < h * 1.5; };
     const linePlan = (pool, skip, again) => {
-      const labs = { model: pool.find(x => MODEL_LABEL.test(x.t)) || fuzzyLabel(pool, 'model'), serial: pool.find(x => SERIAL_LABEL.test(x.t)) || fuzzyLabel(pool, 'serial') }, jobs = [];
+      const labs = { model: pool.find(x => MODEL_LABEL.test(x.t) && !partLabel(pool, x)) || fuzzyLabel(pool, 'model'), serial: pool.find(x => SERIAL_LABEL.test(x.t) && !partLabel(pool, x)) || fuzzyLabel(pool, 'serial') }, jobs = [];
       // typical word height in this read: a label box twice that tall swallowed the line above or below it
       const hs = pool.filter(x => x.n.length >= 3).map(x => x.bb.y1 - x.bb.y0).sort((p, q) => p - q), typ = hs[hs.length >> 1] || 0;
       const add = (k, a, labeled) => {
@@ -2293,6 +2386,14 @@ async function scan(file, opts = {}) {
     const modelBrands = pick.model && pick.model.fit > 0 ? fitBrands('model', pick.model.v) : new Set();
     const serBrand = got.brand || (modelBrands.size === 1 && LIB.brands.find(b => b.id === [...modelBrands][0] && (b.serial || []).length) ? [...modelBrands][0] : '');
     pick.serial = chooseValue('serial', reads.serial, serBrand, pickDate(dateCands, null), pick.model && pick.model.v);
+    // A number printed under or beside a listing mark (the Intertek / ETL control number, "Intertek 1234567") is never the
+    // serial, however well it fits a plain all-digit format: its reads are dropped and the serial picked again.
+    for (let tries = 0; tries < 2 && pick.serial && !locked.serial; tries++) {
+      const bad = pick.serial.v, lm = listingMark([all2, extraW, words1], bad); if (!lm) break;
+      (trace.dropped ||= []).push({ field: 'serial', why: lm });
+      reads.serial = reads.serial.filter(r => HVACDecoder.clean(r.v) !== bad);
+      pick.serial = chooseValue('serial', reads.serial, serBrand, pickDate(dateCands, null), pick.model && pick.model.v);
+    }
     for (const k of ['model', 'serial']) if (locked[k]) pick[k] = { ...(chooseValue(k, reads[k].filter(r => r.v === locked[k]), k === 'serial' ? serBrand : got.brand, pickDate(dateCands, null)) || {}), v: locked[k], alts: [], fixedFrom: null };
     got.model = pick.model ? pick.model.v : ''; got.serial = pick.serial ? pick.serial.v : '';
     // How sure is each read? 'ok': it fits one of the brand's formats and at least two different reads saw exactly
@@ -2345,6 +2446,22 @@ async function scan(file, opts = {}) {
         if (bcUsed[k] && c.v === bcUsed[k].value && c.fit > 0) level[k] = bcUsed[k].agrees || bcUsed[k].near ? 'ok' : 'check';
         if (locked[k] && c.v === locked[k]) level[k] = 'ok';
         (trace.levelWhy ||= {})[k] = { n, tall: Math.round(tall), fit: +(c.fit || 0).toFixed(2), strong: strongFit(k, c.v, br), swaps: c.swaps, dateOk, contested: contested(k), br: br || '', support: +(c.support || 0).toFixed(2) };
+      }
+      // Serial checks that need the words' places on the photo (the reads above only count agreeing values):
+      if (pick.serial && level.serial && !locked.serial) {
+        const c = pick.serial, br = serBrand, pool = [all2, extraW, words1], lw = trace.levelWhy.serial;
+        const bcSer = bcUsed.serial && bcUsed.serial.value === c.v;
+        // a digit sitting where the same format also takes a letter followed only by digits ("…0915Z04321" read as
+        // "…0915204321"): 2/Z, 5/S, 8/B, 0/O, 1/I and 6/G there can't be told apart by the formats — never "sure"
+        const ls = !bcSer && level.serial === 'ok' && letterSlotDoubt(c.v, br);
+        if (ls) { lw.letterSlot = ls; level.serial = 'check'; }
+        // a number printed beside or under another label (ITEM ID, PART NO., CODE…) rather than the serial's own: never "sure"
+        const ol = level.serial === 'ok' && !bcUsed.serial && otherLabelNear(pool, got.serial);
+        if (ol) { lw.otherLabel = ol; level.serial = 'check'; }
+        // I / O where the brand's format also takes 1 / 0 (and a number not yet sure): the digit — serials hardly ever
+        // use I or O, and the reader can't tell them apart from 1 and 0 in small print. Stays "check" at most.
+        const io = !bcSer && level.serial !== 'ok' && ioDigit(got.serial, br);
+        if (io) { lw.ioDigit = true; pick.serial = { ...pick.serial, v: io, fixedFrom: pick.serial.fixedFrom || got.serial }; got.serial = io; }
       }
       trace.level = { ...level };
     }
