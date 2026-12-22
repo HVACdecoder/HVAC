@@ -935,6 +935,185 @@
        }
       }
      ]
+    },
+    {
+     "id": "ameristar-split-outdoor",
+     "label": "Ameristar / RunTru outdoor AC or heat pump (A4AC, A4HP, M4AC, M4HP)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^(?<brand>[AM])(?<ref>4)(?<type>AC|HP)(?<eff>[3-7])(?<cap>0(?:18|24|30|36|42|48|60))(?<cab>[A-D])(?<volt>[1-4])000[A-Z]{1,2}",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "A": "Ameristar / RunTru",
+        "M": "Ameristar"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A"
+       }
+      },
+      "type": {
+       "label": "Product",
+       "map": {
+        "AC": "Air conditioner",
+        "HP": "Heat pump"
+       }
+      },
+      "eff": {
+       "label": "Nominal efficiency",
+       "map": {
+        "3": "13 SEER",
+        "4": "14 SEER",
+        "5": "15 SEER",
+        "6": "16 SEER",
+        "7": "17 SEER"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "208/230-1-60",
+        "3": "208/230-3-60",
+        "4": "460-3-60"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Ameristar residential catalog (Shearer Supply; outdoor example A4AC4024A1000B, brand A, refrigerant 4 = R-410A, efficiency digit, capacity x1000, power 1 = 208-230/1/60); Trane residential catalog 22-8301-37 RunTru nomenclature",
+     "notes": "Older Ameristar plates start with M instead of A; same layout.",
+     "tests": [
+      {
+       "in": "A4AC4024A1000B",
+       "fields": {
+        "Product": "Air conditioner",
+        "Nominal efficiency": "14 SEER",
+        "Cooling capacity": "2 ton (24,000 BTU/h)",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "M4HP5036B1000AA",
+       "fields": {
+        "Product": "Heat pump",
+        "Cooling capacity": "3 ton (36,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ameristar-air-handler",
+     "label": "Ameristar / RunTru / Oxbox air handler (A4AH, M4AH, J4AH)",
+     "type": "Air handler",
+     "re": "^(?<brand>[AMJ])(?<ref>4)AH(?<eff>[4-6])(?<blower>[PEV])(?<cap>18|24|25|30|32|36|42|48|60|61)[A-Z](?<volt>1)[A-Z0-9][0-9]0[A-Z]",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "A": "Ameristar / RunTru",
+        "M": "Ameristar",
+        "J": "Oxbox"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A"
+       }
+      },
+      "eff": {
+       "label": "Matched efficiency",
+       "map": {
+        "4": "14 SEER",
+        "5": "15 SEER",
+        "6": "16 SEER"
+       }
+      },
+      "blower": {
+       "label": "Blower motor",
+       "map": {
+        "P": "PSC",
+        "E": "Constant-torque ECM",
+        "V": "Variable speed"
+       }
+      },
+      "cap": {
+       "label": "Nominal capacity (x1000 BTU/h)"
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230-1-60"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Ameristar residential catalog (A4AH4P24A1B60B, A4AH6V48A1C30B: brand, refrigerant, efficiency, blower P/V/E, capacity, power 1, product family AH, refrigerant control 3/6, cabinet width); Oxbox air handler nomenclature (J4AH4P18E1A00AA); Ameristar M4AH4 spec sheets (M4AH4P18B1A00AA)",
+     "tests": [
+      {
+       "in": "A4AH4P24A1B60B",
+       "fields": {
+        "Brand": "Ameristar / RunTru",
+        "Blower motor": "PSC",
+        "Nominal capacity (x1000 BTU/h)": "24"
+       }
+      },
+      {
+       "in": "M4AH4E61B1C00A",
+       "fields": {
+        "Blower motor": "Constant-torque ECM"
+       }
+      },
+      {
+       "in": "J4AH4P18E1A00AA",
+       "fields": {
+        "Brand": "Oxbox"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ameristar-air-handler-3",
+     "label": "Ameristar air handler, earlier series (M4AH3…)",
+     "type": "Air handler",
+     "re": "^(?<brand>M)(?<ref>4)AH3(?<cap>0(?:18|24|30|36|42|48|60))(?<cab>[A-D])(?<volt>1)000[A-Z]{1,2}",
+     "decode": {
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A"
+       }
+      },
+      "cap": {
+       "label": "Nominal cooling capacity",
+       "kind": "tons"
+      },
+      "volt": {
+       "label": "Power supply",
+       "map": {
+        "1": "208/230-1-60"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Ameristar M4AH3024B1000AA submittal (Gemaire); Ameristar M4AH3030B1000A listing (Ferguson)",
+     "tests": [
+      {
+       "in": "M4AH3024B1000AA",
+       "fields": {
+        "Nominal cooling capacity": "2 ton (24,000 BTU/h)"
+       }
+      },
+      {
+       "in": "M4AH3030B1000A"
+      }
+     ]
     }
    ]
   },

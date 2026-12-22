@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "83ec181653f1";
+const VERSION = "e40506d14749";
 const PRECACHE = [
   ["./", "ee493c374e1e89f2", 55072],
   ["./about-tab.js", "6a2ea90b9e830384", 10101],
@@ -24,10 +24,10 @@ const PRECACHE = [
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
-  ["./data.json", "13b8528dd5c14d68", 1703649],
+  ["./data.json", "19d974697ea94bc5", 1703649],
   ["./decode-ui.js", "369d9aa931789b9f", 255428],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
-  ["./decoders.json", "71325282bd0aa0dd", 270070],
+  ["./decoders.json", "30093ccfed5b1aaa", 274322],
   ["./fonts/OFL-Archivo.txt", "c3c8402eec0e31dc", 4503],
   ["./fonts/archivo.woff2", "e3a28eade21a900c", 90104],
   ["./heic/LICENSE-heic-to.txt", "dbd7222d8026e5d6", 8177],

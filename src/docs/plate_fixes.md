@@ -703,3 +703,49 @@ than right.
 ~10), Carrier/Bryant packaged and furnace models (PG8/PG9, C8MPT, FC8S, CK5A, 552A, 40MUAA), Trane/American Standard
 air handlers (A4AC/M4AC/M4AH/M4HP, TUD), Rinnai R-series tankless (R50/R75/R94-LSi, RL94i, REU-VA), Hi-Velocity, Lennox
 A95UH. Each needs a manufacturer source first.
+
+## 12. Nightly run 2026-12-22: Fujitsu serials, Payne furnaces, Ameristar/RunTru outdoor units and air handlers
+
+**What changed (data only: `data/decode_ductless.json`, `data/decode_carrier_icp.json`, `data/decode_trane_goodman.json`
+→ `app/decoders.json`).** A check of every labelled value against the format library showed that the most common
+values fitting *no* format were Fujitsu serials, Payne furnace models and Ameristar/RunTru model numbers. The reader had
+often read them almost right (one look-alike character off, or cut short) but, with no format to aim at, it left the
+field blank, offered it only as a guess, or filled a shorter wrong read. New formats, each from a published source:
+- **Fujitsu serial**: three letters + six digits (no date is decoded: Fujitsu does not publish one). Marked `low`
+  confidence, so it can fill a value only as *check*, never as sure.
+- **Payne PG80 / PG95 furnaces** (P, G, 2-digit AFUE, motor, stages, NOx, series, cooling size, input, width; from the
+  PG95ESA product specifications) and **Payne PG8MAA / PG8JAA** (cooling size + input size code; from SS-PG8M).
+- **Ameristar / RunTru outdoor AC and heat pump** (A4AC / A4HP, older M4AC / M4HP), **Ameristar / RunTru / Oxbox air
+  handlers** (A4AH / M4AH / J4AH with blower letter) and the earlier **M4AH3** series.
+Each rule has tests (`node scripts/test_decoders.js`: 741 pass).
+
+**Method.** The published build's results on the job photos, the HEIC set and the 510 px set came from the previous
+night's runs of the same code (a 35-photo spot check tonight matched 34 of 35). This build was read once on every set,
+the published build on fresh synthetic plates (new seeds, 45 + 30 tilted) and on the 31 job photos labelled tonight.
+Every photo whose result differed was read twice more with each build, alternating.
+
+**Results** (right / readable fields; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos (151) | 52/150 → 56/150 (ws 4 → 3) | 80/148 → 86/148 (ws 0 → 0) |
+| owner job photos added tonight (31) | 15/31 → 14/31 (ws 1 → 1) | 18/30 → 19/30 (ws 1 → 1) |
+| real2 (53 HEIC photos) | 25/51 → 25/51 (ws 0 → 0) | 27/49 → 28/49* (ws 1 → 1) |
+| 510 px set (66) | 8/61 → 8/61 (ws 1 → 1) | 15/53 → 15/53 (ws 1 → 1) |
+| owner photos (2) | 2/2 → 2/2 | 1/2 → 1/2 |
+| synthetic, fresh seeds (75) | 47/75 → 47/75 (ws 1 → 1) | 52/75 → 53/75* (ws 0 → 0) |
+
+Confirmed in every repeat read: 3 more models filled and right (two Ameristar, one Payne), 6 more serials right (all
+Fujitsu, filled as *check*), one model moved from check to sure. One Fujitsu model that was filled as *check* is now only
+offered (its read now has less support once the serial line fits a format) — the one loss.
+\* Same with both builds in the repeat reads (run-to-run variation); one job-photo model gain in the single run was too.
+
+Time to first result (bench.py, 4× CPU throttle, 6 photos — 2 job photos, 2 HEIC, one 510 px, one synthetic — each
+read twice per build, alternating): median 9.4 s → 9.3 s.
+
+Tests: `node scripts/test_decoders.js` (741), `site/test_site_pwa.py` (32), `test_share.py` (28), `test_camera.py` (41),
+`test_learn.py` (32), `test_recalls_ui.py` (6), `test_wiring_ui.py` (4), prtest `ui.py`–`ui4.py`: all pass.
+
+**Next:** labelled values still fitting no format: ICP/Heil (HSA6, HCA9), Carrier C8MPT/FC8S furnaces, CK5A coils,
+552A packaged, older 24ABB3 suffixes, older Trane TUD furnaces, Rinnai R-series LSi models, Hi-Velocity, AmcorAire,
+older Fujitsu ASU/AOU models. The Rinnai and Fujitsu model reads are mostly not seen by the reader at all (small or
+low-contrast print), so those need reader work rather than formats.

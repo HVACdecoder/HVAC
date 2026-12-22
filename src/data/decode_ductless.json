@@ -946,7 +946,35 @@
     "AIRSTAGE"
    ],
    "link": "https://www.building-center.org/fujitsu-hvac-age",
-   "serial": [],
+   "serial": [
+    {
+     "id": "fujitsu-3letter-6digit",
+     "label": "Fujitsu General serial (three letters + six digits)",
+     "re": "^(?<lot>[A-HJ-NP-Z]{3})(?<seq>\\d{6})$",
+     "decode": {
+      "lot": {
+       "label": "Lot / production code"
+      }
+     },
+     "confidence": "low",
+     "source": "building-center.org/fujitsu-hvac-age (example serials LTN019205, KRN016785, LUN038094, FTN012306, EXA028248, AEN008487, DDN002064 with confirmed dates)",
+     "notes": "Fujitsu serials on current US plates are three letters then six digits. Fujitsu says the serial does not carry the build date in a form it publishes, so no date is decoded; ask Fujitsu service or use the warranty lookup. Low confidence: the shape alone is generic, so it only helps on a plate already known to be Fujitsu.",
+     "tests": [
+      {
+       "in": "LTN019205",
+       "fields": {
+        "Lot / production code": "LTN"
+       }
+      },
+      {
+       "in": "EXA028248"
+      },
+      {
+       "in": "DDN002064"
+      }
+     ]
+    }
+   ],
    "model": [
     {
      "id": "fujitsu-nextgen",
