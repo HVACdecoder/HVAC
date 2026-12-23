@@ -6033,7 +6033,7 @@
     {
      "g": "Gas pressure",
      "l": "Propane",
-     "v": "Supply regulator for 14 in. w.c. maximum; max 14 in. w.c. at the inlet port (lockup)",
+     "v": "Supply regulator for 14 in. w.c. maximum; max 14 in. w.c. at the inlet port (lockup) · Min 3½ in. w.c. with gas flowing at high fire (80, 110, 150/199) · Nominal 11.0 in. w.c.",
      "s": 29,
      "p": 24
     },
@@ -7042,7 +7042,13 @@
      "note": "The kit table on p. 22 shows 1 in. w.c. for natural-gas low stage; this table shows 0.9 in. w.c. nominal — both as printed."
     }
    ],
-   "notes": [],
+   "notes": [
+    {
+     "v": "The manual gives two different natural-gas low-fire (50%) manifold values: the kit table (p. 22) says 1\" w.c.; the manifold pressure table (Table, p. 37) says .9\" w.c. (range .6–3.8\"). Propane low fire is 2.5\" in both. Confirm against the rating plate / current manual and verify by combustion analysis.",
+     "s": 43,
+     "p": 37
+    }
+   ],
    "checked": "2026-12-22"
   },
   {
@@ -7409,6 +7415,18 @@
        "2.5 in. w.c.",
        "2.4 in. w.c.",
        "5.5–7.0"
+      ],
+      [
+       "060",
+       "2.5 in. w.c.",
+       "2.4 in. w.c.",
+       "5.7–7.2"
+      ],
+      [
+       "080",
+       "2.5 in. w.c.",
+       "2.4 in. w.c.",
+       "6.0–7.5"
       ]
      ],
      "s": 49,
@@ -9518,7 +9536,7 @@
     {
      "g": "Manifold pressure",
      "l": "Manifold pressure",
-     "v": "Natural 3.5 (± .3) in. w.c. · LP 10.0 in. w.c.",
+     "v": "Natural 3.5 (± .3) in. w.c. · LP 10.0 (± .5) in. w.c.",
      "s": 79,
      "p": 75
     },
@@ -10059,6 +10077,13 @@
      "p": 17
     },
     {
+     "g": "Gas pressure",
+     "l": "Running supply pressure",
+     "v": "Natural 4–14 in. w.c. · LPG 10–14 in. w.c. (below: do not start; above 14: do not attempt adjustment, call utility)",
+     "s": 89,
+     "p": 17
+    },
+    {
      "g": "Combustion",
      "l": "CO2 content range",
      "v": "Natural gas 7.5–10.5 % · LPG 9.0–11.3 %",
@@ -10178,6 +10203,13 @@
      "v": "Max 14 in. w.c. (natural and LP) · Min 4 in. w.c. natural / 8 in. w.c. LP",
      "s": 92,
      "p": 51
+    },
+    {
+     "g": "Combustion",
+     "l": "CO limit (Table 10A)",
+     "v": "CO levels shall be less than 200 ppm (natural gas and propane)",
+     "s": 92,
+     "p": 68
     }
    ],
    "tables": [
@@ -10444,7 +10476,13 @@
      "note": "Overfire in in. w.c. (positive). Pressures are minimums based on 11.5% CO2. A two-stage pump ships at 140 psi and must be reset to the table value. Riello 40 settings are in Table 14-2."
     }
    ],
-   "notes": [],
+   "notes": [
+    {
+     "v": "Table 14-1 footnotes: (1) MPO-IQ84 at 0.60 GPH uses a low-fire baffle; (3) breech/overfire values are minimums and may be as much as −.03 in. w.c. more; (4) a two-stage fuel pump (optional) is factory set at 140 psi and must be readjusted to the 180 psi shown during start-up.",
+     "s": 97,
+     "p": 74
+    }
+   ],
    "checked": "2026-12-22"
   },
   {
@@ -10584,6 +10622,11 @@
    "notes": [
     {
      "v": "Carlin burner settings are in the same table in the manual.",
+     "s": 98,
+     "p": 55
+    },
+    {
+     "v": "Table 16-1 footnotes: all burners use Delavan nozzles unless noted; the optional two-stage fuel pump is factory set at 140 psi and must be readjusted to the pump pressure shown during burner start-up.",
      "s": 98,
      "p": 55
     }
@@ -10857,7 +10900,13 @@
      "note": "* low fire baffle installed."
     }
    ],
-   "notes": [],
+   "notes": [
+    {
+     "v": "Table 2: * = low-fire baffle installed (see the oil burner specification included with the instructions).",
+     "s": 101,
+     "p": 12
+    }
+   ],
    "checked": "2026-12-22"
   },
   {
@@ -11156,6 +11205,20 @@
      "v": "Max 14 in. w.c. (lockup or firing) · Min 4 in. w.c. with gas flowing",
      "s": 108,
      "p": 45
+    },
+    {
+     "g": "Gas pressure",
+     "l": "Propane at inlet port",
+     "v": "Max 14 in. w.c. (lockup or firing) · Min 8 in. w.c. with gas flowing · LP venturi required",
+     "s": 108,
+     "p": 45
+    },
+    {
+     "g": "Combustion",
+     "l": "CO limit (Table 10A)",
+     "v": "CO levels shall be less than 200 ppm (natural gas and propane)",
+     "s": 108,
+     "p": 60
     }
    ],
    "tables": [
@@ -11232,7 +11295,56 @@
      "p": 1
     }
    ],
-   "tables": [],
+   "tables": [
+    {
+     "g": "Manifold pressure",
+     "t": "Forced Low / Forced High burner test-point pressures (Table 1, RL94i / RLX94i / RL75i; *RLX94i)",
+     "cols": [
+      "Model",
+      "Flue length",
+      "Forced Low NG",
+      "Forced Low LP",
+      "Forced High NG",
+      "Forced High LP"
+     ],
+     "rows": [
+      [
+       "RL94i / *RLX94i",
+       "Short",
+       "0.61\" W.C.",
+       "0.87\" W.C.",
+       "3.0\" W.C. (*RLX94i 2.96\" W.C.)",
+       "4.8\" W.C."
+      ],
+      [
+       "RL94i / *RLX94i",
+       "Long",
+       "0.61\" W.C.",
+       "0.95\" W.C.",
+       "2.3\" W.C.",
+       "3.7\" W.C."
+      ],
+      [
+       "RL75i",
+       "Short",
+       "0.61\" W.C.",
+       "0.87\" W.C.",
+       "2.5\" W.C.",
+       "3.9\" W.C."
+      ],
+      [
+       "RL75i",
+       "Long",
+       "0.61\" W.C.",
+       "0.95\" W.C.",
+       "2.3\" W.C.",
+       "3.7\" W.C."
+      ]
+     ],
+     "s": 109,
+     "p": 1
+    }
+   ],
    "notes": [],
    "checked": "2026-12-22"
   },
@@ -11635,7 +11747,7 @@
     {
      "g": "Combustion",
      "l": "Notes",
-     "v": "Values with jacket door removed rise about 0.2% with door on; valid up to 5,500 ft; low-fire CO2 ≤ high-fire CO2",
+     "v": "Values with jacket door removed rise about 0.2% with door on; valid up to 5,500 ft; low-fire CO2 ≤ high-fire CO2 · EVG 220–399: low-fire CO2 may vary with conditions but must be 0.5% to 0.75% lower than the high-fire CO2",
      "s": 121,
      "p": 125
     }
@@ -12490,6 +12602,13 @@
      "v": "10 inches water column",
      "s": 129,
      "p": 21
+    },
+    {
+     "g": "Combustion",
+     "l": "Vent-stack combustion check (start-up checklist)",
+     "v": "O2 more than 9% · CO less than 50 ppm air-free · also printed: \"CO (less than 7%)\" — the % unit suggests CO2; confirm with Burnham",
+     "s": 129,
+     "p": 22
     }
    ],
    "tables": [],
@@ -14573,7 +14692,7 @@
     },
     {
      "g": "Combustion",
-     "l": "CO2 target (130–350 kBTU adjustment procedure)",
+     "l": "CO2 target (Triton HD gas-valve adjustment procedure; 400 kBTU and 130–350 kBTU valves)",
      "v": "8.8-9.2% CO2 natural gas (10.3-10.8% for LP gas) · adjust only at full fire with ≥15 °F delta T",
      "s": 168,
      "p": 50
@@ -14988,7 +15107,7 @@
     {
      "g": "Gas pressure",
      "l": "Supply",
-     "v": "Natural gas min 4” WC, max 10.5” WC · LP min 8” WC, max 14” WC",
+     "v": "Natural gas min 4” WC, max 10.5” WC · LP min 8” WC, max 14” WC · with all appliances in the gas system operating the inlet must be at least 5” WC (NG) / 8” WC (LP)",
      "s": 179,
      "p": 20
     }
@@ -20465,6 +20584,13 @@
      "p": 35
     },
     {
+     "g": "Manifold pressure",
+     "l": "Manifold pressure (ultra-low NOx)",
+     "v": "Should read 0.00–0.10 in. w.c. — do not adjust the gas valve; if out of range see the unit service manual",
+     "s": 285,
+     "p": 35
+    },
+    {
      "g": "Combustion",
      "l": "CO2 — natural gas",
      "v": "-040: 6.3–7.3 % · -060 / -080 / -100: 7.0–8.0 %",
@@ -20779,6 +20905,13 @@
      "p": 51
     },
     {
+     "g": "Combustion",
+     "l": "CO2 (Table 18)",
+     "v": "030: natural 6.5–7.5 %, LP 7.5–8.5 % · 045 / 070 / 090 / 110: natural 7.0–9.0 %, LP 8.0–10.0 % · CO must not exceed 100 ppm (printed \"100 pm\")",
+     "s": 295,
+     "p": 51
+    },
+    {
      "g": "Temperature rise",
      "l": "Temperature rise",
      "v": "ML193UH030XE36BK: 25–55 °F · ML193UH045XE36BK: 30–60 °F · ML193UH070XE36BK: 40–70 °F · ML193UH090XE36CK: 50–80 °F",
@@ -20937,14 +21070,14 @@
     {
      "g": "Manifold pressure",
      "l": "Manifold — high fire (100%)",
-     "v": "3.5 in. w.c. (±.3) natural gas · 10.0 in. w.c. LP",
+     "v": "3.5 in. w.c. (±.3) natural gas · 10.0 in. w.c. (±.5) LP",
      "s": 300,
      "p": 53
     },
     {
      "g": "Manifold pressure",
      "l": "Manifold — low fire",
-     "v": "0.56 in. w.c. natural gas · 1.60 in. w.c. LP",
+     "v": "Minimum firing rate (40%): 0.56 in. w.c. (±.1) natural gas · 1.60 in. w.c. (±.2) LP",
      "s": 300,
      "p": 53
     },
@@ -55956,7 +56089,7 @@
       "Model",
       "Manifold at 5000 ft",
       "Manifold at 7500 ft",
-      "CO2 % max allowable (natural gas)"
+      "CO2 % (natural gas)"
      ],
      "rows": [
       [
@@ -57451,7 +57584,13 @@
      "p": 52
     }
    ],
-   "notes": [],
+   "notes": [
+    {
+     "v": "The manual gives two low-fire (35%) manifold ranges on the same page: Table 26 min/max natural 0.4–0.7, LP 1.2–1.9 in. w.c.; Table 27 natural 0.40–0.60, LP 1.2–1.8 in. w.g. High fire agrees (3.2–3.8 / 9.5–10.5). The gas valve is not adjustable; treat a reading inside the narrower Table 27 range as normal.",
+     "s": 1019,
+     "p": 52
+    }
+   ],
    "checked": "2026-12-22"
   },
   {
