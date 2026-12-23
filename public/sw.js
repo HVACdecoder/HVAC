@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "8c783e85fc8c";
+const VERSION = "bb8b1f9d6a89";
 const PRECACHE = [
-  ["./", "c7ead1dfab2d629b", 62869],
+  ["./", "9ae3202f13b54241", 62915],
   ["./about-tab.js", "ed6ded279fd74755", 12235],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
@@ -71,10 +71,12 @@ const PRECACHE = [
   ["./tools/recall-tool.js", "b701431b2c29d82c", 3147],
   ["./tools/recalls.js", "76ecf3386ef5dec9", 10088],
   ["./tools/recalls.json", "774bc289a82d3e21", 303526],
+  ["./tools/startup-tool.js", "daf3b7e00e8900a5", 9788],
+  ["./tools/startup.json", "881924518321a325", 43234],
   ["./tools/warranty.json", "8476e82a639d9d4b", 21090],
   ["./tools/xref-tool.js", "c1fdeb8bd8b88ef6", 3839],
   ["./tools/xref.json", "4bdd4afe299add25", 3315121],
-  ["./unitinfo.js", "6258fd6fdd5a75bd", 16296],
+  ["./unitinfo.js", "88a317953833b101", 16637],
   ["./wiring.json", "c91d83e04ae465db", 1778642]
 ];
 // @@BUILD-END@@

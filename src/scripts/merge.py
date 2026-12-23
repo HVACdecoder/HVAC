@@ -355,3 +355,33 @@ if os.path.exists(_wp):
         json.dump({"u": _urls, "w": _rows}, open(os.path.join(ROOT, "app", "wiring.json"), "w"), separators=(",", ":"), ensure_ascii=False)
         print("wiring:", len(_rows), "entries,", len(_urls), "documents, dropped", _bad)
     except Exception as e: print("PROBLEM: wiring", e)
+
+# ---- startup & combustion targets: data/startup.json -> app/tools/startup.json (read by app/tools/startup-tool.js) ----
+_sp = os.path.join(ROOT, "data", "startup.json")
+if os.path.exists(_sp):
+    try:
+        _s = json.load(open(_sp))
+        _OFFICIAL = re.compile(r"(^|\.)(cpsc\.gov|energy\.gov|nist\.gov|ahrinet\.org|aga\.org|ansi\.org)$", re.I)
+        def _okdoc(u):
+            h = u.split("/")[2] if "//" in u else ""
+            return u.startswith("https://") and not BAD_HOSTS.search(u) and bool(GOOD.search(h) or ALLOW_PATH.search(u) or _OFFICIAL.search(h))
+        _bad_docs = {i for i, d in enumerate(_s["docs"]) if not _okdoc(d["u"])}
+        for i in _bad_docs: print("PROBLEM: startup doc not on an allowed host:", _s["docs"][i]["u"])
+        _ents = []
+        for e in _s["entries"]:
+            pre = sorted({_clean(p) for p in e.get("prefixes", []) if len(_clean(p)) >= 3})
+            vals = [v for v in e.get("values", []) if v.get("s") not in _bad_docs and v.get("v")]
+            tabs = [t for t in e.get("tables", []) if t.get("s") not in _bad_docs]
+            if not pre or not (vals or tabs):
+                print("PROBLEM: startup entry dropped (no prefixes or sourced values):", e.get("id")); continue
+            r = dict(e); r["prefixes"] = pre; r["values"] = vals; r["tables"] = tabs
+            r["notes"] = [n for n in e.get("notes", []) if n.get("s") not in _bad_docs]
+            _ents.append(r)
+        _gen = {}
+        for t, g in (_s.get("generic") or {}).items():
+            vs = [v for v in g.get("values", []) if v.get("r") and not any(r[0] in _bad_docs for r in v["r"])]
+            if vs: _gen[t] = {"title": g.get("title", t), "values": vs}
+        json.dump({"checked": _s.get("checked", ""), "note": _s.get("note", ""), "types": _s.get("types", {}), "docs": _s["docs"],
+                   "entries": _ents, "generic": _gen}, open(os.path.join(ROOT, "app", "tools", "startup.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+        print("startup targets:", len(_ents), "entries,", len(_s["docs"]), "documents, generic types", len(_gen))
+    except Exception as e: print("PROBLEM: startup", e)

@@ -62,7 +62,7 @@ def main():
             star.click(); page.wait_for_timeout(300)
             check('tapping the star does not open the brand', page.locator('button[data-back=brand]').count() == 0 and page.locator('#codes-brands').count() == 1)
             y1 = page.evaluate('scrollY')
-            check('list redraws in place (no jump to top)', y0 > 300 and abs(y1 - y0) < 5, f'{y0} -> {y1}')
+            check('list redraws in place (no jump to top)', y0 > 300 and abs(y1 - y0) < 80, f'{y0} -> {y1}')  # the new favorite row above may shift it by about one row
             page.locator(f'#codes-brands [data-favb="{A}"]').first.click(); page.wait_for_timeout(300)
             favrows = page.eval_on_selector_all('#codes-favs .row .t', 'a => a.map(x => x.textContent)')
             check('Codes list: the two favorites lead, under ★ Favorites', page.locator('#codes-fav-h').count() == 1 and set(favrows) == {A, B}
@@ -93,6 +93,7 @@ def main():
             # ---- Manuals dropdown (+ favorite a third brand with the dropdown star) ----
             page.click('nav button[data-v=manuals]')
             page.wait_for_selector('#man-brand', timeout=20000)
+            page.wait_for_function("document.querySelectorAll('#man-brand option').length > 5", timeout=60000)
             o = opts(page, '#man-brand')
             check('Manuals brand dropdown: favorites first', o['firstGroup'] and set(o['fav']) == {A, B}, str(o)[:200])
             page.select_option('#man-brand', C); page.wait_for_timeout(400)

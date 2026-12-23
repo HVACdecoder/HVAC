@@ -212,11 +212,17 @@
       }
     }
     const wb = wiringHtml(brandId, mdl); if (wb) h.push('<h3>Wiring &amp; board chart</h3>' + wb);
+    const su = startupHtml(brandId, mdl); if (su) h.push(su);
     if (window.HVACParts) {
       const ids = brandId ? [brandId] : [...new Set(sets.map(x => x.b.id))];
       for (const id of ids) h.push(window.HVACParts.html(id));
     }
     return h.join('');
+  }
+
+  // Startup & combustion targets from the unit's manual (tools/startup-tool.js); '' when that script isn't loaded
+  function startupHtml(brandId, mdl) {
+    try { return window.HVACStartup ? window.HVACStartup.html({ brandId, model: mdl }) : ''; } catch (e) { return ''; }
   }
 
   document.addEventListener('click', ev => {
