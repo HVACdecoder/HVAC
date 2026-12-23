@@ -46,7 +46,7 @@ def main():
     try:
         with sync_playwright() as p:
             br = p.chromium.launch(executable_path='/usr/bin/google-chrome', headless=True, args=['--no-sandbox'])
-            page = br.new_context(viewport={'width': 412, 'height': 900}).new_page(); errors = []
+            page = br.new_context(viewport={'width': 412, 'height': 900}, service_workers='block').new_page(); errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(BASE)
             page.wait_for_function("window.HVAC_DATA && window.HVAC_DATA.brands.length && window.HVACFav", timeout=30000)

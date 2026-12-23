@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "bb8b1f9d6a89";
+const VERSION = "b889f6c4de3d";
 const PRECACHE = [
-  ["./", "9ae3202f13b54241", 62915],
+  ["./", "00869b8f68318c70", 62961],
   ["./about-tab.js", "ed6ded279fd74755", 12235],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
@@ -63,6 +63,8 @@ const PRECACHE = [
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/geo-us.json", "eeef93e994f8825f", 1879032],
+  ["./tools/lineset-tool.js", "8505d0e320430b8e", 29347],
+  ["./tools/lineset.json", "4db67d9ee3746fea", 131929],
   ["./tools/parts-branches.json", "7f5c1217367ec0eb", 1377269],
   ["./tools/parts-regional.json", "a0c95076ed0f5fed", 47498],
   ["./tools/parts-sources.json", "c9fd96e53c247937", 125411],
@@ -76,7 +78,7 @@ const PRECACHE = [
   ["./tools/warranty.json", "8476e82a639d9d4b", 21090],
   ["./tools/xref-tool.js", "c1fdeb8bd8b88ef6", 3839],
   ["./tools/xref.json", "4bdd4afe299add25", 3315121],
-  ["./unitinfo.js", "88a317953833b101", 16637],
+  ["./unitinfo.js", "2f3b136d204a2eb6", 16898],
   ["./wiring.json", "c91d83e04ae465db", 1778642]
 ];
 // @@BUILD-END@@

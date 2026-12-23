@@ -212,6 +212,8 @@
       }
     }
     const wb = wiringHtml(brandId, mdl); if (wb) h.push('<h3>Wiring &amp; board chart</h3>' + wb);
+    // Line set charge data for this outdoor unit (tools/lineset-tool.js; loads its data on first use)
+    if (window.HVACLineset && window.HVACLineset.unitHtml) { try { const ls = window.HVACLineset.unitHtml(brandId, mdl); if (ls) h.push(ls); } catch (e) {} }
     const su = startupHtml(brandId, mdl); if (su) h.push(su);
     if (window.HVACParts) {
       const ids = brandId ? [brandId] : [...new Set(sets.map(x => x.b.id))];

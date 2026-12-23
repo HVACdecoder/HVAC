@@ -1,0 +1,8078 @@
+{
+ "_about": "Line set charge data for the Line set charge tool. Every number was read from the manufacturer document in u (page pg). Fields: b brand id, s series, p model prefixes (A-Z0-9), t split|ductless, ref refrigerant, fc factory-charged length ft (nc for ductless no-charge length), add oz/ft by liquid OD (\"*\" = one rate for any liquid size the manual allows), addS oz/ft by liquid then suction OD, m method: beyond=(L-fc)*rate for L>fc, both=(L-fc)*rate add or remove, total=rate*L-fcOz, nocharge=(L-nc)*rate for L>nc never remove, ctrl=control calculates, manual=adder only in another document; max/maxEq actual/equivalent max ft, vert max vertical ft (vAbove/vBelow outdoor above/below indoor), ll long-line length threshold, llV vertical threshold, guide long-line guide id, caps per-capacity (kBtu) overrides, min minimum length, cch crankcase heater threshold ft, liqMax largest liquid OD, req extra requirements, note free text.",
+ "built": "2026-12-22",
+ "rules": [
+  {
+   "id": "goodman-r410a-15ft",
+   "b": [
+    "goodman",
+    "daikin"
+   ],
+   "ref": "R-410A",
+   "t": "split",
+   "fc": 15,
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "beyond",
+   "text": "All residential R-410A outdoor units are factory charged for 15 feet of line set; add 0.6 oz per foot beyond 15 ft (3/8\" liquid).",
+   "u": "https://securenet.goodmanmfg.com/Toolkit/LongsetGuideLines/TP-107%20LONG%20LINE%20SET%20APPLICATION.pdf",
+   "pg": 9,
+   "doc": "Goodman TP-107M Long Line Set Application R-410A"
+  },
+  {
+   "id": "carrier-r454b-15ft",
+   "b": [
+    "carrier",
+    "icp"
+   ],
+   "ref": "R-454B",
+   "t": "split",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "3/8": 0.6,
+    "5/16": 0.4,
+    "1/4": 0.27
+   },
+   "m": "total",
+   "text": "Outdoor units are pre-charged for 15 ft of 3/8\" liquid line (9 oz). Adjustment = oz/ft for the liquid size × total length − 9 oz.",
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/03/LLG-R454B-01.pdf",
+   "pg": 4,
+   "doc": "Carrier R-454B Residential Piping and Long Line Guideline (LLG-R454B-01)"
+  }
+ ],
+ "guides": {
+  "TP-107": {
+   "u": "https://securenet.goodmanmfg.com/Toolkit/LongsetGuideLines/TP-107%20LONG%20LINE%20SET%20APPLICATION.pdf",
+   "doc": "Goodman TP-107M Long Line Set Application R-410A",
+   "req": [
+    {
+     "len": 80,
+     "pg": 2,
+     "t": "Over 80 ft actual: 3/8\" liquid line only (1/4\" and 5/16\" exceptions are AC-only, see section 1); 1/2\" suction insulation in hot areas"
+    },
+    {
+     "len": 80,
+     "pg": 4,
+     "t": "Long line, any layout: crankcase heater (40 W min), hard start assist, indoor TXV; heat pumps also need a liquid line solenoid within 2 ft of the outdoor unit (not needed with an outdoor non-bleed TXV)"
+    },
+    {
+     "len": 80,
+     "pg": 4,
+     "t": "Final charge: 7–9 °F subcooling measured at the indoor unit"
+    },
+    {
+     "below": 1,
+     "len": 80,
+     "pg": 6,
+     "t": "Outdoor BELOW indoor: max 80 ft vertical; inverted suction trap at the indoor unit; AC line sets over 79 ft need an accumulator within 2 ft of the outdoor unit (never on heat pumps)"
+    },
+    {
+     "above": 1,
+     "len": 80,
+     "pg": 5,
+     "t": "Outdoor ABOVE indoor: max vertical 80 ft for single-stage heat pumps (200 ft on the 14 SEER long-line and 16 SEER single-stage HP models), 25 ft for two-stage units (single-stage AC limited only by equivalent length); oil trap at the indoor unit if over 80 ft rise"
+    }
+   ]
+  },
+  "LLG-R454B": {
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/03/LLG-R454B-01.pdf",
+   "doc": "Carrier R-454B Residential Piping and Long Line Guideline (LLG-R454B-01)",
+   "req": [
+    {
+     "len": 80,
+     "pg": 2,
+     "t": "Long line (3/8\" liquid: over 80 ft equivalent; AC with outdoor below: over 35 ft vertical): indoor TXV required"
+    },
+    {
+     "len": 80,
+     "pg": 5,
+     "t": "Long line: hard start kit on single-stage units, crankcase heater if not factory-installed; heat pumps need a bi-flow liquid line solenoid within 2 ft of the outdoor unit (arrow toward the outdoor unit)"
+    },
+    {
+     "below": 1,
+     "len": 0,
+     "pg": 6,
+     "t": "Outdoor BELOW indoor (long line): inverted vapor trap at the indoor unit; charge to 10 °F or nameplate subcooling (whichever is greater); HP heating piston change per Table 7"
+    },
+    {
+     "above": 1,
+     "len": 0,
+     "pg": 7,
+     "t": "Outdoor ABOVE indoor (long line): up to 200 ft vertical with 3/8\" liquid; HP heating piston change per Table 9"
+    }
+   ],
+   "maxEq": 250,
+   "vAbove": 200,
+   "vBelowByTons": {
+    "1.5": 80,
+    "2": 80,
+    "2.5": 80,
+    "3": 80,
+    "3.5": 80,
+    "4": 70,
+    "5": 60
+   },
+   "pgV": 6,
+   "small": {
+    "1/4": {
+     "acOnly": 1,
+     "eq": {
+      "1.5": 150,
+      "2": 75,
+      "2.5": 30
+     }
+    },
+    "5/16": {
+     "acOnly": 1,
+     "eq": {
+      "1.5": 250,
+      "2": 250,
+      "2.5": 175,
+      "3": 175,
+      "3.5": 125
+     }
+    }
+   },
+   "pgSmall": 5
+  }
+ },
+ "e": [
+  {
+   "id": "carrier-24acb3-24acc6-24apb6",
+   "b": "carrier",
+   "s": "24ACB3 / 24ACC6 / 24APB6",
+   "p": [
+    "24ACB3",
+    "24ACC6",
+    "24APB6"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/06/24ACB-CC-PB-10SI.pdf",
+   "pg": 4,
+   "doc": "24ACB3, 24ACC6, 24APB6 Performance air conditioners — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-25hbc5-25hcc5-25hce4",
+   "b": "carrier",
+   "s": "25HBC5 / 25HCC5 / 25HCE4",
+   "p": [
+    "25HBC5",
+    "25HCC5",
+    "25HCE4"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HBC-CC-CE-01SI.pdf",
+   "pg": 9,
+   "doc": "25HBC5 / 25HCC5 / 25HCE4 single-stage heat pumps — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-25hcb3-25hcc5",
+   "b": "carrier",
+   "s": "25HCB3 / 25HCC5",
+   "p": [
+    "25HCB3",
+    "25HCC5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/25HCB-C-6SI.pdf",
+   "pg": 7,
+   "doc": "25HCB3 / 25HCC5 Performance heat pumps — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-25hbb-25hbc-25hcd",
+   "b": "carrier",
+   "s": "25HBB / 25HBC / 25HCD",
+   "p": [
+    "25HBB",
+    "25HBC",
+    "25HCD"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/07/25HBB-C-HCD-05SI.pdf",
+   "pg": 8,
+   "doc": "25HBB / 25HBC / 25HCD Comfort heat pumps — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-25hbc5-25hce4",
+   "b": "carrier",
+   "s": "25HBC5 / 25HCE4",
+   "p": [
+    "25HBC5",
+    "25HCE4"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/25HBC-HCE-03SI.pdf",
+   "pg": 9,
+   "doc": "25HBC5 / 25HCE4 single-stage heat pumps — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-25sca5",
+   "b": "carrier",
+   "s": "25SCA5",
+   "p": [
+    "25SCA5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/02/25SCA5-1SI.pdf",
+   "pg": 8,
+   "doc": "25SCA5 single-stage heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-24aaa5-24aaa6-24abb3-24abc6-24aca4-24acc",
+   "b": "carrier",
+   "s": "24AAA5 / 24AAA6 / 24ABB3 / 24ABC6 / 24ACA4 / 24ACC4",
+   "p": [
+    "24AAA5",
+    "24AAA6",
+    "24ABB3",
+    "24ABC6",
+    "24ACA4",
+    "24ACC4"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/02/24AAA-ACC-11SI.pdf",
+   "pg": 4,
+   "doc": "24AAA5 / 24AAA6 / 24ABB3 / 24ABC6 / 24ACA4 / 24ACC4 Comfort single-stage air conditioners — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-24sca4-24sca5",
+   "b": "carrier",
+   "s": "24SCA4 / 24SCA5",
+   "p": [
+    "24SCA4",
+    "24SCA5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/06/24SCA4-24SCA5-2SI.pdf",
+   "pg": 3,
+   "doc": "24SCA4 / 24SCA5 Comfort air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-25spa5",
+   "b": "carrier",
+   "s": "25SPA5",
+   "p": [
+    "25SPA5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/07/25SPA5-1SI.pdf",
+   "pg": 8,
+   "doc": "25SPA5 single-stage heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-25hpa",
+   "b": "carrier",
+   "s": "25HPA",
+   "p": [
+    "25HPA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HPA-3SI.pdf",
+   "pg": 7,
+   "doc": "25HPA Performance heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-24tpa7",
+   "b": "carrier",
+   "s": "24TPA7",
+   "p": [
+    "24TPA7"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/24TPA7-01SI.pdf",
+   "pg": 7,
+   "doc": "24TPA7 Performance two-stage air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-25hnb5",
+   "b": "carrier",
+   "s": "25HNB5",
+   "p": [
+    "25HNB5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/25HNB5-8SI.pdf",
+   "pg": 7,
+   "doc": "25HNB5 Infinity 15 heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-24acb7",
+   "b": "carrier",
+   "s": "24ACB7",
+   "p": [
+    "24ACB7"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/01/24ACB7-5SI.pdf",
+   "pg": 6,
+   "doc": "24ACB7 Performance two-stage air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-227tbn",
+   "b": "carrier",
+   "s": "227TBN",
+   "p": [
+    "227TBN"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/06/II227TBN-01.pdf",
+   "pg": 2,
+   "doc": "227TBN Preferred two-stage heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-186bna",
+   "b": "carrier",
+   "s": "186BNA",
+   "p": [
+    "186BNA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/01/II186BNA-04.pdf",
+   "pg": 6,
+   "doc": "186BNA Evolution air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35
+  },
+  {
+   "id": "carrier-215s",
+   "b": "carrier",
+   "s": "215S",
+   "p": [
+    "215S"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/II215S-01.pdf",
+   "pg": 8,
+   "doc": "215S Legacy single-stage heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-146san",
+   "b": "carrier",
+   "s": "146SAN",
+   "p": [
+    "146SAN"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/II146SAN-01.pdf",
+   "pg": 3,
+   "doc": "146SAN Preferred AC, Puron Advance R-454B — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "carrier-148tan",
+   "b": "carrier",
+   "s": "148TAN",
+   "p": [
+    "148TAN"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/II148TAN-01.pdf",
+   "pg": 3,
+   "doc": "148TAN Preferred two-stage AC, R-454B — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "carrier-ga5san5",
+   "b": "carrier",
+   "s": "GA5SAN5",
+   "p": [
+    "GA5SAN5"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/GA5SAN5-01SI.pdf",
+   "pg": 3,
+   "doc": "GA5SAN5 split-system air conditioner, Puron Advance R-454B — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "carrier-27sca5",
+   "b": "carrier",
+   "s": "27SCA5",
+   "p": [
+    "27SCA5"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/04/27SCA5-1SI.pdf",
+   "pg": 4,
+   "doc": "27SCA5 single-stage heat pump, Puron Advance R-454B — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "carrier-27vna0",
+   "b": "carrier",
+   "s": "27VNA0",
+   "p": [
+    "27VNA0"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/27VNA0-3SI.pdf",
+   "pg": 3,
+   "doc": "27VNA0 Infinity variable-speed heat pump, R-454B — Installation Instructions",
+   "ctrl": 1,
+   "m": "ctrl",
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-26vna1",
+   "b": "carrier",
+   "s": "26VNA1",
+   "p": [
+    "26VNA1"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/04/26VNA1-01SI.pdf",
+   "pg": 3,
+   "doc": "26VNA1 Infinity variable-speed air conditioner, R-454B — Installation Instructions",
+   "ctrl": 1,
+   "m": "ctrl",
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-293van",
+   "b": "carrier",
+   "s": "293VAN",
+   "p": [
+    "293VAN"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/II293VAN-03.pdf",
+   "pg": 3,
+   "doc": "Bryant 293VAN heat pump — Installation Instructions",
+   "ctrl": 1,
+   "m": "ctrl",
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-ph5san5",
+   "b": "carrier",
+   "s": "PH5SAN5",
+   "p": [
+    "PH5SAN5"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/PH5SAN5-01SI.pdf",
+   "pg": 4,
+   "doc": "PH5SAN5 single-stage heat pump, R-454B — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "carrier-pa4san5-pa5san5",
+   "b": "carrier",
+   "s": "PA4SAN5, PA5SAN5",
+   "p": [
+    "PA4SAN5",
+    "PA5SAN5"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/PA4SAN5-01SI.pdf",
+   "pg": 3,
+   "doc": "PA4SAN5, PA5SAN5 split-system air conditioner, R-454B — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "carrier-26spa6",
+   "b": "carrier",
+   "s": "26SPA6",
+   "p": [
+    "26SPA6"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/S6SPA6-2SI.pdf",
+   "pg": 3,
+   "doc": "26SPA6 Performance Series air conditioner with InteliSense, Puron Advance R-454B — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "carrier-26sca5",
+   "b": "carrier",
+   "s": "26SCA5",
+   "p": [
+    "26SCA5"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/26SCA5-1SI.pdf",
+   "pg": 3,
+   "doc": "26SCA5 Comfort air conditioner, Puron Advance R-454B — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "carrier-pa13-pa14nc-pa15nc-pa16n",
+   "b": "carrier",
+   "s": "PA13 / PA14NC / PA15NC / PA16N",
+   "p": [
+    "PA13",
+    "PA14NC",
+    "PA15NC",
+    "PA16N"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/IM-PA13N-16NW-09.pdf",
+   "pg": 4,
+   "doc": "PA13*A, PA14NC, PA15NC, PA16N* split-system air conditioners — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-ph14b-ph15nb-ph16nc",
+   "b": "carrier",
+   "s": "PH14B / PH15NB / PH16NC",
+   "p": [
+    "PH14",
+    "PH15NB",
+    "PH16NC"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/public/0d/im-ph14-16-06.pdf",
+   "pg": 8,
+   "doc": "PH14*B, PH15NB, PH16NC split-system heat pumps — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-113a-114a",
+   "b": "carrier",
+   "s": "113A / 114A",
+   "p": [
+    "113A",
+    "114A"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/05/II113A-18-3.pdf",
+   "pg": 5,
+   "doc": "Bryant 113A / 114A air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-123a-124a",
+   "b": "carrier",
+   "s": "123A / 124A",
+   "p": [
+    "123A",
+    "124A"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/II123A-18-3.pdf",
+   "pg": 5,
+   "doc": "Bryant 123A / 124A air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-126a",
+   "b": "carrier",
+   "s": "126A",
+   "p": [
+    "126A"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/00/II126A-01.pdf",
+   "pg": 6,
+   "doc": "Bryant 126A air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35
+  },
+  {
+   "id": "carrier-126san-126s",
+   "b": "carrier",
+   "s": "126SAN / 126S",
+   "p": [
+    "126S",
+    "126SAN"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/07/II126SAN-02.pdf",
+   "pg": 5,
+   "doc": "Bryant 126SAN / 126S air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-127a",
+   "b": "carrier",
+   "s": "127A",
+   "p": [
+    "127A"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/II127A-05.pdf",
+   "pg": 6,
+   "doc": "Bryant 127A air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-180a-187a",
+   "b": "carrier",
+   "s": "180A / 187A",
+   "p": [
+    "180A",
+    "187A"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/II180A-24-4.pdf",
+   "pg": 8,
+   "doc": "Bryant 180A / 187A air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-186b",
+   "b": "carrier",
+   "s": "186B",
+   "p": [
+    "186B"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/II186B-03.pdf",
+   "pg": 6,
+   "doc": "Bryant 186B air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-213a-214a",
+   "b": "carrier",
+   "s": "213A / 214A",
+   "p": [
+    "213A",
+    "214A"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/II213A-18-2.pdf",
+   "pg": 6,
+   "doc": "Bryant 213A / 214A heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-214dna-213b-214d-215b",
+   "b": "carrier",
+   "s": "214DNA / 213B / 214D / 215B",
+   "p": [
+    "213B",
+    "214D",
+    "214DNA",
+    "215B"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/II214DNA-01.pdf",
+   "pg": 8,
+   "doc": "Bryant 214DNA / 213B / 214D / 215B heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-223a-224a",
+   "b": "carrier",
+   "s": "223A / 224A",
+   "p": [
+    "223A",
+    "224A"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/II223A-18-4.pdf",
+   "pg": 6,
+   "doc": "Bryant 223A / 224A heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-286a-288a",
+   "b": "carrier",
+   "s": "286A / 288A",
+   "p": [
+    "286A",
+    "288A"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/04/II286A-24-4.pdf",
+   "pg": 10,
+   "doc": "Bryant 286A / 288A heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-24aaa",
+   "b": "carrier",
+   "s": "24AAA",
+   "p": [
+    "24AAA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/24AAA-02SI.pdf",
+   "pg": 4,
+   "doc": "Carrier 24AAA air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "note": "Some sizes need extra charge even at 15 ft — see the 15 ft line-set charge table in the manual."
+  },
+  {
+   "id": "carrier-24aba",
+   "b": "carrier",
+   "s": "24ABA",
+   "p": [
+    "24ABA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/00/24ABA-2SI.pdf",
+   "pg": 5,
+   "doc": "Carrier 24ABA air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-24abb-24abc",
+   "b": "carrier",
+   "s": "24ABB / 24ABC",
+   "p": [
+    "24ABB",
+    "24ABC"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/04/24ABB-4SI.pdf",
+   "pg": 5,
+   "doc": "Carrier 24ABB / 24ABC air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35
+  },
+  {
+   "id": "carrier-24aca",
+   "b": "carrier",
+   "s": "24ACA",
+   "p": [
+    "24ACA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/24ACA-3SI.pdf",
+   "pg": 5,
+   "doc": "Carrier 24ACA air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-24acb",
+   "b": "carrier",
+   "s": "24ACB",
+   "p": [
+    "24ACB"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/24ACB-1SI.pdf",
+   "pg": 5,
+   "doc": "Carrier 24ACB air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-24acb6",
+   "b": "carrier",
+   "s": "24ACB6",
+   "p": [
+    "24ACB6"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/24ACB6-1SI.pdf",
+   "pg": 6,
+   "doc": "Carrier 24ACB6 air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35
+  },
+  {
+   "id": "carrier-24acc4",
+   "b": "carrier",
+   "s": "24ACC4",
+   "p": [
+    "24ACC4"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/06/24ACC4-02SI.pdf",
+   "pg": 4,
+   "doc": "Carrier 24ACC4 air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "note": "Some sizes need extra charge even at 15 ft — see the 15 ft line-set charge table in the manual."
+  },
+  {
+   "id": "carrier-24anb6",
+   "b": "carrier",
+   "s": "24ANB6",
+   "p": [
+    "24ANB6"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/24ANB6-5SI.pdf",
+   "pg": 6,
+   "doc": "Carrier 24ANB6 air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35
+  },
+  {
+   "id": "carrier-24apa",
+   "b": "carrier",
+   "s": "24APA",
+   "p": [
+    "24APA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/01/24APA-4SI.pdf",
+   "pg": 6,
+   "doc": "Carrier 24APA air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-24apa7",
+   "b": "carrier",
+   "s": "24APA7",
+   "p": [
+    "24APA7"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/00/24APA7-3SI.pdf",
+   "pg": 7,
+   "doc": "Carrier 24APA7 air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35
+  },
+  {
+   "id": "carrier-24sca5",
+   "b": "carrier",
+   "s": "24SCA5",
+   "p": [
+    "24SCA5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/24SCA5-1SI.pdf",
+   "pg": 5,
+   "doc": "Carrier 24SCA5 air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-24spa6",
+   "b": "carrier",
+   "s": "24SPA6",
+   "p": [
+    "24SPA6"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/03/24SPA6-2SI.pdf",
+   "pg": 5,
+   "doc": "Carrier 24SPA6 air conditioner — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-25hba",
+   "b": "carrier",
+   "s": "25HBA",
+   "p": [
+    "25HBA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/25HBA-2SI.pdf",
+   "pg": 6,
+   "doc": "Carrier 25HBA heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-25hbb",
+   "b": "carrier",
+   "s": "25HBB",
+   "p": [
+    "25HBB"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/25HBB-2SI.pdf",
+   "pg": 6,
+   "doc": "Carrier 25HBB heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35
+  },
+  {
+   "id": "carrier-25hbb-c-25hbc",
+   "b": "carrier",
+   "s": "25HBB-C / 25HBC",
+   "p": [
+    "25HBB",
+    "25HBC"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/03/25HBB-C-6SI.pdf",
+   "pg": 7,
+   "doc": "Carrier 25HBB-C / 25HBC heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-25hbc-hce-25hce4",
+   "b": "carrier",
+   "s": "25HBC-HCE / 25HCE4",
+   "p": [
+    "25HBC",
+    "25HCE4"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HBC-HCE-04SI.pdf",
+   "pg": 9,
+   "doc": "Carrier 25HBC-HCE / 25HCE4 heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-25hca",
+   "b": "carrier",
+   "s": "25HCA",
+   "p": [
+    "25HCA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/08/25HCA-4SI.pdf",
+   "pg": 6,
+   "doc": "Carrier 25HCA heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-25hcb",
+   "b": "carrier",
+   "s": "25HCB",
+   "p": [
+    "25HCB"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HCB-1SI.pdf",
+   "pg": 6,
+   "doc": "Carrier 25HCB heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-25hce-25hb-25hc",
+   "b": "carrier",
+   "s": "25HCE / 25HB / 25HC",
+   "p": [
+    "25HB",
+    "25HC",
+    "25HCE"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/25HCE-01SI.pdf",
+   "pg": 8,
+   "doc": "Carrier 25HCE / 25HB / 25HC heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-25hna",
+   "b": "carrier",
+   "s": "25HNA",
+   "p": [
+    "25HNA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/25HNA-6SI.pdf",
+   "pg": 10,
+   "doc": "Carrier 25HNA heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20
+  },
+  {
+   "id": "carrier-27vna1",
+   "b": "carrier",
+   "s": "27VNA1",
+   "p": [
+    "27VNA1"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/00/27VNA1-3SI.pdf",
+   "pg": 3,
+   "doc": "Carrier 27VNA1 heat pump — Installation Instructions",
+   "ctrl": 1,
+   "m": "ctrl",
+   "liqMax": "3/8"
+  },
+  {
+   "id": "carrier-ph13",
+   "b": "carrier",
+   "s": "PH13",
+   "p": [
+    "PH13"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/05/IM-PH13-07.pdf",
+   "pg": 7,
+   "doc": "Payne PH13 heat pump — Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20
+  },
+  {
+   "id": "daikin-dc3s-dc5sea-dc4sqa",
+   "b": "daikin",
+   "s": "DC3S / DC5SEA / DC4SQA",
+   "p": [
+    "DC3SEA",
+    "DC3SEN",
+    "DC3SQN",
+    "DC4SQA",
+    "DC5SEA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4048F.pdf",
+   "pg": 8,
+   "doc": "DC3S / DC5SEA / DC4SQA Installation Instructions (IOD-4048F)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 8,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "daikin-dc3sea",
+   "b": "daikin",
+   "s": "DC3SEA",
+   "p": [
+    "DC3SEA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4062E.pdf",
+   "pg": 8,
+   "doc": "DC3SEA Installation Instructions (IOD-4062E)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 8,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "daikin-dc7tca",
+   "b": "daikin",
+   "s": "DC7TCA",
+   "p": [
+    "DC7TCA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4061E.pdf",
+   "pg": 8,
+   "doc": "DC7TCA Installation Instructions (IOD-4061E)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "daikin-dh4sea",
+   "b": "daikin",
+   "s": "DH4SEA",
+   "p": [
+    "DH4SEA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4063D.pdf",
+   "pg": 9,
+   "doc": "DH4SEA Installation Instructions (IOD-4063D)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 9,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "daikin-dx14s-dx13s-dx16sa-dx20vc",
+   "b": "daikin",
+   "s": "DX14S / DX13S / DX16SA / DX20VC",
+   "p": [
+    "DX13SA0",
+    "DX13SN0",
+    "DX14SA0",
+    "DX14SN0",
+    "DX16SA0",
+    "DX20VC0241"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4001E.pdf",
+   "pg": 8,
+   "doc": "DX14S / DX13S / DX16SA / DX20VC Installation Instructions (IOD-4001E)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "daikin-dx16sa",
+   "b": "daikin",
+   "s": "DX16SA",
+   "p": [
+    "DX16SA0"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4017D.pdf",
+   "pg": 8,
+   "doc": "DX16SA Installation Instructions (IOD-4017D)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond"
+  },
+  {
+   "id": "daikin-dx16tc-dx18tc",
+   "b": "daikin",
+   "s": "DX16TC / DX18TC",
+   "p": [
+    "DX16TC0",
+    "DX18TC0"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4015F.pdf",
+   "pg": 6,
+   "doc": "DX16TC / DX18TC Installation Instructions (IOD-4015F)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llDoc": "TP-107",
+   "vert": 25,
+   "guide": "TP-107"
+  },
+  {
+   "id": "daikin-dx20vc",
+   "b": "daikin",
+   "s": "DX20VC",
+   "p": [
+    "DX20VC0"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4011N.pdf",
+   "pg": 6,
+   "doc": "DX20VC Installation Instructions (IOD-4011N)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "max": 200,
+   "maxEq": 250
+  },
+  {
+   "id": "daikin-dx3s-dx5sea-dx4sqa",
+   "b": "daikin",
+   "s": "DX3S / DX5SEA / DX4SQA",
+   "p": [
+    "DX3SEN",
+    "DX3SQN",
+    "DX4SQA",
+    "DX5SEA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4036E.pdf",
+   "pg": 7,
+   "doc": "DX3S / DX5SEA / DX4SQA Installation Instructions (IOD-4036E)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "daikin-dx5sea",
+   "b": "daikin",
+   "s": "DX5SEA",
+   "p": [
+    "DX5SEA6010"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4037C.pdf",
+   "pg": 6,
+   "doc": "DX5SEA Installation Instructions (IOD-4037C)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "daikin-dx7tca-dx16tc-dx18tc",
+   "b": "daikin",
+   "s": "DX7TCA / DX16TC / DX18TC",
+   "p": [
+    "DX16TC0",
+    "DX18TC0",
+    "DX7TCA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4015M.pdf",
+   "pg": 7,
+   "doc": "DX7TCA / DX16TC / DX18TC Installation Instructions (IOD-4015M)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "daikin-dz4sea-dx3sea",
+   "b": "daikin",
+   "s": "DZ4SEA / DX3SEA",
+   "p": [
+    "DX3SEA",
+    "DZ4SEA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4046B.pdf",
+   "pg": 7,
+   "doc": "DZ4SEA / DX3SEA Installation Instructions (IOD-4046B)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "daikin-dh4s",
+   "b": "daikin",
+   "s": "DH4S",
+   "p": [
+    "DH4SEA",
+    "DH4SQA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4047E.pdf",
+   "pg": 8,
+   "doc": "DH4S Installation Instructions (IOD-4047E)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 9,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "daikin-dh5sea",
+   "b": "daikin",
+   "s": "DH5SEA",
+   "p": [
+    "DH5SEA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4064C.pdf",
+   "pg": 8,
+   "doc": "DH5SEA Installation Instructions (IOD-4064C)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 8,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "daikin-dh7tca",
+   "b": "daikin",
+   "s": "DH7TCA",
+   "p": [
+    "DH7TCA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4056D.pdf",
+   "pg": 10,
+   "doc": "DH7TCA Installation Instructions (IOD-4056D)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 10,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "daikin-dx9vca",
+   "b": "daikin",
+   "s": "DX9VCA",
+   "p": [
+    "DX9VCA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4041.pdf",
+   "pg": 8,
+   "doc": "DX9VCA Installation Instructions (IOD-4041)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "max": 200,
+   "maxEq": 250
+  },
+  {
+   "id": "daikin-dz14sn-dz13sn-dz18vc-dz20vc",
+   "b": "daikin",
+   "s": "DZ14SN / DZ13SN / DZ18VC / DZ20VC",
+   "p": [
+    "DZ13SN0",
+    "DZ14SN0",
+    "DZ18VC0241",
+    "DZ20VC0241"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IODV-4002E.pdf",
+   "pg": 6,
+   "doc": "DZ14SN / DZ13SN / DZ18VC / DZ20VC Installation Instructions (IODV-4002E)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "daikin-dz18tc-dz16tc",
+   "b": "daikin",
+   "s": "DZ18TC / DZ16TC",
+   "p": [
+    "DZ16TC0",
+    "DZ18TC0"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4009H.pdf",
+   "pg": 6,
+   "doc": "DZ18TC / DZ16TC Installation Instructions (IOD-4009H)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond"
+  },
+  {
+   "id": "daikin-dz18tc-dz7tca-dz16tc",
+   "b": "daikin",
+   "s": "DZ18TC / DZ7TCA / DZ16TC",
+   "p": [
+    "DZ16TC0",
+    "DZ18TC0",
+    "DZ7TCA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4009P.pdf",
+   "pg": 7,
+   "doc": "DZ18TC / DZ7TCA / DZ16TC Installation Instructions (IOD-4009P)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llDoc": "TP-107",
+   "vert": 25,
+   "guide": "TP-107"
+  },
+  {
+   "id": "daikin-dz18vc",
+   "b": "daikin",
+   "s": "DZ18VC",
+   "p": [
+    "DZ18VC0"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4016H.pdf",
+   "pg": 5,
+   "doc": "DZ18VC Installation Instructions (IOD-4016H)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "max": 100,
+   "maxEq": 125
+  },
+  {
+   "id": "daikin-dz20vc",
+   "b": "daikin",
+   "s": "DZ20VC",
+   "p": [
+    "DZ20VC0"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4013O.pdf",
+   "pg": 6,
+   "doc": "DZ20VC Installation Instructions (IOD-4013O)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "max": 200,
+   "maxEq": 250
+  },
+  {
+   "id": "daikin-dz20vc-dv35fe-dv59fe-dv47fe",
+   "b": "daikin",
+   "s": "DZ20VC / DV35FE / DV59FE / DV47FE",
+   "p": [
+    "DV35FECC14",
+    "DV47FECD14",
+    "DV59FECD14",
+    "DZ20VC0"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4013M.pdf",
+   "pg": 6,
+   "doc": "DZ20VC / DV35FE / DV59FE / DV47FE Installation Instructions (IOD-4013M)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "max": 200,
+   "maxEq": 250
+  },
+  {
+   "id": "daikin-dz9vca",
+   "b": "daikin",
+   "s": "DZ9VCA",
+   "p": [
+    "DZ9VCA"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOD-4042.pdf",
+   "pg": 8,
+   "doc": "DZ9VCA Installation Instructions (IOD-4042)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "max": 200,
+   "maxEq": 250
+  },
+  {
+   "id": "goodman-alxs-glxs",
+   "b": "goodman",
+   "s": "ALXS / GLXS",
+   "p": [
+    "ALXS3BN",
+    "ALXS3NN",
+    "ALXS4NA",
+    "ALXS5BA",
+    "GLXS3BN",
+    "GLXS4BA",
+    "GLXS5BA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4048A.pdf",
+   "pg": 8,
+   "doc": "ALXS / GLXS Installation Instructions (IOG-4048A)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 8,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "goodman-alxt7c-dc7tca-glxt7c",
+   "b": "goodman",
+   "s": "ALXT7C / DC7TCA / GLXT7C",
+   "p": [
+    "ALXT7CA",
+    "DC7TCA",
+    "GLXT7CA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-4019D.pdf",
+   "pg": 7,
+   "doc": "ALXT7C / DC7TCA / GLXT7C Installation Instructions (IO-4019D)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "goodman-asxc-gsxc-dsxc1",
+   "b": "goodman",
+   "s": "ASXC / GSXC / DSXC1",
+   "p": [
+    "ASXC160",
+    "ASXC180",
+    "ASXC70",
+    "DSXC160",
+    "DSXC180",
+    "GSXC160",
+    "GSXC180",
+    "GSXC70"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-449M.pdf",
+   "pg": 6,
+   "doc": "ASXC / GSXC / DSXC1 Installation Instructions (IO-449M)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "goodman-asxc1-dsxc1",
+   "b": "goodman",
+   "s": "ASXC1 / DSXC1",
+   "p": [
+    "ASXC160",
+    "ASXC180",
+    "DSXC160",
+    "DSXC180"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-347J.pdf",
+   "pg": 6,
+   "doc": "ASXC1 / DSXC1 Installation Instructions (IO-347J)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond"
+  },
+  {
+   "id": "goodman-asxh-asxn-gsxn-vsxn",
+   "b": "goodman",
+   "s": "ASXH / ASXN / GSXN / VSXN …",
+   "p": [
+    "ASXH3N",
+    "ASXH40",
+    "ASXH50",
+    "ASXN3N",
+    "ASXN40",
+    "GSXB40",
+    "GSXH50",
+    "GSXM40",
+    "GSXN3N",
+    "GSXN40",
+    "VSXN3N",
+    "VSXN40"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4036D.pdf",
+   "pg": 7,
+   "doc": "ASXH / ASXN / GSXN / VSXN … Installation Instructions (IOG-4036D)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "sizes": {
+    "pg": 3,
+    "cols": [
+     "0-24",
+     "25-49",
+     "50-79"
+    ],
+    "rows": {
+     "1.5": [
+      [
+       "5/8",
+       "1/4"
+      ],
+      [
+       "3/4",
+       "3/8"
+      ],
+      [
+       "3/4",
+       "3/8"
+      ]
+     ],
+     "2": [
+      [
+       "5/8",
+       "1/4"
+      ],
+      [
+       "3/4",
+       "3/8"
+      ],
+      [
+       "3/4",
+       "3/8"
+      ]
+     ],
+     "2.5": [
+      [
+       "5/8",
+       "1/4"
+      ],
+      [
+       "3/4",
+       "3/8"
+      ],
+      [
+       "7/8",
+       "3/8"
+      ]
+     ],
+     "3": [
+      [
+       "3/4",
+       "3/8"
+      ],
+      [
+       "7/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ]
+     ],
+     "3.5": [
+      [
+       "7/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ]
+     ],
+     "4": [
+      [
+       "7/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ]
+     ],
+     "5": [
+      [
+       "7/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ]
+     ]
+    }
+   },
+   "guide": "TP-107"
+  },
+  {
+   "id": "goodman-avxc20",
+   "b": "goodman",
+   "s": "AVXC20",
+   "p": [
+    "AVXC200"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOA-4011F.pdf",
+   "pg": 5,
+   "doc": "AVXC20 Installation Instructions (IOA-4011F)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "max": 200,
+   "maxEq": 250
+  },
+  {
+   "id": "goodman-glxs4",
+   "b": "goodman",
+   "s": "GLXS4",
+   "p": [
+    "GLXS4BA",
+    "GLXS4MA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4048F.pdf",
+   "pg": 8,
+   "doc": "GLXS4 Installation Instructions (IOG-4048F)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 8,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "goodman-gsx1-asx1-vsx1-anx1",
+   "b": "goodman",
+   "s": "GSX1 / ASX1 / VSX1 / ANX1 …",
+   "p": [
+    "ANX130",
+    "ANX140",
+    "ASC130",
+    "ASX130",
+    "ASX140",
+    "ASX160",
+    "ASX180",
+    "GSC130",
+    "GSC140",
+    "GSX130",
+    "GSX140",
+    "GSX160",
+    "GSX16A",
+    "GSX16S",
+    "SSX140",
+    "SSX160",
+    "VSC130",
+    "VSX130",
+    "VSX140"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-258W.pdf",
+   "pg": 7,
+   "doc": "GSX1 / ASX1 / VSX1 / ANX1 … Installation Instructions (IO-258W)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "goodman-gsxh50-asxh50",
+   "b": "goodman",
+   "s": "GSXH50 / ASXH50",
+   "p": [
+    "ASXH506010",
+    "GSXH506010"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4037C.pdf",
+   "pg": 7,
+   "doc": "GSXH50 / ASXH50 Installation Instructions (IOG-4037C)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "goodman-gvxc20-avxc20",
+   "b": "goodman",
+   "s": "GVXC20 / AVXC20",
+   "p": [
+    "AVXC200",
+    "GVXC200"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4014E.pdf",
+   "pg": 10,
+   "doc": "GVXC20 / AVXC20 Installation Instructions (IOG-4014E)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond"
+  },
+  {
+   "id": "goodman-alzs4-glzs4",
+   "b": "goodman",
+   "s": "ALZS4 / GLZS4",
+   "p": [
+    "ALZS4BA",
+    "ALZS4NA",
+    "GLZS4BA",
+    "GLZS4MA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4047E.pdf",
+   "pg": 8,
+   "doc": "ALZS4 / GLZS4 Installation Instructions (IOG-4047E)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 9,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "goodman-asxv90-gsxv90",
+   "b": "goodman",
+   "s": "ASXV90 / GSXV90",
+   "p": [
+    "ASXV90",
+    "GSXV90"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4041.pdf",
+   "pg": 8,
+   "doc": "ASXV90 / GSXV90 Installation Instructions (IOG-4041)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "max": 200,
+   "maxEq": 250
+  },
+  {
+   "id": "goodman-aszc1-dszc1",
+   "b": "goodman",
+   "s": "ASZC1 / DSZC1",
+   "p": [
+    "ASZC160",
+    "ASZC180",
+    "DSZC160",
+    "DSZC180"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-348Q.pdf",
+   "pg": 6,
+   "doc": "ASZC1 / DSZC1 Installation Instructions (IO-348Q)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond"
+  },
+  {
+   "id": "goodman-avzc18",
+   "b": "goodman",
+   "s": "AVZC18",
+   "p": [
+    "AVZC180"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOA-4016B.pdf",
+   "pg": 5,
+   "doc": "AVZC18 Installation Instructions (IOA-4016B)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "max": 100,
+   "maxEq": 125
+  },
+  {
+   "id": "goodman-avzc20",
+   "b": "goodman",
+   "s": "AVZC20",
+   "p": [
+    "AVZC200"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOA-4013F.pdf",
+   "pg": 5,
+   "doc": "AVZC20 Installation Instructions (Ioa-4013F)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "max": 200,
+   "maxEq": 250
+  },
+  {
+   "id": "goodman-avzc20-gvzc20",
+   "b": "goodman",
+   "s": "AVZC20 / GVZC20",
+   "p": [
+    "AVZC200",
+    "GVZC200"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4013E.pdf",
+   "pg": 10,
+   "doc": "AVZC20 / GVZC20 Installation Instructions (IOG-4013E)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond"
+  },
+  {
+   "id": "goodman-glzs5b-alzs5b",
+   "b": "goodman",
+   "s": "GLZS5B / ALZS5B",
+   "p": [
+    "ALZS5BA",
+    "GLZS5BA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4064C.pdf",
+   "pg": 8,
+   "doc": "GLZS5B / ALZS5B Installation Instructions (IOG-4064C)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 8,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110",
+   "sizes": {
+    "pg": 5,
+    "cols": [
+     "0-24",
+     "25-49",
+     "50-79"
+    ],
+    "rows": {
+     "1.5": [
+      [
+       "5/8",
+       "1/4"
+      ],
+      [
+       "3/4",
+       "3/8"
+      ],
+      [
+       "3/4",
+       "3/8"
+      ]
+     ],
+     "2": [
+      [
+       "5/8",
+       "1/4"
+      ],
+      [
+       "3/4",
+       "3/8"
+      ],
+      [
+       "3/4",
+       "3/8"
+      ]
+     ],
+     "2.5": [
+      [
+       "5/8",
+       "1/4"
+      ],
+      [
+       "3/4",
+       "3/8"
+      ],
+      [
+       "3/4",
+       "3/8"
+      ]
+     ],
+     "3": [
+      [
+       "3/4",
+       "3/8"
+      ],
+      [
+       "7/8",
+       "3/8"
+      ],
+      [
+       "7/8",
+       "3/8"
+      ]
+     ],
+     "3.5": [
+      [
+       "7/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ]
+     ],
+     "4": [
+      [
+       "7/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ]
+     ],
+     "5": [
+      [
+       "7/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ],
+      [
+       "1-1/8",
+       "3/8"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "goodman-glzt7c-alzt7c",
+   "b": "goodman",
+   "s": "GLZT7C / ALZT7C",
+   "p": [
+    "ALZT7CA",
+    "GLZT7CA"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4056D.pdf",
+   "pg": 8,
+   "doc": "GLZT7C / ALZT7C Installation Instructions (IOG-4056D)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 10,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "goodman-gsz1-asz1-gsh1-anz1",
+   "b": "goodman",
+   "s": "GSZ1 / ASZ1 / GSH1 / ANZ1 …",
+   "p": [
+    "ANZ130",
+    "ANZ140",
+    "ASH130",
+    "ASZ130",
+    "ASZ140",
+    "ASZ160",
+    "ASZ180",
+    "DSZ160",
+    "DSZ180",
+    "GSH130",
+    "GSH140",
+    "GSZ130",
+    "GSZ140",
+    "GSZ160",
+    "SSZ140",
+    "SSZ160",
+    "VSH130",
+    "VSZ130",
+    "VSZ140"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-259U.pdf",
+   "pg": 7,
+   "doc": "GSZ1 / ASZ1 / GSH1 / ANZ1 … Installation Instructions (IO-259U)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "goodman-gsz1-vsz1-anz1",
+   "b": "goodman",
+   "s": "GSZ1 / VSZ1 / ANZ1",
+   "p": [
+    "ANZ130",
+    "ANZ140",
+    "GSZ130",
+    "GSZ140",
+    "GSZ160",
+    "VSZ130",
+    "VSZ140"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4002G.pdf",
+   "pg": 7,
+   "doc": "GSZ1 / VSZ1 / ANZ1 Installation Instructions (IOG-4002G)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "goodman-gszb40-vszn40-gszh50-gszm40",
+   "b": "goodman",
+   "s": "GSZB40 / VSZN40 / GSZH50 / GSZM40",
+   "p": [
+    "GSZB40",
+    "GSZH50",
+    "GSZM40",
+    "VSZN40"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4038C.pdf",
+   "pg": 7,
+   "doc": "GSZB40 / VSZN40 / GSZH50 / GSZM40 Installation Instructions (IOG-4038C)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "goodman-gszc-aszc-dszc1",
+   "b": "goodman",
+   "s": "GSZC / ASZC / DSZC1",
+   "p": [
+    "ASZC160",
+    "ASZC180",
+    "ASZC70",
+    "DSZC160",
+    "DSZC180",
+    "GSZC160",
+    "GSZC180",
+    "GSZC70"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4009P.pdf",
+   "pg": 7,
+   "doc": "GSZC / ASZC / DSZC1 Installation Instructions (IOG-4009P)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-107",
+   "guide": "TP-107"
+  },
+  {
+   "id": "goodman-gszv90-aszv90",
+   "b": "goodman",
+   "s": "GSZV90 / ASZV90",
+   "p": [
+    "ASZV90",
+    "GSZV90"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4042.pdf",
+   "pg": 9,
+   "doc": "GSZV90 / ASZV90 Installation Instructions (IOG-4042)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "max": 200,
+   "maxEq": 250
+  },
+  {
+   "id": "goodman-ssz140-gsz130",
+   "b": "goodman",
+   "s": "SSZ140 / GSZ130",
+   "p": [
+    "GSZ130",
+    "SSZ140"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-778B.pdf",
+   "pg": 17,
+   "doc": "SSZ140 / GSZ130 Installation Instructions (IO-778B)",
+   "add": {
+    "*": 0.6
+   },
+   "m": "beyond",
+   "ll": 80,
+   "llV": 20,
+   "liqMax": "3/8",
+   "max": 200,
+   "maxEq": 250,
+   "vAbove": 200,
+   "vBelow": 80,
+   "req": [
+    {
+     "len": 80,
+     "t": "Long line: 3/8\" liquid line, hard start assist and TXV required; charge to 7–9 °F subcooling at the indoor unit"
+    },
+    {
+     "vert": 20,
+     "t": "Over 20 ft vertical separation counts as a long line application"
+    }
+   ],
+   "pgLL": 11
+  },
+  {
+   "id": "goodman-vlzs4b-glzs4b-dh4sqa-alzs4n",
+   "b": "goodman",
+   "s": "VLZS4B / GLZS4B / DH4SQA / ALZS4N",
+   "p": [
+    "ALZS4NA1811",
+    "DH4SQA1811",
+    "GLZS4BA1811",
+    "VLZS4BA1810"
+   ],
+   "t": "split",
+   "ref": "R-32",
+   "fc": 15,
+   "u": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-3045A.pdf",
+   "pg": 8,
+   "doc": "VLZS4B / GLZS4B / DH4SQA / ALZS4N Installation Instructions (IOG-3045A)",
+   "addS": {
+    "1/4": {
+     "5/8": 0.23
+    },
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "pgAdd": 9,
+   "ll": 79,
+   "llV": 50,
+   "llDoc": "TP-110"
+  },
+  {
+   "id": "icp-c5a6s-h5a6s-t5a6s",
+   "b": "icp",
+   "s": "C5A6S, H5A6S, T5A6S",
+   "p": [
+    "C5A6S",
+    "H5A6S",
+    "T5A6S"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/08/CHT5A6S-02SI.pdf",
+   "pg": 3,
+   "doc": "C5A6S, H5A6S, T5A6S SPLIT-SYSTEM AIR CONDITIONERS WITH R-454B REFRIGERANT 1.5 To 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-n5a8t-n5a8tc",
+   "b": "icp",
+   "s": "N5A8T, N5A8TC",
+   "p": [
+    "N5A8T",
+    "N5A8TC"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/06/N5A8T-02SI.pdf",
+   "pg": 3,
+   "doc": "N5A8T SPLIT-SYSTEM 2-STAGE AIR CONDITIONER WITH R-454B REFRIGERANT 2 - 5 TONS",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-c5a8t-h5a8t-t5a8t",
+   "b": "icp",
+   "s": "C5A8T, H5A8T, T5A8T",
+   "p": [
+    "C5A8T",
+    "H5A8T",
+    "T5A8T"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/CHT5A8T-02SI.pdf",
+   "pg": 3,
+   "doc": "C5A8T, H5A8T, T5A8T SPLIT-SYSTEM 2-STAGE AIR CONDITIONER WITH R-454B REFRIGERANT 2 - 5 TONS",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-b5a1v",
+   "b": "icp",
+   "s": "B5A1V",
+   "p": [
+    "B5A1V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/02/B5A1V-01SI.pdf",
+   "pg": 3,
+   "doc": "B5A1V Variable Speed Air Conditioner with R-454B Refrigerant 2 to 5 Nominal Tons",
+   "ctrl": 1,
+   "m": "ctrl",
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-b5a8t",
+   "b": "icp",
+   "s": "B5A8T",
+   "p": [
+    "B5A8T"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/B5A8T-01SI.pdf",
+   "pg": 3,
+   "doc": "B5A8T Split-System 2-Stage Air Conditioner With R-454B Refrigerant 2 - 5 TONS",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-b5h0v",
+   "b": "icp",
+   "s": "B5H0V",
+   "p": [
+    "B5H0V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/B5H0V-01SI.pdf",
+   "pg": 3,
+   "doc": "B5H0V Variable Speed Heat Pumps With R-454B Refrigerant 2 to 5 Nominal Tons",
+   "ctrl": 1,
+   "m": "ctrl",
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-b5h3v",
+   "b": "icp",
+   "s": "B5H3V",
+   "p": [
+    "B5H3V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/04/B5H3V-01SI.pdf",
+   "pg": 3,
+   "doc": "B5H3V Variable Speed Heat Pumps With R-454B Refrigerant 2 to 5 Nominal Tons",
+   "ctrl": 1,
+   "m": "ctrl",
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-b5a6s",
+   "b": "icp",
+   "s": "B5A6S",
+   "p": [
+    "B5A6S"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/08/B5A6S-01SI.pdf",
+   "pg": 3,
+   "doc": "B5A6S SPLIT-SYSTEM AIR CONDITIONER WITH R-454B REFRIGERANT 1.5 To 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-b5h6s",
+   "b": "icp",
+   "s": "B5H6S",
+   "p": [
+    "B5H6S"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/07/B5H6S-01SI.pdf",
+   "pg": 4,
+   "doc": "B5H6S Single-Stage Heat Pump with R-454B Refrigerant 1.5 To 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-n5a4s-n5a5s",
+   "b": "icp",
+   "s": "N5A4S, N5A5S",
+   "p": [
+    "N5A4S",
+    "N5A5S"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/N5A4S-N5A5S-02SI.pdf",
+   "pg": 3,
+   "doc": "N5A4S, N5A5S Single-Stage Air Conditioner with R-454B Refrigerant 1.5 to 5 Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-r5a4s-r5a5s",
+   "b": "icp",
+   "s": "R5A4S, R5A5S",
+   "p": [
+    "R5A4S",
+    "R5A5S"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/07/R5A4S-R5A5S-02SI.pdf",
+   "pg": 3,
+   "doc": "R5A4S, R5A5S Single-Stage Air Conditioner with R-454B Refrigerant 1.5 to 5 Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-n5h9v",
+   "b": "icp",
+   "s": "N5H9V",
+   "p": [
+    "N5H9V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/03/N5H9V-01SI.pdf",
+   "pg": 3,
+   "doc": "N5H9V Variable Speed Heat Pumps With R-454B Refrigerant 2 to 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "beyond",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-q5h9v",
+   "b": "icp",
+   "s": "Q5H9V",
+   "p": [
+    "Q5H9V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/Q5H9V-01SI.pdf",
+   "pg": 3,
+   "doc": "Q5H9V Variable Speed Heat Pumps With R-454B Refrigerant 2 to 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "beyond",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-r5h5s",
+   "b": "icp",
+   "s": "R5H5S",
+   "p": [
+    "R5H5S"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/R5H5S-01SI.pdf",
+   "pg": 4,
+   "doc": "R5H5S Single-Stage Heat Pump with R-454B Refrigerant 1-1/2 To 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-c5h6s-h5h6s-t5h6s",
+   "b": "icp",
+   "s": "C5H6S, H5H6S, T5H6S",
+   "p": [
+    "C5H6S",
+    "H5H6S",
+    "T5H6S"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/04/CHT5H6S-02SI.pdf",
+   "pg": 4,
+   "doc": "C5H6S, H5H6S, T5H6S Single-Stage Heat Pump with R-454B Refrigerant 1.5 To 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-c5h0v-h5h0v-t5h0v",
+   "b": "icp",
+   "s": "C5H0V, H5H0V, T5H0V",
+   "p": [
+    "C5H0V",
+    "H5H0V",
+    "T5H0V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/08/CHT5H0V-02SI.pdf",
+   "pg": 3,
+   "doc": "C5H0V, H5H0V, T5H0V Variable Speed Heat Pump with R-454B Refrigerant 2 to 5 Nominal Tons",
+   "ctrl": 1,
+   "m": "ctrl",
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-c5a1v-h5a1v-t5a1v",
+   "b": "icp",
+   "s": "C5A1V, H5A1V, T5A1V",
+   "p": [
+    "C5A1V",
+    "H5A1V",
+    "T5A1V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/04/CHT5A1V-02SI.pdf",
+   "pg": 3,
+   "doc": "C5A1V, H5A1V, T5A1V Variable Speed Air Conditioners With R-454B Refrigerant 2 to 5 Nominal Tons",
+   "ctrl": 1,
+   "m": "ctrl",
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-c5h3v-h5h3v-t5h3v",
+   "b": "icp",
+   "s": "C5H3V, H5H3V, T5H3V",
+   "p": [
+    "C5H3V",
+    "H5H3V",
+    "T5H3V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/CHT5H3V-02SI.pdf",
+   "pg": 3,
+   "doc": "C5H3V, H5H3V, T5H3V Variable Speed Heat Pump with R-454B Refrigerant 2 to 5 Nominal Tons",
+   "ctrl": 1,
+   "m": "ctrl",
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-c5h8t-h5h8t-t5h8t",
+   "b": "icp",
+   "s": "C5H8T, H5H8T, T5H8T",
+   "p": [
+    "C5H8T",
+    "H5H8T",
+    "T5H8T"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/08/CHT5H8T-01SI.pdf",
+   "pg": 4,
+   "doc": "C5H8T, H5H8T, T5H8T SPLIT-SYSTEM 2-STAGE HEAT PUMP WITH R-454B REFRIGERANT 2 - 5 TONS",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-r5a4s",
+   "b": "icp",
+   "s": "R5A4S",
+   "p": [
+    "R5A4S"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/02/R5A4S-01SI.pdf",
+   "pg": 3,
+   "doc": "R5A4S Single-Stage Air Conditioner with R-454B Refrigerant 1.5 to 5 Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-n5a4s",
+   "b": "icp",
+   "s": "N5A4S",
+   "p": [
+    "N5A4S"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/N5A4S-01SI.pdf",
+   "pg": 3,
+   "doc": "N5A4S Single-Stage Air Conditioner with R-454B Refrigerant 1.5 to 5 Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-n5h8t-n5h8tc",
+   "b": "icp",
+   "s": "N5H8T, N5H8TC",
+   "p": [
+    "N5H8T",
+    "N5H8TC"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/05/N5H8T-01SI.pdf",
+   "pg": 4,
+   "doc": "N5H8T SPLIT-SYSTEM 2-STAGE HEAT PUMP WITH R-454B REFRIGERANT 2 - 5 TONS",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-n5a5s-n5a5sc",
+   "b": "icp",
+   "s": "N5A5S, N5A5SC",
+   "p": [
+    "N5A5S",
+    "N5A5SC"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/08/N5A5S-01SI.pdf",
+   "pg": 3,
+   "doc": "N5A5S SPLIT-SYSTEM AIR CONDITIONER WITH R-454B REFRIGERANT",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-r5a5s",
+   "b": "icp",
+   "s": "R5A5S",
+   "p": [
+    "R5A5S"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/R5A5S-01SI.pdf",
+   "pg": 3,
+   "doc": "R5A5S SPLIT-SYSTEM AIR CONDITIONER WITH R-454B REFRIGERANT",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-n5h5s-n5h5sc",
+   "b": "icp",
+   "s": "N5H5S, N5H5SC",
+   "p": [
+    "N5H5S",
+    "N5H5SC"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/04/N5H5S-01SI.pdf",
+   "pg": 4,
+   "doc": "N5H5S Single-Stage Heat Pump with R-454B Refrigerant 1-1/2 To 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8",
+   "guide": "LLG-R454B"
+  },
+  {
+   "id": "icp-c4a6s-h4a6s-t4a6s",
+   "b": "icp",
+   "s": "C4A6S, H4A6S, T4A6S",
+   "p": [
+    "C4A6S",
+    "H4A6S",
+    "T4A6S"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/CHT4A6S-02SI.pdf",
+   "pg": 5,
+   "doc": "C4A6S, H4A6S, T4A6S SINGLE-STAGE SPLIT-SYSTEM AIR CONDITIONERS WITH R-410A REFRIGERANT",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-r4a4s-r4a5s",
+   "b": "icp",
+   "s": "R4A4S, R4A5S",
+   "p": [
+    "R4A4S",
+    "R4A5S"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/02/R4A4S-R4A5S-03SI.pdf",
+   "pg": 3,
+   "doc": "R4A4S, R4A5S SPLIT-SYSTEM AIR CONDITIONERS WITH R-410A REFRIGERANT",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-r4h5s",
+   "b": "icp",
+   "s": "R4H5S",
+   "p": [
+    "R4H5S"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/R4H5S-01SI.pdf",
+   "pg": 8,
+   "doc": "R4H5S Single Stage Heat Pump with R-410A Refrigerant 1-1/2 To 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-n4h5s",
+   "b": "icp",
+   "s": "N4H5S",
+   "p": [
+    "N4H5S"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/N4H5S-01SI.pdf",
+   "pg": 8,
+   "doc": "N4H5S Single Stage Heat Pump with R-410A Refrigerant 1-1/2 To 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-c4h7t-h4h7t-t4h7t",
+   "b": "icp",
+   "s": "C4H7T, H4H7T, T4H7T",
+   "p": [
+    "C4H7T",
+    "H4H7T",
+    "T4H7T"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/02/CHT4H7T-01SI.pdf",
+   "pg": 7,
+   "doc": "C4H7T, H4H7T, T4H7T SPLIT-SYSTEM 2-STAGE HEAT PUMP WITH R-410A REFRIGERANT 2-5 TONS",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-c4a7t-h4a7t-t4a7t",
+   "b": "icp",
+   "s": "C4A7T, H4A7T, T4A7T",
+   "p": [
+    "C4A7T",
+    "H4A7T",
+    "T4A7T"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/CHT4A7T-01SI.pdf",
+   "pg": 7,
+   "doc": "C4A7T, H4A7T, T4A7T SPLIT-SYSTEM 2-STAGE AIR CONDITIONER WITH R-410A REFRIGERANT 2 - 5 TONS",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-c4h5s-h4h5s-t4h5s",
+   "b": "icp",
+   "s": "C4H5S, H4H5S, T4H5S",
+   "p": [
+    "C4H5S",
+    "H4H5S",
+    "T4H5S"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/03/CHT4H5S-01SI.pdf",
+   "pg": 7,
+   "doc": "C4H5S, H4H5S, T4H5S Single-Stage Heat Pump with R-410A Refrigerant 1-1/2 To 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-n4a5s-n4a5sc-n4a4s",
+   "b": "icp",
+   "s": "N4A5S, N4A5SC, N4A4S",
+   "p": [
+    "N4A4S",
+    "N4A5S",
+    "N4A5SC"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/03/N4A4S-N4A5S-02SI.pdf",
+   "pg": 3,
+   "doc": "N4A4S, N4A5S SPLIT-SYSTEM AIR CONDITIONERS WITH R-410A REFRIGERANT",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-s4a5s",
+   "b": "icp",
+   "s": "S4A5S",
+   "p": [
+    "S4A5S"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/04/S4A5S-01SI.pdf",
+   "pg": 5,
+   "doc": "S4A5S HORIZONTAL AIR CONDITIONER WITH R-410A REFRIGERANT 1.5 to 5 Nominal Tons",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-n4a5s-n4a5sc",
+   "b": "icp",
+   "s": "N4A5S, N4A5SC",
+   "p": [
+    "N4A5S",
+    "N4A5SC"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/05/N4A5S-01SI.pdf",
+   "pg": 5,
+   "doc": "N4A5S SPLIT-SYSTEM AIR CONDITIONERS WITH R-410A REFRIGERANT",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-r4a5s",
+   "b": "icp",
+   "s": "R4A5S",
+   "p": [
+    "R4A5S"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/03/R4A5S-01SI.pdf",
+   "pg": 5,
+   "doc": "R4A5S SPLIT-SYSTEM AIR CONDITIONERS WITH R-410A REFRIGERANT",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 35,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-n4a7t-n4a7tc",
+   "b": "icp",
+   "s": "N4A7T, N4A7TC",
+   "p": [
+    "N4A7T",
+    "N4A7TC"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/N4A7T-01SI.pdf",
+   "pg": 7,
+   "doc": "N4A7T SPLIT-SYSTEM 2-STAGE AIR CONDITIONER WITH R-410A REFRIGERANT 2 - 5 TONS",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-n4h4-r4h4-wch4-nxh5-n4h4c",
+   "b": "icp",
+   "s": "N4H4, R4H4, WCH4, NXH5, N4H4C",
+   "p": [
+    "N4H4",
+    "N4H4C",
+    "NXH5",
+    "R4H4",
+    "WCH4"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/06/42801510710.pdf",
+   "pg": 9,
+   "doc": "N4H4, R4H4, WCH4, NXH5 - R-410A Split System Heat Pumps Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-cch9-cch6-hch9-tch9-hch6-tch6",
+   "b": "icp",
+   "s": "CCH9, CCH6, HCH9, TCH9, HCH6, TCH6",
+   "p": [
+    "CCH6",
+    "CCH9",
+    "HCH6",
+    "HCH9",
+    "TCH6",
+    "TCH9"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/0F/42801170303.pdf",
+   "pg": 7,
+   "doc": "CCH9, TCH9, HCH9, CCH6, TCH6, HCH6 24-60, 19, 16 seer R-410A Communicating split heat pumps Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-csh4-hsh4-tsh4",
+   "b": "icp",
+   "s": "CSH4, HSH4, TSH4",
+   "p": [
+    "CSH4",
+    "HSH4",
+    "TSH4"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/03/42801510802.pdf",
+   "pg": 6,
+   "doc": "R-410A Split System Heat Pumps Installation Instructions - CSH4, HSH4, TSH4",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-csh6-hsh6-tsh6",
+   "b": "icp",
+   "s": "CSH6, HSH6, TSH6",
+   "p": [
+    "CSH6",
+    "HSH6",
+    "TSH6"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/42801540001.pdf",
+   "pg": 7,
+   "doc": "R-410A Split System Heat Pumps Installation Instructions - CSH6, HSH6, TSH6",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-csa6-hsa6-tsa6",
+   "b": "icp",
+   "s": "CSA6, HSA6, TSA6",
+   "p": [
+    "CSA6",
+    "HSA6",
+    "TSA6"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/04/42101510401_ICP_24877.pdf",
+   "pg": 7,
+   "doc": "CSA6, HSA6, TSA6 R-410A Split System AC Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-csa5-hsa5-tsa5",
+   "b": "icp",
+   "s": "CSA5, HSA5, TSA5",
+   "p": [
+    "CSA5",
+    "HSA5",
+    "TSA5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/02/42101510502.pdf",
+   "pg": 6,
+   "doc": "R-410A Split System Air Conditioner Installation Instructions - CSA5, HSA5, TSA5",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-cca7-hca7-tca7-cca9-hca9-tca9",
+   "b": "icp",
+   "s": "CCA7, HCA7, TCA7, CCA9, HCA9, TCA9",
+   "p": [
+    "CCA7",
+    "CCA9",
+    "HCA7",
+    "HCA9",
+    "TCA7",
+    "TCA9"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/00/42101170206.pdf",
+   "pg": 6,
+   "doc": "R-410A CCA9. HCA9, TCA9, CCA7, HCA7, TCA7 Two-Stage Split System Air Conditioner",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-r4h4",
+   "b": "icp",
+   "s": "R4H4",
+   "p": [
+    "R4H4"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/0F/42801530300.pdf",
+   "pg": 8,
+   "doc": "R4H4 - R-410A Split System Heat Pumps Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 20,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-cxa6-n4a3-c4a3-hxa6-h4a3-t4a3",
+   "b": "icp",
+   "s": "CXA6, N4A3, C4A3, HXA6, H4A3, T4A3",
+   "p": [
+    "C4A3",
+    "CXA6",
+    "H4A3",
+    "HXA6",
+    "N4A3",
+    "T4A3",
+    "TXA6"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/0E/42101510307.pdf",
+   "pg": 9,
+   "doc": "C4A3, H4A3, T4A3, CXA6, HXA6, TXA6 R-410A Split System Air Conditioner Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10,
+   "note": "Some sizes need extra charge even at 15 ft — see the 15 ft line-set charge table in the manual."
+  },
+  {
+   "id": "icp-r2a3",
+   "b": "icp",
+   "s": "R2A3",
+   "p": [
+    "R2A3"
+   ],
+   "t": "split",
+   "ref": "R-22",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/ICP_42101640002_28837.pdf",
+   "pg": 10,
+   "doc": "R2A318-60, 13 seer R-22 208/230/460 Volt 1 ＆ 3 Phase Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-n4h3-c4h3-h4h3-t4h3-n4h4-nxh5",
+   "b": "icp",
+   "s": "N4H3, C4H3, H4H3, T4H3, N4H4, NXH5",
+   "p": [
+    "C4H3",
+    "CXH5",
+    "H4H3",
+    "N4H3",
+    "N4H4",
+    "NXH5",
+    "T4H3",
+    "TXH5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/08/42801510603.pdf",
+   "pg": 11,
+   "doc": "N4H3, C4H3, H4H3, T4H3, N4H4, NXH5, CXH5, HXH5, TXH5 18-60, 13, 14, 15 seer R-410A 1 phase Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-tsh5-hsh5-csh5",
+   "b": "icp",
+   "s": "TSH5, HSH5, CSH5",
+   "p": [
+    "CSH5",
+    "HSH5",
+    "TSH5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/07/42801510504.pdf",
+   "pg": 7,
+   "doc": "CSH5, HSH5, TSH5 18-60, 15 seer R-410A Communicating split heat pumps Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-n4a4-r4a4",
+   "b": "icp",
+   "s": "N4A4, R4A4",
+   "p": [
+    "N4A4",
+    "R4A4"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/04/42101540001.pdf",
+   "pg": 4,
+   "doc": "N4A4, R4A4, R-410A, Split System Air Conditioners Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "note": "Some sizes need extra charge even at 15 ft — see the 15 ft line-set charge table in the manual."
+  },
+  {
+   "id": "icp-nxa5-r4a5",
+   "b": "icp",
+   "s": "NXA5, R4A5",
+   "p": [
+    "NXA5",
+    "R4A5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/02/42101550001.pdf",
+   "pg": 4,
+   "doc": "NXA5, R4A5, R-410A, Split System Air Conditioners Installation Instruction",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "note": "Some sizes need extra charge even at 15 ft — see the 15 ft line-set charge table in the manual."
+  },
+  {
+   "id": "icp-nh4h4",
+   "b": "icp",
+   "s": "NH4H4",
+   "p": [
+    "NH4H4"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/0E/42801970201.pdf",
+   "pg": 7,
+   "doc": "NH4H4 Horizontal R-410A Split System Air Conditioner",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "beyond",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20
+  },
+  {
+   "id": "icp-n4a3-nxa4-n4a5-n4a6-r4a3-r4a4",
+   "b": "icp",
+   "s": "N4A3, NXA4, N4A5, N4A6, R4A3, R4A4",
+   "p": [
+    "N4A3",
+    "N4A5",
+    "N4A6",
+    "NXA4",
+    "R4A3",
+    "R4A4",
+    "R4A5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/05/42101550101.pdf",
+   "pg": 4,
+   "doc": "R-410A N4A3, NXA4, N4A5, N4A6 / R4A3, R4A4, R4A5 SPLIT SYSTEM AIR CONDITIONERS",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8",
+   "note": "Some sizes need extra charge even at 15 ft — see the 15 ft line-set charge table in the manual."
+  },
+  {
+   "id": "icp-nxa4-r4a4",
+   "b": "icp",
+   "s": "NXA4, R4A4",
+   "p": [
+    "NXA4",
+    "R4A4"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/00/42101540000_ICP_29252.pdf",
+   "pg": 4,
+   "doc": "NXA4, R4A4, R-410A, Split System Air Conditioners Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "note": "Some sizes need extra charge even at 15 ft — see the 15 ft line-set charge table in the manual."
+  },
+  {
+   "id": "icp-r2h3",
+   "b": "icp",
+   "s": "R2H3",
+   "p": [
+    "R2H3"
+   ],
+   "t": "split",
+   "ref": "R-22",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/ICP_42801640002_28712.pdf",
+   "pg": 13,
+   "doc": "R2H318-60 13 seer R-22 1 phase Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-r4h3-r4h4-wch3-wch",
+   "b": "icp",
+   "s": "R4H3, R4H4, WCH3, WCH",
+   "p": [
+    "R4H3",
+    "R4H4",
+    "WCH",
+    "WCH3"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/ICP_42801530200_28447.pdf",
+   "pg": 13,
+   "doc": "R4H3, R4H4, WCH3**4, WCH**4 18-60, 13 Seer R-410A 1 Phase Installation Instructions (2-14)",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-r4h3-wch3",
+   "b": "icp",
+   "s": "R4H3, WCH3",
+   "p": [
+    "R4H3",
+    "WCH3"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/02/ICP_42801530105_28599.pdf",
+   "pg": 12,
+   "doc": "R4H3, WCH3**4 R-410A Split System Heat Pump Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-n4h3-n4h4-c4h3-c4h4-nxh5-cxh5",
+   "b": "icp",
+   "s": "N4H3, N4H4, C4H3, C4H4, NXH5, CXH5",
+   "p": [
+    "C4H3",
+    "C4H4",
+    "CXH5",
+    "H4H3",
+    "H4H4",
+    "HXH5",
+    "N4H3",
+    "N4H4",
+    "NXH5",
+    "T4H3",
+    "T4H4",
+    "TXH5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/01/ICP_42801510602_28540.pdf",
+   "pg": 11,
+   "doc": "N4H3, C4H3, H4H3, T4H3,N4H4, NXH5, CXH5, HXH5, TXH518-60, 13, 14, 15 seer R-410A 1 phase Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-n4h3-h4h3",
+   "b": "icp",
+   "s": "N4H3, H4H3",
+   "p": [
+    "H4H3",
+    "N4H3"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/09/ICP_50601510502_28389.pdf",
+   "pg": 12,
+   "doc": "R-410A 3-Phase Split System HP Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-cca9-cca7-hca9-hca7-tca9-tca7",
+   "b": "icp",
+   "s": "CCA9, CCA7, HCA9, HCA7, TCA9, TCA7",
+   "p": [
+    "CCA7",
+    "CCA9",
+    "HCA7",
+    "HCA9",
+    "TCA7",
+    "TCA9"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/00/42101170202_ICP_27447.pdf",
+   "pg": 8,
+   "doc": "CCA9,TCA9,HCA9/CCA724-60,TCA724-60,HCA724-60 19, 17 seer R-410A Communicating split AC Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-cxa6-n4a3-c4a3-nxa6-hxa6-h4a3",
+   "b": "icp",
+   "s": "CXA6, N4A3, C4A3, NXA6, HXA6, H4A3",
+   "p": [
+    "C4A3",
+    "C4A4",
+    "CXA6",
+    "H4A3",
+    "H4A4",
+    "HXA6",
+    "N4A3",
+    "N4A4",
+    "NXA6",
+    "T4A3",
+    "T4A4",
+    "T4H3",
+    "TXA6"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/00/42101510301_ICP_27439.pdf",
+   "pg": 11,
+   "doc": "N4A3, C4A3, H4A3, T4A3,NXA6, CXA6, HXA6, TXA6 13-16 SEER R-410A 1 PHASE Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-hsa6-csa6-tsa6",
+   "b": "icp",
+   "s": "HSA6, CSA6, TSA6",
+   "p": [
+    "CSA6",
+    "HSA6",
+    "TSA6"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/01/42101510402_ICP_27432.pdf",
+   "pg": 7,
+   "doc": "CSA,TSA,HSA624-60 16 seer R-410A Communicating split AC Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-n4a3-h4a3",
+   "b": "icp",
+   "s": "N4A3, H4A3",
+   "p": [
+    "H4A3",
+    "N4A3"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/06/50101510501_ICP_27415.pdf",
+   "pg": 12,
+   "doc": "(N,H)4A318-60, 13 SEER R-410A 3 PHASE Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "cch": 80
+  },
+  {
+   "id": "icp-r4h3",
+   "b": "icp",
+   "s": "R4H3",
+   "p": [
+    "R4H3"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/0C/42801530102_ICP_26023.pdf",
+   "pg": 13,
+   "doc": "R4H3 R410A Split System Heat Pump Installation Instructions (10-12)",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-r4a3",
+   "b": "icp",
+   "s": "R4A3",
+   "p": [
+    "R4A3"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/42101530101_ICP_22790.pdf",
+   "pg": 12,
+   "doc": "R4A3 R-410A 13 Seer AC Installation Instructions (5-10)",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80
+  },
+  {
+   "id": "icp-cxh5-n4h3-nxh5-c4h3-h4h3-hxh5",
+   "b": "icp",
+   "s": "CXH5, N4H3, NXH5, C4H3, H4H3, HXH5",
+   "p": [
+    "C4H3",
+    "CXH5",
+    "H4H3",
+    "HXH5",
+    "N4H3",
+    "NXH5",
+    "T4H3",
+    "TXH5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/04/42801510600_ICP_26617.pdf",
+   "pg": 15,
+   "doc": "N4H3, C4H3, H4H3, T4H3,N4H4, NXH5, CXH5, HXH5, TXH5 R410A Split System Heat Pump Installation Manual",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-csh5-tsh5-hsh5",
+   "b": "icp",
+   "s": "CSH5, TSH5, HSH5",
+   "p": [
+    "CSH5",
+    "HSH5",
+    "TSH5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/04/42801510502_ICP_26330.pdf",
+   "pg": 8,
+   "doc": "CSH5, TSH5,HSH5 R-410A Split System Heat Pump Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-hxh5-n4h3-nxh5-h4h3-cxh5-c4h3",
+   "b": "icp",
+   "s": "HXH5, N4H3, NXH5, H4H3, CXH5, C4H3",
+   "p": [
+    "C4H3",
+    "CXH5",
+    "H4H3",
+    "HXH5",
+    "N4H3",
+    "NXH5",
+    "T4H3",
+    "TXH5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/03/42801510303_ICP_26334.pdf",
+   "pg": 15,
+   "doc": "N4H3, C4H3, H4H3, T4H3,NXH5, CXH5, HXH5, TXH5 R410A Split System Heat Pump Installation Manual",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-hca9-hca7",
+   "b": "icp",
+   "s": "HCA9, HCA7",
+   "p": [
+    "HCA7",
+    "HCA9"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/02/42101170200_ICP_26100.pdf",
+   "pg": 8,
+   "doc": "HCA9, HCA7 R-410A Two-Stage Communicating Split System AC Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-cch9-cch6-hch6-hch9-tch9-tch6",
+   "b": "icp",
+   "s": "CCH9, CCH6, HCH6, HCH9, TCH9, TCH6",
+   "p": [
+    "CCH6",
+    "CCH9",
+    "HCH6",
+    "HCH9",
+    "TCH6",
+    "TCH9"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/00/42801170201_ICP_25589.pdf",
+   "pg": 9,
+   "doc": "CCH9,TCH9,HCH9, CCH6,TCH6,HCH6, R-410A Two-Stage Communicating Split System HP Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-csh5-hsh5-tsh5",
+   "b": "icp",
+   "s": "CSH5, HSH5, TSH5",
+   "p": [
+    "CSH5",
+    "HSH5",
+    "TSH5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/02/42801510501_ICP_25613.pdf",
+   "pg": 8,
+   "doc": "CSH5, HSH5, TSH5 R-410A Split System Heat Pump Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-hca9-hca7-cca9-cca7-tca9-tca7",
+   "b": "icp",
+   "s": "HCA9, HCA7, CCA9, CCA7, TCA9, TCA7",
+   "p": [
+    "CCA7",
+    "CCA9",
+    "HCA7",
+    "HCA9",
+    "TCA7",
+    "TCA9"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/00/42101170100_ICP_25257.pdf",
+   "pg": 8,
+   "doc": "CCA9,TCA9,HCA9, CCA7,TCA7,HCA7 R-410A Two-Stage Communicating Split System AC Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35,
+   "liqMax": "3/8"
+  },
+  {
+   "id": "icp-r2a3-f2a3",
+   "b": "icp",
+   "s": "R2A3, F2A3",
+   "p": [
+    "F2A3",
+    "R2A3"
+   ],
+   "t": "split",
+   "ref": "R-22",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/00/42101640000_ICP_23459.pdf",
+   "pg": 14,
+   "doc": "R2A3**GKR AC Component Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-n4a3-c4a3-h4a3-t4a3-nxa6-cxa6",
+   "b": "icp",
+   "s": "N4A3, C4A3, H4A3, T4A3, NXA6, CXA6",
+   "p": [
+    "C4A3",
+    "CXA6",
+    "H4A3",
+    "HXA6",
+    "N4A3",
+    "NXA6",
+    "T4A3",
+    "TXA6"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/00/42101510300_ICP_22786.pdf",
+   "pg": 13,
+   "doc": "N4A3, C4A3, H4A3, T4A3, NXA6, CXA6, HXA6, TXA6 R410A Split System AC Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-h4h3-h4h4-hxh5-n4h3-n4h4-nxh5",
+   "b": "icp",
+   "s": "H4H3, H4H4, HXH5, N4H3, N4H4, NXH5",
+   "p": [
+    "C4H3",
+    "C4H4",
+    "CXH5",
+    "H4H3",
+    "H4H4",
+    "HXH5",
+    "N4H3",
+    "N4H4",
+    "NXH5",
+    "T4H3",
+    "T4H4",
+    "TXH5"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/03/42801510302_ICP_21819.pdf",
+   "pg": 15,
+   "doc": "H4H3, T4H3,C4H3, H4H4, T4H4,C4H4, HXH5,TXH5,CXH5, N4H3, N4H4, NXH5 R410A Split System Heat Pump Installation Manual",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "fcSize": "3/8",
+   "max": 200,
+   "vAbove": 100,
+   "vBelow": 50,
+   "cch": 80,
+   "llAbove": 10
+  },
+  {
+   "id": "icp-r4ae",
+   "b": "icp",
+   "s": "R4AE",
+   "p": [
+    "R4AE"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "u": "https://www.shareddocs.com/hvac/docs/1011/Public/01/ICP_50101330002_28689.pdf",
+   "pg": 4,
+   "doc": "R4AE R410A 50HZ AC CONDENSER Installation Instructions",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "beyond",
+   "fcSize": "3/8",
+   "ll": 80,
+   "llV": 20,
+   "max": 200,
+   "maxEq": 250,
+   "llV2": 35
+  },
+  {
+   "id": "lennox-el18kcv",
+   "b": "lennox",
+   "s": "EL18KCV",
+   "p": [
+    "EL18KCV"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://www.lennox.com/dA/0ea158e6a6/508698-01a.pdf",
+   "pg": 8,
+   "doc": "EL18KCV (2-5 Ton) R454B Installation Instructions",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "lennox-el18xcv",
+   "b": "lennox",
+   "s": "EL18XCV",
+   "p": [
+    "EL18XCV"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://www.lennox.com/dA/0bd97449a6/507955-01b.pdf",
+   "pg": 19,
+   "doc": "EL18XCV (2-5 Ton) Smart R-410 Installation Instructions",
+   "m": "both",
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "lennox-el22kcv",
+   "b": "lennox",
+   "s": "EL22KCV",
+   "p": [
+    "EL22KCV"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://www.lennox.com/dA/d5cbc92caf/508484-01a.pdf",
+   "pg": 8,
+   "doc": "EL22KCV (2-5 Ton) R-454 Installation Instructions",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "lennox-el23xcv",
+   "b": "lennox",
+   "s": "EL23XCV",
+   "p": [
+    "EL23XCV"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://www.lennox.com/dA/4357b869a1/508273-01a.pdf",
+   "pg": 19,
+   "doc": "EL23XCV (2-5 Ton) Smart R-410 Installation Instructions",
+   "m": "both",
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "lennox-ml14xc1",
+   "b": "lennox",
+   "s": "ML14XC1",
+   "p": [
+    "ML14XC1"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://www.lennox.com/dA/b7d5211980/508174-01a.pdf",
+   "pg": 14,
+   "doc": "ML14XC1 (3-5 Ton) 3-Phase R-410 Installation Instructions",
+   "m": "both",
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)"
+  },
+  {
+   "id": "lennox-sl28xcv",
+   "b": "lennox",
+   "s": "SL28XCV",
+   "p": [
+    "SL28XCV"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://www.lennox.com/dA/27273ee21f/508022-01a.pdf",
+   "pg": 5,
+   "doc": "SL28XCV (2-5 Ton) Communicating R-410 Installation Instructions",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "lennox-el18kslv",
+   "b": "lennox",
+   "s": "EL18KSLV",
+   "p": [
+    "EL18KSLV"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://www.lennox.com/dA/9ab528c680/508700-01.pdf",
+   "pg": 10,
+   "doc": "EL18KSLV (2-4/5 Ton) R-454 Installation Instructions",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 50,
+   "riser": 50,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)"
+  },
+  {
+   "id": "lennox-el18xpv",
+   "b": "lennox",
+   "s": "EL18XPV",
+   "p": [
+    "EL18XPV"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://www.lennox.com/dA/39be5b8f92/508059-01a.pdf",
+   "pg": 20,
+   "doc": "EL18XPV (2-5 Ton) Smart R-410 Installation Instructions",
+   "m": "both",
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "lennox-el19kpv",
+   "b": "lennox",
+   "s": "EL19KPV",
+   "p": [
+    "EL19KPV"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://www.lennox.com/dA/51fbc950b6/508605-01b.pdf",
+   "pg": 8,
+   "doc": "EL19KPV (2-5 Ton) R454B Installation Instructions",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "lennox-el21klv",
+   "b": "lennox",
+   "s": "EL21KLV",
+   "p": [
+    "EL21KLV"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://www.lennox.com/dA/63a37a41a6/508493-01b.pdf",
+   "pg": 8,
+   "doc": "EL21KLV (2-5 Ton) R454B Installation Instructions",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "lennox-el22xpv",
+   "b": "lennox",
+   "s": "EL22XPV",
+   "p": [
+    "EL22XPV"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://www.lennox.com/dA/84fa418c7a/508302-01a.pdf",
+   "pg": 20,
+   "doc": "EL22XPV (2-5 Ton) Smart R-410 Installation Instructions",
+   "m": "both",
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "lennox-sl22klv",
+   "b": "lennox",
+   "s": "SL22KLV",
+   "p": [
+    "SL22KLV"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://www.lennox.com/dA/63942a0169/508501-01a.pdf",
+   "pg": 9,
+   "doc": "SL22KLV (2-5 Ton) R-454 Installation Instructions",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "lennox-sl25xpv",
+   "b": "lennox",
+   "s": "SL25XPV",
+   "p": [
+    "SL25XPV"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://www.lennox.com/dA/0d74806766/508104-01a.pdf",
+   "pg": 5,
+   "doc": "SL25XPV (2-5 Ton) R-410 Installation Instructions",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "lennox-xp16",
+   "b": "lennox",
+   "s": "XP16",
+   "p": [
+    "XP16"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://www.lennox.com/lib/legacy-res/pdfs/installation_maintenance/lennox_xp16_iom.pdf",
+   "pg": 24,
+   "doc": "XP16 Heat Pump Installation, Operation & Maintenance",
+   "m": "both",
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)"
+  },
+  {
+   "id": "lennox-xp17",
+   "b": "lennox",
+   "s": "XP17",
+   "p": [
+    "XP17"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://www.lennox.com/lib/legacy-res/pdfs/installation_maintenance/lennox_xp17_iom.pdf",
+   "pg": 29,
+   "doc": "XP17 Heat Pump Installation, Operation & Maintenance",
+   "m": "both",
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)"
+  },
+  {
+   "id": "allied-4scu13le",
+   "b": "allied",
+   "s": "4SCU13LE",
+   "p": [
+    "4SCU13LB",
+    "4SCU13LE",
+    "4SCU14LB",
+    "4SCU14LE",
+    "4SCU16LE"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_AIRCONDITIONERS_4SCU13LB-4SCU13LE-4SCU14LB-4SCU14LE-4SCU16LE_INSTALLATIONMANUALpdf",
+   "pg": 14,
+   "doc": "4SCU13LE Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4scu16ls",
+   "b": "allied",
+   "s": "4SCU16LS",
+   "p": [
+    "4SCU16LS"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_AIRCONDITIONERS_4SCU16LS_INSTALLATIONMANUALpdf",
+   "pg": 14,
+   "doc": "4SCU16LS Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4scu18lt",
+   "b": "allied",
+   "s": "4SCU18LT",
+   "p": [
+    "4SCU18LT"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_AIRCONDITIONERS_4SCU18LT_INSTALLATIONMANUALpdf",
+   "pg": 13,
+   "doc": "4SCU18LT Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4scu23lx",
+   "b": "allied",
+   "s": "4SCU23LX",
+   "p": [
+    "4SCU23LX"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_AIRCONDITIONERS_4SCU23LX_INSTALLATIONMANUALpdf",
+   "pg": 22,
+   "doc": "4SCU23LX Installation Manual",
+   "m": "both",
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)"
+  },
+  {
+   "id": "allied-4shp13lb",
+   "b": "allied",
+   "s": "4SHP13LB",
+   "p": [
+    "4SHP13LB",
+    "4SHP13LE",
+    "4SHP14",
+    "4SHP15LE",
+    "4SHP16LE"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_HEATPUMPS_4SHP14-4SHP15LE_INSTALLATIONMANUALpdf",
+   "pg": 13,
+   "doc": "4SHP13LB Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4shp16lt",
+   "b": "allied",
+   "s": "4SHP16LT",
+   "p": [
+    "4SHP16LT"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_HEATPUMPS_4SHP16LT_INSTALLATIONMANUALpdfpdf",
+   "pg": 12,
+   "doc": "4SHP16LT Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4shp18lt",
+   "b": "allied",
+   "s": "4SHP18LT",
+   "p": [
+    "4SHP18LT"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_HEATPUMPS_4SHP18LT_INSTALLATIONMANUALpdf",
+   "pg": 13,
+   "doc": "4SHP18LT Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4shp18lx",
+   "b": "allied",
+   "s": "4SHP18LX",
+   "p": [
+    "4SHP18LX"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_HEATPUMPS_4SHP18LX_INSTALLATIONMANUALpdf",
+   "pg": 21,
+   "doc": "4SHP18LX Installation Manual",
+   "m": "both",
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "allied-4shp22lx",
+   "b": "allied",
+   "s": "4SHP22LX",
+   "p": [
+    "4SHP22LX"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_HEATPUMPS_4SHP22LX_INSTALLATIONMANUALpdf",
+   "pg": 21,
+   "doc": "4SHP22LX Installation Manual",
+   "m": "both",
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "allied-4scu17le",
+   "b": "allied",
+   "s": "4SCU17LE",
+   "p": [
+    "4SCU17LE"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_AIRCONDITIONERS_4SCU17LE_INSTALLATIONMANUALpdf",
+   "pg": 13,
+   "doc": "4SCU17LE Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-a7ac22v",
+   "b": "allied",
+   "s": "A7AC22V",
+   "p": [
+    "A7AC22V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_AIRCONDITIONERS_A7AC22V_INSTALLATIONMANUALpdf",
+   "pg": 8,
+   "doc": "A7AC22V Installation Manual",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and non bleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "allied-a7scp18v",
+   "b": "allied",
+   "s": "A7SCP18V",
+   "p": [
+    "7SCP18V",
+    "A7SCP18V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_HEATPUMPS_7SCP18V_INSTALLATIONMANUALpdf",
+   "pg": 10,
+   "doc": "A7SCP18V Installation Manual",
+   "m": "both",
+   "maxEq": 180,
+   "max": 150,
+   "lift": 50,
+   "riser": 50
+  },
+  {
+   "id": "allied-a7cp21v",
+   "b": "allied",
+   "s": "A7CP21V",
+   "p": [
+    "A7CP21V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_HP_A7CP21V_R454B_INSTALLATIONMANUALpdf",
+   "pg": 8,
+   "doc": "A7CP21V Installation Instructions",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and non bleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "allied-a7hp19v",
+   "b": "allied",
+   "s": "A7HP19V",
+   "p": [
+    "A7HP19V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/RESI-HP-A7HP19V-R454B-INSTALLATIONMANUALpdf",
+   "pg": 7,
+   "doc": "A7HP19V Installation Manual",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "allied-4ac13l",
+   "b": "allied",
+   "s": "4AC13L",
+   "p": [
+    "4AC13",
+    "4AC13B",
+    "4AC13L",
+    "4AC14",
+    "4AC16L"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_AIRCONDITIONERS_4AC13-4AC14-4AC16L_INSTALLATIONMANUALpdf",
+   "pg": 13,
+   "doc": "4AC13L Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4hp13l",
+   "b": "allied",
+   "s": "4HP13L",
+   "p": [
+    "4HP13B",
+    "4HP13L",
+    "4HP14B",
+    "4HP14L",
+    "4HP15L",
+    "4HP16L"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_HEATPUMPS_4HP14L-4HP14B-4HP15L_INSTALLATIONMANUALpdf",
+   "pg": 13,
+   "doc": "4HP13L Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4scu16lt",
+   "b": "allied",
+   "s": "4SCU16LT",
+   "p": [
+    "4SCU16LT"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_AIRCONDITIONERS_4SCU16LT_INSTALLATIONMANUALpdf",
+   "pg": 12,
+   "doc": "4SCU16LT Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4scu18ls",
+   "b": "allied",
+   "s": "4SCU18LS",
+   "p": [
+    "4SCU16LS",
+    "4SCU18LS"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_AIRCONDITIONERS_4SCU16LS-4SCU18LS_INSTALLATIONMANUAL08112017pdfpdf",
+   "pg": 14,
+   "doc": "4SCU18LS Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4scu20lx",
+   "b": "allied",
+   "s": "4SCU20LX",
+   "p": [
+    "4SCU20LX"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_AIRCONDITIONERS_4SCU20LX_INSTALLATIONMANUALpdf",
+   "pg": 15,
+   "doc": "4SCU20LX Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4shp16ls",
+   "b": "allied",
+   "s": "4SHP16LS",
+   "p": [
+    "4SHP16LS"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_HEATPUMPS_4SHP16LS_INSTALLATIONMANUALpdf",
+   "pg": 14,
+   "doc": "4SHP16LS Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4shp20lx",
+   "b": "allied",
+   "s": "4SHP20LX",
+   "p": [
+    "4SHP20LX"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_HEATPUMPS_4SHP20LX_INSTALLATIONMANUALpdf",
+   "pg": 15,
+   "doc": "4SHP20LX Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4ac17l",
+   "b": "allied",
+   "s": "4AC17L",
+   "p": [
+    "4AC17L"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_AIRCONDITIONERS_4AC17L_INSTALLATIONMANUALpdf",
+   "pg": 13,
+   "doc": "4AC17L Air Conditioner Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-7hp19v",
+   "b": "allied",
+   "s": "7HP19V",
+   "p": [
+    "7HP19V"
+   ],
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.0
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/RESI-HP-7HP19V-R454B-INSTALLATIONMANUALpdf",
+   "pg": 8,
+   "doc": "7HP19V Installation Manual",
+   "m": "total",
+   "fcOz": 9.0,
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "ll": 50,
+   "llDoc": "Lennox \"Refrigerant Piping Design and Fabrication Guidelines\" (Corp. 9351-L9, on LennoxPros.com)",
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and non bleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "allied-4ac16lt",
+   "b": "allied",
+   "s": "4AC16LT",
+   "p": [
+    "4AC16LT"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_AIRCONDITIONERS_4AC16LT_INSTALLATIONMANUALpdf",
+   "pg": 13,
+   "doc": "4AC16LT Air Conditioner Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4ac16l",
+   "b": "allied",
+   "s": "4AC16L",
+   "p": [
+    "4AC14",
+    "4AC16L"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_AIRCONDITIONERS_4AC14-4AC16L_INSTALLATIONMANUALpdf",
+   "pg": 30,
+   "doc": "4AC16L Air Conditioner Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4ac18lt",
+   "b": "allied",
+   "s": "4AC18LT",
+   "p": [
+    "4AC18LT"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_AIRCONDITIONERS_4AC18LT-05-2010_INSTALLATIONMANUALpdf",
+   "pg": 13,
+   "doc": "4AC18LT Air Conditioner Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4hp16lt",
+   "b": "allied",
+   "s": "4HP16LT",
+   "p": [
+    "4HP16L",
+    "4HP16LT"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_HEATPUMPS_4HP16LT_INSTALLATIONMANUALpdf",
+   "pg": 13,
+   "doc": "4HP16LT Heat Pump Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4hp18lt",
+   "b": "allied",
+   "s": "4HP18LT",
+   "p": [
+    "4HP18LT"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_HEATPUMPS_4HP18LT-05-2010_INSTALLATIONMANUALpdf",
+   "pg": 13,
+   "doc": "4HP18LT Heat Pump Installation Manual",
+   "m": "both"
+  },
+  {
+   "id": "allied-4hp18v",
+   "b": "allied",
+   "s": "4HP18V",
+   "p": [
+    "4HP18V"
+   ],
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "u": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_HEATPUMPS_4HP18V_INSTALLATIONMANUALpdf",
+   "pg": 20,
+   "doc": "4HP18V* LYNX™ Air Conditioner Installation Manual",
+   "m": "both",
+   "maxEq": 180,
+   "max": 150,
+   "lift": 60,
+   "riser": 60,
+   "req": [
+    {
+     "len": 51,
+     "t": "51–150 linear ft: Crankcase heater and nonbleed port TXV factory installed."
+    }
+   ]
+  },
+  {
+   "id": "trane-4ttx8",
+   "b": "trane",
+   "s": "4TTX8",
+   "p": [
+    "4TTX8"
+   ],
+   "u": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-AC95D1-5C-EN_11052020.pdf",
+   "pg": 21,
+   "doc": "Installer's Guide - Condensing Units - 4TTX8",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 10,
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "beyond",
+   "max": 150,
+   "vert": 50,
+   "llDoc": "Trane Refrigerant Piping Application Guide SS-APG006-EN",
+   "note": "Nameplate charge covers 10 ft of AHRI-rated lines and the smallest rated coil. Some tonnages have other limits — see Table 5.1."
+  },
+  {
+   "id": "trane-a5ac",
+   "b": "trane",
+   "s": "A5AC",
+   "p": [
+    "A5AC4019A",
+    "A5AC4025A",
+    "A5AC4031A",
+    "A5AC4037A",
+    "A5AC4043A",
+    "A5AC4049A",
+    "A5AC4061A"
+   ],
+   "u": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/ODR-SVX046A-EN_12182026.pdf",
+   "pg": 21,
+   "doc": "Installation, Operation & Maintenance – Air Conditioners / Condensing Units A5AC",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "add": {
+    "3/8": 0.47,
+    "5/16": 0.3
+   },
+   "m": "beyond",
+   "max": 150,
+   "vert": 50
+  },
+  {
+   "id": "trane-n5ac",
+   "b": "trane",
+   "s": "N5AC",
+   "p": [
+    "N5AC4019A",
+    "N5AC4025A",
+    "N5AC4031A",
+    "N5AC4037A",
+    "N5AC4043A",
+    "N5AC4049A",
+    "N5AC4061A"
+   ],
+   "u": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/ODR-SVX047A-EN_12182026.pdf",
+   "pg": 20,
+   "doc": "Installation, Operation & Maintenance – Air Conditioners / Condensing Units N5AC",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "add": {
+    "3/8": 0.47,
+    "5/16": 0.3
+   },
+   "m": "beyond",
+   "max": 150,
+   "vert": 50
+  },
+  {
+   "id": "trane-5ttv0",
+   "b": "trane",
+   "s": "5TTV0",
+   "p": [
+    "5TTV0X24A",
+    "5TTV0X25A",
+    "5TTV0X36A",
+    "5TTV0X48A",
+    "5TTV0X60A"
+   ],
+   "u": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Service%20Facts/ODR-SVN006B-EN_08232025.pdf",
+   "pg": 35,
+   "doc": "Installer's Guide – Air Conditioners / Condensing Units 5TTV0",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 10,
+   "add": {
+    "3/8": 0.47,
+    "5/16": 0.3
+   },
+   "m": "beyond",
+   "max": 200,
+   "vert": 50,
+   "note": "Allowed length and lift depend on the vapor/liquid sizes and tonnage (Tables 5–9, pages 10–11); X48 with 5/16\" liquid: 100 ft / 25 ft lift. Trane says use the Piping Program for exact limits."
+  },
+  {
+   "id": "trane-5hpl",
+   "b": "trane",
+   "s": "5HPL",
+   "p": [
+    "5HPL5024A1000A",
+    "5HPL5036A1000A",
+    "5HPL5048A1000A",
+    "5HPL5060A1000A"
+   ],
+   "u": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/DLR-SVN005B-EN_02252026.pdf",
+   "pg": 13,
+   "doc": "Installer's Guide – Heat Pumps 5HPL",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 25,
+   "add": {
+    "3/8": 0.32
+   },
+   "m": "beyond",
+   "caps": {
+    "24": {
+     "max": 98,
+     "vert": 49
+    },
+    "36": {
+     "max": 98,
+     "vert": 49
+    },
+    "48": {
+     "max": 164,
+     "vert": 98
+    },
+    "60": {
+     "max": 164,
+     "vert": 98
+    }
+   },
+   "note": "Charge by weight only (no published subcooling). Vertical limit applies with the indoor unit above the outdoor unit; install an oil trap every 32.8 ft of suction riser (every 20 ft when the outdoor unit is higher)."
+  },
+  {
+   "id": "trane-a5hl",
+   "b": "trane",
+   "s": "A5HL",
+   "p": [
+    "A5HL5024A1000A",
+    "A5HL5036A1000A",
+    "A5HL5048A1000A",
+    "A5HL5060A1000A"
+   ],
+   "u": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/DLR-SVN006B-EN_02252026.pdf",
+   "pg": 13,
+   "doc": "Installer's Guide – Heat Pumps A5HL",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 25,
+   "add": {
+    "3/8": 0.32
+   },
+   "m": "beyond",
+   "caps": {
+    "24": {
+     "max": 98,
+     "vert": 49
+    },
+    "36": {
+     "max": 98,
+     "vert": 49
+    },
+    "48": {
+     "max": 164,
+     "vert": 98
+    },
+    "60": {
+     "max": 164,
+     "vert": 98
+    }
+   },
+   "note": "Charge by weight only (no published subcooling). Vertical limit applies with the indoor unit above the outdoor unit; install an oil trap every 32.8 ft of suction riser (every 20 ft when the outdoor unit is higher)."
+  },
+  {
+   "id": "york-rc4-yc4-xc4-yc3-xc3-rc3",
+   "b": "york",
+   "s": "RC4, YC4, XC4, YC3, XC3, RC3",
+   "p": [
+    "RC3",
+    "RC4",
+    "RC6",
+    "XC3",
+    "XC4",
+    "XC6",
+    "YC3",
+    "YC4",
+    "YC6"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/rc4_installguide.pdf",
+   "pg": 40,
+   "doc": "RC4 Split-System Air Conditioner Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 18,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc3-yc4-xc4-rc4-xc3-rc3",
+   "b": "york",
+   "s": "YC3, YC4, XC4, RC4, XC3, RC3",
+   "p": [
+    "RC3",
+    "RC4",
+    "RC6",
+    "XC3",
+    "XC4",
+    "XC6",
+    "YC3",
+    "YC4",
+    "YC6"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc3_installguide.pdf",
+   "pg": 40,
+   "doc": "YC3 Split-System Air Conditioner Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 18,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc4",
+   "b": "york",
+   "s": "YC4",
+   "p": [
+    "YC4"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc4_installguide.pdf",
+   "pg": 40,
+   "doc": "YC4 Split-System Air Conditioner Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 18,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc6-yc4-xc4-rc4-yc3-xc3",
+   "b": "york",
+   "s": "YC6, YC4, XC4, RC4, YC3, XC3",
+   "p": [
+    "RC3",
+    "RC4",
+    "XC3",
+    "XC4",
+    "XC6",
+    "YC3",
+    "YC4",
+    "YC6"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc6_installguide.pdf",
+   "pg": 43,
+   "doc": "YC6 Split-System Air Conditioner Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 20,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-rh4-yh4-xh4",
+   "b": "york",
+   "s": "RH4, YH4, XH4",
+   "p": [
+    "RH4",
+    "XH4",
+    "YH4"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/rh4_installguide.pdf",
+   "pg": 40,
+   "doc": "RH4 Split-System Heat Pump Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 19,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yh4",
+   "b": "york",
+   "s": "YH4",
+   "p": [
+    "YH4"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh4_installguide.pdf",
+   "pg": 40,
+   "doc": "YH4 Split-System Heat Pump Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 19,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yh5",
+   "b": "york",
+   "s": "YH5",
+   "p": [
+    "YH5"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh5_installguide.pdf",
+   "pg": 38,
+   "doc": "YH5 Split-System Heat Pump Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 18,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yh6-xh6",
+   "b": "york",
+   "s": "YH6, XH6",
+   "p": [
+    "XH6",
+    "YH6"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh6_installguide.pdf",
+   "pg": 40,
+   "doc": "YH6 Split-System Heat Pump Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 19,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc2d-yc2f",
+   "b": "york",
+   "s": "YC2D, YC2F",
+   "p": [
+    "YC2D",
+    "YC2F"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2d_installguide.pdf",
+   "pg": 13,
+   "doc": "YC2D Split-System Air Conditioner Installation Manual",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 6,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc2e",
+   "b": "york",
+   "s": "YC2E",
+   "p": [
+    "YC2E"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2e_installguide.pdf",
+   "pg": 13,
+   "doc": "YC2E Split-System Air Conditioner Installation Manual",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 6,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc2f-yc2d",
+   "b": "york",
+   "s": "YC2F, YC2D",
+   "p": [
+    "YC2D",
+    "YC2F"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2f_installguide.pdf",
+   "pg": 13,
+   "doc": "YC2F Split-System Air Conditioner Installation Manual",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 6,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yh2e",
+   "b": "york",
+   "s": "YH2E",
+   "p": [
+    "YH2E"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh2e_installguide.pdf",
+   "pg": 13,
+   "doc": "YH2E Split-System Heat Pump Installation Manual",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 6,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yh2f",
+   "b": "york",
+   "s": "YH2F",
+   "p": [
+    "YH2F"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh2f_installguide.pdf",
+   "pg": 13,
+   "doc": "YH2F Split-System Heat Pump Installation Manual",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it.",
+   "max": 80,
+   "pgMax": 6,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yzt",
+   "b": "york",
+   "s": "YZT",
+   "p": [
+    "YZT"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yzt_installguide.pdf",
+   "pg": 14,
+   "doc": "YZT Split-System Heat Pump Installation Manual",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it."
+  },
+  {
+   "id": "york-yzv",
+   "b": "york",
+   "s": "YZV",
+   "p": [
+    "YZV"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yzv_installguide.pdf",
+   "pg": 9,
+   "doc": "YZV Split-System Heat Pump Installation Manual",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "m": "manual",
+   "note": "Line-set charge adder is on the model's Tabular Data Sheet (not in this manual) — enter the oz/ft from it."
+  },
+  {
+   "id": "rheem-a13-a14-a16",
+   "b": "rheem",
+   "s": "(-)A13 / (-)A14 / (-)A16",
+   "p": [
+    "RA13",
+    "RA14",
+    "RA16",
+    "UA13",
+    "UA14",
+    "UA16",
+    "WA13",
+    "WA14",
+    "WA16"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/AC/IO/92-104921-09-08_RA13_RA14_RA16.pdf",
+   "pg": 11,
+   "doc": "Installation Instructions R-410A Air Conditioning Outdoor Units (-)A13/(-)A14/(-)A16",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-ra13",
+   "b": "rheem",
+   "s": "RA13",
+   "p": [
+    "RA13",
+    "UA13",
+    "WA13"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/AC/RA13/92-104921-02-01_RA13.pdf",
+   "pg": 10,
+   "doc": "Installation Instructions R-410A Air Conditioning Outdoor Units RA13 (earlier edition)",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-ra14",
+   "b": "rheem",
+   "s": "RA14",
+   "p": [
+    "RA14",
+    "UA14",
+    "WA14"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/AC/RA14/92-104921-01-02_RA14.pdf",
+   "pg": 10,
+   "doc": "Installation Instructions R-410A Air Conditioning Outdoor Units RA14 (earlier edition)",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-ra16",
+   "b": "rheem",
+   "s": "RA16",
+   "p": [
+    "RA16",
+    "UA16",
+    "WA16"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/AC/RA16/92-104921-03-01_RA16.pdf",
+   "pg": 10,
+   "doc": "Installation Instructions R-410A Air Conditioning Outdoor Units RA16 (earlier edition)",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-ra17",
+   "b": "rheem",
+   "s": "RA17",
+   "p": [
+    "RA17",
+    "UA17",
+    "WA17"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/AC/RA17/92-104921-21-00_RA17.pdf",
+   "pg": 10,
+   "doc": "Installation Instructions Two-Stage R-410A Air Conditioning Outdoor Units RA17 (92-104921-21)",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-a20",
+   "b": "rheem",
+   "s": "(-)A20",
+   "p": [
+    "RA20",
+    "UA20",
+    "WA20"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/AC/RA20/92-104921-12-03.pdf",
+   "pg": 12,
+   "doc": "Installation Instructions Variable Speed R-410A Air Conditioning Outdoor Units (-)A20",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-wa13-wa14-13-14-seer",
+   "b": "rheem",
+   "s": "WA13 / WA14 (13 & 14 SEER)",
+   "p": [
+    "RA13",
+    "RA14",
+    "WA13",
+    "WA14"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/AC/IO/92-21354-78-13.pdf",
+   "pg": 12,
+   "doc": "Installation Instructions 13 & 14 SEER R-410A Condensing Units 1½–5 Ton",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-rp14",
+   "b": "rheem",
+   "s": "RP14",
+   "p": [
+    "RP14",
+    "UP14",
+    "WP14"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/RP14/92-105074-01-00_RP14.pdf",
+   "pg": 11,
+   "doc": "Installation Instructions R-410A Heat Pump Outdoor Units RP14 (earlier edition)",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-rp15",
+   "b": "rheem",
+   "s": "RP15",
+   "p": [
+    "RP15",
+    "UP15",
+    "WP15"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/RP15/92-105074-02-00_RP15.pdf",
+   "pg": 11,
+   "doc": "Installation Instructions R-410A Heat Pump Outdoor Units RP15 (earlier edition)",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-p16",
+   "b": "rheem",
+   "s": "(-)P16",
+   "p": [
+    "RP16",
+    "UP16",
+    "WP16"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/RP16/92-105074-12-01_RP16_IO.pdf",
+   "pg": 12,
+   "doc": "Installation Instructions R-410A Heat Pump Outdoor Units (-)P16",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-p17",
+   "b": "rheem",
+   "s": "(-)P17",
+   "p": [
+    "RP17",
+    "UP17",
+    "WP17"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/IO/92-105074-05-05_RP17.pdf",
+   "pg": 12,
+   "doc": "Installation Instructions Three-Stage R-410A Heat Pump Outdoor Units (-)P17",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-p20",
+   "b": "rheem",
+   "s": "(-)P20",
+   "p": [
+    "RP20",
+    "UP20",
+    "WP20"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/RP20/RP20_92-105074-09-02.pdf",
+   "pg": 12,
+   "doc": "Installation Instructions Variable Speed R-410A Heat Pump Outdoor Units (-)P20",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "rheem-prl-jec",
+   "b": "rheem",
+   "s": "(-)PRL-JEC",
+   "p": [
+    "RPRL",
+    "UPRL"
+   ],
+   "u": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/PRL/92-20522-88-01_PRL-JEC.pdf",
+   "pg": 11,
+   "doc": "Installation Instructions Two-Stage R-410A Heat Pump Outdoor Units (-)PRL-JEC (92-20522-88)",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "fcOz": 9,
+   "add": {
+    "1/4": 0.3,
+    "5/16": 0.4,
+    "3/8": 0.6,
+    "1/2": 1.2
+   },
+   "m": "total",
+   "note": "Rheem: Charge adjustment = (oz/ft × total length) − 9 oz factory line-set charge. Long-line limits (max length / vertical by liquid size and tonnage) are in the manual's Table 2 — shaded area = long line (TXV/EEV, crankcase heater, oil adjustment)."
+  },
+  {
+   "id": "bosch-ids-bova15",
+   "b": "bosch",
+   "s": "IDS BOVA15",
+   "p": [
+    "BOVA",
+    "BOVA15"
+   ],
+   "u": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/downloads-for-bosch-products/heat-pumps-manuals/ids-manuals/bosch_ids_bova15_iom_11.2023.pdf",
+   "pg": 19,
+   "doc": "Bosch IDS BOVA15 – Installation Manual (bosch ids bova15 iom 11.2023)",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "maxEq": 100,
+   "vertEq": 50,
+   "note": "Max line equivalent length 100 ft, max vertical equivalent length 50 ft; allowed vertical separation drops with total equivalent length (Table 2)."
+  },
+  {
+   "id": "bosch-ids-bovb18",
+   "b": "bosch",
+   "s": "IDS BOVB18",
+   "p": [
+    "BOVB",
+    "BOVB18"
+   ],
+   "u": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/downloads-for-bosch-products/heat-pumps-manuals/ids-manuals/bosch_ids_bovb18_iom_11.2023.pdf",
+   "pg": 22,
+   "doc": "Bosch IDS BOVB18 – Installation Manual (bosch ids bovb18 iom 11.2023)",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "maxEq": 100,
+   "vertEq": 50,
+   "note": "Max line equivalent length 100 ft, max vertical equivalent length 50 ft; allowed vertical separation drops with total equivalent length (Table 2)."
+  },
+  {
+   "id": "bosch-ids-1-0-bova",
+   "b": "bosch",
+   "s": "IDS 1.0 BOVA",
+   "p": [
+    "BOVA"
+   ],
+   "u": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinues-geothermal-heat-pumps/bosch_ids1.0_bova_iom_10.2019.pdf",
+   "pg": 18,
+   "doc": "Bosch IDS 1.0 BOVA – Installation Manual (bosch ids1.0 bova iom 10.2019)",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "maxEq": 100,
+   "vertEq": 50,
+   "note": "Max line equivalent length 100 ft, max vertical equivalent length 50 ft; allowed vertical separation drops with total equivalent length (Table 2)."
+  },
+  {
+   "id": "bosch-ids-light-plus",
+   "b": "bosch",
+   "s": "IDS Light / Plus",
+   "p": [
+    "BOVA",
+    "BOVA15",
+    "BOVB",
+    "BOVB15"
+   ],
+   "u": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/ids_light_series_condensing_unit_iom_en_07.2026.pdf",
+   "pg": 35,
+   "doc": "Bosch IDS Light and Plus Series Condenser Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 25,
+   "add": {
+    "3/8": 0.59
+   },
+   "m": "both",
+   "note": "Bosch: if the line set is shorter than 25 ft the adder is negative — recover that amount. Allowed vertical separation depends on total equivalent length (Refrigerant Piping Limits table)."
+  },
+  {
+   "id": "bosch-ids-premium-connected",
+   "b": "bosch",
+   "s": "IDS Premium Connected",
+   "p": [
+    "BOVA",
+    "BOVA20",
+    "BOVB",
+    "BOVB20"
+   ],
+   "u": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/ids_premium_series_condensing_unit_iom_en_07.2026.pdf",
+   "pg": 39,
+   "doc": "Bosch IDS Premium Connected Series Condenser Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 25,
+   "add": {
+    "3/8": 0.59
+   },
+   "m": "both",
+   "note": "Bosch: if the line set is shorter than 25 ft the adder is negative — recover that amount. Allowed vertical separation depends on total equivalent length (Refrigerant Piping Limits table)."
+  },
+  {
+   "id": "bosch-ids-ultra",
+   "b": "bosch",
+   "s": "IDS Ultra",
+   "p": [
+    "BOVB19",
+    "BOVBMTB"
+   ],
+   "u": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/ids_ultra_series_condensing_unit_iom_en_07.2026.pdf",
+   "pg": 42,
+   "doc": "Bosch IDS Ultra Series Condenser Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 25,
+   "add": {
+    "3/8": 0.59
+   },
+   "m": "both",
+   "note": "Bosch: if the line set is shorter than 25 ft the adder is negative — recover that amount. Allowed vertical separation depends on total equivalent length (Refrigerant Piping Limits table)."
+  },
+  {
+   "id": "bosch-ids-edge",
+   "b": "bosch",
+   "s": "IDS Edge",
+   "p": [
+    "BOHA"
+   ],
+   "u": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/ids_edge_regular_condensing_iom_en_04.2026.pdf",
+   "pg": 27,
+   "doc": "Bosch IDS Edge Series Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 25,
+   "add": {
+    "3/8": 0.59,
+    "1/4": 0.22
+   },
+   "m": "both",
+   "max": 164,
+   "vert": 98
+  },
+  {
+   "id": "bosch-ids-edge-max",
+   "b": "bosch",
+   "s": "IDS Edge Max",
+   "p": [
+    "BOHA"
+   ],
+   "u": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/ids_edge_max_condensing_iom_en_04.2026.pdf",
+   "pg": 27,
+   "doc": "Bosch IDS Edge Max Performance Series Installation Manual",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 25,
+   "add": {
+    "3/8": 0.59,
+    "1/4": 0.22
+   },
+   "m": "both",
+   "max": 164,
+   "vert": 98
+  },
+  {
+   "id": "mitsubishi-electric-suz-ka09-12-15",
+   "b": "mitsubishi-electric",
+   "s": "SUZ-KA09/12/15",
+   "p": [
+    "SUZKA09NA2MX",
+    "SUZKA12NA2MX",
+    "SUZKA15NA2MX"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10010/M_SUZ-KA09-15NA_H_INSTALL_BH79A468H01_11-18.pdf",
+   "pg": 4,
+   "doc": "SUZ-KA Install Manual",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "max": 65,
+   "vert": 40,
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft. Height limit applies whichever unit is higher. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "mitsubishi-electric-suz-ka18-36",
+   "b": "mitsubishi-electric",
+   "s": "SUZ-KA18–36",
+   "p": [
+    "SUZKA18NA2TH",
+    "SUZKA24NA2TH",
+    "SUZKA30NA2TH",
+    "SUZKA36NA2TH"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/M_SUZ-KA18-36NA_H_2_INSTALL_VG79A964H01_11-18.pdf",
+   "pg": 4,
+   "doc": "SUZ-KA18-36NA2 Install Manual",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "caps": {
+    "18": {
+     "max": 100,
+     "vert": 50
+    },
+    "24": {
+     "max": 100,
+     "vert": 100
+    },
+    "30": {
+     "max": 100,
+     "vert": 100
+    },
+    "36": {
+     "max": 100,
+     "vert": 100
+    }
+   },
+   "max": 100,
+   "note": "Additional charge per the table on this page (R410A) beyond 25 ft. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "mitsubishi-electric-msy-gs-msz-gs-muy-gs-muz-gs",
+   "b": "mitsubishi-electric",
+   "s": "MSY-GS/MSZ-GS/MUY-GS/MUZ-GS",
+   "p": [
+    "MSYGS30NAU1",
+    "MSYGS36NAU1",
+    "MSZGS30NAU1",
+    "MSZGS36NAU1",
+    "MUYGS",
+    "MUYGS30NAU1",
+    "MUYGS36NAU1",
+    "MUZGS",
+    "MUZGS30NAU1",
+    "MUZGS36NAU1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MS%28Y%29Z-GS_INSTALL_JG79J821H01_En_03-21.pdf",
+   "pg": 2,
+   "doc": "MSY-GS/MSZ-GS/MUY-GS/MUZ-GS Install Manual (JG79J821H01)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "max": 100,
+   "vert": 50,
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "mitsubishi-electric-msz-fs-muz-fs",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-FS/MUZ-FS",
+   "p": [
+    "MSZFS06NAU1",
+    "MSZFS09NAU1",
+    "MSZFS12NAU1",
+    "MSZFS15NAU1",
+    "MSZFS18NAU1",
+    "MUZFS",
+    "MUZFS06NAHU1",
+    "MUZFS06NAU1",
+    "MUZFS09NAHU1",
+    "MUZFS09NAU1",
+    "MUZFS12NAHU1",
+    "MUZFS12NAU1",
+    "MUZFS15NAHU1",
+    "MUZFS15NAU1",
+    "MUZFS18NAHU1",
+    "MUZFS18NAU1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FS06-18NA-U1_INSTALL_JG79J820H01_07-20.pdf",
+   "pg": 2,
+   "doc": "MSZ-FS/MUZ-FS Install Manual (JG79J820H01)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "caps": {
+    "6": {
+     "max": 65,
+     "vert": 40
+    },
+    "9": {
+     "max": 65,
+     "vert": 40
+    },
+    "12": {
+     "max": 65,
+     "vert": 40
+    },
+    "15": {
+     "max": 100,
+     "vert": 50
+    },
+    "18": {
+     "max": 100,
+     "vert": 50
+    }
+   },
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "mitsubishi-electric-mxz-2c20-3c24-3c30nahz4-mxz-",
+   "b": "mitsubishi-electric",
+   "s": "MXZ-2C20/3C24/3C30NAHZ4, MXZ-5C42NA4",
+   "p": [
+    "MXZ2C20NAHZ4U1",
+    "MXZ3C24NAHZ4U1",
+    "MXZ3C30NAHZ4U1",
+    "MXZ5C42NA4U1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MXZ-C--NAH%28Z%294_INSTALL_VG79N193H01.pdf",
+   "pg": 2,
+   "doc": "MXZ Install Manual",
+   "ref": "R-410A",
+   "nc": 98,
+   "add": {
+    "*": 0.216
+   },
+   "vert": 49,
+   "maxPer": 82,
+   "multi": 1,
+   "note": "Multi-zone: \"pipe length\" = TOTAL of all branches; no extra charge up to 98 ft total. Max 82 ft per indoor unit; total max 164 ft (2C20), 230 ft (3C24), 262 ft (3C30/5C42) — see the spec table.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "daikin-lv-series-wall-mount-ftxs-rxs-lvju-lv-ser",
+   "b": "daikin",
+   "s": "LV Series wall mount (FTXS/RXS LVJU) / LV Series slim duct (FDXS/RXS)",
+   "p": [
+    "FDXS",
+    "FTKS",
+    "FTXS",
+    "RKS",
+    "RXS"
+   ],
+   "u": "https://daikinac.com/docs/default-source/lv-series-wall-mount/im-rxs09-12lvju.pdf",
+   "pg": 5,
+   "doc": "LV Series wall mount Installation Manual (im-rxs09-12lvju)",
+   "ref": "R-410A",
+   "nc": 32.8,
+   "add": {
+    "*": 0.21
+   },
+   "min": 4.92,
+   "max": 65.6,
+   "vert": 49.2,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "daikin-lv-series-slim-duct-fdxs-rxs",
+   "b": "daikin",
+   "s": "LV Series slim duct (FDXS/RXS)",
+   "p": [
+    "FDXS",
+    "RXS"
+   ],
+   "u": "https://daikinac.com/docs/default-source/lv-series-slim-duct/im-rxs15-18lvju.pdf",
+   "pg": 5,
+   "doc": "LV Series slim duct Installation Manual (im-rxs15-18lvju)",
+   "ref": "R-410A",
+   "nc": 32.8,
+   "add": {
+    "*": 0.21
+   },
+   "min": 4.92,
+   "max": 98.4,
+   "vert": 65.6,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "daikin-lv-series-slim-duct-fdxs-rxs-2",
+   "b": "daikin",
+   "s": "LV Series slim duct (FDXS/RXS)",
+   "p": [
+    "FDXS",
+    "RXS"
+   ],
+   "u": "https://daikinac.com/docs/default-source/lv-series-slim-duct/im-rxs24lvju.pdf",
+   "pg": 5,
+   "doc": "LV Series slim duct Installation Manual (im-rxs24lvju)",
+   "ref": "R-410A",
+   "nc": 32.8,
+   "add": {
+    "*": 0.21
+   },
+   "min": 4.92,
+   "max": 98.4,
+   "vert": 65.6,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "daikin-19-series-wall-mount-cooling-only-ftk-rk-",
+   "b": "daikin",
+   "s": "19 Series wall mount cooling only (FTK/RK) / 19 Series wall mount (FTX/RX NMVJU)",
+   "p": [
+    "FTK",
+    "FTX",
+    "RXL"
+   ],
+   "u": "https://daikinac.com/docs/default-source/19-series-wall-mount---cooling-only/im-rx-rxn-rk-rkn_nmvju-rxl_qmvju.pdf",
+   "pg": 5,
+   "doc": "19 Series wall mount cooling only Installation Manual (im-rx-rxn-rk-rkn nmvju-rxl qmvju)",
+   "ref": "R-410A",
+   "nc": 32.8,
+   "add": {
+    "*": 0.21
+   },
+   "min": 10,
+   "caps": {
+    "9": {
+     "max": 65.6
+    },
+    "12": {
+     "max": 65.6
+    },
+    "15": {
+     "max": 98.5
+    },
+    "18": {
+     "max": 98.5
+    },
+    "24": {
+     "max": 98.5
+    }
+   },
+   "note": "RXN/RKN09/12: max 49-1/4 ft. Check the max height for the model on this page.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "daikin-fdmq-ducted-concealed-polara-wall-mount-c",
+   "b": "daikin",
+   "s": "FDMQ ducted concealed / Polara wall mount cooling only / Emura wall mount (FTXJ) / Vista ceiling cassette (FFQ/FCQ) / Polara wall mount (FTX/RX WVJU9)",
+   "p": [
+    "FCQ",
+    "FDMQ",
+    "FFQ",
+    "FTK",
+    "FTX",
+    "FTXJ",
+    "RXJ"
+   ],
+   "u": "https://daikinac.com/docs/default-source/daikin-fdmq-ducted-concealed/im-im_rx15-36_rk30-36.pdf",
+   "pg": 5,
+   "doc": "FDMQ ducted concealed Installation Manual (im-im rx15-36 rk30-36)",
+   "ref": "R-410A",
+   "nc": 32.8,
+   "add": {
+    "*": 0.21
+   },
+   "min": 10,
+   "max": 98.5,
+   "vert": 65.6,
+   "caps": {
+    "15": {
+     "add": 0.21
+    },
+    "18": {
+     "add": 0.21
+    },
+    "24": {
+     "add": 0.21
+    },
+    "30": {
+     "add": 0.32
+    },
+    "36": {
+     "add": 0.32
+    }
+   },
+   "note": "RX30/36 and RK30/36 use 0.32 oz/ft (30 g/m); smaller sizes 0.21 oz/ft (20 g/m).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "daikin-lv-series-wall-mount-ftxs-rxs-lvju",
+   "b": "daikin",
+   "s": "LV Series wall mount (FTXS/RXS LVJU)",
+   "p": [
+    "FTKS",
+    "FTXS",
+    "RKS",
+    "RXS"
+   ],
+   "u": "https://daikinac.com/docs/default-source/lv-series-wall-mount/im_rxm09-12wvju9.pdf",
+   "pg": 5,
+   "doc": "LV Series wall mount Installation Manual (im rxm09-12wvju9)",
+   "ref": "R-410A",
+   "nc": 49.2,
+   "add": {
+    "*": 0.22
+   },
+   "min": 10,
+   "max": 82,
+   "vert": 65.6,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "daikin-fdma-ducted-rxp",
+   "b": "daikin",
+   "s": "FDMA ducted (RXP)",
+   "p": [
+    "FDMA",
+    "RXP"
+   ],
+   "u": "https://daikinac.com/docs/default-source/fdma/im-rxp-09-12-avju9.pdf",
+   "pg": 6,
+   "doc": "FDMA ducted Installation Manual (im-rxp-09-12-avju9)",
+   "ref": "R-410A",
+   "nc": 49.2,
+   "add": {
+    "*": 0.22
+   },
+   "min": 10,
+   "max": 65.6,
+   "vert": 49.2,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "daikin-fdma-ducted-rxp-2",
+   "b": "daikin",
+   "s": "FDMA ducted (RXP)",
+   "p": [
+    "FDMA",
+    "RXP"
+   ],
+   "u": "https://daikinac.com/docs/default-source/fdma/im-rxp-15-18-24-avju9.pdf",
+   "pg": 6,
+   "doc": "FDMA ducted Installation Manual (im-rxp-15-18-24-avju9)",
+   "ref": "R-410A",
+   "nc": 49.2,
+   "add": {
+    "*": 0.22
+   },
+   "min": 10,
+   "max": 98.5,
+   "vert": 65.6,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "daikin-mxs-multi-zone",
+   "b": "daikin",
+   "s": "MXS multi-zone",
+   "p": [
+    "2MXS",
+    "3MXS",
+    "4MXS",
+    "5MXS"
+   ],
+   "u": "https://daikinac.com/docs/default-source/mxs-series-multi-zone-(2-3-4-or-5-zones)/im-2-3-4mxs_nmvju.pdf",
+   "pg": 11,
+   "doc": "MXS multi-zone Installation Manual (im-2-3-4mxs nmvju)",
+   "ref": "R-410A",
+   "add": {
+    "*": 0.21
+   },
+   "multi": 1,
+   "note": "Multi-zone: extra charge only for TOTAL piping beyond the figure listed for the outdoor unit on this page.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "lg-ls-hsv5",
+   "b": "lg",
+   "s": "LS-HSV5",
+   "p": [
+    "LS090HSV5",
+    "LS120HSV5",
+    "LS181HSV5"
+   ],
+   "u": "https://media.us.lg.com/asset/e5e94476-5d53-4a9f-998f-8abe52169f92/IM_Single-Zone-High-Efficiency-Standard-Wall-Mount_06_21_24-pdf.pdf",
+   "pg": 10,
+   "doc": "LS-HSV5 Installation Manual: Single Zone High Efficiency Standard Wall Mount 06 21 24",
+   "ref": "R-410A",
+   "min": 9.8,
+   "caps": {
+    "9": {
+     "nc": 41,
+     "add": 0.22,
+     "max": 82,
+     "vert": 49.2
+    },
+    "12": {
+     "nc": 41,
+     "add": 0.22,
+     "max": 82,
+     "vert": 49.2
+    },
+    "18": {
+     "nc": 24.6,
+     "add": 0.38,
+     "max": 114.8,
+     "vert": 49.2
+    }
+   },
+   "nc": 24.6,
+   "add": {
+    "*": 0.22
+   },
+   "note": "LS090/120HSV5: no extra charge up to 41 ft; LS181HSV5: 24.6 ft. Equivalent length = actual + 0.3 m per bend.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "lg-ls-hev2-ls-hfv3-ls-hxv2",
+   "b": "lg",
+   "s": "LS-HEV2/LS-HFV3/LS-HXV2",
+   "p": [
+    "LS090HEV2",
+    "LS090HFV3",
+    "LS090HXV2",
+    "LS120HEV2",
+    "LS120HFV3",
+    "LS120HXV2",
+    "LS180HEV2",
+    "LS180HFV3",
+    "LS240HEV2",
+    "LS240HFV3"
+   ],
+   "u": "https://media.us.lg.com/asset/23dbda25-6bdd-45bf-935b-4bf7029fa7dc/IM_Single-Zone-Mega-Wall-Mounted-Installation-Manual_06_21_24-pdf.pdf",
+   "pg": 10,
+   "doc": "LS-HEV2/LS-HFV3/LS-HXV2 Installation Manual: Single Zone Mega Wall Mounted Installation Manual 06 21 24",
+   "ref": "R-410A",
+   "min": 9.8,
+   "nc": 24.6,
+   "add": {
+    "*": 0.22
+   },
+   "caps": {
+    "9": {
+     "add": 0.22,
+     "max": 49.2,
+     "vert": 23
+    },
+    "12": {
+     "add": 0.22,
+     "max": 49.2,
+     "vert": 23
+    },
+    "18": {
+     "add": 0.26,
+     "max": 65.6,
+     "vert": 32.8
+    },
+    "24": {
+     "add": 0.26,
+     "max": 65.6,
+     "vert": 32.8
+    }
+   },
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-sapphire",
+   "b": "gree",
+   "s": "Sapphire",
+   "p": [
+    "SAP09HP230V1AH",
+    "SAP09HP230V1AO",
+    "SAP12HP230V1AH",
+    "SAP12HP230V1AO",
+    "SAP18HP230V1AH",
+    "SAP18HP230V1AO",
+    "SAP24HP230V1AH",
+    "SAP24HP230V1AO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/sapphire/documents/sapphire-installation-manual-a.pdf",
+   "pg": 23,
+   "doc": "Gree Sapphire Installation Manual (Rev A)",
+   "ref": "R-410A",
+   "nc": 25,
+   "min": 10,
+   "add": {
+    "*": 0.21
+   },
+   "caps": {
+    "9": {
+     "add": 0.21,
+     "max": 49,
+     "vert": 33
+    },
+    "12": {
+     "add": 0.21,
+     "max": 98,
+     "vert": 49
+    },
+    "18": {
+     "add": 0.54,
+     "max": 131,
+     "vert": 66
+    },
+    "24": {
+     "add": 0.54,
+     "max": 164,
+     "vert": 98
+    }
+   },
+   "note": "When the outdoor unit is more than 30 ft above the indoor unit, add an oil return bend every 20 ft of pipe.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-vireo-plus",
+   "b": "gree",
+   "s": "Vireo Plus",
+   "p": [
+    "VIR09HP115V1BH",
+    "VIR09HP115V1BO",
+    "VIR09HP230V1BH",
+    "VIR09HP230V1BO",
+    "VIR12HP115V1BH",
+    "VIR12HP115V1BO",
+    "VIR12HP230V1BH",
+    "VIR12HP230V1BO",
+    "VIR18HP230V1BH",
+    "VIR18HP230V1BO",
+    "VIR24HP230V1BH",
+    "VIR24HP230V1BO",
+    "VIR30HP230V1BH",
+    "VIR30HP230V1BO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/vireo-plus/documents/vireo-plus-installation-manual-b.pdf",
+   "pg": 23,
+   "doc": "Gree Vireo Plus Installation Manual (Rev B)",
+   "ref": "R-410A",
+   "nc": 25,
+   "min": 10,
+   "caps": {
+    "9": {
+     "add": 0.21
+    },
+    "12": {
+     "add": 0.21
+    },
+    "18": {
+     "add": 0.21
+    },
+    "24": {
+     "add": 0.54
+    },
+    "30": {
+     "add": 0.54
+    },
+    "36": {
+     "add": 0.54
+    }
+   },
+   "add": {
+    "*": 0.21
+   },
+   "note": "Max line length/elevation by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-multi21-plus",
+   "b": "gree",
+   "s": "Multi21 Plus",
+   "p": [
+    "MULTI18HP230V1CO",
+    "MULTI24HP230V1CO",
+    "MULTI30HP230V1CO",
+    "MULTI36HP230V1CO",
+    "MULTI42HP230V1CO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/multi21-plus/documents/multi21-plus-installation-manual-c.pdf",
+   "pg": 34,
+   "doc": "Gree Multi21 Plus Installation Manual (Rev C)",
+   "ref": "R-410A",
+   "add": {
+    "*": 0.2
+   },
+   "multi": 1,
+   "caps": {
+    "18": {
+     "nc": 33
+    },
+    "24": {
+     "nc": 98
+    },
+    "30": {
+     "nc": 131
+    },
+    "36": {
+     "nc": 131
+    },
+    "42": {
+     "nc": 131
+    }
+   },
+   "note": "Multi-zone: extra charge only beyond the TOTAL piping length listed for the outdoor unit size.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-flexx",
+   "b": "gree",
+   "s": "Flexx",
+   "p": [
+    "FLEXX36HP230V1AO",
+    "FLEXX60HP230V1AO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/flexx/documents/flexx-installation-owner-s-manual-outdoor-a.pdf",
+   "pg": 21,
+   "doc": "Gree Flexx Installation Manual - Outdoor Unit (Rev A)",
+   "ref": "R-410A",
+   "nc": 31,
+   "add": {
+    "*": 0.32
+   },
+   "note": "Standard pipe length 25 ft; no charge needed up to 31 ft.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "midea-olympus-single-zone-wall-cassette-duct",
+   "b": "midea",
+   "s": "Olympus single-zone (wall/cassette/duct)",
+   "p": [
+    "CASSETTE09HP230CPO",
+    "CASSETTE12HP230CPO",
+    "CASSETTE18HP230CPO",
+    "CASSETTE24HP230CPO",
+    "DUCT09HP230BO",
+    "DUCT12HP230BO",
+    "DUCT18HP230BO",
+    "DUCT24HP230BO",
+    "O09HPWMAH230CO",
+    "O12HPWMAH230CO",
+    "O18HPWMAH230CO",
+    "O24HPWMAH230CO",
+    "OES09HPC230CO1",
+    "OES12HPC230CO1",
+    "OES18HPC230CO1",
+    "OES24HPC230CO1"
+   ],
+   "u": "https://doxrepo.mrcool.com/mc-oly-sz-4g-im-um-en-01.pdf",
+   "pg": 37,
+   "doc": "MRCOOL Olympus Duct Install Manual",
+   "ref": "R-454B",
+   "nc": 25,
+   "add": {
+    "1/4": 0.16,
+    "3/8": 0.32
+   },
+   "note": "MRCOOL Olympus single zone: (pipe length − standard length) × rate for the liquid size. No change below standard length.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "bosch-climate-5000-mini-split",
+   "b": "bosch",
+   "s": "Climate 5000 mini-split",
+   "p": [
+    "BMS500",
+    "BMS500AAS",
+    "BMS500AAU"
+   ],
+   "u": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/ductless-minisplits/climate5000_gen4_wall_ductless_single-split_iom_en_04.2026.pdf",
+   "pg": 34,
+   "doc": "Bosch Wall Mounted Ductless Split IOM",
+   "ref": "R-454B",
+   "nc": 25,
+   "min": 10,
+   "add": {
+    "1/4": 0.16,
+    "3/8": 0.32
+   },
+   "caps": {
+    "6": {
+     "max": 82,
+     "vert": 49
+    },
+    "9": {
+     "max": 82,
+     "vert": 49
+    },
+    "12": {
+     "max": 82,
+     "vert": 49
+    },
+    "18": {
+     "max": 98,
+     "vert": 66
+    }
+   },
+   "note": "Do not remove refrigerant when the line set is shorter than 10 ft; recommended minimum 16 ft. 24K+ limits: see Table 13.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "samsung-40-low-ambient-cooling-ac0dxsccf-aa-cxfs",
+   "b": "samsung",
+   "s": "-40° Low Ambient Cooling (AC0DXSCCF/AA, CXFSCD) / Premium Residential/Light Commercial Outdoor Unit (AC0DXSCCG/AA, CXGSC",
+   "p": [
+    "AC009DXSCCGAA",
+    "AC012DXSCCGAA",
+    "AC018DXADCGAA",
+    "AC018DXSCCFAA"
+   ],
+   "u": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/CAC+R32/ODU_Inst+Man/CAC_R32+ODU+Installation+Manual_AC0+09+12+DXSCCG_+AC018DXADCG_AC018DXSCCF_DB68-13024A-00_241004_ENGLISH.pdf",
+   "pg": 36,
+   "doc": "AC0 09 12 DXSCCG/AA, AC018DXADCG/AA, AC018DXSCCF/AA - English",
+   "ref": "R-32",
+   "nc": 24.6,
+   "add": {
+    "*": 0.161
+   },
+   "caps": {
+    "9": {
+     "add": 0.161,
+     "max": 65.6
+    },
+    "12": {
+     "add": 0.161,
+     "max": 65.6
+    },
+    "18": {
+     "add": 0.108,
+     "max": 98.4
+    }
+   },
+   "note": "AC018DXADCG: +0.108 oz/ft up to 164 ft; AC018DXSCCF: +0.108 oz/ft up to 98.4 ft.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "panasonic-e-exterios-e-rkua",
+   "b": "panasonic",
+   "s": "E / Exterios E (RKUA)",
+   "p": [
+    "CSE12RKUAW",
+    "CSE9RKUAW",
+    "CUE12RKUA",
+    "CUE9RKUA",
+    "E12RKUA",
+    "E9RKUA"
+   ],
+   "u": "https://na.panasonic.ca/hubfs/PCI%20-%20Panasonic%20North%20America%20Canada/IAQ/HVAC%20Resources/Installation-Manual_E9RKUA_E12RKUA_English_Dec_2025.pdf",
+   "pg": 1,
+   "doc": "E9RKUA / E12RKUA Installation Manual (Dec 2025)",
+   "ref": "R-410A",
+   "nc": 24.6,
+   "add": {
+    "*": 0.2
+   },
+   "min": 9.8,
+   "max": 65.6,
+   "vert": 49.2,
+   "t": "ductless",
+   "m": "nocharge"
+  }
+ ]
+}

@@ -385,3 +385,11 @@ if os.path.exists(_sp):
                    "entries": _ents, "generic": _gen}, open(os.path.join(ROOT, "app", "tools", "startup.json"), "w"), separators=(",", ":"), ensure_ascii=False)
         print("startup targets:", len(_ents), "entries,", len(_s["docs"]), "documents, generic types", len(_gen))
     except Exception as e: print("PROBLEM: startup", e)
+
+# ---- line set charge data: data/lineset.json -> app/tools/lineset.json (see scripts/merge_lineset.py) ----
+try:
+    import importlib.util as _ilu
+    _sp = _ilu.spec_from_file_location('merge_lineset', os.path.join(ROOT, 'scripts', 'merge_lineset.py'))
+    _ml = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_ml)
+    _ml.run(ROOT, GOOD, ALLOW_PATH, BAD_HOSTS)
+except Exception as e: print("PROBLEM: lineset", e)
