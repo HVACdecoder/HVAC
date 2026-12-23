@@ -105,10 +105,114 @@
    "name": "A. O. Smith",
    "model": [
     {
-     "id": "aosmith-hpwh-wholesale",
-     "label": "A. O. Smith / State / Reliance heat pump water heater (HPTS, HPTA, HPTV, FPTU, FHPT, SHPT, PHPT; State HPSX/HPAX/HPVX)",
+     "id": "aosmith-hpwh-hpt-series",
+     "label": "A. O. Smith heat pump water heater HPTS / HPTA / HPTV with the 3-digit series (e.g. HPTS-66 210)",
      "type": "Heat pump (hybrid electric) water heater",
-     "re": "^(?<series>HPT[SAV]|FPTU|FHPT|SHPT|PHPT|HP[SAV]X)(?<gal>[4-8]\\d)",
+     "re": "^(?<series>HPT[SAV])(?<gal>[4-8]\\d)(?<sn>[1-3][0-9]0)(?![0-9])",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "HPTS": "Smart AL (leak detection) hybrid",
+        "HPTA": "MAX / Premium smart-valve hybrid (Hot Water+)",
+        "HPTV": "120 V plug-in heat pump",
+        "FPTU": "Voltex hybrid (2015-2020 generation)",
+        "FHPT": "ProLine XE / Voltex hybrid (2012-2015 generation)",
+        "SHPT": "Voltex hybrid (2012-2015 generation)",
+        "PHPT": "Voltex hybrid, first generation (2010-2012)",
+        "HPSX": "State Smart AL hybrid",
+        "HPAX": "State MAX / Premium hybrid",
+        "HPVX": "State 120 V plug-in heat pump"
+       },
+       "required": true
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "sn": {
+       "label": "Series (design revision, not decoded)"
+      }
+     },
+     "confidence": "medium",
+     "source": "A. O. Smith Heat Pump Service Handbook 2000620230 (Series 210 model table: HPTS-50, HPTA-40, HPTV-50, HPSX-50-DHPT ...); Service Handbook 100268628 (HPTU, FPTU, SHPT, FHPT); PHPT-60/80 service manual 321547-000; A. O. Smith/State manual titles (Smart AL, MAX, 120V Plug-In) in app/manuals.json; hotwater.com product pages HPTS-50-SG210 and HPTV-50 (series 200) (model printed with its 3-digit series after it)",
+     "notes": "Plates and service records give the model with its 3-digit series after it; only the full model is a strong fit, so a read cut short after the gallons is not shown as sure.",
+     "tests": [
+      {
+       "in": "HPTS-66 210",
+       "fields": {
+        "Series": "Smart AL (leak detection) hybrid",
+        "Capacity": "66 gal",
+        "Series (design revision, not decoded)": "210"
+       }
+      },
+      {
+       "in": "HPTV-80 200",
+       "fields": {
+        "Series": "120 V plug-in heat pump"
+       }
+      },
+      {
+       "in": "HPTA40 210",
+       "fields": {
+        "Capacity": "40 gal"
+       }
+      }
+     ]
+    },
+    {
+     "id": "aosmith-hpwh-hpt",
+     "label": "A. O. Smith heat pump water heater HPTS / HPTA / HPTV, model without its series number",
+     "type": "Heat pump (hybrid electric) water heater",
+     "re": "^(?<series>HPT[SAV])(?<gal>[4-8]\\d)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "HPTS": "Smart AL (leak detection) hybrid",
+        "HPTA": "MAX / Premium smart-valve hybrid (Hot Water+)",
+        "HPTV": "120 V plug-in heat pump",
+        "FPTU": "Voltex hybrid (2015-2020 generation)",
+        "FHPT": "ProLine XE / Voltex hybrid (2012-2015 generation)",
+        "SHPT": "Voltex hybrid (2012-2015 generation)",
+        "PHPT": "Voltex hybrid, first generation (2010-2012)",
+        "HPSX": "State Smart AL hybrid",
+        "HPAX": "State MAX / Premium hybrid",
+        "HPVX": "State 120 V plug-in heat pump"
+       },
+       "required": true
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      }
+     },
+     "confidence": "low",
+     "source": "A. O. Smith Heat Pump Service Handbook 2000620230 (Series 210 model table: HPTS-50, HPTA-40, HPTV-50, HPSX-50-DHPT ...); Service Handbook 100268628 (HPTU, FPTU, SHPT, FHPT); PHPT-60/80 service manual 321547-000; A. O. Smith/State manual titles (Smart AL, MAX, 120V Plug-In) in app/manuals.json",
+     "notes": "Low: a read cut short before the 3-digit series also fits this layout, so it can only be filled as 'check'; the full model fits aosmith-hpwh-hpt-series.",
+     "tests": [
+      {
+       "in": "HPTS-66",
+       "fields": {
+        "Series": "Smart AL (leak detection) hybrid",
+        "Capacity": "66 gal"
+       }
+      },
+      {
+       "in": "HPTV-80",
+       "fields": {
+        "Series": "120 V plug-in heat pump"
+       }
+      }
+     ]
+    },
+    {
+     "id": "aosmith-hpwh-wholesale",
+     "label": "A. O. Smith / State / Reliance heat pump water heater (FPTU, FHPT, SHPT, PHPT; State HPSX/HPAX/HPVX)",
+     "type": "Heat pump (hybrid electric) water heater",
+     "re": "^(?<series>FPTU|FHPT|SHPT|PHPT|HP[SAV]X)(?<gal>[4-8]\\d)",
      "decode": {
       "series": {
        "label": "Series",
@@ -134,21 +238,8 @@
      },
      "confidence": "medium",
      "source": "A. O. Smith Heat Pump Service Handbook 2000620230 (Series 210 model table: HPTS-50, HPTA-40, HPTV-50, HPSX-50-DHPT ...); Service Handbook 100268628 (HPTU, FPTU, SHPT, FHPT); PHPT-60/80 service manual 321547-000; A. O. Smith/State manual titles (Smart AL, MAX, 120V Plug-In) in app/manuals.json",
-     "notes": "HPTU is decoded by the separate aosmith-hptu rule. Generation years are approximate from document dates.",
+     "notes": "HPTU is decoded by the separate aosmith-hptu rule. Generation years are approximate from document dates. HPTS / HPTA / HPTV are in aosmith-hpwh-hpt-series (with the 3-digit series) and aosmith-hpwh-hpt (without it, low).",
      "tests": [
-      {
-       "in": "HPTS-66",
-       "fields": {
-        "Series": "Smart AL (leak detection) hybrid",
-        "Capacity": "66 gal"
-       }
-      },
-      {
-       "in": "HPTV-80",
-       "fields": {
-        "Series": "120 V plug-in heat pump"
-       }
-      },
       {
        "in": "PHPT-60",
        "fields": {
@@ -160,6 +251,13 @@
        "fields": {
         "Series": "State MAX / Premium hybrid",
         "Capacity": "40 gal"
+       }
+      },
+      {
+       "in": "FHPT-60",
+       "fields": {
+        "Series": "ProLine XE / Voltex hybrid (2012-2015 generation)",
+        "Capacity": "60 gal"
        }
       }
      ]

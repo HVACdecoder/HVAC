@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-23",
  "note": "Official manufacturer pages only. lookup=null means no public lookup found. by: serial | model+serial | serial+zip | account.",
  "brands": [
   {
@@ -275,7 +275,7 @@
     "note": "Shared Allied Air warranty-period lookup (linked from Armstrong/AirEase/Ducane pages); input fields not confirmed."
    },
    "register": {
-    "url": "https://www.alliedairregistration.com/html/ALDWelcome.htm"
+    "url": "https://www.alliedairregistration.com/"
    },
    "policy": {
     "url": "https://s7d9.scene7.com/is/content/AlliedAir/ALLIEDEQUIPMENT_LIMITEDWARRANTYCERTIFICATE_RESIDENTIALpdf"
@@ -293,7 +293,7 @@
     "note": "Allied Air shared lookup; fields not confirmed."
    },
    "register": {
-    "url": "https://www.alliedairregistration.com/html/ALDWelcome.htm"
+    "url": "https://www.alliedairregistration.com/"
    },
    "policy": {
     "url": "https://www.armstrongair.com/owners/warranty-registration/"
@@ -310,10 +310,10 @@
     "note": "Allied Air shared lookup; fields not confirmed."
    },
    "register": {
-    "url": "https://www.alliedairregistration.com/html/ALDWelcome.htm"
+    "url": "https://www.alliedairregistration.com/"
    },
    "policy": {
-    "url": "https://www.airease.com/support/warranty-registration"
+    "url": "https://www.airease.com/support/warranty-registration/"
    },
    "phone": "1-800-448-5872"
   },
@@ -327,7 +327,7 @@
     "note": "Allied Air shared lookup; fields not confirmed."
    },
    "register": {
-    "url": "https://www.alliedairregistration.com/html/ALDWelcome.htm"
+    "url": "https://www.alliedairregistration.com/"
    },
    "policy": {
     "url": "https://www.ducanehvac.com/owner-support/warranty-registration/"
@@ -441,10 +441,10 @@
    "name": "Nordyne / Nortek (Frigidaire, Gibson, Maytag, Westinghouse, Intertherm, Miller)",
    "lookup": null,
    "register": {
-    "url": "https://www.registermyunit.com/"
+    "url": "https://www.registermyunit.com/en-US/Warranty"
    },
    "policy": {
-    "url": "https://nordyne.com/customer-portal"
+    "url": "https://www.nordyne.com/customer-portal/"
    },
    "phone": "1-800-422-4328",
    "note": "Nordyne customer portal links registermyunit.com for Gibson, Maytag, Frigidaire registration; no lookup; Westinghouse/Intertherm/Miller not named there. eNORA portal is dealer login."
@@ -491,7 +491,7 @@
     "url": "https://access.airstagehvac.com/en-US/warranty/register"
    },
    "policy": {
-    "url": "https://www.airstagehvac.com/support/downloads/"
+    "url": "https://www.airstagehvac.com/service-and-support/downloads/"
    },
    "phone": null,
    "note": "Fujitsu US support now redirects to airstagehvac.com."
@@ -572,9 +572,11 @@
    "register": {
     "url": "https://shop.panasonic.com/pages/product-registration"
    },
-   "policy": null,
+   "policy": {
+    "url": "https://shop.panasonic.com/pages/warranty-and-repair-information"
+   },
    "phone": null,
-   "note": "Gap: only Panasonic's general consumer registration found (from search, not opened); no US HVAC-specific warranty lookup located."
+   "note": "Panasonic US warranty & repair page (covers air conditioning); registration page blocks automated checks (HTTP 403 on 2026-12-23), not confirmed. No US HVAC-specific warranty lookup located."
   },
   {
    "id": "aosmith",
@@ -702,7 +704,7 @@
     "url": "https://www.takagi.com/support/warranty"
    },
    "phone": null,
-   "note": "Registration page returned HTTP 500 when checked 2026-12-19."
+   "note": "Registration page returned HTTP 500 when checked 2026-12-19 and 2026-12-23 (still linked from Takagi's own FAQ)."
   }
  ]
 }

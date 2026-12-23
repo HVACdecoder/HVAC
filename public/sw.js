@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "68a6bc7b4c6f";
+const VERSION = "82f372a059cd";
 const PRECACHE = [
   ["./", "00869b8f68318c70", 62961],
   ["./about-tab.js", "ed6ded279fd74755", 12235],
@@ -24,10 +24,10 @@ const PRECACHE = [
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
-  ["./data.json", "9dee3e48b5e6df09", 1703649],
-  ["./decode-ui.js", "6ec2d3a064a6ef09", 259967],
+  ["./data.json", "65678f6831ee0f79", 1755560],
+  ["./decode-ui.js", "ed92f9af7e4bdd13", 260924],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
-  ["./decoders.json", "30093ccfed5b1aaa", 274322],
+  ["./decoders.json", "922ddb7f789c65bf", 278852],
   ["./favorites.js", "4a7b413c29538ef6", 6858],
   ["./fonts/OFL-Archivo.txt", "c3c8402eec0e31dc", 4503],
   ["./fonts/archivo.woff2", "e3a28eade21a900c", 90104],
@@ -40,7 +40,7 @@ const PRECACHE = [
   ["./icon.svg", "375c8c57a94a35f4", 405],
   ["./learn.js", "9637edfbc4d3df8d", 8317],
   ["./manifest.webmanifest", "2c56bbc25bdac9c5", 1371],
-  ["./manuals.json", "7509159df43ba860", 12227614],
+  ["./manuals.json", "72bc700a1ee3dbc5", 12354216],
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./names.js", "e30ff6073d27c494", 1575],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
@@ -59,27 +59,27 @@ const PRECACHE = [
   ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
   ["./places.js", "305dcd37270c8f3b", 5347],
   ["./pwa.js", "b6edaff629aa9f54", 18768],
-  ["./testmodes.json", "3e342e5b703da635", 364421],
+  ["./testmodes.json", "75d53ff82123c3bd", 377550],
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/geo-us.json", "eeef93e994f8825f", 1879032],
   ["./tools/lineset-tool.js", "030eeeb143cfea1e", 30117],
   ["./tools/lineset.json", "2faf518739d1c80d", 318233],
-  ["./tools/parts-branches.json", "7f5c1217367ec0eb", 1377269],
-  ["./tools/parts-regional.json", "a0c95076ed0f5fed", 47498],
-  ["./tools/parts-sources.json", "c9fd96e53c247937", 125411],
+  ["./tools/parts-branches.json", "0afb2075ae740d31", 1378195],
+  ["./tools/parts-regional.json", "031b91391e69d791", 47826],
+  ["./tools/parts-sources.json", "4138928da01c22fe", 125329],
   ["./tools/pt-data.json", "5bf00616a3be2a8a", 42090],
   ["./tools/pt.js", "ea1e69ff724ce1cf", 36261],
   ["./tools/recall-tool.js", "b701431b2c29d82c", 3147],
   ["./tools/recalls.js", "76ecf3386ef5dec9", 10088],
-  ["./tools/recalls.json", "774bc289a82d3e21", 303526],
+  ["./tools/recalls.json", "e214cae2039796a1", 303526],
   ["./tools/startup-tool.js", "74208b69928f6c9c", 9886],
   ["./tools/startup.json", "6efefe4c9bfd3fc3", 1115784],
-  ["./tools/warranty.json", "8476e82a639d9d4b", 21090],
+  ["./tools/warranty.json", "776737cb38b480a6", 21239],
   ["./tools/xref-tool.js", "c1fdeb8bd8b88ef6", 3839],
   ["./tools/xref.json", "4bdd4afe299add25", 3315121],
   ["./unitinfo.js", "2f3b136d204a2eb6", 16898],
-  ["./wiring.json", "c91d83e04ae465db", 1778642]
+  ["./wiring.json", "602e88a2a01ab038", 1792808]
 ];
 // @@BUILD-END@@
 

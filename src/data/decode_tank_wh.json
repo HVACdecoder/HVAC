@@ -796,8 +796,67 @@
      ]
     },
     {
+     "id": "state-gas-series",
+     "label": "State residential gas (GS6 / GSX / GP6) with the 3-digit series printed after the model",
+     "type": "Gas tank water heater",
+     "re": "^G(?<warr>S6|SX|P6)(?<gal>\\d{2})(?<code>[A-Z])[A-Z]?[A-Z]?(?<ht>[TS])(?<sn>[1-6]0\\d)(?![0-9])",
+     "decode": {
+      "warr": {
+       "label": "Warranty",
+       "map": {
+        "S6": "6-year tank and parts",
+        "SX": "10-year tank, 6-year parts",
+        "P6": "6-year (power vent line)"
+       }
+      },
+      "gal": {
+       "label": "Capacity",
+       "kind": "number",
+       "unit": "gal"
+      },
+      "ht": {
+       "label": "Height",
+       "map": {
+        "T": "Tall",
+        "S": "Short"
+       }
+      },
+      "sn": {
+       "label": "Series (design revision, not decoded)"
+      }
+     },
+     "confidence": "medium",
+     "source": "State spec sheets SRGSS00115, SRGSS03610, SRGSS00415 (GS6 40 BCT, GS6 50 RCT, GS6 40 BCS, GS6 40 YBFT ...; 'for 10-year tank ... change 6 to X'); ENERGY STAR listing GP6-40-*RPCS (power vent); statewaterheaters.com product pages for the ProLine 50-gallon atmospheric tall heater (model shown with its '400' series after it); State parts list 197426-003 ('MODELS GP6 50YTVIT SERIES 100')",
+     "notes": "Newer State plates and service records give the model with its 3-digit series after it (e.g. 'GS6-40-BCT 300', made-up); the series selects the parts list. Only the full model with the series is matched here, so a read cut short before the series doesn't count as a strong fit (the rule without the series is 'low').",
+     "tests": [
+      {
+       "in": "GS6-40-BCT 300",
+       "fields": {
+        "Warranty": "6-year tank and parts",
+        "Capacity": "40 gal",
+        "Height": "Tall",
+        "Series (design revision, not decoded)": "300"
+       }
+      },
+      {
+       "in": "GS650YBRS 200",
+       "fields": {
+        "Capacity": "50 gal",
+        "Height": "Short"
+       }
+      },
+      {
+       "in": "GSX-50-YBRT 101",
+       "fields": {
+        "Warranty": "10-year tank, 6-year parts",
+        "Series (design revision, not decoded)": "101"
+       }
+      }
+     ]
+    },
+    {
      "id": "state-gas",
-     "label": "State residential gas (GS6 / GSX)",
+     "label": "State residential gas (GS6 / GSX), model without its series number",
      "type": "Gas tank water heater",
      "re": "^G(?<warr>S6|SX|P6)(?<gal>\\d{2})(?<code>[A-Z])[A-Z]?[A-Z]?(?<ht>[TS])",
      "decode": {
@@ -822,9 +881,9 @@
        }
       }
      },
-     "confidence": "medium",
+     "confidence": "low",
      "source": "State spec sheets SRGSS00115, SRGSS03610, SRGSS00415 (GS6 40 BCT, GS6 50 RCT, GS6 40 BCS, GS6 40 YBFT ...; 'for 10-year tank ... change 6 to X'); ENERGY STAR listing GP6-40-*RPCS (power vent)",
-     "notes": "The letters between the gallons and T/S identify input and options; they are not decoded here.",
+     "notes": "The letters between the gallons and T/S identify input and options; they are not decoded here. Set to low (Dec 2026): a read cut short before the 3-digit series also fits this layout, so it can only be filled as 'check'; the full model with the series fits state-gas-series.",
      "tests": [
       {
        "in": "GS6 40 BCT",

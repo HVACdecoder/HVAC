@@ -549,6 +549,14 @@ function strongFit(kind, v, brand) {
   for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b[kind] || []) if (r.confidence !== 'low' && (kind === 'model' ? HVACDecoder.applyModel(r, v) : HVACDecoder.applySerial(r, v))) return true;
   return false;
 }
+// The value ends in a 3-digit design series that its (non-'low') format names "sn", and without those 3 digits it
+// still fits a format — i.e. a read stopping before the series is this model cut short.
+function seriesCut(v, brand) {
+  if (!LIB || !/\d{3}$/.test(v || '')) return false;
+  let full = false;
+  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b.model || []) if (r.confidence !== 'low' && r.decode && r.decode.sn && HVACDecoder.applyModel(r, v)) full = true;
+  return full && fitsRule('model', v.slice(0, -3), brand) > 0;
+}
 // The brand families with a format this value fits.
 function fitBrands(kind, v) {
   const out = new Set(); if (!LIB || !v) return out;
@@ -2443,6 +2451,9 @@ async function scan(file, opts = {}) {
         // is sure of (their confidence is often low on monospace / typewriter print even when every letter is right)
         const closeSizes = new Set(reads[k].filter(r => r.v === c.v && r.th && /close read$/.test(r.src)).map(r => r.th)).size;
         if (closeSizes >= 2 && !c.swaps && strong) backed = true;
+        // a model whose format ends in a 3-digit series printed apart ("GS6-40-BCT 300", made-up): reads that stopped
+        // before the series back the full value too (the cut-short form only fits a 'low' format) — 'check' at most
+        if (!backed && k === 'model' && strong && seriesCut(c.v, br) && n + agreeing(k, c.v.slice(0, -3)) >= 2) { backed = true; sure = false; }
         // a serial with no brand to hold it to, or one that only fits a loose format ("any 7 digits"), needs two reads
         if (k === 'serial' && (!br || !strong)) backed = n >= 2;
         if (brandDoubt && k === 'model') sure = false;

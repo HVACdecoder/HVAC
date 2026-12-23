@@ -809,3 +809,66 @@ Tests: `node scripts/test_decoders.js` (741), `site/test_site_pwa.py`, `test_sha
 - Goodman / Daikin plates where only the QR was read: the printed model with its revision letters is never seen; a close
   read beside the code's position might find it.
 - Carrier plates whose PRODUCT line is read with three or more wrong characters: no tail is taken (left as before).
+
+## 14. Weekly run 2026-12-23: water-heater models cut before their series number, Bryant furnace models cut before their suffix
+
+**What changed.**
+- **Data (`data/decode_tank_wh.json`, `data/decode_hpwh.json`, `data/decode_carrier_icp.json` → `app/decoders.json`).**
+  Several model formats matched a read that stopped early, so a model cut short could be filled in, even as sure, and
+  the full model had nothing extra to win on. Each now has a full-length rule, and the short form is kept as `low`
+  (fills a value as *check* at most, never sure):
+  - **State GS6 / GSX / GP6 gas** (`state-gas-series`): the model plus the 3-digit series printed after it
+    ("GS6-40-BCT 300" style, made-up). Source: State product pages and parts lists, which give the model with its series
+    ("… SERIES 100"). The old rule without the series is now `low`.
+  - **A. O. Smith HPTS / HPTA / HPTV heat-pump water heaters** (`aosmith-hpwh-hpt-series`): series + gallons + 3-digit
+    series ("HPTS-66 210" style). Source: A. O. Smith heat-pump service handbook (Series 210 table) and hotwater.com
+    product pages. Without the series: `aosmith-hpwh-hpt`, `low`. FPTU / FHPT / SHPT / PHPT / State HPxX unchanged.
+  - **Bryant / Carrier-built 3xx furnaces** (`bryant-furnace-3xx-full`): the four letters after the heating size
+    (brand-name code, series letter, two variation letters), from the "Model number nomenclature" in Bryant product data
+    PDS312A / PDS310A. The shorter rule is now `low`.
+  Each new rule has made-up tests (`node scripts/test_decoders.js`: 751 pass).
+- **Reader (`app/decode-ui.js`, the "how sure" step, models only).** A model that fits a full-length format whose last
+  part is a 3-digit series (`sn`), and that only one read saw, was offered and never filled in, even when other reads
+  saw the same model stopping right before the series. Those cut-short reads now back the full value
+  (`seriesCut`): it is filled in, marked *check* (never sure).
+
+**Method.** Published build (e8d00c3) vs this build, every photo read in a fresh page with the nightly runner. The
+published build's results on the 212 earlier job photos, the HEIC set, the 510 px set and the 2 owner photos came from
+the 2026-12-23 night run (a 20-photo spot check tonight reproduced 20 of 20). The published build was read tonight on
+the 90 job photos labelled this morning and on the 10 shared samples. This build was read once on every set (the
+reader change was added after the first 212 job photos and the first 14 HEIC photos had been read; it only acts when
+the picked model fits a format with a series part, so every photo with such a read was read again with the final
+build). Every photo whose result differed was read twice more with each build, alternating; the last repeat of each
+build is the one counted.
+
+**Results** (right / readable fields; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos (212) | 84/211 → 86/211 (ws 4 → 2) | 122/208 → 122/208 (ws 1 → 1) |
+| owner job photos labelled 2026-12-23 morning (90) | 42/89 → 42/89 (ws 5 → 5) | 52/88 → 52/88 (ws 4 → 4) |
+| real2 (53 HEIC photos) | 25/51 → 25/51 (ws 0 → 0) | 27/49 → 27/49 (ws 1 → 1) |
+| 510 px set (66) | 8/61 → 8/61 (ws 0 → 0) | 13/53 → 14/53* (ws 2 → 2) |
+| owner photos (2) | 2/2 → 2/2 | 1/2 → 1/2 |
+| shared samples (10) | 6/10 → 6/10 (ws 0 → 0) | 8/10 → 8/10 (ws 0 → 0) |
+
+The same in every repeat read: two State water-heater models now filled in and right (*check*; before: blank, the full
+model only offered); one A. O. Smith heat-pump model and one Bryant furnace model that were cut short and shown as
+**sure** are now marked *check* (still cut short). Total right 390 → 393 (+2 from the change, +1 run-to-run);
+wrong-but-sure models on the job photos 9 → 7.
+\* One serial that both builds read either way from run to run (1 of 2 repeats right with this build, 0 of 2 with the
+published one); not this change (Lennox, no format touched).
+
+Time to first result (bench.py, 4× CPU throttle, 6 photos — 2 job photos, 2 HEIC, one 510 px, one synthetic — each
+read twice per build, alternating, with another helper's runs on the same 2 CPUs): median 16.0 s → 16.6 s (+4 %, sum
++4 %; within run-to-run spread — the same HEIC photo varied 32–52 s between reads of one build). The change is data plus
+one check over reads already made.
+
+Synthetic plates (fresh seeds 20261230 / 20261231, 45 + 30 tilted) were generated; none of their models or serials fits
+any format changed here (checked against both the old and new rules), and they were not read by both builds this run
+(time).
+
+**Not done this run (no manufacturer source found, or no read to act on):** older ICP outdoor (HSA6/HCA9) and furnace
+(C8MPT) nomenclature — only the current ICP identification guides were found; Carrier FC8S, CK5A, 552A (reads two
+non-look-alike characters off), Hi-Velocity, AmcorAire, older Fujitsu ASU/AOU, Daikin ductless and Nordyne serials.
+Carrier 24ABB3 / 310JAV and Bradford White "E…" prefix cases are label conventions (the job sheet sometimes keeps the
+MODEL line, sometimes the PRODUCT line), not reader errors.

@@ -62,6 +62,140 @@
    ],
    "notes": "Number of stored codes isn't stated. Holding 1-4 s starts the 60 s dissipation test instead; 30 s or more sets code 6.",
    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/IM-FE5B-03.pdf (Table 2 - Dissipation Board Test Button Functions, p. 12)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-mxz-c-multizone-outdoor"
+   ],
+   "prefixes": [
+    "MXZ2C20NA",
+    "MXZ3C24NA",
+    "MXZ3C30NA",
+    "MXZ4C36NA",
+    "MXZ5C42NA"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Indoor OPERATION INDICATOR lamp + beeper (outdoor failure mode recall)",
+   "how": [
+    "Enter failure mode recall on an indoor unit's wireless remote (see that indoor unit's manual).",
+    "Aim at the indoor unit and set 77 F (25 C) with the TEMP buttons.",
+    "Lamp ON 3 s, then 0.5 s blinks with beeps = outdoor fault; count 2+ cycles and look it up in the outdoor recall table.",
+    "Release failure mode recall afterward."
+   ],
+   "clear": [
+    "After repair, delete the memorized fault using the indoor-unit recall procedure, then release recall."
+   ],
+   "notes": "Unit keeps the last fault that happened, even after the live LED code clears.",
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MXZ-NA4_SERVICE_.pdf (12-2 Failure mode recall function)"
+  },
+  {
+   "equipmentIds": [
+    "nordyne-furnace-g6r-utec"
+   ],
+   "prefixes": [
+    "G6RA",
+    "G6RK",
+    "G6RC",
+    "G6RD",
+    "G6RL"
+   ],
+   "status": "current-only",
+   "where": "Red STATUS LED on the furnace control",
+   "how": [
+    "Look through the blower-door sight glass (or remove the door) with power on: the red LED flash count shows the fault that is present now.",
+    "The flash pattern stops when the fault clears; no recall procedure is described."
+   ],
+   "notes": "Installation instructions describe live flash codes only (LED repeats until the fault clears; lockout resets by opening the thermostat 10 s or after 1 hour).",
+   "source": "https://files.rheem.com/LiteratureArchive/707874.pdf (Sequence of operation and status light table)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-fit"
+   ],
+   "prefixes": [
+    "DC6VS",
+    "DC9VSA",
+    "DH6VS",
+    "DH7VSA",
+    "AXV6S",
+    "AXV9SA",
+    "AZV6SA",
+    "AZV7SA",
+    "GXV6S",
+    "GXV9SA",
+    "GZV6SA",
+    "GZV7SA"
+   ],
+   "status": "last-n",
+   "count": 6,
+   "where": "Outdoor control 3-digit display (Screen 1) and the communicating thermostat",
+   "how": [
+    "At the outdoor control board hold RECALL about 5 s to reach Screen 1.",
+    "Press RECALL repeatedly to scroll the six most recent faults, newest first.",
+    "Press LEARN to return to Screen 0 (current fault)."
+   ],
+   "notes": "Same Fit-platform display as the R-410A DX6VS/DZ6VSA units.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/3P761829-3B.pdf (Mode display table: Fault Code History - 6 recent faults stored)"
+  },
+  {
+   "equipmentIds": [
+    "trane-furnace-ux2-dx2-vs-inducer"
+   ],
+   "prefixes": [
+    "AUX2",
+    "TUX2",
+    "ADX2",
+    "TDX2"
+   ],
+   "status": "last-n",
+   "count": 4,
+   "where": "Red LitePort LED on the furnace control",
+   "how": [
+    "Cycle power to the furnace.",
+    "Count the red flashes: up to 4 stored codes, newest first, 2 s apart (green LED solid during replay)."
+   ],
+   "clear": [
+    "Power up with G energized, then apply R to W1 three times within 6 s; the red LED lights 2 s to confirm."
+   ],
+   "notes": "Solid-red codes are not stored/replayed.",
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CD19D8-20_12012011 (Fault code recovery)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-ids2-bova"
+   ],
+   "prefixes": [
+    "BOVA24HDN1",
+    "BOVA36HDN1",
+    "BOVA48HDN1",
+    "BOVA60HDN1"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Outdoor board LED display (CHECK button item 23)",
+   "how": [
+    "Press CHECK on the outdoor board repeatedly until item 23 (Last Fault Code) shows; its value follows after 1 s."
+   ],
+   "notes": "Display returns to normal 20 s after the last press.",
+   "source": "https://www.bosch-homecomfort.com/ca/media/country_pool/service/technical_guides/bosch_ids2.0_bova-bva_service_manual_external_rev3.pdf (11.4 Check point values, item 23)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-ids-ultra-r454b"
+   ],
+   "prefixes": [
+    "BOVB36MTB",
+    "BOVB60MTB"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Outdoor board LED display (CHECK button item 3)",
+   "how": [
+    "Press CHECK on the outdoor board until item 3 (System last fault code) shows; its value follows after 1 s."
+   ],
+   "notes": "Display returns to normal 20 s after the last press.",
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/ids_ultra_series_service_external_en_09.2026.pdf (10.4 Check point values, item 3)"
   }
  ]
 }

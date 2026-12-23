@@ -848,6 +848,74 @@
      ]
     },
     {
+     "id": "bryant-furnace-3xx-full",
+     "label": "Bryant / Carrier-built gas furnace, 3xx nomenclature with the brand / series / variation letters (e.g. 312AAV036070ADJA)",
+     "type": "Gas furnace",
+     "re": "^(?<series>3\\d{2}[A-Z]{3})(?<cool>0(?:24|30|36|42|48|60|66))(?<input>0[2-9]\\d|1[0-5]\\d)(?<brandname>[A-Z])(?<sletter>[A-Z])(?<var>[A-Z]{2})",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "*": "Bryant furnace"
+       }
+      },
+      "cool": {
+       "label": "Cooling airflow size",
+       "map": {
+        "024": "2 ton",
+        "030": "2.5 ton",
+        "036": "3 ton",
+        "042": "3.5 ton",
+        "048": "4 ton",
+        "060": "5 ton",
+        "066": "5.5 ton"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "brandname": {
+       "label": "Brand name code",
+       "map": {
+        "A": "Common unit",
+        "*": "Brand code (not decoded)"
+       }
+      },
+      "sletter": {
+       "label": "Series letter (not decoded)"
+      },
+      "var": {
+       "label": "Variation (not decoded)"
+      }
+     },
+     "confidence": "medium",
+     "source": "Bryant 355AAV product data unit sizes 042040 ... 060120 (input in BTUH); Bryant 315AAV066155 spec sheet; Bryant product data PDS312A.45.6 and PDS310A.45.7 'Model number nomenclature' (type code, model code, electrical supply, cooling size, heating size, brand name, series letter, variations; example 312AAV066135AEJA)",
+     "tests": [
+      {
+       "in": "312AAV066135AEJA",
+       "fields": {
+        "Cooling airflow size": "5.5 ton",
+        "Heating input": "135,000 BTU/h",
+        "Brand name code": "Common unit"
+       }
+      },
+      {
+       "in": "310JAV048110ACKA",
+       "fields": {
+        "Cooling airflow size": "4 ton"
+       }
+      },
+      {
+       "in": "315AAV060100BAKA",
+       "fields": {
+        "Heating input": "100,000 BTU/h"
+       }
+      }
+     ],
+     "notes": "Only the full model with the four letters after the heating size is a strong fit; the shorter form (bryant-furnace-3xx) is 'low', so a read cut short before the letters is filled as 'check' at most."
+    },
+    {
      "id": "bryant-furnace-3xx",
      "label": "Bryant gas furnace, 1990s-2000s nomenclature (e.g. 315AAV, 340MAV, 355AAV)",
      "type": "Gas furnace",
@@ -876,7 +944,7 @@
        "kind": "kbtu"
       }
      },
-     "confidence": "medium",
+     "confidence": "low",
      "source": "Bryant 355AAV product data unit sizes 042040 ... 060120 (input in BTUH); Bryant 315AAV066155 spec sheet",
      "tests": [
       {
@@ -892,7 +960,8 @@
         "Heating input": "155,000 BTU/h"
        }
       }
-     ]
+     ],
+     "notes": "Set to low (Dec 2026): the full model carries four more letters (bryant-furnace-3xx-full); a read that stops after the heating size is the model cut short, so it can only be filled as 'check'."
     },
     {
      "id": "carrier-fancoil-sizecode",

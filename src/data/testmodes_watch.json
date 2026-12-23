@@ -74,6 +74,81 @@
     "5MXC"
    ],
    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/COR-SVX001B-EN_07242026.pdf"
+  },
+  {
+   "equipmentId": "mitsubishi-mxz-c-multizone-outdoor",
+   "prefixes": [
+    "MXZ2C20NA",
+    "MXZ3C24NA",
+    "MXZ3C30NA",
+    "MXZ4C36NA",
+    "MXZ5C42NA"
+   ],
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MXZ-NA4_SERVICE_.pdf (model list, chapter 12)"
+  },
+  {
+   "equipmentId": "aosmith-atmospheric-honeywell-thermopile",
+   "prefixes": [
+    "GS630OCT",
+    "GS640OCT",
+    "GS640BCT",
+    "GS650BRT",
+    "GS650BCT",
+    "GS650RCT",
+    "GS640BCS",
+    "GS650BCS",
+    "GS630OCS",
+    "GSX40BCT",
+    "GSX50BRT",
+    "GSX50BCT"
+   ],
+   "source": "https://www.StateWaterHeaters.com/lit/spec/res-gas/uef/SRGSS00115.pdf (State ProLine atmospheric spec sheet: thermopile-powered electronic gas control with LED status indicator; 'X' = 10-year version)"
+  },
+  {
+   "equipmentId": "daikin-fit",
+   "prefixes": [
+    "DC6VS",
+    "DC9VSA",
+    "DH6VS",
+    "DH7VSA",
+    "AXV6S",
+    "AXV9SA",
+    "AZV6SA",
+    "AZV7SA",
+    "GXV6S",
+    "GXV9SA",
+    "GZV6SA",
+    "GZV7SA"
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/3P761829-3B.pdf (Goodman GXV6S/GZV6SA/GZV7SA/GXV9SA); same table in 3P761829-1B (Daikin DC6VS/DH6VS/DH7VSA/DC9VSA) and 3P761829-2B (Amana AXV6S/AZV6SA/AZV7SA/AXV9SA) - R-32 side-discharge inverter outdoor units on the same Fit control: identical E11-E58/Eb/Ed troubleshooting table and 7-segment mode display"
+  },
+  {
+   "equipmentId": "trane-furnace-ux2-dx2-vs-inducer",
+   "prefixes": [
+    "AUX2",
+    "TUX2",
+    "ADX2",
+    "TDX2"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CD19D8-20_12012011 (model list, cover)"
+  },
+  {
+   "equipmentId": "bosch-ids2-bova",
+   "prefixes": [
+    "BOVA24HDN1",
+    "BOVA36HDN1",
+    "BOVA48HDN1",
+    "BOVA60HDN1"
+   ],
+   "source": "https://www.bosch-homecomfort.com/ca/media/country_pool/service/technical_guides/bosch_ids2.0_bova-bva_service_manual_external_rev3.pdf (model list)"
+  },
+  {
+   "equipmentId": "bosch-ids-ultra-r454b",
+   "prefixes": [
+    "BOVB36MTB",
+    "BOVB60MTB"
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/ids_ultra_series_service_external_en_09.2026.pdf (models & part numbers)"
   }
  ],
  "modes": [
@@ -185,6 +260,260 @@
    ],
    "exit": "Reconnect the sensor and cycle power.",
    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/COR-SVX001B-EN_07242026.pdf (Refrigerant Detection System Verification, p. 17)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-mxz-c-multizone-outdoor"
+   ],
+   "prefixes": [
+    "MXZ2C20NA",
+    "MXZ3C24NA",
+    "MXZ3C30NA",
+    "MXZ4C36NA",
+    "MXZ5C42NA"
+   ],
+   "name": "Auto line correcting (SW871 piping/wiring check)",
+   "purpose": "Outdoor unit finds and corrects crossed indoor-unit wiring vs. piping (A/B/C… ports); also confirms wiring after a board replacement.",
+   "steps": [
+    "Outdoor air must be above 32 F, both stop valves open, and indoor-outdoor wiring correct.",
+    "Power on and wait at least 1 minute.",
+    "Press SW871 on the outdoor control board without touching live parts. LED1 and LED2 steady with LED3 (green) blinking once = checking (10-20 min).",
+    "Result: LED1 on, LED2 off, LED3 on = done (corrected or already right). LED1/2/3 each blinking once = check failed; confirm valves open and lines not kinked.",
+    "To see the last result later: hold SW871 more than 5 s (shown about 30 s): 1 blink each = nothing corrected, 3 blinks each = lines were corrected."
+   ],
+   "exit": "Press SW871 again to cancel or to finish (all three LEDs return to LED1+LED2 on, LED3 off).",
+   "warnings": [
+    "Line voltage present on the outdoor board.",
+    "Indoor units won't run while the check is active."
+   ],
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MXZ-NA4_SERVICE_.pdf (11-2 Auto line correcting)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-mxz-c-multizone-outdoor"
+   ],
+   "prefixes": [
+    "MXZ2C20NA",
+    "MXZ3C24NA",
+    "MXZ3C30NA",
+    "MXZ4C36NA",
+    "MXZ5C42NA"
+   ],
+   "name": "Outdoor failure mode recall (via indoor remote)",
+   "purpose": "Reads the outdoor unit's memorized fault through an indoor head even after the outdoor LEDs have cleared.",
+   "steps": [
+    "Put an indoor unit's remote into failure mode recall (procedure is in that indoor unit's service manual).",
+    "Aim at the indoor unit and use TEMP buttons to set 77 F (25 C); 2 short beeps = received.",
+    "Lamp OFF = outdoor normal. Lamp ON 3 s, then blinking every 0.5 s with beeps = outdoor fault.",
+    "Count the blinks over at least 2 cycles and look them up in the outdoor recall table (not the live LED table)."
+   ],
+   "exit": "Release failure mode recall as described in the indoor manual; the unit won't run normally until you do.",
+   "warnings": [
+    "After repair, delete the memorized fault (indoor manual procedure) or the last fault stays stored."
+   ],
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MXZ-NA4_SERVICE_.pdf (12-2 Failure mode recall function, items 2-3)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-fit"
+   ],
+   "prefixes": [
+    "DC6VS",
+    "DC9VSA",
+    "DH6VS",
+    "DH7VSA",
+    "AXV6S",
+    "AXV9SA",
+    "AZV6SA",
+    "AZV7SA",
+    "GXV6S",
+    "GXV9SA",
+    "GZV6SA",
+    "GZV7SA"
+   ],
+   "name": "Fault code history (Screen 1, last 6) - R-32 models",
+   "purpose": "Shows the six most recent faults on the outdoor unit's 3-digit display.",
+   "steps": [
+    "At the outdoor control board (Screen 0 = current fault), hold RECALL about 5 s until the first digit shows Screen 1.",
+    "Press RECALL to step from the newest stored code to older ones (six kept)."
+   ],
+   "exit": "Press LEARN to go back to Screen 0.",
+   "warnings": [
+    "Line voltage and inverter capacitors inside the outdoor control box; R-32 (A2L) unit - follow the manual's A2L service precautions."
+   ],
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/3P761829-3B.pdf (Setting The Mode Display - Fault Code History Navigation, pp. 48-50)"
+  },
+  {
+   "equipmentIds": [
+    "daikin-fit"
+   ],
+   "prefixes": [
+    "DC6VS",
+    "DC9VSA",
+    "DH6VS",
+    "DH7VSA",
+    "AXV6S",
+    "AXV9SA",
+    "AZV6SA",
+    "AZV7SA",
+    "GXV6S",
+    "GXV9SA",
+    "GZV6SA",
+    "GZV7SA"
+   ],
+   "name": "System start-up test - R-32 models",
+   "purpose": "Required first-start check of settings and operation (about 5-7 minutes); the outdoor unit shows E11 until it has run.",
+   "steps": [
+    "Turn off the electric heat or gas furnace first.",
+    "Start SYSTEM TEST from the communicating thermostat's setup screens (charge verification can be picked instead; it runs the system test first).",
+    "Wait for the thermostat to report success; if an error code shows, fix it and restart the test."
+   ],
+   "exit": "Ends by itself; E11 clears once the test completes.",
+   "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/3P761829-3B.pdf (Step 3. System Start-up Test; troubleshooting table code 11/E11)"
+  },
+  {
+   "equipmentIds": [
+    "trane-furnace-ux2-dx2-vs-inducer"
+   ],
+   "prefixes": [
+    "AUX2",
+    "TUX2",
+    "ADX2",
+    "TDX2"
+   ],
+   "name": "Fault code recovery (last 4 at power-up)",
+   "purpose": "Replays the last four stored fault codes on the red LED when power is applied.",
+   "steps": [
+    "Turn power off at the furnace switch, then back on.",
+    "Watch the red LED: up to 4 codes flash, newest first, with a 2 s gap between codes; the green LED stays on solid during the replay.",
+    "Solid-red codes are not replayed."
+   ],
+   "exit": "Ends by itself; the green LED then returns to its normal slow/fast flash.",
+   "warnings": [
+    "To erase the 4 stored codes: power up with G energized, then apply R to W1 three times within 6 s; red LED on 2 s confirms."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CD19D8-20_12012011 (Fault code recovery / fault code reset)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-ids2-bova"
+   ],
+   "prefixes": [
+    "BOVA24HDN1",
+    "BOVA36HDN1",
+    "BOVA48HDN1",
+    "BOVA60HDN1"
+   ],
+   "name": "Check button - live values and last fault code",
+   "purpose": "Steps through live readings (temps, pressures, EEV, current, voltage) and shows the last fault code (item 23).",
+   "steps": [
+    "Press CHECK on the outdoor board once: the display shows the item number, then its value after 1 s.",
+    "Press CHECK again to go to the next item (0 = capacity, 1 = mode, 7 = liquid temp, 3 = coil temp, 9/10 = suction/head pressure ... 23 = last fault code, 24 = software).",
+    "Tip from the manual: liquid temp (7) minus coil temp (3) gives subcooling within about 2 F of gauges."
+   ],
+   "exit": "Display returns to normal 20 s after the last press.",
+   "warnings": [
+    "Line voltage and inverter capacitors on the outdoor board."
+   ],
+   "source": "https://www.bosch-homecomfort.com/ca/media/country_pool/service/technical_guides/bosch_ids2.0_bova-bva_service_manual_external_rev3.pdf (11.4 Check point values, table 26)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-ids2-bova"
+   ],
+   "prefixes": [
+    "BOVA24HDN1",
+    "BOVA36HDN1",
+    "BOVA48HDN1",
+    "BOVA60HDN1"
+   ],
+   "name": "Force mode (charge mode, cooling)",
+   "purpose": "Runs the compressor at 100% in cooling to check superheat/subcooling and charge.",
+   "steps": [
+    "Let the start-up phase finish, then press FORCE on the outdoor board for 1 s.",
+    "Display shows |-- with compressor Hz while forced.",
+    "If it does not enter, wait a few minutes and try again."
+   ],
+   "exit": "Press FORCE again to quit right away; otherwise it quits by itself after 2 hours.",
+   "source": "https://www.bosch-homecomfort.com/ca/media/country_pool/service/technical_guides/bosch_ids2.0_bova-bva_service_manual_external_rev3.pdf (10.2.2 Force mode operation)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-ids2-bova"
+   ],
+   "prefixes": [
+    "BOVA24HDN1",
+    "BOVA36HDN1",
+    "BOVA48HDN1",
+    "BOVA60HDN1"
+   ],
+   "name": "Manual defrost",
+   "purpose": "Starts a defrost cycle to test defrost operation.",
+   "steps": [
+    "Unit must have a heat call and have run at least 8 minutes.",
+    "Hold FORCE on the inverter board for 6 s.",
+    "Defrost starts in about 40 s; display shows dF and it ends by itself.",
+    "Wait 5 minutes before repeating."
+   ],
+   "exit": "Ends automatically; display returns to running speed.",
+   "source": "https://www.bosch-homecomfort.com/ca/media/country_pool/service/technical_guides/bosch_ids2.0_bova-bva_service_manual_external_rev3.pdf (10.2.1 Defrost operation - manual defrost)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-ids-ultra-r454b"
+   ],
+   "prefixes": [
+    "BOVB36MTB",
+    "BOVB60MTB"
+   ],
+   "name": "Check button - live values and last fault (IDS Ultra)",
+   "purpose": "Steps through live readings; item 3 is the system's last fault code, item 4 subcooling, item 5 superheat.",
+   "steps": [
+    "Press CHECK on the outdoor board: the item number shows, then its value after 1 s.",
+    "Press CHECK again for the next item (0 capacity, 1 mode, 2 compressor Hz, 3 last fault, 4 subcooling, 5 superheat, 15/16 suction/head pressure ...)."
+   ],
+   "exit": "Display returns to normal 20 s after the last press.",
+   "warnings": [
+    "Hazardous voltage on the outdoor board; R-454B (A2L) unit."
+   ],
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/ids_ultra_series_service_external_en_09.2026.pdf (10.4 Check point values)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-ids-ultra-r454b"
+   ],
+   "prefixes": [
+    "BOVB36MTB",
+    "BOVB60MTB"
+   ],
+   "name": "Force mode (charge mode, IDS Ultra)",
+   "purpose": "Holds the compressor at the charge-mode speed (46 Hz on 3-ton, 60 Hz on 4/5-ton in cooling) to check superheat/subcooling.",
+   "steps": [
+    "With the compressor running, press FORCE on the outdoor board for 1 s.",
+    "Display shows |-- with compressor Hz; read charge once it reaches the table speed.",
+    "If it does not enter, wait a few minutes and try again."
+   ],
+   "exit": "Press FORCE again, or it quits by itself after 2 hours.",
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/ids_ultra_series_service_external_en_09.2026.pdf (9.5.3 Force mode operation, table 12)"
+  },
+  {
+   "equipmentIds": [
+    "bosch-ids-ultra-r454b"
+   ],
+   "prefixes": [
+    "BOVB36MTB",
+    "BOVB60MTB"
+   ],
+   "name": "Manual defrost (IDS Ultra)",
+   "purpose": "Starts a defrost cycle to check defrost operation.",
+   "steps": [
+    "Heat call present and running at least 10 minutes.",
+    "Hold FORCE on the inverter board 6 s.",
+    "Defrost starts in about 60 s (display dF) and ends by itself.",
+    "Wait 5 minutes before repeating."
+   ],
+   "exit": "Ends automatically.",
+   "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/ids_ultra_series_service_external_en_09.2026.pdf (9.5.1 Defrost - manual defrost)"
   }
  ],
  "none": [

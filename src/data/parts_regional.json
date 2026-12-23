@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19",
+ "checked": "2026-12-23",
  "notes": "Regional/independent HVAC, plumbing-hydronic and hearth supply houses. 'brands' = names found on the distributor's own line card / brands page / manufacturer page given in 'how' (often parts & accessories, not necessarily equipment; stock varies by branch). brandIds map to app brand ids. statesVerified=false means the branch list could not be read (JS map / blocked): 'states' is then empty (see 'region', taken from the company's own description) or a best-known footprint that should be confirmed on the distributor's locator. country is US unless 'country' is given. Distributors marked type 'Factory-owned stores' are OEM channels.",
  "distributors": [
   {
@@ -100,7 +100,7 @@
     "york"
    ],
    "how": "https://www.aprsupply.com/Brands ; https://www.aprsupply.com/Locations",
-   "note": "Large brands index: ICP (Heil, Tempstar, Comfortmaker, Arcoaire, Day & Night), Allied (Armstrong Air, AirEase, Ducane, Concord, Magic-Pak), Goodman/Janitrol, Luxaire, Nortek (Intertherm, Miller, Maytag), Fujitsu, boilers & water heaters (Burnham, Weil-McLain, Lochinvar, Bosch/Buderus, Navien, Noritz, A. O. Smith, Bradford White, Rheem), John Wood. Many entries are parts lines.",
+   "note": "Large brands index: ICP (Heil, Tempstar, Comfortmaker, Arcoaire, Day & Night), Allied (Armstrong Air, AirEase, Ducane, Concord, Magic-Pak), Goodman/Janitrol, Luxaire, Nortek (Intertherm, Miller, Maytag), Fujitsu, boilers & water heaters (Burnham, Weil-McLain, Lochinvar, Bosch/Buderus, Navien, Noritz, A. O. Smith, Bradford White, Rheem), John Wood. Many entries are parts lines. APR announced (Nov 2025) a plan to acquire McArdle & Walsh, extending it into the Baltimore market.",
    "statesSource": "https://www.aprsupply.com/Locations"
   },
   {
@@ -695,7 +695,7 @@
     "AK",
     "MT"
    ],
-   "statesVerified": false,
+   "statesVerified": true,
    "region": "Pacific Northwest",
    "type": "HVAC distributor",
    "brands": [
@@ -727,7 +727,8 @@
     "trane"
    ],
    "how": "https://www.gensco.com/brands",
-   "note": "Trane / American Standard / Ameristar / RunTru and Mitsubishi Electric distributor; also stocks hearth (Heat & Glo, Napoleon), water heaters (Rinnai, Navien) and Reznor. States per owner/known branch footprint — verify on gensco.com/locations (JS page)."
+   "note": "Trane / American Standard / Ameristar / RunTru and Mitsubishi Electric distributor; also stocks hearth (Heat & Glo, Napoleon), water heaters (Rinnai, Navien) and Reznor. Brands page (2026-12-23) also lists Mars, Google Nest Pro, Honeywell.",
+   "statesSource": "https://www.gensco.com/locations (map data, 26 branches: WA, OR, ID, MT, AK; checked 2026-12-23)"
   },
   {
    "name": "Gustave A. Larson Company",
@@ -1469,9 +1470,11 @@
    "states": [
     "WA",
     "OR",
+    "MT",
+    "ID",
     "AK"
    ],
-   "statesVerified": false,
+   "statesVerified": true,
    "region": "Pacific Northwest",
    "type": "HVAC distributor",
    "brands": [
@@ -1507,7 +1510,8 @@
     "white-rodgers"
    ],
    "how": "https://thermalsupplyinc.com/wp-content/uploads/2025/08/Thermal-Supply-Line-Card-2025.pdf ; https://thermalsupplyinc.com/branch-locator/ ; https://shop.thermalsupplyinc.com/brandsupplier/daikin-ductless",
-   "note": "Goodman / Amana / Daikin (incl. Daikin ductless) distributor; Lochinvar, ECR, Beckett; Bard. Branch locator is a JS map; states not machine-verified."
+   "note": "Goodman / Amana / Daikin (incl. Daikin ductless) distributor; Lochinvar, ECR, Beckett; Bard. Branches in WA, OR, MT, ID and AK (locator checked 2026-12-23).",
+   "statesSource": "https://thermalsupplyinc.com/branch-locator/ (locator data, 23 branches + Vancouver WA distribution center; checked 2026-12-23)"
   },
   {
    "name": "Trane Supply",
@@ -2030,7 +2034,7 @@
   },
   {
    "name": "Home Comfort Parts",
-   "url": "https://www.homecomfortparts.com",
+   "url": null,
    "states": [
     "CA"
    ],
