@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "2c17f96964b4";
+const VERSION = "90160f3c5d45";
 const PRECACHE = [
   ["./", "00869b8f68318c70", 62961],
   ["./about-tab.js", "ed6ded279fd74755", 12235],
@@ -64,7 +64,7 @@ const PRECACHE = [
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/geo-us.json", "eeef93e994f8825f", 1879032],
   ["./tools/lineset-tool.js", "8505d0e320430b8e", 29347],
-  ["./tools/lineset.json", "8e3aeb3842f8b334", 223476],
+  ["./tools/lineset.json", "b4049bf01ba27006", 291625],
   ["./tools/parts-branches.json", "7f5c1217367ec0eb", 1377269],
   ["./tools/parts-regional.json", "a0c95076ed0f5fed", 47498],
   ["./tools/parts-sources.json", "c9fd96e53c247937", 125411],
@@ -74,7 +74,7 @@ const PRECACHE = [
   ["./tools/recalls.js", "76ecf3386ef5dec9", 10088],
   ["./tools/recalls.json", "774bc289a82d3e21", 303526],
   ["./tools/startup-tool.js", "74208b69928f6c9c", 9886],
-  ["./tools/startup.json", "ec73bd1383cbc4ed", 119399],
+  ["./tools/startup.json", "61d0571e7685f326", 217140],
   ["./tools/warranty.json", "8476e82a639d9d4b", 21090],
   ["./tools/xref-tool.js", "c1fdeb8bd8b88ef6", 3839],
   ["./tools/xref.json", "4bdd4afe299add25", 3315121],
