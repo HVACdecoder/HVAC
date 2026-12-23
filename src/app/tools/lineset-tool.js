@@ -84,6 +84,11 @@
     else if (m === 'manual' && rate === null) res.need = res.need || 'This manual puts the line-set adder on the model\'s spec/tabular data sheet. Enter its oz/ft.';
     else if (rate === null && !res.need) res.need = 'Enter the oz/ft from this unit\'s installation manual.';
     if (!ok(fc) && !res.need && res.kind !== 'ctrl') res.need = 'Enter the factory-charged line length from the manual.';
+    // Values that change with unit size: never fall back to one size's numbers when no size is picked
+    if (!res.need && res.kind !== 'ctrl' && src.caps && !cap && !ok(inp.ozft) && !ok(inp.fc)) {
+      var sig = {}; Object.keys(src.caps).forEach(function (k) { var c = src.caps[k] || {}; sig[JSON.stringify([c.add, c.nc, c.fc])] = 1; });
+      if (Object.keys(sig).length > 1) res.need = 'Pick the unit size — this manual gives different charge values for different sizes.';
+    }
 
     if (ok(L) && L > 0 && rate !== null && ok(fc) && res.kind !== 'ctrl') {
       var oz;
@@ -102,6 +107,7 @@
       }
       if (src.fcSize && inp.liq && inp.liq !== src.fcSize && m !== 'total' && m !== 'nocharge' && !ok(inp.ozft) && !(src.add && src.add['*']))
         res.info.push('The factory charge assumes ' + fc + ' ft of ' + src.fcSize + '" liquid line.');
+      if (ok(src.rmMax) && oz < -src.rmMax && !ok(inp.fc) && !ok(inp.ozft)) { oz = -src.rmMax; res.info.push('The manual caps removal at ' + src.rmMax + ' oz for short line sets.'); }
       oz = r1(oz);
       res.oz = oz; res.kind = oz > 0.04 ? 'add' : oz < -0.04 ? 'remove' : 'none';
     }
@@ -109,8 +115,8 @@
     var g = src.guide ? guides[src.guide] : null, rise = ok(inp.rise) ? Math.abs(inp.rise) : 0, pos = inp.pos || 'same';
     var max = cap && ok(cap.max) ? cap.max : src.max;
     if (ok(L) && ok(src.min) && L < src.min) res.warn.push('Under the minimum line length of ' + src.min + ' ft.');
-    if (ok(L) && ok(max) && L > max) res.warn.push('Over the maximum line length: ' + L + ' ft > ' + max + ' ft' + (src.multi ? ' per indoor unit' : '') + '.');
-    if (ok(L) && ok(src.maxPer) && L > src.maxPer) res.warn.push('Over ' + src.maxPer + ' ft to one indoor unit.');
+    if (ok(L) && ok(max) && L > max) res.warn.push('Over the maximum ' + (src.multi ? 'total piping' : 'line') + ' length: ' + L + ' ft > ' + max + ' ft.');
+    if (ok(src.maxPer)) { if (src.multi) res.info.push('Max ' + src.maxPer + ' ft of piping to any one indoor unit.'); else if (ok(L) && L > src.maxPer) res.warn.push('Over ' + src.maxPer + ' ft to one indoor unit.'); }
     if (ok(L) && !ok(max) && ok(src.maxEq) && L > src.maxEq) res.warn.push('Over the maximum equivalent length of ' + src.maxEq + ' ft (fittings add more).');
     else if (ok(src.maxEq)) res.info.push('Max equivalent length ' + src.maxEq + ' ft — count elbows and fittings.');
     if (g && ok(g.maxEq) && ok(L) && L > g.maxEq) res.warn.push('Over the ' + g.maxEq + ' ft maximum total equivalent length in the long-line guide.');

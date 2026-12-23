@@ -128,7 +128,7 @@ def main():
             check('Fujitsu AOUH36LUAS1: (100−66)×0.43 = 14.6 oz', r and r['r']['oz'] == 14.6, r)
             r = mcalc('mitsubishi-electric', 'MUZ-FH12NA', {'len': 45, 'liq': '1/4', 'cap': '12'})
             check('Mitsubishi FH12 (OCR\'d manual): (45−25)×0.324 = 6.5 oz', r and r['r']['oz'] == 6.5, r)
-            r = mcalc('nordyne', 'FT4BG036', {'len': 40, 'liq': '3/8'})
+            r = mcalc('nordyne', 'FT4BI036', {'len': 40, 'liq': '3/8'})  # FT4BG removed in the accuracy review (its Table 4 contradicts 0.52 oz/ft)
             check('Nordyne iQ Drive: (40−15)×0.52 = 13 oz', r and r['r']['oz'] == 13, r)
             r = mcalc('samsung', 'AC030JXADCHAA', {'len': 75, 'liq': '3/8'})
             check('Samsung AC030JXADCH: (75−25)×0.237 = 11.9 oz', r and r['r']['oz'] == 11.9, r)

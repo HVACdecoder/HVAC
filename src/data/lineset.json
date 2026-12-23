@@ -1,5 +1,5 @@
 {
- "_about": "Line set charge data for the Line set charge tool. Every number was read from the manufacturer document in u (page pg). Fields: b brand id, s series, p model prefixes (A-Z0-9), t split|ductless, ref refrigerant, fc factory-charged length ft (nc for ductless no-charge length), add oz/ft by liquid OD (\"*\" = one rate for any liquid size the manual allows), addS oz/ft by liquid then suction OD, m method: beyond=(L-fc)*rate for L>fc, both=(L-fc)*rate add or remove, total=rate*L-fcOz, nocharge=(L-nc)*rate for L>nc never remove, ctrl=control calculates, manual=adder only in another document; max/maxEq actual/equivalent max ft, vert max vertical ft (vAbove/vBelow outdoor above/below indoor), ll long-line length threshold, llV vertical threshold, guide long-line guide id, caps per-capacity (kBtu) overrides, min minimum length, cch crankcase heater threshold ft, liqMax largest liquid OD, req extra requirements, note free text.",
+ "_about": "Line set charge data for the Line set charge tool. Every number was read from the manufacturer document in u (page pg). Fields: b brand id, s series, p model prefixes (A-Z0-9), t split|ductless, ref refrigerant, fc factory-charged length ft (nc for ductless no-charge length), add oz/ft by liquid OD (\"*\" = one rate for any liquid size the manual allows), addS oz/ft by liquid then suction OD, m method: beyond=(L-fc)*rate for L>fc, both=(L-fc)*rate add or remove, total=rate*L-fcOz, nocharge=(L-nc)*rate for L>nc never remove, ctrl=control calculates, manual=adder only in another document; max/maxEq actual/equivalent max ft, vert max vertical ft (vAbove/vBelow outdoor above/below indoor), ll long-line length threshold, llV vertical threshold, guide long-line guide id, caps per-capacity (kBtu) overrides, min minimum length, cch crankcase heater threshold ft, liqMax largest liquid OD, req extra requirements, note free text. rmMax most oz the manual allows removing for a short line set.",
  "built": "2026-12-22",
  "rules": [
   {
@@ -2249,9 +2249,6 @@
    "b": "daikin",
    "s": "DZ20VC / DV35FE / DV59FE / DV47FE",
    "p": [
-    "DV35FECC14",
-    "DV47FECD14",
-    "DV59FECD14",
     "DZ20VC0"
    ],
    "t": "split",
@@ -4368,7 +4365,7 @@
    "vBelow": 50,
    "cch": 80,
    "llAbove": 10,
-   "note": "Some sizes need extra charge even at 15 ft — see the 15 ft line-set charge table in the manual."
+   "note": "Table 1: the 13 SEER size 18 ships with 3.15 lb but needs 4.2 lb with a 15 ft line set — add 1.05 lb (16.8 oz) on top of the line-set adjustment. Other sizes: factory charge = required charge at 15 ft."
   },
   {
    "id": "icp-r2a3",
@@ -5740,13 +5737,10 @@
   {
    "id": "allied-4shp13lb",
    "b": "allied",
-   "s": "4SHP13LB",
+   "s": "4SHP14 / 4SHP15",
    "p": [
-    "4SHP13LB",
-    "4SHP13LE",
     "4SHP14",
-    "4SHP15LE",
-    "4SHP16LE"
+    "4SHP15"
    ],
    "t": "split",
    "ref": "R-410A",
@@ -6029,14 +6023,11 @@
   {
    "id": "allied-4hp13l",
    "b": "allied",
-   "s": "4HP13L",
+   "s": "4HP14 / 4HP15",
    "p": [
-    "4HP13B",
-    "4HP13L",
     "4HP14B",
     "4HP14L",
-    "4HP15L",
-    "4HP16L"
+    "4HP15L"
    ],
    "t": "split",
    "ref": "R-410A",
@@ -6448,19 +6439,19 @@
    },
    "m": "beyond",
    "caps": {
-    "24": {
+    "2": {
      "max": 98,
      "vert": 49
     },
-    "36": {
+    "3": {
      "max": 98,
      "vert": 49
     },
-    "48": {
+    "4": {
      "max": 164,
      "vert": 98
     },
-    "60": {
+    "5": {
      "max": 164,
      "vert": 98
     }
@@ -6488,19 +6479,19 @@
    },
    "m": "beyond",
    "caps": {
-    "24": {
+    "2": {
      "max": 98,
      "vert": 49
     },
-    "36": {
+    "3": {
      "max": 98,
      "vert": 49
     },
-    "48": {
+    "4": {
      "max": 164,
      "vert": 98
     },
-    "60": {
+    "5": {
      "max": 164,
      "vert": 98
     }
@@ -7175,10 +7166,10 @@
    "add": {
     "3/8": 0.6
    },
-   "m": "both",
+   "m": "nocharge",
    "maxEq": 100,
    "vertEq": 50,
-   "note": "Max line equivalent length 100 ft, max vertical equivalent length 50 ft; allowed vertical separation drops with total equivalent length (Table 2)."
+   "note": "Max line equivalent length 100 ft, max vertical equivalent length 50 ft; allowed vertical separation drops with total equivalent length (Table 2). Factory charge covers 15 ft; under 15 ft no adjustment (worksheet step e = 0)."
   },
   {
    "id": "bosch-ids-bovb18",
@@ -7197,10 +7188,10 @@
    "add": {
     "3/8": 0.6
    },
-   "m": "both",
+   "m": "nocharge",
    "maxEq": 100,
    "vertEq": 50,
-   "note": "Max line equivalent length 100 ft, max vertical equivalent length 50 ft; allowed vertical separation drops with total equivalent length (Table 2)."
+   "note": "Max line equivalent length 100 ft, max vertical equivalent length 50 ft; allowed vertical separation drops with total equivalent length (Table 2). Factory charge covers 15 ft; under 15 ft no adjustment (worksheet step e = 0)."
   },
   {
    "id": "bosch-ids-1-0-bova",
@@ -7218,10 +7209,10 @@
    "add": {
     "3/8": 0.6
    },
-   "m": "both",
+   "m": "nocharge",
    "maxEq": 100,
    "vertEq": 50,
-   "note": "Max line equivalent length 100 ft, max vertical equivalent length 50 ft; allowed vertical separation drops with total equivalent length (Table 2)."
+   "note": "Max line equivalent length 100 ft, max vertical equivalent length 50 ft; allowed vertical separation drops with total equivalent length (Table 2). Factory charge covers 15 ft; under 15 ft no adjustment (worksheet step e = 0)."
   },
   {
    "id": "bosch-ids-light-plus",
@@ -7243,7 +7234,8 @@
     "3/8": 0.59
    },
    "m": "both",
-   "note": "Bosch: if the line set is shorter than 25 ft the adder is negative — recover that amount. Allowed vertical separation depends on total equivalent length (Refrigerant Piping Limits table)."
+   "note": "Bosch: if the line set is shorter than 25 ft the adder is negative — recover that amount. Allowed vertical separation depends on total equivalent length (Refrigerant Piping Limits table). Under 15 ft recover only 6 oz.",
+   "rmMax": 6
   },
   {
    "id": "bosch-ids-premium-connected",
@@ -7265,7 +7257,8 @@
     "3/8": 0.59
    },
    "m": "both",
-   "note": "Bosch: if the line set is shorter than 25 ft the adder is negative — recover that amount. Allowed vertical separation depends on total equivalent length (Refrigerant Piping Limits table)."
+   "note": "Bosch: if the line set is shorter than 25 ft the adder is negative — recover that amount. Allowed vertical separation depends on total equivalent length (Refrigerant Piping Limits table). Under 15 ft recover only 6 oz.",
+   "rmMax": 6
   },
   {
    "id": "bosch-ids-ultra",
@@ -7285,7 +7278,8 @@
     "3/8": 0.59
    },
    "m": "both",
-   "note": "Bosch: if the line set is shorter than 25 ft the adder is negative — recover that amount. Allowed vertical separation depends on total equivalent length (Refrigerant Piping Limits table)."
+   "note": "Bosch: if the line set is shorter than 25 ft the adder is negative — recover that amount. Allowed vertical separation depends on total equivalent length (Refrigerant Piping Limits table). Under 15 ft recover only 6 oz.",
+   "rmMax": 6
   },
   {
    "id": "bosch-ids-edge",
@@ -7306,7 +7300,9 @@
    },
    "m": "both",
    "max": 164,
-   "vert": 98
+   "vert": 98,
+   "rmMax": 6,
+   "note": "Under 15 ft recover only 6 oz."
   },
   {
    "id": "bosch-ids-edge-max",
@@ -7327,7 +7323,9 @@
    },
    "m": "both",
    "max": 164,
-   "vert": 98
+   "vert": 98,
+   "rmMax": 6,
+   "note": "Under 15 ft recover only 6 oz."
   },
   {
    "id": "mitsubishi-electric-suz-ka09-12-15",
@@ -7353,11 +7351,31 @@
    "m": "nocharge"
   },
   {
-   "id": "mitsubishi-electric-suz-ka18-36",
+   "id": "mitsubishi-electric-suz-ka18",
    "b": "mitsubishi-electric",
-   "s": "SUZ-KA18–36",
+   "s": "SUZ-KA18",
    "p": [
-    "SUZKA18NA2TH",
+    "SUZKA18NA2TH"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/M_SUZ-KA18-36NA_H_2_INSTALL_VG79A964H01_11-18.pdf",
+   "pg": 4,
+   "doc": "SUZ-KA18-36NA2 Install Manual",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "max": 100,
+   "note": "No extra charge up to 25 ft; then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "vert": 50
+  },
+  {
+   "id": "mitsubishi-electric-suz-ka24-36",
+   "b": "mitsubishi-electric",
+   "s": "SUZ-KA24 / KA30 / KA36",
+   "p": [
     "SUZKA24NA2TH",
     "SUZKA30NA2TH",
     "SUZKA36NA2TH"
@@ -7368,30 +7386,13 @@
    "ref": "R-410A",
    "nc": 25,
    "add": {
-    "*": 0.216
-   },
-   "caps": {
-    "18": {
-     "max": 100,
-     "vert": 50
-    },
-    "24": {
-     "max": 100,
-     "vert": 100
-    },
-    "30": {
-     "max": 100,
-     "vert": 100
-    },
-    "36": {
-     "max": 100,
-     "vert": 100
-    }
+    "*": 0.538
    },
    "max": 100,
-   "note": "Additional charge per the table on this page (R410A) beyond 25 ft. Max 10 bends.",
+   "note": "No extra charge up to 25 ft; then 2.69 oz each 5 ft (50 g/m) = 0.538 oz/ft. Max 10 bends.",
    "t": "ductless",
-   "m": "nocharge"
+   "m": "nocharge",
+   "vert": 100
   },
   {
    "id": "mitsubishi-electric-msy-gs-msz-gs-muy-gs-muz-gs",
@@ -7424,24 +7425,103 @@
    "m": "nocharge"
   },
   {
-   "id": "mitsubishi-electric-msz-fs-muz-fs",
+   "id": "mitsubishi-electric-msz-fs-muz-fs-6",
    "b": "mitsubishi-electric",
-   "s": "MSZ-FS/MUZ-FS",
+   "s": "MSZ-FS/MUZ-FS — 6k",
    "p": [
     "MSZFS06NAU1",
-    "MSZFS09NAU1",
-    "MSZFS12NAU1",
-    "MSZFS15NAU1",
-    "MSZFS18NAU1",
-    "MUZFS",
     "MUZFS06NAHU1",
-    "MUZFS06NAU1",
+    "MUZFS06NAU1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FS06-18NA-U1_INSTALL_JG79J820H01_07-20.pdf",
+   "pg": 2,
+   "doc": "MSZ-FS/MUZ-FS Install Manual (JG79J820H01)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 65,
+   "vert": 40
+  },
+  {
+   "id": "mitsubishi-electric-msz-fs-muz-fs-9",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-FS/MUZ-FS — 9k",
+   "p": [
+    "MSZFS09NAU1",
     "MUZFS09NAHU1",
-    "MUZFS09NAU1",
+    "MUZFS09NAU1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FS06-18NA-U1_INSTALL_JG79J820H01_07-20.pdf",
+   "pg": 2,
+   "doc": "MSZ-FS/MUZ-FS Install Manual (JG79J820H01)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 65,
+   "vert": 40
+  },
+  {
+   "id": "mitsubishi-electric-msz-fs-muz-fs-12",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-FS/MUZ-FS — 12k",
+   "p": [
+    "MSZFS12NAU1",
     "MUZFS12NAHU1",
-    "MUZFS12NAU1",
+    "MUZFS12NAU1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FS06-18NA-U1_INSTALL_JG79J820H01_07-20.pdf",
+   "pg": 2,
+   "doc": "MSZ-FS/MUZ-FS Install Manual (JG79J820H01)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 65,
+   "vert": 40
+  },
+  {
+   "id": "mitsubishi-electric-msz-fs-muz-fs-15",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-FS/MUZ-FS — 15k",
+   "p": [
+    "MSZFS15NAU1",
     "MUZFS15NAHU1",
-    "MUZFS15NAU1",
+    "MUZFS15NAU1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FS06-18NA-U1_INSTALL_JG79J820H01_07-20.pdf",
+   "pg": 2,
+   "doc": "MSZ-FS/MUZ-FS Install Manual (JG79J820H01)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 100,
+   "vert": 50
+  },
+  {
+   "id": "mitsubishi-electric-msz-fs-muz-fs-18",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-FS/MUZ-FS — 18k",
+   "p": [
+    "MSZFS18NAU1",
     "MUZFS18NAHU1",
     "MUZFS18NAU1"
    ],
@@ -7453,27 +7533,26 @@
    "add": {
     "*": 0.216
    },
-   "caps": {
-    "6": {
-     "max": 65,
-     "vert": 40
-    },
-    "9": {
-     "max": 65,
-     "vert": 40
-    },
-    "12": {
-     "max": 65,
-     "vert": 40
-    },
-    "15": {
-     "max": 100,
-     "vert": 50
-    },
-    "18": {
-     "max": 100,
-     "vert": 50
-    }
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 100,
+   "vert": 50
+  },
+  {
+   "id": "mitsubishi-electric-msz-fs-muz-fs",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-FS/MUZ-FS",
+   "p": [
+    "MUZFS"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FS06-18NA-U1_INSTALL_JG79J820H01_07-20.pdf",
+   "pg": 2,
+   "doc": "MSZ-FS/MUZ-FS Install Manual (JG79J820H01)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.216
    },
    "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft. Max 10 bends.",
    "t": "ductless",
@@ -7484,10 +7563,10 @@
    "b": "mitsubishi-electric",
    "s": "MXZ-2C20/3C24/3C30NAHZ4, MXZ-5C42NA4",
    "p": [
-    "MXZ2C20NAHZ4U1",
-    "MXZ3C24NAHZ4U1",
-    "MXZ3C30NAHZ4U1",
-    "MXZ5C42NA4U1"
+    "MXZ2C20NAHZ4",
+    "MXZ3C24NAHZ4",
+    "MXZ3C30NAHZ4",
+    "MXZ5C42NA4"
    ],
    "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MXZ-C--NAH%28Z%294_INSTALL_VG79N193H01.pdf",
    "pg": 2,
@@ -7574,13 +7653,16 @@
    "m": "nocharge"
   },
   {
-   "id": "daikin-19-series-wall-mount-cooling-only-ftk-rk-",
+   "id": "daikin-rx-rk-09-12nmvju-rxl09-12qmvju",
    "b": "daikin",
-   "s": "19 Series wall mount cooling only (FTK/RK) / 19 Series wall mount (FTX/RX NMVJU)",
+   "s": "RX/RK09-12NMVJU, RXL09-12QMVJU",
    "p": [
-    "FTK",
-    "FTX",
-    "RXL"
+    "RK09N",
+    "RK12N",
+    "RX09N",
+    "RX12N",
+    "RXL09Q",
+    "RXL12Q"
    ],
    "u": "https://daikinac.com/docs/default-source/19-series-wall-mount---cooling-only/im-rx-rxn-rk-rkn_nmvju-rxl_qmvju.pdf",
    "pg": 5,
@@ -7591,39 +7673,76 @@
     "*": 0.21
    },
    "min": 10,
-   "caps": {
-    "9": {
-     "max": 65.6
-    },
-    "12": {
-     "max": 65.6
-    },
-    "15": {
-     "max": 98.5
-    },
-    "18": {
-     "max": 98.5
-    },
-    "24": {
-     "max": 98.5
-    }
-   },
    "note": "RXN/RKN09/12: max 49-1/4 ft. Check the max height for the model on this page.",
    "t": "ductless",
-   "m": "nocharge"
+   "m": "nocharge",
+   "max": 65.6,
+   "vert": 49.2
   },
   {
-   "id": "daikin-fdmq-ducted-concealed-polara-wall-mount-c",
+   "id": "daikin-rxn-rkn-09-12nmvju",
    "b": "daikin",
-   "s": "FDMQ ducted concealed / Polara wall mount cooling only / Emura wall mount (FTXJ) / Vista ceiling cassette (FFQ/FCQ) / Polara wall mount (FTX/RX WVJU9)",
+   "s": "RXN/RKN09-12NMVJU",
    "p": [
-    "FCQ",
-    "FDMQ",
-    "FFQ",
-    "FTK",
-    "FTX",
-    "FTXJ",
-    "RXJ"
+    "RKN09N",
+    "RKN12N",
+    "RXN09N",
+    "RXN12N"
+   ],
+   "u": "https://daikinac.com/docs/default-source/19-series-wall-mount---cooling-only/im-rx-rxn-rk-rkn_nmvju-rxl_qmvju.pdf",
+   "pg": 5,
+   "doc": "19 Series wall mount cooling only Installation Manual (im-rx-rxn-rk-rkn nmvju-rxl qmvju)",
+   "ref": "R-410A",
+   "nc": 32.8,
+   "add": {
+    "*": 0.21
+   },
+   "min": 10,
+   "note": "RXN/RKN09/12: max 49-1/4 ft. Check the max height for the model on this page.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 49.2,
+   "vert": 39.4
+  },
+  {
+   "id": "daikin-rx-rk-rxn-rkn-18-24nmvju-rxl15qmvju",
+   "b": "daikin",
+   "s": "RX/RK/RXN/RKN18-24NMVJU, RXL15QMVJU",
+   "p": [
+    "RK18N",
+    "RK24N",
+    "RKN18N",
+    "RKN24N",
+    "RX18N",
+    "RX24N",
+    "RXL15Q",
+    "RXN18N",
+    "RXN24N"
+   ],
+   "u": "https://daikinac.com/docs/default-source/19-series-wall-mount---cooling-only/im-rx-rxn-rk-rkn_nmvju-rxl_qmvju.pdf",
+   "pg": 5,
+   "doc": "19 Series wall mount cooling only Installation Manual (im-rx-rxn-rk-rkn nmvju-rxl qmvju)",
+   "ref": "R-410A",
+   "nc": 32.8,
+   "add": {
+    "*": 0.21
+   },
+   "min": 10,
+   "note": "RXN/RKN09/12: max 49-1/4 ft. Check the max height for the model on this page.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 98.5,
+   "vert": 65.6
+  },
+  {
+   "id": "daikin-rx15-18-24-rxl15-wmvju9",
+   "b": "daikin",
+   "s": "RX15/18/24WMVJU9, RXL15WMVJU9",
+   "p": [
+    "RX15W",
+    "RX18W",
+    "RX24W",
+    "RXL15W"
    ],
    "u": "https://daikinac.com/docs/default-source/daikin-fdmq-ducted-concealed/im-im_rx15-36_rk30-36.pdf",
    "pg": 5,
@@ -7636,63 +7755,57 @@
    "min": 10,
    "max": 98.5,
    "vert": 65.6,
-   "caps": {
-    "15": {
-     "add": 0.21
-    },
-    "18": {
-     "add": 0.21
-    },
-    "24": {
-     "add": 0.21
-    },
-    "30": {
-     "add": 0.32
-    },
-    "36": {
-     "add": 0.32
-    }
-   },
-   "note": "RX30/36 and RK30/36 use 0.32 oz/ft (30 g/m); smaller sizes 0.21 oz/ft (20 g/m).",
+   "note": "No extra charge up to 32-3/4 ft; then 0.21 oz/ft (20 g/m). Liquid 1/4\".",
    "t": "ductless",
    "m": "nocharge"
   },
   {
-   "id": "daikin-lv-series-wall-mount-ftxs-rxs-lvju",
+   "id": "daikin-rx30-36-rk30-36-rxl18-24-wmvju9",
    "b": "daikin",
-   "s": "LV Series wall mount (FTXS/RXS LVJU)",
+   "s": "RX30/36, RK30/36, RXL18/24WMVJU9",
    "p": [
-    "FTKS",
-    "FTXS",
-    "RKS",
-    "RXS"
+    "RK30W",
+    "RK36W",
+    "RX30W",
+    "RX36W",
+    "RXL18W",
+    "RXL24W"
    ],
-   "u": "https://daikinac.com/docs/default-source/lv-series-wall-mount/im_rxm09-12wvju9.pdf",
+   "u": "https://daikinac.com/docs/default-source/daikin-fdmq-ducted-concealed/im-im_rx15-36_rk30-36.pdf",
    "pg": 5,
-   "doc": "LV Series wall mount Installation Manual (im rxm09-12wvju9)",
+   "doc": "FDMQ ducted concealed Installation Manual (im-im rx15-36 rk30-36)",
    "ref": "R-410A",
-   "nc": 49.2,
+   "nc": 32.8,
    "add": {
-    "*": 0.22
+    "*": 0.32
    },
    "min": 10,
-   "max": 82,
+   "max": 98.5,
    "vert": 65.6,
+   "note": "No extra charge up to 32-3/4 ft; then 0.32 oz/ft (30 g/m). Liquid 1/4\".",
    "t": "ductless",
    "m": "nocharge"
   },
   {
    "id": "daikin-fdma-ducted-rxp",
    "b": "daikin",
-   "s": "FDMA ducted (RXP)",
+   "s": "RXF/RKF09-12BVJU9, RXT/RXP/RXV09-12AVJU9 (R-32)",
    "p": [
-    "FDMA",
-    "RXP"
+    "RKF09B",
+    "RKF12B",
+    "RXF09B",
+    "RXF12B",
+    "RXP09A",
+    "RXP12A",
+    "RXT09A",
+    "RXT12A",
+    "RXV09A",
+    "RXV12A"
    ],
    "u": "https://daikinac.com/docs/default-source/fdma/im-rxp-09-12-avju9.pdf",
    "pg": 6,
    "doc": "FDMA ducted Installation Manual (im-rxp-09-12-avju9)",
-   "ref": "R-410A",
+   "ref": "R-32",
    "nc": 49.2,
    "add": {
     "*": 0.22
@@ -7706,15 +7819,27 @@
   {
    "id": "daikin-fdma-ducted-rxp-2",
    "b": "daikin",
-   "s": "FDMA ducted (RXP)",
+   "s": "RXF/RKF18-24BVJU9, RXT/RXP15-24AVJU9, RXV/RKV30-36AVJU9 (R-32)",
    "p": [
-    "FDMA",
-    "RXP"
+    "RKF18B",
+    "RKF24B",
+    "RKV30A",
+    "RKV36A",
+    "RXF18B",
+    "RXF24B",
+    "RXP15A",
+    "RXP18A",
+    "RXP24A",
+    "RXT15A",
+    "RXT18A",
+    "RXT24A",
+    "RXV30A",
+    "RXV36A"
    ],
    "u": "https://daikinac.com/docs/default-source/fdma/im-rxp-15-18-24-avju9.pdf",
    "pg": 6,
    "doc": "FDMA ducted Installation Manual (im-rxp-15-18-24-avju9)",
-   "ref": "R-410A",
+   "ref": "R-32",
    "nc": 49.2,
    "add": {
     "*": 0.22
@@ -7726,14 +7851,11 @@
    "m": "nocharge"
   },
   {
-   "id": "daikin-mxs-multi-zone",
+   "id": "daikin-2mxs-multi-zone",
    "b": "daikin",
-   "s": "MXS multi-zone",
+   "s": "2MXS18 multi-zone",
    "p": [
-    "2MXS",
-    "3MXS",
-    "4MXS",
-    "5MXS"
+    "2MXS"
    ],
    "u": "https://daikinac.com/docs/default-source/mxs-series-multi-zone-(2-3-4-or-5-zones)/im-2-3-4mxs_nmvju.pdf",
    "pg": 11,
@@ -7743,17 +7865,81 @@
     "*": 0.21
    },
    "multi": 1,
-   "note": "Multi-zone: extra charge only for TOTAL piping beyond the figure listed for the outdoor unit on this page.",
+   "note": "Multi-zone: extra 0.21 oz/ft (20 g/m) for TOTAL piping of all rooms beyond 98-3/8 ft.",
    "t": "ductless",
-   "m": "nocharge"
+   "m": "nocharge",
+   "nc": 98.4
   },
   {
-   "id": "lg-ls-hsv5",
-   "b": "lg",
-   "s": "LS-HSV5",
+   "id": "daikin-3mxs-4mxs-multi-zone",
+   "b": "daikin",
+   "s": "3MXS24 / 4MXS36 multi-zone",
    "p": [
-    "LS090HSV5",
-    "LS120HSV5",
+    "3MXS",
+    "4MXS"
+   ],
+   "u": "https://daikinac.com/docs/default-source/mxs-series-multi-zone-(2-3-4-or-5-zones)/im-2-3-4mxs_nmvju.pdf",
+   "pg": 11,
+   "doc": "MXS multi-zone Installation Manual (im-2-3-4mxs nmvju)",
+   "ref": "R-410A",
+   "add": {
+    "*": 0.21
+   },
+   "multi": 1,
+   "note": "Multi-zone: extra 0.21 oz/ft (20 g/m) for TOTAL piping of all rooms beyond 131-5/8 ft.",
+   "t": "ductless",
+   "m": "nocharge",
+   "nc": 131.6
+  },
+  {
+   "id": "lg-ls-hsv5-9",
+   "b": "lg",
+   "s": "LS-HSV5 — 9k",
+   "p": [
+    "LS090HSV5"
+   ],
+   "u": "https://media.us.lg.com/asset/e5e94476-5d53-4a9f-998f-8abe52169f92/IM_Single-Zone-High-Efficiency-Standard-Wall-Mount_06_21_24-pdf.pdf",
+   "pg": 10,
+   "doc": "LS-HSV5 Installation Manual: Single Zone High Efficiency Standard Wall Mount 06 21 24",
+   "ref": "R-410A",
+   "min": 9.8,
+   "nc": 41,
+   "add": {
+    "*": 0.22
+   },
+   "note": "LS090/120HSV5: no extra charge up to 41 ft; LS181HSV5: 24.6 ft. Equivalent length = actual + 0.3 m per bend.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 82,
+   "vert": 49.2
+  },
+  {
+   "id": "lg-ls-hsv5-12",
+   "b": "lg",
+   "s": "LS-HSV5 — 12k",
+   "p": [
+    "LS120HSV5"
+   ],
+   "u": "https://media.us.lg.com/asset/e5e94476-5d53-4a9f-998f-8abe52169f92/IM_Single-Zone-High-Efficiency-Standard-Wall-Mount_06_21_24-pdf.pdf",
+   "pg": 10,
+   "doc": "LS-HSV5 Installation Manual: Single Zone High Efficiency Standard Wall Mount 06 21 24",
+   "ref": "R-410A",
+   "min": 9.8,
+   "nc": 41,
+   "add": {
+    "*": 0.22
+   },
+   "note": "LS090/120HSV5: no extra charge up to 41 ft; LS181HSV5: 24.6 ft. Equivalent length = actual + 0.3 m per bend.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 82,
+   "vert": 49.2
+  },
+  {
+   "id": "lg-ls-hsv5-18",
+   "b": "lg",
+   "s": "LS-HSV5 — 18k",
+   "p": [
     "LS181HSV5"
    ],
    "u": "https://media.us.lg.com/asset/e5e94476-5d53-4a9f-998f-8abe52169f92/IM_Single-Zone-High-Efficiency-Standard-Wall-Mount_06_21_24-pdf.pdf",
@@ -7761,49 +7947,24 @@
    "doc": "LS-HSV5 Installation Manual: Single Zone High Efficiency Standard Wall Mount 06 21 24",
    "ref": "R-410A",
    "min": 9.8,
-   "caps": {
-    "9": {
-     "nc": 41,
-     "add": 0.22,
-     "max": 82,
-     "vert": 49.2
-    },
-    "12": {
-     "nc": 41,
-     "add": 0.22,
-     "max": 82,
-     "vert": 49.2
-    },
-    "18": {
-     "nc": 24.6,
-     "add": 0.38,
-     "max": 114.8,
-     "vert": 49.2
-    }
-   },
    "nc": 24.6,
    "add": {
-    "*": 0.22
+    "*": 0.38
    },
    "note": "LS090/120HSV5: no extra charge up to 41 ft; LS181HSV5: 24.6 ft. Equivalent length = actual + 0.3 m per bend.",
    "t": "ductless",
-   "m": "nocharge"
+   "m": "nocharge",
+   "max": 114.8,
+   "vert": 49.2
   },
   {
-   "id": "lg-ls-hev2-ls-hfv3-ls-hxv2",
+   "id": "lg-ls-hev2-ls-hfv3-ls-hxv2-9",
    "b": "lg",
-   "s": "LS-HEV2/LS-HFV3/LS-HXV2",
+   "s": "LS-HEV2/LS-HFV3/LS-HXV2 — 9k",
    "p": [
     "LS090HEV2",
     "LS090HFV3",
-    "LS090HXV2",
-    "LS120HEV2",
-    "LS120HFV3",
-    "LS120HXV2",
-    "LS180HEV2",
-    "LS180HFV3",
-    "LS240HEV2",
-    "LS240HFV3"
+    "LS090HXV2"
    ],
    "u": "https://media.us.lg.com/asset/23dbda25-6bdd-45bf-935b-4bf7029fa7dc/IM_Single-Zone-Mega-Wall-Mounted-Installation-Manual_06_21_24-pdf.pdf",
    "pg": 10,
@@ -7814,44 +7975,85 @@
    "add": {
     "*": 0.22
    },
-   "caps": {
-    "9": {
-     "add": 0.22,
-     "max": 49.2,
-     "vert": 23
-    },
-    "12": {
-     "add": 0.22,
-     "max": 49.2,
-     "vert": 23
-    },
-    "18": {
-     "add": 0.26,
-     "max": 65.6,
-     "vert": 32.8
-    },
-    "24": {
-     "add": 0.26,
-     "max": 65.6,
-     "vert": 32.8
-    }
-   },
    "t": "ductless",
-   "m": "nocharge"
+   "m": "nocharge",
+   "max": 49.2,
+   "vert": 23
   },
   {
-   "id": "gree-sapphire",
+   "id": "lg-ls-hev2-ls-hfv3-ls-hxv2-12",
+   "b": "lg",
+   "s": "LS-HEV2/LS-HFV3/LS-HXV2 — 12k",
+   "p": [
+    "LS120HEV2",
+    "LS120HFV3",
+    "LS120HXV2"
+   ],
+   "u": "https://media.us.lg.com/asset/23dbda25-6bdd-45bf-935b-4bf7029fa7dc/IM_Single-Zone-Mega-Wall-Mounted-Installation-Manual_06_21_24-pdf.pdf",
+   "pg": 10,
+   "doc": "LS-HEV2/LS-HFV3/LS-HXV2 Installation Manual: Single Zone Mega Wall Mounted Installation Manual 06 21 24",
+   "ref": "R-410A",
+   "min": 9.8,
+   "nc": 24.6,
+   "add": {
+    "*": 0.22
+   },
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 49.2,
+   "vert": 23
+  },
+  {
+   "id": "lg-ls-hev2-ls-hfv3-ls-hxv2-18",
+   "b": "lg",
+   "s": "LS-HEV2/LS-HFV3/LS-HXV2 — 18k",
+   "p": [
+    "LS180HEV2",
+    "LS180HFV3"
+   ],
+   "u": "https://media.us.lg.com/asset/23dbda25-6bdd-45bf-935b-4bf7029fa7dc/IM_Single-Zone-Mega-Wall-Mounted-Installation-Manual_06_21_24-pdf.pdf",
+   "pg": 10,
+   "doc": "LS-HEV2/LS-HFV3/LS-HXV2 Installation Manual: Single Zone Mega Wall Mounted Installation Manual 06 21 24",
+   "ref": "R-410A",
+   "min": 9.8,
+   "nc": 24.6,
+   "add": {
+    "*": 0.26
+   },
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 65.6,
+   "vert": 32.8
+  },
+  {
+   "id": "lg-ls-hev2-ls-hfv3-ls-hxv2-24",
+   "b": "lg",
+   "s": "LS-HEV2/LS-HFV3/LS-HXV2 — 24k",
+   "p": [
+    "LS240HEV2",
+    "LS240HFV3"
+   ],
+   "u": "https://media.us.lg.com/asset/23dbda25-6bdd-45bf-935b-4bf7029fa7dc/IM_Single-Zone-Mega-Wall-Mounted-Installation-Manual_06_21_24-pdf.pdf",
+   "pg": 10,
+   "doc": "LS-HEV2/LS-HFV3/LS-HXV2 Installation Manual: Single Zone Mega Wall Mounted Installation Manual 06 21 24",
+   "ref": "R-410A",
+   "min": 9.8,
+   "nc": 24.6,
+   "add": {
+    "*": 0.26
+   },
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 65.6,
+   "vert": 32.8
+  },
+  {
+   "id": "gree-sapphire-9",
    "b": "gree",
-   "s": "Sapphire",
+   "s": "Sapphire — 9k",
    "p": [
     "SAP09HP230V1AH",
-    "SAP09HP230V1AO",
-    "SAP12HP230V1AH",
-    "SAP12HP230V1AO",
-    "SAP18HP230V1AH",
-    "SAP18HP230V1AO",
-    "SAP24HP230V1AH",
-    "SAP24HP230V1AO"
+    "SAP09HP230V1AO"
    ],
    "u": "https://www.greecomfort.com/assets/our-products/sapphire/documents/sapphire-installation-manual-a.pdf",
    "pg": 23,
@@ -7862,49 +8064,174 @@
    "add": {
     "*": 0.21
    },
-   "caps": {
-    "9": {
-     "add": 0.21,
-     "max": 49,
-     "vert": 33
-    },
-    "12": {
-     "add": 0.21,
-     "max": 98,
-     "vert": 49
-    },
-    "18": {
-     "add": 0.54,
-     "max": 131,
-     "vert": 66
-    },
-    "24": {
-     "add": 0.54,
-     "max": 164,
-     "vert": 98
-    }
+   "note": "When the outdoor unit is more than 30 ft above the indoor unit, add an oil return bend every 20 ft of pipe.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 49,
+   "vert": 33
+  },
+  {
+   "id": "gree-sapphire-12",
+   "b": "gree",
+   "s": "Sapphire — 12k",
+   "p": [
+    "SAP12HP230V1AH",
+    "SAP12HP230V1AO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/sapphire/documents/sapphire-installation-manual-a.pdf",
+   "pg": 23,
+   "doc": "Gree Sapphire Installation Manual (Rev A)",
+   "ref": "R-410A",
+   "nc": 25,
+   "min": 10,
+   "add": {
+    "*": 0.21
    },
    "note": "When the outdoor unit is more than 30 ft above the indoor unit, add an oil return bend every 20 ft of pipe.",
    "t": "ductless",
-   "m": "nocharge"
+   "m": "nocharge",
+   "max": 98,
+   "vert": 49
   },
   {
-   "id": "gree-vireo-plus",
+   "id": "gree-sapphire-18",
    "b": "gree",
-   "s": "Vireo Plus",
+   "s": "Sapphire — 18k",
+   "p": [
+    "SAP18HP230V1AH",
+    "SAP18HP230V1AO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/sapphire/documents/sapphire-installation-manual-a.pdf",
+   "pg": 23,
+   "doc": "Gree Sapphire Installation Manual (Rev A)",
+   "ref": "R-410A",
+   "nc": 25,
+   "min": 10,
+   "add": {
+    "*": 0.54
+   },
+   "note": "When the outdoor unit is more than 30 ft above the indoor unit, add an oil return bend every 20 ft of pipe.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 131,
+   "vert": 66
+  },
+  {
+   "id": "gree-sapphire-24",
+   "b": "gree",
+   "s": "Sapphire — 24k",
+   "p": [
+    "SAP24HP230V1AH",
+    "SAP24HP230V1AO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/sapphire/documents/sapphire-installation-manual-a.pdf",
+   "pg": 23,
+   "doc": "Gree Sapphire Installation Manual (Rev A)",
+   "ref": "R-410A",
+   "nc": 25,
+   "min": 10,
+   "add": {
+    "*": 0.54
+   },
+   "note": "When the outdoor unit is more than 30 ft above the indoor unit, add an oil return bend every 20 ft of pipe.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 164,
+   "vert": 98
+  },
+  {
+   "id": "gree-vireo-plus-9",
+   "b": "gree",
+   "s": "Vireo Plus — 9k",
    "p": [
     "VIR09HP115V1BH",
     "VIR09HP115V1BO",
     "VIR09HP230V1BH",
-    "VIR09HP230V1BO",
+    "VIR09HP230V1BO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/vireo-plus/documents/vireo-plus-installation-manual-b.pdf",
+   "pg": 23,
+   "doc": "Gree Vireo Plus Installation Manual (Rev B)",
+   "ref": "R-410A",
+   "nc": 25,
+   "min": 10,
+   "add": {
+    "*": 0.21
+   },
+   "note": "Max line length/elevation by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-vireo-plus-12",
+   "b": "gree",
+   "s": "Vireo Plus — 12k",
+   "p": [
     "VIR12HP115V1BH",
     "VIR12HP115V1BO",
     "VIR12HP230V1BH",
-    "VIR12HP230V1BO",
+    "VIR12HP230V1BO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/vireo-plus/documents/vireo-plus-installation-manual-b.pdf",
+   "pg": 23,
+   "doc": "Gree Vireo Plus Installation Manual (Rev B)",
+   "ref": "R-410A",
+   "nc": 25,
+   "min": 10,
+   "add": {
+    "*": 0.21
+   },
+   "note": "Max line length/elevation by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-vireo-plus-18",
+   "b": "gree",
+   "s": "Vireo Plus — 18k",
+   "p": [
     "VIR18HP230V1BH",
-    "VIR18HP230V1BO",
+    "VIR18HP230V1BO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/vireo-plus/documents/vireo-plus-installation-manual-b.pdf",
+   "pg": 23,
+   "doc": "Gree Vireo Plus Installation Manual (Rev B)",
+   "ref": "R-410A",
+   "nc": 25,
+   "min": 10,
+   "add": {
+    "*": 0.21
+   },
+   "note": "Max line length/elevation by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-vireo-plus-24",
+   "b": "gree",
+   "s": "Vireo Plus — 24k",
+   "p": [
     "VIR24HP230V1BH",
-    "VIR24HP230V1BO",
+    "VIR24HP230V1BO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/vireo-plus/documents/vireo-plus-installation-manual-b.pdf",
+   "pg": 23,
+   "doc": "Gree Vireo Plus Installation Manual (Rev B)",
+   "ref": "R-410A",
+   "nc": 25,
+   "min": 10,
+   "add": {
+    "*": 0.54
+   },
+   "note": "Max line length/elevation by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-vireo-plus-30",
+   "b": "gree",
+   "s": "Vireo Plus — 30k",
+   "p": [
     "VIR30HP230V1BH",
     "VIR30HP230V1BO"
    ],
@@ -7914,42 +8241,98 @@
    "ref": "R-410A",
    "nc": 25,
    "min": 10,
-   "caps": {
-    "9": {
-     "add": 0.21
-    },
-    "12": {
-     "add": 0.21
-    },
-    "18": {
-     "add": 0.21
-    },
-    "24": {
-     "add": 0.54
-    },
-    "30": {
-     "add": 0.54
-    },
-    "36": {
-     "add": 0.54
-    }
-   },
    "add": {
-    "*": 0.21
+    "*": 0.54
    },
    "note": "Max line length/elevation by size: see the \"Refrigerant line lengths\" table (page 6).",
    "t": "ductless",
    "m": "nocharge"
   },
   {
-   "id": "gree-multi21-plus",
+   "id": "gree-multi21-plus-18",
    "b": "gree",
-   "s": "Multi21 Plus",
+   "s": "Multi21 Plus — 18k",
    "p": [
-    "MULTI18HP230V1CO",
-    "MULTI24HP230V1CO",
-    "MULTI30HP230V1CO",
-    "MULTI36HP230V1CO",
+    "MULTI18HP230V1CO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/multi21-plus/documents/multi21-plus-installation-manual-c.pdf",
+   "pg": 34,
+   "doc": "Gree Multi21 Plus Installation Manual (Rev C)",
+   "ref": "R-410A",
+   "add": {
+    "*": 0.2
+   },
+   "multi": 1,
+   "note": "Multi-zone: extra charge only beyond the TOTAL piping length listed for the outdoor unit size.",
+   "t": "ductless",
+   "m": "nocharge",
+   "nc": 33
+  },
+  {
+   "id": "gree-multi21-plus-24",
+   "b": "gree",
+   "s": "Multi21 Plus — 24k",
+   "p": [
+    "MULTI24HP230V1CO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/multi21-plus/documents/multi21-plus-installation-manual-c.pdf",
+   "pg": 34,
+   "doc": "Gree Multi21 Plus Installation Manual (Rev C)",
+   "ref": "R-410A",
+   "add": {
+    "*": 0.2
+   },
+   "multi": 1,
+   "note": "Multi-zone: extra charge only beyond the TOTAL piping length listed for the outdoor unit size.",
+   "t": "ductless",
+   "m": "nocharge",
+   "nc": 98
+  },
+  {
+   "id": "gree-multi21-plus-30",
+   "b": "gree",
+   "s": "Multi21 Plus — 30k",
+   "p": [
+    "MULTI30HP230V1CO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/multi21-plus/documents/multi21-plus-installation-manual-c.pdf",
+   "pg": 34,
+   "doc": "Gree Multi21 Plus Installation Manual (Rev C)",
+   "ref": "R-410A",
+   "add": {
+    "*": 0.2
+   },
+   "multi": 1,
+   "note": "Multi-zone: extra charge only beyond the TOTAL piping length listed for the outdoor unit size.",
+   "t": "ductless",
+   "m": "nocharge",
+   "nc": 131
+  },
+  {
+   "id": "gree-multi21-plus-36",
+   "b": "gree",
+   "s": "Multi21 Plus — 36k",
+   "p": [
+    "MULTI36HP230V1CO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/multi21-plus/documents/multi21-plus-installation-manual-c.pdf",
+   "pg": 34,
+   "doc": "Gree Multi21 Plus Installation Manual (Rev C)",
+   "ref": "R-410A",
+   "add": {
+    "*": 0.2
+   },
+   "multi": 1,
+   "note": "Multi-zone: extra charge only beyond the TOTAL piping length listed for the outdoor unit size.",
+   "t": "ductless",
+   "m": "nocharge",
+   "nc": 131
+  },
+  {
+   "id": "gree-multi21-plus-42",
+   "b": "gree",
+   "s": "Multi21 Plus — 42k",
+   "p": [
     "MULTI42HP230V1CO"
    ],
    "u": "https://www.greecomfort.com/assets/our-products/multi21-plus/documents/multi21-plus-installation-manual-c.pdf",
@@ -7960,26 +8343,10 @@
     "*": 0.2
    },
    "multi": 1,
-   "caps": {
-    "18": {
-     "nc": 33
-    },
-    "24": {
-     "nc": 98
-    },
-    "30": {
-     "nc": 131
-    },
-    "36": {
-     "nc": 131
-    },
-    "42": {
-     "nc": 131
-    }
-   },
    "note": "Multi-zone: extra charge only beyond the TOTAL piping length listed for the outdoor unit size.",
    "t": "ductless",
-   "m": "nocharge"
+   "m": "nocharge",
+   "nc": 131
   },
   {
    "id": "gree-flexx",
@@ -8078,14 +8445,12 @@
    "m": "nocharge"
   },
   {
-   "id": "samsung-40-low-ambient-cooling-ac0dxsccf-aa-cxfs",
+   "id": "samsung-ac009-012dxsccg",
    "b": "samsung",
-   "s": "-40° Low Ambient Cooling (AC0DXSCCF/AA, CXFSCD) / Premium Residential/Light Commercial Outdoor Unit (AC0DXSCCG/AA, CXGSC",
+   "s": "AC009/012DXSCCG (R-32)",
    "p": [
-    "AC009DXSCCGAA",
-    "AC012DXSCCGAA",
-    "AC018DXADCGAA",
-    "AC018DXSCCFAA"
+    "AC009DXSCCG",
+    "AC012DXSCCG"
    ],
    "u": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/CAC+R32/ODU_Inst+Man/CAC_R32+ODU+Installation+Manual_AC0+09+12+DXSCCG_+AC018DXADCG_AC018DXSCCF_DB68-13024A-00_241004_ENGLISH.pdf",
    "pg": 36,
@@ -8095,23 +8460,50 @@
    "add": {
     "*": 0.161
    },
-   "caps": {
-    "9": {
-     "add": 0.161,
-     "max": 65.6
-    },
-    "12": {
-     "add": 0.161,
-     "max": 65.6
-    },
-    "18": {
-     "add": 0.108,
-     "max": 98.4
-    }
-   },
-   "note": "AC018DXADCG: +0.108 oz/ft up to 164 ft; AC018DXSCCF: +0.108 oz/ft up to 98.4 ft.",
+   "note": "No extra charge up to 24.6 ft; then 0.161 oz/ft (15 g/m) up to 65.6 ft.",
    "t": "ductless",
-   "m": "nocharge"
+   "m": "nocharge",
+   "max": 65.6
+  },
+  {
+   "id": "samsung-ac018dxadcg",
+   "b": "samsung",
+   "s": "AC018DXADCG (R-32)",
+   "p": [
+    "AC018DXADCG"
+   ],
+   "u": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/CAC+R32/ODU_Inst+Man/CAC_R32+ODU+Installation+Manual_AC0+09+12+DXSCCG_+AC018DXADCG_AC018DXSCCF_DB68-13024A-00_241004_ENGLISH.pdf",
+   "pg": 36,
+   "doc": "AC0 09 12 DXSCCG/AA, AC018DXADCG/AA, AC018DXSCCF/AA - English",
+   "ref": "R-32",
+   "nc": 24.6,
+   "add": {
+    "*": 0.108
+   },
+   "note": "No extra charge up to 24.6 ft; then 0.108 oz/ft (10 g/m) up to 164 ft.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 164
+  },
+  {
+   "id": "samsung-ac018dxsccf",
+   "b": "samsung",
+   "s": "AC018DXSCCF -40° low ambient cooling (R-32)",
+   "p": [
+    "AC018DXSCCF"
+   ],
+   "u": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/CAC+R32/ODU_Inst+Man/CAC_R32+ODU+Installation+Manual_AC0+09+12+DXSCCG_+AC018DXADCG_AC018DXSCCF_DB68-13024A-00_241004_ENGLISH.pdf",
+   "pg": 36,
+   "doc": "AC0 09 12 DXSCCG/AA, AC018DXADCG/AA, AC018DXSCCF/AA - English",
+   "ref": "R-32",
+   "nc": 24.6,
+   "add": {
+    "*": 0.108
+   },
+   "note": "No extra charge up to 24.6 ft; then 0.108 oz/ft (10 g/m) up to 98.4 ft.",
+   "t": "ductless",
+   "m": "nocharge",
+   "max": 98.4
   },
   {
    "id": "panasonic-e-exterios-e-rkua",
@@ -8177,13 +8569,32 @@
    "ref": "R-410A"
   },
   {
-   "id": "fujitsu-aouh18lj-24lj",
+   "id": "fujitsu-aouh18lmas1",
    "b": "fujitsu",
-   "s": "AOUH18LJ/24LJ",
+   "s": "AOUH18LMAS1 (18LJ)",
    "p": [
-    "AOUH09LMAS1",
-    "AOUH12LMAS1",
-    "AOUH18LMAS1",
+    "AOUH18LMAS1"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/W9379113069-0201_IM_En_AOUH18LJTA.pdf",
+   "pg": 4,
+   "doc": "AOUH-LMAS Installation Manual",
+   "add": {
+    "*": 0.43
+   },
+   "min": 17,
+   "max": 164,
+   "vert": 98,
+   "nc": 49,
+   "note": "Pre-charge length 49 ft; then 0.43 oz/ft (40 g/m): +7 oz at 66 ft, +1 lb 5 oz at 99 ft.",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "fujitsu-aouh24lmas1",
+   "b": "fujitsu",
+   "s": "AOUH24LMAS1 (24LJ)",
+   "p": [
     "AOUH24LMAS1"
    ],
    "u": "https://docs.fujitsugeneral.com/assets/W9379113069-0201_IM_En_AOUH18LJTA.pdf",
@@ -8195,24 +8606,16 @@
    "min": 17,
    "max": 164,
    "vert": 98,
-   "caps": {
-    "18": {
-     "nc": 49
-    },
-    "24": {
-     "nc": 66
-    }
-   },
    "nc": 66,
-   "note": "Pre-charge length 49 ft (18) or 66 ft (24); max length / height from page 3.",
+   "note": "Pre-charge length 66 ft; then 0.43 oz/ft (40 g/m): +14 oz at 99 ft.",
    "t": "ductless",
    "m": "nocharge",
    "ref": "R-410A"
   },
   {
-   "id": "fujitsu-aouh09-12-18luas1",
+   "id": "fujitsu-aouh09-12luas1",
    "b": "fujitsu",
-   "s": "AOUH09/12/18LUAS1",
+   "s": "AOUH09/12LUAS1",
    "p": [
     "AOUH09LUAS1",
     "AOUH12LUAS1"
@@ -8223,27 +8626,34 @@
    "add": {
     "*": 0.2
    },
-   "caps": {
-    "9": {
-     "nc": 49,
-     "max": 66,
-     "vert": 49
-    },
-    "12": {
-     "nc": 49,
-     "max": 66,
-     "vert": 49
-    },
-    "18": {
-     "nc": 66,
-     "max": 98,
-     "vert": 49
-    }
-   },
    "nc": 49,
    "t": "ductless",
    "m": "nocharge",
-   "ref": "R-410A"
+   "ref": "R-410A",
+   "max": 66,
+   "vert": 49,
+   "note": "No extra charge up to 49 ft; then 0.2 oz/ft (20 g/m): +4 oz at 66 ft. Max 66 ft, height 49 ft."
+  },
+  {
+   "id": "fujitsu-aouh18luas1",
+   "b": "fujitsu",
+   "s": "AOUH18LUAS1",
+   "p": [
+    "AOUH18LUAS1"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/AOUH09-18LUAS1_Installation%20Manual%20-%20En.pdf",
+   "pg": 3,
+   "doc": "AOUH-LUAS Installation Manual",
+   "add": {
+    "*": 0.2
+   },
+   "nc": 66,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "max": 98,
+   "vert": 49,
+   "note": "No extra charge up to 66 ft; then 0.2 oz/ft (20 g/m): +4 oz at 82 ft, +7 oz at 98 ft. Max 98 ft, height 49 ft."
   },
   {
    "id": "fujitsu-aouh24-30-36luas1",
@@ -8280,14 +8690,15 @@
    "pg": 3,
    "doc": "AOUG-LMAS Installation Manual (English)",
    "add": {
-    "*": 0.4
+    "*": 0.43
    },
    "nc": 98,
    "max": 229,
    "vert": 98,
    "t": "ductless",
    "m": "nocharge",
-   "ref": "R-410A"
+   "ref": "R-410A",
+   "note": "No extra charge up to 98 ft; then 40 g/m (0.43 oz/ft; printed as 0.4) — +14 oz at 131 ft, +28 oz at 164 ft, +42 oz at 197 ft, +56 oz at 229 ft."
   },
   {
    "id": "fujitsu-aouh09-12-15lpta",
@@ -8652,7 +9063,7 @@
     "3/8": 0.57
    },
    "m": "both",
-   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent). RH418 (rotary compressor): max 100 ft equivalent piping, no exceptions.",
    "pgNote": 8
   },
   {
@@ -10173,19 +10584,78 @@
    "note": "Rate worked out from this manual's spec table: the factory charge listed for a 30 ft line set is 9 oz more than for 15 ft on every size (0.6 oz/ft of 3/8\" liquid). The unit charging label is the final word."
   },
   {
-   "id": "mitsubishi-electric-msz-fh-muz-fh",
+   "id": "mitsubishi-electric-msz-fh-muz-fh-6",
    "b": "mitsubishi-electric",
-   "s": "MSZ-FH / MUZ-FH",
+   "s": "MSZ-FH / MUZ-FH — 6k",
    "p": [
-    "MUZFH",
     "MUZFH06NA",
-    "MUZFH06NAH",
-    "MUZFH09NA1",
-    "MUZFH12NA",
-    "MUZFH12NA1",
-    "MUZFH12NAH1",
+    "MUZFH06NAH"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/MSZ-FH09-18NA_Install_JG79A805H03_English_02-15.pdf",
+   "pg": 2,
+   "doc": "MUZ-FH Installation Manual (JG79A805H03)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft (FH06/09/15/18). Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1,
+   "max": 65,
+   "vert": 40
+  },
+  {
+   "id": "mitsubishi-electric-msz-fh-muz-fh-9",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-FH / MUZ-FH — 9k",
+   "p": [
+    "MUZFH09NA1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/MSZ-FH09-18NA_Install_JG79A805H03_English_02-15.pdf",
+   "pg": 2,
+   "doc": "MUZ-FH Installation Manual (JG79A805H03)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft (FH06/09/15/18). Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1,
+   "max": 65,
+   "vert": 40
+  },
+  {
+   "id": "mitsubishi-electric-msz-fh-muz-fh-15",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-FH / MUZ-FH — 15k",
+   "p": [
     "MUZFH15NA",
-    "MUZFH15NAH",
+    "MUZFH15NAH"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/MSZ-FH09-18NA_Install_JG79A805H03_English_02-15.pdf",
+   "pg": 2,
+   "doc": "MUZ-FH Installation Manual (JG79A805H03)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft (FH06/09/15/18). Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1,
+   "max": 100,
+   "vert": 50
+  },
+  {
+   "id": "mitsubishi-electric-msz-fh-muz-fh-18",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-FH / MUZ-FH — 18k",
+   "p": [
     "MUZFH18NA",
     "MUZFH18NA2",
     "MUZFH18NAH2"
@@ -10197,34 +10667,37 @@
    "add": {
     "*": 0.216
    },
-   "caps": {
-    "6": {
-     "max": 65,
-     "vert": 40
-    },
-    "9": {
-     "max": 65,
-     "vert": 40
-    },
-    "12": {
-     "max": 65,
-     "vert": 40,
-     "add": 0.324
-    },
-    "15": {
-     "max": 100,
-     "vert": 50
-    },
-    "18": {
-     "max": 100,
-     "vert": 50
-    }
-   },
-   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft; MSZ-FH12NA 1.62 oz each 5 ft (30 g/m). Max 10 bends.",
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft (FH06/09/15/18). Max 10 bends.",
    "t": "ductless",
    "m": "nocharge",
    "ref": "R-410A",
-   "ocr": 1
+   "ocr": 1,
+   "max": 100,
+   "vert": 50
+  },
+  {
+   "id": "mitsubishi-electric-msz-fh12-muz-fh12",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-FH12 / MUZ-FH12",
+   "p": [
+    "MUZFH12NA",
+    "MUZFH12NA1",
+    "MUZFH12NAH1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/MSZ-FH09-18NA_Install_JG79A805H03_English_02-15.pdf",
+   "pg": 2,
+   "doc": "MUZ-FH Installation Manual (JG79A805H03)",
+   "nc": 25,
+   "add": {
+    "*": 0.324
+   },
+   "note": "No extra charge up to 25 ft; then 1.62 oz each 5 ft (30 g/m) = 0.324 oz/ft. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1,
+   "max": 65,
+   "vert": 40
   },
   {
    "id": "mitsubishi-electric-msz-msy-gl09-15-muz-muy-gl",
@@ -10237,8 +10710,6 @@
     "MSYGL12NAU2",
     "MSYGL15NAU1",
     "MSYGL15NAU2",
-    "MSZGL06NAU1",
-    "MSZGL06NAU2",
     "MSZGL09NAU1",
     "MSZGL09NAU2",
     "MSZGL12NAU1",
@@ -10367,14 +10838,34 @@
    "ocr": 1
   },
   {
-   "id": "mitsubishi-electric-msz-hm18-24-muz-hm",
+   "id": "mitsubishi-electric-msz-hm18-24-muz-hm-18",
    "b": "mitsubishi-electric",
-   "s": "MSZ-HM18/24 (MUZ-HM)",
+   "s": "MSZ-HM18/24 (MUZ-HM) — 18k",
    "p": [
     "MUZHM18",
     "MUZHM18NA2U1",
     "MUZHM18NAU1",
-    "MUZHM18NAU2",
+    "MUZHM18NAU2"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/MSZ-HM18-24NA_Install_JG79A892H01_01-16_EN.pdf",
+   "pg": 2,
+   "doc": "MSZ-HM18-24NA Installation Manual 01-16 (JG79A892H01)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1,
+   "max": 65,
+   "vert": 40
+  },
+  {
+   "id": "mitsubishi-electric-msz-hm18-24-muz-hm-24",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-HM18/24 (MUZ-HM) — 24k",
+   "p": [
     "MUZHM24",
     "MUZHM24NA2U1",
     "MUZHM24NAU1",
@@ -10387,32 +10878,21 @@
    "add": {
     "*": 0.216
    },
-   "caps": {
-    "18": {
-     "max": 65,
-     "vert": 40
-    },
-    "24": {
-     "max": 100,
-     "vert": 50
-    }
-   },
    "t": "ductless",
    "m": "nocharge",
    "ref": "R-410A",
-   "ocr": 1
+   "ocr": 1,
+   "max": 100,
+   "vert": 50
   },
   {
-   "id": "mitsubishi-electric-msz-he-muz-he",
+   "id": "mitsubishi-electric-msz-he09-15-muz-he",
    "b": "mitsubishi-electric",
-   "s": "MSZ-HE / MUZ-HE",
+   "s": "MSZ-HE09/12/15 (MUZ-HE)",
    "p": [
-    "MUZHE",
     "MUZHE09NA",
     "MUZHE12NA",
-    "MUZHE15NA",
-    "MUZHE18NA",
-    "MUZHE24NA"
+    "MUZHE15NA"
    ],
    "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/MSZ-HE09-18NA_JG79B385H01_next_en.pdf",
    "pg": 2,
@@ -10421,30 +10901,35 @@
    "add": {
     "*": 0.324
    },
-   "caps": {
-    "9": {
-     "max": 65,
-     "vert": 40
-    },
-    "12": {
-     "max": 65,
-     "vert": 40
-    },
-    "15": {
-     "max": 65,
-     "vert": 40
-    },
-    "18": {
-     "max": 100,
-     "vert": 50,
-     "add": 0.216
-    }
-   },
-   "note": "HE09/12/15: 1.62 oz each 5 ft (30 g/m); HE18: 1.08 oz each 5 ft (20 g/m).",
+   "note": "No extra charge up to 25 ft; then 1.62 oz each 5 ft (30 g/m) = 0.324 oz/ft. Max 10 bends.",
    "t": "ductless",
    "m": "nocharge",
    "ref": "R-410A",
-   "ocr": 1
+   "ocr": 1,
+   "max": 65,
+   "vert": 40
+  },
+  {
+   "id": "mitsubishi-electric-msz-he18-muz-he",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-HE18 (MUZ-HE)",
+   "p": [
+    "MUZHE18NA"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/MSZ-HE09-18NA_JG79B385H01_next_en.pdf",
+   "pg": 2,
+   "doc": "MUZ-HE Installation Manual (JG79B385H01)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "note": "No extra charge up to 25 ft; then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1,
+   "max": 100,
+   "vert": 50
   },
   {
    "id": "mitsubishi-electric-msz-jp-muz-jp",
@@ -10504,15 +10989,35 @@
    "ocr": 1
   },
   {
-   "id": "mitsubishi-electric-msz-wr18-24-muz-wr",
+   "id": "mitsubishi-electric-msz-wr18-24-muz-wr-18",
    "b": "mitsubishi-electric",
-   "s": "MSZ-WR18/24 (MUZ-WR)",
+   "s": "MSZ-WR18/24 (MUZ-WR) — 18k",
    "p": [
     "MSZWR18NAU1",
-    "MSZWR24NAU1",
     "MUZWR18",
     "MUZWR18NAU1",
-    "MUZWR18NAU2",
+    "MUZWR18NAU2"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/M_MSZ-WR18-24NA_INSTALL_JG79J330H01_En_01-19.pdf",
+   "pg": 2,
+   "doc": "MSZ-WR18-24NA Install Manual 01-19 (JG79J330H01)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1,
+   "max": 65,
+   "vert": 40
+  },
+  {
+   "id": "mitsubishi-electric-msz-wr18-24-muz-wr-24",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-WR18/24 (MUZ-WR) — 24k",
+   "p": [
+    "MSZWR24NAU1",
     "MUZWR24",
     "MUZWR24NAU1"
    ],
@@ -10523,30 +11028,22 @@
    "add": {
     "*": 0.216
    },
-   "caps": {
-    "18": {
-     "max": 65,
-     "vert": 40
-    },
-    "24": {
-     "max": 100,
-     "vert": 50
-    }
-   },
    "t": "ductless",
    "m": "nocharge",
    "ref": "R-410A",
-   "ocr": 1
+   "ocr": 1,
+   "max": 100,
+   "vert": 50
   },
   {
-   "id": "lg-lmu-hv-pmbd3630-pmbd3640-pmbd3641",
+   "id": "lg-lmu180-240hv-lmu30-36chv",
    "b": "lg",
-   "s": "LMU-HV/PMBD3630/PMBD3640/PMBD3641",
+   "s": "Multi F LMU180HV / LMU240HV / LMU30CHV / LMU36CHV",
    "p": [
-    "LMU601HV",
-    "PMBD3630",
-    "PMBD3640",
-    "PMBD3641"
+    "LMU180HV",
+    "LMU240HV",
+    "LMU30CHV",
+    "LMU36CHV"
    ],
    "u": "https://media.us.lg.com/m/449689ad054bf74e/original/IM_MultiF_ODU_1HV_06_24-pdf.pdf",
    "pg": 79,
@@ -10574,6 +11071,27 @@
     }
    },
    "note": "LG Multi F: charge is worked out per branch — add (each branch length − 24.6 ft) × 0.22 oz/ft, summed over all branches (negative branches count), then subtract the empty-port value in the formula on this page. A negative total means no trim charge. Enter one branch at a time here.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "lg-multi-f-max-lmu481-541hv",
+   "b": "lg",
+   "s": "Multi F MAX LMU481HV / LMU541HV (with branch distribution units)",
+   "p": [
+    "LMU481HV",
+    "LMU541HV"
+   ],
+   "u": "https://media.us.lg.com/m/449689ad054bf74e/original/IM_MultiF_ODU_1HV_06_24-pdf.pdf",
+   "pg": 80,
+   "doc": "LMU-HV/PMBD3630/PMBD3640/PMBD3641 Installation Manual: MultiF ODU 1HV 06 24",
+   "ref": "R-410A",
+   "nc": 16.4,
+   "add": {
+    "*": 0.54
+   },
+   "multi": 1,
+   "note": "Multi F MAX: main pipe beyond 16.4 ft × 0.54 oz/ft, plus total branch piping beyond 131.2 ft × 0.22 oz/ft, minus the empty-port correction (formula on this page). Enter the MAIN pipe length here.",
    "t": "ductless",
    "m": "nocharge"
   },
@@ -10809,7 +11327,9 @@
    },
    "min": 9.8,
    "t": "ductless",
-   "m": "nocharge"
+   "m": "nocharge",
+   "max": 100,
+   "vert": 49.2
   },
   {
    "id": "panasonic-xe-wkua-2",
@@ -11084,56 +11604,6 @@
    "m": "nocharge"
   },
   {
-   "id": "nordyne-fsh1bg-psh1bg",
-   "b": "nordyne",
-   "s": "FSH1BG, PSH1BG",
-   "p": [
-    "FSH1BG",
-    "PSH1BG"
-   ],
-   "u": "https://literature.nordyne.com/pdf/1040883A.pdf?docuid=78e22b67-d955-11ed-bfcb-0016e1e579b9&brandkey=Unbranded&lgt=1566667971b57362b698279193017",
-   "pg": 5,
-   "doc": "18 SEER, iQ Drive Split System Heat Pumps – Installation Instructions",
-   "t": "split",
-   "ref": "R-410A",
-   "fc": 15,
-   "fcSize": "3/8",
-   "add": {
-    "3/8": 0.52
-   },
-   "m": "beyond",
-   "max": 100,
-   "vert": 50,
-   "llDoc": "Nordyne Application Guideline for Refrigerant Lines Over 75 Feet (044B-0600)",
-   "ll": 75,
-   "note": "Oil trap needed above 50 ft elevation. Table 4 lists the total extra charge at 40 / 75 / 100 ft."
-  },
-  {
-   "id": "nordyne-fsa1bg-psa1bg",
-   "b": "nordyne",
-   "s": "FSA1BG, PSA1BG",
-   "p": [
-    "FSA1BG",
-    "PSA1BG"
-   ],
-   "u": "https://literature.nordyne.com/pdf/1040884A.pdf?docuid=4fd578e0-d955-11ed-bfcb-0016e1e579b9&brandkey=Unbranded&lgt=3856667971717362b698279193017",
-   "pg": 5,
-   "doc": "20 SEER, iQ Drive Split System Air Conditioners – Installation Instructions",
-   "t": "split",
-   "ref": "R-410A",
-   "fc": 15,
-   "fcSize": "3/8",
-   "add": {
-    "3/8": 0.52
-   },
-   "m": "beyond",
-   "max": 100,
-   "vert": 50,
-   "llDoc": "Nordyne Application Guideline for Refrigerant Lines Over 75 Feet (044B-0600)",
-   "ll": 75,
-   "note": "Oil trap needed above 50 ft elevation. Table 4 lists the total extra charge at 40 / 75 / 100 ft."
-  },
-  {
    "id": "nordyne-ft4bi-psh4bi",
    "b": "nordyne",
    "s": "FT4BI, PSH4BI",
@@ -11169,56 +11639,6 @@
    "u": "https://literature.nordyne.com/pdf/709079D.pdf?docuid=378F0A74-03A2-4169-9874-BDE8C117D8B8&brandkey=Unbranded&lgt=1956667971f17362b6208807369627832",
    "pg": 5,
    "doc": "24.5 SEER R-410A Ultra High Efficiency Split System Air Conditioner – Installation Instructions",
-   "t": "split",
-   "ref": "R-410A",
-   "fc": 15,
-   "fcSize": "3/8",
-   "add": {
-    "3/8": 0.52
-   },
-   "m": "beyond",
-   "max": 100,
-   "vert": 50,
-   "llDoc": "Nordyne Application Guideline for Refrigerant Lines Over 75 Feet (044B-0600)",
-   "ll": 75,
-   "note": "Oil trap needed above 50 ft elevation. Table 4 lists the total extra charge at 40 / 75 / 100 ft."
-  },
-  {
-   "id": "nordyne-ft4bg-psh4bg",
-   "b": "nordyne",
-   "s": "FT4BG, PSH4BG",
-   "p": [
-    "FT4BG",
-    "PSH4BG"
-   ],
-   "u": "https://literature.nordyne.com/pdf/709230C.pdf?docuid=C5115900-F919-DA40-9D39-82216F4E1676&brandkey=Unbranded&lgt=6566667971067362b6143080112920182",
-   "pg": 5,
-   "doc": "18 SEER High Efficiency iQ Drive Split System Heat Pump – Installation Instructions",
-   "t": "split",
-   "ref": "R-410A",
-   "fc": 15,
-   "fcSize": "3/8",
-   "add": {
-    "3/8": 0.52
-   },
-   "m": "beyond",
-   "max": 100,
-   "vert": 50,
-   "llDoc": "Nordyne Application Guideline for Refrigerant Lines Over 75 Feet (044B-0600)",
-   "ll": 75,
-   "note": "Oil trap needed above 50 ft elevation. Table 4 lists the total extra charge at 40 / 75 / 100 ft."
-  },
-  {
-   "id": "nordyne-fs4bg-psa4bg",
-   "b": "nordyne",
-   "s": "FS4BG, PSA4BG",
-   "p": [
-    "FS4BG",
-    "PSA4BG"
-   ],
-   "u": "https://literature.nordyne.com/pdf/709659A.pdf?docuid=02299697-4542-AD08-E107-1F8F105C7FB6&brandkey=Unbranded&lgt=1956667971f17362b634699315281846",
-   "pg": 5,
-   "doc": "FS4BG & PSA4BG, iQ Drive Split System Air Conditioner, 20 SEER – Installation Instructions",
    "t": "split",
    "ref": "R-410A",
    "fc": 15,
@@ -11669,7 +12089,33 @@
     "3/8": 0.6
    },
    "m": "beyond",
-   "note": "Factory charged for 15 ft of line set; adjust per the installation instructions."
+   "note": "Factory charged for 15 ft of line set; 0.6 oz/ft of 3/8\" liquid line (Table 3). Max linear length 150 ft (18-36K) / 100 ft (42-60K); max equivalent 180 / 120 ft.",
+   "caps": {
+    "1.5": {
+     "max": 150
+    },
+    "2": {
+     "max": 150
+    },
+    "2.5": {
+     "max": 150
+    },
+    "3": {
+     "max": 150
+    },
+    "3.5": {
+     "max": 100
+    },
+    "4": {
+     "max": 100
+    },
+    "5": {
+     "max": 100
+    }
+   },
+   "vert": 50,
+   "lift": 50,
+   "riser": 50
   },
   {
    "id": "nordyne-ds5-b-q-d-ka-ds5bd-js5bd-js5bd-ka-b",
@@ -12450,13 +12896,12 @@
    "m": "nocharge"
   },
   {
-   "id": "lg-multi-f-max-lmu483-543-601hv",
+   "id": "lg-multi-f-max-lmu483-543hv",
    "b": "lg",
-   "s": "Multi F MAX LMU483/543/601HV",
+   "s": "Multi F MAX LMU483HV / LMU543HV",
    "p": [
     "LMU483HV",
-    "LMU543HV",
-    "LMU601HV"
+    "LMU543HV"
    ],
    "u": "https://media.us.lg.com/m/1f2f714e65d5bc43/original/IM_MULTI-F-MAX-OUTDOOR-UNIT-INSTALLATION-MANUAL_06_21_24-pdf.pdf",
    "pg": 80,
@@ -12467,40 +12912,139 @@
    },
    "nc": 16.4,
    "multi": 1,
-   "caps": {
-    "48": {
-     "nc": 16.4
-    },
-    "54": {
-     "nc": 16.4
-    },
-    "60": {
-     "nc": 49.2
-    }
-   },
    "note": "Multi F MAX: main pipe beyond its chargeless length × 0.54 oz/ft, plus total branch piping beyond 131.2 ft × 0.22 oz/ft, minus the empty-port correction (CF × 3.53 oz). Enter the MAIN pipe length here.",
    "t": "ductless",
    "m": "nocharge"
   },
   {
-   "id": "gree-livo-plus",
+   "id": "lg-multi-f-max-lmu601hv",
+   "b": "lg",
+   "s": "Multi F MAX LMU601HV",
+   "p": [
+    "LMU601HV"
+   ],
+   "u": "https://media.us.lg.com/m/1f2f714e65d5bc43/original/IM_MULTI-F-MAX-OUTDOOR-UNIT-INSTALLATION-MANUAL_06_21_24-pdf.pdf",
+   "pg": 80,
+   "doc": "LMU-HV/PMBD3620/PMBD3630/PMBD3640/PMBD3641 Installation Manual: MULTI F MAX OUTDOOR UNIT INSTALLATION MANUAL 06 21 24",
+   "ref": "R-410A",
+   "add": {
+    "*": 0.54
+   },
+   "nc": 49.2,
+   "multi": 1,
+   "note": "Multi F MAX: main pipe beyond its chargeless length × 0.54 oz/ft, plus total branch piping beyond 131.2 ft × 0.22 oz/ft, minus the empty-port correction (CF × 3.53 oz). Enter the MAIN pipe length here.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-livo-plus-9",
    "b": "gree",
-   "s": "Livo Plus",
+   "s": "Livo Plus — 9k",
    "p": [
     "LIVS09HP115V1BH",
     "LIVS09HP115V1BO",
     "LIVS09HP230V1BH",
-    "LIVS09HP230V1BO",
+    "LIVS09HP230V1BO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/livo-plus/documents/livo-plus-installation-instructions-b-series-b.pdf",
+   "pg": 24,
+   "doc": "Gree Livo Plus Installation Instructions (Rev B)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.2
+   },
+   "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-livo-plus-12",
+   "b": "gree",
+   "s": "Livo Plus — 12k",
+   "p": [
     "LIVS12HP115V1BH",
     "LIVS12HP115V1BO",
     "LIVS12HP230V1BH",
-    "LIVS12HP230V1BO",
+    "LIVS12HP230V1BO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/livo-plus/documents/livo-plus-installation-instructions-b-series-b.pdf",
+   "pg": 24,
+   "doc": "Gree Livo Plus Installation Instructions (Rev B)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.2
+   },
+   "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-livo-plus-18",
+   "b": "gree",
+   "s": "Livo Plus — 18k",
+   "p": [
     "LIVS18HP230V1BH",
-    "LIVS18HP230V1BO",
+    "LIVS18HP230V1BO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/livo-plus/documents/livo-plus-installation-instructions-b-series-b.pdf",
+   "pg": 24,
+   "doc": "Gree Livo Plus Installation Instructions (Rev B)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.2
+   },
+   "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-livo-plus-24",
+   "b": "gree",
+   "s": "Livo Plus — 24k",
+   "p": [
     "LIVS24HP230V1BH",
-    "LIVS24HP230V1BO",
+    "LIVS24HP230V1BO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/livo-plus/documents/livo-plus-installation-instructions-b-series-b.pdf",
+   "pg": 24,
+   "doc": "Gree Livo Plus Installation Instructions (Rev B)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.54
+   },
+   "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-livo-plus-30",
+   "b": "gree",
+   "s": "Livo Plus — 30k",
+   "p": [
     "LIVS30HP230V1BH",
-    "LIVS30HP230V1BO",
+    "LIVS30HP230V1BO"
+   ],
+   "u": "https://www.greecomfort.com/assets/our-products/livo-plus/documents/livo-plus-installation-instructions-b-series-b.pdf",
+   "pg": 24,
+   "doc": "Gree Livo Plus Installation Instructions (Rev B)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.54
+   },
+   "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-livo-plus-36",
+   "b": "gree",
+   "s": "Livo Plus — 36k",
+   "p": [
     "LIVS36HP230V1BH",
     "LIVS36HP230V1BO",
     "LIVS36HP230V1CH",
@@ -12512,52 +13056,21 @@
    "ref": "R-410A",
    "nc": 25,
    "add": {
-    "*": 0.2
-   },
-   "caps": {
-    "9": {
-     "add": 0.2
-    },
-    "12": {
-     "add": 0.2
-    },
-    "18": {
-     "add": 0.2
-    },
-    "24": {
-     "add": 0.54
-    },
-    "30": {
-     "add": 0.54
-    },
-    "36": {
-     "add": 0.54
-    }
+    "*": 0.54
    },
    "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
    "t": "ductless",
    "m": "nocharge"
   },
   {
-   "id": "gree-livo-revision-a",
+   "id": "gree-livo-revision-a-9",
    "b": "gree",
-   "s": "Livo Revision A",
+   "s": "Livo Revision A — 9k",
    "p": [
     "LIVS09HP115V1AH",
     "LIVS09HP115V1AO",
     "LIVS09HP230V1AH",
-    "LIVS09HP230V1AO",
-    "LIVS12HP115V1AO",
-    "LIVS12HP230V1AH",
-    "LIVS12HP230V1AO",
-    "LIVS18HP230V1AH",
-    "LIVS18HP230V1AO",
-    "LIVS24HP230V1AH",
-    "LIVS24HP230V1AO",
-    "LIVS30HP230V1AH",
-    "LIVS30HP230V1AO",
-    "LIVS36HP230V1AH",
-    "LIVS36HP230V1AO"
+    "LIVS09HP230V1AO"
    ],
    "u": "https://www.greecomfort.com/assets/documents/archive/livo-revision-a/installation-instructions.pdf",
    "pg": 24,
@@ -12567,25 +13080,106 @@
    "add": {
     "*": 0.2
    },
-   "caps": {
-    "9": {
-     "add": 0.2
-    },
-    "12": {
-     "add": 0.2
-    },
-    "18": {
-     "add": 0.2
-    },
-    "24": {
-     "add": 0.54
-    },
-    "30": {
-     "add": 0.54
-    },
-    "36": {
-     "add": 0.54
-    }
+   "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-livo-revision-a-12",
+   "b": "gree",
+   "s": "Livo Revision A — 12k",
+   "p": [
+    "LIVS12HP115V1AO",
+    "LIVS12HP230V1AH",
+    "LIVS12HP230V1AO"
+   ],
+   "u": "https://www.greecomfort.com/assets/documents/archive/livo-revision-a/installation-instructions.pdf",
+   "pg": 24,
+   "doc": "Gree Livo Revision A Installation Instructions (Rev A)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.2
+   },
+   "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-livo-revision-a-18",
+   "b": "gree",
+   "s": "Livo Revision A — 18k",
+   "p": [
+    "LIVS18HP230V1AH",
+    "LIVS18HP230V1AO"
+   ],
+   "u": "https://www.greecomfort.com/assets/documents/archive/livo-revision-a/installation-instructions.pdf",
+   "pg": 24,
+   "doc": "Gree Livo Revision A Installation Instructions (Rev A)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.2
+   },
+   "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-livo-revision-a-24",
+   "b": "gree",
+   "s": "Livo Revision A — 24k",
+   "p": [
+    "LIVS24HP230V1AH",
+    "LIVS24HP230V1AO"
+   ],
+   "u": "https://www.greecomfort.com/assets/documents/archive/livo-revision-a/installation-instructions.pdf",
+   "pg": 24,
+   "doc": "Gree Livo Revision A Installation Instructions (Rev A)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.54
+   },
+   "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-livo-revision-a-30",
+   "b": "gree",
+   "s": "Livo Revision A — 30k",
+   "p": [
+    "LIVS30HP230V1AH",
+    "LIVS30HP230V1AO"
+   ],
+   "u": "https://www.greecomfort.com/assets/documents/archive/livo-revision-a/installation-instructions.pdf",
+   "pg": 24,
+   "doc": "Gree Livo Revision A Installation Instructions (Rev A)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.54
+   },
+   "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "gree-livo-revision-a-36",
+   "b": "gree",
+   "s": "Livo Revision A — 36k",
+   "p": [
+    "LIVS36HP230V1AH",
+    "LIVS36HP230V1AO"
+   ],
+   "u": "https://www.greecomfort.com/assets/documents/archive/livo-revision-a/installation-instructions.pdf",
+   "pg": 24,
+   "doc": "Gree Livo Revision A Installation Instructions (Rev A)",
+   "ref": "R-410A",
+   "nc": 25,
+   "add": {
+    "*": 0.54
    },
    "note": "No extra charge up to 25 ft. 9–18k: 0.2 oz/ft; 24–36k: 0.54 oz/ft. Max lengths by size: see the \"Refrigerant line lengths\" table (page 6).",
    "t": "ductless",
@@ -13793,7 +14387,8 @@
    "m": "nocharge",
    "nc": 26,
    "add": {
-    "*": 0.16
+    "1/4": 0.16,
+    "3/8": 0.32
    },
    "min": 10,
    "caps": {
@@ -13862,6 +14457,90 @@
     }
    },
    "note": "Multi-zone: (TOTAL liquid pipe − charge-free length) × 0.16 oz/ft. Charge-free length 49 / 74 / 98 / 123 ft for sizes 18 / 27 / 36 / 48 (2–5 zones); total max 98 / 147 / 196 / 245 ft (Table 8). Negative result = no extra charge."
+  },
+  {
+   "id": "carrier-38mgq-48",
+   "b": "carrier",
+   "s": "38MGQ size 48 multi-zone",
+   "p": [
+    "38MGQF48"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/38MGQ-03SI.pdf",
+   "pg": 5,
+   "doc": "Carrier 38MGQ ductless unit — Installation Instructions",
+   "m": "nocharge",
+   "nc": 123,
+   "add": {
+    "*": 0.16
+   },
+   "multi": 1,
+   "note": "Multi-zone: (TOTAL liquid pipe − 123 ft) × 0.16 oz/ft; total max piping 245 ft (Table 8). Negative result = no extra charge.",
+   "max": 245
+  },
+  {
+   "id": "carrier-38mgq-36",
+   "b": "carrier",
+   "s": "38MGQ size 36 multi-zone",
+   "p": [
+    "38MGQF36"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/38MGQ-03SI.pdf",
+   "pg": 5,
+   "doc": "Carrier 38MGQ ductless unit — Installation Instructions",
+   "m": "nocharge",
+   "nc": 98,
+   "add": {
+    "*": 0.16
+   },
+   "multi": 1,
+   "note": "Multi-zone: (TOTAL liquid pipe − 98 ft) × 0.16 oz/ft; total max piping 196 ft (Table 8). Negative result = no extra charge.",
+   "max": 196
+  },
+  {
+   "id": "carrier-38mgq-27",
+   "b": "carrier",
+   "s": "38MGQ size 27 multi-zone",
+   "p": [
+    "38MGQD27"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/38MGQ-03SI.pdf",
+   "pg": 5,
+   "doc": "Carrier 38MGQ ductless unit — Installation Instructions",
+   "m": "nocharge",
+   "nc": 74,
+   "add": {
+    "*": 0.16
+   },
+   "multi": 1,
+   "note": "Multi-zone: (TOTAL liquid pipe − 74 ft) × 0.16 oz/ft; total max piping 147 ft (Table 8). Negative result = no extra charge.",
+   "max": 147
+  },
+  {
+   "id": "carrier-38mgq-18",
+   "b": "carrier",
+   "s": "38MGQ size 18 multi-zone",
+   "p": [
+    "38MGQC18"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://www.shareddocs.com/hvac/docs/1009/Public/09/38MGQ-03SI.pdf",
+   "pg": 5,
+   "doc": "Carrier 38MGQ ductless unit — Installation Instructions",
+   "m": "nocharge",
+   "nc": 49,
+   "add": {
+    "*": 0.16
+   },
+   "multi": 1,
+   "note": "Multi-zone: (TOTAL liquid pipe − 49 ft) × 0.16 oz/ft; total max piping 98 ft (Table 8). Negative result = no extra charge.",
+   "max": 98
   },
   {
    "id": "icp-dlc4a-ductless-ac-9-36k",
@@ -14457,12 +15136,12 @@
    "u": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/bosch_ids_bova20__bovc20_iom_12.2023.pdf",
    "pg": 21,
    "doc": "Bosch IDS BOVC20 – Installation Manual (bosch ids bova20 bovc20 iom 12.2023)",
-   "m": "beyond",
+   "m": "nocharge",
    "fc": 15,
    "add": {
     "*": 0.6
    },
-   "note": "Adder only for line sets over 15 ft (if shorter, adder = 0)."
+   "note": "Factory charge covers 15 ft; under 15 ft no adjustment (worksheet step e = 0)."
   },
   {
    "id": "bosch-ids-bovb20-bovd20",
@@ -14476,12 +15155,12 @@
    "u": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/bosch_ids_bovb20__bovd20_iom_12.2023.pdf",
    "pg": 24,
    "doc": "Bosch IDS BOVD20 – Installation Manual (bosch ids bovb20 bovd20 iom 12.2023)",
-   "m": "beyond",
+   "m": "nocharge",
    "fc": 15,
    "add": {
     "*": 0.6
    },
-   "note": "Adder only for line sets over 15 ft (if shorter, adder = 0)."
+   "note": "Factory charge covers 15 ft; under 15 ft no adjustment (worksheet step e = 0)."
   },
   {
    "id": "daikin-oterra-115v-rxq09-12asbu9",
@@ -14643,15 +15322,13 @@
    "note": "Multi-zone: extra 0.22 oz/ft for TOTAL piping (all rooms) beyond 131-1/4 ft."
   },
   {
-   "id": "daikin-2-3-4mxm-2mxt-multi-zone-r-32",
+   "id": "daikin-2mxm-2mxt-multi-zone-r-32",
    "b": "daikin",
-   "s": "2/3/4MXM, 2MXT multi-zone (R-32)",
+   "s": "2MXM18 / 2MXT18 / 2MXTH18 multi-zone (R-32)",
    "p": [
     "2MXM",
     "2MXT",
-    "2MXTH",
-    "3MXM",
-    "4MXM"
+    "2MXTH"
    ],
    "t": "ductless",
    "ref": "R-32",
@@ -14663,27 +15340,36 @@
     "*": 0.22
    },
    "multi": 1,
-   "caps": {
-    "18": {
-     "nc": 98.4
-    },
-    "24": {
-     "nc": 131.2
-    },
-    "36": {
-     "nc": 131.2
-    }
-   },
    "m": "nocharge",
-   "note": "Multi-zone: extra 0.22 oz/ft for TOTAL piping beyond 98-3/8 ft (2MXM/2MXT) or 131-1/4 ft (3MXM/4MXM)."
+   "note": "Multi-zone: extra 0.22 oz/ft (20 g/m) for TOTAL piping of all rooms beyond 98-3/8 ft."
   },
   {
-   "id": "daikin-aurora-2-3mxl-multi-zone-r-410a",
+   "id": "daikin-3mxm-4mxm-multi-zone-r-32",
    "b": "daikin",
-   "s": "Aurora 2/3MXL multi-zone (R-410A)",
+   "s": "3MXM24 / 4MXM36 multi-zone (R-32)",
    "p": [
-    "2MXL",
-    "3MXL"
+    "3MXM",
+    "4MXM"
+   ],
+   "t": "ductless",
+   "ref": "R-32",
+   "u": "https://daikinac.com/docs/default-source/mxm-series-multi-zone-(2-3-or-4-zones)/im-im_234mxm_2mxt_2mxth.pdf",
+   "pg": 13,
+   "doc": "MXM multi-zone Installation Manual (im-im 234mxm 2mxt 2mxth)",
+   "nc": 131.2,
+   "add": {
+    "*": 0.22
+   },
+   "multi": 1,
+   "m": "nocharge",
+   "note": "Multi-zone: extra 0.22 oz/ft (20 g/m) for TOTAL piping of all rooms beyond 131-1/4 ft."
+  },
+  {
+   "id": "daikin-aurora-2mxl-multi-zone-r-410a",
+   "b": "daikin",
+   "s": "Aurora 2MXL18 multi-zone (R-410A)",
+   "p": [
+    "2MXL"
    ],
    "t": "ductless",
    "ref": "R-410A",
@@ -14695,24 +15381,38 @@
     "*": 0.21
    },
    "multi": 1,
-   "caps": {
-    "18": {
-     "nc": 98.4
-    },
-    "24": {
-     "nc": 131.6
-    }
-   },
    "m": "nocharge",
-   "note": "Multi-zone: extra 0.21 oz/ft for TOTAL piping beyond 98-3/8 ft (2MXL18) or 131-5/8 ft (3MXL24)."
+   "note": "Multi-zone: extra 0.21 oz/ft (20 g/m) for TOTAL piping of all rooms beyond 98-3/8 ft."
   },
   {
-   "id": "trane-16-series-mini-split-heat-pump-4txk16",
-   "b": "trane",
-   "s": "16 Series mini-split heat pump (4TXK16)",
+   "id": "daikin-aurora-3mxl-multi-zone-r-410a",
+   "b": "daikin",
+   "s": "Aurora 3MXL24 multi-zone (R-410A)",
    "p": [
-    "4MXW16",
-    "4TXK16"
+    "3MXL"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://daikinac.com/docs/default-source/multi-zone-daikin-aurora-(2-3-and-4-zones)/im-2-3mxl_qmvju.pdf",
+   "pg": 11,
+   "doc": "Aurora multi-zone Installation Manual (im-2-3mxl qmvju)",
+   "nc": 131.6,
+   "add": {
+    "*": 0.21
+   },
+   "multi": 1,
+   "m": "nocharge",
+   "note": "Multi-zone: extra 0.21 oz/ft (20 g/m) for TOTAL piping of all rooms beyond 131-5/8 ft."
+  },
+  {
+   "id": "trane-4txk16-09-12",
+   "b": "trane",
+   "s": "4TXK1609/1612 (16 Series heat pump)",
+   "p": [
+    "4MXW1609",
+    "4MXW1612",
+    "4TXK1609",
+    "4TXK1612"
    ],
    "t": "ductless",
    "ref": "R-410A",
@@ -14725,23 +15425,55 @@
    },
    "min": 10,
    "vert": 65,
-   "caps": {
-    "9": {
-     "max": 100
-    },
-    "12": {
-     "max": 100
-    },
-    "18": {
-     "max": 130
-    },
-    "24": {
-     "add": 0.5,
-     "max": 130
-    }
-   },
    "m": "nocharge",
-   "note": "Past 25 ft: 0.2 oz/ft (09–18), 0.5 oz/ft (24). Max length 100 ft (09/12) or 130 ft (18/24); max height 65 ft."
+   "note": "Past 25 ft: 0.2 oz/ft. Max length 100 ft, height 65 ft.",
+   "max": 100
+  },
+  {
+   "id": "trane-4txk16-18",
+   "b": "trane",
+   "s": "4TXK1618 (16 Series heat pump)",
+   "p": [
+    "4MXW1618",
+    "4TXK1618"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/MS-SVN048L-EN_06112020",
+   "pg": 10,
+   "doc": "Installer's Manual - R-410A Split System 16 Series Inverter Systems 60 Hz 4MXW16/4TXK16 and 4MYW16/4TYK16",
+   "nc": 25,
+   "add": {
+    "*": 0.2
+   },
+   "min": 10,
+   "vert": 65,
+   "m": "nocharge",
+   "note": "Past 25 ft: 0.2 oz/ft. Max length 130 ft, height 65 ft.",
+   "max": 130
+  },
+  {
+   "id": "trane-4txk16-24",
+   "b": "trane",
+   "s": "4TXK1624 (16 Series heat pump)",
+   "p": [
+    "4MXW1624",
+    "4TXK1624"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/MS-SVN048L-EN_06112020",
+   "pg": 10,
+   "doc": "Installer's Manual - R-410A Split System 16 Series Inverter Systems 60 Hz 4MXW16/4TXK16 and 4MYW16/4TYK16",
+   "nc": 25,
+   "add": {
+    "*": 0.5
+   },
+   "min": 10,
+   "vert": 65,
+   "m": "nocharge",
+   "note": "Past 25 ft: 0.5 oz/ft. Max length 130 ft, height 65 ft.",
+   "max": 130
   },
   {
    "id": "trane-16-series-mini-split-cooling-only-4tyk16",
@@ -14780,12 +15512,64 @@
    "note": "Past 25 ft: 0.2 oz/ft. Max length 100 ft (09/12) or 130 ft (18/24); max height 65 ft."
   },
   {
-   "id": "trane-23-series-single-zone-heat-pump-4txk23",
+   "id": "trane-4txk23-09-12",
    "b": "trane",
-   "s": "23 Series single-zone heat pump (4TXK23)",
+   "s": "4TXK2309/2312 (23 Series)",
    "p": [
-    "4MXW23",
-    "4TXK23"
+    "4MXW2309",
+    "4MXW2312",
+    "4TXK2309",
+    "4TXK2312"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/MS-SVN061C-EN_06122020",
+   "pg": 10,
+   "doc": "Installer's Manual - Split System (R-410A) 23 Series Single Zone Inverter System 4TXK23/4MXW23",
+   "nc": 25,
+   "add": {
+    "*": 0.22
+   },
+   "min": 10,
+   "vert": 55,
+   "m": "nocharge",
+   "note": "Past 25 ft: 0.22 oz/ft. Max length 100 ft, height 55 ft.",
+   "max": 100
+  },
+  {
+   "id": "trane-4txk23-18",
+   "b": "trane",
+   "s": "4TXK2318 (23 Series)",
+   "p": [
+    "4MXW2318",
+    "4TXK2318"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/MS-SVN061C-EN_06122020",
+   "pg": 10,
+   "doc": "Installer's Manual - Split System (R-410A) 23 Series Single Zone Inverter System 4TXK23/4MXW23",
+   "nc": 25,
+   "add": {
+    "*": 0.2
+   },
+   "min": 10,
+   "vert": 55,
+   "m": "nocharge",
+   "note": "Past 25 ft: 0.2 oz/ft. Max length 130 ft, height 55 ft.",
+   "max": 130
+  },
+  {
+   "id": "trane-4txk23-24-36",
+   "b": "trane",
+   "s": "4TXK2324/2330/2336 (23 Series)",
+   "p": [
+    "4MXW2324",
+    "4MXW2330",
+    "4MXW2336",
+    "4TXK2324",
+    "4TXK2330",
+    "4TXK2336"
    ],
    "t": "ductless",
    "ref": "R-410A",
@@ -14798,34 +15582,9 @@
    },
    "min": 10,
    "vert": 55,
-   "caps": {
-    "9": {
-     "add": 0.22,
-     "max": 100
-    },
-    "12": {
-     "add": 0.22,
-     "max": 100
-    },
-    "18": {
-     "add": 0.2,
-     "max": 130
-    },
-    "24": {
-     "add": 0.5,
-     "max": 130
-    },
-    "30": {
-     "add": 0.5,
-     "max": 130
-    },
-    "36": {
-     "add": 0.5,
-     "max": 130
-    }
-   },
    "m": "nocharge",
-   "note": "Past 25 ft: 0.22 oz/ft (09/12), 0.2 (18), 0.5 (24–36). Max length 100 ft (09/12) or 130 ft (18–36); max height 55 ft. (The older MS-SVN066B manual lists different limits.)"
+   "note": "Past 25 ft: 0.5 oz/ft. Max length 130 ft, height 55 ft.",
+   "max": 130
   },
   {
    "id": "trane-m5-series-ductless-m5ths-outdoor-r-454b",
@@ -14890,7 +15649,7 @@
    "maxPer": 82,
    "vert": 49,
    "m": "nocharge",
-   "note": "Multi-zone: \"pipe length\" = TOTAL of all branches; no extra charge up to 131.2 ft total, then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. Max 82 ft per indoor unit, 164 ft total; max height 49 ft."
+   "note": "Multi-zone: \"pipe length\" = TOTAL of all branches; no extra charge up to 131.2 ft total, then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. With MFZ-KJ indoor units also add 3.52 oz per MFZ-KJ unit (7.05 oz for two), whatever the length. Max 82 ft per indoor unit, 164 ft total; max height 49 ft."
   },
   {
    "id": "mitsubishi-electric-mxz-2c20na2-na3",
@@ -14913,7 +15672,7 @@
    "maxPer": 82,
    "vert": 49,
    "m": "nocharge",
-   "note": "Multi-zone: \"pipe length\" = TOTAL of all branches; no extra charge up to 131.2 ft total, then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. Max 82 ft per indoor unit, 164 ft total; max height 49 ft."
+   "note": "Multi-zone: \"pipe length\" = TOTAL of all branches; no extra charge up to 131.2 ft total, then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. With MFZ-KJ indoor units also add 3.52 oz per MFZ-KJ unit (7.05 oz for two), whatever the length. Max 82 ft per indoor unit, 164 ft total; max height 49 ft."
   },
   {
    "id": "mitsubishi-electric-mxz-3c24-3c30-4c36na2-na3",
@@ -15008,7 +15767,10 @@
    "multi": 1,
    "maxPer": 82,
    "m": "nocharge",
-   "note": "Multi-zone: TOTAL piping; no extra charge up to 131 ft, then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. Max 82 ft per indoor unit, 164 ft total."
+   "note": "Multi-zone: TOTAL piping; no extra charge up to 131 ft, then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. Max 82 ft per indoor unit, 164 ft total.",
+   "vert": 49,
+   "vAbove": 33,
+   "vBelow": 49
   },
   {
    "id": "mitsubishi-electric-mxz-5b42na",
@@ -15029,7 +15791,9 @@
    "multi": 1,
    "vert": 49,
    "m": "nocharge",
-   "note": "Multi-zone: TOTAL piping; no extra charge up to 197 ft, then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. Max height 49 ft (33 ft if outdoor is above indoor)."
+   "note": "Multi-zone: TOTAL piping; no extra charge up to 197 ft, then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. Max height 49 ft (33 ft if outdoor is above indoor).",
+   "vAbove": 33,
+   "vBelow": 49
   },
   {
    "id": "mitsubishi-electric-mxz-3b24-3b30-4b36na",
@@ -15052,7 +15816,9 @@
    "multi": 1,
    "vert": 49,
    "m": "nocharge",
-   "note": "Multi-zone: TOTAL piping; no extra charge up to 131 ft, then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. Max height 49 ft (33 ft if outdoor is above indoor)."
+   "note": "Multi-zone: TOTAL piping; no extra charge up to 131 ft, then 1.08 oz each 5 ft (20 g/m) = 0.216 oz/ft. Max height 49 ft (33 ft if outdoor is above indoor).",
+   "vAbove": 33,
+   "vBelow": 49
   },
   {
    "id": "mitsubishi-electric-msz-msy-ge09-15-muz-muy-ge",
@@ -15752,7 +16518,10 @@
     "*": 0.2
    },
    "note": "No extra charge up to 49 ft (15 m); +3.5 oz at 66 ft (0.2 oz/ft).",
-   "m": "nocharge"
+   "m": "nocharge",
+   "max": 66,
+   "min": 10,
+   "vert": 49
   },
   {
    "id": "fujitsu-aou9-12-15rlffh",
@@ -15879,7 +16648,10 @@
     "*": 0.43
    },
    "note": "No extra charge up to 66 ft; then 0.43 oz/ft (40 g/m).",
-   "m": "nocharge"
+   "m": "nocharge",
+   "max": 164,
+   "min": 16,
+   "vert": 98
   },
   {
    "id": "fujitsu-aou30rlxeh",
@@ -15934,25 +16706,17 @@
    "u": "https://docs.fujitsugeneral.com/assets/AOU36RLXFZ1_Installation%20Manual_05-07-2021.pdf",
    "pg": 14,
    "doc": "AOU-RLXFZ Installation Manual",
-   "nc": 98,
+   "nc": 164,
    "add": {
     "*": 0.21
    },
    "multi": 1,
-   "caps": {
-    "18": {
-     "nc": 98,
-     "max": 164
-    },
-    "24": {
-     "nc": 98
-    },
-    "36": {
-     "nc": 164
-    }
-   },
-   "note": "Multi-zone, TOTAL piping: no extra charge up to 98 ft (18/24 type) or 164 ft (36 type); then 0.21 oz/ft (20 g/m) — e.g. 18/24 type +7 oz at 131 ft; 36 type +7 oz at 197 ft.",
-   "m": "nocharge"
+   "note": "Multi-zone (4 rooms), TOTAL piping: no extra charge up to 164 ft; then 0.21 oz/ft (20 g/m) — +7 oz at 197 ft, +14 oz at 230 ft. Total max 230 ft, 82 ft per indoor unit.",
+   "m": "nocharge",
+   "max": 230,
+   "maxPer": 82,
+   "vert": 49,
+   "min": 49
   },
   {
    "id": "fujitsu-aou18rlxfzh-multi-zone",
@@ -15971,20 +16735,12 @@
     "*": 0.21
    },
    "multi": 1,
-   "caps": {
-    "18": {
-     "nc": 98,
-     "max": 164
-    },
-    "24": {
-     "nc": 98
-    },
-    "36": {
-     "nc": 164
-    }
-   },
-   "note": "Multi-zone, TOTAL piping: no extra charge up to 98 ft (18/24 type) or 164 ft (36 type); then 0.21 oz/ft (20 g/m) — e.g. 18/24 type +7 oz at 131 ft; 36 type +7 oz at 197 ft.",
-   "m": "nocharge"
+   "note": "Multi-zone (2 rooms), TOTAL piping: no extra charge up to 98 ft; then 0.21 oz/ft (20 g/m) — +7 oz at 131 ft, +14 oz at 164 ft. Total max 164 ft, 82 ft per indoor unit.",
+   "m": "nocharge",
+   "max": 164,
+   "maxPer": 82,
+   "vert": 49,
+   "min": 49
   },
   {
    "id": "fujitsu-aou24rlxfzh-multi-zone",
@@ -16003,27 +16759,37 @@
     "*": 0.21
    },
    "multi": 1,
-   "caps": {
-    "18": {
-     "nc": 98,
-     "max": 164
-    },
-    "24": {
-     "nc": 98
-    },
-    "36": {
-     "nc": 164
-    }
+   "note": "Multi-zone (3 rooms), TOTAL piping: no extra charge up to 98 ft; then 0.21 oz/ft (20 g/m) — +7 oz at 131 ft, +1 lb 12 oz at 230 ft. Total max 230 ft, 82 ft per indoor unit.",
+   "m": "nocharge",
+   "max": 230,
+   "maxPer": 82,
+   "vert": 49,
+   "min": 49
+  },
+  {
+   "id": "fujitsu-aou18rglx",
+   "b": "fujitsu",
+   "s": "AOU18RGLX",
+   "p": [
+    "AOU18RGLX"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://docs.fujitsugeneral.com/assets/AOU_RGLX_Installation%20Manual_05-07-2021.pdf",
+   "pg": 4,
+   "doc": "AOU-RGLX Installation Manual",
+   "nc": 66,
+   "add": {
+    "*": 0.22
    },
-   "note": "Multi-zone, TOTAL piping: no extra charge up to 98 ft (18/24 type) or 164 ft (36 type); then 0.21 oz/ft (20 g/m) — e.g. 18/24 type +7 oz at 131 ft; 36 type +7 oz at 197 ft.",
+   "note": "No extra charge up to 66 ft; then 0.22 oz/ft: +7 oz at 99 ft, +14 oz at 131 ft, +1 lb 5 oz at 165 ft.",
    "m": "nocharge"
   },
   {
-   "id": "fujitsu-aou18-36rglx",
+   "id": "fujitsu-aou24-36rglx",
    "b": "fujitsu",
-   "s": "AOU18–36RGLX",
+   "s": "AOU24/30/36RGLX",
    "p": [
-    "AOU18RGLX",
     "AOU24RGLX",
     "AOU30RGLX",
     "AOU36RGLX"
@@ -16037,31 +16803,15 @@
    "add": {
     "*": 0.43
    },
-   "caps": {
-    "18": {
-     "add": 0.22
-    },
-    "24": {
-     "add": 0.43
-    },
-    "30": {
-     "add": 0.43
-    },
-    "36": {
-     "add": 0.43
-    }
-   },
-   "note": "No extra charge up to 66 ft; then 0.22 oz/ft (18) or 0.43 oz/ft (24/30/36).",
+   "note": "No extra charge up to 66 ft; then 0.43 oz/ft (40 g/m): +14 oz at 99 ft, +1 lb 12 oz at 131 ft, +2 lb 10 oz at 165 ft.",
    "m": "nocharge"
   },
   {
-   "id": "gree-crown-heat-pump-revision-a",
+   "id": "gree-crown-heat-pump-revision-a-9",
    "b": "gree",
-   "s": "Crown heat pump (Revision A)",
+   "s": "Crown heat pump (Revision A) — 9k",
    "p": [
-    "CROWN09",
-    "CROWN12",
-    "CROWN18"
+    "CROWN09"
    ],
    "t": "ductless",
    "ref": "R-410A",
@@ -16072,19 +16822,118 @@
     "*": 0.21
    },
    "vert": 33,
-   "caps": {
-    "9": {
-     "max": 50
-    },
-    "12": {
-     "max": 66
-    },
-    "18": {
-     "add": 0.54,
-     "max": 82
-    }
-   },
    "note": "Pre-charged for 25 ft; 9/12K add 0.21 oz/ft, 18K 0.54 oz/ft. Max line 50 / 66 / 82 ft; max elevation 33 ft.",
+   "m": "nocharge",
+   "nc": 25,
+   "min": 10,
+   "max": 50
+  },
+  {
+   "id": "gree-crown-heat-pump-revision-a-12",
+   "b": "gree",
+   "s": "Crown heat pump (Revision A) — 12k",
+   "p": [
+    "CROWN12"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://www.greecomfort.com/assets/documents/archive/crown-heat-pump-revision-a/installation-manual.pdf",
+   "pg": 6,
+   "doc": "Gree Crown Heat Pump Revision A Installation Manual (Rev A)",
+   "add": {
+    "*": 0.21
+   },
+   "vert": 33,
+   "note": "Pre-charged for 25 ft; 9/12K add 0.21 oz/ft, 18K 0.54 oz/ft. Max line 50 / 66 / 82 ft; max elevation 33 ft.",
+   "m": "nocharge",
+   "nc": 25,
+   "min": 10,
+   "max": 66
+  },
+  {
+   "id": "gree-crown-heat-pump-revision-a-18",
+   "b": "gree",
+   "s": "Crown heat pump (Revision A) — 18k",
+   "p": [
+    "CROWN18"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://www.greecomfort.com/assets/documents/archive/crown-heat-pump-revision-a/installation-manual.pdf",
+   "pg": 6,
+   "doc": "Gree Crown Heat Pump Revision A Installation Manual (Rev A)",
+   "add": {
+    "*": 0.54
+   },
+   "vert": 33,
+   "note": "Pre-charged for 25 ft; 9/12K add 0.21 oz/ft, 18K 0.54 oz/ft. Max line 50 / 66 / 82 ft; max elevation 33 ft.",
+   "m": "nocharge",
+   "nc": 25,
+   "min": 10,
+   "max": 82
+  },
+  {
+   "id": "gree-u-match-slim-duct-cassette-floor-ceiling-18",
+   "b": "gree",
+   "s": "U-Match (slim duct / cassette / floor-ceiling) — 18k",
+   "p": [
+    "UMAT18"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://www.greecomfort.com/assets/our-products/u-match/documents/u-match-slim-duct-installation-manual-a.pdf",
+   "pg": 5,
+   "doc": "Gree U Match Installation Manual: Slim Duct (Rev A)",
+   "add": {
+    "*": 0.3
+   },
+   "max": 164,
+   "vert": 49,
+   "note": "Pre-charged for 25 ft; 18K add 0.3 oz/ft, 24–48K 0.6 oz/ft. Max line 164 ft (48K: 230 ft); max elevation 49 ft (42/48K: 98 ft). Same tables in the cassette and floor-ceiling manuals.",
+   "m": "nocharge",
+   "nc": 25,
+   "min": 10
+  },
+  {
+   "id": "gree-u-match-slim-duct-cassette-floor-ceiling-42",
+   "b": "gree",
+   "s": "U-Match (slim duct / cassette / floor-ceiling) — 42k",
+   "p": [
+    "UMAT42"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://www.greecomfort.com/assets/our-products/u-match/documents/u-match-slim-duct-installation-manual-a.pdf",
+   "pg": 5,
+   "doc": "Gree U Match Installation Manual: Slim Duct (Rev A)",
+   "add": {
+    "*": 0.6
+   },
+   "max": 164,
+   "vert": 98,
+   "note": "Pre-charged for 25 ft; 18K add 0.3 oz/ft, 24–48K 0.6 oz/ft. Max line 164 ft (48K: 230 ft); max elevation 49 ft (42/48K: 98 ft). Same tables in the cassette and floor-ceiling manuals.",
+   "m": "nocharge",
+   "nc": 25,
+   "min": 10
+  },
+  {
+   "id": "gree-u-match-slim-duct-cassette-floor-ceiling-48",
+   "b": "gree",
+   "s": "U-Match (slim duct / cassette / floor-ceiling) — 48k",
+   "p": [
+    "UMAT48"
+   ],
+   "t": "ductless",
+   "ref": "R-410A",
+   "u": "https://www.greecomfort.com/assets/our-products/u-match/documents/u-match-slim-duct-installation-manual-a.pdf",
+   "pg": 5,
+   "doc": "Gree U Match Installation Manual: Slim Duct (Rev A)",
+   "add": {
+    "*": 0.6
+   },
+   "max": 230,
+   "vert": 98,
+   "note": "Pre-charged for 25 ft; 18K add 0.3 oz/ft, 24–48K 0.6 oz/ft. Max line 164 ft (48K: 230 ft); max elevation 49 ft (42/48K: 98 ft). Same tables in the cassette and floor-ceiling manuals.",
    "m": "nocharge",
    "nc": 25,
    "min": 10
@@ -16094,12 +16943,9 @@
    "b": "gree",
    "s": "U-Match (slim duct / cassette / floor-ceiling)",
    "p": [
-    "UMAT18",
     "UMAT24",
     "UMAT30",
-    "UMAT36",
-    "UMAT42",
-    "UMAT48"
+    "UMAT36"
    ],
    "t": "ductless",
    "ref": "R-410A",
@@ -16111,18 +16957,6 @@
    },
    "max": 164,
    "vert": 49,
-   "caps": {
-    "18": {
-     "add": 0.3
-    },
-    "42": {
-     "vert": 98
-    },
-    "48": {
-     "max": 230,
-     "vert": 98
-    }
-   },
    "note": "Pre-charged for 25 ft; 18K add 0.3 oz/ft, 24–48K 0.6 oz/ft. Max line 164 ft (48K: 230 ft); max elevation 49 ft (42/48K: 98 ft). Same tables in the cassette and floor-ceiling manuals.",
    "m": "nocharge",
    "nc": 25,
