@@ -61,10 +61,14 @@
         const K = window.HVACNameKey || (x => x.toLowerCase()), cnt = {}; for (const x of bs) cnt[K(x.n)] = (cnt[K(x.n)] || 0) + 1;
         for (const x of bs) if (cnt[K(x.n)] < 2) x.g = '';
         bs.sort((x, y) => x.n.localeCompare(y.n));
+        // favorite manufacturers (favorites.js) first, under "★ Favorites"
+        const F = window.HVACFav, sp = F ? F.split(bs, x => x.n) : { favs: [], rest: bs };
+        const item = (fav) => ({ b, n, g }) => `<details class="card ps-item${fav ? ' ps-fav' : ''}" data-q="${esc(n.toLowerCase())}" data-g="${esc((b.names || []).join(' | ').toLowerCase())}"><summary><b>${esc(n)}</b>${g ? ` <span class="meta">(${esc(g)})</span>` : ''}${F ? F.star(n) : ''}</summary>${one(b, false)}</details>`;
         el.innerHTML = `<input type="search" id="ps-q" class="ps-q" placeholder="Search brands or distributors…" aria-label="Search brands or distributors" autocomplete="off" enterkeyhint="search">
 <p class="meta" id="ps-none" hidden>No brand or distributor matches that.</p>
 <p class="meta">Tap a brand. Distributor stock varies by branch — call ahead.</p>` +
-          bs.map(({ b, n, g }) => `<details class="card ps-item" data-q="${esc(n.toLowerCase())}" data-g="${esc((b.names || []).join(' | ').toLowerCase())}"><summary><b>${esc(n)}</b>${g ? ` <span class="meta">(${esc(g)})</span>` : ''}</summary>${one(b, false)}</details>`).join('') +
+          (sp.favs.length ? `<h3 class="fav-h" id="ps-fav-h">★ Favorites</h3>${sp.favs.map(item(true)).join('')}<h3 id="ps-all-h">All brands</h3>` : '') +
+          sp.rest.map(item(false)).join('') +
           `<h3 id="ps-nat">National distributors</h3>` + (P.national || []).map(n => `<details class="card ps-item ps-natl" data-q="${esc(n.name.toLowerCase())}"><summary><b>${esc(n.name)}</b></summary><p>${link(n.url, 'Website')}${n.brandsUrl ? ' · ' + link(n.brandsUrl, 'Brands they carry') : ''}</p>${(n.carries || []).length ? `<p class="meta">${esc(n.carries.join(', '))}</p>` : ''}</details>`).join('') +
           `<p class="meta">${esc(P.notes || '')} Checked ${esc(P.checked || '')}.</p>`;
       };
@@ -78,10 +82,28 @@
         if (q && !hits.length) hits = items.filter(it => (it.dataset.g || '').split(' | ').some(x => norm(x).includes(q)));
         for (const it of items) { it.hidden = !!q && !hits.includes(it); if (it.dataset.auto) { it.open = false; delete it.dataset.auto; } }
         const nat = el.querySelector('#ps-nat'); if (nat) nat.hidden = !!q && !el.querySelector('.ps-natl:not([hidden])');
+        const fh = el.querySelector('#ps-fav-h'); if (fh) fh.hidden = !!q && !el.querySelector('.ps-fav:not([hidden])');
+        const ah = el.querySelector('#ps-all-h'); if (ah) ah.hidden = !!q && !el.querySelector('.ps-item:not(.ps-fav):not(.ps-natl):not([hidden])');
         el.querySelector('#ps-none').hidden = !q || hits.length > 0;
         if (q && hits.length === 1 && !hits[0].open) { hits[0].open = true; hits[0].dataset.auto = '1'; }
       });
       draw(); if (!P) wait.push(draw);
+      // a favorite changed: redraw in place, keeping the search text, open brands and scroll position
+      if (window.HVACFav) {
+        const off = window.HVACFav.onChange(() => {
+          if (!el.isConnected) { off(); return; }
+          if (!P) return;
+          const qi = el.querySelector('#ps-q'), qv = qi ? qi.value : '', foc = document.activeElement === qi;
+          const open = new Set([...el.querySelectorAll('.ps-item[open]:not([data-auto])')].map(d => d.dataset.q));
+          window.HVACFav.keepScroll(() => {
+            draw();
+            const n = el.querySelector('#ps-q');
+            if (n && qv) { n.value = qv; n.dispatchEvent(new Event('input', { bubbles: true })); }
+            for (const d of el.querySelectorAll('.ps-item')) if (open.has(d.dataset.q)) d.open = true;
+            if (n && foc) n.focus({ preventScroll: true });
+          });
+        });
+      }
     }
   });
   // Find a supply house without a model/serial: equipment type -> manufacturer -> parts sources + nearest branches
@@ -116,9 +138,10 @@
         if (brand && !bm.some(o => o.value === brand)) brand = '';
         const brandId = brand.split('|')[0];
         el.innerHTML = `<label class="man-brand">Equipment <select id="fs-type"><option value="">Choose…</option>${Object.entries(TYPEL).map(([k, v]) => `<option value="${k}"${k === type ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
-<label class="man-brand">Manufacturer <select id="fs-brand"${type ? '' : ' disabled'}><option value="">${type ? 'Choose…' : 'Pick equipment first'}</option>${bm.map(o => `<option value="${esc(o.value)}"${o.value === brand ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>
+<div class="fav-selrow"><label class="man-brand">Manufacturer <select id="fs-brand"${type ? '' : ' disabled'}><option value="">${type ? 'Choose…' : 'Pick equipment first'}</option>${window.HVACFav ? window.HVACFav.options(bm.map(o => ({ value: o.value, label: o.label, name: o.name, selected: o.value === brand }))) : bm.map(o => `<option value="${esc(o.value)}" data-name="${esc(o.name)}"${o.value === brand ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>${window.HVACFav ? window.HVACFav.selectStar('fs-brand') : ''}</div>
 <label class="man-brand">Near <select id="fs-place">${pl.length ? pl.map((p, i) => `<option value="${i}"${act && act.name === p.name && act.lat === p.lat ? ' selected' : ''}>${esc(p.name)}</option>`).join('') : '<option value="">No saved places — add one in About</option>'}</select></label>
 <div id="fs-out">${brand ? html(brandId, { compact: false }) || '<p class="empty">No parts sources on file for this manufacturer yet.</p>' : '<p class="meta">Pick the equipment type and manufacturer. Add saved places (home, shop, a city or ZIP) in About to sort branches by distance; tap ☆ to keep a branch at the top.</p>'}</div>`;
+        if (window.HVACFav) window.HVACFav.sync(el);
       };
       el.addEventListener('change', e => {
         try {
@@ -130,6 +153,7 @@
       });
       el.addEventListener('click', e => { if (e.target.closest('[data-fav]')) setTimeout(draw, 0); });
       draw();
+      if (window.HVACFav) { const off = window.HVACFav.onChange(() => { if (!el.isConnected) { off(); return; } if (P && window.HVAC_DATA) window.HVACFav.keepScroll(draw); }); }
     }
   });
   window.HVACParts = { html, onReady: f => (P ? f() : wait.push(f)) };

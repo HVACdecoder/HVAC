@@ -18,7 +18,10 @@
 .abt .tg:first-of-type{border-top:0}.abt .tg input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#073F2C}
 .abt .tg b{display:block}.abt .seg{display:inline-flex;border:1.5px solid var(--edge,#888);border-radius:10px;overflow:hidden}
 .abt .seg button{border:0;padding:8px 14px;background:transparent;color:inherit;font:inherit}.abt .seg button[aria-pressed=true]{background:#073F2C;color:#fff}
-.abt .wait{margin:6px 0 4px}`;
+.abt .wait{margin:6px 0 4px}
+.abt-favl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.abt-favl .meta{margin:0}
+.abt-fav{display:inline-flex;align-items:center;gap:2px;border:2px solid var(--edge,#888);border-radius:999px;padding-inline-start:12px;font-weight:600}
+.abt-fav-x{border:0;background:none;color:inherit;font-size:22px;line-height:1;min-width:44px;min-height:44px;border-radius:999px}`;
     document.head.appendChild(st);
   }
 
@@ -55,6 +58,26 @@ the scanner remembers the mix-up (like 8 vs S) for that brand and checks for it 
     const m = document.getElementById('abt-learn-n'); if (m) m.textContent = 'Forgotten — no corrections remembered now.';
   });
 
+  // Favorite manufacturers (favorites.js): listed with a remove (×) button each, and Clear
+  function favRow() {
+    const F = window.HVACFav; if (!F) return '';
+    const l = F.list();
+    return `<div class="tg" id="abt-favs" style="flex-wrap:wrap;align-items:center"><span style="flex:1 1 60%"><b>Favorite manufacturers</b>
+<span class="meta">Shown first in every manufacturer list and dropdown. Tap ☆ next to a brand to add it. Stays on this phone.</span></span>
+<button class="chip" id="abt-fav-clear"${l.length ? '' : ' disabled'}>Clear</button>
+<div class="abt-favl" style="flex:1 1 100%">${l.length ? l.map(f => `<span class="abt-fav">${esc(f.name)}<button type="button" class="abt-fav-x" data-fav-del="${esc(f.key)}" aria-label="Remove ${esc(f.name)} from favorites">×</button></span>`).join('') : '<p class="meta" id="abt-fav-none">No favorite manufacturers yet.</p>'}</div></div>`;
+  }
+  const redrawFavs = () => { const r = document.getElementById('abt-favs'); if (r) r.outerHTML = favRow(); };
+  if (window.HVACFav) window.HVACFav.onChange(redrawFavs);
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-fav-del],#abt-fav-clear'); if (!b || !window.HVACFav) return;
+    if (b.id === 'abt-fav-clear') { window.HVACFav.clear(); const c = document.getElementById('abt-fav-clear'); if (c) c.focus(); return; }
+    const all = [...document.querySelectorAll('[data-fav-del]')], i = all.indexOf(b);
+    window.HVACFav.remove(b.dataset.favDel);
+    // keep the focus nearby: the next remove button, else Clear
+    const left = document.querySelectorAll('[data-fav-del]'); const nx = left[Math.min(i, left.length - 1)] || document.getElementById('abt-fav-clear'); if (nx) nx.focus();
+  });
+
   function drawPlaces() {
     const el = document.getElementById('abt-places'); if (!el || !window.HVACPlaces) return;
     const P = window.HVACPlaces, l = P.list(), a = P.active();
@@ -76,6 +99,7 @@ ${l.map((p, i) => `<div class="tg" style="align-items:center"><label style="flex
 <span class="seg" role="group" aria-label="Appearance">${['auto', 'light', 'dark'].map(t => `<button data-abt-theme="${t}" aria-pressed="${t === theme}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</span></div>
 <div class="tg" style="align-items:center"><span style="flex:1"><b>Your state</b><span class="meta">Shows nearby supply houses first under "Where to get parts". Stays on this phone.</span></span><select id="abt-state"><option value="">Not set</option>${['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'].map(x => `<option${x === (localStorage.getItem('parts.state') || '') ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
 ${learnRow()}
+${favRow()}
 <div class="tg"><span><b>Number colors</b><span class="meta">Change the colors used for each part of a model or serial number from Decode → Colors.</span></span></div></div>
 <h3>Saved places</h3><div class="card" id="abt-places"></div>
 <h3>Install &amp; offline</h3><div id="abt-install"></div>

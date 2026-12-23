@@ -119,6 +119,25 @@ ul.b{margin:0;padding-inline-start:20px}ul.b li{margin:4px 0}
 .code-hero .big{font-stretch:125%;font-weight:800;font-size:clamp(44px,12vw,72px);color:var(--red2);line-height:1}
 .star{background:none;border:2px solid var(--edge);border-radius:10px;padding:8px 12px;font-weight:700;min-height:44px}
 .star[aria-pressed=true]{border-color:var(--red);color:var(--red2)}
+/* favorite manufacturers (favorites.js): a star on each list row and next to each manufacturer dropdown */
+.fav-star{flex:none;min-width:48px;min-height:48px;font-size:24px;line-height:1;border:2px solid transparent;border-radius:12px;background:var(--card);color:var(--mute);padding:0 6px;display:inline-flex;align-items:center;justify-content:center}
+.fav-star[aria-pressed=true]{color:var(--amber)}
+.fav-star:disabled{opacity:.45;cursor:default}
+.frow{display:flex;gap:6px;align-items:stretch}.frow>.row{flex:1}
+.fav-selrow{display:flex;gap:8px;align-items:center}.fav-selrow>label{flex:1;min-width:0}
+.fav-selrow .fav-star{border-color:var(--edge);background:var(--bg)}
+.dec-form .fav-selrow{align-items:end}
+h3.fav-h{color:var(--amber)}
+summary .fav-star{min-width:44px;min-height:44px;font-size:22px;vertical-align:middle;margin-inline-start:6px;background:transparent}
+/* Codes tab filters */
+.cf-bar{background:var(--card);border-radius:12px;padding:4px 12px 10px;margin:0 0 14px}
+.cf-bar .man-brand{margin:.5rem 0 .3rem}.cf-bar .man-brand select{background:var(--bg)}
+.cf-bar .fav-selrow .fav-star{background:var(--bg)}
+.cf-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.cf-tg{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}
+.cf-tg input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--blue2)}
+.cf-on{font-size:14px;color:var(--mute);margin:2px 0 0}
+.cf-bar+.chips{margin-bottom:12px}
 </style>
 <main class="wrap" id="view" aria-live="polite"></main>
 
@@ -334,6 +353,7 @@ details summary.meta{padding:12px 0;cursor:pointer}
 </footer>
 
 <script src="names.js"></script>
+<script src="favorites.js"></script>
 <script src="decoder.js"></script>
 <script>
 {
@@ -364,10 +384,47 @@ function index(){
    const base=[b.name,...(b.family||[]),e.name,...(e.models||[])].join(' ');
    for(const c of e.codes||[]){recs.push({c,e,b,key:c.code+'|'+e.id,nc:norm(c.code),hay:(base+' '+c.code+' '+c.title+' '+(c.meaning||'')).toLowerCase(),hayN:norm(base)})}}}
 }
+// Codes tab filters: "Exact match" (whole codes / whole words), a manufacturer (one brand name -> its families) and
+// the "Browse by equipment" type chips. Exact match and manufacturer stay on this phone (codes.exact, codes.brand).
+const FLW=/^(flash|flashes|flashing)$/;
+// "3 flashes" = "3 flash" = "3"; spaces, dashes, dots ignored ("E-1" = "E1")
+const canonC=s=>norm(String(s??'').toLowerCase().replace(/(\d)[\s\-.]*flash(?:es|ing)?\b/g,'$1'));
+const wordsOf=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(/[^a-z0-9]+/).filter(Boolean).map(w=>FLW.test(w)?'flash':w);
+function exactPrep(r){if(r.ex)return r.ex;const c=r.c.code;
+ return r.ex={alts:new Set([c,...c.split(/\s+\/\s+|\s*[()]\s*/)].map(canonC).filter(Boolean)),
+  words:new Set(wordsOf([r.b.name,...(r.b.family||[]),r.e.name,...(r.e.models||[]),c,r.c.title,r.c.meaning||''].join(' '))),
+  models:new Set((r.e.models||[]).map(norm))}}
+// each token is part of the code (a run of tokens that equals a whole code), a whole word of the description,
+// brand or equipment, or (with a digit) a whole model number; nothing partial
+function exactScore(r,t,spans){const x=exactPrep(r);let best=null;
+ for(const sp of spans)if(x.alts.has(sp[2])){best=sp;break}
+ for(let k=0;k<t.length;k++){if(best&&k>=best[0]&&k<best[1])continue;const w=t[k];
+  if(/\d/.test(w)){if(!x.models.has(norm(w)))return 0}
+  else{const ws=wordsOf(w);if(ws.length&&!ws.every(v=>x.words.has(v)))return 0}}
+ return best?100+(best[1]-best[0]):10}
+let CF=null;// brand-name key -> {name, ids:Set of data.json brand ids}
+function cfIndex(){if(CF)return CF;CF=new Map();const SPL=l=>window.HVACSplitNames?window.HVACSplitNames(l):l,NK=window.HVACNameKey||(x=>x.toLowerCase());
+ for(const b of D.brands)for(const nm of SPL([b.name,...(b.family||[])])){const k=NK(nm);const o=CF.get(k)||{name:nm,ids:new Set()};o.ids.add(b.id);CF.set(k,o)}
+ return CF}
+const cfIds=()=>st.cfb&&cfIndex().get(st.cfb)?cfIndex().get(st.cfb).ids:null;
+st.cfx=!!store.get('codes.exact',false);st.cfb=store.get('codes.brand','')||'';
+const cfAny=()=>!!(st.cfx||cfIds()||st.type);
+function cfDesc(){const p=[];if(st.cfx)p.push('Exact match');const o=cfIds()&&cfIndex().get(st.cfb);if(o)p.push(o.name);if(st.type)p.push(TYPES[st.type]||st.type);return p}
+function cfBar(){const F=window.HVACFav,ix=cfIndex(),items=[...ix.entries()].map(([k,o])=>({value:k,name:o.name,label:o.name,selected:k===st.cfb})).sort((a,b)=>a.label.localeCompare(b.label));
+ const opts=F?F.options(items):items.map(o=>`<option value="${esc(o.value)}" data-name="${esc(o.name)}"${o.selected?' selected':''}>${esc(o.label)}</option>`).join('');
+ const d=cfDesc();
+ return `<div class="cf-bar" role="group" aria-label="Code search filters"><div class="fav-selrow"><label class="man-brand">Manufacturer <select id="cf-brand"><option value="">All manufacturers</option>${opts}</select></label>${F?F.selectStar('cf-brand'):''}</div>
+ <div class="cf-row"><label class="cf-tg"><input type="checkbox" id="cf-exact" role="switch"${st.cfx?' checked':''}> Exact match</label>${d.length?`<button class="chip" id="cf-clear" data-cfclear="1">Clear filters</button>`:''}</div>
+ ${d.length?`<p class="cf-on" id="cf-on">Filters on: ${esc(d.join(' · '))}</p>`:''}</div>`}
 function search(text){
  const toks=text.toLowerCase().split(/\s+/).filter(Boolean);if(!toks.length)return[];
- const out=[];
- for(const r of recs){let sc=0,ok=true;
+ const out=[],ids=cfIds(),ty=st.type;
+ if(st.cfx){const t=[];for(const w of toks){if(FLW.test(w)&&t.length&&/\d$/.test(t[t.length-1]))continue;t.push(w)}
+  // runs of tokens that could be the code, longest first
+  const spans=[];for(let i=0;i<t.length;i++)for(let j=i+1;j<=t.length;j++)spans.push([i,j,canonC(t.slice(i,j).join(' '))]);spans.sort((a,b)=>(b[1]-b[0])-(a[1]-a[0]));
+  for(const r of recs){if(ids&&!ids.has(r.b.id))continue;if(ty&&r.e.type!==ty)continue;const sc=exactScore(r,t,spans);if(sc)out.push([sc,r])}
+  return out.sort((a,b)=>b[0]-a[0]).slice(0,80).map(x=>x[1])}
+ for(const r of recs){if(ids&&!ids.has(r.b.id))continue;if(ty&&r.e.type!==ty)continue;let sc=0,ok=true;
   for(const t of toks){const nt=norm(t);
    if(r.nc===nt)sc+=100;else if(r.nc.startsWith(nt)&&nt.length>0)sc+=40;
    else if(r.hay.includes(t)||r.hayN.includes(nt))sc+=10;else{ok=false;break}}
@@ -423,9 +480,10 @@ function render(){
  const h=[], text=q.value.trim();
  if(st.tab==='codes'){
   if(st.rec){const r=recs.find(x=>x.key===st.rec);if(r)return renderCode(r)}
-  if(text){const res=search(text);
+  if(text){const res=search(text),fd=cfDesc();
+   h.push(cfBar()+chips([[null,'All equipment'],...typesPresent().map(t=>[t,TYPES[t]])],st.type,'data-type','scroll'));
    h.push(`<h2>${res.length?res.length+(res.length===80?'+':'')+(res.length===1?' match':' matches'):'No matches'}</h2>`);
-   h.push(res.length?`<div class="list">${res.map(codeRow).join('')}</div>`:`<p class="empty">Try just the code (e.g. 33), or a brand plus code (e.g. "lennox e228"). Blink codes: type the flash count, like 3 or 31.</p>`);
+   h.push(res.length?`<div class="list">${res.map(codeRow).join('')}</div>`:fd.length?`<p class="empty" id="cf-none">No codes match “${esc(text)}” with these filters on: <b>${esc(fd.join(' · '))}</b>. ${st.cfx?'Exact match only finds whole codes and whole words — turn it off to match part of a code. ':''}<button class="linkbtn" data-cfclear="1">Clear filters</button></p>`:`<p class="empty">Try just the code (e.g. 33), or a brand plus code (e.g. "lennox e228"). Blink codes: type the flash count, like 3 or 31.</p>`);
   } else if(st.eq){const e=eqById[st.eq];
    h.push(`<button class="back" data-back="eq">← ${esc(e._b.name)}</button><h2>${esc(e.name)}</h2><p class="meta">${esc(e._b.name)}${e.models?.length?' · '+esc(e.models.join(', ')):''}</p>`);
    if(e.codeDisplay)h.push(`<div class="box"><b>How codes show:</b> ${esc(e.codeDisplay)}</div>`);
@@ -439,12 +497,20 @@ function render(){
   } else {
    const fv=favs.map(k=>recs.find(r=>r.key===k)).filter(Boolean);
    if(fv.length)h.push(`<h3>Saved codes</h3><div class="list">${fv.map(codeRow).join('')}</div>`);
+   h.push(cfBar());
    h.push(`<h3>Browse by equipment</h3>`+chips([[null,'All'],...typesPresent().map(t=>[t,TYPES[t]])],st.type,'data-type'));
    const SPL=l=>window.HVACSplitNames?window.HVACSplitNames(l):l;
-   const rows=[];for(const b of D.brands.filter(b=>!st.type||b.equipment.some(e=>e.type===st.type))){const eqs=b.equipment.filter(e=>!st.type||e.type===st.type),n=eqs.reduce((s,e)=>s+(e.codes||[]).length,0),ns=SPL([b.name,...(b.family||[])]);for(const nm of ns)rows.push({b,n,nm,g:ns[0]})}
+   const ids=cfIds();
+   const rows=[];for(const b of D.brands.filter(b=>(!st.type||b.equipment.some(e=>e.type===st.type))&&(!ids||ids.has(b.id)))){const eqs=b.equipment.filter(e=>!st.type||e.type===st.type),n=eqs.reduce((s,e)=>s+(e.codes||[]).length,0),ns=SPL([b.name,...(b.family||[])]);for(const nm of ns)rows.push({b,n,nm,g:ns[0]})}
    const NK=window.HVACNameKey||(x=>x.toLowerCase()),cnt={};for(const r of rows)cnt[NK(r.nm)]=(cnt[NK(r.nm)]||0)+1;
-   rows.sort((a,b)=>a.nm.localeCompare(b.nm));
-   h.push(`<div class="list">${rows.map(r=>`<button class="row" data-brand="${esc(r.b.id)}"><span><span class="t">${esc(r.nm)}</span><br><span class="s">${cnt[NK(r.nm)]>1&&r.g!==r.nm?esc(r.g)+' · ':''}${r.n} codes</span></span></button>`).join('')}</div>`);
+   // a manufacturer picked: just that name's rows (one per family that sells it)
+   const shown=ids?rows.filter(r=>NK(r.nm)===st.cfb):rows;
+   shown.sort((a,b)=>a.nm.localeCompare(b.nm));
+   const F=window.HVACFav,brow=r=>`<div class="frow"><button class="row" data-brand="${esc(r.b.id)}"><span><span class="t">${esc(r.nm)}</span><br><span class="s">${cnt[NK(r.nm)]>1&&r.g!==r.nm?esc(r.g)+' · ':''}${r.n} codes</span></span></button>${F?F.star(r.nm):''}</div>`;
+   const sp=F?F.split(shown,r=>r.nm):{favs:[],rest:shown};
+   if(!shown.length)h.push(`<p class="empty" id="cf-none">No brands with these filters on: <b>${esc(cfDesc().join(' · '))}</b>. <button class="linkbtn" data-cfclear="1">Clear filters</button></p>`);
+   if(sp.favs.length)h.push(`<h3 class="fav-h" id="codes-fav-h">★ Favorites</h3><div class="list" id="codes-favs">${sp.favs.map(brow).join('')}</div>${sp.rest.length?'<h3>All manufacturers</h3>':''}`);
+   if(sp.rest.length)h.push(`<div class="list" id="codes-brands">${sp.rest.map(brow).join('')}</div>`);
   }
  } else if(st.tab==='troubleshoot'){
   if(st.tree)return renderTree();
@@ -462,7 +528,9 @@ function render(){
   else{
    const found=(text||st.mb)?findManuals(text,st.mk,st.mb):[], byB={};
    const cnt=window._manBrandCnt||(window._manBrandCnt=(()=>{const c={};for(const m of M)for(const n of brandNames(m))c[n]=(c[n]||0)+1;return c})());
-   h.push(`<label class="man-brand">Brand <select id="man-brand"><option value="">All brands</option>${Object.keys(cnt).sort((a,b)=>a.localeCompare(b)).map(b=>`<option value="${esc(b)}"${b===st.mb?' selected':''}>${esc(b)} (${cnt[b].toLocaleString()})</option>`).join('')}</select></label>`);
+   const mItems=Object.keys(cnt).sort((a,b)=>a.localeCompare(b)).map(b=>({value:b,name:b,label:`${b} (${cnt[b].toLocaleString()})`,selected:b===st.mb}));
+   const mOpts=window.HVACFav?HVACFav.options(mItems):mItems.map(o=>`<option value="${esc(o.value)}" data-name="${esc(o.name)}"${o.selected?' selected':''}>${esc(o.label)}</option>`).join('');
+   h.push(`<div class="fav-selrow"><label class="man-brand">Brand <select id="man-brand"><option value="">All brands</option>${mOpts}</select></label>${window.HVACFav?HVACFav.selectStar('man-brand'):''}</div>`);
    if(!text&&!st.mb){
     h.push(`<p class="meta">${M.length.toLocaleString()} documents. Type a model number above (e.g. 4TWL9036, 59TN6, ML180, MSZ-GL), or pick a brand.</p>`);
    } else if(!found.length) h.push('<p class="empty">No manuals match. Try fewer characters of the model number (the series part, like 4TWL or GMVC96).</p>');
@@ -475,6 +543,7 @@ function render(){
   if(window.OfflineDocs&&text)h.push(OfflineDocs.savedSection());
  }
  view.innerHTML=h.join('');
+ if(window.HVACFav)HVACFav.sync(view);
 }
 function renderTools(){
  const T=(window.HVACTools||[]).filter(x=>x.id!=='about'&&x.id!=='install').sort((a,b)=>(a.order||99)-(b.order||99));
@@ -538,7 +607,13 @@ function treeUndo(){if(st.path.length>1){st.path.pop();return true}const f=(st.s
 let brandListY=0;
 function backFromEq(){const f=st.eqFrom;st.eq=null;st.eqFrom=null;if(f){st.rec=f.rec;q.value=f.q;st.brand=f.brand}render()}
 function backFromBrand(){st.brand=null;st.eq=null;render();requestAnimationFrame(()=>scrollTo(0,brandListY))}
-view.addEventListener('change',ev=>{if(ev.target.id==='man-brand'){st.mb=ev.target.value||null;render()}});
+view.addEventListener('change',ev=>{const id=ev.target.id;if(id==='man-brand'){st.mb=ev.target.value||null;render()}
+ else if(id==='cf-brand'||id==='cf-exact'){if(id==='cf-brand'){st.cfb=ev.target.value||'';store.set('codes.brand',st.cfb)}else{st.cfx=ev.target.checked;store.set('codes.exact',st.cfx)}
+  HVACKeep(render);const f=document.getElementById(id);if(f)f.focus({preventScroll:true})}});
+// redraw in place (same scroll position), e.g. after a filter or favorite change
+const HVACKeep=fn=>{const y=scrollY;fn();if(scrollY!==y)scrollTo(0,y)};
+function clearCodeFilters(){st.cfx=false;st.cfb='';st.type=null;store.set('codes.exact',false);store.set('codes.brand','');HVACKeep(render);const f=document.getElementById('cf-brand');if(f)f.focus({preventScroll:true})}
+if(window.HVACFav)HVACFav.onChange(()=>{if((st.tab==='codes'&&!st.rec&&!st.eq&&!st.brand)||st.tab==='manuals')HVACKeep(render)});
 view.addEventListener('click',ev=>{const el=ev.target.closest('button');if(!el)return;const d=el.dataset;
  if(d.rec){st.rec=d.rec;render()}
  else if(d.brand){brandListY=scrollY;st.brand=d.brand;render();scrollTo(0,0)}
@@ -551,6 +626,7 @@ view.addEventListener('click',ev=>{const el=ev.target.closest('button');if(!el)r
  else if(d.go){st.ans=st.ans||[];st.ans[st.path.length-1]=d.a;st.path.push(d.go);render();scrollTo(0,0)}
  else if(d.undo){treeUndo();render()}
  else if(d.restart){const f=(st.stack||[])[0];if(f){st.tree=f.tree}st.stack=[];st.path=[];st.ans=[];render()}
+ else if(d.cfclear){clearCodeFilters()}
  else if(d.fav){favs=favs.includes(d.fav)?favs.filter(k=>k!==d.fav):[d.fav,...favs].slice(0,50);store.set('hvac-favs',favs);render()}
  else if(d.back==='rec'){st.rec=null;render()}
  else if(d.back==='eq'){backFromEq()}

@@ -13,10 +13,10 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "e40506d14749";
+const VERSION = "8c783e85fc8c";
 const PRECACHE = [
-  ["./", "ee493c374e1e89f2", 55072],
-  ["./about-tab.js", "6a2ea90b9e830384", 10101],
+  ["./", "c7ead1dfab2d629b", 62869],
+  ["./about-tab.js", "ed6ded279fd74755", 12235],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
   ["./barcode/LICENSE-zxing-cpp.txt", "ff2caf147ba5d1ec", 11696],
@@ -25,9 +25,10 @@ const PRECACHE = [
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
   ["./data.json", "19d974697ea94bc5", 1703649],
-  ["./decode-ui.js", "369d9aa931789b9f", 255428],
+  ["./decode-ui.js", "22c3352491f13056", 256049],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "30093ccfed5b1aaa", 274322],
+  ["./favorites.js", "4a7b413c29538ef6", 6858],
   ["./fonts/OFL-Archivo.txt", "c3c8402eec0e31dc", 4503],
   ["./fonts/archivo.woff2", "e3a28eade21a900c", 90104],
   ["./heic/LICENSE-heic-to.txt", "dbd7222d8026e5d6", 8177],
@@ -51,7 +52,7 @@ const PRECACHE = [
   ["./ocr/worker-wrap.js", "389b1c4bca4bf4bf", 566],
   ["./ocr/worker.min.js", "576b7df7e3393e13", 111307],
   ["./offline.js", "b1cfac64d12c2d9a", 13897],
-  ["./parts-ui.js", "343917aae081cd5f", 11971],
+  ["./parts-ui.js", "033d18636c366a0a", 14038],
   ["./pdfjs/LICENSE-pdfjs.txt", "0d542e0c8804e39a", 10174],
   ["./pdfjs/pdf.min.mjs", "44ec6f011027ee77", 398237],
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],

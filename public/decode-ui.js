@@ -3101,7 +3101,7 @@ function draw() {
   }
   drawShareLine();
   const rb = document.getElementById('dec-report'); if (rb) rb.hidden = !(ds.photo || ds.trace) || ds.busy;
-  const sel = document.getElementById('dec-brand'); if (sel) sel.value = brandSelectValue();
+  const sel = document.getElementById('dec-brand'); if (sel) { sel.value = brandSelectValue(); if (window.HVACFav) HVACFav.sync(sel.parentNode.parentNode); }
 }
 
 // ---------- opt-in: share plate photos to improve reading ----------
@@ -3322,6 +3322,13 @@ function brandOptions() {
   out.sort((a, b) => a.label.localeCompare(b.label, 'en', { sensitivity: 'base' }));
   return (BRAND_OPTS = out);
 }
+// favorite manufacturers (favorites.js) first, in a "★ Favorites" group
+function fillBrandSelect(sel) {
+  const items = brandOptions().map(o => ({ value: o.value, label: o.label, name: o.name }));
+  if (window.HVACFav) HVACFav.fillSelect(sel, items);
+  else for (const o of items) sel.add(new Option(o.label, o.value));
+}
+if (window.HVACFav) HVACFav.onChange(() => { const sel = document.getElementById('dec-brand'); if (sel && sel.options.length > 1) { fillBrandSelect(sel); sel.value = brandSelectValue(); HVACFav.sync(); } });
 // the option that shows a family when no single name was picked (brand read from the plate, or an old saved state)
 const familyOption = id => { const b = LIB && LIB.brands.find(x => x.id === id); if (!b) return null; const f = b.name.replace(/\s*\(.*?\)\s*/g, ' ').split('/')[0].trim(); return brandOptions().find(o => o.id === id && o.name === f) || brandOptions().find(o => o.id === id); };
 function brandSelectValue() {
@@ -3342,15 +3349,13 @@ window.renderDecode = function (view) {
   <div class="dec-form">
     <div><label>Model number<input id="dec-model" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 24ACC636A003"></label><div id="crop-model"></div></div>
     <div><label>Serial number<input id="dec-serial" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 0512E12345"></label><div id="crop-serial"></div></div>
-    <label>Brand<select id="dec-brand"><option value="">Auto-detect</option></select></label>
+    <div class="fav-selrow"><label>Brand<select id="dec-brand"><option value="">Auto-detect</option></select></label>${window.HVACFav ? HVACFav.selectStar('dec-brand') : ''}</div>
     <div class="dec-btns"><button class="chip" id="dec-clear">Clear</button><button class="chip" id="dec-colors">Colors</button><button class="chip dec-rep" id="dec-report" hidden>Report read error</button></div>
   </div>
   <div id="dec-res" aria-live="polite"></div>`;
   loadLib().then(() => {
     const sel = document.getElementById('dec-brand');
-    if (sel && sel.options.length === 1) {
-      for (const o of brandOptions()) sel.add(new Option(o.label, o.value));
-    }
+    if (sel && sel.options.length === 1) fillBrandSelect(sel);
     draw();
   });
   draw();
