@@ -110,6 +110,13 @@ def run():
         page.fill('#su-model', 'XYZ99999'); page.wait_for_timeout(200)
         out = page.text_content('#su-out') or ''
         check('tool: unknown model shows only the generic section', page.locator('#su-none').count() == 1 and page.locator('#su-out details.su-e').count() == 0 and page.locator('#su-out [data-su-generic=furnace]').count() == 1)
+        # second-batch entries (filled gaps)
+        for typ, model, want in (('furnace', 'BGH96M080B3C', 'BGH96M080B3C'), ('furnace', 'EL296UH070XV36B', 'CO2 % (Table 20)'),
+                                 ('boiler', 'WHB155', 'Low fire O2 target'), ('tankless', 'RX199IN', '8.0–13.5'),
+                                 ('oil', 'V8H4WE', '1.10 x 60B'), ('ac_hp', 'DX14SA0361', '8 °F ± 1 °F')):
+            page.select_option('#su-type', typ); page.fill('#su-model', model); page.wait_for_timeout(200)
+            out = page.text_content('#su-out') or ''
+            check(f'tool: {typ} {model} shows its entry', f'Targets for {model}' in out and want in out, out[:90])
         page.select_option('#su-type', 'oil'); page.fill('#su-model', ''); page.wait_for_timeout(200)
         out = page.text_content('#su-out') or ''
         check('tool: oil generic cites Beckett', 'beckettcorp.com' in ' '.join(page.eval_on_selector_all('#su-out [data-su-generic] a', 'a => a.map(x => x.href)')) and '−0.01 or −0.02' in out)

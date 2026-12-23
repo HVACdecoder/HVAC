@@ -45,6 +45,7 @@
     for (const e of S.entries) {
       if (type && e.type !== type) continue;
       if (brandId && !e.brands.includes(brandId)) continue;
+      if (!brandId && e.brandOnly) continue;  // short numeric prefixes only count with the brand
       for (const p of e.prefixes) {
         if (p.length < (brandId ? 3 : 4) || !m.startsWith(p)) continue;
         if (p.length > len) { len = p.length; out = [e]; } else if (p.length === len && !out.includes(e)) out.push(e);

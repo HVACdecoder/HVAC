@@ -117,6 +117,21 @@ def main():
             check('refrigerant mismatch warning', any('not R-410A' in x for x in r['warn']), r['warn'])
             r = calc(page, {'t': 'split', 'm': 'ctrl', 'fc': 15}, {'len': 40, 'liq': '3/8'})
             check('control-calculated systems say so', r['kind'] == 'ctrl' and r['oz'] is None, r)
+            # second-pass data: York tech-guide adders, Fujitsu, OCR'd Mitsubishi, Nordyne, R-32 typical rule
+            def mcalc(brand, model, inp):
+                return page.evaluate("""([b, m, i]) => HVACLineset.load().then(d => { const e = HVACLineset.match(d, b, m)[0]; return e ? {s: e.s, r: HVACLineset.calc(e, i, d.guides)} : null; })""", [brand, model, inp])
+            r = mcalc('york', 'RC424E2S11', {'len': 35, 'liq': '3/8'})
+            check('York RC424: tech-guide 0.57 oz/ft → (35−15)×0.57 = 11.4 oz', r and r['r']['oz'] == 11.4, r)
+            r = mcalc('york', 'YC2D60B21S', {'len': 11, 'liq': '3/8'})
+            check('York YC2D60: 0.75 oz/ft, (11−15)×0.75 = remove 3 oz', r and r['r']['oz'] == -3, r)
+            r = mcalc('fujitsu', 'AOUH36LUAS1', {'len': 100, 'liq': '3/8'})
+            check('Fujitsu AOUH36LUAS1: (100−66)×0.43 = 14.6 oz', r and r['r']['oz'] == 14.6, r)
+            r = mcalc('mitsubishi-electric', 'MUZ-FH12NA', {'len': 45, 'liq': '1/4', 'cap': '12'})
+            check('Mitsubishi FH12 (OCR\'d manual): (45−25)×0.324 = 6.5 oz', r and r['r']['oz'] == 6.5, r)
+            r = mcalc('nordyne', 'FT4BG036', {'len': 40, 'liq': '3/8'})
+            check('Nordyne iQ Drive: (40−15)×0.52 = 13 oz', r and r['r']['oz'] == 13, r)
+            rr = page.evaluate("HVACLineset.load().then(d => HVACLineset.rulesFor(d, 'goodman', 'R-32', 'split').length)")
+            check('Goodman/Daikin R-32 typical rule (TP-110) present', rr == 1, rr)
             # data file sanity: every entry has a source page, prefixes and a known method
             bad = page.evaluate("""() => fetch('tools/lineset.json').then(r => r.json()).then(d => d.e.filter(e => !e.u || !(e.pg > 0) || !e.p.length || !/^(beyond|both|total|nocharge|ctrl|manual)$/.test(e.m)).length)""")
             check('every data entry has source + page + prefixes + method', bad == 0, bad)

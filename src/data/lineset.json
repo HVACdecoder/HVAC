@@ -3,6 +3,29 @@
  "built": "2026-12-22",
  "rules": [
   {
+   "id": "goodman-r32-15ft",
+   "b": [
+    "goodman",
+    "daikin"
+   ],
+   "ref": "R-32",
+   "t": "split",
+   "fc": 15,
+   "addS": {
+    "3/8": {
+     "5/8": 0.53,
+     "3/4": 0.55,
+     "7/8": 0.58,
+     "1-1/8": 0.64
+    }
+   },
+   "m": "beyond",
+   "text": "All residential R-32 outdoor units are factory charged for 15 ft of 3/8\" liquid line; add per foot beyond 15 ft by suction size (0.53 / 0.55 / 0.58 / 0.64 oz/ft for 5/8 / 3/4 / 7/8 / 1-1/8\").",
+   "u": "https://daikincomfort.com/docs/default-source/dx3sq/ag-tp-110.pdf",
+   "pg": 9,
+   "doc": "Goodman/Daikin TP-110 Long Line Set Application R-32"
+  },
+  {
    "id": "goodman-r410a-15ft",
    "b": [
     "goodman",
@@ -74,6 +97,34 @@
      "len": 80,
      "pg": 5,
      "t": "Outdoor ABOVE indoor: max vertical 80 ft for single-stage heat pumps (200 ft on the 14 SEER long-line and 16 SEER single-stage HP models), 25 ft for two-stage units (single-stage AC limited only by equivalent length); oil trap at the indoor unit if over 80 ft rise"
+    }
+   ]
+  },
+  "TP-110": {
+   "u": "https://daikincomfort.com/docs/default-source/dx3sq/ag-tp-110.pdf",
+   "doc": "Goodman/Daikin TP-110 Long Line Set Application R-32",
+   "req": [
+    {
+     "len": 80,
+     "pg": 2,
+     "t": "Over 80 ft: 3/8\" liquid line only (1/4\" / 5/16\" exceptions by tonnage in section 1); 40 W crankcase heater and hard start assist if not factory-installed; 1/2\" suction insulation in hot areas"
+    },
+    {
+     "len": 80,
+     "pg": 4,
+     "t": "Long line: indoor TXV; final charge 7–9 °F subcooling at the indoor unit"
+    },
+    {
+     "below": 1,
+     "len": 80,
+     "pg": 6,
+     "t": "Outdoor BELOW indoor: max 80 ft vertical; inverted suction trap at the indoor unit; AC line sets over 79 ft need an external accumulator (Table 4-1), never on heat pumps"
+    },
+    {
+     "above": 1,
+     "len": 80,
+     "pg": 5,
+     "t": "Outdoor ABOVE indoor: two-stage units max 25 ft vertical (single-stage limited only by equivalent length); oil trap at the indoor unit over 80 ft rise"
     }
    ]
   },
@@ -1704,7 +1755,8 @@
    "pgAdd": 8,
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "daikin-dc3sea",
@@ -1734,7 +1786,8 @@
    "pgAdd": 8,
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "daikin-dc7tca",
@@ -1755,7 +1808,8 @@
    "m": "beyond",
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "daikin-dh4sea",
@@ -1785,7 +1839,8 @@
    "pgAdd": 9,
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "daikin-dx14s-dx13s-dx16sa-dx20vc",
@@ -1997,7 +2052,8 @@
    "pgAdd": 9,
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "daikin-dh5sea",
@@ -2027,7 +2083,8 @@
    "pgAdd": 8,
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "daikin-dh7tca",
@@ -2057,7 +2114,8 @@
    "pgAdd": 10,
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "daikin-dx9vca",
@@ -2263,7 +2321,8 @@
    "pgAdd": 8,
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "goodman-alxt7c-dc7tca-glxt7c",
@@ -2286,7 +2345,8 @@
    "m": "beyond",
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "goodman-asxc-gsxc-dsxc1",
@@ -2528,7 +2588,8 @@
    "pgAdd": 8,
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "goodman-gsx1-asx1-vsx1-anx1",
@@ -2643,7 +2704,8 @@
    "pgAdd": 9,
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "goodman-asxv90-gsxv90",
@@ -2883,7 +2945,8 @@
       ]
      ]
     }
-   }
+   },
+   "guide": "TP-110"
   },
   {
    "id": "goodman-glzt7c-alzt7c",
@@ -2914,7 +2977,8 @@
    "pgAdd": 10,
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "goodman-gsz1-asz1-gsh1-anz1",
@@ -3127,7 +3191,8 @@
    "pgAdd": 9,
    "ll": 79,
    "llV": 50,
-   "llDoc": "TP-110"
+   "llDoc": "TP-110",
+   "guide": "TP-110"
   },
   {
    "id": "icp-c5a6s-h5a6s-t5a6s",
@@ -8073,6 +8138,3138 @@
    "vert": 49.2,
    "t": "ductless",
    "m": "nocharge"
+  },
+  {
+   "id": "fujitsu-aouh18lj-24lj-30lp-36lp",
+   "b": "fujitsu",
+   "s": "AOUH18LJ/24LJ/30LP/36LP",
+   "p": [
+    "AOUH30LPAS1",
+    "AOUH36LPAS1"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/W9379113106-0101_IM_En_AOUH30LPTA.pdf",
+   "pg": 4,
+   "doc": "AOUH-LPAS Installation Manual",
+   "add": {
+    "*": 0.43
+   },
+   "min": 17,
+   "max": 164,
+   "vert": 98,
+   "caps": {
+    "18": {
+     "nc": 49
+    },
+    "24": {
+     "nc": 66
+    },
+    "30": {
+     "nc": 66
+    },
+    "36": {
+     "nc": 66
+    }
+   },
+   "nc": 66,
+   "note": "Pre-charge length 49 ft (18LJ) or 66 ft (24LJ/30LP/36LP); max length / height from page 3.",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "fujitsu-aouh18lj-24lj",
+   "b": "fujitsu",
+   "s": "AOUH18LJ/24LJ",
+   "p": [
+    "AOUH09LMAS1",
+    "AOUH12LMAS1",
+    "AOUH18LMAS1",
+    "AOUH24LMAS1"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/W9379113069-0201_IM_En_AOUH18LJTA.pdf",
+   "pg": 4,
+   "doc": "AOUH-LMAS Installation Manual",
+   "add": {
+    "*": 0.43
+   },
+   "min": 17,
+   "max": 164,
+   "vert": 98,
+   "caps": {
+    "18": {
+     "nc": 49
+    },
+    "24": {
+     "nc": 66
+    }
+   },
+   "nc": 66,
+   "note": "Pre-charge length 49 ft (18) or 66 ft (24); max length / height from page 3.",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "fujitsu-aouh09-12-18luas1",
+   "b": "fujitsu",
+   "s": "AOUH09/12/18LUAS1",
+   "p": [
+    "AOUH09LUAS1",
+    "AOUH12LUAS1"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/AOUH09-18LUAS1_Installation%20Manual%20-%20En.pdf",
+   "pg": 3,
+   "doc": "AOUH-LUAS Installation Manual",
+   "add": {
+    "*": 0.2
+   },
+   "caps": {
+    "9": {
+     "nc": 49,
+     "max": 66,
+     "vert": 49
+    },
+    "12": {
+     "nc": 49,
+     "max": 66,
+     "vert": 49
+    },
+    "18": {
+     "nc": 66,
+     "max": 98,
+     "vert": 49
+    }
+   },
+   "nc": 49,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "fujitsu-aouh24-30-36luas1",
+   "b": "fujitsu",
+   "s": "AOUH24/30/36LUAS1",
+   "p": [
+    "AOUH24LUAS1",
+    "AOUH30LUAS1",
+    "AOUH36LUAS1"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/W9379113212-0101_IM_En_AOUH36LUAS1.pdf",
+   "pg": 4,
+   "doc": "AOUH-LUAS Installation Manual",
+   "add": {
+    "*": 0.43
+   },
+   "nc": 66,
+   "min": 17,
+   "max": 164,
+   "vert": 98,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "fujitsu-aoug36-48lbla",
+   "b": "fujitsu",
+   "s": "AOUG36/48LBLA",
+   "p": [
+    "AOUG36LMAS1",
+    "AOUG48LMAS1"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/W9374995653-0301_IM_En_AOUG48LBLA.pdf",
+   "pg": 3,
+   "doc": "AOUG-LMAS Installation Manual (English)",
+   "add": {
+    "*": 0.4
+   },
+   "nc": 98,
+   "max": 229,
+   "vert": 98,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "fujitsu-aouh09-12-15lpta",
+   "b": "fujitsu",
+   "s": "AOUH09/12/15LPTA",
+   "p": [
+    "AOUH09LPAS1",
+    "AOUH12LPAS1",
+    "AOUH18LPAS1",
+    "AOUH24LPAS1"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/W9319205571-0101_IM_En_AOUH09LPTA.pdf",
+   "pg": 3,
+   "doc": "AOUH-LPAS Installation Manual",
+   "add": {
+    "*": 0.2
+   },
+   "nc": 49,
+   "max": 66,
+   "vert": 49,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "fujitsu-aoug18-24lmtan",
+   "b": "fujitsu",
+   "s": "AOUG18/24LMTAN",
+   "p": [
+    "AOU18RLXFWH",
+    "AOU24RLXFWH"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/W9374995462-0201_IM_En_AOUG24LMTAN.pdf",
+   "pg": 2,
+   "doc": "AOU-RLXFWH Installation Manual (English)",
+   "add": {
+    "*": 0.43
+   },
+   "nc": 66,
+   "min": 16,
+   "max": 165,
+   "vert": 99,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "fujitsu-aoug09-12-15-lzas1-lmas1",
+   "b": "fujitsu",
+   "s": "AOUG09/12/15 LZAS1 / LMAS1",
+   "p": [
+    "AOUG09LZAS1",
+    "AOUG12LZAS1",
+    "AOUG15LZAS1"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/AOUG_LZAS1_Installation%20Manual_05-07-2021.pdf",
+   "pg": 3,
+   "doc": "AOUG-LZAS Installation Manual",
+   "add": {
+    "*": 0.2
+   },
+   "nc": 49,
+   "max": 65,
+   "vert": 49,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "fujitsu-aou-rls3",
+   "b": "fujitsu",
+   "s": "AOU RLS3",
+   "p": [
+    "AOU12RLS3",
+    "AOU15RLS3",
+    "AOU9RLS3"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/AOU_RLS3_Installation%20Manual%20-%20English_05-07-2021.pdf",
+   "pg": 3,
+   "doc": "AOU-RLS Installation Manual",
+   "add": {
+    "*": 0.2
+   },
+   "nc": 49,
+   "min": 10,
+   "max": 66,
+   "vert": 49,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "fujitsu-aou24rlxfz-multi-zone",
+   "b": "fujitsu",
+   "s": "AOU24RLXFZ multi-zone",
+   "p": [
+    "AOU24RLXFZ"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/AOU24RLXFZ_Installation%20Manual_05-07-2021.pdf",
+   "pg": 12,
+   "doc": "AOU-RLXFZ Installation Manual",
+   "add": {
+    "*": 0.21
+   },
+   "nc": 98,
+   "multi": 1,
+   "maxPer": 82,
+   "max": 164,
+   "vert": 49,
+   "min": 16,
+   "note": "Multi-zone: no extra charge up to 98 ft TOTAL piping; 16 ft minimum per indoor unit, 49 ft minimum total.",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "fujitsu-aoug18-24lat3-multi-zone",
+   "b": "fujitsu",
+   "s": "AOUG18/24LAT3 multi-zone",
+   "p": [
+    "AOU18RLXFZ"
+   ],
+   "u": "https://docs.fujitsugeneral.com/assets/W9374747160-0201_IM_En_AOUG24LAT3.pdf",
+   "pg": 13,
+   "doc": "AOU-RLXFZ Installation Manual",
+   "add": {
+    "*": 0.21
+   },
+   "nc": 98,
+   "multi": 1,
+   "maxPer": 82,
+   "max": 164,
+   "vert": 49,
+   "min": 16,
+   "note": "Multi-zone: no extra charge up to 98 ft TOTAL; +7.1 oz at 131 ft, +14.1 oz at 164 ft (table on this page). 16 ft minimum per indoor unit.",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A"
+  },
+  {
+   "id": "york-hh8-sizes-24-tech-guide",
+   "b": "york",
+   "s": "HH8 sizes 24 (tech guide)",
+   "p": [
+    "HH824"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/hh8_techguide.pdf",
+   "pg": 8,
+   "doc": "HH8 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.54
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-hh8-sizes-36-tech-guide",
+   "b": "york",
+   "s": "HH8 sizes 36 (tech guide)",
+   "p": [
+    "HH836"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/hh8_techguide.pdf",
+   "pg": 8,
+   "doc": "HH8 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-hh8-sizes-60-tech-guide",
+   "b": "york",
+   "s": "HH8 sizes 60 (tech guide)",
+   "p": [
+    "HH860"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/hh8_techguide.pdf",
+   "pg": 8,
+   "doc": "HH8 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-rc3-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "RC3 sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "RC318",
+    "RC324",
+    "RC330",
+    "RC336"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/rc3_techguide.pdf",
+   "pg": 1,
+   "doc": "RC3 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 1
+  },
+  {
+   "id": "york-rc3-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "RC3 sizes 42/48 (tech guide)",
+   "p": [
+    "RC342",
+    "RC348"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/rc3_techguide.pdf",
+   "pg": 1,
+   "doc": "RC3 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 1
+  },
+  {
+   "id": "york-rc3-sizes-60-tech-guide",
+   "b": "york",
+   "s": "RC3 sizes 60 (tech guide)",
+   "p": [
+    "RC360"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/rc3_techguide.pdf",
+   "pg": 1,
+   "doc": "RC3 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 1
+  },
+  {
+   "id": "york-rc4-sizes-18-24-25-30-36-tech-guide",
+   "b": "york",
+   "s": "RC4 sizes 18/24/25/30/36 (tech guide)",
+   "p": [
+    "RC418",
+    "RC424",
+    "RC425",
+    "RC430",
+    "RC436"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/rc4_techguide.pdf",
+   "pg": 8,
+   "doc": "RC4 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-rc4-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "RC4 sizes 42/48 (tech guide)",
+   "p": [
+    "RC442",
+    "RC448"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/rc4_techguide.pdf",
+   "pg": 8,
+   "doc": "RC4 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-rc4-sizes-60-tech-guide",
+   "b": "york",
+   "s": "RC4 sizes 60 (tech guide)",
+   "p": [
+    "RC460"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/rc4_techguide.pdf",
+   "pg": 8,
+   "doc": "RC4 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-rh4-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "RH4 sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "RH418",
+    "RH424",
+    "RH430",
+    "RH436"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/rh4_techguide.pdf",
+   "pg": 8,
+   "doc": "RH4 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-rh4-sizes-48-tech-guide",
+   "b": "york",
+   "s": "RH4 sizes 48 (tech guide)",
+   "p": [
+    "RH448"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/rh4_techguide.pdf",
+   "pg": 8,
+   "doc": "RH4 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-rh4-sizes-60-tech-guide",
+   "b": "york",
+   "s": "RH4 sizes 60 (tech guide)",
+   "p": [
+    "RH460"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/rh4_techguide.pdf",
+   "pg": 8,
+   "doc": "RH4 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-xc3-sizes-36-tech-guide",
+   "b": "york",
+   "s": "XC3 sizes 36 (tech guide)",
+   "p": [
+    "XC336"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/xc3_techguide.pdf",
+   "pg": 8,
+   "doc": "XC3 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-xc3-sizes-48-tech-guide",
+   "b": "york",
+   "s": "XC3 sizes 48 (tech guide)",
+   "p": [
+    "XC348"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/xc3_techguide.pdf",
+   "pg": 8,
+   "doc": "XC3 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-xc3-sizes-60-tech-guide",
+   "b": "york",
+   "s": "XC3 sizes 60 (tech guide)",
+   "p": [
+    "XC360"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/xc3_techguide.pdf",
+   "pg": 8,
+   "doc": "XC3 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-xh4-sizes-36-tech-guide",
+   "b": "york",
+   "s": "XH4 sizes 36 (tech guide)",
+   "p": [
+    "XH436"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/xh4_techguide.pdf",
+   "pg": 8,
+   "doc": "XH4 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-xh4-sizes-48-tech-guide",
+   "b": "york",
+   "s": "XH4 sizes 48 (tech guide)",
+   "p": [
+    "XH448"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/xh4_techguide.pdf",
+   "pg": 8,
+   "doc": "XH4 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-xh4-sizes-60-tech-guide",
+   "b": "york",
+   "s": "XH4 sizes 60 (tech guide)",
+   "p": [
+    "XH460"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/xh4_techguide.pdf",
+   "pg": 8,
+   "doc": "XH4 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-yc2d-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YC2D sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YC2D18",
+    "YC2D24",
+    "YC2D30",
+    "YC2D36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2d_techguide.pdf",
+   "pg": 10,
+   "doc": "YC2D Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 10
+  },
+  {
+   "id": "york-yc2d-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "YC2D sizes 42/48 (tech guide)",
+   "p": [
+    "YC2D42",
+    "YC2D48"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2d_techguide.pdf",
+   "pg": 10,
+   "doc": "YC2D Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 10
+  },
+  {
+   "id": "york-yc2d-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YC2D sizes 60 (tech guide)",
+   "p": [
+    "YC2D60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2d_techguide.pdf",
+   "pg": 10,
+   "doc": "YC2D Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.75
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 10
+  },
+  {
+   "id": "york-yc2e-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YC2E sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YC2E18",
+    "YC2E24",
+    "YC2E30",
+    "YC2E36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2e_techguide.pdf",
+   "pg": 10,
+   "doc": "YC2E Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 11
+  },
+  {
+   "id": "york-yc2e-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "YC2E sizes 42/48 (tech guide)",
+   "p": [
+    "YC2E42",
+    "YC2E48"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2e_techguide.pdf",
+   "pg": 10,
+   "doc": "YC2E Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 11
+  },
+  {
+   "id": "york-yc2e-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YC2E sizes 60 (tech guide)",
+   "p": [
+    "YC2E60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2e_techguide.pdf",
+   "pg": 10,
+   "doc": "YC2E Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.75
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 11
+  },
+  {
+   "id": "york-yc2f-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YC2F sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YC2F18",
+    "YC2F24",
+    "YC2F30",
+    "YC2F36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2f_techguide.pdf",
+   "pg": 10,
+   "doc": "YC2F Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 10
+  },
+  {
+   "id": "york-yc2f-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "YC2F sizes 42/48 (tech guide)",
+   "p": [
+    "YC2F42",
+    "YC2F48"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2f_techguide.pdf",
+   "pg": 10,
+   "doc": "YC2F Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 10
+  },
+  {
+   "id": "york-yc2f-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YC2F sizes 60 (tech guide)",
+   "p": [
+    "YC2F60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc2f_techguide.pdf",
+   "pg": 10,
+   "doc": "YC2F Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.75
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 10
+  },
+  {
+   "id": "york-yc3-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YC3 sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YC318",
+    "YC324",
+    "YC330",
+    "YC336"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc3_techguide.pdf",
+   "pg": 8,
+   "doc": "YC3 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc3-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "YC3 sizes 42/48 (tech guide)",
+   "p": [
+    "YC342",
+    "YC348"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc3_techguide.pdf",
+   "pg": 8,
+   "doc": "YC3 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc3-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YC3 sizes 60 (tech guide)",
+   "p": [
+    "YC360"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc3_techguide.pdf",
+   "pg": 8,
+   "doc": "YC3 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc4-sizes-18-24-25-30-36-tech-guide",
+   "b": "york",
+   "s": "YC4 sizes 18/24/25/30/36 (tech guide)",
+   "p": [
+    "YC418",
+    "YC424",
+    "YC425",
+    "YC430",
+    "YC436"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc4_techguide.pdf",
+   "pg": 8,
+   "doc": "YC4 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc4-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "YC4 sizes 42/48 (tech guide)",
+   "p": [
+    "YC442",
+    "YC448"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc4_techguide.pdf",
+   "pg": 8,
+   "doc": "YC4 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc4-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YC4 sizes 60 (tech guide)",
+   "p": [
+    "YC460"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc4_techguide.pdf",
+   "pg": 8,
+   "doc": "YC4 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc6-sizes-18-24-36-tech-guide",
+   "b": "york",
+   "s": "YC6 sizes 18/24/36 (tech guide)",
+   "p": [
+    "YC618",
+    "YC624",
+    "YC636"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc6_techguide.pdf",
+   "pg": 8,
+   "doc": "YC6 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc6-sizes-48-tech-guide",
+   "b": "york",
+   "s": "YC6 sizes 48 (tech guide)",
+   "p": [
+    "YC648"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc6_techguide.pdf",
+   "pg": 8,
+   "doc": "YC6 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yc6-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YC6 sizes 60 (tech guide)",
+   "p": [
+    "YC660"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yc6_techguide.pdf",
+   "pg": 8,
+   "doc": "YC6 Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-ycd-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YCD sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YCD18",
+    "YCD24",
+    "YCD30",
+    "YCD36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/ycd_techguide.pdf",
+   "pg": 3,
+   "doc": "YCD Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-ycd-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "YCD sizes 42/48 (tech guide)",
+   "p": [
+    "YCD42",
+    "YCD48"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/ycd_techguide.pdf",
+   "pg": 3,
+   "doc": "YCD Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-ycd-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YCD sizes 60 (tech guide)",
+   "p": [
+    "YCD60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/ycd_techguide.pdf",
+   "pg": 3,
+   "doc": "YCD Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.75
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yce-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YCE sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YCE18",
+    "YCE24",
+    "YCE30",
+    "YCE36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yce_techguide.pdf",
+   "pg": 3,
+   "doc": "YCE Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yce-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "YCE sizes 42/48 (tech guide)",
+   "p": [
+    "YCE42",
+    "YCE48"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yce_techguide.pdf",
+   "pg": 3,
+   "doc": "YCE Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yce-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YCE sizes 60 (tech guide)",
+   "p": [
+    "YCE60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yce_techguide.pdf",
+   "pg": 3,
+   "doc": "YCE Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.75
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-ycg-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YCG sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YCG18",
+    "YCG24",
+    "YCG30",
+    "YCG36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/ycg_techguide.pdf",
+   "pg": 3,
+   "doc": "YCG Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-ycg-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "YCG sizes 42/48 (tech guide)",
+   "p": [
+    "YCG42",
+    "YCG48"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/ycg_techguide.pdf",
+   "pg": 3,
+   "doc": "YCG Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-ycg-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YCG sizes 60 (tech guide)",
+   "p": [
+    "YCG60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/ycg_techguide.pdf",
+   "pg": 3,
+   "doc": "YCG Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.75
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-ycs-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YCS sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YCS18",
+    "YCS24",
+    "YCS30",
+    "YCS36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/ycs_techguide.pdf",
+   "pg": 3,
+   "doc": "YCS Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3
+  },
+  {
+   "id": "york-ycs-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "YCS sizes 42/48 (tech guide)",
+   "p": [
+    "YCS42",
+    "YCS48"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/ycs_techguide.pdf",
+   "pg": 3,
+   "doc": "YCS Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3
+  },
+  {
+   "id": "york-ycs-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YCS sizes 60 (tech guide)",
+   "p": [
+    "YCS60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/ycs_techguide.pdf",
+   "pg": 3,
+   "doc": "YCS Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.75
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3
+  },
+  {
+   "id": "york-yfe-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YFE sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YFE18",
+    "YFE24",
+    "YFE30",
+    "YFE36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yfe_techguide.pdf",
+   "pg": 3,
+   "doc": "YFE Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yfe-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "YFE sizes 42/48 (tech guide)",
+   "p": [
+    "YFE42",
+    "YFE48"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yfe_techguide.pdf",
+   "pg": 3,
+   "doc": "YFE Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yfe-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YFE sizes 60 (tech guide)",
+   "p": [
+    "YFE60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yfe_techguide.pdf",
+   "pg": 3,
+   "doc": "YFE Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.75
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 3,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yh2e-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YH2E sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YH2E18",
+    "YH2E24",
+    "YH2E30",
+    "YH2E36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh2e_techguide.pdf",
+   "pg": 9,
+   "doc": "YH2E Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9
+  },
+  {
+   "id": "york-yh2e-sizes-42-48-60-tech-guide",
+   "b": "york",
+   "s": "YH2E sizes 42/48/60 (tech guide)",
+   "p": [
+    "YH2E42",
+    "YH2E48",
+    "YH2E60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh2e_techguide.pdf",
+   "pg": 9,
+   "doc": "YH2E Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9
+  },
+  {
+   "id": "york-yh2f-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YH2F sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YH2F18",
+    "YH2F24",
+    "YH2F30",
+    "YH2F36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh2f_techguide.pdf",
+   "pg": 8,
+   "doc": "YH2F Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9
+  },
+  {
+   "id": "york-yh2f-sizes-42-48-tech-guide",
+   "b": "york",
+   "s": "YH2F sizes 42/48 (tech guide)",
+   "p": [
+    "YH2F42",
+    "YH2F48"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh2f_techguide.pdf",
+   "pg": 8,
+   "doc": "YH2F Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9
+  },
+  {
+   "id": "york-yh2f-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YH2F sizes 60 (tech guide)",
+   "p": [
+    "YH2F60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh2f_techguide.pdf",
+   "pg": 8,
+   "doc": "YH2F Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.75
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 9
+  },
+  {
+   "id": "york-yh4-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YH4 sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YH418",
+    "YH424",
+    "YH430",
+    "YH436"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh4_techguide.pdf",
+   "pg": 8,
+   "doc": "YH4 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-yh4-sizes-48-tech-guide",
+   "b": "york",
+   "s": "YH4 sizes 48 (tech guide)",
+   "p": [
+    "YH448"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh4_techguide.pdf",
+   "pg": 8,
+   "doc": "YH4 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-yh4-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YH4 sizes 60 (tech guide)",
+   "p": [
+    "YH460"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh4_techguide.pdf",
+   "pg": 8,
+   "doc": "YH4 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-yh5-sizes-18-24-36-tech-guide",
+   "b": "york",
+   "s": "YH5 sizes 18/24/36 (tech guide)",
+   "p": [
+    "YH518",
+    "YH524",
+    "YH536"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh5_techguide.pdf",
+   "pg": 8,
+   "doc": "YH5 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-yh5-sizes-48-tech-guide",
+   "b": "york",
+   "s": "YH5 sizes 48 (tech guide)",
+   "p": [
+    "YH548"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh5_techguide.pdf",
+   "pg": 8,
+   "doc": "YH5 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-yh5-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YH5 sizes 60 (tech guide)",
+   "p": [
+    "YH560"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh5_techguide.pdf",
+   "pg": 8,
+   "doc": "YH5 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-yh6-sizes-18-24-30-36-tech-guide",
+   "b": "york",
+   "s": "YH6 sizes 18/24/30/36 (tech guide)",
+   "p": [
+    "YH618",
+    "YH624",
+    "YH630",
+    "YH636"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh6_techguide.pdf",
+   "pg": 8,
+   "doc": "YH6 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.57
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-yh6-sizes-48-tech-guide",
+   "b": "york",
+   "s": "YH6 sizes 48 (tech guide)",
+   "p": [
+    "YH648"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh6_techguide.pdf",
+   "pg": 8,
+   "doc": "YH6 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-yh6-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YH6 sizes 60 (tech guide)",
+   "p": [
+    "YH660"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yh6_techguide.pdf",
+   "pg": 8,
+   "doc": "YH6 Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8
+  },
+  {
+   "id": "york-yxt-sizes-24-36-tech-guide",
+   "b": "york",
+   "s": "YXT sizes 24/36 (tech guide)",
+   "p": [
+    "YXT24",
+    "YXT36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yxt_techguide.pdf",
+   "pg": 8,
+   "doc": "YXT Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yxt-sizes-48-tech-guide",
+   "b": "york",
+   "s": "YXT sizes 48 (tech guide)",
+   "p": [
+    "YXT48"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yxt_techguide.pdf",
+   "pg": 8,
+   "doc": "YXT Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yxt-sizes-60-tech-guide",
+   "b": "york",
+   "s": "YXT sizes 60 (tech guide)",
+   "p": [
+    "YXT60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yxt_techguide.pdf",
+   "pg": 8,
+   "doc": "YXT Split-System Air Conditioner Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.75
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 8,
+   "maxEq": 80,
+   "llDoc": "York Piping Application Guide (P/N 247077)"
+  },
+  {
+   "id": "york-yzv-sizes-24-tech-guide",
+   "b": "york",
+   "s": "YZV sizes 24 (tech guide)",
+   "p": [
+    "YZV24"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yzt_techguide.pdf",
+   "pg": 1,
+   "doc": "YZT Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.62
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 1
+  },
+  {
+   "id": "york-yzv-sizes-36-tech-guide",
+   "b": "york",
+   "s": "YZV sizes 36 (tech guide)",
+   "p": [
+    "YZV36"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yzt_techguide.pdf",
+   "pg": 1,
+   "doc": "YZT Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.67
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 1
+  },
+  {
+   "id": "york-yzv-sizes-48-60-tech-guide",
+   "b": "york",
+   "s": "YZV sizes 48/60 (tech guide)",
+   "p": [
+    "YZV48",
+    "YZV60"
+   ],
+   "u": "https://www.yorknow.com/pub/media/documentation/yzt_techguide.pdf",
+   "pg": 1,
+   "doc": "YZT Split-System Heat Pump Technical Guide",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.75
+   },
+   "m": "both",
+   "note": "York tech guide: unit charge covers 15 ft; for other lengths add or subtract the per-foot value (actual length, not equivalent).",
+   "pgNote": 1
+  },
+  {
+   "id": "lennox-ml14kc1",
+   "b": "lennox",
+   "s": "ML14KC1",
+   "p": [
+    "ML14KC1"
+   ],
+   "u": "https://www.lennox.com/dA/07964c3513/100119_2604a.pdf",
+   "pg": 6,
+   "doc": "ML14KC1 (1.5-5 Tons) R454B Service Manual (Unit Information)",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "Rate worked out from this manual's spec table: the factory charge listed for a 30 ft line set is 9 oz more than for 15 ft on every size (0.6 oz/ft of 3/8\" liquid). The unit charging label is the final word."
+  },
+  {
+   "id": "lennox-el15kc1",
+   "b": "lennox",
+   "s": "EL15KC1",
+   "p": [
+    "EL15KC1"
+   ],
+   "u": "https://www.lennox.com/dA/265ecdcf7f/100120_2604a.pdf",
+   "pg": 6,
+   "doc": "EL15KC1 (1.5-5 Ton) R454B Service Manual (Unit Information)",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "Rate worked out from this manual's spec table: the factory charge listed for a 30 ft line set is 9 oz more than for 15 ft on every size (0.6 oz/ft of 3/8\" liquid). The unit charging label is the final word."
+  },
+  {
+   "id": "lennox-el16kc1",
+   "b": "lennox",
+   "s": "EL16KC1",
+   "p": [
+    "EL16KC1"
+   ],
+   "u": "https://www.lennox.com/dA/2ea11640b3/100121_2604a.pdf",
+   "pg": 6,
+   "doc": "EL16KC1 (1.5-5 Ton) R454B Service Manual (Unit Information)",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "Rate worked out from this manual's spec table: the factory charge listed for a 30 ft line set is 9 oz more than for 15 ft on every size (0.6 oz/ft of 3/8\" liquid). The unit charging label is the final word."
+  },
+  {
+   "id": "lennox-ml17kc2",
+   "b": "lennox",
+   "s": "ML17KC2",
+   "p": [
+    "ML17KC2"
+   ],
+   "u": "https://www.lennox.com/dA/bb5de7d904/100132_2604a.pdf",
+   "pg": 6,
+   "doc": "ML17KC2 (2-5 Ton) R454B Service Manual (Unit Information)",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "Rate worked out from this manual's spec table: the factory charge listed for a 30 ft line set is 9 oz more than for 15 ft on every size (0.6 oz/ft of 3/8\" liquid). The unit charging label is the final word."
+  },
+  {
+   "id": "lennox-el16kp1",
+   "b": "lennox",
+   "s": "EL16KP1",
+   "p": [
+    "EL16KP1"
+   ],
+   "u": "https://www.lennox.com/dA/150eb504e1/100195_2605a.pdf",
+   "pg": 9,
+   "doc": "EL16KP1 (1.5-5 Ton) R454B Service Manual (Unit Information)",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "Rate worked out from this manual's spec table: the factory charge listed for a 30 ft line set is 9 oz more than for 15 ft on every size (0.6 oz/ft of 3/8\" liquid). The unit charging label is the final word."
+  },
+  {
+   "id": "lennox-ml14kp1",
+   "b": "lennox",
+   "s": "ML14KP1",
+   "p": [
+    "ML14KP1"
+   ],
+   "u": "https://www.lennox.com/dA/9c3bd892f5/100108_2605a.pdf",
+   "pg": 11,
+   "doc": "ML14KP1 (1.5-5 Ton) R454B Service Manual (Unit Information)",
+   "t": "split",
+   "ref": "R-454B",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "both",
+   "note": "Rate worked out from this manual's spec table: the factory charge listed for a 30 ft line set is 9 oz more than for 15 ft on every size (0.6 oz/ft of 3/8\" liquid). The unit charging label is the final word."
+  },
+  {
+   "id": "mitsubishi-electric-msz-fh-muz-fh",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-FH / MUZ-FH",
+   "p": [
+    "MUZFH",
+    "MUZFH06NA",
+    "MUZFH06NAH",
+    "MUZFH09NA1",
+    "MUZFH12NA",
+    "MUZFH12NA1",
+    "MUZFH12NAH1",
+    "MUZFH15NA",
+    "MUZFH15NAH",
+    "MUZFH18NA",
+    "MUZFH18NA2",
+    "MUZFH18NAH2"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/MSZ-FH09-18NA_Install_JG79A805H03_English_02-15.pdf",
+   "pg": 2,
+   "doc": "MUZ-FH Installation Manual (JG79A805H03)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "caps": {
+    "6": {
+     "max": 65,
+     "vert": 40
+    },
+    "9": {
+     "max": 65,
+     "vert": 40
+    },
+    "12": {
+     "max": 65,
+     "vert": 40,
+     "add": 0.324
+    },
+    "15": {
+     "max": 100,
+     "vert": 50
+    },
+    "18": {
+     "max": 100,
+     "vert": 50
+    }
+   },
+   "note": "1.08 oz each 5 ft (20 g/m) beyond 25 ft; MSZ-FH12NA 1.62 oz each 5 ft (30 g/m). Max 10 bends.",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1
+  },
+  {
+   "id": "mitsubishi-electric-msz-msy-gl09-15-muz-muy-gl",
+   "b": "mitsubishi-electric",
+   "s": "MSZ/MSY-GL09–15 (MUZ/MUY-GL)",
+   "p": [
+    "MSYGL09NAU1",
+    "MSYGL09NAU2",
+    "MSYGL12NAU1",
+    "MSYGL12NAU2",
+    "MSYGL15NAU1",
+    "MSYGL15NAU2",
+    "MSZGL06NAU1",
+    "MSZGL06NAU2",
+    "MSZGL09NAU1",
+    "MSZGL09NAU2",
+    "MSZGL12NAU1",
+    "MSZGL12NAU2",
+    "MSZGL15NAU1",
+    "MSZGL15NAU2",
+    "MUYGL09",
+    "MUYGL09NAU1",
+    "MUYGL09NAU2",
+    "MUYGL12",
+    "MUYGL12NAU1",
+    "MUYGL12NAU2",
+    "MUYGL15",
+    "MUYGL15NAU1",
+    "MUYGL15NAU2",
+    "MUZGL09",
+    "MUZGL09NAU1",
+    "MUZGL09NAU2",
+    "MUZGL09NAU8",
+    "MUZGL12",
+    "MUZGL12NAU1",
+    "MUZGL12NAU2",
+    "MUZGL15",
+    "MUZGL15NAU1",
+    "MUZGL15NAU2"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/MSZ-06-15NA%28H%29-U1_MSY-GL09-15NA%28H%29-U1_Install_12-15.pdf",
+   "pg": 2,
+   "doc": "MSZ/Y-06-15NA(H)-U1 Install Manual",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "max": 65,
+   "vert": 40,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1
+  },
+  {
+   "id": "mitsubishi-electric-msz-msy-gl18-muz-muy-gl18",
+   "b": "mitsubishi-electric",
+   "s": "MSZ/MSY-GL18 (MUZ/MUY-GL18)",
+   "p": [
+    "MSYGL18NAU1",
+    "MSZGL18NAU1",
+    "MUYGL18",
+    "MUZGL18",
+    "MUZGL18NAU1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/MSZ-MSY-GL18NA-U_Install_JG79A897H01_en_11-15.pdf",
+   "pg": 2,
+   "doc": "MSZ-MSY-GL18NA-U Install Manual (JG79A897H01)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "max": 100,
+   "vert": 50,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1
+  },
+  {
+   "id": "mitsubishi-electric-msz-msy-gl24-muz-muy-gl24",
+   "b": "mitsubishi-electric",
+   "s": "MSZ/MSY-GL24 (MUZ/MUY-GL24)",
+   "p": [
+    "MSYGL24NAU1",
+    "MSZGL24NAU1",
+    "MUYGL24",
+    "MUYGL24NAU1",
+    "MUZGL24",
+    "MUZGL24NAU1",
+    "MUZGL24NAU2"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10009/MSZ-MSY-GL-24NA-U_Install_JG79Y048H01_EN_11-15.pdf",
+   "pg": 2,
+   "doc": "MSY-GL/MSZ-GL/MUY-GL/MUZ-GL Install Manual (JG79Y048H01)",
+   "nc": 33,
+   "add": {
+    "*": 0.592
+   },
+   "max": 100,
+   "vert": 50,
+   "note": "GL24: no extra charge up to 33 ft; then 2.96 oz each 5 ft (55 g/m).",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1
+  },
+  {
+   "id": "mitsubishi-electric-msz-hm09-15-muz-hm",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-HM09–15 (MUZ-HM)",
+   "p": [
+    "MUZHM09",
+    "MUZHM09NA2U1",
+    "MUZHM09NA2U8",
+    "MUZHM09NAU1",
+    "MUZHM09NAU2",
+    "MUZHM12",
+    "MUZHM12NA2U1",
+    "MUZHM12NA2U8",
+    "MUZHM12NAU1",
+    "MUZHM12NAU2",
+    "MUZHM15",
+    "MUZHM15NA2U1",
+    "MUZHM15NAU1",
+    "MUZHM15NAU2"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/MSZ-HM09-15NA_Install_JG79Y102H01_EN_03-16.pdf",
+   "pg": 2,
+   "doc": "MUZ-HM Installation Manual (JG79Y102H01)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "max": 65,
+   "vert": 40,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1
+  },
+  {
+   "id": "mitsubishi-electric-msz-hm18-24-muz-hm",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-HM18/24 (MUZ-HM)",
+   "p": [
+    "MUZHM18",
+    "MUZHM18NA2U1",
+    "MUZHM18NAU1",
+    "MUZHM18NAU2",
+    "MUZHM24",
+    "MUZHM24NA2U1",
+    "MUZHM24NAU1",
+    "MUZHM24NAU2"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/MSZ-HM18-24NA_Install_JG79A892H01_01-16_EN.pdf",
+   "pg": 2,
+   "doc": "MSZ-HM18-24NA Installation Manual 01-16 (JG79A892H01)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "caps": {
+    "18": {
+     "max": 65,
+     "vert": 40
+    },
+    "24": {
+     "max": 100,
+     "vert": 50
+    }
+   },
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1
+  },
+  {
+   "id": "mitsubishi-electric-msz-he-muz-he",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-HE / MUZ-HE",
+   "p": [
+    "MUZHE",
+    "MUZHE09NA",
+    "MUZHE12NA",
+    "MUZHE15NA",
+    "MUZHE18NA",
+    "MUZHE24NA"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/MSZ-HE09-18NA_JG79B385H01_next_en.pdf",
+   "pg": 2,
+   "doc": "MUZ-HE Installation Manual (JG79B385H01)",
+   "nc": 25,
+   "add": {
+    "*": 0.324
+   },
+   "caps": {
+    "9": {
+     "max": 65,
+     "vert": 40
+    },
+    "12": {
+     "max": 65,
+     "vert": 40
+    },
+    "15": {
+     "max": 65,
+     "vert": 40
+    },
+    "18": {
+     "max": 100,
+     "vert": 50,
+     "add": 0.216
+    }
+   },
+   "note": "HE09/12/15: 1.62 oz each 5 ft (30 g/m); HE18: 1.08 oz each 5 ft (20 g/m).",
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1
+  },
+  {
+   "id": "mitsubishi-electric-msz-jp-muz-jp",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-JP / MUZ-JP",
+   "p": [
+    "MSZJP09WAU1",
+    "MSZJP09WAU2",
+    "MSZJP12WAU1",
+    "MSZJP12WAU2",
+    "MUZJP",
+    "MUZJP09WAU1",
+    "MUZJP12WAU1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/M_MSZ-JP09-12WA_INSTALL_JG79Y432H01_En_01-19.pdf",
+   "pg": 2,
+   "doc": "MSZ-JP/MUZ-JP Installation Manual (JG79Y432H01)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "max": 65,
+   "vert": 40,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1
+  },
+  {
+   "id": "mitsubishi-electric-msz-wr09-12-muz-wr",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-WR09/12 (MUZ-WR)",
+   "p": [
+    "MSZWR09NAU1",
+    "MSZWR09NAU2",
+    "MSZWR12NAU1",
+    "MSZWR12NAU2",
+    "MUZWR09",
+    "MUZWR09NAU1",
+    "MUZWR09NAU2",
+    "MUZWR12",
+    "MUZWR12NAU1",
+    "MUZWR12NAU2"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10003/M_MSZ-WR09-12NA_INSTALL_JG79Y500H01_En_01-19.pdf",
+   "pg": 2,
+   "doc": "MSZ-WR09-12NA Install Manual 01-19 (JG79Y500H01)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "max": 65,
+   "vert": 40,
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1
+  },
+  {
+   "id": "mitsubishi-electric-msz-wr18-24-muz-wr",
+   "b": "mitsubishi-electric",
+   "s": "MSZ-WR18/24 (MUZ-WR)",
+   "p": [
+    "MSZWR18NAU1",
+    "MSZWR24NAU1",
+    "MUZWR18",
+    "MUZWR18NAU1",
+    "MUZWR18NAU2",
+    "MUZWR24",
+    "MUZWR24NAU1"
+   ],
+   "u": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/M_MSZ-WR18-24NA_INSTALL_JG79J330H01_En_01-19.pdf",
+   "pg": 2,
+   "doc": "MSZ-WR18-24NA Install Manual 01-19 (JG79J330H01)",
+   "nc": 25,
+   "add": {
+    "*": 0.216
+   },
+   "caps": {
+    "18": {
+     "max": 65,
+     "vert": 40
+    },
+    "24": {
+     "max": 100,
+     "vert": 50
+    }
+   },
+   "t": "ductless",
+   "m": "nocharge",
+   "ref": "R-410A",
+   "ocr": 1
+  },
+  {
+   "id": "lg-lmu-hv-pmbd3630-pmbd3640-pmbd3641",
+   "b": "lg",
+   "s": "LMU-HV/PMBD3630/PMBD3640/PMBD3641",
+   "p": [
+    "LMU601HV",
+    "PMBD3630",
+    "PMBD3640",
+    "PMBD3641"
+   ],
+   "u": "https://media.us.lg.com/m/449689ad054bf74e/original/IM_MultiF_ODU_1HV_06_24-pdf.pdf",
+   "pg": 79,
+   "doc": "LMU-HV/PMBD3630/PMBD3640/PMBD3641 Installation Manual: MultiF ODU 1HV 06 24",
+   "ref": "R-410A",
+   "nc": 24.6,
+   "add": {
+    "*": 0.22
+   },
+   "multi": 1,
+   "maxPer": 82,
+   "min": 9.8,
+   "caps": {
+    "18": {
+     "max": 164
+    },
+    "24": {
+     "max": 230
+    },
+    "30": {
+     "max": 246.1
+    },
+    "36": {
+     "max": 246.1
+    }
+   },
+   "note": "LG Multi F: charge is worked out per branch — add (each branch length − 24.6 ft) × 0.22 oz/ft, summed over all branches (negative branches count), then subtract the empty-port value in the formula on this page. A negative total means no trim charge. Enter one branch at a time here.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "lg-lmu-hv",
+   "b": "lg",
+   "s": "LMU-HV",
+   "p": [
+    "LMU183HV",
+    "LMU243HV",
+    "LMU303HV",
+    "LMU363HV"
+   ],
+   "u": "https://media.us.lg.com/asset/dc7c54c2-e563-4ac6-97d5-8cbb740c8b13/IM_MultiF-ODU-3HV-1HV-Installation-Manual_10_24-pdf.pdf",
+   "pg": 79,
+   "doc": "LMU-HV Installation Manual: MultiF ODU 3HV 1HV Installation Manual 10 24",
+   "ref": "R-410A",
+   "nc": 24.6,
+   "add": {
+    "*": 0.22
+   },
+   "multi": 1,
+   "maxPer": 82,
+   "min": 9.8,
+   "caps": {
+    "18": {
+     "max": 164
+    },
+    "24": {
+     "max": 230
+    },
+    "30": {
+     "max": 246.1
+    },
+    "36": {
+     "max": 246.1
+    }
+   },
+   "note": "LG Multi F: per branch (branch length − 24.6 ft) × 0.22 oz/ft, summed, minus the empty-port value (formula on this page). A negative total means no trim charge.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "lg-ls-hlv3",
+   "b": "lg",
+   "s": "LS-HLV3",
+   "p": [
+    "LS243HLV3",
+    "LS303HLV3",
+    "LS363HLV3"
+   ],
+   "u": "https://media.us.lg.com/asset/a856ffc4-ffb5-44a2-aed1-89d1cdaae50a/IM_SZ_WallMounted_ExtendedPiping_3HLV_06_24-pdf.pdf",
+   "pg": 11,
+   "doc": "LS-HLV3 Installation Manual: SZ WallMounted ExtendedPiping 3HLV 06 24",
+   "ref": "R-410A",
+   "nc": 24.6,
+   "add": {
+    "*": 0.38
+   },
+   "min": 9.8,
+   "max": 164,
+   "vert": 98.4,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "samsung-max-36k-btu-h-ar36bshumgmcv",
+   "b": "samsung",
+   "s": "Max, 36K Btu/h (AR36BSHUMGMCV)",
+   "p": [
+    "AR36BSHUMGMXCV"
+   ],
+   "u": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/RAC/Max+36K_AR36BSHUMGM/Installation+Manual/AR36BSHUMGMX_ODU+Inst+Manual_DB68-11579A-00_220112-D06_ENGLISH.pdf",
+   "pg": 19,
+   "doc": "AR36BSHUMGMXCV Outdoor ENGLISH",
+   "ref": "R-410A",
+   "nc": 24.6,
+   "add": {
+    "*": 0.323
+   },
+   "max": 246.1,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "samsung-36k-ar36dxfumgmcv-rx36umd",
+   "b": "samsung",
+   "s": "36K (AR36DXFUMGMCV, RX36UMD)",
+   "p": [
+    "AR36DXFUMGMNCV",
+    "AR36DXFUMGMXCV"
+   ],
+   "u": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Rac+R32/36K_AR36DXFUMGM/IM/DB68-13439A-00_IM_RAC+36K+Outdoor_CV_EN_241227-D05.pdf",
+   "pg": 31,
+   "doc": "AR36DXFUMGMXCV Outdoor ENGLISH",
+   "ref": "R-32",
+   "nc": 24.6,
+   "add": {
+    "*": 0.323
+   },
+   "max": 246,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "samsung-ac018-024-dxsccg-dxadcg-dxsccf",
+   "b": "samsung",
+   "s": "AC018/024 DXSCCG/DXADCG/DXSCCF",
+   "p": [
+    "AC018DXSCCG",
+    "AC024DXADCG",
+    "AC024DXSCCF",
+    "AC024DXSCCG"
+   ],
+   "u": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/CAC+R32/ODU_Inst+Man/CAC_R32+ODU+Installation+Manual_DXSCCG_DXADCG_DXSCCF_DB68-12956A-01_240906-D04_ENGLISH.pdf",
+   "pg": 37,
+   "doc": "AC0 24 30 36 48 DXSCCG/AA, AC0 24 30 36 48 DXADCG/AA, AC0 24 30 36 DXSCCF/AA - English",
+   "ref": "R-32",
+   "nc": 24.6,
+   "add": {
+    "*": 0.161
+   },
+   "max": 164,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "samsung-ac030-036-dxadcg-dxsccf",
+   "b": "samsung",
+   "s": "AC030/036 DXADCG/DXSCCF",
+   "p": [
+    "AC030DXADCG",
+    "AC030DXSCCF",
+    "AC036DXADCG",
+    "AC036DXSCCF"
+   ],
+   "u": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/CAC+R32/ODU_Inst+Man/CAC_R32+ODU+Installation+Manual_DXSCCG_DXADCG_DXSCCF_DB68-12956A-01_240906-D04_ENGLISH.pdf",
+   "pg": 37,
+   "doc": "AC0 24 30 36 48 DXSCCG/AA, AC0 24 30 36 48 DXADCG/AA, AC0 24 30 36 DXSCCF/AA - English",
+   "ref": "R-32",
+   "nc": 24.6,
+   "add": {
+    "*": 0.323
+   },
+   "max": 164,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "samsung-ac030-036-048-dxsccg-ac048dxadcg",
+   "b": "samsung",
+   "s": "AC030/036/048 DXSCCG, AC048DXADCG",
+   "p": [
+    "AC030DXSCCG",
+    "AC036DXSCCG",
+    "AC048DXADCG",
+    "AC048DXSCCG"
+   ],
+   "u": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/CAC+R32/ODU_Inst+Man/CAC_R32+ODU+Installation+Manual_DXSCCG_DXADCG_DXSCCF_DB68-12956A-01_240906-D04_ENGLISH.pdf",
+   "pg": 37,
+   "doc": "AC0 24 30 36 48 DXSCCG/AA, AC0 24 30 36 48 DXADCG/AA, AC0 24 30 36 DXSCCF/AA - English",
+   "ref": "R-32",
+   "nc": 24.6,
+   "add": {
+    "*": 0.323
+   },
+   "max": 246,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "panasonic-e-exterios-e-rkua-2",
+   "b": "panasonic",
+   "s": "E / Exterios E (RKUA)",
+   "p": [
+    "CSE18RKUAW",
+    "CUE18RKUA",
+    "E18RKUA"
+   ],
+   "u": "https://iaq.na.panasonic.com/hubfs/PCI%20-%20Panasonic%20North%20America%20Canada/IAQ/INTERIOS%E2%84%A2%204%20Ton%20Cold%20Climate%20Central%20Heat%20Pump/ac_E18RKUA_Installation-en_fr.pdf",
+   "pg": 1,
+   "doc": "E18RKUA Installation Manual (EN/FR)",
+   "ref": "R-410A",
+   "nc": 32.8,
+   "add": {
+    "*": 0.3
+   },
+   "min": 9.8,
+   "max": 100,
+   "vert": 49.2,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "panasonic-e-exterios-e-rkua-3",
+   "b": "panasonic",
+   "s": "E / Exterios E (RKUA)",
+   "p": [
+    "CSE24RKUAW",
+    "CUE24RKUA",
+    "E24RKUA"
+   ],
+   "u": "https://iaq.na.panasonic.com/hubfs/PCI%20-%20Panasonic%20North%20America%20Canada/IAQ/INTERIOS%E2%84%A2%204%20Ton%20Cold%20Climate%20Central%20Heat%20Pump/ac_E24RKUA_Installation_en-fr.pdf",
+   "pg": 1,
+   "doc": "E24RKUA Installation Manual (EN/FR)",
+   "ref": "R-410A",
+   "nc": 32.8,
+   "add": {
+    "*": 0.3
+   },
+   "min": 9.8,
+   "max": 100,
+   "vert": 49.2,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "panasonic-xe-wkua",
+   "b": "panasonic",
+   "s": "XE (WKUA)",
+   "p": [
+    "CSXE18WKUA",
+    "CUXE18WKUA",
+    "XE18WKUA"
+   ],
+   "u": "https://na.panasonic.ca/hubfs/PCI%20-%20Panasonic%20North%20America%20Canada/IAQ/INTERIOS%E2%84%A2%204%20Ton%20Cold%20Climate%20Central%20Heat%20Pump/ac_XE18WKUA_Install_Manual_en.pdf",
+   "pg": 1,
+   "doc": "ClimaPure XE18WKUA Installation Manual",
+   "ref": "R-410A",
+   "nc": 32.8,
+   "add": {
+    "*": 0.2
+   },
+   "min": 9.8,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "panasonic-xe-wkua-2",
+   "b": "panasonic",
+   "s": "XE (WKUA)",
+   "p": [
+    "CSXE12WKUA",
+    "CUXE12WKUA",
+    "XE12WKUA"
+   ],
+   "u": "https://na.panasonic.ca/hubfs/PCI%20-%20Panasonic%20North%20America%20Canada/IAQ/INTERIOS%E2%84%A2%204%20Ton%20Cold%20Climate%20Central%20Heat%20Pump/ac_XE12WKUA_Install_Manual_en.pdf",
+   "pg": 1,
+   "doc": "ClimaPure XE12WKUA Installation Manual",
+   "ref": "R-410A",
+   "nc": 24.6,
+   "add": {
+    "*": 0.2
+   },
+   "max": 65.6,
+   "vert": 49.2,
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "midea-mrcool-advantage-5th-gen",
+   "b": "midea",
+   "s": "MRCOOL Advantage 5th gen",
+   "p": [
+    "A09HPC115DO",
+    "A09HPC230DO",
+    "A09HPWMAH115DO",
+    "A09HPWMAH230DO",
+    "A12HPC115DO",
+    "A12HPC230DO",
+    "A12HPWMAH115DO",
+    "A12HPWMAH230DO",
+    "A18HPC230DO",
+    "A18HPWMAH230DO",
+    "A24HPC230DO",
+    "A24HPWMAH230DO",
+    "A36HPC230DO",
+    "A36HPWMAH230DO"
+   ],
+   "u": "https://doxrepo.mrcool.com/mc-adv-5-im-en-01.pdf",
+   "pg": 38,
+   "doc": "MRCOOL Advantage 5th gen Install Manual",
+   "ref": "R-454B",
+   "nc": 25,
+   "add": {
+    "1/4": 0.16,
+    "3/8": 0.32
+   },
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "midea-mrcool-advantage-3rd-gen",
+   "b": "midea",
+   "s": "MRCOOL Advantage 3rd gen",
+   "p": [
+    "A09HPC115B",
+    "A09HPC230B",
+    "A09HPWMAH115B",
+    "A09HPWMAH230B",
+    "A12HPC115B",
+    "A12HPC230B",
+    "A12HPWMAH115B",
+    "A12HPWMAH230B",
+    "A18HPC230B",
+    "A18HPWMAH230B",
+    "A24HPC230B",
+    "A24HPWMAH230B",
+    "A36HPC230B",
+    "A36HPWMAH230B"
+   ],
+   "u": "https://doxrepo.mrcool.com/mc-adv-3-im-en-01.pdf",
+   "pg": 27,
+   "doc": "Advantage Series (3rd gen) Installation & Owner's Manual",
+   "ref": "R-410A",
+   "nc": 25,
+   "min": 9.8,
+   "add": {
+    "1/4": 0.16,
+    "3/8": 0.32
+   },
+   "caps": {
+    "9": {
+     "max": 82,
+     "vert": 33
+    },
+    "12": {
+     "max": 82,
+     "vert": 33
+    },
+    "18": {
+     "max": 98.5,
+     "vert": 66
+    },
+    "24": {
+     "max": 164,
+     "vert": 82
+    },
+    "30": {
+     "max": 164,
+     "vert": 82
+    },
+    "36": {
+     "max": 213,
+     "vert": 98
+    }
+   },
+   "note": "Inverter R410A rates; fixed-speed units use 0.21 / 0.42 oz/ft (same page).",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "midea-mrcool-olympus-multi-zone",
+   "b": "midea",
+   "s": "MRCOOL Olympus multi-zone",
+   "p": [
+    "CASSETTE09HP230CPO",
+    "CASSETTE12HP230CPO",
+    "CASSETTE18HP230CPO",
+    "CASSETTE24HP230CPO",
+    "DUCT09HP230BO",
+    "DUCT12HP230BO",
+    "DUCT18HP230BO",
+    "DUCT24HP230BO",
+    "MULTI318HP230CO",
+    "MULTI427HP230CO",
+    "MULTI536HP230CO",
+    "MULTI648HP230CO",
+    "O09HPWMAH230CO",
+    "O12HPWMAH230CO",
+    "O18HPWMAH230CO",
+    "O24HPWMAH230CO",
+    "OES09HPC230CO1",
+    "OES12HPC230CO1",
+    "OES18HPC230CO1",
+    "OES24HPC230CO1"
+   ],
+   "u": "https://doxrepo.mrcool.com/mc-oly-mz-4g-im-um-en-01.pdf",
+   "pg": 44,
+   "doc": "MRCOOL Olympus Duct Install Manual",
+   "ref": "R-454B",
+   "nc": 24.6,
+   "add": {
+    "1/4": 0.16,
+    "3/8": 0.32
+   },
+   "multi": 1,
+   "vert": 49,
+   "note": "Multi-zone: (TOTAL pipe length − 24.6 ft × number of zones N) × rate. Max total / per-unit lengths by zone count on page 11.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "midea-mrcool-diy-multi-zone",
+   "b": "midea",
+   "s": "MRCOOL DIY multi-zone",
+   "p": [
+    "DIY06HPWMAH230D25O",
+    "DIY09HPC115D25O",
+    "DIY09HPWMAH115D25O",
+    "DIY09HPWMAH230D25O",
+    "DIY12HPC115D25O",
+    "DIY12HPWMAH115D25O",
+    "DIY12HPWMAH230D25O",
+    "DIY18HPC230D25O",
+    "DIY18HPWMAH230D25O",
+    "DIY24HPC230D25O",
+    "DIY24HPWMAH230D25O",
+    "DIY36HPC230D25O",
+    "DIY36HPWMAH230D25O",
+    "DIYMULTI318HP230DO",
+    "DIYMULTI427HP230DO",
+    "DIYMULTI536HP230DO",
+    "DIYMULTI648HP230DO",
+    "DIYMULTI655HP230DO"
+   ],
+   "u": "https://doxrepo.mrcool.com/mc-diy-5-mz-im-um-en-01.pdf",
+   "pg": 43,
+   "doc": "MRCOOL DIY 5th gen Multi-Zone Mini-splits / DIY 5th gen Single-Zone Mini-splits Install Manual",
+   "ref": "R-454B",
+   "nc": 24.6,
+   "add": {
+    "1/4": 0.16,
+    "3/8": 0.32
+   },
+   "multi": 1,
+   "note": "Multi-zone: (TOTAL pipe length − 24.6 ft × number of zones N) × rate.",
+   "t": "ductless",
+   "m": "nocharge"
+  },
+  {
+   "id": "midea-mrcool-prodirect-condenser",
+   "b": "midea",
+   "s": "MRCOOL ProDirect condenser",
+   "p": [
+    "HAC15018",
+    "HAC15024",
+    "HAC15030",
+    "HAC15036",
+    "HAC15042",
+    "HAC15048",
+    "HAC15060",
+    "HHP15018",
+    "HHP15024",
+    "HHP15030",
+    "HHP15036",
+    "HHP15042",
+    "HHP15048",
+    "HHP15060"
+   ],
+   "u": "https://mrcool.com/wp-content/dox_repo/mc-pro-co-15-im-um-en-01.pdf",
+   "pg": 27,
+   "doc": "MRCOOL PRODIRECT Heat Pump Condenser Install Manual",
+   "ref": "R-410A",
+   "t": "split",
+   "nc": 25,
+   "add": {
+    "3/8": 0.6
+   },
+   "m": "nocharge"
+  },
+  {
+   "id": "midea-mrcool-signature-series-condenser-hp",
+   "b": "midea",
+   "s": "MRCOOL Signature series condenser (HP)",
+   "p": [
+    "MCAESHS4T1821AA",
+    "MCAESHS4T2421AA",
+    "MCAESHS4T3021AA",
+    "MCAESHS4T3621AA",
+    "MCAESHS4T4221AA",
+    "MCAESHS4T4821AA",
+    "MCAESHS4T6021AA"
+   ],
+   "u": "https://doxrepo.mrcool.com/mc-ss-HP-ap-cnd-im-um-en.pdf",
+   "pg": 26,
+   "doc": "MRCOOL Signature Series Heat Pump Condenser Install Manual",
+   "ref": "R-410A",
+   "t": "split",
+   "nc": 25,
+   "add": {
+    "*": 0.69
+   },
+   "m": "nocharge"
+  },
+  {
+   "id": "midea-mrcool-signature-series-condenser-ac",
+   "b": "midea",
+   "s": "MRCOOL Signature series condenser (AC)",
+   "p": [
+    "MCAESAS4T1821AA",
+    "MCAESAS4T2421AA",
+    "MCAESAS4T3021AA",
+    "MCAESAS4T3621AA",
+    "MCAESAS4T4221AA",
+    "MCAESAS4T4821AA",
+    "MCAESAS4T6021AA"
+   ],
+   "u": "https://doxrepo.mrcool.com/mc-ss-AC-ap-cnd-im-um-en.pdf",
+   "pg": 26,
+   "doc": "MRCOOL Signature Series Air Conditioner Condenser Install Manual",
+   "ref": "R-410A",
+   "t": "split",
+   "nc": 25,
+   "add": {
+    "*": 0.69
+   },
+   "m": "nocharge"
+  },
+  {
+   "id": "nordyne-fsh1bg-psh1bg",
+   "b": "nordyne",
+   "s": "FSH1BG, PSH1BG",
+   "p": [
+    "FSH1BG",
+    "PSH1BG"
+   ],
+   "u": "https://literature.nordyne.com/pdf/1040883A.pdf?docuid=78e22b67-d955-11ed-bfcb-0016e1e579b9&brandkey=Unbranded&lgt=1566667971b57362b698279193017",
+   "pg": 5,
+   "doc": "18 SEER, iQ Drive Split System Heat Pumps – Installation Instructions",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.52
+   },
+   "m": "beyond",
+   "max": 100,
+   "vert": 50,
+   "llDoc": "Nordyne Application Guideline for Refrigerant Lines Over 75 Feet (044B-0600)",
+   "ll": 75,
+   "note": "Oil trap needed above 50 ft elevation. Table 4 lists the total extra charge at 40 / 75 / 100 ft."
+  },
+  {
+   "id": "nordyne-fsa1bg-psa1bg",
+   "b": "nordyne",
+   "s": "FSA1BG, PSA1BG",
+   "p": [
+    "FSA1BG",
+    "PSA1BG"
+   ],
+   "u": "https://literature.nordyne.com/pdf/1040884A.pdf?docuid=4fd578e0-d955-11ed-bfcb-0016e1e579b9&brandkey=Unbranded&lgt=3856667971717362b698279193017",
+   "pg": 5,
+   "doc": "20 SEER, iQ Drive Split System Air Conditioners – Installation Instructions",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.52
+   },
+   "m": "beyond",
+   "max": 100,
+   "vert": 50,
+   "llDoc": "Nordyne Application Guideline for Refrigerant Lines Over 75 Feet (044B-0600)",
+   "ll": 75,
+   "note": "Oil trap needed above 50 ft elevation. Table 4 lists the total extra charge at 40 / 75 / 100 ft."
+  },
+  {
+   "id": "nordyne-ft4bi-psh4bi",
+   "b": "nordyne",
+   "s": "FT4BI, PSH4BI",
+   "p": [
+    "FT4BI",
+    "PSH4BI"
+   ],
+   "u": "https://literature.nordyne.com/pdf/708921F.pdf?docuid=11985EC9-4FAD-49DF-AF0C-B497E4140E14&brandkey=Unbranded&lgt=6566667971067362b6198564459580948",
+   "pg": 5,
+   "doc": "iQ Drive Split System Heat Pump – Installation Instructions",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.52
+   },
+   "m": "beyond",
+   "max": 100,
+   "vert": 50,
+   "llDoc": "Nordyne Application Guideline for Refrigerant Lines Over 75 Feet (044B-0600)",
+   "ll": 75,
+   "note": "Oil trap needed above 50 ft elevation. Table 4 lists the total extra charge at 40 / 75 / 100 ft."
+  },
+  {
+   "id": "nordyne-fs4bi-psa4bi",
+   "b": "nordyne",
+   "s": "FS4BI, PSA4BI",
+   "p": [
+    "FS4BI",
+    "PSA4BI"
+   ],
+   "u": "https://literature.nordyne.com/pdf/709079D.pdf?docuid=378F0A74-03A2-4169-9874-BDE8C117D8B8&brandkey=Unbranded&lgt=1956667971f17362b6208807369627832",
+   "pg": 5,
+   "doc": "24.5 SEER R-410A Ultra High Efficiency Split System Air Conditioner – Installation Instructions",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.52
+   },
+   "m": "beyond",
+   "max": 100,
+   "vert": 50,
+   "llDoc": "Nordyne Application Guideline for Refrigerant Lines Over 75 Feet (044B-0600)",
+   "ll": 75,
+   "note": "Oil trap needed above 50 ft elevation. Table 4 lists the total extra charge at 40 / 75 / 100 ft."
+  },
+  {
+   "id": "nordyne-ft4bg-psh4bg",
+   "b": "nordyne",
+   "s": "FT4BG, PSH4BG",
+   "p": [
+    "FT4BG",
+    "PSH4BG"
+   ],
+   "u": "https://literature.nordyne.com/pdf/709230C.pdf?docuid=C5115900-F919-DA40-9D39-82216F4E1676&brandkey=Unbranded&lgt=6566667971067362b6143080112920182",
+   "pg": 5,
+   "doc": "18 SEER High Efficiency iQ Drive Split System Heat Pump – Installation Instructions",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.52
+   },
+   "m": "beyond",
+   "max": 100,
+   "vert": 50,
+   "llDoc": "Nordyne Application Guideline for Refrigerant Lines Over 75 Feet (044B-0600)",
+   "ll": 75,
+   "note": "Oil trap needed above 50 ft elevation. Table 4 lists the total extra charge at 40 / 75 / 100 ft."
+  },
+  {
+   "id": "nordyne-fs4bg-psa4bg",
+   "b": "nordyne",
+   "s": "FS4BG, PSA4BG",
+   "p": [
+    "FS4BG",
+    "PSA4BG"
+   ],
+   "u": "https://literature.nordyne.com/pdf/709659A.pdf?docuid=02299697-4542-AD08-E107-1F8F105C7FB6&brandkey=Unbranded&lgt=1956667971f17362b634699315281846",
+   "pg": 5,
+   "doc": "FS4BG & PSA4BG, iQ Drive Split System Air Conditioner, 20 SEER – Installation Instructions",
+   "t": "split",
+   "ref": "R-410A",
+   "fc": 15,
+   "fcSize": "3/8",
+   "add": {
+    "3/8": 0.52
+   },
+   "m": "beyond",
+   "max": 100,
+   "vert": 50,
+   "llDoc": "Nordyne Application Guideline for Refrigerant Lines Over 75 Feet (044B-0600)",
+   "ll": 75,
+   "note": "Oil trap needed above 50 ft elevation. Table 4 lists the total extra charge at 40 / 75 / 100 ft."
+  },
+  {
+   "id": "trane-5hcl5036b",
+   "b": "trane",
+   "s": "5HCL5036B",
+   "p": [
+    "5HCL5036B"
+   ],
+   "u": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/ODR-SVX012A-EN_09052025.pdf",
+   "pg": 29,
+   "doc": "Inverter Side Discharge HP (IOM incl. troubleshooting)",
+   "t": "split",
+   "ref": "R-454B",
+   "m": "nocharge",
+   "nc": 31,
+   "add": {
+    "*": 0.322
+   },
+   "note": "Standard length 25 ft; no extra charge up to 31 ft."
+  },
+  {
+   "id": "trane-5hcl5060b",
+   "b": "trane",
+   "s": "5HCL5060B",
+   "p": [
+    "5HCL5060B"
+   ],
+   "u": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/ODR-SVX012A-EN_09052025.pdf",
+   "pg": 29,
+   "doc": "Inverter Side Discharge HP (IOM incl. troubleshooting)",
+   "t": "split",
+   "ref": "R-454B",
+   "m": "nocharge",
+   "nc": 31,
+   "add": {
+    "*": 0.22
+   },
+   "note": "Standard length 25 ft; no extra charge up to 31 ft."
   }
  ]
 }
