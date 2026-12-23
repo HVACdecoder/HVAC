@@ -749,3 +749,63 @@ Tests: `node scripts/test_decoders.js` (741), `site/test_site_pwa.py` (32), `tes
 552A packaged, older 24ABB3 suffixes, older Trane TUD furnaces, Rinnai R-series LSi models, Hi-Velocity, AmcorAire,
 older Fujitsu ASU/AOU models. The Rinnai and Fujitsu model reads are mostly not seen by the reader at all (small or
 low-contrast print), so those need reader work rather than formats.
+
+## 13. Nightly run 2026-12-23: full Carrier product numbers, Goodman/Daikin models cut short by their QR code, one crash
+
+**What changed (`app/decode-ui.js`).** On the owner's job photos the most common *wrong* models were not misreads but
+values cut short: the reader had the right characters and stopped early. Two causes, and one crash:
+- **Carrier-family PRODUCT line.** Carrier / Bryant / Payne furnace plates print the model twice: `MODEL 58XX4C070V17`
+  and `PRODUCT 58XX4C070V171310` (made-up example). The reader takes the MODEL line; service records (and the labels)
+  use the longer product number. Now, when a PRODUCT line starts with the picked model (within two look-alike or
+  dropped characters, compared on whole words because the reader often splits the number) and carries 1–4 more
+  characters that still fit the same Carrier format, those characters are added. A "-A" / "-8B" printed after a dash
+  is left off (the scorers and the decoder treat that revision tail as optional). The longer tail must hold a digit
+  unless it is 1–2 characters; two different tails seen equally often add nothing; seen on one read only, the result
+  is marked *check* at most. A PRODUCT line that just repeats the model (within two characters) stops the search, so
+  the next word on the line is never glued on.
+- **Goodman / Daikin QR codes hold the base model.** Their QR value leaves off the trailing revision letters printed on
+  the plate (`…4820` vs `…4820CD`, made-up), and a code read (weight 6) outvoted several printed reads of the full model. For
+  those two brands only (Mitsubishi QR codes hold the whole model and more), two or more printed reads that are the
+  code's value plus 1–3 characters, in the same format, are taken. BARCODE.md has a note.
+- **Crash:** a plate whose brand has no serial formats in the library left `trace.levelWhy` unset, and the serial checks
+  then threw ("The text reader couldn't load … reading 'serial'"); one job photo always failed this way. Fixed.
+
+**Method.** The published reader is unchanged since the 2026-12-22 run (later commits touched only the brand picker),
+so that night's results on the job photos, HEIC set, 510 px set and owner photos were the baseline. This build was
+read once on every set; every photo whose result differed, and every Carrier-family photo read before the last fix
+was in, was read twice more with each build, alternating, and the last repeat of each build is the one counted.
+The 30 job photos labelled tonight and fresh synthetic plates (new seeds: 45 + 30 tilted) were read by both builds.
+
+**Results** (right / readable fields; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos (182) | 70/181 → 75/181 (ws 4 → 2) | 105/178 → 106/178 (ws 1 → 1) |
+| owner job photos added tonight (30) | 8/30 → 9/30 (ws 2 → 2) | 18/30 → 18/30 (ws 0 → 0) |
+| real2 (53 HEIC photos) | 25/51 → 25/51 (ws 0 → 0) | 27/49 → 27/49 (ws 1 → 1) |
+| 510 px set (66) | 8/61 → 8/61 (ws 0 → 0)* | 15/53 → 15/53 (ws 1 → 1) |
+| owner photos (2) | 2/2 → 2/2 | 1/2 → 1/2 |
+| synthetic, fresh seeds (75) | 40/75 → 40/75 (ws 1 → 1) | 45/75 → 45/75 (ws 1 → 1) |
+
+The same in every repeat read: four Carrier-family models now complete (product number, *check*), one Goodman model
+complete (was wrong and shown as sure), and the crashing photo now reads its model and serial (both *check*, right).
+Total right across the real sets 253 → 259 (279 → 286 with tonight’s labels); wrong-but-sure models 4 → 2.
+\* The published build's single full run showed the Mitsubishi QR "-U1" model as sure on one photo (the timing case of
+sections 10–11); in the repeat reads neither build filled it.
+
+Time to first result (bench.py, 4× CPU throttle, 6 photos — 2 job photos, 2 HEIC, one 510 px, one synthetic — each
+read twice per build, alternating): median 7.9 s → 8.2 s (sum +4 %, within run-to-run spread; the new steps are
+word scans over text already read).
+
+Tests: `node scripts/test_decoders.js` (741), `site/test_site_pwa.py`, `test_share.py`, `test_camera.py` (41),
+`test_learn.py`, `test_recalls_ui.py` (6), `test_wiring_ui.py`, `test_startup.py`, `test_lineset.py`,
+`test_favorites.py`, `test_codes_filter.py`, `site/test_worker.mjs` (14), prtest `ui.py`–`ui4.py`: all pass
+(`test_camera.py`'s speed check and `test_recalls_ui.py` each failed once while benchmarks were running on the same
+2 CPUs, and passed when re-run alone).
+
+**Next:**
+- Other values cut short that this doesn't reach: Lennox/Carrier models with a "-05" style tail read without it are
+  already accepted; water-heater models printed in two parts ("GS6 50 …") and Bradford White models whose first letter
+  is read apart are still cut.
+- Goodman / Daikin plates where only the QR was read: the printed model with its revision letters is never seen; a close
+  read beside the code's position might find it.
+- Carrier plates whose PRODUCT line is read with three or more wrong characters: no tail is taken (left as before).

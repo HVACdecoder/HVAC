@@ -145,6 +145,10 @@ about 6× larger. Per-plate values are not reproduced here.
 All 5 codes that held model and serial matched the labels exactly, or were **more complete** than the labels.
 Mitsubishi QR codes include the `-U1` model suffix and the trailing serial letter, which the hand labels left off.
 `toReads()` turned them into reads of weight 6–8. It produced nothing for the URL or the part number.
+Later job photos (2026-12-23) showed the opposite on Goodman / Daikin outdoor units: their QR holds only the base
+model, without the trailing revision letters printed on the plate (layout example: code `GSZS9999990`, plate
+`GSZS9999990AB`). For those two brands only, `decode-ui.js` takes the printed model when two or more printed reads
+are the code's value plus 1–3 characters in the same format (see plate_fixes.md section 13).
 Most plates' codes (30 of 37) didn't decode from these low-resolution copies. What they hold is still unknown until
 full-resolution photos are tried. Run it with
 `python3 site/test_barcode_real.py /home/claude/prtest/real/truth.json /home/claude/prtest/real/img /home/claude/prtest/real/up2`

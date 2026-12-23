@@ -2394,6 +2394,20 @@ async function scan(file, opts = {}) {
       reads.serial = reads.serial.filter(r => HVACDecoder.clean(r.v) !== bad);
       pick.serial = chooseValue('serial', reads.serial, serBrand, pickDate(dateCands, null), pick.model && pick.model.v);
     }
+    // A model code that holds only the base model (Goodman / Daikin QR codes leave off the trailing revision letters,
+    // "…3010" for a plate printed "…3010AB"): two or more printed reads of the code plus 1–3 characters, in the same
+    // format, are the full model.
+    // (only those brands: other codes, such as Mitsubishi's QR, hold the whole model and more)
+    const gd = id => id === 'goodman' || id === 'daikin';
+    if (pick.model && !locked.model && bcUsed.model && pick.model.v === bcUsed.model.value && pick.model.fit > 0 && (!got.brand || gd(got.brand))) {
+      const b = pick.model.v, longer = new Map();
+      for (const r of reads.model) if (!/^barcode/.test(r.src || '') && r.v.length > b.length && r.v.length <= b.length + 3 && r.v.startsWith(b) && /^[A-Z0-9]+$/.test(r.v)) longer.set(r.v, (longer.get(r.v) || 0) + 1);
+      const top = [...longer].sort((x, y) => y[1] - x[1])[0];
+      if (top && top[1] >= 2 && [...fitBrands('model', b)].some(gd) && fitsRule('model', top[0], got.brand) >= pick.model.fit) {
+        (trace.extended ||= {}).model = { from: b, to: top[0], why: 'code holds the base model', reads: top[1] };
+        pick.model = { ...pick.model, v: top[0], alts: [b, ...pick.model.alts.filter(x => x !== top[0])].slice(0, 4) };
+      }
+    }
     for (const k of ['model', 'serial']) if (locked[k]) pick[k] = { ...(chooseValue(k, reads[k].filter(r => r.v === locked[k]), k === 'serial' ? serBrand : got.brand, pickDate(dateCands, null)) || {}), v: locked[k], alts: [], fixedFrom: null };
     got.model = pick.model ? pick.model.v : ''; got.serial = pick.serial ? pick.serial.v : '';
     // How sure is each read? 'ok': it fits one of the brand's formats and at least two different reads saw exactly
@@ -2449,7 +2463,7 @@ async function scan(file, opts = {}) {
       }
       // Serial checks that need the words' places on the photo (the reads above only count agreeing values):
       if (pick.serial && level.serial && !locked.serial) {
-        const c = pick.serial, br = serBrand, pool = [all2, extraW, words1], lw = trace.levelWhy.serial;
+        const c = pick.serial, br = serBrand, pool = [all2, extraW, words1], lw = (trace.levelWhy ||= {}).serial ||= {};
         const bcSer = bcUsed.serial && bcUsed.serial.value === c.v;
         // a digit sitting where the same format also takes a letter followed only by digits ("…0915Z04321" read as
         // "…0915204321"): 2/Z, 5/S, 8/B, 0/O, 1/I and 6/G there can't be told apart by the formats — never "sure"
@@ -2489,6 +2503,42 @@ async function scan(file, opts = {}) {
       pick[k] = { ...c, v: hit.v, fixedFrom: c.fixedFrom || c.v, fit: hit.fit, learned: hit, learnedFrom: c.v };
       got[k] = hit.v;
       level[k] = level[k] === 'check' || lw.n >= 2 || lw.support >= 2.3 ? 'check' : 'guess';
+    }
+    // Carrier-family plates print the model twice: "MODEL 58XX4C070V17" and "PRODUCT 58XX4C070V171310" (made-up) — the product
+    // number is the full one (the model plus its series / revision), and it is what service records use. When a
+    // PRODUCT line starts with the picked model (within two look-alike or dropped characters) and carries 1–4 more
+    // characters that still fit the same format, those are added. Seen on one read only, it is "check" at most.
+    if (pick.model && got.model && !locked.model && level.model && (got.brand === 'carrier' || fitBrands('model', got.model).has('carrier'))) {
+      const m = got.model, tails = new Map();
+      for (const x of texts) for (const line of String(x.t || '').toUpperCase().split('\n')) {
+        const at = line.search(/PR[O0]DU(CT|IT)/); if (at < 0) continue;
+        // the product number up to the first dash (a "-A" / "-8B" after it is left off), as whole words: the reader
+        // often splits it ("58XX4C070V1 71310")
+        const rest = line.slice(at).replace(/^\S*PR[O0]DU(CT|IT)\S*/, '').split(/[-—–~]/)[0];
+        const toks = rest.split(/\s+/).map(normT).filter(Boolean);
+        let pv = '', tail = null;
+        for (const t of toks.slice(0, 3)) {
+          pv += t;
+          // the PRODUCT line holds just the model: nothing to add (and the next word is something else)
+          if (pv.length === m.length && editDist(canon(pv), canon(m)) <= 2) break;
+          if (pv.length <= m.length) continue;
+          let best = null;
+          for (const L of [m.length, m.length + 1, m.length - 1, m.length + 2, m.length - 2]) {
+            if (L < 5 || L >= pv.length) continue;
+            const d = editDist(canon(pv.slice(0, L)), canon(m)); if (d <= 2 && (!best || d < best.d)) best = { d, tail: pv.slice(L) };
+          }
+          if (best && best.tail.length <= 4) { if (best.tail.length <= 2 || /\d/.test(best.tail)) tail = best.tail; break; }
+          if (pv.length > m.length + 4) break;
+        }
+        if (tail) tails.set(tail, (tails.get(tail) || 0) + 1);
+      }
+      const ranked = [...tails].sort((a, b) => b[1] - a[1]), top = ranked[0];
+      if (top && !(ranked[1] && ranked[1][1] === top[1]) && fitsRule('model', m + top[0], 'carrier') >= fitsRule('model', m, 'carrier')) {
+        (trace.extended ||= {}).model = { from: m, to: m + top[0], why: 'PRODUCT line', reads: top[1] };
+        pick.model = { ...pick.model, v: m + top[0], alts: [m, ...(pick.model.alts || [])].slice(0, 4) };
+        got.model = m + top[0];
+        if (top[1] < 2 && level.model === 'ok') level.model = 'check';
+      }
     }
     const serDec = got.serial && HVACDecoder.decode(LIB, { serial: got.serial, brand: got.brand || '' }).serials[0];
     got.plateDate = pickDate(dateCands, serDec);
