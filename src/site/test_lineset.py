@@ -130,6 +130,12 @@ def main():
             check('Mitsubishi FH12 (OCR\'d manual): (45−25)×0.324 = 6.5 oz', r and r['r']['oz'] == 6.5, r)
             r = mcalc('nordyne', 'FT4BG036', {'len': 40, 'liq': '3/8'})
             check('Nordyne iQ Drive: (40−15)×0.52 = 13 oz', r and r['r']['oz'] == 13, r)
+            r = mcalc('samsung', 'AC030JXADCHAA', {'len': 75, 'liq': '3/8'})
+            check('Samsung AC030JXADCH: (75−25)×0.237 = 11.9 oz', r and r['r']['oz'] == 11.9, r)
+            r = page.evaluate("""() => HVACLineset.load().then(d => { const hits = HVACLineset.match(d, 'rheem', 'WA1436AJ1NA'); const e = hits.find(x => x.add && x.add['3/8'] === 0.5); return {n: hits.length, oz: e ? HVACLineset.calc(e, {len: 35, liq: '3/8'}, d.guides).oz : null}; })""")
+            check('Rheem WA14: both manuals offered; older one 0.5 oz/ft → (35−15)×0.5 = 10 oz', r['n'] >= 2 and r['oz'] == 10, r)
+            r = mcalc('midea', 'SENA12HFIGG', {'len': 45, 'liq': '1/4'})
+            check('Senville Aura R-454B: (45−25)×0.16 = 3.2 oz', r and r['r']['oz'] == 3.2, r)
             rr = page.evaluate("HVACLineset.load().then(d => HVACLineset.rulesFor(d, 'goodman', 'R-32', 'split').length)")
             check('Goodman/Daikin R-32 typical rule (TP-110) present', rr == 1, rr)
             # data file sanity: every entry has a source page, prefixes and a known method
