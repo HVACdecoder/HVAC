@@ -3140,6 +3140,7 @@ function draw() {
   const v = document.getElementById('view');
   if (!v || !document.getElementById('dec-res')) return;
   document.getElementById('dec-res').innerHTML = results();
+  if (window.HVACSections) try { window.HVACSections.apply(document.getElementById('dec-res')); } catch (e) {}
   const st = document.getElementById('dec-scan');
   const thumb = ds.img ? `<button class="dec-imgbtn" data-zoom="all" aria-label="View whole photo"${ds.photo ? '' : ' disabled'}><span class="dec-pic"><img src="${esc(ds.img)}" alt="Rating plate photo" class="dec-img">${ds.photo && ds.img === ds.photo ? outlines() : ''}</span></button>` : '';
   if (ds.busy) {
