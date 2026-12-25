@@ -872,3 +872,55 @@ any format changed here (checked against both the old and new rules), and they w
 non-look-alike characters off), Hi-Velocity, AmcorAire, older Fujitsu ASU/AOU, Daikin ductless and Nordyne serials.
 Carrier 24ABB3 / 310JAV and Bradford White "E…" prefix cases are label conventions (the job sheet sometimes keeps the
 MODEL line, sometimes the PRODUCT line), not reader errors.
+
+## 15. Nightly runs 2026-12-24/25: second looks at plates whose labels the first read missed
+
+**What changed (`app/decode-ui.js` only).** On the job photos most wrong or blank models were never read at all: the
+first whole-photo read loses small print on gray, shiny or unevenly lit plates to its single black/white cut. The
+weekly run's held "ideaB" patch adds second looks; tonight it was narrowed and checked on every set:
+- **Local-cut read** (Sauvola, `thresholding_method 2`) of the same copy when the first read finds no full MODEL /
+  SERIAL label. When it finds more labels the scan carries on with it; otherwise its numbers that fit a known format
+  count as one more read. A photo that will be straightened first gets this read on the straightened copy instead
+  (the weekly version read the unstraightened copy, which cost the tilted owner photo). A small photo (under 1000 px
+  on its long side) skips it: on the 510 px set it ran on most photos, seldom found the labels, and added about a third
+  to the time before the first result (this held the change back on 2026-12-24, median first result +16%).
+- **Label block read**: when the line beside a found label gives nothing that fits, the block around the label
+  (label line and the two lines under it) is read enlarged, contrast-stretched, with a local cut, as lines; a line
+  counts only when its value fits a format as read or after at most two look-alike swaps, and a line holding the
+  other number's label ends the search.
+- **Upside-down check at full size** when the half-size 180° read scores just under the bar.
+- **How sure** (narrowed from the weekly version, which marked every field of such a plate *check*): a number that
+  only a fallback read gave (or carried over from the photo before it was straightened) and that fewer than two other
+  reads saw is *check* at most; when the plate's labels were found only by the local-cut read, nothing on it is sure;
+  a serial whose brand comes only from a once-read model is *check* at most.
+- **QR code longer than the printed model**: a model taken from a barcode whose printed reads show it only without
+  its last 1–3 characters (a QR that holds the service reference, model + "-U1" style) is *check* at most. (Which of
+  the two a record keeps differs; before, the code value could be shown as sure.)
+- `trace.localCut`, `trace.passes` ("model label block" / "serial label block"), `trace.sideways.tried` ("180 full"),
+  `trace.levelWhy.*.fallback` / `codeLonger` record what fired.
+
+**Method.** Published build vs this build, every photo read in a fresh page with the nightly runner (it also records
+which fallback fired). 2026-12-24: the published build (d118cb0) and the first version of this change were read on
+every job photo, HEIC photo, 510 px photo and owner photo; photos whose result differed were read twice more with each
+build. 2026-12-25: the small-photo skip only changes photos under 1000 px (all job and HEIC photos are 1200 px or
+more), so the job / HEIC numbers carry over; to check that, the 35 job photos and 1 HEIC photo whose result differed
+were read again with tonight's published build (7545512, same reader code) and this build: the published build
+matched its earlier result on 70 of 70 fields and this build had the same totals. The 510 px set, the owner photos,
+30 job photos labelled tonight, 2 new app-shared samples and a fresh synthetic set (75 plates) were read with both
+builds tonight; differing photos were read twice more with each build (all repeats agreed).
+
+**Results** (right / readable fields; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos (363) | 143/361 → 148/361 (ws 14 → 9) | 212/356 → 224/356 (ws 5 → 5) |
+| of those, labelled 2026-12-25 (30) | 6/30 → 6/30 (ws 5 → 2) | 17/30 → 17/30 (ws 0 → 0) |
+| real2 (53 HEIC photos) | 25/51 → 25/51 (ws 0 → 0) | 27/49 → 27/49 (ws 1 → 0) |
+| 510 px set (66) | 8/61 → 9/61 (ws 1 → 0) | 15/53 → 17/53 (ws 1 → 1) |
+| owner photos (2) | 2/2 → 2/2 | 1/2 → 1/2 |
+| synthetic (75, fresh seed) | 46/75 → 47/75 (ws 2 → 2) | 54/75 → 55/75 (ws 0 → 0) |
+
+Total right across the real sets 433 → 453 (+20); wrong-but-sure 22 → 15. Time to the first result (4× CPU throttle,
+6 photos × 3 rounds, alternating builds): median 8.5 s → 9.0 s (+6%), total +3%. More values are marked *check* than
+before (the stricter "how sure" rules for plates that needed a second look). Still open: one Bradford White model read
+through the straightened photo is newly wrong and shown as sure; on the 510 px set one model that was right is now
+*check* with a wrong value (a label-block read).

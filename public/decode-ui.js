@@ -2001,12 +2001,38 @@ async function scan(file, opts = {}) {
     setStep(1);
     const reuse = opts.first && opts.first.rot === ds.rot && opts.first.w === small.width && opts.first.h === small.height ? opts.first.data : null;
     let { data } = reuse ? { data: reuse } : await T('1 whole photo', bigRead(w, small, { tessedit_do_invert: '0' })); live(); if (!reuse) perf.reads++;
+    // No whole MODEL / SERIAL label read: small print on a gray, shiny or unevenly lit plate is often lost to the
+    // reader's single black/white cut for the whole photo. Read the same copy once more with a local (Sauvola) cut.
+    // When that finds more labels, carry on with it; otherwise its model / serial still count as one more read.
+    // (only on a photo's first read, before the tilt and sideways checks; a bare "SER" / "MOD" doesn't count as a label)
+    let localCut = null, preTilt = null;
+    // numbers found through one of the fallback reads below (local cut, label block): such a number is never "sure"
+    // unless two other reads saw it too
+    const fbV = { model: new Set((opts.carry && opts.carry.fbV && opts.carry.fbV.model) || []), serial: new Set((opts.carry && opts.carry.fbV && opts.carry.fbV.serial) || []) };
+    const fbLine = { model: false, serial: false };
+    // the plate's labels were found only by the local-cut read: a hard plate, so nothing on it is shown as sure
+    let plateFb = !!(opts.carry && opts.carry.plateFb);
+    // (a photo that will be straightened first gets this read on the straightened copy instead; a small, low-resolution
+    // photo — under 1000 px on its long side — skips it: there the extra whole-photo read cost about a third more time
+    // before the first result and seldom found the labels)
+    if (!opts.rotate && !opts.autoRot && !reuse && !self.__hvacNoLocalCut && Math.max(ow || 0, oh || 0) >= 1000) {
+      const FULL_LABEL = /^(M[O0]DE[L1I]|[S5]E?R[I1L]?A[L1I]|M[\/.]N|S[\/.]N|M[O0]D[.,]?N[O0]|SER[.,]?N[O0])/;
+      const labsOf = d => { const ws = wordsOf(d); return ws.filter(x => FULL_LABEL.test(x.t)).length + (fuzzyLabel(ws, 'model') ? 1 : 0) + (fuzzyLabel(ws, 'serial') ? 1 : 0); };
+      const n1 = labsOf(data);
+      const willTilt = () => !opts.tilt && !self.__hvacNoTilt && (() => { const tt = performance.now(); preTilt = textTilt(small); perf.steps['1a tilt check'] = Math.round(performance.now() - tt); return preTilt.sig; })();
+      if (!n1 && !willTilt()) {
+        const d2 = (await T('1c local-cut read', bigRead(w, small, { tessedit_do_invert: '0', thresholding_method: '2' }))).data; live(); perf.reads++;
+        const n2 = labsOf(d2);
+        trace.localCut = { labels: n2, used: n2 > n1 };
+        if (n2 > n1) { data = d2; plateFb = true; } else localCut = d2;
+      }
+    }
     // A plate at an angle (tilted, or photographed from one side so its lines fan out): when the whole-photo read found
     // no MODEL/SERIAL label and the text runs 4° or more off level, straighten the photo (textTilt / warpPlan) and
     // start again on that — one more whole-photo read. (Checked before the sideways test, which costs two reads.)
     let tilt = null;
     const tiltOk = !opts.tilt && !opts.rotate && !self.__hvacNoTilt;
-    const tiltNow = () => { if (tilt) return tilt; const tt = performance.now(); tilt = textTilt(small); perf.steps['1a tilt check'] = Math.round(performance.now() - tt); trace.tilt = tiltSummary(tilt); return tilt; };
+    const tiltNow = () => { if (tilt) return tilt; if (preTilt) { tilt = preTilt; trace.tilt = tiltSummary(tilt); return tilt; } const tt = performance.now(); tilt = textTilt(small); perf.steps['1a tilt check'] = Math.round(performance.now() - tt); trace.tilt = tiltSummary(tilt); return tilt; };
     if (tiltOk) {
       const ws0 = wordsOf(data), labs0 = ws0.filter(x => MODEL_LABEL.test(x.t) || SERIAL_LABEL.test(x.t)).length || fuzzyLabel(ws0, 'model') || fuzzyLabel(ws0, 'serial');
       // (only measured when it can matter: here when no label was read, later when a number isn't sure — so a
@@ -2032,6 +2058,16 @@ async function scan(file, opts = {}) {
           (trace.sideways ||= { s0, tried: [] }).tried.push([r, sc]);
           if (!best || sc > best.sc) best = { r, sc, d2, cw: c.width, ch: c.height, hs };
         }
+        // Upside down reads best but not clearly (small print turns to noise on the half-size copy): read the turned
+        // copy once more at the full first-read size, and let that decide.
+        if (best && best.r === 180 && hs < 1 && best.sc >= s0 + 2 && !(best.sc >= s0 + 3 && best.sc >= 4) && !self.__hvacNo180Big) {
+          const c = document.createElement('canvas'); c.width = small.width; c.height = small.height;
+          const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.translate(c.width / 2, c.height / 2); g.rotate(Math.PI); g.drawImage(small, -small.width / 2, -small.height / 2);
+          const d2 = (await T('1b sideways check', bigRead(w, c, { tessedit_do_invert: '0' }))).data; live(); perf.reads++;
+          const sc = sideScore(d2, d2.text || '');
+          trace.sideways.tried.push(['180 full', sc]);
+          if (sc > best.sc) best = { r: 180, sc, d2, cw: c.width, ch: c.height, hs: 1 };
+        }
         if (best && best.sc >= s0 + 3 && best.sc >= 4) {
           ds.rot = best.r; ds.autoRot = best.r;
           // (the half-size read only chose the way up; the turned photo gets its own full first read)
@@ -2055,6 +2091,12 @@ async function scan(file, opts = {}) {
     addRead('model', got.model, 1, 'whole photo'); addRead('serial', got.serial, 1, 'whole photo');
     let all2 = [];
     const extraW = [], lineBox = {}, dateCands = [], texts = [{ t: text1, w: 1, src: 'whole photo' }];
+    if (localCut) {
+      // (the local-cut read found no label either: its numbers, if any fit a known format, are one more read)
+      const gl = plateRead(localCut, localCut.text || '');
+      for (const k of ['model', 'serial']) if (gl[k] && fieldsFit(k, HVACDecoder.clean(gl[k]), got.brand || gl.brand || '') > 0) { const r = addRead(k, gl[k], 1, 'whole photo (local cut)'); if (r) fbV[k].add(r.v); }
+      texts.push({ t: localCut.text || '', w: 0.7, src: 'whole photo (local cut)' });
+    }
     if (got.plateDate) dateCands.push({ ...got.plateDate, pri: got.plateDate.loose ? 1 : 2, src: 'whole photo' });
     // straightened photo after a read of the photo as it was: that read's numbers, dates and text count too
     const carry = opts.carry && opts.carry.reads ? opts.carry : null;
@@ -2085,7 +2127,7 @@ async function scan(file, opts = {}) {
         else { const hh = Math.max(lh, vh); by0 = Math.max(0, Math.min(lab.bb.y0, vb.y0) - hh * 0.35); by1 = Math.min(H, Math.max(lab.bb.y1, vb.y1) + hh * 0.35); lh = hh; }
         bx1 = Math.min(W, vb.x1 + vh * 8);   // (the whole-photo words may have cut the number short)
       }
-      const s3 = Math.min(5, Math.max(0.4, 64 / Math.max(6, lh)));
+      let s3 = Math.min(5, Math.max(0.4, 64 / Math.max(6, lh)));
       const line = document.createElement('canvas'); line.width = Math.round((bx1 - bx0) * s3); line.height = Math.round((by1 - by0) * s3);
       const g3 = line.getContext('2d'); g3.imageSmoothingQuality = 'high'; g3.drawImage(getGray(), bx0, by0, bx1 - bx0, by1 - by0, 0, 0, line.width, line.height);
       live();
@@ -2106,14 +2148,60 @@ async function scan(file, opts = {}) {
           if (v1 && v1.sc >= 10 && (!v0 || v1.sc > v0.sc)) r3 = r4;
         }
       }
+      // Still nothing that fits beside a label the reader did find (small print, a value under a centred table header,
+      // a low-contrast sticker): read the block around the label — from a few letters left of it to well right of it,
+      // down two lines — enlarged, contrast-stretched and with a local black/white cut, as a block of lines. A line of it
+      // counts only when it holds a value that fits a known format.
+      let blockLine = null;
+      if (labeled && !self.__hvacNoLabelBlock) {
+        const vBest = valuesIn((r3.text || '').toUpperCase(), k, got.brand, got.plateDate)[0];
+        if (!(vBest && vBest.sc >= 10)) {
+          const lh0 = lab.bb.y1 - lab.bb.y0;
+          const qx0 = Math.max(0, lab.bb.x0 - lh0 * 6), qx1 = Math.min(W, lab.bb.x1 + lh0 * 24), qy0 = Math.max(0, lab.bb.y0 - lh0 * 0.5), qy1 = Math.min(H, lab.bb.y1 + lh0 * 3);
+          let sq = Math.min(6, Math.max(0.5, 48 / Math.max(6, lh0)));
+          if ((qx1 - qx0) * sq > 5000) sq = 5000 / (qx1 - qx0);
+          const qc = document.createElement('canvas'); qc.width = Math.max(8, Math.round((qx1 - qx0) * sq)); qc.height = Math.max(8, Math.round((qy1 - qy0) * sq));
+          const gq = qc.getContext('2d', { willReadFrequently: true }); gq.imageSmoothingQuality = 'high'; gq.drawImage(getGray(), qx0, qy0, qx1 - qx0, qy1 - qy0, 0, 0, qc.width, qc.height);
+          // contrast stretch (2nd–98th percentile of gray)
+          const qd = gq.getImageData(0, 0, qc.width, qc.height), qp = qd.data, qh = new Uint32Array(256), qn = qc.width * qc.height;
+          for (let i = 0; i < qp.length; i += 4) { const v = (qp[i] * 3 + qp[i + 1] * 6 + qp[i + 2]) / 10 | 0; qp[i] = v; qh[v]++; }
+          let lo = 0, hi = 255, acc = 0;
+          for (; lo < 254 && (acc += qh[lo]) < qn * 0.02; lo++);
+          acc = 0; for (; hi > lo + 1 && (acc += qh[hi]) < qn * 0.02; hi--);
+          const kq = 255 / Math.max(1, hi - lo);
+          for (let i = 0; i < qp.length; i += 4) { const v = Math.max(0, Math.min(255, (qp[i] - lo) * kq)) | 0; qp[i] = qp[i + 1] = qp[i + 2] = v; }
+          gq.putImageData(qd, 0, 0);
+          live();
+          const r5 = (await rec(wk, qc, { tessedit_pageseg_mode: '6', thresholding_method: '2', tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-./# :' }, { text: true, blocks: true })).data; live();
+          perf.reads++;
+          // the best line of the block (each line on its own, so a value is never glued to the line above or below)
+          let bl5 = null;
+          // (a line with the other number's label, and everything under it, belongs to that number)
+          const otherRe = k === 'model' ? SERIAL_LABEL : MODEL_LABEL;
+          // Only the label's own line and the lines under it count (the block starts a little above the label), and
+          // only a value that fits as read or after at most two look-alike swaps (not one rebuilt from noise).
+          const labMid = ((lab.bb.y0 + lab.bb.y1) / 2 - qy0) * sq, rows = [];
+          for (const b of r5.blocks || []) for (const pp of b.paragraphs || []) for (const l of pp.lines || []) if (l.bbox && l.bbox.y1 > labMid) rows.push(l);
+          rows.sort((a, b) => a.bbox.y0 - b.bbox.y0);
+          for (const l of rows) {
+            const ln = String(l.text || (l.words || []).map(x => x.text).join(' ')).toUpperCase();
+            if (ln.split(/\s+/).some(t => otherRe.test(t))) break;
+            const v = valuesIn(ln, k, got.brand, got.plateDate)[0];
+            const near = v && v.v.length === v.raw.length && editDist(v.v, v.raw) <= 2;
+            if (v && v.sc >= 10 && near && (!bl5 || v.sc > bl5.v.sc)) bl5 = { v, ln: ln.trim() };
+          }
+          trace.passes.push({ name: k + ' label block', text: (r5.text || '').trim(), [k]: bl5 ? bl5.v.v : '' });
+          if (bl5) { r3 = r5; blockLine = bl5.ln; s3 = sq; bx0 = qx0; by0 = qy0; fbLine[k] = true; }
+        }
+      }
       for (const bl of r3.blocks || []) for (const pp of bl.paragraphs || []) for (const l of pp.lines || []) for (const ww of l.words || []) {
         const q = ww.bbox, wb = { x0: q.x0 / s3 + bx0, y0: q.y0 / s3 + by0, x1: q.x1 / s3 + bx0, y1: q.y1 / s3 + by0 };
         // A single-line read often boxes a word over the whole strip's height: its ends are right, but take its top and
         // bottom from the label's line then (a little taller, since the number may be printed larger than its label).
-        if (wb.y1 - wb.y0 > lh * 1.4) { const rb = vb || lab.bb; wb.y0 = Math.max(wb.y0, Math.min(rb.y0, vb && !lab.vw.below ? lab.bb.y0 : rb.y0) - lh * 0.2); wb.y1 = Math.min(wb.y1, Math.max(rb.y1, vb && !lab.vw.below ? lab.bb.y1 : rb.y1) + lh * 0.2); }
+        if (!blockLine && wb.y1 - wb.y0 > lh * 1.4) { const rb = vb || lab.bb; wb.y0 = Math.max(wb.y0, Math.min(rb.y0, vb && !lab.vw.below ? lab.bb.y0 : rb.y0) - lh * 0.2); wb.y1 = Math.min(wb.y1, Math.max(rb.y1, vb && !lab.vw.below ? lab.bb.y1 : rb.y1) + lh * 0.2); }
         const xw = { t: (ww.text || '').toUpperCase(), n: normT(ww.text), bb: wb }; extraW.push(xw); mine.push(xw);
       }
-      const t3 = (r3.text || '').toUpperCase().trim();
+      const t3 = blockLine || (r3.text || '').toUpperCase().trim();
       texts.push({ t: t3, w: 0.7, src: k + ' line' });
       ds.ocrText = `${k} line${labeled ? '' : ' (next to the ' + (k === 'model' ? 'serial' : 'model') + ' line)'}: ${t3}\n` + ds.ocrText;
       const vals = valuesIn(t3, k, got.brand, got.plateDate);
@@ -2128,7 +2216,11 @@ async function scan(file, opts = {}) {
       }
       const rr = addRead(k, top.raw, 1, k + ' line');
       if (top.v !== top.raw) { addRead(k, top.v, 0.5, k + ' line (format fix)'); if (rr) Object.defineProperty(rr, 'fixedTo', { value: HVACDecoder.clean(top.v) }); }
-      if (vb && normT(lab.vw.words.map(x => x.n).join('')).length >= top.raw.length * 0.6) lineBox[k] = { ...vb };
+      if (blockLine) { fbV[k].add(HVACDecoder.clean(top.raw)); fbV[k].add(HVACDecoder.clean(top.v)); }
+      // (a value from the label block: its box is its own words on that line)
+      const bw = blockLine ? mine.filter(x => x.n.length >= 2 && top.raw.includes(x.n)) : [];
+      if (bw.length) lineBox[k] = unionBox(bw);
+      else if (vb && normT(lab.vw.words.map(x => x.n).join('')).length >= top.raw.length * 0.6) lineBox[k] = { ...vb };
       else if (labeled) lineBox[k] = { x0: lab.bb.x1 + lh * 0.3, y0: lab.bb.y0, x1: Math.min(bx1, lab.bb.x1 + lh * (1 + top.v.length * 0.8)), y1: lab.bb.y1 };
       else lineBox[k] = lineBox[k] || { x0: lab.bb.x0, y0: lab.bb.y0, x1: Math.min(bx1, lab.bb.x0 + lh * (1 + top.v.length * 0.8)), y1: lab.bb.y1 };
     }; };
@@ -2438,6 +2530,9 @@ async function scan(file, opts = {}) {
           const sb = fitBrands('serial', c.v);
           sure = sure && modelBrands.size > 0 && [...sb].some(b => modelBrands.has(b));
         }
+        // the serial's brand comes only from a model that a single read saw (no brand on the plate): the brand is a
+        // guess, so the serial held to its formats is "check" at most
+        if (k === 'serial' && !got.brand && br && pick.model && agreeing('model', pick.model.v) < 2 && (pick.model.support || 0) < 2.3) sure = false;
         // two or more look-alike swaps were needed to make it fit: never more than "check"
         if (c.swaps >= 2) sure = false;
         // filled in but marked: it fits a format and more than one read backs it (for a model, one clean read of a
@@ -2488,6 +2583,22 @@ async function scan(file, opts = {}) {
         const io = !bcSer && level.serial !== 'ok' && ioDigit(got.serial, br);
         if (io) { lw.ioDigit = true; pick.serial = { ...pick.serial, v: io, fixedFrom: pick.serial.fixedFrom || got.serial }; got.serial = io; }
       }
+      // a number that one of the fallback reads (local cut, label block) gave, and that fewer than two other reads saw:
+      // never shown as sure (other fields on the plate keep their own level)
+      for (const k of ['model', 'serial']) if (plateFb && level[k] === 'ok' && !locked[k]) { level[k] = 'check'; ((trace.levelWhy ||= {})[k] ||= {}).fallback = 'plate'; }
+      // (reads carried over from the photo as it was count as fallback reads too when a fallback read gave that number)
+      const fbCarried = { model: new Set((carry && carry.fbV && carry.fbV.model) || []), serial: new Set((carry && carry.fbV && carry.fbV.serial) || []) };
+      for (const k of ['model', 'serial']) if (level[k] === 'ok' && !locked[k] && pick[k] && fbV[k].has(pick[k].v)) {
+        const others = new Set(reads[k].filter(r => r.v === pick[k].v && r.src !== 'whole photo (local cut)' && !(fbLine[k] && srcKey(r.src) === k + ' line') && !(r.src === 'straight photo' && fbCarried[k].has(r.v))).map(r => srcKey(r.src))).size;
+        if (others < 2) { level[k] = 'check'; ((trace.levelWhy ||= {})[k] ||= {}).fallback = true; }
+      }
+      // A model taken from a barcode that the printed reads see only without its last 1–3 characters (a QR code that holds
+      // the service reference, e.g. the model + "-U1"): which of the two the records use differs, so "check" at most.
+      if (level.model === 'ok' && !locked.model && pick.model && reads.model.some(r => /^barcode/.test(r.src) && r.v === pick.model.v)
+        && !reads.model.some(r => !/^barcode/.test(r.src) && r.v === pick.model.v)
+        && reads.model.some(r => !/^barcode/.test(r.src) && r.v.length >= 5 && pick.model.v.length - r.v.length >= 1 && pick.model.v.length - r.v.length <= 3 && pick.model.v.startsWith(r.v))) {
+        level.model = 'check'; ((trace.levelWhy ||= {}).model ||= {}).codeLonger = true;
+      }
       trace.level = { ...level };
     }
     // Not sure of a number, and the text at its label runs 3° or more off level (the line reads cut a tilted line
@@ -2501,7 +2612,7 @@ async function scan(file, opts = {}) {
       if (aMax >= 3) {
         const sb = {};
         for (const k of ['model', 'serial']) if (pick[k]) { const b = valueBox([all2, extraW, words1], pick[k].v) || lineBox[k]; sb[k] = { v: pick[k].v, bb: goodBox(b, W, H) ? b : null }; }
-        return scan(file, { ...opts, first: null, tilt, carry: { why: `not sure, text at the labels ${aMax.toFixed(0)}° off level`, reads, dateCands, texts, brand: got.brand, boxes: sb, level: { ...level } } });
+        return scan(file, { ...opts, first: null, tilt, carry: { why: `not sure, text at the labels ${aMax.toFixed(0)}° off level`, reads, dateCands, texts, brand: got.brand, boxes: sb, level: { ...level }, fbV: { model: [...fbV.model], serial: [...fbV.serial] }, plateFb } });
       }
     }
     // Fix-it feedback: a number that isn't sure (or fits nothing) tries the person's own learned look-alike swaps,
