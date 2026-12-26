@@ -551,6 +551,18 @@ function strongFit(kind, v, brand) {
 }
 // The value ends in a 3-digit design series that its (non-'low') format names "sn", and without those 3 digits it
 // still fits a format — i.e. a read stopping before the series is this model cut short.
+// Every look-alike swap that made the value fit turned a letter into a digit at a place where the brand's formats
+// only allow a digit: put the letter back and nothing fits ("PROGS0…" can only be "PROG50…", made-up example). Such
+// swaps are forced by the format itself, unlike swaps between letters the format would also take.
+function forcedSwaps(kind, v, raw, brand) {
+  if (!v || !raw || v.length !== raw.length || v === raw) return false;
+  for (let i = 0; i < v.length; i++) {
+    if (v[i] === raw[i]) continue;
+    if (!/\d/.test(v[i]) || !/[A-Z]/.test(raw[i])) return false;
+    if (fitsRule(kind, v.slice(0, i) + raw[i] + v.slice(i + 1), brand) > 0) return false;
+  }
+  return true;
+}
 function seriesCut(v, brand) {
   if (!LIB || !/\d{3}$/.test(v || '')) return false;
   let full = false;
@@ -2555,6 +2567,12 @@ async function scan(file, opts = {}) {
         // letters under ~14 px on the photo: 1/I, 0/O, 5/S, 2/Z can't be told apart, however many reads agree
         if (tall && tall < 14 && /[IOSZB]/.test(c.v)) sure = false;
         level[k] = sure ? 'ok' : c.fit > 0 && c.swaps < 3 && backed ? 'check' : 'guess';
+        // a model that fits a format the library is sure of once 2-4 look-alike letters are read as digits, where every
+        // one of those places can only hold a digit (condensed print reads 5 as S, 6 as G, 0 as D): filled in, marked
+        // "check", never sure. On the job photos such models were right every time; serials are left out (their
+        // all-digit formats force a digit almost anywhere, and those fixes were wrong).
+        let forced = false;
+        if (level[k] === 'guess' && k === 'model' && c.fit > 0 && c.swaps >= 2 && c.swaps <= 4 && strong && forcedSwaps(k, c.v, c.fixedFrom, br)) { level[k] = 'check'; forced = true; }
         // a model in a format the library doesn't know yet, read the same way again and again: filled in, marked
         if (level[k] === 'guess' && k === 'model' && !c.fit && (n >= 3 || (n >= 2 && (c.support || 0) >= 4)) && /[A-Z]/.test(c.v) && /\d/.test(c.v) && c.v.length >= 6 && (c.v.match(/[OISZQ]/g) || []).length < 3) level[k] = 'check';
         // the same for a serial: a number the brand's serial formats don't cover (new or unlisted formats), read exactly
@@ -2565,7 +2583,7 @@ async function scan(file, opts = {}) {
         // a code that passed the checks above is an exact digital read of this number
         if (bcUsed[k] && c.v === bcUsed[k].value && c.fit > 0) level[k] = bcUsed[k].agrees || bcUsed[k].near ? 'ok' : 'check';
         if (locked[k] && c.v === locked[k]) level[k] = 'ok';
-        (trace.levelWhy ||= {})[k] = { n, tall: Math.round(tall), fit: +(c.fit || 0).toFixed(2), strong: strongFit(k, c.v, br), swaps: c.swaps, dateOk, contested: contested(k), br: br || '', support: +(c.support || 0).toFixed(2) };
+        (trace.levelWhy ||= {})[k] = { n, tall: Math.round(tall), fit: +(c.fit || 0).toFixed(2), strong: strongFit(k, c.v, br), swaps: c.swaps, dateOk, contested: contested(k), br: br || '', support: +(c.support || 0).toFixed(2), ...(forced ? { forced: true } : {}) };
       }
       // Serial checks that need the words' places on the photo (the reads above only count agreeing values):
       if (pick.serial && level.serial && !locked.serial) {

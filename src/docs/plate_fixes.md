@@ -924,3 +924,46 @@ Total right across the real sets 433 → 453 (+20); wrong-but-sure 22 → 15. Ti
 before (the stricter "how sure" rules for plates that needed a second look). Still open: one Bradford White model read
 through the straightened photo is newly wrong and shown as sure; on the 510 px set one model that was right is now
 *check* with a wrong value (a label-block read).
+
+## 16. Nightly run 2026-12-26: models whose look-alike fixes the format itself forces
+
+**What changed (`app/decode-ui.js`, the "how sure" step, models only).** On condensed water-heater and furnace print
+the reader turns digits into look-alike letters the same way on every read: 5 → S, 6 → G, 0 → D/O (`ABCS0G4…`
+for `ABC5064…`, made-up). The format fix made such a model fit, but because it needed two to four swaps (or only
+one read backed it) the value was only offered, never filled in. A model that fits a format the library is sure of
+(not `low`) after 2–4 swaps is now filled in and marked *check* (never sure) when **every** swap turns a letter into a
+digit at a place where the brand's formats allow only a digit — putting any one of the letters back makes the value fit
+nothing (`forcedSwaps`). Serials are left out: their all-digit formats "force" a digit almost anywhere, and on the job
+photos the serial fixes of this kind were wrong. `trace.levelWhy.model.forced` records when it fired. Point mode is
+unchanged.
+
+**Method.** The change can only turn an offered model (level *guess*) into a filled *check* one; nothing else in the
+scan reads that level, so every other photo reads the same. The published build's (c145719) results from the
+2026-12-25 run were checked for every offered model that needed 2+ swaps (11 job photos, 2 HEIC photos); those, a
+random control set of 16 job photos, the 30 job photos labelled tonight and a fresh synthetic set (seeds
+20261260 / 20261261, 30 + 15 tilted) were read with both builds in fresh pages. The affected photos were read twice
+more with each build, alternating: all three reads agreed. The controls and tonight's 30 read identically with both
+builds.
+
+**Results** (right / readable fields; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos (393, incl. 30 labelled tonight) | 160/391 → 164/391 (ws 11 → 11) | 241/385 → 241/385 (ws 6 → 6) |
+| real2 (53 HEIC photos) | 25/51 → 26/51 (ws 0 → 0) | 27/49 → 27/49 (ws 0 → 0) |
+| owner photos (2) | 2/2 → 2/2 | 1/2 → 1/2 |
+| synthetic (45, fresh seed) | 32/45 → 32/45 (ws 2 → 2) | 30/45 → 30/45 (ws 0 → 0) |
+
+Seven models are newly filled (5 on job photos, 2 on HEIC photos): five right, two wrong but marked *check*. Total right
+across the real sets 456 → 461 (+5); wrong-but-sure unchanged. Time to the first result (4× CPU throttle, 6 photos × 2
+rounds, alternating builds): median 9.1 s → 8.8 s (run-to-run spread; the new check is a few format tests on one value).
+The 510 px set was not read tonight (its Drive index still needs rebuilding); the change can only act where a model was
+offered after 2+ swaps.
+
+Tests: `node scripts/test_decoders.js` (751), `site/test_worker.mjs` (14), `site/test_camera.py` (41),
+`test_codes_filter.py`, `test_favorites.py`, `test_learn.py`, `test_lineset.py`, `test_recalls_ui.py` (6),
+`test_sections.py`, `test_share.py`, `test_site_pwa.py`, `test_startup.py`, `test_wiring_ui.py`, prtest `ui.py`–`ui4.py`:
+all pass.
+
+**Dead ends checked tonight (simulated on the stored reads, not built):** taking a longer read that starts with the
+picked model (cut-short models such as missing revision letters) helped 5 photos but broke 8 (street names, service
+refs and product numbers glued on); counting reads with the label's "NO" glued in front would have changed one photo.
