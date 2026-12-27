@@ -524,9 +524,17 @@ function fuzzyLabel(words, kind) {
   return null;
 }
 const unionBox = ws => ({ x0: Math.min(...ws.map(w => w.bb.x0)), y0: Math.min(...ws.map(w => w.bb.y0)), x1: Math.max(...ws.map(w => w.bb.x1)), y1: Math.max(...ws.map(w => w.bb.y1)) });
+// The brands whose formats a value read on this brand's plate may fit: the brand itself and its sister brands
+// ("related": a Daikin Comfort plate carries Goodman/Amana-style model and serial numbers, GC9C…/ASXS6… and the
+// 10-digit year-month serial, and the reverse).
+function brandPool(kind, brand) {
+  if (!brand) return LIB.brands;
+  const me = LIB.brands.find(b => b.id === brand), rel = me && me.related || [];
+  return LIB.brands.filter(b => b.id === brand || rel.includes(b.id));
+}
 function fitsRule(kind, v, brand) {
   if (!LIB || !v) return 0;
-  const bs = LIB.brands.filter(b => !brand || b.id === brand);
+  const bs = brandPool(kind, brand);
   let best = 0;
   for (const b of bs) for (const r of b[kind] || []) {
     const x = kind === 'model' ? HVACDecoder.applyModel(r, v) : HVACDecoder.applySerial(r, v);
@@ -538,7 +546,7 @@ function fitsRule(kind, v, brand) {
 const CONF = { A: '4', O: '09', Q: '0', D: '0', I: '1', L: '1', S: '5', B: '8', Z: '2', G: '6', T: '7', '4': 'A', '0': 'O9', '9': '0', '1': 'IL', '5': 'S', '8': 'B', '2': 'Z', '6': 'G', '7': 'T' };
 function fieldsFit(kind, v, brand) {
   let best = 0;
-  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b[kind] || []) {
+  for (const b of brandPool(kind, brand)) for (const r of b[kind] || []) {
     const x = kind === 'model' ? HVACDecoder.applyModel(r, v) : HVACDecoder.applySerial(r, v);
     if (x) best = Math.max(best, kind === 'model' ? x.fields.length + r.re.length / 100 : 1 + (x.score || 0) / 10);
   }
@@ -546,7 +554,7 @@ function fieldsFit(kind, v, brand) {
 }
 // Fits a format the library is reasonably sure of (not only a 'low' confidence one such as "any 7 digits").
 function strongFit(kind, v, brand) {
-  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b[kind] || []) if (r.confidence !== 'low' && (kind === 'model' ? HVACDecoder.applyModel(r, v) : HVACDecoder.applySerial(r, v))) return true;
+  for (const b of brandPool(kind, brand)) for (const r of b[kind] || []) if (r.confidence !== 'low' && (kind === 'model' ? HVACDecoder.applyModel(r, v) : HVACDecoder.applySerial(r, v))) return true;
   return false;
 }
 // The value ends in a 3-digit design series that its (non-'low') format names "sn", and without those 3 digits it
@@ -566,7 +574,7 @@ function forcedSwaps(kind, v, raw, brand) {
 function seriesCut(v, brand) {
   if (!LIB || !/\d{3}$/.test(v || '')) return false;
   let full = false;
-  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b.model || []) if (r.confidence !== 'low' && r.decode && r.decode.sn && HVACDecoder.applyModel(r, v)) full = true;
+  for (const b of brandPool('model', brand)) for (const r of b.model || []) if (r.confidence !== 'low' && r.decode && r.decode.sn && HVACDecoder.applyModel(r, v)) full = true;
   return full && fitsRule('model', v.slice(0, -3), brand) > 0;
 }
 // The brand families with a format this value fits.
@@ -586,7 +594,7 @@ function wordsHolding(passes, v) {
 const DIGIT_LETTER = { '2': 'Z', '5': 'S', '8': 'B', '0': 'O', '1': 'I', '6': 'G' };
 function letterSlotDoubt(v, brand) {
   if (!LIB || !v) return '';
-  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b.serial || []) {
+  for (const b of brandPool('serial', brand)) for (const r of b.serial || []) {
     if (!HVACDecoder.applySerial(r, v)) continue;
     for (let i = 2; i < v.length - 3; i++) {
       const L = DIGIT_LETTER[v[i]]; if (!L || !/^\d+$/.test(v.slice(i + 1)) || !/\d/.test(v[i - 1])) continue;
@@ -853,7 +861,7 @@ function cheapest(src, v, maxCost) {
 function nfaFix(kind, v, brand, fitOnly) {
   if (v.length < 6 || v.length > 20) return null;
   const maxCost = Math.min(4.5, 0.3 * v.length + 0.5), out = [];
-  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b[kind] || []) {
+  for (const b of brandPool(kind, brand)) for (const r of b[kind] || []) {
     const x = cheapest(r.re, v, maxCost); if (x && x.subs) out.push(x);
   }
   out.sort((a, b) => a.cost - b.cost);
@@ -1615,7 +1623,7 @@ function setStep(n, sub) { ds.step = n; ds.sub = sub || null; ds.pct = 0; showPr
 // How well a value fits this brand's formats (and, for a serial, the date printed on the plate).
 function dateFit(v, brand, pd) {
   if (!pd || !LIB || !v) return 0;
-  for (const b of LIB.brands.filter(b => !brand || b.id === brand)) for (const r of b.serial || []) { const x = HVACDecoder.applySerial(r, v); if (x && x.years && x.years.includes(pd.y)) return 6; }
+  for (const b of brandPool('serial', brand)) for (const r of b.serial || []) { const x = HVACDecoder.applySerial(r, v); if (x && x.years && x.years.includes(pd.y)) return 6; }
   return 0;
 }
 // How much ordinary plate wording the reader made out: a sideways or upside-down read finds little of it.
@@ -2616,6 +2624,17 @@ async function scan(file, opts = {}) {
         && !reads.model.some(r => !/^barcode/.test(r.src) && r.v === pick.model.v)
         && reads.model.some(r => !/^barcode/.test(r.src) && r.v.length >= 5 && pick.model.v.length - r.v.length >= 1 && pick.model.v.length - r.v.length <= 3 && pick.model.v.startsWith(r.v))) {
         level.model = 'check'; ((trace.levelWhy ||= {}).model ||= {}).codeLonger = true;
+      }
+      // Goodman / Daikin models end in revision letters ("…3610AA") that their formats leave optional: a model that a
+      // printed read also shows with 1–3 more letters or digits after it may be that model cut short, so "check" at most.
+      if (level.model === 'ok' && !locked.model && pick.model && gd(got.brand)
+        && reads.model.some(r => !/^barcode/.test(r.src) && r.v.length > pick.model.v.length && r.v.length <= pick.model.v.length + 3 && r.v.startsWith(pick.model.v) && /^[A-Z0-9]+$/.test(r.v))) {
+        level.model = 'check'; ((trace.levelWhy ||= {}).model ||= {}).cutShort = true;
+      }
+      // (the same when the model comes only from the plate's code: Goodman / Daikin codes leave the revision letters off)
+      if (level.model === 'ok' && !locked.model && pick.model && gd(got.brand) && reads.model.some(r => /^barcode/.test(r.src) && r.v === pick.model.v)
+        && !reads.model.some(r => !/^barcode/.test(r.src) && r.v === pick.model.v)) {
+        level.model = 'check'; ((trace.levelWhy ||= {}).model ||= {}).codeOnly = true;
       }
       trace.level = { ...level };
     }

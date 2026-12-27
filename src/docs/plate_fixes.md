@@ -967,3 +967,50 @@ all pass.
 **Dead ends checked tonight (simulated on the stored reads, not built):** taking a longer read that starts with the
 picked model (cut-short models such as missing revision letters) helped 5 photos but broke 8 (street names, service
 refs and product numbers glued on); counting reads with the label's "NO" glued in front would have changed one photo.
+
+## 17. Nightly run 2026-12-27: Daikin and Goodman plates held to each other's formats
+
+**What changed (`app/decode-ui.js` only).** Daikin Comfort and Goodman/Amana are one family: a plate with "Daikin" on it
+often carries a Goodman/Amana-style model (`GC9C…`, `ASXS6…`, `ASZS6…` style, made-up examples) and the 10-digit
+year-month serial, and the reverse. The library already lists the two brands as `related`, and the decoder used that,
+but the photo reader held every value to the one brand it read on the plate. So on many Daikin plates a clean model
+read fit "nothing" and was only offered, and serials fell back to *check*.
+- `brandPool(kind, brand)`: the brand's formats plus those of its `related` brands. Used wherever the reader tests a
+  value against "the brand's formats": `fitsRule`, `fieldsFit`, `strongFit`, `seriesCut`, the look-alike fix
+  (`nfaFix`), `letterSlotDoubt` and the serial/date check. Brands with no `related` entry (all but these two) read exactly
+  as before.
+- Two "how sure" caps for Goodman/Daikin models, whose formats leave the trailing revision letters optional:
+  a model that a printed read also shows with 1–3 more letters or digits after it is *check* at most
+  (`levelWhy.model.cutShort`), and so is a model that only the plate's code gave (`levelWhy.model.codeOnly`; their codes
+  often leave the revision letters off).
+
+**Method.** Only photos whose brand is Daikin or Goodman can change, so: the published build (8a1844f) and this build
+were read on every job photo whose truth brand, read brand or model-brand was Daikin/Goodman (75), the 30 job photos
+labelled tonight, the HEIC and 510 px photos of those brands (4 + 7), the 2 owner photos, a fresh synthetic set (seeds
+20261270 ×2/family + 20261271 tilted ×1/family = 55), and a random control set of 24 other job photos (read with this
+build: identical to the stored published reads). Every photo whose result differed was read twice more with each build,
+alternating; the repeats agreed except one HEIC photo whose published-build serial changes between reads (counted at its
+majority). Other photos carry over the published build's stored reads (spot-checked tonight: 22 of 22 identical).
+
+**Results** (right / readable fields; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos (423, incl. 30 labelled tonight) | 176/420 → 179/420 (ws 11 → 10) | 262/415 → 269/415 (ws 6 → 6) |
+| of those, Daikin/Goodman (75) | 25/75 → 28/75 (ws 3 → 2) | 51/74 → 57/74 (ws 0 → 0) |
+| real2 (53 HEIC photos) | 26/51 → 26/51 (ws 0 → 0) | 28/49 → 28/49 (ws 0 → 0) |
+| 510 px set (66) | 9/61 → 9/61 (ws 0 → 0) | 17/53 → 17/53 (ws 1 → 1) |
+| owner photos (2) | 2/2 → 2/2 | 1/2 → 1/2 |
+| synthetic (55, fresh seed) | 25/55 → 25/55 (ws 0 → 0) | 31/55 → 31/55 (ws 0 → 0) |
+
+Total right across the real sets 521 → 531 (+10); wrong-but-sure 18 → 17. More Daikin/Goodman models are now marked
+*check* (the two caps), one cut-short model that was shown sure is now *check*, and one model that was *check* is now
+sure and wrong (a misread last revision letter that every read agreed on). Time to the first result (4× CPU throttle,
+6 photos × 3 rounds, alternating builds): median 6.36 s → 6.50 s (+2%), total −3%.
+
+Tests: `node scripts/test_decoders.js` (751), `site/test_worker.mjs` (14), `site/test_camera.py` (41),
+`test_codes_filter.py`, `test_favorites.py`, `test_learn.py`, `test_lineset.py`, `test_recalls_ui.py` (6),
+`test_sections.py`, `test_share.py`, `test_site_pwa.py`, `test_startup.py`, `test_wiring_ui.py`, prtest `ui.py`–`ui4.py`:
+all pass.
+
+Still open on these plates: Daikin Fit side-discharge outdoor models and a few newer Daikin split-system models fit
+no format in the library yet; some Daikin outdoor labels print each value one row off its caption and are read blank.
