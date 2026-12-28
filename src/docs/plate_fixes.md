@@ -1125,3 +1125,50 @@ slower (70 rotated/tilted + random photos: median 20.6 → 24.1 s) with no accur
 
 **Tried, not shipped:** enlarging photos under 1280 px for the PaddleOCR detector. On the 510 px set (45 photos read)
 models 20 → 19, serials gained 2 right but 2 new wrong-but-sure; reverted.
+## 22. Nightly run 2026-12-28: bilingual labels glued to their values, capacities and safety standards read as serials
+
+**Why.** A fresh read of the published build (with PaddleOCR) on the job photos showed two PaddleOCR-specific misses on
+gas-furnace plates. (1) Bilingual labels come as one run with the value: `MODEL/MODELE:ABC123…`, `ERIAL/SERIE:1234…`
+(made-up; first letters sometimes cut). The value was read with the label's last letters glued on (`EABC123…`,
+`IE1234…`), and a `SERIE:` line was not taken as a serial label at all, so the serial stayed blank or was only offered.
+(2) The heating capacity (`52,000 BTUH`) and the safety standards printed on furnace and water-heater plates
+(`ANSI Z21.47-2016`, `CSA 2.3-2016`) were read as serials — beside the SERIAL caption one of them could win.
+
+**What changed (`app/decode-ui.js`).**
+- `ppColon`: in a PaddleOCR line, a bilingual label (`…/MODELE:`, `…/SERIE:`, `…/SERIAL:`) is split from its value
+  before the line is read (both the `plateRead` words and the labelled-line pass).
+- The labelled-line pass also takes `SERIE:` as a serial label.
+- `NOT_ID`: a read ending in `BTU`/`BTUH`/`BTUHR`, an `…MBH` capacity, or one starting with a Z21/Z83 or CSA standard
+  number is never added as a model or serial read (any reader).
+
+**Method.** The change can only act on a photo whose reads include such a value or whose text has a bilingual glued
+label or a `SERIE:` caption. The published build (the 2026-12-27 evening PaddleOCR build) was read tonight on 306 of the 458 job
+photos (furnaces, water heaters and Goodman/Daikin plates first), all 53 HEIC photos, the 66 photos at 510 px and a fresh
+synthetic set (seeds 20261280 ×2/family + 20261281 tilted ×1/family, 45). The photos it could act on (53 job, 6 HEIC,
+4 at 510 px, 0 synthetic) were read with the new build; 5 random unaffected job photos read with the new build were
+identical. The 7 photos that changed were read again with both builds: the repeats that completed agreed. 13 job photos
+whose read crashed in the harness (memory) were left out of both sides. The owner photos (real3) had no images in the kit.
+
+**Results** (right / readable fields; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos (293 read cleanly) | 223/291 → 224/291 (ws 10 → 10) | 248/289 → 252/289 (ws 5 → 5) |
+| real2 (53 HEIC) | 46/51 → 46/51 (ws 0 → 0) | 40/49 → 40/49 (ws 1 → 1) |
+| 510 px set (66) | 26/61 → 26/61 (ws 0 → 0) | 25/53 → 25/53 (ws 1 → 1) |
+| synthetic (45, fresh seed) | 35/45 → 35/45 (ws 1 → 1) | 36/45 → 36/45 (ws 0 → 0) |
+
+Total right across the real sets 608 → 613 (+5); wrong-but-sure unchanged.
+
+**On the build published during this run (sections 20–21).** Those changes went live while tonight's reads ran, so the
+patch was moved onto them and 11 of the affected job photos (the 7 that changed plus 4 more) were read with both: 4 more
+fields right (1 model, 3 serials), 5 more right values shown as sure, no field worse, no new wrong-but-sure. The full
+re-read above is against the build before sections 20–21. Four more values went from *check* to *sure*
+(all right: the unglued read now agrees with a second reader). Time to the first result (4× CPU throttle, 4 photos):
+median 15.9 s → 15.4 s (run-to-run spread; the change is two regular expressions).
+
+Tests: `node scripts/test_decoders.js` (751), `site/test_worker.mjs` (14), `test_calcs.js`, `test_recalls.js`,
+`test_model_cross.js`, `test_barcode_classify.js`, every `site/test_*.py` (camera 41, codes_filter, favorites, learn,
+lineset, recalls_ui, sections, share, site_pwa, startup, wiring_ui), prtest `ui.py`–`ui4.py`: all pass.
+
+Still open (from tonight's reads): Mitsubishi plates read with the service-ref `-U1` suffix while the job records use the
+MODEL line; Lennox/Carrier models cut before their voltage/revision suffix; serials one digit off where reads split 3 to 2.
