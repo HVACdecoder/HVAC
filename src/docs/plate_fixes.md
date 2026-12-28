@@ -1073,3 +1073,38 @@ Tests: test_decoders 751, test_worker 14, all site tests, prtest ui.py–ui4.py 
 
 Next: let a solid PP + first-read agreement skip the later Tesseract passes (speed); read the remaining PP-text-but-blank
 cases (labels two lines away, Rinnai/Navien layouts).
+
+## 20. 2026-12-28 overnight: formats, PaddleOCR close reads, layouts, early skip
+
+**Test set.** All 423 labelled job photos are now local (the remaining 304 downloaded). Baseline = published 4c4d727
+on all 423 (`runs/b/pub_real4_all.jsonl`, 119 from the 12-27 evening run + 304 read tonight).
+
+**What.**
+- `data/decode_gaps_1227.json`: 32 model rules from manufacturer documents (Daikin Fit DZ17VSA/DX17VSS, DV..FEC,
+  FXTQ, 3MXM; Goodman R-32 GXV/GZV, AHVE, CAPEA..3; Carrier/Bryant 38MARBQ/40MUAA, 552A, CK5A; ICP TSA6/HSA6/HCA9,
+  C8MPT/N8MPN; Rheem RBHP; Rinnai R..LSi, RL, RUCS, REU-V codes; York ME/MA, PHE4, TH4B; Allied A95; Trane 1990s
+  TUD/TDD (medium), TX coils; Mitsubishi MVZ; Navien NR/NP; Bosch Therm C; new brands hi-velocity, first-co, amcor,
+  thermo-pride). Labelled models fitting no format, all sets: 62 → 23.
+- `ppocr.js` `reread(src, lines)`: a line cut again from the full photo, read plain / contrast-stretched / sharpened
+  / with a 25% wider margin. `decode-ui.js` re-reads up to two PP lines per number (the lines holding PP's top value)
+  and adds each version's value as a same-source read (weight 0.8), so characters are voted. When those versions
+  disagree, the number is never "sure" (`trace.ppCloseSplit`).
+- PP layouts: a label alone on its line takes the value one or two lines under it (stops at the other number's
+  label); a value that only fits joined with the next line's first word is joined.
+- Line reads (step 3) skip a number the first read and PaddleOCR already agree on (`trace.earlySolid`).
+
+**Results** (right / readable; new vs published):
+| set | model | serial |
+|---|---|---|
+| real4 (423) | 312 → 362 (74% → 86%) | 354 → 357 |
+| real2 (53 HEIC) | 45 → 46 | 40 → 43 |
+| real (66, 510 px) | 21 → 27 | 23 → 24 |
+Wrong-but-sure on real4 models 12 → 15 before the close-split rule: of the 5 new, 3 are the plate's longer
+legitimate form (Navien fuel suffix, Rinnai REU code printed beside the marketing model, Carrier full product
+number); 2 are one-character misreads both readers made. The close-split rule (sample of 43 photos) turned 2 sure-wrong
+into check and 3 sure-right into check. Median time per photo in the harness unchanged (17.5 s vs 17.9 s).
+
+**Tried, not shipped:** fine-tuning only the recognizer's output layer (906 real line crops, 66 with look-alike
+errors, `rd/trainhead.py`): the look-alike lines didn't improve and other lines got worse (spaces dropped, borderline
+characters flipped). Full-model fine-tuning needs a faithful PyTorch copy; onnx2torch's copy differs (max 0.2 on
+outputs, 95% argmax agreement) — fix the converted ops first (constants were moved to initializers).

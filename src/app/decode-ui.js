@@ -2188,9 +2188,11 @@ async function scan(file, opts = {}) {
           .replace(/([A-Z0-9]{5,})(V[O0]LTS?|V[O0]LTAGE|PHASE|HERTZ|AMPS?|REF|MFD)(?=\b|:)/g, '$1 $2');
         const brandPP = () => got.brand || gp.brand, pdPP = () => got.plateDate || gp.plateDate;
         const labRe = { model: /M[O0]DE[L1I]|(^|\W)M[O0]D(\W|N[O0])|M\/N/, serial: /[S5]ER[I1L]A[L1I]|(^|\W)SER(\W|N[O0])|S\/N/ };
-        const below = (i) => { const a = pp[i].box, h = a.y1 - a.y0; let best = null;
-          for (const l of pp) { const q = l.box; if (q.y0 < a.y1 - h * 0.3 || q.y0 > a.y1 + h * 1.6 || Math.min(a.x1, q.x1) - Math.max(a.x0, q.x0) < Math.min(a.x1 - a.x0, q.x1 - q.x0) * 0.3) continue;
-            if (!best || q.y0 < best.box.y0) best = l; } return best; };
+        // the line under line i (its box overlaps i's across), or the one under that (n = 2)
+        const below = (i, n = 1) => { const a = pp[i].box, h = a.y1 - a.y0; let best = null;
+          for (const l of pp) { const q = l.box; if (l === pp[i] || q.y0 < a.y1 - h * 0.3 || q.y0 > a.y1 + h * 1.6 || Math.min(a.x1, q.x1) - Math.max(a.x0, q.x0) < Math.min(a.x1 - a.x0, q.x1 - q.x0) * 0.3) continue;
+            if (!best || q.y0 < best.box.y0) best = l; }
+          return n > 1 && best ? below(pp.indexOf(best), n - 1) : best; };
         for (const k of ['model', 'serial']) {
           const seen = new Set();
           // (a read PaddleOCR saw beside its label, in a known format, is backing enough to fill in as "check";
@@ -2213,7 +2215,16 @@ async function scan(file, opts = {}) {
             if (v && v.sc >= 10 && lab) { const one = T2.split(/\s+/).map(normT).find(x => x.length >= 5 && /\d/.test(x) && x !== v.raw && v.raw.startsWith(x) && strongFit(k, HVACDecoder.clean(x), brandPP()));
               if (one) v = { ...v, raw: one, v: HVACDecoder.clean(one) }; }
             // a label alone on its line: the value is on the line under it
-            if (lab && !(v && v.sc >= 10) && !/\d/.test(T2.replace(labRe[k], ''))) { const nb = below(i); if (nb) v = valuesIn(ppLine(nb.t), k, brandPP(), pdPP())[0]; }
+            // (or two lines under it — a label with a second-language label under it, "MODEL NO. / NO DE MODELE")
+            if (lab && !(v && v.sc >= 10) && !/\d/.test(T2.replace(labRe[k], ''))) for (const n of [1, 2]) {
+              const nb = below(i, n); if (!nb) break; const T3 = ppLine(nb.t);
+              if (labRe[k === 'model' ? 'serial' : 'model'].test(T3)) break;
+              const v2 = valuesIn(T3, k, brandPP(), pdPP())[0]; if (v2 && (v2.sc >= 10 || !v)) v = v2; if (v && v.sc >= 10) break;
+            }
+            // a number broken over two lines: the line's last word joined to the next line's first, when only the
+            // joined value fits a known format
+            if (lab && v && !(v.sc >= 10)) { const nb = below(i); if (nb) { const first = ppLine(nb.t).split(/\s+/).map(normT).find(Boolean);
+              if (first && v.raw.length + first.length <= 22) { const j = valuesIn(v.raw + first, k, brandPP(), pdPP())[0]; if (j && j.sc >= 10 && strongFit(k, j.v, brandPP())) v = j; } } }
             if (!v) return;
             const fit = v.sc >= 10, strong = fit && strongFit(k, v.v, brandPP());
             if (lab && fit) add(v.raw, 2.4);
@@ -2221,6 +2232,34 @@ async function scan(file, opts = {}) {
             // an unlabelled line that is just one number in a format the library is sure of
             else if (!lab && strong && v.raw.length >= T2.replace(/[^A-Z0-9]/g, '').length - 2) add(v.raw, 1.2);
           });
+        }
+        // Closer reads of the lines that gave each number: the line cut from the full photo again and read as is,
+        // contrast-stretched, sharpened and with a wider margin; every version's value is one more (same-source) read,
+        // so the characters are voted. Up to two lines per number.
+        if (self.HVACPPOCR && HVACPPOCR.reread && !self.__hvacNoPPClose) {
+          const pick = [];
+          for (const k of ['model', 'serial']) {
+            const top = reads[k].filter(r => r.src === 'pp whole photo').sort((a, b) => b.w - a.w)[0];
+            if (!top) continue;
+            const idx = pp.map((l, i) => [i, normT(ppLine(l.t))]).filter(([, t]) => t.includes(top.v) || (top.v.length >= 6 && t.includes(top.v.slice(0, -2)))).map(([i]) => i).slice(0, 2);
+            for (const i of idx) pick.push({ k, i, base: top.v });
+          }
+          if (pick.length) {
+            const tq = performance.now();
+            const rr = await HVACPPOCR.reread(color, pick.map(x => pp[x.i]), { stop: () => my !== scanId }); live();
+            perf.steps['pp close'] = Math.round(performance.now() - tq);
+            const seenClose = { model: new Set(), serial: new Set() };
+            pick.forEach((x, j) => {
+              for (const r of rr[j] || []) {
+                const T2 = ppLine(r.t), v = valuesIn(T2, x.k, brandPP(), pdPP()).find(c => Math.abs(c.raw.length - x.base.length) <= 1 && editDist(c.raw, x.base) <= 3);
+                const got3 = v ? v.raw : T2.split(/\s+/).map(normT).find(t => Math.abs(t.length - x.base.length) <= 1 && editDist(t, x.base) <= 2);
+                if (got3) { const rd = addRead(x.k, got3, 0.8, 'pp whole photo'); if (rd) rd.how = 'pp close ' + r.how; seenClose[x.k].add(HVACDecoder.clean(got3)); }
+                trace.passes.push({ name: x.k + ' pp close (' + r.how + ')', text: r.t, [x.k]: got3 || '' });
+              }
+            });
+            // the closer reads of a line disagree among themselves: that number is never shown as sure
+            for (const k of ['model', 'serial']) if (seenClose[k].size > 1) (trace.ppCloseSplit ||= {})[k] = [...seenClose[k]].length;
+          }
         }
         if (!got.brand && gp.brand) got.brand = gp.brand;
         if (gp.plateDate) dateCands.push({ ...gp.plateDate, pri: gp.plateDate.loose ? 1 : 2, src: 'pp whole photo' });
@@ -2478,7 +2517,9 @@ async function scan(file, opts = {}) {
     };
     perf.path = 'whole photo + lines';
     // Lines and date from the whole-photo read's labels
-    let solid = { model: false, serial: false };
+    // (a number the first read and PaddleOCR already agree on, in a known format, needs no line read)
+    let solid = self.__hvacNoEarlySolid ? { model: false, serial: false } : isSolid();
+    if (solid.model || solid.serial) trace.earlySolid = { ...solid };
     {
       const jobs = linePlan(words1, solid), dw = dateWord();
       if (dw) jobs.push(dateJob(dw, 64));
@@ -2709,6 +2750,7 @@ async function scan(file, opts = {}) {
         if (level[k] === 'guess' && k === 'serial' && !c.fit && n >= 3 && (c.support || 0) >= 4 && c.v.length >= 7 && c.v.length <= 16 &&
             (c.v.match(/\d/g) || []).length >= 5 && (c.v.match(/[OISZQ]/g) || []).length < 2 && !(pick.model && pick.model.v === c.v)) level[k] = 'check';
         // a code that passed the checks above is an exact digital read of this number
+        if (level[k] === 'ok' && trace.ppCloseSplit && trace.ppCloseSplit[k]) { level[k] = 'check'; ((trace.levelWhy ||= {})[k] ||= {}).ppCloseSplit = true; }
         if (bcUsed[k] && c.v === bcUsed[k].value && c.fit > 0) level[k] = bcUsed[k].agrees || bcUsed[k].near ? 'ok' : 'check';
         if (locked[k] && c.v === locked[k]) level[k] = 'ok';
         (trace.levelWhy ||= {})[k] = { n, tall: Math.round(tall), fit: +(c.fit || 0).toFixed(2), strong: strongFit(k, c.v, br), swaps: c.swaps, dateOk, contested: contested(k), br: br || '', support: +(c.support || 0).toFixed(2), ...(forced ? { forced: true } : {}) };

@@ -160,8 +160,9 @@
       // a line far longer than any model or serial with its label (a sentence of warning text) is skipped
       if (opts.maxRatio && b.w / b.h > opts.maxRatio) continue;
       let c = cropLine(src, b, sx, sy);
-      if (await flipped(S, c)) c = turn180(c);
-      items.push({ b, c });
+      let flip = false;
+      if (await flipped(S, c)) { c = turn180(c); flip = true; }
+      items.push({ b, c, flip });
     }
     tm.cls = performance.now() - ta; ta = performance.now();
     // similar widths together, so little of each batch is padding
@@ -174,16 +175,56 @@
       batch.forEach((it, k) => { it.r = rs[k]; });
     }
     tm.rec = performance.now() - ta; tm.lines = items.length;
-    for (const { b, r } of items) {
+    for (const { b, r, flip } of items) {
       if (!r.t || r.s < (opts.minScore ?? 0.5)) continue;
       const cos = Math.cos(b.a), sin = Math.sin(b.a), hw = b.w / 2, hh = b.h / 2;
       const quad = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([u, v]) => [(b.cx + u * cos - v * sin) * sx, (b.cy + u * sin + v * cos) * sy]);
       const xs = quad.map(p => p[0]), ys = quad.map(p => p[1]);
-      out.push({ t: r.t, s: +r.s.toFixed(3), box: { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) }, quad, angle: +(b.a * 180 / Math.PI).toFixed(1) });
+      out.push({ t: r.t, s: +r.s.toFixed(3), box: { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs), y1: Math.max(...ys) }, quad, angle: +(b.a * 180 / Math.PI).toFixed(1), flip });
     }
     out.sort((a, b) => (a.box.y0 + a.box.y1) - (b.box.y0 + b.box.y1));
     read.last = tm;
     return out;
   }
-  window.HVACPPOCR = { ready, read };
+  // Read given lines again, closer: each line (a quad from read()) cut from the full photo with a little more margin and
+  // read in several versions — as is, contrast-stretched, sharpened, and with a wider margin. Returns, per line, the
+  // texts of every version that read with a score of at least 0.5.
+  function variant(c, kind) {
+    const t = document.createElement('canvas'); t.width = c.width; t.height = c.height;
+    const g = t.getContext('2d', { willReadFrequently: true }); g.drawImage(c, 0, 0);
+    if (kind === 'plain') return t;
+    const id = g.getImageData(0, 0, t.width, t.height), p = id.data, n = t.width * t.height;
+    if (kind === 'stretch') {
+      const h = new Uint32Array(256); for (let i = 0; i < p.length; i += 4) h[(p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10 | 0]++;
+      let lo = 0, hi = 255, a = 0; for (; lo < 254 && (a += h[lo]) < n * 0.03; lo++); a = 0; for (; hi > lo + 1 && (a += h[hi]) < n * 0.03; hi--);
+      const k = 255 / Math.max(1, hi - lo);
+      for (let i = 0; i < p.length; i += 4) { const v = Math.max(0, Math.min(255, (((p[i] * 3 + p[i + 1] * 6 + p[i + 2]) / 10) - lo) * k)) | 0; p[i] = p[i + 1] = p[i + 2] = v; }
+    } else if (kind === 'sharp') {
+      const w = t.width, src = new Uint8ClampedArray(p);
+      for (let y = 1; y < t.height - 1; y++) for (let x = 1; x < w - 1; x++) for (let ch = 0; ch < 3; ch++) {
+        const i = (y * w + x) * 4 + ch;
+        p[i] = 5 * src[i] - src[i - 4] - src[i + 4] - src[i - w * 4] - src[i + w * 4];
+      }
+    }
+    g.putImageData(id, 0, 0); return t;
+  }
+  async function reread(src, lines, opts = {}) {
+    const S = await ready(), out = [];
+    for (const L of lines) {
+      const q = L.quad, cx = (q[0][0] + q[2][0]) / 2, cy = (q[0][1] + q[2][1]) / 2;
+      const w = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]), h = Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]), a = (L.angle || 0) * Math.PI / 180;
+      const res = [];
+      for (const [pad, kinds] of [[1, ['plain', 'stretch', 'sharp']], [1.25, ['plain']]]) {
+        if (opts.stop && opts.stop()) return out;
+        let c = cropLine(src, { cx, cy, w: w + h * (pad - 1) * 2, h: h * pad, a }, 1, 1);
+        if (L.flip) c = turn180(c);
+        const cs = kinds.map(k => variant(c, k));
+        const rs = await recogBatch(S, cs);
+        rs.forEach((r, i) => { if (r.t && r.s >= 0.5) res.push({ t: r.t, s: +r.s.toFixed(3), how: kinds[i] + (pad > 1 ? '+margin' : '') }); });
+      }
+      out.push(res);
+    }
+    return out;
+  }
+  window.HVACPPOCR = { ready, read, reread };
 })();

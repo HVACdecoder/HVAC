@@ -1,0 +1,2151 @@
+{
+ "brands": [
+  {
+   "id": "carrier",
+   "name": "Carrier",
+   "model": [
+    {
+     "id": "carrier-ductless-38-40-ma-mu",
+     "label": "Carrier / Bryant ductless & crossover (38MARB, 40MBAA, 40MUAA ...)",
+     "type": "Ductless or crossover heat pump (38 = outdoor, 40 = indoor)",
+     "re": "^(?<unit>38|40)(?<family>M[A-Z])(?<t1>[A-Z])(?<t2>[A-Z])(?<mode>Q)(?<cap>06|09|12|18|24|30|36|48|60)[A-Z]{2}(?<volt>[13])",
+     "decode": {
+      "unit": {
+       "label": "Unit",
+       "map": {
+        "38": "Outdoor unit",
+        "40": "Indoor unit / air handler"
+       }
+      },
+      "family": {
+       "label": "Model family"
+      },
+      "mode": {
+       "label": "Unit type",
+       "map": {
+        "Q": "Heat pump"
+       }
+      },
+      "cap": {
+       "label": "Nominal capacity",
+       "kind": "tons"
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "115-1-60",
+        "3": "208/230-1-60"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Carrier 38MARB Product Data (https://econtent.adhq.com/dam/Original/1029/Midea_38MARBQ09AA3_Catalog.pdf); Carrier 40MUAA Product Data 40MUAA-02PD (https://coolline.com.mx/wp-content/uploads/2024/04/40muaa-02pd_watermark.pdf)",
+     "notes": "Letters 5-6 (system type / unit type and major series) and the two letters after the size (max fan-coil count, light-commercial flag) are laid out differently in each product data sheet, so they are not decoded. Only Q (heat pump) is documented.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "38MARBQ24AA3",
+       "fields": {
+        "Unit": "Outdoor unit",
+        "Nominal capacity": "2 ton (24,000 BTU/h)",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "40MUAAQ24XA3",
+       "fields": {
+        "Unit": "Indoor unit / air handler",
+        "Model family": "MU",
+        "Unit type": "Heat pump"
+       }
+      },
+      {
+       "in": "38MARBQ12AA1",
+       "fields": {
+        "Voltage": "115-1-60",
+        "Nominal capacity": "1 ton (12,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bryant-552a-split-ac",
+     "label": "Bryant 552A 12 SEER split air conditioner (Puron)",
+     "type": "Split AC outdoor unit",
+     "re": "^(?<series>552A)(?<volt>N)X?(?<cap>018|024|030|036|042|048|060)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "552A": "Bryant 552A Deluxe 12 SEER air conditioner, R-410A"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "N": "208/230-1-60"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      }
+     },
+     "confidence": "high",
+     "source": "Bryant Product Data PDS 552A.18.4, model number nomenclature (https://www.shareddocs.com/hvac/docs/1009/Public/07/PDS552A.18.4.pdf)",
+     "notes": "This is a split-system condenser, not a package unit. Plates may show the full 552ANX018000AAAA form or the short 552AN036-F (series letter after the dash).",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "552ANX018000AAAA",
+       "fields": {
+        "Cooling capacity": "1.5 ton (18,000 BTU/h)",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "552AN036-F",
+       "fields": {
+        "Cooling capacity": "3 ton (36,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bryant-ck5-cased-ncoil",
+     "label": "Bryant / Carrier CK5A / CK5B cased N-coil",
+     "type": "Indoor evaporator coil (cased N-coil, upflow/downflow)",
+     "re": "^CK5(?<finish>[AB])X(?<ctype>[ANTWX])(?<cap>0(?:18|24|30|36|42|48|60))(?<width>014|017|021|024)",
+     "decode": {
+      "finish": {
+       "label": "Cabinet finish",
+       "map": {
+        "A": "Painted",
+        "B": "Embossed"
+       }
+      },
+      "ctype": {
+       "label": "Coil type",
+       "map": {
+        "A": "Standard",
+        "N": "Narrow",
+        "T": "Transition",
+        "W": "Wide",
+        "X": "Max capacity"
+       }
+      },
+      "cap": {
+       "label": "Nominal capacity",
+       "kind": "tons"
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "014": "14-3/16 in",
+        "017": "17-1/2 in",
+        "021": "21 in",
+        "024": "24-1/2 in"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Bryant Product Data PDS CK5A.18.1, model number nomenclature (https://www.manualslib.com/manual/22385/Bryant-Ck5a.html?page=2)",
+     "notes": "The X in position 5 is fixed on every listed model and is not explained, so it is not decoded.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "CK5AXA018014",
+       "fields": {
+        "Cabinet finish": "Painted",
+        "Coil type": "Standard",
+        "Nominal capacity": "1.5 ton (18,000 BTU/h)",
+        "Cabinet width": "14-3/16 in"
+       }
+      },
+      {
+       "in": "CK5BXN060021",
+       "fields": {
+        "Cabinet finish": "Embossed",
+        "Coil type": "Narrow",
+        "Cabinet width": "21 in"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "icp",
+   "name": "ICP (International Comfort Products)",
+   "model": [
+    {
+     "id": "icp-split-outdoor-2010-key",
+     "label": "ICP split AC / heat pump, 2010s key-letter nomenclature (TSA6, HSA6, HCA9, CCA7 ...)",
+     "type": "AC or heat pump outdoor unit",
+     "re": "^(?<brand>[A-Z])(?<key>[SC])(?<type>[AH])(?<seer>[3-9])(?<cap>18|24|30|36|42|48|60)(?<feat>[AGC])(?<volt>K)",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "T": "Tempstar (mainline)",
+        "N": "Tempstar entry / ICP entry",
+        "H": "Heil",
+        "C": "Comfortmaker",
+        "*": "ICP brand letter"
+       }
+      },
+      "key": {
+       "label": "Key characteristic (stages)",
+       "map": {
+        "S": "Single stage",
+        "C": "Communicating (two-stage)"
+       }
+      },
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "A": "Air conditioner",
+        "H": "Heat pump"
+       }
+      },
+      "seer": {
+       "label": "Nominal efficiency (SEER)",
+       "map": {
+        "3": "13 SEER",
+        "4": "14 SEER",
+        "5": "15 SEER",
+        "6": "16 SEER",
+        "7": "17 SEER",
+        "8": "18 SEER",
+        "9": "19 SEER"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "feat": {
+       "label": "Features",
+       "map": {
+        "A": "Standard grille",
+        "G": "Coil guard grille",
+        "C": "Coastal"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "K": "208/230-1-60"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Tempstar TSA6 Product Specifications 421 21 1402 00, outdoor unit model number identification guide (https://resource.gemaire.com/is/content/Watscocom/Gemaire/tempstar_tsa624gka_article_1395692851849_en_ss.pdf?fmt=pdf)",
+     "notes": "The guide lists T and N for Tempstar; H (Heil) and C (Comfortmaker) are the same product sold under the sister brands (HCA9/CCA9/TCA9 product data lists all three). 9 = 19 SEER comes from the HCA9/CCA9/TCA9 product data.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "TSA618GKA100",
+       "fields": {
+        "Key characteristic (stages)": "Single stage",
+        "Unit type": "Air conditioner",
+        "Nominal efficiency (SEER)": "16 SEER",
+        "Cooling capacity": "1.5 ton (18,000 BTU/h)",
+        "Features": "Coil guard grille"
+       }
+      },
+      {
+       "in": "HCA924GKA100",
+       "fields": {
+        "Brand": "Heil",
+        "Key characteristic (stages)": "Communicating (two-stage)",
+        "Nominal efficiency (SEER)": "19 SEER"
+       }
+      }
+     ]
+    },
+    {
+     "id": "icp-furnace-2000s-config",
+     "label": "ICP gas furnace, 2000s nomenclature (C8MPT, N8MPN, T9MPD, H8DNL ...)",
+     "type": "Gas furnace",
+     "re": "^(?<brand>[A-Z])(?<eff>[89])(?<cfg>MP|UP|DN|UH|HZ|DH)(?<feat>[12DLNPTV])(?<input>0[2-9]\\d|1[0-5]\\d)(?<width>[BFJL])(?<cfm>08|12|14|16|20|22)(?<mkt>[A-Z])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "C": "Comfortmaker",
+        "H": "Heil",
+        "T": "Tempstar",
+        "*": "ICP brand letter"
+       }
+      },
+      "eff": {
+       "label": "Efficiency",
+       "map": {
+        "8": "Non-condensing, 80+% AFUE",
+        "9": "Condensing, 90+% AFUE"
+       }
+      },
+      "cfg": {
+       "label": "Installation configuration",
+       "map": {
+        "UP": "Upflow",
+        "DN": "Downflow",
+        "UH": "Upflow / horizontal",
+        "HZ": "Horizontal",
+        "DH": "Downflow / horizontal",
+        "MP": "Multiposition (up / down / horizontal)"
+       }
+      },
+      "feat": {
+       "label": "Major design feature",
+       "map": {
+        "1": "One (single) pipe",
+        "2": "Two pipe",
+        "D": "1 or 2 pipe",
+        "L": "Low NOx",
+        "N": "Single stage",
+        "P": "PVC vent",
+        "T": "Two stage",
+        "V": "Variable speed"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "B": "15.5 in",
+        "F": "19.1 in",
+        "J": "22.8 in",
+        "L": "24.5 in"
+       }
+      },
+      "cfm": {
+       "label": "Cooling airflow",
+       "kind": "number",
+       "mult": 100,
+       "unit": "CFM"
+      },
+      "mkt": {
+       "label": "Marketing digit (major change)"
+      }
+     },
+     "confidence": "high",
+     "source": "ICP gas furnace installation instructions 441 01 2314 06, product nomenclature (https://resource.bakerdist.com/is/content/Watscocom/Gemaire/tempstar_n8mpn100f20b_article_1466238716353_en_ii.pdf)",
+     "notes": "Older than the C9MAE/F9MVE style (rule icp-furnace-2010s). A trailing digit after the marketing letter is the engineering revision.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "N8MPN100F20B",
+       "fields": {
+        "Efficiency": "Non-condensing, 80+% AFUE",
+        "Installation configuration": "Multiposition (up / down / horizontal)",
+        "Major design feature": "Single stage",
+        "Heating input": "100,000 BTU/h",
+        "Cabinet width": "19.1 in",
+        "Cooling airflow": "2000 CFM"
+       }
+      },
+      {
+       "in": "C8MPT050B12B1",
+       "fields": {
+        "Brand": "Comfortmaker",
+        "Major design feature": "Two stage",
+        "Heating input": "50,000 BTU/h",
+        "Cabinet width": "15.5 in"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goodman",
+   "name": "Goodman / Amana / Janitrol / Daikin (ducted)",
+   "model": [
+    {
+     "id": "goodman-side-discharge-r32",
+     "label": "Goodman R-32 side-discharge inverter AC / heat pump (GXV, GZV)",
+     "type": "Split AC or heat pump outdoor unit (side discharge, variable speed)",
+     "re": "^(?<brand>G)(?<type>[XZ])(?<comp>V)(?<seer>[3-9])(?<feat>S)(?<region>[NSA])(?<cap>18|24|30|36|42|48|60)(?<volt>1)",
+     "decode": {
+      "type": {
+       "label": "Outdoor type",
+       "map": {
+        "X": "Condenser (AC), R-32",
+        "Z": "Heat pump, R-32"
+       }
+      },
+      "comp": {
+       "label": "Compressor",
+       "map": {
+        "V": "Variable speed"
+       }
+      },
+      "seer": {
+       "label": "Nominal efficiency (SEER2)",
+       "map": {
+        "3": "13.4-13.7 SEER2",
+        "4": "13.8-14.5 SEER2",
+        "5": "14.6-15.9 SEER2",
+        "6": "16.0-16.9 SEER2",
+        "7": "17.0-17.9 SEER2",
+        "8": "18.0-18.9 SEER2",
+        "9": "19.0+ SEER2"
+       }
+      },
+      "feat": {
+       "label": "Feature / application",
+       "map": {
+        "S": "Side discharge, communicating"
+       }
+      },
+      "region": {
+       "label": "Sales region",
+       "map": {
+        "N": "North",
+        "S": "Southeast & North",
+        "A": "All regions"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "volt": {
+       "label": "Electrical",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman 2024 Unitary Product Nomenclature (R-32), outdoor units side discharge (https://apps.goodmanmfg.com/brochures/files/6634f5fe2a327PF-R32_Nomenclature-G_03-24_PP%20PDF.pdf)",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "GXV9SA3610AA",
+       "fields": {
+        "Outdoor type": "Condenser (AC), R-32",
+        "Nominal efficiency (SEER2)": "19.0+ SEER2",
+        "Sales region": "All regions",
+        "Cooling capacity": "3 ton (36,000 BTU/h)"
+       }
+      },
+      {
+       "in": "GZV6SA4810",
+       "fields": {
+        "Outdoor type": "Heat pump, R-32",
+        "Nominal efficiency (SEER2)": "16.0-16.9 SEER2",
+        "Cooling capacity": "4 ton (48,000 BTU/h)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-air-handler-r32-ahw",
+     "label": "Goodman R-32 air handler, horizontal / ceiling / wall (AHVE, ACST, AWST ...)",
+     "type": "Air handler",
+     "re": "^A(?<app>[CHW])(?<motor>[SV])(?<exp>[EFT])(?<cap>12|18|24|30|36|42|48|60)(?<width>[BCDLMS])(?<cab>[NPU])(?<volt>[01])(?<ref>3)(?<kw>\\d{2})",
+     "decode": {
+      "app": {
+       "label": "Application",
+       "map": {
+        "C": "Ceiling mounted",
+        "H": "Horizontal discharge, multi-positional",
+        "W": "Wall mounted"
+       }
+      },
+      "motor": {
+       "label": "Blower motor",
+       "map": {
+        "S": "Multi-speed ECM",
+        "V": "Variable-speed ECM, communicating"
+       }
+      },
+      "exp": {
+       "label": "Expansion device",
+       "map": {
+        "E": "Electronic expansion valve",
+        "F": "Flowrator",
+        "T": "Thermal expansion valve"
+       }
+      },
+      "cap": {
+       "label": "Nominal capacity",
+       "kind": "tons"
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "B": "17.5 in",
+        "C": "21.0 in",
+        "D": "24.5 in",
+        "M": "43.25 in (ceiling series)",
+        "S": "20.25 in (wall series)",
+        "L": "49.25 in (ceiling) / 24.0 in (wall)"
+       }
+      },
+      "cab": {
+       "label": "Cabinet",
+       "map": {
+        "N": "Uncased",
+        "P": "Painted",
+        "U": "Unpainted"
+       }
+      },
+      "volt": {
+       "label": "Electrical",
+       "map": {
+        "0": "115 V 1-phase 60 Hz",
+        "1": "208/230 V 1-phase 60 Hz"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "3": "R-32"
+       }
+      },
+      "kw": {
+       "label": "Factory electric heat",
+       "kind": "number",
+       "unit": "kW"
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman 2024 Unitary Product Nomenclature (R-32), air handlers (https://apps.goodmanmfg.com/brochures/files/6634f5fe2a327PF-R32_Nomenclature-G_03-24_PP%20PDF.pdf)",
+     "notes": "Multi-position AM.. air handlers are decoded by goodman-amst-air-handler.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "AHVE24BP1300",
+       "fields": {
+        "Application": "Horizontal discharge, multi-positional",
+        "Blower motor": "Variable-speed ECM, communicating",
+        "Expansion device": "Electronic expansion valve",
+        "Nominal capacity": "2 ton (24,000 BTU/h)",
+        "Refrigerant": "R-32",
+        "Factory electric heat": "0 kW"
+       }
+      }
+     ]
+    },
+    {
+     "id": "goodman-coil-r32",
+     "label": "Goodman / Daikin R-32 indoor coil (CAPEA, CAPTA, CHPEA ... ending in 3)",
+     "type": "Indoor evaporator coil",
+     "re": "^C(?<app>[AHS])(?<cab>[UPC])(?<exp>[FTE])(?<cfg>[AS])(?<cap>18|24|30|36|42|48|60)(?<dim>14|18|22|26|30)(?<width>[ABCDN])(?<ref>3)",
+     "decode": {
+      "app": {
+       "label": "Application",
+       "map": {
+        "A": "Upflow / downflow",
+        "H": "Horizontal",
+        "S": "Horizontal slab"
+       }
+      },
+      "cab": {
+       "label": "Cabinet",
+       "map": {
+        "C": "Cased, unpainted",
+        "P": "Cased, painted",
+        "U": "Uncased"
+       }
+      },
+      "exp": {
+       "label": "Expansion device",
+       "map": {
+        "E": "Electronic expansion valve",
+        "F": "Flowrator",
+        "T": "Thermal expansion valve"
+       }
+      },
+      "cfg": {
+       "label": "Coil configuration",
+       "map": {
+        "A": "A-coil (7 mm)",
+        "S": "Slab coil"
+       }
+      },
+      "cap": {
+       "label": "Nominal capacity",
+       "kind": "tons"
+      },
+      "dim": {
+       "label": "Cased height (CA) / width (CH)",
+       "kind": "number",
+       "unit": "in"
+      },
+      "width": {
+       "label": "Cabinet width (CA) / height (CH)",
+       "map": {
+        "A": "14.0 in",
+        "B": "17.5 in",
+        "C": "21.0 in",
+        "D": "24.5 in",
+        "N": "Not applicable"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "3": "R-32"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Goodman 2024 Unitary Product Nomenclature (R-32), coils (https://apps.goodmanmfg.com/brochures/files/6634f5fe2a327PF-R32_Nomenclature-G_03-24_PP%20PDF.pdf)",
+     "notes": "R-410A coils (ending 4 or 6) are decoded by goodman-coil-capta.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "CAPEA3626B3",
+       "fields": {
+        "Application": "Upflow / downflow",
+        "Cabinet": "Cased, painted",
+        "Expansion device": "Electronic expansion valve",
+        "Nominal capacity": "3 ton (36,000 BTU/h)",
+        "Cased height (CA) / width (CH)": "26 in",
+        "Refrigerant": "R-32"
+       }
+      },
+      {
+       "in": "CHPTA1818A3AA",
+       "fields": {
+        "Application": "Horizontal",
+        "Expansion device": "Thermal expansion valve"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daikin",
+   "name": "Daikin",
+   "model": [
+    {
+     "id": "daikin-fit-seer-side-discharge",
+     "label": "Daikin SEER-era unitary outdoor incl. Daikin Fit (DX17VSS, DZ17VSA ...)",
+     "type": "Split AC or heat pump outdoor unit",
+     "re": "^D(?<type>[XZ])(?<seer>1[3-9]|20)(?<comp>[STV])(?<feat>[ACDNS])(?<region>[NSA])(?<cap>18|24|30|36|42|48|60)(?<volt>1)",
+     "decode": {
+      "type": {
+       "label": "Unit type",
+       "map": {
+        "X": "Air conditioner, R-410A",
+        "Z": "Heat pump, R-410A"
+       }
+      },
+      "seer": {
+       "label": "Nominal SEER"
+      },
+      "comp": {
+       "label": "Compressor",
+       "map": {
+        "S": "Single stage",
+        "T": "Two stage",
+        "V": "Variable speed"
+       }
+      },
+      "feat": {
+       "label": "Feature set",
+       "map": {
+        "A": "Base",
+        "C": "Communicating",
+        "D": "Deluxe",
+        "N": "Nominal",
+        "S": "Side discharge, communicating (Daikin Fit)"
+       }
+      },
+      "region": {
+       "label": "Sales region",
+       "map": {
+        "N": "North",
+        "S": "Southeast & North",
+        "A": "All"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "208-230 V 1-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin spec sheet SS-DZ17VSA, nomenclature (https://cdn.daikincloud.io/PIM/Assets/Documents/SS-DZ17VSA.pdf)",
+     "notes": "The two letters after the voltage digit (BA, AA) are engineering revisions. 3-digit-capacity models (DX16TC0241) are decoded by daikin-split-seer.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "DZ17VSA361AA",
+       "fields": {
+        "Unit type": "Heat pump, R-410A",
+        "Nominal SEER": "17",
+        "Compressor": "Variable speed",
+        "Feature set": "Side discharge, communicating (Daikin Fit)",
+        "Sales region": "All",
+        "Cooling capacity": "3 ton (36,000 BTU/h)"
+       }
+      },
+      {
+       "in": "DX17VSS181BA",
+       "fields": {
+        "Unit type": "Air conditioner, R-410A",
+        "Feature set": "Side discharge, communicating (Daikin Fit)",
+        "Sales region": "Southeast & North"
+       }
+      }
+     ]
+    },
+    {
+     "id": "daikin-dv-air-handler",
+     "label": "Daikin single-piece air handler DV..FEC / DV..PEC / DV..PTC",
+     "type": "Air handler",
+     "re": "^D(?<app>V)(?<cap>24|35|36|42|47|48|59|60)(?<fit>[FP])(?<exp>[ET])(?<comm>C)(?<width>[BCD])(?<volt>1)(?<ref>4)",
+     "decode": {
+      "app": {
+       "label": "Unit application",
+       "map": {
+        "V": "Multi-position, variable-speed motor"
+       }
+      },
+      "cap": {
+       "label": "Nominal capacity range",
+       "map": {
+        "24": "1.5-2 ton",
+        "35": "2-2.5 ton",
+        "36": "2.5-3 ton",
+        "42": "3-3.5 ton",
+        "47": "3 ton",
+        "48": "3.5-4 ton",
+        "59": "4 ton",
+        "60": "3.5-5 ton"
+       }
+      },
+      "fit": {
+       "label": "System compatibility",
+       "map": {
+        "F": "Daikin Fit",
+        "P": "Non-Fit"
+       }
+      },
+      "exp": {
+       "label": "Expansion device",
+       "map": {
+        "E": "Electronic expansion valve",
+        "T": "Thermal expansion valve"
+       }
+      },
+      "comm": {
+       "label": "Communicating",
+       "map": {
+        "C": "Yes"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "B": "17.5 in",
+        "C": "21 in",
+        "D": "24.5 in"
+       }
+      },
+      "volt": {
+       "label": "Electrical",
+       "map": {
+        "1": "208/230 V 1-phase 60 Hz"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "4": "R-410A"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin spec sheet SS-DVFEC, nomenclature (https://daikinac.com/docs/default-source/dvfec/ss-dvfec.pdf)",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "DV24FECC14AA",
+       "fields": {
+        "Nominal capacity range": "1.5-2 ton",
+        "System compatibility": "Daikin Fit",
+        "Expansion device": "Electronic expansion valve",
+        "Cabinet width": "21 in"
+       }
+      },
+      {
+       "in": "DV48FECD14",
+       "fields": {
+        "Nominal capacity range": "3.5-4 ton",
+        "Cabinet width": "24.5 in",
+        "Refrigerant": "R-410A"
+       }
+      }
+     ]
+    },
+    {
+     "id": "daikin-fxtq-air-handler",
+     "label": "Daikin FXTQ multi-position air handler (VRV / SkyAir / Daikin inverter)",
+     "type": "Air handler (inverter / VRV indoor unit)",
+     "re": "^(?<series>FXTQ)(?<cap>09|12|18|24|30|36|42|48|54|60)(?<gen>TA)(?<power>VJU)?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "FXTQ": "FXTQ multi-position air handling unit"
+       }
+      },
+      "cap": {
+       "label": "Rated cooling capacity",
+       "map": {
+        "09": "9,500 BTU/h",
+        "12": "12,000 BTU/h",
+        "18": "18,000 BTU/h",
+        "24": "24,000 BTU/h",
+        "30": "30,000 BTU/h",
+        "36": "36,000 BTU/h",
+        "42": "42,000 BTU/h",
+        "48": "48,000 BTU/h",
+        "54": "54,000 BTU/h",
+        "60": "60,000 BTU/h"
+       }
+      },
+      "power": {
+       "label": "Power supply",
+       "map": {
+        "VJU": "208/230 V 1-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Daikin Engineering Manual FXTQ-TA (https://daikincomfort.com/docs/default-source/multi-position-air-handler-unit/em-fxtq_tavju.pdf)",
+     "notes": "Model list FXTQ09TAVJUA through FXTQ60TAVJUA (and ...VJUD); capacities from the specification tables.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "FXTQ36TAVJUA",
+       "fields": {
+        "Rated cooling capacity": "36,000 BTU/h",
+        "Power supply": "208/230 V 1-phase 60 Hz"
+       }
+      },
+      {
+       "in": "FXTQ09TAVJUD",
+       "fields": {
+        "Rated cooling capacity": "9,500 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "daikin-mxm-multi-outdoor",
+     "label": "Daikin MXM multi-zone outdoor unit (2MXM, 3MXM, 4MXM, 5MXM)",
+     "type": "Ductless multi-zone outdoor unit",
+     "re": "^(?<ports>[2-5])MXM(?<cap>18|24|36|48)(?<gen>A)?(?<power>VJU)?",
+     "decode": {
+      "ports": {
+       "label": "Indoor units (max rooms)",
+       "kind": "number"
+      },
+      "cap": {
+       "label": "Nominal capacity",
+       "kind": "tons"
+      },
+      "power": {
+       "label": "Power supply",
+       "map": {
+        "VJU": "208-230 V 1-phase 60 Hz"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "Daikin Engineering Data EDUS122403, 2/3/4MXM-A Series (https://manuals.totalhomesupply.com/wp-content/uploads/manuals/2-3-4-MXM-Engineering-Manual.pdf)",
+     "notes": "Daikin publishes the model list (2MXM18AVJU9, 3MXM24AVJU9, 4MXM36AVJU9, 5MXM48AVJU9) but no nomenclature page; the room count and nominal capacity follow the combination tables (3MXM24 = 3 rooms, about 24,000 BTU/h total). Last digit 9 changed to 8 in 2026 with no spec change.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "3MXM24AVJU9",
+       "fields": {
+        "Indoor units (max rooms)": "3",
+        "Nominal capacity": "2 ton (24,000 BTU/h)"
+       }
+      },
+      {
+       "in": "5MXM48AVJU8",
+       "fields": {
+        "Indoor units (max rooms)": "5"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rheem",
+   "name": "Rheem / Ruud",
+   "model": [
+    {
+     "id": "rheem-rbhp-air-handler",
+     "label": "Rheem RBHP compact air handler (X-13 ECM)",
+     "type": "Air handler",
+     "re": "^(?<brand>R)BH(?<design>P)(?<width>17|21|24|25)(?<volt>[AJ])(?<heat>00|06|07|11|14|18|21)(?<ctrl>[NS])(?<air>H)(?<coil>[A1247])",
+     "decode": {
+      "design": {
+       "label": "Design series (blower motor)",
+       "map": {
+        "P": "X-13 (ECM) motor"
+       }
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "17": "17.5 in",
+        "21": "21.0 in",
+        "24": "24.5 in",
+        "25": "24.5 in"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "A": "115V-1-60",
+        "J": "208/240V-1-60"
+       }
+      },
+      "heat": {
+       "label": "Electric heat",
+       "map": {
+        "00": "No heat",
+        "06": "4.9 kW",
+        "07": "7.0 kW",
+        "11": "10.0 kW",
+        "14": "14.0 kW",
+        "18": "17.5 kW",
+        "21": "21.0 kW"
+       }
+      },
+      "ctrl": {
+       "label": "Circuit protection",
+       "map": {
+        "N": "No circuit protection (single circuit)",
+        "S": "Circuit breaker (single circuit)"
+       }
+      },
+      "air": {
+       "label": "Airflow",
+       "map": {
+        "H": "Horizontal multi-position"
+       }
+      },
+      "coil": {
+       "label": "Coil",
+       "map": {
+        "A": "No coil",
+        "1": "R-410A coil RCHL-24A2TH17",
+        "2": "R-410A coil RCHL-36A1TH21",
+        "4": "R-410A coil RCHL-48A1TH24",
+        "7": "R-410A coil RCHL-60A1TH24"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Rheem RBHP Series specification sheet, model number identification (https://files.myrheem.com/webpartners/ProductDocuments/98CA91DE-E361-4D8F-859A-50B83E7BF5F1.pdf)",
+     "notes": "A trailing B = 2nd design. Only design series P is documented; RBHA was not found in Rheem literature.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "RBHP-17J00NH1B",
+       "fields": {
+        "Cabinet width": "17.5 in",
+        "Voltage": "208/240V-1-60",
+        "Electric heat": "No heat",
+        "Coil": "R-410A coil RCHL-24A2TH17"
+       }
+      },
+      {
+       "in": "RBHP-24J11SH4",
+       "fields": {
+        "Electric heat": "10.0 kW",
+        "Circuit protection": "Circuit breaker (single circuit)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rinnai",
+   "name": "Rinnai",
+   "model": [
+    {
+     "id": "rinnai-ls-series",
+     "label": "Rinnai Luxury LS series tankless (R50LSi, R75LSi, R94LSi)",
+     "type": "Tankless gas water heater (non-condensing, indoor)",
+     "re": "^R(?<size>50|75|94)LS(?<loc>I)(?<fuel>[NP])?",
+     "decode": {
+      "size": {
+       "label": "Max gas input / flow",
+       "map": {
+        "50": "150,000 BTU/h, 0.6-5.0 GPM",
+        "75": "180,000 BTU/h, 0.6-7.5 GPM",
+        "94": "199,000 BTU/h NG (190,000 LP), 0.6-9.4 GPM"
+       }
+      },
+      "loc": {
+       "label": "Installation",
+       "map": {
+        "I": "Indoor (i)",
+        "E": "Outdoor (e)"
+       }
+      },
+      "fuel": {
+       "label": "Fuel",
+       "map": {
+        "N": "Natural gas",
+        "P": "Propane (LP)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Rinnai VA Series Indoor LS Operation and Installation Manual, specifications (https://archive.org/download/manualsonline-id-88778944-7c92-4295-a267-5c68dca74d38/88778944-7c92-4295-a267-5c68dca74d38.pdf)",
+     "notes": "Internal plate models: R50LSi = REU-VA2019FFUD, R75LSi = REU-VA2528FFUD(A), R94LSi = REU-VA2535FFUD.",
+     "cat": "water",
+     "tests": [
+      {
+       "in": "R50LSi",
+       "fields": {
+        "Max gas input / flow": "150,000 BTU/h, 0.6-5.0 GPM",
+        "Installation": "Indoor (i)"
+       }
+      },
+      {
+       "in": "R94LSi",
+       "fields": {
+        "Max gas input / flow": "199,000 BTU/h NG (190,000 LP), 0.6-9.4 GPM"
+       }
+      }
+     ]
+    },
+    {
+     "id": "rinnai-rl-series",
+     "label": "Rinnai RL series tankless (RL75i/e, RL94i/e)",
+     "type": "Tankless gas water heater (non-condensing)",
+     "re": "^RL(?<size>75|94)(?<loc>[IE])(?<fuel>[NP])?",
+     "decode": {
+      "size": {
+       "label": "Max gas input / flow",
+       "map": {
+        "75": "180,000 BTU/h, up to 7.5 GPM",
+        "94": "199,000 BTU/h NG (190,000 LP), up to 9.4 GPM (9.8 GPM on current spec sheet)"
+       }
+      },
+      "loc": {
+       "label": "Installation",
+       "map": {
+        "I": "Indoor (i)",
+        "E": "Outdoor (e)"
+       }
+      },
+      "fuel": {
+       "label": "Fuel",
+       "map": {
+        "N": "Natural gas",
+        "P": "Propane (LP)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Rinnai RL Series brochure (https://archive.org/download/manualsonline-id-fda11541-6e1a-4930-a8fb-bab33b79492f/fda11541-6e1a-4930-a8fb-bab33b79492f.pdf); RL94i spec sheet (https://media.rinnai.us/salsify_asset/s-f2a60bfd-3547-44b7-940e-aa4bf1bede19/RL94i%20(VC2837FFUD-US)%20SP.pdf)",
+     "notes": "RLX94 is a different (Sensei-era) model and is not matched.",
+     "cat": "water",
+     "tests": [
+      {
+       "in": "RL94i",
+       "fields": {
+        "Installation": "Indoor (i)"
+       }
+      },
+      {
+       "in": "RL75eN",
+       "fields": {
+        "Max gas input / flow": "180,000 BTU/h, up to 7.5 GPM",
+        "Installation": "Outdoor (e)",
+        "Fuel": "Natural gas"
+       }
+      }
+     ]
+    },
+    {
+     "id": "rinnai-rucs",
+     "label": "Rinnai RUCS condensing tankless (RUCS75i)",
+     "type": "Tankless gas water heater (condensing, indoor)",
+     "re": "^RUCS(?<size>75)(?<loc>I)(?<fuel>[NP])?",
+     "decode": {
+      "size": {
+       "label": "Max gas input / flow",
+       "map": {
+        "75": "160,000 BTU/h, 0.26-7.5 GPM"
+       }
+      },
+      "loc": {
+       "label": "Installation",
+       "map": {
+        "I": "Indoor (i)",
+        "E": "Outdoor (e)"
+       }
+      },
+      "fuel": {
+       "label": "Fuel",
+       "map": {
+        "N": "Natural gas",
+        "P": "Propane (LP)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Rinnai RUCS75i spec sheet, REU-KCM2528FFU-US (https://media.rinnai.us/salsify_asset/s-10e44949-f819-4bcb-a570-c9031084ca54/RUCS75i%20(KCM2528FFU-US)%20SP.pdf)",
+     "cat": "water",
+     "tests": [
+      {
+       "in": "RUCS75iN",
+       "fields": {
+        "Max gas input / flow": "160,000 BTU/h, 0.26-7.5 GPM",
+        "Fuel": "Natural gas"
+       }
+      }
+     ]
+    },
+    {
+     "id": "rinnai-reu-internal-va-kcm",
+     "label": "Rinnai internal REU- model code (VA / KCM / VC2537)",
+     "type": "Tankless gas water heater",
+     "re": "^REU(?<code>VA2019|VA2528|VA2535|VA3237|VC2537|KCM2528)(?<loc>FF|W)",
+     "decode": {
+      "code": {
+       "label": "Sold as",
+       "map": {
+        "VA2019": "R50LSi, 150,000 BTU/h",
+        "VA2528": "R75LSi, 180,000 BTU/h",
+        "VA2535": "R94LSi, 199,000 BTU/h",
+        "VA3237": "R98LSi",
+        "VC2537": "RL94i, 199,000 BTU/h",
+        "KCM2528": "RUCS75i (condensing), 160,000 BTU/h"
+       }
+      },
+      "loc": {
+       "label": "Installation",
+       "map": {
+        "FF": "Indoor (FF)",
+        "W": "Outdoor (W)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Rinnai VA Series Indoor LS manual (https://archive.org/download/manualsonline-id-88778944-7c92-4295-a267-5c68dca74d38/88778944-7c92-4295-a267-5c68dca74d38.pdf); RL94i and RUCS75i spec sheets (media.rinnai.us)",
+     "notes": "The current RL94i sheet prints REU-VC2537FFUD-US inside a file named VC2837; REU-VC2837 is decoded by rinnai-reu-internal (V94).",
+     "cat": "water",
+     "tests": [
+      {
+       "in": "REU-VA2019FFUD-US",
+       "fields": {
+        "Sold as": "R50LSi, 150,000 BTU/h",
+        "Installation": "Indoor (FF)"
+       }
+      },
+      {
+       "in": "REU-KCM2528FFU-US",
+       "fields": {
+        "Sold as": "RUCS75i (condensing), 160,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "york",
+   "name": "York / Johnson Controls (Coleman, Luxaire)",
+   "model": [
+    {
+     "id": "york-modular-blower-me-ma",
+     "label": "York / Coleman / Luxaire modular blower air handler (ME, MP, MV, MA)",
+     "type": "Modular air handler (blower section)",
+     "re": "^M(?<motor>[AEPV])(?<opt>C)?(?<cfm>08|12|14|16|20)(?<width>[A-D])(?<opt2>N)(?<volt>[1-4])(?<gen>\\d)",
+     "decode": {
+      "motor": {
+       "label": "Series / motor type",
+       "map": {
+        "P": "Multi-position PSC",
+        "E": "Multi-position standard ECM",
+        "V": "Multi-position variable-speed ECM",
+        "A": "MA modular air handler (older series)"
+       }
+      },
+      "opt": {
+       "label": "Options",
+       "map": {
+        "C": "Communications ready"
+       }
+      },
+      "cfm": {
+       "label": "Nominal airflow",
+       "kind": "number",
+       "mult": 100,
+       "unit": "CFM"
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14.5 in",
+        "B": "17.5 in",
+        "C": "21.0 in",
+        "D": "24.5 in"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "115-1-60",
+        "2": "208/230-1-60",
+        "3": "208/230-3-60",
+        "4": "460-3-60"
+       }
+      },
+      "gen": {
+       "label": "Generation"
+      }
+     },
+     "confidence": "high",
+     "source": "York ME technical guide, nomenclature (https://surpluscityliquidators.com/cdn/shop/files/metech.pdf); York MA technical guide 253462-BTG-N-1010 model list (https://www.manualslib.com/manual/2757521/York-Ma.html)",
+     "notes": "The MA guide lists MA08BN21 ... MA16CN41 but does not define the motor letter; MA plates use the same layout (21 = 208/230-1-60, 41 = 460-3-60).",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "ME12BN21",
+       "fields": {
+        "Series / motor type": "Multi-position standard ECM",
+        "Nominal airflow": "1200 CFM",
+        "Cabinet width": "17.5 in",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "MA08BN21",
+       "fields": {
+        "Series / motor type": "MA modular air handler (older series)",
+        "Nominal airflow": "800 CFM"
+       }
+      }
+     ]
+    },
+    {
+     "id": "york-res-pack-phe4",
+     "label": "York / Coleman / Luxaire residential package unit (PHE4, PCE4, PCG4, PHG4)",
+     "type": "Packaged unit",
+     "re": "^(?<fam>PHE|PCG|PHG|PCE)(?<eff>[46])(?<cab>[AB])(?<cap>24|30|36|42|48|60)(?<gas>050|065|075|100|125)?(?<volt>[234])(?<nox>X)?(?<gen>\\d)(?<rev>[A-Z])?",
+     "decode": {
+      "fam": {
+       "label": "Model family",
+       "map": {
+        "PHE": "Packaged heat pump with electric heat",
+        "PCG": "Packaged AC with gas heat",
+        "PHG": "Packaged heat pump with gas heat (dual fuel)",
+        "PCE": "Packaged AC with electric heat"
+       }
+      },
+      "eff": {
+       "label": "Cooling efficiency",
+       "map": {
+        "4": "Standard efficiency",
+        "6": "High efficiency"
+       }
+      },
+      "cab": {
+       "label": "Cabinet size",
+       "map": {
+        "A": "Small (35.75 x 51.25 in)",
+        "B": "Large (45.75 x 51.25 in)"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "kind": "tons"
+      },
+      "gas": {
+       "label": "Gas heating input",
+       "kind": "kbtu"
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "2": "208/230-1-60",
+        "3": "208/230-3-60",
+        "4": "460-3-60"
+       }
+      },
+      "nox": {
+       "label": "NOx",
+       "map": {
+        "X": "Low NOx"
+       }
+      },
+      "gen": {
+       "label": "Generation"
+      }
+     },
+     "confidence": "high",
+     "source": "JCI PHE4 technical guide 6367535-UTG-A-0423, nomenclature (https://audubon.yorknow.com/pub/media/documentation/phe4_3_460_techguide.pdf)",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "PHE4B3634A",
+       "fields": {
+        "Model family": "Packaged heat pump with electric heat",
+        "Cabinet size": "Large (45.75 x 51.25 in)",
+        "Cooling capacity": "3 ton (36,000 BTU/h)",
+        "Voltage": "208/230-3-60",
+        "Generation": "4"
+       }
+      },
+      {
+       "in": "PHE4A2421",
+       "fields": {
+        "Cabinet size": "Small (35.75 x 51.25 in)",
+        "Voltage": "208/230-1-60"
+       }
+      },
+      {
+       "in": "PCG4B48100341A",
+       "fields": {
+        "Model family": "Packaged AC with gas heat",
+        "Gas heating input": "100,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "york-th4-heat-pump",
+     "label": "Coleman / Luxaire TH4 14 SEER single-stage heat pump",
+     "type": "Split heat pump outdoor unit",
+     "re": "^(?<brand>T)(?<type>H)(?<eff>4)(?<ref>B)(?<cap>18|24|30|35|36|42|48|60)(?<volt>2)(?<gen>\\d)(?<opt>[SH])",
+     "decode": {
+      "brand": {
+       "label": "Brand",
+       "map": {
+        "T": "Factory branded (Coleman / Luxaire)"
+       }
+      },
+      "type": {
+       "label": "Product type",
+       "map": {
+        "H": "Heat pump"
+       }
+      },
+      "eff": {
+       "label": "Efficiency / staging",
+       "map": {
+        "4": "14 SEER, single stage"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "B": "R-410A"
+       }
+      },
+      "cap": {
+       "label": "Cooling capacity",
+       "map": {
+        "18": "1.5 ton",
+        "24": "2 ton",
+        "30": "2.5 ton",
+        "35": "3 ton",
+        "36": "3 ton",
+        "42": "3.5 ton",
+        "48": "4 ton",
+        "60": "5 ton"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "2": "208/230-1-60"
+       }
+      },
+      "gen": {
+       "label": "Generation"
+      },
+      "opt": {
+       "label": "Factory option",
+       "map": {
+        "S": "Standard (no options)",
+        "H": "Hard start kit"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Coleman TH4B technical guide 5455360-CTG-B-0218, nomenclature (https://www.hvacdiscounters.com/customer/docs/skudocs/colth4b-tech.pdf)",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "TH4B3621H",
+       "fields": {
+        "Cooling capacity": "3 ton",
+        "Factory option": "Hard start kit",
+        "Refrigerant": "R-410A"
+       }
+      },
+      {
+       "in": "TH4B1821S",
+       "fields": {
+        "Cooling capacity": "1.5 ton",
+        "Factory option": "Standard (no options)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "allied",
+   "name": "Allied Air (Armstrong, AirEase, Ducane, Concord, Magic-Pak)",
+   "model": [
+    {
+     "id": "allied-furnace-a95-direct-drive",
+     "label": "Armstrong / AirEase 95% furnace, direct-drive (A95UH1D, A95DF1D)",
+     "type": "Gas furnace",
+     "re": "^A(?<afue>9[0-9])(?<cfg>UH|DF)(?<stage>1)(?<drive>D)(?<input>0[3-9]\\d|1[0-4]\\d)(?<width>[BCD])(?<cool>08|12|16|20)(?<hx>[SA])?",
+     "decode": {
+      "afue": {
+       "label": "AFUE",
+       "kind": "number",
+       "unit": "%"
+      },
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "UH": "Upflow / horizontal",
+        "DF": "Downflow"
+       }
+      },
+      "stage": {
+       "label": "Heating stages",
+       "map": {
+        "1": "Single stage"
+       }
+      },
+      "drive": {
+       "label": "Blower drive",
+       "map": {
+        "D": "Direct drive"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "B": "17.5 in",
+        "C": "21.0 in",
+        "D": "24.5 in"
+       }
+      },
+      "cool": {
+       "label": "Add-on cooling",
+       "map": {
+        "08": "1.5-2 ton",
+        "12": "3 ton",
+        "16": "4 ton",
+        "20": "5 ton"
+       }
+      },
+      "hx": {
+       "label": "Heat exchanger",
+       "map": {
+        "S": "Stainless steel",
+        "A": "Aluminized"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Armstrong Air A95UH1D product specifications, model number guide (https://www.afsupply.com/pub/media/catalog/product/matridtech/ARMA95UH1D045B12A.pdf)",
+     "notes": "08 is not in the guide's cooling list; the model table rates A95UH1D045B08 at 1.5-2 ton.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "A95UH1D110C20S-01",
+       "fields": {
+        "AFUE": "95 %",
+        "Configuration": "Upflow / horizontal",
+        "Heating input": "110,000 BTU/h",
+        "Cabinet width": "21.0 in",
+        "Add-on cooling": "5 ton",
+        "Heat exchanger": "Stainless steel"
+       }
+      },
+      {
+       "in": "A95UH1D045B08A",
+       "fields": {
+        "Add-on cooling": "1.5-2 ton",
+        "Heat exchanger": "Aluminized"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trane",
+   "name": "Trane / American Standard",
+   "model": [
+    {
+     "id": "trane-furnace-1990s-tud",
+     "label": "Trane gas furnace, 1990s nomenclature (TUD080R936K, TDD100R9V5 ...)",
+     "type": "Gas furnace",
+     "re": "^(?<type>T[UD]D)(?<input>040|060|080|100|120|140)(?<major>[A-Z])(?<fuel>9)(?<air>V\\d|\\d{2})(?<minor>[A-Z])?",
+     "decode": {
+      "type": {
+       "label": "Product type",
+       "map": {
+        "TUD": "Upflow / horizontal gas furnace",
+        "TDD": "Downflow / horizontal gas furnace"
+       }
+      },
+      "input": {
+       "label": "Heating input (primary capacity)",
+       "kind": "kbtu"
+      },
+      "major": {
+       "label": "Major design modification"
+      },
+      "fuel": {
+       "label": "Power supply & fuel code"
+      },
+      "air": {
+       "label": "Cooling airflow code (V = variable speed)"
+      },
+      "minor": {
+       "label": "Minor design modification"
+      }
+     },
+     "confidence": "medium",
+     "source": "Trane product data Pub. 22-1633-04-1296, model number nomenclature (https://elibrary.tranetechnologies.com/public/trane-history-b/Literature/Product%20Data/22-1633-04_12011996)",
+     "notes": "Same position layout as other 1990s Trane products (type, primary capacity in MBTUH, major design, power/fuel, secondary function = cooling airflow for furnaces, minor design). TUD080R936K2: 36 = cooling airflow code (about 3 ton). Codes for 9 and the airflow digits are not tabulated in that document.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "TUD080R9V3",
+       "fields": {
+        "Product type": "Upflow / horizontal gas furnace",
+        "Heating input (primary capacity)": "80,000 BTU/h",
+        "Cooling airflow code (V = variable speed)": "V3"
+       }
+      },
+      {
+       "in": "TUD080C936K",
+       "fields": {
+        "Heating input (primary capacity)": "80,000 BTU/h",
+        "Cooling airflow code (V = variable speed)": "36",
+        "Minor design modification": "K"
+       }
+      }
+     ]
+    },
+    {
+     "id": "trane-coil-1990s-tx",
+     "label": "Trane indoor coil, 1990s nomenclature (TXA, TXC, TXE, TXF, TXH)",
+     "type": "Indoor evaporator coil",
+     "re": "^(?<type>TX[ACEFH])(?<cap>0[1-6]\\d)(?<major>[A-Z])(?<code>\\d)",
+     "decode": {
+      "type": {
+       "label": "Product type",
+       "map": {
+        "*": "Trane indoor coil"
+       }
+      },
+      "cap": {
+       "label": "Primary capacity",
+       "kind": "kbtu"
+      },
+      "major": {
+       "label": "Major design modification"
+      }
+     },
+     "confidence": "high",
+     "source": "Trane product data Pub. 22-1633-04-1296, model number nomenclature (https://elibrary.tranetechnologies.com/public/trane-history-b/Literature/Product%20Data/22-1633-04_12011996)",
+     "notes": "Coil product types TXA, TXC, TXE, TXF are listed; TXH appears in the same document's match tables. Newer 4TXC.. coils are decoded by trane-coil.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "TXC031S3",
+       "fields": {
+        "Primary capacity": "31,000 BTU/h",
+        "Major design modification": "S"
+       }
+      },
+      {
+       "in": "TXA024C4",
+       "fields": {
+        "Primary capacity": "24,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mitsubishi-electric",
+   "name": "Mitsubishi Electric",
+   "model": [
+    {
+     "id": "mitsubishi-mvz-air-handler",
+     "label": "Mitsubishi MVZ multi-position air handler (M / MXZ systems)",
+     "type": "Ducted multi-position air handler (indoor)",
+     "re": "^MVZ(?<gen>A)(?<cap>12|18|24|30|36)(?<sfx>AA[47])?",
+     "decode": {
+      "cap": {
+       "label": "Rated cooling capacity",
+       "kind": "tons"
+      },
+      "sfx": {
+       "label": "Version"
+      }
+     },
+     "confidence": "high",
+     "source": "Mitsubishi Electric MVZ-A AA4 submittal / specifications (https://resource.gemaire.com/is/content/Watscocom/Gemaire/mitsubishi_mvz-a12aa4_article_1436343373152_en_ss.pdf?fmt=pdf)",
+     "notes": "Power 1-phase 208/230 V 60 Hz on all sizes; MVZ-A12AA4 = 12,000 BTU/h cooling.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "MVZ-A12AA4",
+       "fields": {
+        "Rated cooling capacity": "1 ton (12,000 BTU/h)"
+       }
+      },
+      {
+       "in": "MVZ-A24AA7",
+       "fields": {
+        "Rated cooling capacity": "2 ton (24,000 BTU/h)",
+        "Version": "AA7"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "navien",
+   "name": "Navien",
+   "model": [
+    {
+     "id": "navien-nr-np",
+     "label": "Navien NR / NP tankless (NR-180A, NP-240 ...)",
+     "type": "Tankless gas water heater",
+     "re": "^(?<series>N[RP])(?<size>180|210|240)(?<pump>A)?(?![0-9])",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "NR": "Regular model",
+        "NP": "Premium model"
+       }
+      },
+      "size": {
+       "label": "Max gas input",
+       "map": {
+        "180": "150,000 BTU/h",
+        "210": "180,000 BTU/h",
+        "240": "199,000 BTU/h"
+       }
+      },
+      "pump": {
+       "label": "Recirculation pump",
+       "map": {
+        "A": "Built-in pump (A model)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Navien NR/NP installation manual (NR-180, NR-240A, NP-180, NP-180A, NP-210) (https://manualmachine.com/navien/np180/22555327-installation-manual)",
+     "cat": "water",
+     "tests": [
+      {
+       "in": "NR-180A",
+       "fields": {
+        "Series": "Regular model",
+        "Max gas input": "150,000 BTU/h",
+        "Recirculation pump": "Built-in pump (A model)"
+       }
+      },
+      {
+       "in": "NP-240",
+       "fields": {
+        "Series": "Premium model",
+        "Max gas input": "199,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bosch",
+   "name": "Bosch (heat pumps & furnaces)",
+   "model": [
+    {
+     "id": "bosch-therm-es-tankless",
+     "label": "Bosch Therm / Greentherm ES tankless (C 1050 ES, C 950 ES, 940 ES, 830 ES)",
+     "type": "Tankless gas water heater",
+     "re": "^(?<model>C1050|C950|940|830)(?<series>ES)(?<fuel>NG|LP)?",
+     "decode": {
+      "model": {
+       "label": "Model / max input",
+       "map": {
+        "C1050": "C 1050 ES condensing, 199,000 BTU/h, 10.5 GPM @ 35F rise",
+        "C950": "C 950 ES condensing, 175,000 BTU/h, 9.2 GPM @ 35F rise",
+        "940": "940 ES non-condensing, 199,000 BTU/h, 9.4 GPM @ 35F rise",
+        "830": "830 ES non-condensing, 175,000 BTU/h, 8.3 GPM @ 35F rise"
+       }
+      },
+      "fuel": {
+       "label": "Fuel",
+       "map": {
+        "NG": "Natural gas",
+        "LP": "Liquid propane"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Bosch Therm series brochure (2018) technical specifications (https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Bosch-7703311076-Brochure.pdf); Bosch C950ES submittal (https://res.cloudinary.com/consolidated-supply/resource/raw/bosch_thermotechnology_1088218_specification_sheet.pdf)",
+     "cat": "water",
+     "tests": [
+      {
+       "in": "C 950 ES NG",
+       "fields": {
+        "Model / max input": "C 950 ES condensing, 175,000 BTU/h, 9.2 GPM @ 35F rise",
+        "Fuel": "Natural gas"
+       }
+      },
+      {
+       "in": "940 ES LP",
+       "fields": {
+        "Fuel": "Liquid propane"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hi-velocity",
+   "name": "Hi-Velocity Systems",
+   "aliases": [
+    "Hi-Velocity",
+    "Hi Velocity",
+    "Energy Saving Products"
+   ],
+   "model": [
+    {
+     "id": "hi-velocity-hez",
+     "label": "Hi-Velocity HE-Z zoning-ready multi-position fan coil",
+     "type": "Small-duct high-velocity air handler",
+     "re": "^(?<series>HEZ)(?<size>50|51|70|71|100|101)(?![0-9])",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "HEZ": "HE-Z zoning-ready air handler"
+       }
+      },
+      "size": {
+       "label": "Airflow size",
+       "map": {
+        "50": "2 ton airflow, 500 CFM max",
+        "51": "2 ton airflow, 500 CFM max",
+        "70": "3 ton airflow, 750 CFM max",
+        "71": "3 ton airflow, 750 CFM max",
+        "100": "5 ton airflow, 1250 CFM max",
+        "101": "5 ton airflow, 1250 CFM max"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Hi-Velocity HE-Z Series brochure (Brochure-STND-HE-Z-Standard-120121) (https://www.buildersshow.com/assets/docs/ibs/pressReleases/ExhibitorProductLit_44138_BrochureSTNDHEZStandard120121.pdf)",
+     "notes": "The brochure pairs 50/51, 70/71, 100/101 without explaining the second digit.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "HE-Z-70",
+       "fields": {
+        "Airflow size": "3 ton airflow, 750 CFM max"
+       }
+      },
+      {
+       "in": "HE-Z-101",
+       "fields": {
+        "Airflow size": "5 ton airflow, 1250 CFM max"
+       }
+      }
+     ]
+    },
+    {
+     "id": "hi-velocity-rpm-e",
+     "label": "Hi-Velocity RPM-E pre-piped refrigerant cooling module",
+     "type": "Refrigerant (DX) coil module for Hi-Velocity fan coil",
+     "re": "^(?<series>RPME)(?<size>50|70|100)(?![0-9])",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "RPME": "RPM-E refrigerant module (TXV, heat-pump ready)"
+       }
+      },
+      "size": {
+       "label": "Cooling size",
+       "map": {
+        "50": "1.5-2 ton (fits HE-Z/HE-B/HE/HV-50/51/52, LV-50)",
+        "70": "2.5-3 ton (fits HE-Z/HE-B/HE/HV-70/71, LV-70)",
+        "100": "3.5-5 ton (fits HE-Z/HE-B/HE/HV-100/101)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Hi-Velocity RPM-E specifications (https://d2cbgue7ya7w0d.cloudfront.net/userfiles/documents/rp/m-/e-/rpm-e-50.70.100-hvsdoc.pdf)",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "RPM-E-100",
+       "fields": {
+        "Cooling size": "3.5-5 ton (fits HE-Z/HE-B/HE/HV-100/101)"
+       }
+      },
+      {
+       "in": "RPM-E-50",
+       "fields": {
+        "Cooling size": "1.5-2 ton (fits HE-Z/HE-B/HE/HV-50/51/52, LV-50)"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first-co",
+   "name": "First Co.",
+   "aliases": [
+    "First Company",
+    "FirstCo",
+    "First Co"
+   ],
+   "model": [
+    {
+     "id": "firstco-hx-short",
+     "label": "First Co. HX recessed ceiling fan coil, short model (18HX5, 30HX3-C ...)",
+     "type": "Horizontal recessed ceiling fan coil",
+     "re": "^(?<size>18|19|20|24|25|26|30|31|32|36|37)HX(?<hs>B)?(?<kw>10|[03568])(?![0-9])(?<encl>C)?",
+     "decode": {
+      "size": {
+       "label": "Nominal cooling",
+       "map": {
+        "18": "18,000 BTU/h",
+        "19": "18,000 BTU/h",
+        "20": "18,000 BTU/h",
+        "24": "24,000 BTU/h",
+        "25": "24,000 BTU/h",
+        "26": "24,000 BTU/h",
+        "30": "30,000 BTU/h",
+        "31": "30,000 BTU/h",
+        "32": "30,000 BTU/h",
+        "36": "36,000 BTU/h",
+        "37": "36,000 BTU/h",
+        "38": "36,000 BTU/h"
+       }
+      },
+      "hs": {
+       "label": "Blower",
+       "map": {
+        "B": "High static (B model)"
+       }
+      },
+      "kw": {
+       "label": "Electric heat",
+       "kind": "number",
+       "unit": "kW"
+      },
+      "encl": {
+       "label": "Enclosure",
+       "map": {
+        "C": "Factory installed in enclosure (-C)"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "First Co. HX(-C) Series specification sheet (https://resource.bakerdist.com/is/content/Watscocom/Gemaire/first-company_411805_article_1369225205953_en_ss.pdf)",
+     "notes": "The number after HX is the electric heat in kW (0, 3, 5, 6, 8 or 10); -C = factory installed enclosure.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "30HX3",
+       "fields": {
+        "Nominal cooling": "30,000 BTU/h",
+        "Electric heat": "3 kW"
+       }
+      },
+      {
+       "in": "18HX5-C",
+       "fields": {
+        "Nominal cooling": "18,000 BTU/h",
+        "Electric heat": "5 kW",
+        "Enclosure": "Factory installed in enclosure (-C)"
+       }
+      }
+     ]
+    },
+    {
+     "id": "firstco-hx-full",
+     "label": "First Co. HX series fan coil, full nomenclature (25HX010X2CBV000F ...)",
+     "type": "Horizontal recessed ceiling fan coil",
+     "re": "^(?<size>18|19|20|24|25|26|30|31|36|37|38)(?<series>HX0|HXX|HXS)(?<heat>00|03|05|06|08|10)(?<motor>[0X])(?<volt>[12])(?<cab>[UC])(?<ref>[BCZ])(?<meter>[PV])",
+     "decode": {
+      "size": {
+       "label": "Nominal cooling",
+       "map": {
+        "18": "18,000 BTU/h",
+        "19": "18,000 BTU/h",
+        "20": "18,000 BTU/h",
+        "24": "24,000 BTU/h",
+        "25": "24,000 BTU/h",
+        "26": "24,000 BTU/h",
+        "30": "30,000 BTU/h",
+        "31": "30,000 BTU/h",
+        "32": "30,000 BTU/h",
+        "36": "36,000 BTU/h",
+        "37": "36,000 BTU/h",
+        "38": "36,000 BTU/h"
+       }
+      },
+      "series": {
+       "label": "Series",
+       "map": {
+        "HX0": "HX0 standard, PSC motor",
+        "HXX": "HXX standard, ECM motor",
+        "HXS": "HXS high efficiency"
+       }
+      },
+      "heat": {
+       "label": "Electric heat",
+       "kind": "number",
+       "unit": "kW"
+      },
+      "motor": {
+       "label": "Motor type",
+       "map": {
+        "0": "PSC",
+        "X": "ECM multispeed"
+       }
+      },
+      "volt": {
+       "label": "Voltage",
+       "map": {
+        "1": "120/1/60 (0 kW only)",
+        "2": "208-230/1/60"
+       }
+      },
+      "cab": {
+       "label": "Cabinet",
+       "map": {
+        "U": "Uncased",
+        "C": "Cased"
+       }
+      },
+      "ref": {
+       "label": "Refrigerant",
+       "map": {
+        "B": "R-454B",
+        "C": "R-32",
+        "Z": "Field convertible to R-454B or R-32"
+       }
+      },
+      "meter": {
+       "label": "Metering device",
+       "map": {
+        "P": "Piston / orifice",
+        "V": "Non-bleed TXV with check"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "First Co. HX Series spec 04/28/2025, full series nomenclature (https://firstco.com/wp-content/uploads/2021/07/HX-Series_04_28_2025.pdf)",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "25HX010X2CBV000F",
+       "fields": {
+        "Nominal cooling": "24,000 BTU/h",
+        "Series": "HX0 standard, PSC motor",
+        "Electric heat": "10 kW",
+        "Motor type": "ECM multispeed",
+        "Refrigerant": "R-454B",
+        "Metering device": "Non-bleed TXV with check"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "amcor",
+   "name": "AmcorAire (Amcor)",
+   "aliases": [
+    "Amcor",
+    "AmcorAire",
+    "Amcor Inc"
+   ],
+   "model": [
+    {
+     "id": "amcor-uchw-h-ductless",
+     "label": "AmcorAire UCHW-H single-zone ductless heat pump (2007, 13 SEER)",
+     "type": "Ductless mini-split heat pump",
+     "re": "^UCHWH(?<cap>09|12|18|24)(?<var>[AC])?",
+     "decode": {
+      "cap": {
+       "label": "Capacity (cooling / heating, voltage)",
+       "map": {
+        "09": "9,000 / 11,000 BTU/h, 115-60-1",
+        "12": "12,000 / 14,500 BTU/h, 115-60-1",
+        "18": "17,000 / 18,700 BTU/h, 230/208-60-1",
+        "24": "24,000 / 25,000 BTU/h, 230/208-60-1"
+       }
+      }
+     },
+     "confidence": "medium",
+     "source": "AmcorAire 2007 Single Zone 13 SEER system spec sheet (UCHW-H09AF2 ... UCHW-H24CF2) (https://manualmachine.com/amcor/uchwh09cf2/416054-user-manual)",
+     "notes": "This is a ductless split (R-410A, 13 SEER), not a PTAC. The A/C letter and F2 suffix are not explained in the sheet.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "UCHW-H12CF2",
+       "fields": {
+        "Capacity (cooling / heating, voltage)": "12,000 / 14,500 BTU/h, 115-60-1"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thermo-pride",
+   "name": "Thermo Pride (Thermo Products)",
+   "aliases": [
+    "Thermo Pride",
+    "Thermo Products",
+    "ThermoPride"
+   ],
+   "model": [
+    {
+     "id": "thermopride-oil-furnace",
+     "label": "Thermo Pride oil furnace, current nomenclature (OH6FA072DV4R, OD6RA072D48 ...)",
+     "type": "Oil furnace",
+     "re": "^O(?<cfg>[HD])(?<hx>\\d)(?<flue>[FR])(?<stage>[AX])(?<input>0[4-9]\\d|1\\d\\d)(?<drive>D)(?<air>V[3-5]|\\d{2})(?<burner>[BRN])?",
+     "decode": {
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "H": "Highboy",
+        "D": "Downflow"
+       }
+      },
+      "hx": {
+       "label": "Heat exchanger size identifier"
+      },
+      "flue": {
+       "label": "Flue position",
+       "map": {
+        "F": "Front",
+        "R": "Rear"
+       }
+      },
+      "stage": {
+       "label": "Firing stages",
+       "map": {
+        "A": "Single stage",
+        "X": "Two stage"
+       }
+      },
+      "input": {
+       "label": "Heating capacity (output, factory nozzle)",
+       "kind": "kbtu"
+      },
+      "drive": {
+       "label": "Blower drive",
+       "map": {
+        "D": "Direct drive"
+       }
+      },
+      "air": {
+       "label": "Cooling airflow",
+       "map": {
+        "V3": "3 ton, variable-speed ECM",
+        "V4": "4 ton, variable-speed ECM",
+        "V5": "5 ton, variable-speed ECM",
+        "24": "2 ton",
+        "36": "3 ton",
+        "48": "4 ton",
+        "60": "5 ton",
+        "*": "Cooling airflow code (MBTUH)"
+       }
+      },
+      "burner": {
+       "label": "Burner",
+       "map": {
+        "B": "Beckett",
+        "R": "Riello",
+        "N": "Beckett NX"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Thermo Pride oil fired furnace installation and operation manual (OH6FA072DV4R, OH8FA119DV5B ...), model nomenclature (https://manualmachine.com/thermoproducts/oh6fa072dv4r/453921-user-manual-2)",
+     "notes": "Cooling airflow digits are MBTUH (48 = 4 ton at 400 CFM/ton). Older OH5-85, OL11-105 style models use a different format and are not matched.",
+     "cat": "hvac",
+     "tests": [
+      {
+       "in": "OH6FA072DV4R",
+       "fields": {
+        "Configuration": "Highboy",
+        "Flue position": "Front",
+        "Firing stages": "Single stage",
+        "Heating capacity (output, factory nozzle)": "72,000 BTU/h",
+        "Cooling airflow": "4 ton, variable-speed ECM",
+        "Burner": "Riello"
+       }
+      },
+      {
+       "in": "OD6RA072D48",
+       "fields": {
+        "Configuration": "Downflow",
+        "Flue position": "Rear",
+        "Cooling airflow": "4 ton"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
