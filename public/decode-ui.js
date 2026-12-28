@@ -488,7 +488,7 @@ function boxFor(lines, value, labelRe) {
 // PaddleOCR lines -> the reader's block / line / word shape (word boxes split along the line by character count)
 function ppToData(lines) {
   const ls = lines.map(L => {
-    const t = L.t.toUpperCase().trim(), parts = t.split(/\s+/).filter(Boolean), tot = t.length || 1, b = L.box, wd = b.x1 - b.x0;
+    const t = L.t.toUpperCase().trim().replace(/([A-Z0-9]{5,})(V[O0]LTS?|V[O0]LTAGE|PHASE|HERTZ|AMPS?|REF|MFD)(?=\b|:)/g, '$1 $2'), parts = t.split(/\s+/).filter(Boolean), tot = t.length || 1, b = L.box, wd = b.x1 - b.x0;
     let pos = 0; const words = [];
     for (const p of parts) { const i = t.indexOf(p, pos); words.push({ text: p, confidence: L.s * 100, bbox: { x0: b.x0 + wd * i / tot, y0: b.y0, x1: b.x0 + wd * (i + p.length) / tot, y1: b.y1 } }); pos = i + p.length; }
     return { text: t, bbox: b, words };
