@@ -1033,3 +1033,43 @@ lists plus the ENERGY STAR certified furnace, heat pump, mini-split, water heate
 **Results** (new build vs the stored published reads, 238 local photos: real4 119, real2 53, real 66). Models right
 86 → 92, check-wrong 12 → 20, sure-wrong unchanged (0 new), serials 113 → 114. All 14 changed models were blank
 before; the 8 wrong ones are one character off or carry an extra character, with the series right (decode still useful).
+
+## 19. 2026-12-27 night: PaddleOCR as a second reader (app/ocr/ppocr.js)
+
+**Why.** The miss breakdown (section 18) showed 96 of 241 missed models were never read close by Tesseract. PP-OCR
+(RapidOCR ONNX, Python) put the exact labelled model in its text on 91% of the 119 local real4 photos and the serial on
+92% (HEIC set 86% / 92%, 510 px set 56% / 55%), in about 3 s per photo.
+
+**What.**
+- `app/ocr/ppocr.js` (`window.HVACPPOCR.read(canvas)`): PP-OCRv3 detection (DB map → connected components → convex
+  hull → min-area rectangle, unclip 1.6), the 0°/180° line classifier, PP-OCRv3 recognition with its output layer cut to
+  74 classes (digits, letters, space, `- / . : # ( ) & , +`; `models/rec_ascii.onnx`, `keys_ascii.txt`), lines padded
+  to ≥320 px. onnxruntime-web 1.31.1 (wasm, in its own proxy worker). Models 12 MB, runtime wasm 15 MB (all precached).
+- `sw.js`: COOP same-origin + COEP credentialless on the page and scripts, so `crossOriginIsolated` is true and ORT
+  uses up to 4 threads (hardwareConcurrency − 1). Browsers without credentialless ignore it (single thread).
+- `decode-ui.js`: the read starts right after the photo is prepared, in parallel with Tesseract's first read; its
+  lines become a Tesseract-shaped page (`ppToData`) read by `plateRead`, plus every labelled line (label run into the
+  value or a value run into VOLTS etc. are split first; a label alone on its line takes the line under it). All of it
+  is one source, "pp whole photo": weight 2.4 for a value in a known format beside its label (enough to fill in as
+  *check*), 1.2 otherwise. *Sure* still needs a second reader to agree. A value that fits on its own wins over it
+  joined to the next word.
+- Barcode merge: a code holding model+serial run together ("ABC12NA" + "1234567T", made-up) gives its model part when another read
+  saw that model and the rest is a serial read of the plate.
+
+**Results** (238 local photos, this build vs section 18's build; right / readable):
+| set | model | serial |
+|---|---|---|
+| real4 (119 of the job photos) | 54 → 80 | 69 → 91 |
+| real2 (53 HEIC) | 27 → 45 | 28 → 40 |
+| real (66 at 510 px) | 11 → 23 | 17 → 25 |
+| total | 92 → 148 (40% → 65%) | 114 → 156 (52% → 71%) |
+Wrong-but-sure: the new ones are Mitsubishi models with the plate's "U1" suffix (right; the labels omit it), one
+Rheem serial missing its "RH" prefix, and one Goodman serial with one digit misread (8 as 3) by four reads (17 px letters).
+Blanks fell from 117 to 63 models. **Time** to the first result at 4× CPU throttle on 2 cores, single thread (harness
+is not isolated): 6–12 s longer per photo (e.g. 11.9 → 23.9 s, 5.6 → 9.7 s). Phones with more cores run the two readers
+side by side and PP with 3–4 threads.
+
+Tests: test_decoders 751, test_worker 14, all site tests, prtest ui.py–ui4.py pass.
+
+Next: let a solid PP + first-read agreement skip the later Tesseract passes (speed); read the remaining PP-text-but-blank
+cases (labels two lines away, Rinnai/Navien layouts).

@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "deca48474eb3";
+const VERSION = "fe569aa58bb7";
 const PRECACHE = [
-  ["./", "563238e803952e76", 63683],
+  ["./", "8604f7a60a421017", 63786],
   ["./about-tab.js", "ed6ded279fd74755", 12235],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
@@ -24,8 +24,8 @@ const PRECACHE = [
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
-  ["./data.json", "5537c1c9261b4c5d", 1755560],
-  ["./decode-ui.js", "16b2ce7d87d95047", 277369],
+  ["./data.json", "aa822bef8e95518a", 1755560],
+  ["./decode-ui.js", "1f1ebf8d6e7ef4ff", 283599],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "922ddb7f789c65bf", 278852],
   ["./favorites.js", "4a7b413c29538ef6", 6858],
@@ -44,8 +44,17 @@ const PRECACHE = [
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./models.txt", "61debbc9073f8961", 733514],
   ["./names.js", "e30ff6073d27c494", 1575],
+  ["./ocr/LICENSE-ppocr.txt", "226b4a2ff1d2d6b8", 1308],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
   ["./ocr/eng-traineddata.js", "12c77fc6690dea2d", 3937274],
+  ["./ocr/models/cls.onnx", "e47acedf663230f8", 585532],
+  ["./ocr/models/det.onnx", "3439588c030faea3", 2432880],
+  ["./ocr/models/keys_ascii.txt", "a66a59696ace2e49", 145],
+  ["./ocr/models/rec_ascii.onnx", "d5a65ae3d016de68", 8961379],
+  ["./ocr/ort/ort-wasm-simd-threaded.mjs", "30ed0b5cd1182ede", 24738],
+  ["./ocr/ort/ort-wasm-simd-threaded.wasm", "4b884c203b0fa48d", 14848852],
+  ["./ocr/ort/ort.wasm.min.js", "b8a78c408c40da65", 53796],
+  ["./ocr/ppocr.js", "331846c57e685d86", 11820],
   ["./ocr/tesseract-core-lstm.wasm.js", "eef5f8b2f8e20e15", 3896484],
   ["./ocr/tesseract-core-relaxedsimd-lstm.wasm.js", "861a536cf9ef8e63", 3905767],
   ["./ocr/tesseract-core-simd-lstm.wasm.js", "c58b46a4c796c0b8", 3899472],
@@ -254,6 +263,16 @@ async function staleWhileRevalidate(url, req, event) {
   return cacheFirst(url, req);
 }
 
+// Cross-origin isolation (COOP same-origin + COEP credentialless) on the app's own page and scripts: lets the
+// on-device text reader (ocr/ppocr.js, onnxruntime-web) use several CPU threads. "credentialless" still loads
+// cross-origin images and scripts (sent without cookies); browsers that don't know it ignore it and run single-threaded.
+const ISO_RE = /(\/|\.html|\.js|\.mjs)$/;
+function iso(r, path) {
+  if (!r || !r.ok || r.type === 'opaque' || !ISO_RE.test(path)) return r;
+  const h = new Headers(r.headers);
+  h.set('Cross-Origin-Opener-Policy', 'same-origin'); h.set('Cross-Origin-Embedder-Policy', 'credentialless');
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+}
 async function navigate(req, event) {
   // The app is one page: serve the precached shell (fast, and works signed-out or offline).
   const hit = await fromCache(INDEX);
@@ -274,10 +293,10 @@ self.addEventListener('fetch', event => {
   const bare = u.origin + u.pathname;
   if (PASS_THROUGH.includes(bare)) return;                        // manual relay, SW script
   if (u.searchParams.has('signin')) return;                       // deliberate "Sign in again": let Access redirect
-  if (req.mode === 'navigate') { event.respondWith(navigate(req, event)); return; }
+  if (req.mode === 'navigate') { event.respondWith(navigate(req, event).then(r => iso(r, '/index.html'))); return; }
   const key = /\/index\.html$/.test(u.pathname) ? INDEX : bare;
   if (PRE.has(key)) {
-    event.respondWith(DATA_RE.test(u.pathname) ? staleWhileRevalidate(key, req, event) : cacheFirst(key, req));
+    event.respondWith((DATA_RE.test(u.pathname) ? staleWhileRevalidate(key, req, event) : cacheFirst(key, req)).then(r => iso(r, u.pathname)));
     return;
   }
   // Anything else on the site: network, cache as fallback (never cache bad responses).

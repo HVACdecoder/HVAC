@@ -186,6 +186,16 @@ async function staleWhileRevalidate(url, req, event) {
   return cacheFirst(url, req);
 }
 
+// Cross-origin isolation (COOP same-origin + COEP credentialless) on the app's own page and scripts: lets the
+// on-device text reader (ocr/ppocr.js, onnxruntime-web) use several CPU threads. "credentialless" still loads
+// cross-origin images and scripts (sent without cookies); browsers that don't know it ignore it and run single-threaded.
+const ISO_RE = /(\/|\.html|\.js|\.mjs)$/;
+function iso(r, path) {
+  if (!r || !r.ok || r.type === 'opaque' || !ISO_RE.test(path)) return r;
+  const h = new Headers(r.headers);
+  h.set('Cross-Origin-Opener-Policy', 'same-origin'); h.set('Cross-Origin-Embedder-Policy', 'credentialless');
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+}
 async function navigate(req, event) {
   // The app is one page: serve the precached shell (fast, and works signed-out or offline).
   const hit = await fromCache(INDEX);
@@ -206,10 +216,10 @@ self.addEventListener('fetch', event => {
   const bare = u.origin + u.pathname;
   if (PASS_THROUGH.includes(bare)) return;                        // manual relay, SW script
   if (u.searchParams.has('signin')) return;                       // deliberate "Sign in again": let Access redirect
-  if (req.mode === 'navigate') { event.respondWith(navigate(req, event)); return; }
+  if (req.mode === 'navigate') { event.respondWith(navigate(req, event).then(r => iso(r, '/index.html'))); return; }
   const key = /\/index\.html$/.test(u.pathname) ? INDEX : bare;
   if (PRE.has(key)) {
-    event.respondWith(DATA_RE.test(u.pathname) ? staleWhileRevalidate(key, req, event) : cacheFirst(key, req));
+    event.respondWith((DATA_RE.test(u.pathname) ? staleWhileRevalidate(key, req, event) : cacheFirst(key, req)).then(r => iso(r, u.pathname)));
     return;
   }
   // Anything else on the site: network, cache as fallback (never cache bad responses).

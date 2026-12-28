@@ -485,6 +485,16 @@ function boxFor(lines, value, labelRe) {
   return bb;
 }
 // ---------- smarter plate reading: label position + format check ----------
+// PaddleOCR lines -> the reader's block / line / word shape (word boxes split along the line by character count)
+function ppToData(lines) {
+  const ls = lines.map(L => {
+    const t = L.t.toUpperCase().trim(), parts = t.split(/\s+/).filter(Boolean), tot = t.length || 1, b = L.box, wd = b.x1 - b.x0;
+    let pos = 0; const words = [];
+    for (const p of parts) { const i = t.indexOf(p, pos); words.push({ text: p, confidence: L.s * 100, bbox: { x0: b.x0 + wd * i / tot, y0: b.y0, x1: b.x0 + wd * (i + p.length) / tot, y1: b.y1 } }); pos = i + p.length; }
+    return { text: t, bbox: b, words };
+  });
+  return { text: ls.map(l => l.text).join('\n'), blocks: [{ paragraphs: [{ lines: ls }] }] };
+}
 function wordsOf(data) {
   const out = [];
   for (const b of data.blocks || []) for (const p of b.paragraphs || []) for (const l of p.lines || []) for (const w of l.words || [])
@@ -2053,6 +2063,13 @@ async function scan(file, opts = {}) {
       const tb = performance.now();
       bcP = HVACBarcode.scan(color, { budgetMs: 1500, signal: ab.signal, stats: bst }).then(r => { bst.wallMs = Math.round(performance.now() - tb); return r || []; }, () => []);
     }
+    // PaddleOCR (app/ocr/ppocr.js) reads the whole photo alongside, in its own worker: a second, stronger reader
+    // whose lines count as one more read of each number (see "pp whole photo" below)
+    let ppP = Promise.resolve(null);
+    if (self.HVACPPOCR && !self.__hvacNoPP) {
+      const tp = performance.now();
+      ppP = HVACPPOCR.read(color, { maxSide: 2048, stop: () => my !== scanId }).then(r => { perf.steps['pp read'] = Math.round(performance.now() - tp); return r; }, e => { perf.ppErr = String(e && e.message || e).slice(0, 120); return null; });
+    }
     const w = await T('load reader', wP); live();
     const W = color.width, H = color.height;
     const trace = { image: { w: W, h: H, original: { w: ow, h: oh } }, rotation: ds.rot, passes: [], reads: null, perf };
@@ -2157,6 +2174,60 @@ async function scan(file, opts = {}) {
       texts.push({ t: localCut.text || '', w: 0.7, src: 'whole photo (local cut)' });
     }
     if (got.plateDate) dateCands.push({ ...got.plateDate, pri: got.plateDate.loose ? 1 : 2, src: 'whole photo' });
+    // PaddleOCR's read of the whole photo: its lines as words (boxes split by character count), read for labels and
+    // values the same way as the first read. All of it counts as one source.
+    {
+      const pp = await T('pp wait', ppP); live();
+      if (pp && pp.length) {
+        const ppData = ppToData(pp), ppText = pp.map(l => l.t.toUpperCase()).join('\n');
+        const gp = plateRead(ppData, ppText);
+        passLog('pp whole photo', gp, { text: ppText, lines: pp.length });
+        // PaddleOCR runs a label into its value and a value into the next word ("MODELNO:ADD2B…", "…1000ACVOLTS"):
+        // put the spaces back before reading the line's values
+        const ppLine = t => t.toUpperCase().replace(/^(.{0,12}?(?:M[O0]DE[L1I]|M[O0]D|[S5]ER[I1L]A[L1I]|SER|[MS]\/N)(?:\s*(?:N[O0]|NUMBER|NMBER|#))?\.?[:#.]*)(?=[A-Z0-9])/, '$1 ')
+          .replace(/([A-Z0-9]{5,})(V[O0]LTS?|V[O0]LTAGE|PHASE|HERTZ|AMPS?|REF|MFD)(?=\b|:)/g, '$1 $2');
+        const brandPP = () => got.brand || gp.brand, pdPP = () => got.plateDate || gp.plateDate;
+        const labRe = { model: /M[O0]DE[L1I]|(^|\W)M[O0]D(\W|N[O0])|M\/N/, serial: /[S5]ER[I1L]A[L1I]|(^|\W)SER(\W|N[O0])|S\/N/ };
+        const below = (i) => { const a = pp[i].box, h = a.y1 - a.y0; let best = null;
+          for (const l of pp) { const q = l.box; if (q.y0 < a.y1 - h * 0.3 || q.y0 > a.y1 + h * 1.6 || Math.min(a.x1, q.x1) - Math.max(a.x0, q.x0) < Math.min(a.x1 - a.x0, q.x1 - q.x0) * 0.3) continue;
+            if (!best || q.y0 < best.box.y0) best = l; } return best; };
+        for (const k of ['model', 'serial']) {
+          const seen = new Set();
+          // (a read PaddleOCR saw beside its label, in a known format, is backing enough to fill in as "check";
+          // "sure" still needs a second reader to agree)
+          const add = (v, wt) => { v = HVACDecoder.clean(v || ''); if (!v || v.length < 5 || seen.has(v)) return; seen.add(v); addRead(k, v, wt, 'pp whole photo'); };
+          if (gp[k]) {
+            let v0 = HVACDecoder.clean(gp[k]);
+            // (the same: a word of the line that fits on its own, rather than it joined to the next one)
+            const toks = pp.flatMap(l => ppLine(l.t).split(/\s+/).map(normT));
+            const one = toks.find(x => x.length >= 5 && x !== v0 && v0.startsWith(x) && /\d/.test(x) && strongFit(k, HVACDecoder.clean(x), brandPP()));
+            if (one && !toks.includes(v0)) v0 = one;
+            add(v0, fieldsFit(k, HVACDecoder.clean(v0), brandPP()) > 0 ? 2.4 : 1.2);
+          }
+          pp.forEach((l, i) => {
+            const T2 = ppLine(l.t), lab = labRe[k].test(T2), other = labRe[k === 'model' ? 'serial' : 'model'].test(T2);
+            if (other && !lab) return;
+            let v = valuesIn(T2, k, brandPP(), pdPP())[0];
+            // (a value that fits a known format on its own wins over it joined to the next word — PaddleOCR often
+            // reads the model and the serial printed after it as one line)
+            if (v && v.sc >= 10 && lab) { const one = T2.split(/\s+/).map(normT).find(x => x.length >= 5 && /\d/.test(x) && x !== v.raw && v.raw.startsWith(x) && strongFit(k, HVACDecoder.clean(x), brandPP()));
+              if (one) v = { ...v, raw: one, v: HVACDecoder.clean(one) }; }
+            // a label alone on its line: the value is on the line under it
+            if (lab && !(v && v.sc >= 10) && !/\d/.test(T2.replace(labRe[k], ''))) { const nb = below(i); if (nb) v = valuesIn(ppLine(nb.t), k, brandPP(), pdPP())[0]; }
+            if (!v) return;
+            const fit = v.sc >= 10, strong = fit && strongFit(k, v.v, brandPP());
+            if (lab && fit) add(v.raw, 2.4);
+            else if (lab && v.raw.length >= 6 && /\d/.test(v.raw)) add(v.raw, 1.2);
+            // an unlabelled line that is just one number in a format the library is sure of
+            else if (!lab && strong && v.raw.length >= T2.replace(/[^A-Z0-9]/g, '').length - 2) add(v.raw, 1.2);
+          });
+        }
+        if (!got.brand && gp.brand) got.brand = gp.brand;
+        if (gp.plateDate) dateCands.push({ ...gp.plateDate, pri: gp.plateDate.loose ? 1 : 2, src: 'pp whole photo' });
+        texts.push({ t: ppText, w: 1, src: 'pp whole photo' });
+        extraW.push(...wordsOf(ppData));
+      }
+    }
     // straightened photo after a read of the photo as it was: that read's numbers, dates and text count too
     const carry = opts.carry && opts.carry.reads ? opts.carry : null;
     if (carry) {
@@ -2514,9 +2585,16 @@ async function scan(file, opts = {}) {
           return labPool.some(l => { if (!re.test(l.t)) return false; const h = l.bb.y1 - l.bb.y0; return cx > l.bb.x0 - h * 4 && cx < l.bb.x1 + h * 30 && cy > l.bb.y0 - h * 4 && cy < l.bb.y1 + h * 5; });
         };
         const brandNow = got.brand || '';
-        for (const r of HVACBarcode.toReads(codes, { lib: LIB, brand: brandNow || null })) {
+        for (let r of HVACBarcode.toReads(codes, { lib: LIB, brand: brandNow || null })) {
           const ks = r.kind === 'any' ? ['serial', 'model'] : [r.kind];
           for (const k of ks) {
+            // a code that holds the model and the serial run together ("ABC12NA" + "1234567T", made-up): its model part, when
+            // another read saw that model and the rest is a serial read of this plate
+            if (k === 'model') {
+              const head = reads.model.map(x => x.v).filter(v => v.length >= 5 && r.value.length > v.length + 4 && r.value.startsWith(v)).sort((a, b) => b.length - a.length)[0];
+              const rest = head && r.value.slice(head.length);
+              if (head && reads.serial.some(x => x.v.length >= 5 && (rest.startsWith(x.v) || x.v.startsWith(rest)))) r = { ...r, value: head, why: (r.why || '') + ' (model part of model+serial)' };
+            }
             const fits = brandNow ? fieldsFit(k, r.value, brandNow) > 0 : fitBrands(k, r.value).size > 0;
             const agrees = reads[k].some(x => close(x.v, r.value)), near = nearLabel(k, r.box);
             // a code that itself tags the value as model / serial (ISO 15434 "P…"/"S…", "S/N:", a QR holding both)
