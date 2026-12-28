@@ -678,7 +678,10 @@ function otherLabelNear(passes, v) {
 // A listing mark's own number: the value sits under or beside INTERTEK / ETL / "CONTROL NO." — returns the mark, or ''.
 const LISTING_WORD = /^(INTERTEK|ETL|CETL|ETLUS|CONTROL|CTRL)$/;
 function listingMark(passes, v) {
-  for (const { w, words } of wordsHolding(passes, v)) {
+  // (also a word that reads as the value only after look-alike fixes: "S004994" for a value picked as 5004994)
+  const held = wordsHolding(passes, v), cv = canon(v);
+  for (const words of passes) for (const w of words || []) if (w && w.bb && w.n && w.n.length >= 5 && w.n !== v && canon(w.n) === cv) held.push({ w, words });
+  for (const { w, words } of held) {
     const h = w.bb.y1 - w.bb.y0, cy = (w.bb.y0 + w.bb.y1) / 2;
     for (const x of words) {
       if (x === w || !x.bb || !LISTING_WORD.test(x.n)) continue;
@@ -2750,6 +2753,10 @@ async function scan(file, opts = {}) {
         if (level[k] === 'guess' && k === 'serial' && !c.fit && n >= 3 && (c.support || 0) >= 4 && c.v.length >= 7 && c.v.length <= 16 &&
             (c.v.match(/\d/g) || []).length >= 5 && (c.v.match(/[OISZQ]/g) || []).length < 2 && !(pick.model && pick.model.v === c.v)) level[k] = 'check';
         // a code that passed the checks above is an exact digital read of this number
+        // a serial PaddleOCR read beside its label, in a known format with no look-alike swaps, and its closer reads all
+        // agreeing: filled in, marked "check" (on the job photos 10 such were right, 5 wrong)
+        if (level[k] === 'guess' && k === 'serial' && c.fit > 0 && !c.swaps && (c.support || 0) >= 5 && !(trace.ppCloseSplit && trace.ppCloseSplit.serial) &&
+            reads.serial.some(r => r.src === 'pp whole photo' && r.w >= 2.4 && r.v === c.v)) { level[k] = 'check'; (trace.ppOnly ||= {}).serial = true; }
         if (level[k] === 'ok' && trace.ppCloseSplit && trace.ppCloseSplit[k]) { level[k] = 'check'; ((trace.levelWhy ||= {})[k] ||= {}).ppCloseSplit = true; }
         if (bcUsed[k] && c.v === bcUsed[k].value && c.fit > 0) level[k] = bcUsed[k].agrees || bcUsed[k].near ? 'ok' : 'check';
         if (locked[k] && c.v === locked[k]) level[k] = 'ok';

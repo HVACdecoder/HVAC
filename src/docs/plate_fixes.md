@@ -1108,3 +1108,13 @@ into check and 3 sure-right into check. Median time per photo in the harness unc
 errors, `rd/trainhead.py`): the look-alike lines didn't improve and other lines got worse (spaces dropped, borderline
 characters flipped). Full-model fine-tuning needs a faithful PyTorch copy; onnx2torch's copy differs (max 0.2 on
 outputs, 95% argmax agreement) — fix the converted ops first (constants were moved to initializers).
+
+## 21. 2026-12-28 early morning: PaddleOCR-only serials, listing numbers spelled with look-alikes
+
+- A serial PaddleOCR read beside its label (weight 2.4 read), in a known format, no look-alike swaps, support ≥ 5,
+  and its close reads all agreeing, is filled in as *check* instead of only offered (`trace.ppOnly`). On the full
+  runs such offered serials were right 10 times, wrong 5 (2 of those had no readable serial).
+- `listingMark` also matches a word that equals the value only after look-alike folding ("S004994" under Intertek
+  for a value picked as 5004994).
+- Test on 78 real4 photos (every serial offered-with-format or wrong, plus 30 random): serials right 28 → 36,
+  check-wrong 15 → 18, sure-wrong unchanged; models unchanged except one sure-wrong now check.
