@@ -1014,3 +1014,22 @@ all pass.
 
 Still open on these plates: Daikin Fit side-discharge outdoor models and a few newer Daikin split-system models fit
 no format in the library yet; some Daikin outdoor labels print each value one row off its caption and are read blank.
+
+## 18. 2026-12-27 evening: known model stems (app/models.txt)
+
+**Why.** A breakdown of the 241 models the published build missed on the 420 labelled job photos: 96 never read close,
+52 read right but not picked, 47 one or two characters off, 32 in no known format, 14 cut short. Offered-only models
+("Possible model") that start with a known model stem of 7+ characters were right 14 times in 23; without one, 5 in 96.
+
+**What.** `app/models.txt` (63k stems, 190 KB gzipped): model beginnings from this app's manuals, wiring and startup
+lists plus the ENERGY STAR certified furnace, heat pump, mini-split, water heater, boiler and geothermal lists
+(data.energystar.gov, public domain). AHRI Directory data needs a paid licence for use in tools and was not used.
+- `knownStem(v)`: longest known stem the value starts with. +0.9 to a model candidate's score at 7+ characters.
+- `snapStem(v)`: a model that fits no format, whose start differs from a known 7+ stem only by look-alikes, is tried
+  with the stem's spelling (kept only if it then fits a format; cost 0.5 per swap).
+- Level: a model that would only be offered, starts with a known 7+ stem, fits a format or has support ≥ 2, and
+  needed ≤ 1 swap is filled in as *check* (never sure).
+
+**Results** (new build vs the stored published reads, 238 local photos: real4 119, real2 53, real 66). Models right
+86 → 92, check-wrong 12 → 20, sure-wrong unchanged (0 new), serials 113 → 114. All 14 changed models were blank
+before; the 8 wrong ones are one character off or carry an extra character, with the series right (decode still useful).

@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "4dc51ba5d52a";
+const VERSION = "deca48474eb3";
 const PRECACHE = [
   ["./", "563238e803952e76", 63683],
   ["./about-tab.js", "ed6ded279fd74755", 12235],
@@ -25,7 +25,7 @@ const PRECACHE = [
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
   ["./data.json", "5537c1c9261b4c5d", 1755560],
-  ["./decode-ui.js", "f61a953cc138a9be", 274270],
+  ["./decode-ui.js", "16b2ce7d87d95047", 277369],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "922ddb7f789c65bf", 278852],
   ["./favorites.js", "4a7b413c29538ef6", 6858],
@@ -42,6 +42,7 @@ const PRECACHE = [
   ["./manifest.webmanifest", "2c56bbc25bdac9c5", 1371],
   ["./manuals.json", "72bc700a1ee3dbc5", 12354216],
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
+  ["./models.txt", "61debbc9073f8961", 733514],
   ["./names.js", "e30ff6073d27c494", 1575],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
   ["./ocr/eng-traineddata.js", "12c77fc6690dea2d", 3937274],

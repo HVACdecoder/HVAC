@@ -7,7 +7,43 @@ fetch('tools/warranty.json').then(r => r.json()).then(d => { WARR = d; }).catch(
 
 function loadLib() {
   if (LIB) return Promise.resolve(LIB);
-  return libLoading ||= fetch('decoders.json').then(r => r.json()).then(d => (LIB = d)).catch(() => (LIB = { brands: [] }));
+  return libLoading ||= Promise.all([fetch('decoders.json').then(r => r.json()).then(d => (LIB = d)).catch(() => (LIB = { brands: [] })), loadKnown()]).then(() => LIB);
+}
+// Known model stems (app/models.txt): model-number beginnings from the manuals, wiring and startup lists and the
+// ENERGY STAR certified-product lists. Used as evidence when picking a model read: a read that starts with a known
+// stem of 7+ characters is far more often right than one that doesn't (on the job photos, offered-only models with
+// such a stem were right 14 times in 23; without one, 5 in 96). Never used to invent characters.
+let KNOWN = null, KNOWN_BY = null;
+const LOOK = ['O0QD', 'I1L', 'S5', 'Z2', 'B8', 'G6', 'T7', 'A4'];
+const lookKey = c => { for (const g of LOOK) if (g.includes(c)) return g[0]; return c; };
+function loadKnown() {
+  return fetch('models.txt').then(r => r.ok ? r.text() : '').then(t => {
+    const set = new Set(), by = new Map();
+    for (const l of t.split('\n')) { const v = l.trim(); if (!v || v[0] === '#') continue; set.add(v); const k = [...v.slice(0, 3)].map(lookKey).join(''); (by.get(k) || by.set(k, []).get(k)).push(v); }
+    KNOWN = set; KNOWN_BY = by;
+  }).catch(() => { KNOWN = new Set(); KNOWN_BY = new Map(); });
+}
+// length of the longest known stem the value starts with (0 = none of 5+ characters)
+function knownStem(v) {
+  if (!KNOWN || !v) return 0;
+  for (let L = Math.min(v.length, 24); L >= 5; L--) if (KNOWN.has(v.slice(0, L))) return L;
+  return 0;
+}
+// A read whose beginning differs from a known stem (7+ characters) only by look-alikes (6/G, 5/S, 0/O, 1/I, 8/B, 2/Z,
+// 7/T, 4/A): the stem's spelling, with the rest of the read kept. Only when the read itself starts with no known stem
+// of 6+ characters.
+function snapStem(v) {
+  if (!KNOWN_BY || !v || v.length < 7 || knownStem(v) >= 6) return null;
+  const same = (a, b) => a === b || lookKey(a) === lookKey(b);
+  let best = null;
+  for (const k of KNOWN_BY.get([...v.slice(0, 3)].map(lookKey).join('')) || []) {
+    if (k.length < 7 || k.length > v.length || (best && k.length <= best.length)) continue;
+    let ok = true; for (let i = 0; i < k.length && ok; i++) ok = same(k[i], v[i]);
+    if (ok) best = k;
+  }
+  if (!best || best === v.slice(0, best.length)) return null;
+  let subs = 0; for (let i = 0; i < best.length; i++) if (best[i] !== v[i]) subs++;
+  return { v: best + v.slice(best.length), subs };
 }
 
 const allNames = () => (LIB?.brands || []).flatMap(b => [[b.name, b.id], ...(b.aliases || []).map(a => [a, b.id])]);
@@ -894,6 +930,8 @@ function fixConfusions(kind, v, brand, hints, pd) {
   // nothing fits with one or two common swaps: let the formats themselves pick the cheapest look-alike reading
   // (low-resolution photos: "GRVTIS0S0IBNAB" for GRVT960603BNAB, every read alike — the pixels can't tell 6 from S)
   let cost = best.n * 0.6;
+  // a model that fits nothing as read but does once its beginning is spelled like a known model stem
+  if (kind === 'model' && !(fitOnly(best.v) > 0)) { const sn = snapStem(v); if (sn && sn.subs <= 3 && fitOnly(sn.v) > 0) { best = { v: sn.v, sc: fitOnly(sn.v), n: sn.subs }; cost = sn.subs * 0.5; } }
   if (!(fitOnly(best.v) > 0)) { const x = nfaFix(kind, v, brand, fitOnly); if (x) { best = { v: x.v, sc: fitOnly(x.v), n: x.subs }; cost = x.cost; } }
   const out = { v: best.v, fixed: best.v !== v, from: v, cost };
   if (fixMemo.size > 4000) fixMemo.clear();
@@ -1876,7 +1914,8 @@ function chooseValue(kind, reads, brand, pd, avoid) {
     c.support = c.sup.reduce((s, r) => s + (r.w || 1), 0);
     c.exact = rs.filter(r => r.v === c.v).reduce((s, r) => s + (r.w || 1), 0);
     c.fit = fitsRule(kind, c.v, brand);
-    c.sc = (c.fit ? 4 + c.fit : 0) + (kind === 'serial' ? dateFit(c.v, brand, pd) : 0) + c.support * 0.8 + c.exact * 0.5 - (c.cost || 0) * 0.6;
+    c.stem = kind === 'model' ? knownStem(c.v) : 0;
+    c.sc = (c.fit ? 4 + c.fit : 0) + (kind === 'serial' ? dateFit(c.v, brand, pd) : 0) + c.support * 0.8 + c.exact * 0.5 - (c.cost || 0) * 0.6 + (c.stem >= 7 ? 0.9 : 0);
     return c;
   };
   const list = [...cands.values()].map(score).sort((a, b) => b.sc - a.sc);
@@ -2581,6 +2620,9 @@ async function scan(file, opts = {}) {
         // all-digit formats force a digit almost anywhere, and those fixes were wrong).
         let forced = false;
         if (level[k] === 'guess' && k === 'model' && c.fit > 0 && c.swaps >= 2 && c.swaps <= 4 && strong && forcedSwaps(k, c.v, c.fixedFrom, br)) { level[k] = 'check'; forced = true; }
+        // a model that starts with a known model stem of 7+ characters (models.txt), fits a format or is backed by more
+        // than one read, and needed at most one look-alike swap: filled in, marked "check" (never sure)
+        if (level[k] === 'guess' && k === 'model' && knownStem(c.v) >= 7 && (c.fit > 0 || (c.support || 0) >= 2) && (c.swaps || 0) <= 1) { level[k] = 'check'; (trace.knownStem ||= {}).model = knownStem(c.v); }
         // a model in a format the library doesn't know yet, read the same way again and again: filled in, marked
         if (level[k] === 'guess' && k === 'model' && !c.fit && (n >= 3 || (n >= 2 && (c.support || 0) >= 4)) && /[A-Z]/.test(c.v) && /\d/.test(c.v) && c.v.length >= 6 && (c.v.match(/[OISZQ]/g) || []).length < 3) level[k] = 'check';
         // the same for a serial: a number the brand's serial formats don't cover (new or unlisted formats), read exactly
