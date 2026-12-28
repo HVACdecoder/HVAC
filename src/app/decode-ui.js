@@ -486,9 +486,14 @@ function boxFor(lines, value, labelRe) {
 }
 // ---------- smarter plate reading: label position + format check ----------
 // PaddleOCR lines -> the reader's block / line / word shape (word boxes split along the line by character count)
+// PaddleOCR reads a bilingual label and its value as one run ("MODEL/MODELE:ABC123…", "ERIAL/SERIE:1234…", made-up,
+// first letters sometimes cut off): put a space after the colon so the label and the value read as two words
+// (otherwise the value is read with the label's last letters glued on: "EABC123…", "IE1234…")
+const ppColon = t => t.replace(/^([^:]{0,30}?\/\s*(?:M[O0]DE[L1I]E?|M[O0]DEL[O0]|[S5]ER[I1L]A[L1I]|[S5]ER[I1L]E)\s*):(?=[A-Z0-9])/, '$1: ');
+const NOT_ID = /BTU(H|HR)?$|^\d+MBH$|^(ANSI?)?Z(21|83)\d{3}|^CSA\d{3}/;
 function ppToData(lines) {
   const ls = lines.map(L => {
-    const t = L.t.toUpperCase().trim().replace(/([A-Z0-9]{5,})(V[O0]LTS?|V[O0]LTAGE|PHASE|HERTZ|AMPS?|REF|MFD)(?=\b|:)/g, '$1 $2'), parts = t.split(/\s+/).filter(Boolean), tot = t.length || 1, b = L.box, wd = b.x1 - b.x0;
+    const t = ppColon(L.t.toUpperCase().trim()).replace(/([A-Z0-9]{5,})(V[O0]LTS?|V[O0]LTAGE|PHASE|HERTZ|AMPS?|REF|MFD)(?=\b|:)/g, '$1 $2'), parts = t.split(/\s+/).filter(Boolean), tot = t.length || 1, b = L.box, wd = b.x1 - b.x0;
     let pos = 0; const words = [];
     for (const p of parts) { const i = t.indexOf(p, pos); words.push({ text: p, confidence: L.s * 100, bbox: { x0: b.x0 + wd * i / tot, y0: b.y0, x1: b.x0 + wd * (i + p.length) / tot, y1: b.y1 } }); pos = i + p.length; }
     return { text: t, bbox: b, words };
@@ -2166,7 +2171,9 @@ async function scan(file, opts = {}) {
     passLog('whole photo', got, { scale: +(1 / sf).toFixed(3), text: text1 });
     // every read of each number, with how much to trust it; the final value is voted from these
     const reads = { model: [], serial: [] };
-    const addRead = (k, v, wt, src) => { v = HVACDecoder.clean(v || ''); if (!v) return null; const r = { v, w: wt, src }; reads[k].push(r); return r; };
+    // (never a model or serial: a heating capacity "80000 BTUH" and the safety standards printed on furnace plates,
+    // "ANSI Z21.47-2016", "CSA 2.3-2016" — read beside the SERIAL label they otherwise win as the serial)
+    const addRead = (k, v, wt, src) => { v = HVACDecoder.clean(v || ''); if (!v || NOT_ID.test(v)) return null; const r = { v, w: wt, src }; reads[k].push(r); return r; };
     addRead('model', got.model, 1, 'whole photo'); addRead('serial', got.serial, 1, 'whole photo');
     let all2 = [];
     const extraW = [], lineBox = {}, dateCands = [], texts = [{ t: text1, w: 1, src: 'whole photo' }];
@@ -2187,10 +2194,10 @@ async function scan(file, opts = {}) {
         passLog('pp whole photo', gp, { text: ppText, lines: pp.length });
         // PaddleOCR runs a label into its value and a value into the next word ("MODELNO:ADD2B…", "…1000ACVOLTS"):
         // put the spaces back before reading the line's values
-        const ppLine = t => t.toUpperCase().replace(/^(.{0,12}?(?:M[O0]DE[L1I]|M[O0]D|[S5]ER[I1L]A[L1I]|SER|[MS]\/N)(?:\s*(?:N[O0]|NUMBER|NMBER|#))?\.?[:#.]*)(?=[A-Z0-9])/, '$1 ')
+        const ppLine = t => ppColon(t.toUpperCase()).replace(/^(.{0,12}?(?:M[O0]DE[L1I]|M[O0]D|[S5]ER[I1L]A[L1I]|SER|[MS]\/N)(?:\s*(?:N[O0]|NUMBER|NMBER|#))?\.?[:#.]*)(?=[A-Z0-9])/, '$1 ')
           .replace(/([A-Z0-9]{5,})(V[O0]LTS?|V[O0]LTAGE|PHASE|HERTZ|AMPS?|REF|MFD)(?=\b|:)/g, '$1 $2');
         const brandPP = () => got.brand || gp.brand, pdPP = () => got.plateDate || gp.plateDate;
-        const labRe = { model: /M[O0]DE[L1I]|(^|\W)M[O0]D(\W|N[O0])|M\/N/, serial: /[S5]ER[I1L]A[L1I]|(^|\W)SER(\W|N[O0])|S\/N/ };
+        const labRe = { model: /M[O0]DE[L1I]|(^|\W)M[O0]D(\W|N[O0])|M\/N/, serial: /[S5]ER[I1L]A[L1I]|[S5]ER[I1L]E:|(^|\W)SER(\W|N[O0])|S\/N/ };
         // the line under line i (its box overlaps i's across), or the one under that (n = 2)
         const below = (i, n = 1) => { const a = pp[i].box, h = a.y1 - a.y0; let best = null;
           for (const l of pp) { const q = l.box; if (l === pp[i] || q.y0 < a.y1 - h * 0.3 || q.y0 > a.y1 + h * 1.6 || Math.min(a.x1, q.x1) - Math.max(a.x0, q.x0) < Math.min(a.x1 - a.x0, q.x1 - q.x0) * 0.3) continue;
