@@ -1118,3 +1118,7 @@ outputs, 95% argmax agreement) — fix the converted ops first (constants were m
   for a value picked as 5004994).
 - Test on 78 real4 photos (every serial offered-with-format or wrong, plus 30 random): serials right 28 → 36,
   check-wrong 15 → 18, sure-wrong unchanged; models unchanged except one sure-wrong now check.
+
+**Tried, not shipped (2026-12-28 04:00):** skipping the first reader's local-cut read, straightening and sideways
+re-reads when PaddleOCR already found both labelled numbers. Waiting for PaddleOCR before those decisions made scans
+slower (70 rotated/tilted + random photos: median 20.6 → 24.1 s) with no accuracy change; reverted.
