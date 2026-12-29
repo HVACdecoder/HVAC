@@ -1172,3 +1172,40 @@ lineset, recalls_ui, sections, share, site_pwa, startup, wiring_ui), prtest `ui.
 
 Still open (from tonight's reads): Mitsubishi plates read with the service-ref `-U1` suffix while the job records use the
 MODEL line; Lennox/Carrier models cut before their voltage/revision suffix; serials one digit off where reads split 3 to 2.
+
+## 23. Nightly run 2026-12-29: Mitsubishi service references read as the model
+
+**Why.** Mitsubishi Electric plates print two model lines: `MODEL  MSZ-AB12NA` and `SERVICE REF.  MSZ-AB12NA-U1`
+(made-up; some units use `.TH`, `R1.TH` or `.MX` instead of `-U1`), and the plate's QR code holds the service reference.
+The job records, catalogues and the decoder use the MODEL line. On the owner's job photos the reader often picked the
+service reference — shown as *sure* when the QR code and a printed read agreed — so a right plate read counted as wrong
+and the model line was only offered.
+
+**What changed (`app/decode-ui.js`).** `SVC_REF` / `svcRef`: a model read (any reader, including the barcode reads) that is
+a Mitsubishi model (M/S-series `MSZ…`/`SUZ…`/`MXZ…`, P-series `PVA…`/`PUZ…`, `MVZ…`) followed by `U1` (or `UI`), `TH`,
+`R<digit>TH` or `MX` counts as the model without that suffix. The stem must hold a digit and be 7+ characters. Because the
+service-ref reads and the model-line reads now vote for the same value, the right model is more often backed twice and
+shown as *sure*.
+
+**Method.** The change can only act on a photo with a Mitsubishi model read. Every Mitsubishi photo in the real sets was
+read tonight with the published build and with this build: all 45 job photos, the 4 HEIC photos and the 18 photos at
+510 px. Other photos cannot change (no read matches the pattern). Synthetic plates: a fresh set (seeds 20261290 ×2/family
++ 20261291 tilted ×1/family, 45; the generator prints no service references).
+
+**Results** (right / readable fields on the photos read; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos, Mitsubishi (45) | 40/45 → 44/45 (ws 4 → 1) | 39/43 → 39/43 (ws 0 → 0) |
+| real2 HEIC, Mitsubishi (4) | 4/4 → 4/4 | 2/4 → 2/4 |
+| 510 px set, Mitsubishi (18) | 10/17 → 10/17 (ws 0 → 0) | 2/11 → 2/11 (ws 0 → 0) |
+| synthetic (45, fresh seed) | 42/45 → 42/45 (ws 0 → 0) | 41/45 → 41/45 (ws 0 → 0) |
+
+Of the job photos that changed: 4 models went from wrong to right and sure (3 of them had been shown as sure with the
+service reference), and 5 right models went from *check* to *sure*; on the 510 px set 3 right models went from *check* to
+*sure*. No field got worse. The one remaining wrong-but-sure Mitsubishi model is a model read with the plate's `<G>` revision
+mark glued on. Time to the first result (4× CPU throttle, 5 photos × 2 rounds): median 16.0 s → 12.8 s (Mitsubishi plates
+reach *sure* sooner, so fewer extra reads run).
+
+Tests: `node scripts/test_decoders.js` (813), `site/test_worker.mjs` (14), `test_calcs.js`, `test_recalls.js`,
+`test_model_cross.js`, `test_barcode_classify.js`, every `site/test_*.py` UI suite (camera, codes_filter, favorites, learn,
+lineset, recalls_ui, sections, share, site_pwa, startup, wiring_ui), prtest `ui.py`–`ui4.py`: all pass.

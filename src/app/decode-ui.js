@@ -491,6 +491,11 @@ function boxFor(lines, value, labelRe) {
 // (otherwise the value is read with the label's last letters glued on: "EABC123…", "IE1234…")
 const ppColon = t => t.replace(/^([^:]{0,30}?\/\s*(?:M[O0]DE[L1I]E?|M[O0]DEL[O0]|[S5]ER[I1L]A[L1I]|[S5]ER[I1L]E)\s*):(?=[A-Z0-9])/, '$1: ');
 const NOT_ID = /BTU(H|HR)?$|^\d+MBH$|^(ANSI?)?Z(21|83)\d{3}|^CSA\d{3}/;
+// Mitsubishi Electric plates print the MODEL line ("MSZ-AB12NA", made-up) and the service reference beside it — the same
+// model plus "-U1" (".TH", ".MX" on some units; its QR code holds the service reference too). Job records, catalogues and
+// the decoder use the MODEL line, so a model read that is a Mitsubishi model + one of those suffixes counts as that model.
+const SVC_REF = /^((?:[MS][SEFLVUX][YZ]|P[KCLEVU][YZA]|MVZ)[A-Z0-9]*?\d[A-Z0-9]*?)(?:U[1I]|(?:R\d)?TH|MX)$/;
+const svcRef = v => { const m = SVC_REF.exec(v || ''); return m && m[1].length >= 7 ? m[1] : v; };
 function ppToData(lines) {
   const ls = lines.map(L => {
     const t = ppColon(L.t.toUpperCase().trim()).replace(/([A-Z0-9]{5,})(V[O0]LTS?|V[O0]LTAGE|PHASE|HERTZ|AMPS?|REF|MFD)(?=\b|:)/g, '$1 $2'), parts = t.split(/\s+/).filter(Boolean), tot = t.length || 1, b = L.box, wd = b.x1 - b.x0;
@@ -2173,7 +2178,7 @@ async function scan(file, opts = {}) {
     const reads = { model: [], serial: [] };
     // (never a model or serial: a heating capacity "80000 BTUH" and the safety standards printed on furnace plates,
     // "ANSI Z21.47-2016", "CSA 2.3-2016" — read beside the SERIAL label they otherwise win as the serial)
-    const addRead = (k, v, wt, src) => { v = HVACDecoder.clean(v || ''); if (!v || NOT_ID.test(v)) return null; const r = { v, w: wt, src }; reads[k].push(r); return r; };
+    const addRead = (k, v, wt, src) => { v = HVACDecoder.clean(v || ''); if (!v || NOT_ID.test(v)) return null; if (k === 'model') v = svcRef(v); const r = { v, w: wt, src }; reads[k].push(r); return r; };
     addRead('model', got.model, 1, 'whole photo'); addRead('serial', got.serial, 1, 'whole photo');
     let all2 = [];
     const extraW = [], lineBox = {}, dateCands = [], texts = [{ t: text1, w: 1, src: 'whole photo' }];
@@ -2646,6 +2651,7 @@ async function scan(file, opts = {}) {
               const rest = head && r.value.slice(head.length);
               if (head && reads.serial.some(x => x.v.length >= 5 && (rest.startsWith(x.v) || x.v.startsWith(rest)))) r = { ...r, value: head, why: (r.why || '') + ' (model part of model+serial)' };
             }
+            if (k === 'model' && svcRef(r.value) !== r.value) r = { ...r, value: svcRef(r.value), why: (r.why || '') + ' (service ref, model line kept)' };
             const fits = brandNow ? fieldsFit(k, r.value, brandNow) > 0 : fitBrands(k, r.value).size > 0;
             const agrees = reads[k].some(x => close(x.v, r.value)), near = nearLabel(k, r.box);
             // a code that itself tags the value as model / serial (ISO 15434 "P…"/"S…", "S/N:", a QR holding both)
