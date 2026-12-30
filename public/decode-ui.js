@@ -78,8 +78,12 @@ function parsePlate(text) {
     if (re.test(T) && (!best || n.length > best[0].length)) best = [n, id];
   }
   if (best) out.brand = best[1];
+  // Rinnai tankless plates: the name is small, worn or out of frame, but every plate prints Rinnai's design patent
+  // ("US PAT. D533,928 S") and most the internal "REU-…" model code
+  else if (RINNAI_MARK.test(T)) out.brand = 'rinnai';
   return out;
 }
+const RINNAI_MARK = /PAT\.?\s*D\s*[35]33[,.\s]?\s*928|\bREU-[A-Z]{1,3}\d{4}/;
 
 // ---------- OCR ----------
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
@@ -490,7 +494,26 @@ function boxFor(lines, value, labelRe) {
 // first letters sometimes cut off): put a space after the colon so the label and the value read as two words
 // (otherwise the value is read with the label's last letters glued on: "EABC123…", "IE1234…")
 const ppColon = t => t.replace(/^([^:]{0,30}?\/\s*(?:M[O0]DE[L1I]E?|M[O0]DEL[O0]|[S5]ER[I1L]A[L1I]|[S5]ER[I1L]E)\s*):(?=[A-Z0-9])/, '$1: ');
-const NOT_ID = /BTU(H|HR)?$|^\d+MBH$|^(ANSI?)?Z(21|83)\d{3}|^CSA\d{3}/;
+// (also Rinnai's design patent "US PAT. D533,928 S", printed on every Rinnai plate beside the serial)
+const NOT_ID = /BTU(H|HR)?$|^\d+MBH$|^(ANSI?)?Z(21|83)\d{3}|^CSA\d{3}|^(US)?(PAT)?D[35]33928S?$/;
+// A serial read with the build date glued on ("0805123456MAY2008", made-up — Rinnai prints the date right after it):
+// the month and year are not part of the serial.
+const MONTH_TAIL = /^([A-Z0-9]{6,}?)(?:JAN|FEB|MAR|APR|MAY|JUNE?|JULY?|AUG|SEPT?|[O0]?CT|NOV|DEC)(?:19|20)\d{2}$/;
+// A Rinnai model read with the internal code glued on ("RUR160IN" + "REUN2934FFUS", made-up): the model printed first.
+const RINNAI_GLUE = /^(R[A-Z]{0,3}\d{2,3}[A-Z]{1,3})(REU[A-Z0-9]{6,})$/;
+// The glued date agrees with the serial's own year and month ("0805…" + "MAY2008"): the serial printed beside its date,
+// read whole — it counts as better backed than a single plain read.
+const MONTHS3 = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+function tailDateAgrees(raw, v) {
+  const t = raw.slice(v.length), y = t.slice(-4), m = t.slice(0, -4).replace(/^0/, 'O').replace(/^CT$/, 'OCT').slice(0, 3);
+  const mo = MONTHS3.indexOf(m) + 1;
+  return mo > 0 && v.startsWith(y.slice(2) + String(mo).padStart(2, '0'));
+}
+function untail(k, v) {
+  if (k === 'serial') { const m = MONTH_TAIL.exec(v); if (m && (m[1].match(/\d/g) || []).length >= 4) return m[1]; }
+  if (k === 'model') { const m = RINNAI_GLUE.exec(v); if (m && fitsRule('model', m[1], 'rinnai') > 0) return m[1]; }
+  return v;
+}
 // Mitsubishi Electric plates print the MODEL line ("MSZ-AB12NA", made-up) and the service reference beside it — the same
 // model plus "-U1" (".TH", ".MX" on some units; its QR code holds the service reference too). Job records, catalogues and
 // the decoder use the MODEL line, so a model read that is a Mitsubishi model + one of those suffixes counts as that model.
@@ -2178,7 +2201,7 @@ async function scan(file, opts = {}) {
     const reads = { model: [], serial: [] };
     // (never a model or serial: a heating capacity "80000 BTUH" and the safety standards printed on furnace plates,
     // "ANSI Z21.47-2016", "CSA 2.3-2016" — read beside the SERIAL label they otherwise win as the serial)
-    const addRead = (k, v, wt, src) => { v = HVACDecoder.clean(v || ''); if (!v || NOT_ID.test(v)) return null; if (k === 'model') v = svcRef(v); const r = { v, w: wt, src }; reads[k].push(r); return r; };
+    const addRead = (k, v, wt, src) => { v = HVACDecoder.clean(v || ''); if (!v || NOT_ID.test(v)) return null; { const u = untail(k, v); if (u !== v && k === 'serial' && tailDateAgrees(v, u)) wt += 1.2; v = u; } if (k === 'model') v = svcRef(v); const r = { v, w: wt, src }; reads[k].push(r); return r; };
     addRead('model', got.model, 1, 'whole photo'); addRead('serial', got.serial, 1, 'whole photo');
     let all2 = [];
     const extraW = [], lineBox = {}, dateCands = [], texts = [{ t: text1, w: 1, src: 'whole photo' }];

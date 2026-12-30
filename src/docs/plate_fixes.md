@@ -1209,3 +1209,47 @@ reach *sure* sooner, so fewer extra reads run).
 Tests: `node scripts/test_decoders.js` (813), `site/test_worker.mjs` (14), `test_calcs.js`, `test_recalls.js`,
 `test_model_cross.js`, `test_barcode_classify.js`, every `site/test_*.py` UI suite (camera, codes_filter, favorites, learn,
 lineset, recalls_ui, sections, share, site_pwa, startup, wiring_ui), prtest `ui.py`–`ui4.py`: all pass.
+
+## 24. Nightly run 2026-12-30: Rinnai tankless plates (brand without the name, serial with its date glued on)
+
+**Why.** Rinnai tankless rating plates were the weakest brand on the owner's job photos: the brand name sits small in a
+corner (often worn or out of frame), so the reader had no brand to hold the numbers to, and three more things went wrong:
+(1) older plates print the serial followed by the build date, `SERIAL NUMBER 08.05-123456 May 2008` (made-up), and the
+reader took the date as part of the serial (`0805123456MAY2008`), which fits no format; (2) every plate prints Rinnai's
+design patent `US Pat. D533,928 S`, which was read as a serial candidate; (3) newer plates print the model and the internal
+code in one box, `RUR160iN (REU-N2934FF-US)` (made-up), read glued together as one model.
+
+**What changed (`app/decode-ui.js`).**
+- `parsePlate`: when no brand name is found, a plate with Rinnai's design-patent number or an internal `REU-` model code
+  (`REU-` + letters + 4 digits) is a Rinnai plate. On the job photos and the other sets these marks appeared only on Rinnai plates.
+- `NOT_ID`: the design-patent number (`PATD533928S`, also as misread `D333928`) is never a model or serial read.
+- `untail` (in `addRead`): a serial read ending in a month name and a year (`…MAY2008`, `…OCT2007`, also `…CT2007` with the
+  O dropped) loses the date. When the date agrees with the serial's own leading year and month, the read counts a little
+  more (1.2 extra weight: it can be filled in as *check*, never *sure* on its own).
+- A model read of the form Rinnai model + `REU…` code keeps the model printed first, when that fits a Rinnai model format.
+
+**Method.** The change can only act on a photo whose text holds the patent number or an `REU-` code, or whose reads end in a
+month and year or glue a Rinnai model to an internal code: on the stored reads of every set that was the 11 Rinnai job
+photos, 2 HEIC photos and 1 photo at 510 px, nothing else. Those were read tonight with the published build and with this build,
+plus 5 random unaffected job photos (identical) and a fresh synthetic set (seeds 20261300 ×2/family + 20261301 tilted
+×1/family, 45, which includes 3 Rinnai plates). The owner photos (real3) have no Rinnai plate.
+
+**Results** (right / readable fields on the photos read; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos (11 Rinnai + 5 controls) | 8/16 → 9/16 (ws 2 → 1) | 11/15 → 13/15 (ws 0 → 0) |
+| real2 HEIC, Rinnai (2) | 2/2 → 2/2 | 2/2 → 2/2 |
+| 510 px set, Rinnai (1) | 0/1 → 1/1 (ws 0 → 0) | 1/1 → 1/1 |
+| synthetic (45, fresh seed) | 40/45 → 40/45 (ws 0 → 0) | 34/45 → 34/45 (ws 0 → 0) |
+
+Total right across the real sets +4, wrong-but-sure −1 (a glued model + code that had been shown as sure). Two serials that
+were only offered are now filled in as *check* (both right); one Rinnai serial read one digit short is now filled in as
+*check* instead of being offered (wrong). Synthetic plates: identical photo by photo.
+
+Still open on Rinnai plates: old plates whose model line is not read at all (small italic print on a dark label), and
+serials read one digit short.
+
+Time to the first result (4× CPU throttle, 5 photos × 2 rounds): median 19.3 s → 15.9 s (Rinnai plates settle sooner;
+the other photos are unchanged — run-to-run spread). Tests: `node scripts/test_decoders.js` (813), `site/test_worker.mjs` (14),
+`test_calcs.js`, `test_recalls.js`, `test_model_cross.js`, `test_barcode_classify.js`, every `site/test_*.py` UI suite (camera,
+codes_filter, favorites, learn, lineset, recalls_ui, sections, share, site_pwa, startup, wiring_ui), prtest `ui.py`–`ui4.py`: all pass.
