@@ -518,7 +518,15 @@ function untail(k, v) {
 // model plus "-U1" (".TH", ".MX" on some units; its QR code holds the service reference too). Job records, catalogues and
 // the decoder use the MODEL line, so a model read that is a Mitsubishi model + one of those suffixes counts as that model.
 const SVC_REF = /^((?:[MS][SEFLVUX][YZ]|P[KCLEVU][YZA]|MVZ)[A-Z0-9]*?\d[A-Z0-9]*?)(?:U[1I]|(?:R\d)?TH|MX)$/;
-const svcRef = v => { const m = SVC_REF.exec(v || ''); return m && m[1].length >= 7 ? m[1] : v; };
+const svcRef0 = v => { const m = SVC_REF.exec(v || ''); return m && m[1].length >= 7 ? m[1] : v; };
+// Mitsubishi plates also print a revision mark in angle brackets right after the MODEL line ("MSZ-AB12NA4 <G>", made-up).
+// Read glued on, the mark looks like part of the model ("MSZAB12NA4G") — and the M-series format, which leaves the
+// tail open, still accepts it. A Mitsubishi model ending in A + generation digit followed by G or H, or in NA/WA followed
+// by G (no Mitsubishi model ends that way), counts as the model without the mark when the rest still fits the brand.
+// ("…NAH" is left alone: H after NA is a real suffix on some outdoor units.)
+const MITSU_MARK = /^((?:[MS][SEFLVUX][YZ]|P[KCLEVU][YZA]|MVZ)[A-Z0-9]*?\d{2}[A-Z0-9]*?)(?:(?<=A\d)[GH]|(?<=[NW]A)G)$/;
+const unmark = v => { const m = MITSU_MARK.exec(v || ''); return m && m[1].length >= 8 && fitsRule('model', m[1], 'mitsubishi-electric') > 0 ? m[1] : v; };
+const svcRef = v => unmark(svcRef0(v));
 function ppToData(lines) {
   const ls = lines.map(L => {
     const t = ppColon(L.t.toUpperCase().trim()).replace(/([A-Z0-9]{5,})(V[O0]LTS?|V[O0]LTAGE|PHASE|HERTZ|AMPS?|REF|MFD)(?=\b|:)/g, '$1 $2'), parts = t.split(/\s+/).filter(Boolean), tot = t.length || 1, b = L.box, wd = b.x1 - b.x0;
@@ -1944,10 +1952,17 @@ function valuesIn(text, kind, brand, pd) {
 // is taken from the majority of the agreeing reads.
 // plate wording inside a "number" ("4500 ABOVE" sea level, "SERIE", "VOLTS"): never a model or serial
 const PLATE_WORD_IN = /DATE|ABOVE|BELOW|LEVEL|FEET|VOLT|PHASE|AMPS|MODEL|SERIAL|SERIE|NUMBER|CHARGE|INPUT|OUTPUT|PRESS|HERTZ|WATT|LISTED|ONLY|FURNACE|DESIGN|MOTOR|FUSE|BREAKER|CIRCUIT|REFRIG|MINIMUM|MAXIMUM/;
+const upcLike = v => /^[0-9OIDSGBZQ]{12,13}$/.test(v) && (v.match(/\d/g) || []).length >= v.length - 2;
+const SER_LEN = { rinnai: 10 };
+const oneInserted = (a, b) => { if (a.length < b.length) [a, b] = [b, a]; if (a.length !== b.length + 1) return false; for (let i = 0; i < a.length; i++) if (a.slice(0, i) + a.slice(i + 1) === b) return true; return false; };
 function chooseValue(kind, reads, brand, pd, avoid) {
   const av = avoid ? canon(HVACDecoder.clean(avoid)) : null;
   const rs = reads.map(r => ({ ...r, v: HVACDecoder.clean(r.v || '') }))
     .filter(r => r.v.length >= 5 && r.v.length <= 22 && hasDigit(r.v) && canon(r.v) !== av && !PLATE_WORD_IN.test(r.v));
+  // A bare 12/13-digit number (a UPC / EAN or order number printed by the sticker's barcode, also with a look-alike
+  // letter or two) is never the model when any other model read is there: blower and water-heater stickers print it
+  // large and it is read several times, so it out-voted the real model, which then was only offered.
+  if (kind === 'model') { const noUpc = rs.filter(r => !upcLike(r.v)); if (noUpc.length && noUpc.length < rs.length) rs.splice(0, rs.length, ...noUpc); }
   if (!rs.length) return null;
   const cands = new Map();
   for (const r of rs) {
@@ -1965,6 +1980,14 @@ function chooseValue(kind, reads, brand, pd, avoid) {
     return c;
   };
   const list = [...cands.values()].map(score).sort((a, b) => b.sc - a.sc);
+  // Serial reads one character apart in length (a digit dropped or doubled), both fitting the brand's format: the one
+  // with the length the brand always prints wins (Rinnai: 10 characters, also on the older year-month serials whose
+  // format allows 8-10).
+  if (kind === 'serial' && SER_LEN[brand] && list.length > 1 && list[0].fit && list[0].v.length !== SER_LEN[brand]) {
+    // (the shorter reads back it too — they saw the same number with a character missing — but it is never "sure")
+    const b0 = list[0], alt = list.find(c => c !== b0 && c.fit && c.v.length === SER_LEN[brand] && oneInserted(c.v, b0.v) && c.support > 0);
+    if (alt) { list.splice(list.indexOf(alt), 1); alt.support += b0.support; alt.lenSplit = true; list.unshift(alt); }
+  }
   let best = list[0];
   // character vote among the reads that agree with the winner
   if (best.sup.length >= 2) {
@@ -1986,7 +2009,7 @@ function chooseValue(kind, reads, brand, pd, avoid) {
   const exactRead = rs.some(r => r.v === best.v);
   // the most-backed raw read, for the "corrected from …" note
   const rawTop = !exactRead ? (best.sup.slice().sort((a, b) => (b.w || 1) - (a.w || 1))[0] || {}).v || best.from : null;
-  return { v: best.v, alts, fixedFrom: exactRead ? null : rawTop, fit: best.fit, support: best.support, swaps: exactRead ? 0 : editDist(best.v, rawTop || best.v) };
+  return { v: best.v, alts, fixedFrom: exactRead ? null : rawTop, fit: best.fit, support: best.support, swaps: exactRead ? 0 : editDist(best.v, rawTop || best.v), ...(best.lenSplit ? { lenSplit: true } : {}) };
 }
 
 // The printed date: dates read more than once and from the date area itself count most; one that agrees with the
@@ -2725,6 +2748,33 @@ async function scan(file, opts = {}) {
         pick.model = { ...pick.model, v: top[0], alts: [b, ...pick.model.alts.filter(x => x !== top[0])].slice(0, 4) };
       }
     }
+    // Carrier-family and Lennox plates print the model twice: the MODEL line, often with blanks shown as dashes
+    // ("58XX4C070V17 —— 20", made-up), and the full PRODUCT number ("58XX4C070V171220"). The MODEL-line read (sometimes
+    // with the number after its dashes glued on) can win the vote over the product number, which service records use.
+    // A read that is the picked model with 1–6 more characters (at its end, or where the dashes were), in a format the
+    // library is sure of for that brand, backed by a labelled PaddleOCR read or two reads, is taken instead. It is
+    // "sure" only when two different reads saw it exactly (see prodLonger below).
+    let prodLonger = null;
+    if (pick.model && !locked.model && pick.model.fit > 0) {
+      const P = pick.model.v, fam = ['carrier', 'lennox'].includes(got.brand) ? got.brand : !got.brand ? [...fitBrands('model', P)].find(b => b === 'carrier' || b === 'lennox') : null;
+      if (fam) {
+        const cP = canon(P), longer = new Map();
+        for (const r of reads.model) {
+          if (/^barcode/.test(r.src || '') || !/^[A-Z0-9]+$/.test(r.v)) continue;
+          const d = r.v.length - P.length; if (d < 1 || d > 6) continue;
+          const cE = canon(r.v);
+          let hit = false;
+          for (let i = P.length; i >= Math.min(P.length, 7) && !hit; i--) hit = cE.slice(0, i) === cP.slice(0, i) && cE.slice(r.v.length - (P.length - i)) === cP.slice(i);
+          if (hit) longer.set(r.v, (longer.get(r.v) || 0) + (r.w || 1));
+        }
+        const top = [...longer].filter(([v]) => fitsRule('model', v, fam) > 0 && strongFit('model', v, fam)).sort((a, b) => b[1] - a[1] || b[0].length - a[0].length)[0];
+        if (top && top[1] >= 2.4) {
+          prodLonger = { from: P, to: top[0], w: +top[1].toFixed(2) };
+          (trace.extended ||= {}).model = { from: P, to: top[0], why: 'longer read (product number)', w: prodLonger.w };
+          pick.model = { ...pick.model, v: top[0], fit: fitsRule('model', top[0], fam), support: top[1], fixedFrom: null, swaps: 0, alts: [P, ...(pick.model.alts || []).filter(x => x !== top[0])].slice(0, 4) };
+        }
+      }
+    }
     for (const k of ['model', 'serial']) if (locked[k]) pick[k] = { ...(chooseValue(k, reads[k].filter(r => r.v === locked[k]), k === 'serial' ? serBrand : got.brand, pickDate(dateCands, null)) || {}), v: locked[k], alts: [], fixedFrom: null };
     got.model = pick.model ? pick.model.v : ''; got.serial = pick.serial ? pick.serial.v : '';
     // How sure is each read? 'ok': it fits one of the brand's formats and at least two different reads saw exactly
@@ -2752,6 +2802,8 @@ async function scan(file, opts = {}) {
         if (k === 'serial' && !got.brand && br && pick.model && agreeing('model', pick.model.v) < 2 && (pick.model.support || 0) < 2.3) sure = false;
         // two or more look-alike swaps were needed to make it fit: never more than "check"
         if (c.swaps >= 2) sure = false;
+        // a serial chosen over a one-character-shorter or -longer read by its usual length: never more than "check"
+        if (c.lenSplit) sure = false;
         // filled in but marked: it fits a format and more than one read backs it (for a model, one clean read of a
         // well-known format is enough). Anything thinner is only offered, so a wrong number never sits in the field.
         const vb = valueBox([all2, extraW, words1], c.v), tall = vb ? vb.y1 - vb.y0 : 0;
@@ -2840,6 +2892,10 @@ async function scan(file, opts = {}) {
       if (level.model === 'ok' && !locked.model && pick.model && gd(got.brand) && reads.model.some(r => /^barcode/.test(r.src) && r.v === pick.model.v)
         && !reads.model.some(r => !/^barcode/.test(r.src) && r.v === pick.model.v)) {
         level.model = 'check'; ((trace.levelWhy ||= {}).model ||= {}).codeOnly = true;
+      }
+      // a product number taken over the picked MODEL-line read: "sure" only when two different reads saw it exactly
+      if (prodLonger && pick.model && pick.model.v === prodLonger.to && level.model === 'ok' && agreeing('model', prodLonger.to) < 2) {
+        level.model = 'check'; ((trace.levelWhy ||= {}).model ||= {}).prodLonger = true;
       }
       trace.level = { ...level };
     }

@@ -1,0 +1,336 @@
+{
+ "match": [
+  {
+   "equipmentId": "mitsubishi-msz-hm-indoor-lamp",
+   "prefixes": [
+    "MSZHM"
+   ],
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-HM09-24NA-U1_Service_.pdf (cover model list)"
+  },
+  {
+   "equipmentId": "trane-link-comfortlink-outdoor",
+   "prefixes": [
+    "5TCV0"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/ODR-SVN011B-EN_01222027.pdf (Fault Identification: faults shown on the UX360 / Link Technician app; alert code tables in Service Facts and Technical Service Manual 34-4301-01)"
+  },
+  {
+   "equipmentId": "trane-hp-demand-defrost-a2l",
+   "prefixes": [
+    "5TWR4",
+    "5TWR5",
+    "5TWR6",
+    "5TWX5",
+    "5TWX6",
+    "A5HP5",
+    "N5HP5",
+    "A5HP4036B",
+    "A5HP4042B",
+    "A5HP4048B",
+    "N5HP4036B",
+    "N5HP4042B",
+    "N5HP4048B"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/ODR-SVX003E-EN_01222027.pdf (cover model lists of the IOMs with the LED fault code table)"
+  },
+  {
+   "equipmentId": "trane-multispeed-comfortseek-aoc",
+   "prefixes": [
+    "5TWR7",
+    "5TTR7",
+    "5TWX7",
+    "5TTX7"
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/ODR-SVN002G-EN_01222027.pdf (cover model list)"
+  },
+  {
+   "equipmentId": "carrier-vs-25vna8-24vna9",
+   "prefixes": [
+    "25VNA8",
+    "24VNA9"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/25VNA8-24VNA9-4SM.pdf (cover / model plug table)"
+  },
+  {
+   "equipmentId": "carrier-vs-greenspeed-24vna0-25vna0",
+   "prefixes": [
+    "24VNA0",
+    "25VNA0"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/24VNA0-25VNA0-1SM.pdf (cover / model plug table)"
+  },
+  {
+   "equipmentId": "carrier-vs-r454b",
+   "prefixes": [
+    "24VNA6",
+    "25VNA4"
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/24VNA6-25VNA4-3SM.pdf (same PCM matrix-display platform and base-code list as 26VNA/27VNA; 24VNA6/25VNA4 list adds base codes 17 and 65 and has no 55)"
+  },
+  {
+   "equipmentId": "mitsubishi-muz-hm-outdoor-led",
+   "prefixes": [
+    "MUZHM"
+   ],
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MUZ-HM-NA-NAH-NA2_SERVICE_OBH747H.pdf (cover model list)"
+  },
+  {
+   "equipmentId": "mitsubishi-mxz-sm-smart-multi",
+   "prefixes": [
+    "MXZSM36NAM",
+    "MXZSM48NAM",
+    "MXZSM60NAM",
+    "MXZSM42NAM"
+   ],
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/OCH789B.pdf (cover model list: MXZ-SM36/48/60NAM-U1, MXZ-SM36/42/48NAMHZ-U1); OCH810D covers the NAM2 / NAMHZ2 versions with the same codes"
+  },
+  {
+   "equipmentId": "daikin-fit-startup-e11",
+   "prefixes": [
+    "DX6VS",
+    "DZ6VS"
+   ],
+   "source": "https://daikinac.com/docs/default-source/daikin-fit---dx6vs/im-3p731493-1.pdf (cover: DX6VS / DZ6VS / DZ6VSA outdoor units)"
+  }
+ ],
+ "modes": [
+  {
+   "equipmentIds": [
+    "carrier-vs-greenspeed-24vna0-25vna0"
+   ],
+   "prefixes": [
+    "25VNA0"
+   ],
+   "name": "Forced defrost",
+   "purpose": "Starts a defrost cycle on demand, whatever the coil temperature.",
+   "steps": [
+    "Unit running in heating.",
+    "Jumper the FORCED DEFROST pins on the outdoor control for 5 seconds or longer, then remove the jumper.",
+    "The unit starts a defrost cycle."
+   ],
+   "exit": "Ends at about 65°F coil; if coil is above 32°F or outdoor air above 50°F it ends after 30 s.",
+   "warnings": [
+    "Line voltage and inverter drive in the control box."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/24VNA0-25VNA0-1SM.pdf (Fig. 4 25VNA0 wiring diagram notes: Field initiated forced defrost)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-vs-greenspeed-24vna0-25vna0"
+   ],
+   "prefixes": [
+    "25VNA0"
+   ],
+   "name": "Short-cycle delay bypass",
+   "purpose": "Skips the 5-minute compressor off/on delay.",
+   "steps": [
+    "With a call present and the 5-minute delay running, short the FORCED DEFROST pins for 1 second, then release."
+   ],
+   "exit": "Compressor starts; normal operation.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/24VNA0-25VNA0-1SM.pdf (Fig. 4 25VNA0 wiring diagram notes: Unit operation)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-vs-greenspeed-24vna0-25vna0"
+   ],
+   "prefixes": [
+    "24VNA0",
+    "25VNA0"
+   ],
+   "name": "Pumpdown / evacuation (Infinity UI checkout)",
+   "purpose": "Uses the wall control to run a timed pumpdown, or (25VNA0) open the EXV for evacuation / recovery.",
+   "steps": [
+    "Connect gauges to the liquid and vapor service ports.",
+    "At the Infinity UI advanced menu go to Checkout > Cooling (24VNA0) or Checkout > Heat Pump (25VNA0) > Pumpdown.",
+    "25VNA0: choose COOL (charge into outdoor unit) or HEAT (into indoor coil and line set). Set the time (default 120 min) and press START.",
+    "Close the liquid service valve; when the UI shows pumpdown complete (suction below 0 psig) close the vapor valve.",
+    "25VNA0 evacuation: Checkout > Heat Pump > Evacuation, START; begin evacuation once the UI says the EXV is open (READY TO EVACUATE)."
+   ],
+   "exit": "Remove power from indoor and outdoor units before servicing; the EXV stays open.",
+   "warnings": [
+    "Compressor protections stay active; if pumpdown stops on a safety, recover the rest with a recovery machine."
+   ],
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/24VNA0-25VNA0-1SM.pdf (24VNA0 / 25VNA0 Pumpdown & Evacuation, p. 43-44)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-vs-r454b"
+   ],
+   "prefixes": [
+    "24VNA6",
+    "25VNA4"
+   ],
+   "name": "Diagnostic code recall",
+   "purpose": "Shows the most recent highest-priority diagnostic code from the last 240 run hours on the PCM display.",
+   "steps": [
+    "Turn power to the outdoor unit OFF.",
+    "Clip-wire the Forced Defrost header pins.",
+    "Turn power ON: the display scrolls RECALL then the code (only RECALL = no code in the last 240 h).",
+    "The unit will not run during recall."
+   ],
+   "exit": "Remove the short, or recall ends 15 minutes after power-up.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/24VNA6-25VNA4-3SM.pdf (Diagnostic Code Recall)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-muz-hm-outdoor-led"
+   ],
+   "prefixes": [
+    "MUZHM"
+   ],
+   "name": "Test run (fixed-frequency operation)",
+   "purpose": "Runs the system at a fixed compressor frequency for checks and charging.",
+   "steps": [
+    "Press the indoor unit EMERGENCY OPERATION switch once for COOL or twice for HEAT.",
+    "Compressor runs at rated frequency in COOL (58 Hz in HEAT) with the indoor fan on High for 30 minutes."
+   ],
+   "exit": "After 30 min it changes to emergency operation; press the switch again or any remote button to cancel.",
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MUZ-HM-NA-NAH-NA2_SERVICE_OBH747H.pdf (7-6 How to operate fixed-frequency operation)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-mxz-sm-smart-multi"
+   ],
+   "prefixes": [
+    "MXZSM36NAM",
+    "MXZSM48NAM",
+    "MXZSM60NAM",
+    "MXZSM42NAM"
+   ],
+   "name": "Test run (wired remote PAR-4xMAA)",
+   "purpose": "Runs a 2-hour cool or heat test run from the wired remote.",
+   "steps": [
+    "Main menu > Service > Test run > Test run.",
+    "Press F1 to switch between Cool and Heat; check cold / warm air and the outdoor fan.",
+    "Press SELECT for the vane check if needed.",
+    "If a fault occurs the code shows on the remote (or outdoor LED) and the unit stops."
+   ],
+   "exit": "Press ON/OFF; stops on its own after 2 hours.",
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/OCH789B.pdf (8-1-1-2 Test run for wired remote controller)"
+  },
+  {
+   "equipmentIds": [
+    "trane-multispeed-comfortseek-aoc"
+   ],
+   "prefixes": [
+    "5TWR7",
+    "5TWX7"
+   ],
+   "name": "Forced defrost (button)",
+   "purpose": "Starts a defrost on demand in heating.",
+   "steps": [
+    "System running in heat with a thermostat demand.",
+    "Press and hold the forced defrost button on the AOC board for more than 5 seconds.",
+    "The display shows 7 as the first digit when defrost starts."
+   ],
+   "exit": "Ends on normal defrost termination.",
+   "warnings": [
+    "Line voltage and drive capacitors in the control box (+DC / -DC on the drive)."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/ODR-SVN002G-EN_01222027.pdf (Forced Defrost, p. 33)"
+  },
+  {
+   "equipmentIds": [
+    "trane-multispeed-comfortseek-aoc"
+   ],
+   "prefixes": [
+    "5TWR7",
+    "5TTR7",
+    "5TWX7",
+    "5TTX7"
+   ],
+   "name": "Status / fault history review",
+   "purpose": "Replays the 20 most recent display codes on the AOC.",
+   "steps": [
+    "Quickly double-click the forced defrost button.",
+    "The display shows how many codes are stored, then each code from oldest (01) to newest; 'no' = nothing stored."
+   ],
+   "exit": "Quickly double-click the forced defrost button again.",
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/ODR-SVN002G-EN_01222027.pdf (Status/Fault History Review, p. 29)"
+  },
+  {
+   "equipmentIds": [
+    "trane-hp-demand-defrost-a2l"
+   ],
+   "prefixes": [
+    "5TWR4",
+    "5TWR5",
+    "5TWR6",
+    "5TWX5",
+    "5TWX6",
+    "A5HP5",
+    "N5HP5",
+    "A5HP4036B",
+    "A5HP4042B",
+    "A5HP4048B",
+    "N5HP4036B",
+    "N5HP4042B",
+    "N5HP4048B"
+   ],
+   "name": "Forced defrost (test pins)",
+   "purpose": "Starts a defrost from the demand defrost control's J5 test pins.",
+   "steps": [
+    "Unit running in heat.",
+    "Short TEST_COMMON to FRC_DFT on J5 for 2 seconds.",
+    "Remove the short once defrost starts."
+   ],
+   "exit": "Defrost ends on coil temperature (47°F factory, 70°F with J2 cut) or the 15-minute max.",
+   "warnings": [
+    "Line voltage in the control box."
+   ],
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/ODR-SVX003E-EN_01222027.pdf (Defrost Control: Pin identification on J5, p. 25)"
+  },
+  {
+   "equipmentIds": [
+    "trane-link-comfortlink-outdoor"
+   ],
+   "prefixes": [
+    "5TCV0"
+   ],
+   "name": "Forced defrost test (UX360 / Link app)",
+   "purpose": "Runs a defrost test from the thermostat or Link Technician app.",
+   "steps": [
+    "System running in heat with a thermostat demand (heat mode only).",
+    "In the UX360 technician access (or Link Technician Mobile App) open DFC TEST / FRC DFT TEST and press ENTER.",
+    "TEST IN PROGRESS shows with the coil temperature; the home screen shows DEFROST."
+   ],
+   "exit": "Ends on coil temperature or after 15 min max; TEST COMPLETE shows for 10 s. A defrost fault ends the test and posts an alert.",
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/ODR-SVN011B-EN_01222027.pdf (Forced Defrost, p. 32)"
+  },
+  {
+   "equipmentIds": [
+    "trane-link-comfortlink-outdoor"
+   ],
+   "prefixes": [
+    "5TCV0"
+   ],
+   "name": "Charging Mode-Cooling (UX360 test mode)",
+   "purpose": "Runs the system in the fixed cooling charge mode used to set charge by subcooling.",
+   "steps": [
+    "Power up and wait 3 hours if outdoor air is below 85°F.",
+    "Start Charging Mode-Cooling from the UX360 test modes or the Link Technician Mobile App and follow the prompts.",
+    "Charge by subcooling with outdoor 55-115°F and indoor 70-80°F."
+   ],
+   "exit": "Exit from the UX360 / app test menu.",
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/ODR-SVN011B-EN_01222027.pdf (Start-up, p. 26; System Charge Adjustment)"
+  }
+ ],
+ "none": [
+  {
+   "equipmentIds": [],
+   "prefixes": [
+    "GS630HBRT",
+    "GS640HBRT",
+    "GS650HBRS",
+    "GS650HBRT",
+    "GS650HRRT",
+    "GS650YBRS",
+    "GS650YRRT",
+    "GSX50HRRT",
+    "GSX50YRRT"
+   ],
+   "note": "2005-era C3 atmospheric tank with a knob-type gas control and push-button piezo pilot igniter: the manual shows no status light, fault codes or test mode. Troubleshoot pilot lighting and the gas control per the lighting instructions.",
+   "source": "https://assets.statewaterheaters.com/damroot/Original/10005/184165-003.pdf (lighting instructions, gas control)"
+  }
+ ]
+}

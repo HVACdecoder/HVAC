@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19",
+ "checked": "2026-12-30",
  "notes": "'carries' = brand appears on the distributor's own brand/manufacturer index (often parts/accessories, not necessarily equipment); stock varies by branch. alsoIds maps entries to other brand ids in data.json/decoders.json.",
  "brands": [
   {
@@ -622,9 +622,9 @@
     "url": "https://contractors.airstagehvac.com/dist_locator/"
    },
    "dealerOnly": false,
-   "notes": "Fujitsu US site links 'Locate a Distributor' (AIRSTAGE). Johnstone and Gemaire list Fujitsu.",
+   "notes": "AIRSTAGE (Fujitsu General) US site links 'Locate a Distributor'; the locator and warranty pages now show a human-verification step. Fujitsu General is part of the Paloma Rheem group (the fujitsu-general.com corporate site now redirects to generalww.com, and airstagehvac.com carries Rheem's legal terms), so check Rheem-group distributors too. Johnstone and Gemaire list Fujitsu.",
    "sources": [
-    "https://www.fujitsugeneral.com/us/",
+    "https://www.airstagehvac.com/",
     "https://www.johnstonesupply.com/manufacturer-list",
     "https://www.gemaire.com/brands"
    ]
@@ -874,11 +874,12 @@
    ],
    "locator": null,
    "dealerOnly": false,
-   "notes": "Johnstone and URI list Heat Controller; Gemaire lists Comfort-Aire and Century. No manufacturer locator checked.",
+   "notes": "Johnstone and URI list Heat Controller; Gemaire lists Comfort-Aire and Century. No manufacturer locator checked. Lennox announced on 2026-06-18 that it agreed to buy Heat Controller (Comfort-Aire, Century), with closing expected later in 2026; Heat Controller keeps selling through its independent distributors.",
    "sources": [
     "https://www.johnstonesupply.com/manufacturer-list",
     "https://www.uri.com/brand-index-cms-page.brandindex",
-    "https://www.gemaire.com/brands"
+    "https://www.gemaire.com/brands",
+    "https://investor.lennox.com/node/30141"
    ]
   },
   {

@@ -58,7 +58,14 @@ if (process.argv[2] === undefined || process.argv[2].startsWith('--')) {
     { model: 'TUH2B080A9V3VB', serial: '19245312LA', brand: 'trane', years: [2019], week: 24 },
     { model: 'G6RA-080C-16', serial: 'G6R-1004-12345', brand: 'nordyne', years: [2010], month: 4 },
     { model: 'G6RA-080C-16', serial: 'G6R084512345', brand: 'nordyne', years: [2008] },
-    { model: 'PH50S10HBM', serial: 'LS123456A', brand: 'ge-appliances', years: [2009, 2021], month: 6 }
+    { model: 'PH50S10HBM', serial: 'LS123456A', brand: 'ge-appliances', years: [2009, 2021], month: 6 },
+    // weekly 2026-12-30 watch families (made-up values in the published formats)
+    { model: 'MUZ-HM15NA-U1', serial: '4YB01234', brand: 'mitsubishi-electric', years: [2004, 2014, 2024], month: 11 },
+    { model: 'MXZ-SM48NAMHZ-U1', serial: '2ZA00321', brand: 'mitsubishi-electric', years: [2002, 2012, 2022], month: 12 },
+    { model: '25VNA048A003', serial: '1714E12345', brand: 'carrier', years: [2014], week: 17 },
+    { model: '24VNA936A003', serial: '2216X54321', brand: 'carrier', years: [2016], week: 22 },
+    { model: 'C33-31A-2F', serial: '6017C01234', brand: 'lennox', years: [2017], month: 3 },
+    { model: 'GWB84-120IE-01', serial: '5824C01234', brand: 'lennox', years: [2024], month: 3 }
   ];
   for (const f of FAM) {
     const r = D.decode(lib, { model: f.model, serial: f.serial }), errs = [];

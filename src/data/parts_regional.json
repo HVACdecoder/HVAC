@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-30",
  "notes": "Regional/independent HVAC, plumbing-hydronic and hearth supply houses. 'brands' = names found on the distributor's own line card / brands page / manufacturer page given in 'how' (often parts & accessories, not necessarily equipment; stock varies by branch). brandIds map to app brand ids. statesVerified=false means the branch list could not be read (JS map / blocked): 'states' is then empty (see 'region', taken from the company's own description) or a best-known footprint that should be confirmed on the distributor's locator. country is US unless 'country' is given. Distributors marked type 'Factory-owned stores' are OEM channels.",
  "distributors": [
   {
@@ -2511,6 +2511,130 @@
    "how": "https://www.auersteel.com/brands",
    "note": "Wisconsin / Minnesota / North Dakota HVAC distributor: Carrier, Bryant, Weathermaker (formerly Payne) and AirQuest equipment with Totaline factory parts; also boilers (NTI, Burnham, Peerless, HTP, Slant/Fin), A. O. Smith/Takagi water heating, Gree and LG ductless.",
    "statesSource": "data/parts_branches.json (from https://www.auersteel.com/)"
+  },
+  {
+   "name": "Pacific Plumbing Supply",
+   "url": "https://www.pacificplumbing.com",
+   "states": [
+    "WA",
+    "MT"
+   ],
+   "statesVerified": true,
+   "region": "Washington (Puget Sound, Spokane) / Montana",
+   "type": "Plumbing / hydronic supply",
+   "brands": [
+    "Ariston Thermo - HTP",
+    "Beacon Morris (Mestek)",
+    "Bosch",
+    "ecobee",
+    "Fujitsu General",
+    "Hydrolevel",
+    "IBC",
+    "Intellihot",
+    "Midea",
+    "Modine",
+    "Navien",
+    "Noritz",
+    "Panasonic",
+    "Resideo",
+    "Reznor",
+    "Rheem",
+    "Ruud",
+    "Stiebel Eltron",
+    "Taco Comfort Solutions",
+    "tekmar",
+    "US Boiler",
+    "Weil-McLain",
+    "Z-Flex"
+   ],
+   "brandIds": [
+    "bosch",
+    "burnham",
+    "ecobee",
+    "fujitsu",
+    "honeywell",
+    "htp",
+    "midea",
+    "modine",
+    "navien",
+    "noritz",
+    "panasonic",
+    "reznor",
+    "rheem",
+    "stiebel-eltron",
+    "weil-mclain"
+   ],
+   "how": "https://www.pacificplumbing.com/Brands (site brand index, 216 brands; HVAC/hydronic names listed here) ; https://www.pacificplumbing.com/api/v1/dealers (site location finder data)",
+   "note": "Seattle-area plumbing and hydronic wholesaler (13 counter branches in WA and MT plus 'Pacific Green Room' decorative showrooms, which are not listed as branches). Brand index includes boilers (Weil-McLain, US Boiler, IBC, HTP, Bosch), water heaters (Rheem/Ruud, Navien, Noritz, Stiebel Eltron, Intellihot), Taco/tekmar controls, Fujitsu General and Midea ductless, Reznor/Modine unit heaters. Checked 2026-12-30.",
+   "statesSource": "https://www.pacificplumbing.com/api/v1/dealers (17 entries incl. 4 showrooms; checked 2026-12-30)"
+  },
+  {
+   "name": "The Granite Group",
+   "url": "https://www.thegranitegroup.com",
+   "states": [
+    "CT",
+    "MA",
+    "ME",
+    "NH",
+    "NY",
+    "VT"
+   ],
+   "statesVerified": true,
+   "region": "New England / northern New York",
+   "type": "Plumbing / HVAC / hydronic supply (Watsco)",
+   "brands": [
+    "Conforto",
+    "Custom Comfort",
+    "SpacePak",
+    "State",
+    "Viessmann"
+   ],
+   "brandIds": [
+    "aosmith",
+    "viessmann"
+   ],
+   "how": "https://www.thegranitegroup.com/s/content/ProductSpotlight ; https://www.thegranitegroup.com/s/content/product-catalog-library ; https://www.thegranitegroup.com/s/content/locations",
+   "note": "Plumbing, hydronic heating and HVAC wholesaler. Its site (2026-09-14) says it agreed to join Watsco and keeps its name, branches and leadership. Its former full line card PDF no longer loads and the new site's brand filter is script-only, so 'brands' lists only names on its product-spotlight and catalog pages (Viessmann boilers, State water heaters, SpacePak air-to-water heat pumps, Custom Comfort ductless, Conforto boilers); call the branch for other lines. 2026 additions per its site: Plattsburgh NY (Hynes Plumbing Supply), Sanford ME (P&E Supply), new Caribou ME branch.",
+   "statesSource": "https://www.thegranitegroup.com/s/content/locations (80 branches; checked 2026-12-30)"
+  },
+  {
+   "name": "Jackson Supply Company (Watsco)",
+   "url": null,
+   "states": [
+    "TX",
+    "LA",
+    "TN",
+    "AL",
+    "MS",
+    "OK",
+    "AZ"
+   ],
+   "statesVerified": false,
+   "region": "Texas / Gulf South / Sunbelt (about 25 locations)",
+   "type": "HVAC distributor (Watsco)",
+   "brands": [
+    "Amana",
+    "Goodman"
+   ],
+   "brandIds": [
+    "goodman"
+   ],
+   "how": "https://watsco.gcs-web.com/node/19366 (Watsco announcement, 2026-04-28)",
+   "note": "Goodman and Amana (Daikin Comfort Technologies) distributor with about 25 locations, bought by Watsco in 2026 (Watsco announced it 2026-04-28 and expected it to close in Q2). States are the markets Watsco named and are not verified from a branch list; no Jackson Supply website or locator was found, so no branches are listed. Not the same company as Jackson Systems.",
+   "statesSource": "https://watsco.gcs-web.com/node/19366 (markets named in Watsco's announcement)"
+  },
+  {
+   "name": "RSD (Refrigeration Supplies Distributor)",
+   "url": "https://www.rsd.net",
+   "states": [],
+   "statesVerified": false,
+   "region": "Western US (80 branches in 10 western states, per rsd.net)",
+   "type": "HVAC / refrigeration distributor",
+   "brands": [],
+   "brandIds": [],
+   "how": "https://www.rsd.net/llms.txt (company summary: 80 branches, 10 western states, 243 brands)",
+   "note": "HVAC/R parts and equipment wholesaler across the western US, including the Pacific Northwest. Its locations and brands pages sit behind a Cloudflare bot check (2026-12-23 and 2026-12-30), so states, branches and brands could not be read; use https://www.rsd.net/locations/ and https://www.rsd.net/brands/ in a browser.",
+   "statesSource": ""
   }
  ]
 }

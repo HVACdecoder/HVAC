@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-30",
  "note": "Official manufacturer pages only. lookup=null means no public lookup found. by: serial | model+serial | serial+zip | account.",
  "brands": [
   {
@@ -25,9 +25,9 @@
    "name": "Bryant",
    "family": "carrier",
    "lookup": {
-    "url": "https://www.bryant.com/en/us/warranty-lookup/",
+    "url": "https://www.bryant.com/en/us/current-owners/warranty-information/#warrantylookup",
     "by": "serial",
-    "note": "Serial + original-purchaser Yes/No."
+    "note": "Serial + original-purchaser Yes/No. Lookup form now sits on Bryant's warranty-information page (old /warranty-lookup/ redirects there)."
    },
    "register": {
     "url": "https://productregistration.bryant.com/Public/Home?brand=bryant"
@@ -146,7 +146,7 @@
     "url": "https://wtyprod.jci.com/jci/warranty/public/warrantyreg/index.html"
    },
    "policy": {
-    "url": "https://www.york.com/residential-equipment/warranty-and-registration/warranties"
+    "url": "https://york.bosch-hcgroup.com/residential-equipment/warranty-and-registration/warranties"
    },
    "phone": null,
    "note": "york.com residential pages may redirect to york.bosch-hcgroup.com (BHC Residential, Bosch-licensed)."
@@ -494,7 +494,7 @@
     "url": "https://www.airstagehvac.com/service-and-support/downloads/"
    },
    "phone": null,
-   "note": "Fujitsu US support now redirects to airstagehvac.com."
+   "note": "Fujitsu US support now redirects to airstagehvac.com (Fujitsu General is now part of the Paloma Rheem group). Lookup, registration and the distributor locator open behind a human-verification step."
   },
   {
    "id": "lg",
@@ -704,7 +704,7 @@
     "url": "https://www.takagi.com/support/warranty"
    },
    "phone": null,
-   "note": "Registration page returned HTTP 500 when checked 2026-12-19 and 2026-12-23 (still linked from Takagi's own FAQ)."
+   "note": "Registration page returned HTTP 500 when checked 2026-12-19, 2026-12-23 and 2026-12-30 (still linked from takagi.com/support/warranty); retry later or call Takagi."
   }
  ]
 }

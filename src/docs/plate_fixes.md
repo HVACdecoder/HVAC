@@ -1253,3 +1253,122 @@ Time to the first result (4× CPU throttle, 5 photos × 2 rounds): median 19.3 s
 the other photos are unchanged — run-to-run spread). Tests: `node scripts/test_decoders.js` (813), `site/test_worker.mjs` (14),
 `test_calcs.js`, `test_recalls.js`, `test_model_cross.js`, `test_barcode_classify.js`, every `site/test_*.py` UI suite (camera,
 codes_filter, favorites, learn, lineset, recalls_ui, sections, share, site_pwa, startup, wiring_ui), prtest `ui.py`–`ui4.py`: all pass.
+
+## 25. Weekly run 2026-12-30: Carrier-family product numbers, Mitsubishi revision marks, order numbers as the model, Rinnai serials one digit short
+
+**Why.** Four leftovers from the nightly notes, all cases where a wrong read won the vote:
+1. **Carrier-family product numbers.** Carrier / Bryant / Payne plates print blank places in the MODEL line as dashes:
+   `MODEL 58XX4C070V17 — — 20` next to `PRODUCT 58XX4C070V171220` (made-up). The service records use the PRODUCT number.
+   PaddleOCR read the MODEL line with the "20" after the dashes glued on (`58XX4C070V1720`). Backed by two close reads,
+   that read outvoted the single read of the full product number. Section 13's PRODUCT-line step could not help: it only adds
+   characters at the end of the picked model, and the glued read does not start the product number. The same happened when
+   the picked model was the MODEL line cut before the product's tail (`…V17` vs `…V17AA`, made-up shapes).
+2. **Mitsubishi revision marks.** Mitsubishi plates print a revision mark in angle brackets right after the MODEL line
+   (`MSZ-AB12NA4 <G>`, made-up). Read glued on (`MSZAB12NA4G`), the mark still fits the M-series format, which leaves the tail
+   open, so it could win and be shown as *sure*.
+3. **Order numbers read as the model.** Blower and water-heater stickers print a 12-digit order number / UPC large under the
+   model and serial (`Order Number 001234567890`, made-up). It is read several times and outvoted the real model. Because it
+   fits no format, the model field was left blank.
+4. **Rinnai serials one digit short.** Rinnai serials are always 10 characters, but the older year-month format allows 8–10
+   (`YYMM` + 4–6 digits). A read with a digit dropped fitted just as well and could win over the full read.
+
+**What changed (`app/decode-ui.js`).**
+- **`prodLonger`** (the scan step right after the model and serial are picked, before "how sure"). It applies to a model in a
+  Carrier or Lennox format: the plate brand is carrier/lennox, or there is no brand and the model fits one of them. A longer
+  model read is taken instead of the pick when all of these hold:
+  - It is a model read (not a barcode read), letters and digits only.
+  - It is the picked model with 1–6 more characters, either at its end or inside it where the dashes were. Inside means the
+    picked model's first 7+ characters start the read and the rest of the pick ends it (compared after look-alike folding).
+  - It fits a format of that brand that the library is reasonably sure of (not only a `low` one).
+  - Its reads weigh at least 2.4 together (one PaddleOCR read beside its label, or two ordinary reads).
+
+  The longest-backed such read wins. It is shown as *sure* only when two different reads saw it exactly; otherwise it is
+  *check* (`trace.levelWhy.model.prodLonger`). `trace.extended.model` records the change.
+- **`MITSU_MARK` / `unmark`.** These run together with `svcRef`, so they apply to every model read, including barcode reads.
+  A Mitsubishi model (M/S-series, P-series, MVZ) that ends in A + generation digit followed by `G` or `H`, or in `NA`/`WA`
+  followed by `G`, counts as the model without the mark. The rest must still fit a Mitsubishi format and be 8+ characters.
+  `…NAH` is left alone, because H after NA is a real suffix on some outdoor units.
+- **`chooseValue`, models (`upcLike`).** A bare 12/13-digit number (also with up to two look-alike letters) is dropped from the
+  model candidates whenever any other model read exists.
+- **`chooseValue`, serials (`SER_LEN`, `lenSplit`).** Sometimes the winning serial and a read one character longer or shorter
+  both fit the brand's format. When the brand always prints a fixed length (Rinnai: 10), the read with that length wins. It is
+  backed by both reads, and it is never more than *check*.
+- **Not changed: serial splits on other brands.** On the stored reads of every set, a serial that had a competing read one
+  character longer or shorter was the right pick in 33 of 45 cases; the competitor was right only once (the Rinnai case
+  above). Those splits are already held to *check* by the existing split-vote test.
+
+**Method.** Each rule can only act on a photo whose reads hold the pattern it looks for:
+- a longer Carrier/Lennox product read;
+- a glued Mitsubishi mark;
+- a 12/13-digit model read;
+- a Rinnai serial split by one character.
+
+Replaying the rules on the stored reads of every set found 15 job photos they could act on: 8 for the product-number step and
+8 for the other three rules, with one photo in both. It also found 1 photo at 510 px, and none in the HEIC set. real3 has no
+images in the kit, so it was not read.
+
+Each change was first read on its own (published build 5d8553d vs that change):
+- the affected photos, plus 5 random unaffected job photos for each change;
+- the 10 Lennox job photos with no stored read yet;
+- the Carrier-family HEIC (4) and 510 px (5) photos;
+- two fresh synthetic sets: seeds 20261310 ×2/family + 20261311 tilted ×1/family, and seeds 20261320 ×2/family + 20261321
+  tilted ×1/family, 45 each.
+
+The photos that changed were read again with both builds, and the repeats agreed. Neither change's rules found anything to act
+on in the other change's extra sets.
+
+Then the build with **both** changes was read on the union of the affected photos, 5 controls, the 510 px photo and a
+synthetic set (45). Every photo came out identical to the single-change build: same values, same *sure* / *check*. The two
+changes do not interact.
+
+**Results** (right / readable fields on the photos read; "ws" = wrong but shown as sure; published → both changes):
+| set | model | serial |
+|---|---|---|
+| owner job photos, rules can act (15) + 5 controls | 11/20 → 16/20 (ws 4 → 1) | 15/19 → 16/19 (ws 0 → 0) |
+| owner job photos, 5 more controls (product-number step) | 4/5 → 4/5 | 4/5 → 4/5 |
+| owner job photos, Lennox with no stored read (10) | 10/10 → 10/10 | 10/10 → 10/10 |
+| real2 HEIC, Carrier family (4; no photo for the other rules) | 3/4 → 3/4 (ws 0 → 0) | 3/3 → 3/3 |
+| 510 px set (6) | 1/5 → 1/5 | 0/5 → 0/5 |
+| synthetic, seed 20261310/11 (45) | 42/45 → 42/45 (ws 0 → 0) | 43/45 → 43/45 (ws 0 → 0) |
+| synthetic, seed 20261320/21 (45) | 43/45 → 43/45 (ws 0 → 0) | 41/45 → 41/45 (ws 0 → 0) |
+
+Across the real sets: 6 more fields right (5 models, 1 serial), and 3 fewer models shown as wrong-but-sure. Of the job photos
+that changed:
+- Two Carrier-family models that were wrong and shown as *sure* are now the full product number: one glued MODEL-line read, and
+  one MODEL line cut before the product's middle digits. One is now *sure*, the other *check*.
+- One *check*-wrong model, cut before its 4-letter tail, is now right (*check*).
+- One right *sure* model now carries its product tail and is *check* (still right).
+- The glued-mark Mitsubishi model went from wrong-and-sure to right and sure.
+- A blower-sticker model that the order number had kept out of the field is now filled in (right, *check*).
+- A Rinnai serial read one digit short (wrong, *check*) is now the full 10-character serial (right, *check*).
+
+Synthetic plates were identical photo by photo.
+
+Labels are not consistent here: two photos of the same Carrier plate are labelled once with the MODEL line and once with the
+PRODUCT number, so a stronger product read can still count as a miss on the other. One plate whose job label uses the MODEL
+line kept it, because its product-number read weighed under 2.4.
+
+**Timing.** Time to the first result (bench.py, 4× CPU throttle, 5 photos × 2 rounds per change, measured while other reads
+loaded the same 2 CPUs, so slower than usual and noisy):
+- product-number step: median 66.0 s → 58.8 s;
+- the other three rules: median 55.8 s → 47.8 s.
+
+Both steps work on reads already made, so no extra reading is added. The combined build was not timed separately.
+
+**Tests.**
+- Each change on its own: `node scripts/test_decoders.js` (813), `test_recalls.js` (7488), `test_calcs.js`,
+  `test_model_cross.js`, `test_barcode_classify.js`, `site/test_worker.mjs` (14), every `site/test_*.py` UI suite (camera,
+  codes_filter, favorites, learn, lineset, recalls_ui, sections, share, site_pwa, startup, wiring_ui), and prtest
+  `ui.py`–`ui4.py`: all pass. `test_camera.py` failed one check once under CPU load in each change's run, and passed 41/41
+  when re-run alone.
+- With both changes: `site/test_share.py` (28), `test_camera.py` (41), `test_learn.py` (32), `test_site_pwa.py` (32), and
+  prtest `ui.py`–`ui4.py`: all pass.
+- `site/test_barcode*.py` were not run: they are benchmark scripts that need a photo folder, not suite tests.
+
+**Still open.**
+- Carrier outdoor units labelled with the MODEL line while the plate's longer number is read (24ABB3-style, a labelling
+  convention question).
+- Bryant 2xx models whose product number is never read.
+- Lennox XC/XP models whose `-230-10` tail sits on the next PaddleOCR line.
+- The 31 Mitsubishi job photos labelled on 2026-12-30 have no stored reads yet; more glued `<G>`/`<H>` marks may be among them.
+- A Mitsubishi `…NA` model with `<H>` glued on can't be told from a real `…NAH` model by format alone.

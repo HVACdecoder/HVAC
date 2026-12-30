@@ -1,0 +1,341 @@
+{
+ "brands": [
+  {
+   "id": "lennox",
+   "name": "Lennox",
+   "model": [
+    {
+     "id": "lennox-boiler-gwm",
+     "label": "Lennox gas wall-mounted boiler (GWM)",
+     "type": "Gas wall-mounted boiler",
+     "re": "^(?<series>GWM)(?<input>050|075|100|150|200)(?<draft>I)(?<ign>E)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "GWM": "Gas-fired wall-mounted boiler"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "map": {
+        "050": "50,000 BTU/h",
+        "075": "75,000 BTU/h",
+        "100": "100,000 BTU/h",
+        "150": "150,000 BTU/h",
+        "200": "200,000 BTU/h"
+       }
+      },
+      "draft": {
+       "label": "Blower type",
+       "map": {
+        "I": "Induced draft blower"
+       }
+      },
+      "ign": {
+       "label": "Ignition",
+       "map": {
+        "E": "Electronic ignition"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Model Number Identification (Current Product), Form 210965, March 2025 - Boilers, p. 7-8 (https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf)",
+     "tests": [
+      {
+       "in": "GWM-150IE",
+       "fields": {
+        "Series": "Gas-fired wall-mounted boiler",
+        "Heating input": "150,000 BTU/h",
+        "Ignition": "Electronic ignition"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-boiler-gcwb",
+     "label": "Lennox gas combination boiler (GCWB)",
+     "type": "Gas combination (heat + domestic hot water) boiler",
+     "re": "^(?<series>GCWB)(?<afue>95)(?<cfg>[WF])(?<input>150|205)(?<rev>\\d{2})?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "GCWB": "Gas-fired combination hot water boiler"
+       }
+      },
+      "afue": {
+       "label": "AFUE",
+       "map": {
+        "95": "95%"
+       }
+      },
+      "cfg": {
+       "label": "Configuration",
+       "map": {
+        "W": "Wall hung",
+        "F": "Floor mount"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "map": {
+        "150": "150,000 BTU/h",
+        "205": "205,000 BTU/h"
+       }
+      },
+      "rev": {
+       "label": "Revision",
+       "map": {
+        "01": "1st generation"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Model Number Identification (Current Product), Form 210965, March 2025 - Boilers, p. 7-8 (https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf)",
+     "notes": "The capacity digits are the heating input; the DHW rating is listed separately in the spec sheet.",
+     "tests": [
+      {
+       "in": "GCWB95F-150-01",
+       "fields": {
+        "AFUE": "95%",
+        "Configuration": "Floor mount",
+        "Heating input": "150,000 BTU/h",
+        "Revision": "1st generation"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-boiler-gwb84",
+     "label": "Lennox gas cast-iron hot water boiler (GWB84)",
+     "type": "Gas hot water boiler",
+     "re": "^(?<series>GWB)(?<afue>84)(?<input>042|060|075|095|112|120|150|175|187|205|235|262|299)(?<draft>I)(?<ign>E)(?<rev>\\d{1,2})?",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "GWB": "Gas-fired hot water boiler"
+       }
+      },
+      "afue": {
+       "label": "AFUE",
+       "map": {
+        "84": "84%"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "map": {
+        "042": "42,000 BTU/h",
+        "060": "60,000 BTU/h",
+        "075": "75,000 BTU/h",
+        "095": "95,000 BTU/h",
+        "112": "112,000 BTU/h",
+        "120": "120,000 BTU/h",
+        "175": "175,000 BTU/h",
+        "187": "187,000 BTU/h",
+        "205": "205,000 BTU/h",
+        "235": "235,000 BTU/h",
+        "262": "262,000 BTU/h",
+        "299": "299,000 BTU/h",
+        "150": "140,000 BTU/h"
+       }
+      },
+      "draft": {
+       "label": "Draft type",
+       "map": {
+        "I": "Induced draft blower"
+       }
+      },
+      "ign": {
+       "label": "Ignition",
+       "map": {
+        "E": "Electronic ignition"
+       }
+      },
+      "rev": {
+       "label": "Revision",
+       "map": {
+        "01": "1st generation",
+        "1": "1st generation"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Model Number Identification (Current Product), Form 210965, March 2025 - Boilers, p. 7-8 (https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf)",
+     "notes": "Size 150 is listed as 140,000 BTU/h input in the Lennox table.",
+     "tests": [
+      {
+       "in": "GWB84-095IE-01",
+       "fields": {
+        "AFUE": "84%",
+        "Heating input": "95,000 BTU/h",
+        "Draft type": "Induced draft blower"
+       }
+      },
+      {
+       "in": "GWB84-150IE-01",
+       "fields": {
+        "Heating input": "140,000 BTU/h"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-boiler-gwb9",
+     "label": "Lennox 90% gas hot water boiler (GWB9)",
+     "type": "Gas hot water boiler",
+     "re": "^(?<series>GWB)(?<afue>9)(?<input>050|075|100)(?<draft>I)(?<ign>H)(?<rev>\\d)?$",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "GWB": "Gas-fired hot water boiler"
+       }
+      },
+      "afue": {
+       "label": "AFUE",
+       "map": {
+        "9": "90%"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "map": {
+        "050": "50,000 BTU/h",
+        "075": "75,000 BTU/h",
+        "100": "100,000 BTU/h"
+       }
+      },
+      "draft": {
+       "label": "Blower",
+       "map": {
+        "I": "Induced draft blower"
+       }
+      },
+      "ign": {
+       "label": "Ignition",
+       "map": {
+        "H": "Hot surface ignition"
+       }
+      },
+      "rev": {
+       "label": "Revision",
+       "map": {
+        "3": "3rd generation"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Model Number Identification (Current Product), Form 210965, March 2025 - Boilers, p. 7-8 (https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf)",
+     "tests": [
+      {
+       "in": "GWB9-100IH-3",
+       "fields": {
+        "AFUE": "90%",
+        "Heating input": "100,000 BTU/h",
+        "Ignition": "Hot surface ignition",
+        "Revision": "3rd generation"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-boiler-owb",
+     "label": "Lennox oil-fired hot water boiler (OWB)",
+     "type": "Oil hot water boiler",
+     "re": "^(?<series>OWB)(?<afue>86)(?<sec>[345])(?<rev>\\d{2})?$",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "OWB": "Oil-fired hot water boiler"
+       }
+      },
+      "afue": {
+       "label": "AFUE",
+       "map": {
+        "86": "86%"
+       }
+      },
+      "sec": {
+       "label": "Boiler sections",
+       "map": {
+        "3": "3 sections",
+        "4": "4 sections",
+        "5": "5 sections"
+       }
+      },
+      "rev": {
+       "label": "Revision",
+       "map": {
+        "01": "1st generation"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Model Number Identification (Current Product), Form 210965, March 2025 - Boilers, p. 7-8 (https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf)",
+     "tests": [
+      {
+       "in": "OWB86-4-01",
+       "fields": {
+        "AFUE": "86%",
+        "Boiler sections": "4 sections"
+       }
+      }
+     ]
+    },
+    {
+     "id": "lennox-boiler-gsb",
+     "label": "Lennox gas steam boiler (GSB)",
+     "type": "Gas steam boiler",
+     "re": "^(?<series>GSB)(?<afue>8)(?<input>075|112|150|187|225|262|299)(?<ign>E)",
+     "decode": {
+      "series": {
+       "label": "Series",
+       "map": {
+        "GSB": "Gas-fired steam boiler"
+       }
+      },
+      "afue": {
+       "label": "AFUE",
+       "map": {
+        "8": "80%"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "map": {
+        "075": "75,000 BTU/h",
+        "112": "112,000 BTU/h",
+        "150": "150,000 BTU/h",
+        "187": "187,000 BTU/h",
+        "225": "225,000 BTU/h",
+        "262": "262,000 BTU/h",
+        "299": "299,000 BTU/h"
+       }
+      },
+      "ign": {
+       "label": "Ignition",
+       "map": {
+        "E": "Electronic ignition"
+       }
+      }
+     },
+     "confidence": "high",
+     "source": "Lennox Model Number Identification (Current Product), Form 210965, March 2025 - Boilers, p. 7-8 (https://www.lennox.com/dA/d1bf319d00/ehb_model_id_r-454b-r32_2503.pdf)",
+     "tests": [
+      {
+       "in": "GSB8-187E",
+       "fields": {
+        "Series": "Gas-fired steam boiler",
+        "Heating input": "187,000 BTU/h"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

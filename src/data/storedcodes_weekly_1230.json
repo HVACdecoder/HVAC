@@ -1,0 +1,131 @@
+{
+ "stored": [
+  {
+   "equipmentIds": [
+    "mitsubishi-msz-hm-indoor-lamp"
+   ],
+   "prefixes": [
+    "MSZHM"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Indoor OPERATION INDICATOR lamp (failure mode recall)",
+   "how": [
+    "Power on. Hold OPERATION SELECT + TOO COOL on the remote and press RESET; release RESET and keep holding the other two 3 s until all LCD indicators show.",
+    "Aim at the unit and press STOP/OPERATE: blinking upper lamp = a stored failure. Lamp ON for 3 s before the blinks (no beep) = outdoor fault; otherwise indoor.",
+    "Indoor recall patterns: 1 blink every 0.5 s = room thermistor, 2 = coil thermistor, 3 = serial signal, 11 = indoor fan motor, 12 = indoor control memory.",
+    "Release: turn power off and on, then press RESET on the remote."
+   ],
+   "clear": [
+    "In recall mode press STOP/OPERATE, then the EMERGENCY OPERATION switch to delete the stored fault; then release recall."
+   ],
+   "notes": "Keeps the last abnormal condition until deleted. Always release recall mode afterwards.",
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-HM09-24NA-U1_Service_.pdf (9-2 Failure mode recall function; table of indoor unit failure mode recall)"
+  },
+  {
+   "equipmentIds": [
+    "trane-multispeed-comfortseek-aoc"
+   ],
+   "prefixes": [
+    "5TWR7",
+    "5TTR7",
+    "5TWX7",
+    "5TTX7"
+   ],
+   "status": "last-n",
+   "count": 20,
+   "where": "AOC board 7-segment display",
+   "how": [
+    "Quickly double-click the forced defrost button to enter history mode.",
+    "Display shows the number of stored codes, then the codes from oldest (01) to newest; 'no' means none stored.",
+    "Double-click the button again to exit."
+   ],
+   "notes": "Keeps the 20 most recent display codes (faults, lockouts, de-rates, AOC test modes, limp modes); oldest is overwritten.",
+   "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/ODR-SVN002G-EN_01222027.pdf (Status/Fault History Review, p. 29)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-vs-25vna8-24vna9"
+   ],
+   "prefixes": [
+    "25VNA8",
+    "24VNA9"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Amber STATUS LED on the outdoor AOC board",
+   "how": [
+    "Turn the outdoor unit OFF.",
+    "Clip-wire the force defrost connector (J2) on the board, then power ON.",
+    "The amber LED flashes the most recent highest-priority status code; the unit will not heat or cool while shorted.",
+    "Power down and remove the short when done."
+   ],
+   "notes": "Codes are kept through power loss.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/25VNA8-24VNA9-4SM.pdf (Status Code Recall Mode)"
+  },
+  {
+   "equipmentIds": [
+    "carrier-vs-r454b"
+   ],
+   "prefixes": [
+    "24VNA6",
+    "25VNA4"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Outdoor PCM matrix display",
+   "how": [
+    "Turn outdoor power OFF and clip-wire the Forced Defrost header pins.",
+    "Turn power ON: RECALL scrolls, then the stored code (RECALL only = nothing in the last 240 run hours).",
+    "Unit does not run during recall; power down and remove the clip when done (ends by itself after 15 min)."
+   ],
+   "notes": "Only the most recent highest-priority code from the last 240 run hours. If the UI lost communication, it keeps the base code with expansion 00.",
+   "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/24VNA6-25VNA4-3SM.pdf (Diagnostic Code Recall; Diagnostics Display)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-muz-hm-outdoor-led"
+   ],
+   "prefixes": [
+    "MUZHM"
+   ],
+   "status": "last-n",
+   "count": 1,
+   "where": "Indoor OPERATION INDICATOR lamp (failure mode recall)",
+   "how": [
+    "Power on. On the remote, hold OPERATION SELECT + TOO COOL and press RESET; release RESET, keep holding the other two 3 s until all LCD indicators show.",
+    "Aim at the indoor unit and press STOP/OPERATE: if the upper lamp blinks at 0.5 s intervals a failure is stored (3 s ON before the blinks = outdoor unit, no 3 s ON = indoor unit).",
+    "Count at least 2 cycles and look up the pattern in the recall table (recall patterns differ from the live LED table).",
+    "For more outdoor detail press TOO COOL to set 77°F (25°C) and read the blinks again.",
+    "Release: turn power off and on, then press RESET on the remote."
+   ],
+   "clear": [
+    "Enter recall again, press STOP/OPERATE, then press the EMERGENCY OPERATION switch to delete the stored fault; then release recall."
+   ],
+   "notes": "Stores the abnormal condition that occurred; it stays until deleted. Always release recall mode or the unit will not run properly.",
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MUZ-HM-NA-NAH-NA2_SERVICE_OBH747H.pdf (10-2 Failure mode recall function, p. 36-38)"
+  },
+  {
+   "equipmentIds": [
+    "mitsubishi-mxz-sm-smart-multi"
+   ],
+   "prefixes": [
+    "MXZSM36NAM",
+    "MXZSM48NAM",
+    "MXZSM60NAM",
+    "MXZSM42NAM"
+   ],
+   "status": "last-n",
+   "count": 10,
+   "where": "Outdoor multi-controller board LED1/LED2 via SW1",
+   "how": [
+    "Set SW1 on the outdoor multi-controller board to the history settings: No. 11 (SW1 1, 2, 4 ON) = history 1, the latest; up to No. 20 (SW1 3, 5 ON) = history 10, the oldest.",
+    "LED shows the address and the check / delay code alternately.",
+    "Settings No. 8-10 show abnormality-delay history; No. 21-22 show compressor run hours.",
+    "Return all SW1 contacts to OFF when done."
+   ],
+   "notes": "Holds 10 records including delay codes; record 1 is newest.",
+   "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/OCH789B.pdf (8-10 Outdoor unit functions, SW1 display table, p. 125-126)"
+  }
+ ]
+}
