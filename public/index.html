@@ -460,13 +460,16 @@ const brandNames=m=>{if(m._names)return m._names;const out=[];
   if(pm&&pm[2].includes(',')){out.push(pm[1].trim());for(const x of pm[2].split(','))out.push(x.trim())}
   else out.push(NAMEFIX[part]||(pm?pm[1].trim():part))}
  return m._names=[...new Set(out.map(x=>NAMEFIX[x]||x).filter(Boolean))]};
-function findManuals(text,kind,brand){
+// equipment filter on the Manuals tab (document "t" values; AC & heat pumps covers both)
+const MT={thermostat:'Thermostats',furnace:'Furnaces',ac_hp:'AC & heat pumps',air_handler:'Air handlers',coil:'Coils',ductless:'Ductless',packaged:'Packaged units',boiler:'Boilers',water_heater:'Water heaters',tankless:'Tankless',fireplace:'Fireplaces',generator:'Generators',heater:'Unit & wall heaters'};
+const mtOk=(m,t)=>!t||m.t===t||(t==='ac_hp'&&(m.t==='ac'||m.t==='heat_pump'));
+function findManuals(text,kind,brand,type){
  const mine=(window.OfflineDocs?OfflineDocs.mine():[]).map(m=>({b:'',bn:'My PDF',s:'Added by me',p:m.p||[],t:'',k:m.k,ti:m.ti,d:'',u:m.u}));
  const M2=mine.concat(M);
  const c=cleanM(text), toks=text.toLowerCase().split(/\s+/).filter(Boolean);
  if(!c)return M2.filter(m=>(!kind||m.k===kind||(kind==='owner'&&m.ko))&&(!brand||brandNames(m).includes(brand)));
  const out=[];
- for(const m of M2){if(kind&&m.k!==kind&&!(kind==='owner'&&m.ko))continue;if(brand&&!brandNames(m).includes(brand))continue;let sc=0;
+ for(const m of M2){if(kind&&m.k!==kind&&!(kind==='owner'&&m.ko))continue;if(brand&&!brandNames(m).includes(brand))continue;if(!mtOk(m,type))continue;let sc=0;
   for(const p of m.p){if(c.startsWith(p))sc=Math.max(sc,50+p.length);else if(c.length>=3&&p.startsWith(c))sc=Math.max(sc,30)}
   if(!sc){const hay=(m.bn+' '+m.b+' '+m.s+' '+m.ti+' '+m.d).toLowerCase();if(toks.every(t=>hay.includes(t)||cleanM(hay).includes(cleanM(t))))sc=10}
   if(sc)out.push([sc,m])}
@@ -530,22 +533,24 @@ function render(){
  } else {
   const KN={install:'Install',service:'Service manual',service_facts:'Service facts',parts:'Parts',wiring:'Wiring',product_data:'Product data',owner:'Owner manual'};
   h.push(text?'<h2>Manuals</h2>':`<h2>Manuals</h2><p class="meta">Type a model number, series or brand above. Links open the manufacturer's own PDFs.</p>`);
+  h.push(chips([[null,'All equipment'],...Object.entries(MT)],st.mt||null,'data-mt','scroll'));
   h.push(chips([[null,'All'],...Object.entries(KN)],st.mk,'data-mk','scroll'));
   // with a search typed, results come first and the saved list moves below them
   if(window.OfflineDocs&&!text)h.push(OfflineDocs.savedSection());
   if(!M){h.push('<p class="empty">Loading manual library…</p>')}
   else{
-   const found=(text||st.mb)?findManuals(text,st.mk,st.mb):[], byB={};
-   const cnt=window._manBrandCnt||(window._manBrandCnt=(()=>{const c={};for(const m of M)for(const n of brandNames(m))c[n]=(c[n]||0)+1;return c})());
+   const found=(text||st.mb||st.mt)?findManuals(text,st.mk,st.mb,st.mt):[], byB={};
+   const cntKey='_manBrandCnt_'+(st.mt||'all');
+   const cnt=window[cntKey]||(window[cntKey]=(()=>{const c={};for(const m of M)if(mtOk(m,st.mt))for(const n of brandNames(m))c[n]=(c[n]||0)+1;return c})());
    const mItems=Object.keys(cnt).sort((a,b)=>a.localeCompare(b)).map(b=>({value:b,name:b,label:`${b} (${cnt[b].toLocaleString()})`,selected:b===st.mb}));
    const mOpts=window.HVACFav?HVACFav.options(mItems):mItems.map(o=>`<option value="${esc(o.value)}" data-name="${esc(o.name)}"${o.selected?' selected':''}>${esc(o.label)}</option>`).join('');
    h.push(`<div class="fav-selrow"><label class="man-brand">Brand <select id="man-brand"><option value="">All brands</option>${mOpts}</select></label>${window.HVACFav?HVACFav.selectStar('man-brand'):''}</div>`);
-   if(!text&&!st.mb){
+   if(!text&&!st.mb&&!st.mt){
     h.push(`<p class="meta">${M.length.toLocaleString()} documents. Type a model number above (e.g. 4TWL9036, 59TN6, ML180, MSZ-GL), or pick a brand.</p>`);
    } else if(!found.length) h.push('<p class="empty">No manuals match. Try fewer characters of the model number (the series part, like 4TWL or GMVC96).</p>');
    else {
     for(const m of found.slice(0,300)){(byB[(m.bn||famName(m.b))+' '+m.s]??=[]).push(m)}
-    h.push(`<p class="meta">${found.length} document${found.length===1?'':'s'}${found.length>300?' (showing 300)':''}</p>`);
+    h.push(`<p class="meta">${found.length} document${found.length===1?'':'s'}${found.length>300?' (showing 300 — pick a brand or type a model to narrow it)':''}</p>`);
     for(const [g,ms] of Object.entries(byB))h.push(`<h3>${esc(g)}</h3><div class="links">${ms.map(manLink).join('')}</div>`);
    }
   }
@@ -629,6 +634,7 @@ view.addEventListener('click',ev=>{const el=ev.target.closest('button');if(!el)r
  else if(d.eq){const e=eqById[d.eq];st.eqFrom=st.rec?{rec:st.rec,q:q.value,brand:st.brand}:null;if(e)st.brand=e._b.id;st.eq=d.eq;st.rec=null;q.value='';render();scrollTo(0,0)}
  else if('type' in d){st.type=d.type||null;render()}
  else if('mk' in d){st.mk=d.mk||null;render()}
+ else if('mt' in d){st.mt=d.mt||null;if(st.mb&&M&&!M.some(m=>mtOk(m,st.mt)&&brandNames(m).includes(st.mb)))st.mb=null;render()}
  else if(d.mq){q.value=d.mq;render()}
  else if(d.tree){st.tree=d.tree;st.path=[];st.ans=[];st.stack=[];render();scrollTo(0,0)}
  else if(d.goto){(st.stack??=[]).push({tree:st.tree,path:[...st.path],ans:[...(st.ans||[])]});st.tree=d.goto;st.path=[];st.ans=[];render();scrollTo(0,0)}
