@@ -1954,11 +1954,26 @@ function valuesIn(text, kind, brand, pd) {
 const PLATE_WORD_IN = /DATE|ABOVE|BELOW|LEVEL|FEET|VOLT|PHASE|AMPS|MODEL|SERIAL|SERIE|NUMBER|CHARGE|INPUT|OUTPUT|PRESS|HERTZ|WATT|LISTED|ONLY|FURNACE|DESIGN|MOTOR|FUSE|BREAKER|CIRCUIT|REFRIG|MINIMUM|MAXIMUM/;
 const upcLike = v => /^[0-9OIDSGBZQ]{12,13}$/.test(v) && (v.match(/\d/g) || []).length >= v.length - 2;
 const SER_LEN = { rinnai: 10 };
+// Trane / American Standard serials since 2010: year, week, day (5 digits), 3 time characters, the assembly line, the
+// plant. On the Tyler (F) and Trenton (G) plates the line character (9th) is a digit or C/K/H/G/J/B — never A, S, T,
+// L, I, Z, O, D or Q — and the time characters never hold I, O, Q or Z. A read with one of those letters there saw a
+// digit ("…C4F" read as "…CAF", made-up): it counts as that digit (an L is left as read: it can as well be a C). The format
+// itself allows any letter there, so the look-alike fixes could not tell.
+const TRANE_LINE = { A: '4', S: '5', T: '7', I: '1', Z: '2', O: '0', D: '0', Q: '0' }, TRANE_TIME = { I: '1', O: '0', Q: '0', Z: '2' };
+function traneSer(v) {
+  if (!/^\d{5}[A-Z0-9]{4}[FG]$/.test(v)) return v;
+  let s = v.slice(0, 5);
+  for (let i = 5; i < 8; i++) s += TRANE_TIME[v[i]] || v[i];
+  return s + (TRANE_LINE[v[8]] || v[8]) + v[9];
+}
 const oneInserted = (a, b) => { if (a.length < b.length) [a, b] = [b, a]; if (a.length !== b.length + 1) return false; for (let i = 0; i < a.length; i++) if (a.slice(0, i) + a.slice(i + 1) === b) return true; return false; };
 function chooseValue(kind, reads, brand, pd, avoid) {
   const av = avoid ? canon(HVACDecoder.clean(avoid)) : null;
   const rs = reads.map(r => ({ ...r, v: HVACDecoder.clean(r.v || '') }))
     .filter(r => r.v.length >= 5 && r.v.length <= 22 && hasDigit(r.v) && canon(r.v) !== av && !PLATE_WORD_IN.test(r.v));
+  // (a Trane serial read with a letter where only a digit is printed: the read counts as the digit — "sure" still
+  // needs two reads that saw the digit itself)
+  if (kind === 'serial' && brand === 'trane') for (const r of rs) { const t = traneSer(r.v); if (t !== r.v) { r.traneFrom = r.v; r.v = t; } }
   // A bare 12/13-digit number (a UPC / EAN or order number printed by the sticker's barcode, also with a look-alike
   // letter or two) is never the model when any other model read is there: blower and water-heater stickers print it
   // large and it is read several times, so it out-voted the real model, which then was only offered.
@@ -1967,6 +1982,7 @@ function chooseValue(kind, reads, brand, pd, avoid) {
   const cands = new Map();
   for (const r of rs) {
     const fx = fixConfusions(kind, r.v, brand, rs.filter(x => x !== r).map(x => x.v), pd);
+    if (kind === 'serial' && brand === 'trane') fx.v = traneSer(fx.v);
     for (const v of new Set([r.v, fx.v])) { const o = cands.get(v), cost = v !== r.v ? fx.cost || 0 : 0; if (!o) cands.set(v, { v, from: v !== r.v ? r.v : null, cost }); else o.cost = Math.min(o.cost, cost); }
   }
   const score = c => {
@@ -1998,6 +2014,7 @@ function chooseValue(kind, reads, brand, pd, avoid) {
       tally[best.v[i]] = (tally[best.v[i]] || 0) + 0.01;
       voted += Object.entries(tally).sort((a, b) => b[1] - a[1])[0][0];
     }
+    if (kind === 'serial' && brand === 'trane') voted = traneSer(voted);
     if (voted !== best.v) {
       const vc = score({ v: voted, from: best.v });
       if (vc.fit >= best.fit && (kind !== 'serial' || dateFit(voted, brand, pd) >= dateFit(best.v, brand, pd))) { list.unshift(vc); best = vc; }

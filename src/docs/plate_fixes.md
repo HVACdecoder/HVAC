@@ -1372,3 +1372,39 @@ Both steps work on reads already made, so no extra reading is added. The combine
 - Lennox XC/XP models whose `-230-10` tail sits on the next PaddleOCR line.
 - The 31 Mitsubishi job photos labelled on 2026-12-30 have no stored reads yet; more glued `<G>`/`<H>` marks may be among them.
 - A Mitsubishi `…NA` model with `<H>` glued on can't be told from a real `…NAH` model by format alone.
+
+## 26. Nightly run 2026-12-31: Trane serials read with a letter where only a digit is printed
+
+**Why.** Trane / American Standard serials since 2010 are 10 characters: year, week and day (5 digits), three
+"time" characters, the assembly line, the plant letter (`20417MXC4F`, made-up). The library's format allows any letter
+or digit in characters 6–9, so a read with `A` for `4` in the 9th place (`…MXCAF`) fitted just as well as the right
+read and could win the vote; the look-alike fixes could not tell either. On the owner's labelled Trane plates
+(about 120 serials from the Tyler `F` and Trenton `G` plants), the 9th character was always a digit or one of
+C, K, H, G, J, B, and the 6th–8th never held I, O, Q or Z.
+
+**What changed (`app/decode-ui.js`).** `traneSer` (in `chooseValue`, serials, brand `trane` only): a read of the
+form 5 digits + 4 characters + `F`/`G` counts with its 9th character read as a digit when it is A→4, S→5, T→7, I→1,
+Z→2, O/D/Q→0 (an `L` is left as read: it can as well be a misread C), and with I/O/Q/Z in characters 6–8 read as
+1/0/0/2. The look-alike-fixed candidates and the character vote are folded the same way. *Sure* still needs two reads
+that saw the value exactly as printed, so a fold alone never makes a value *sure*. Other plants (`V`, `M`, …) and other
+brands are untouched.
+
+**Method.** The change can only act on a Trane-brand serial read with one of those letters in those places. Every
+Trane-family job photo was read tonight with the published build except 36 whose stored reads showed no such read,
+(5 photos with no such read were kept as controls): 93 photos, including the 20 Trane-family plates labelled tonight. The photos whose reads
+(texts, serial reads) held such a value (19 job photos, 4 photos at 510 px, none in the HEIC set) and the controls were
+read with this build. All 15 Trane HEIC photos and all 16 Trane photos at 510 px were read with the published build.
+Synthetic plates: a fresh set (seeds 20261330 ×2/family + 20261331 tilted ×1/family, 45); the generator's Trane serials
+now follow the same line alphabet on F/G plants. Only its 3 Trane plates can change; they and 3 other plates were read
+with both builds.
+
+**Results** (right / readable fields on the photos read; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos, Trane family (93) | 83/92 → 83/92 (ws 0 → 0) | 83/92 → 84/92 (ws 0 → 0) |
+| real2 HEIC, Trane (15) | 13/15 → 13/15 (ws 0 → 0) | 15/15 → 15/15 (ws 0 → 0) |
+| 510 px set, Trane (16) | 7/15 → 7/15 (ws 0 → 0) | 11/15 → 11/15 (ws 0 → 0) |
+| synthetic (6 of 45: 3 Trane + 3 others) | 5/6 → 5/6 (ws 0 → 0) | 5/6 → 5/6 (ws 0 → 0) |
+
+One serial went from wrong (*check*) to right (*check*). Two more wrong *check* serials changed value but stayed wrong
+(another character in the same serial was misread). No field got worse, and *sure* / *check* did not change on any photo.
