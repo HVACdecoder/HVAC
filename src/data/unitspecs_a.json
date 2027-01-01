@@ -1,0 +1,7844 @@
+{
+ "entries": [
+  {
+   "id": "carrier-59sc5b",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "59SC5B Comfort",
+   "type": "furnace",
+   "prefixes": [
+    "59SC5B"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "026E14--10",
+        "175",
+        "375",
+        "970",
+        "#18: 970"
+       ],
+       [
+        "040E14--10",
+        "155",
+        "560",
+        "1000",
+        "#18: 1000"
+       ],
+       [
+        "040E17--12",
+        "160",
+        "520",
+        "1075",
+        "#18: 1075"
+       ],
+       [
+        "060E14--12",
+        "200",
+        "820",
+        "1165",
+        "#18: 1165"
+       ],
+       [
+        "060E17--16",
+        "315",
+        "870",
+        "1580",
+        "#18: 1580"
+       ],
+       [
+        "080E17--16",
+        "370",
+        "1155",
+        "1625",
+        "#18: 1625"
+       ],
+       [
+        "120E24--22",
+        "290",
+        "1825",
+        "2240",
+        "#18: 2240"
+       ],
+       [
+        "140E24--22",
+        "380",
+        "1890",
+        "2230",
+        "#18: 2230"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/59SC5B-05SI.pdf",
+    "page": 49
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "2.8-3.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/59SC5B-05SI.pdf",
+    "page": 23
+   },
+   "readings": {
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/59SC5B-05SI.pdf",
+    "page": 53
+   }
+  },
+  {
+   "id": "carrier-58sc0b",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "58SC0B / 58SC1B Comfort 80%",
+   "type": "furnace",
+   "prefixes": [
+    "58SC0B",
+    "58SC1B"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "045M14--12",
+        "175",
+        "530",
+        "1095",
+        "#18: 1095"
+       ],
+       [
+        "045M17--14",
+        "210",
+        "505",
+        "1285",
+        "#18: 1285"
+       ],
+       [
+        "070M14--12",
+        "180",
+        "965",
+        "1115",
+        "#18: 1115"
+       ],
+       [
+        "070M17--12",
+        "155",
+        "950",
+        "1160",
+        "#18: 1160"
+       ],
+       [
+        "070M17--16",
+        "235",
+        "1170",
+        "1700",
+        "#18: 1700"
+       ],
+       [
+        "070M21--16",
+        "210",
+        "1110",
+        "1820",
+        "#18: 1820"
+       ],
+       [
+        "110M21--20",
+        "420",
+        "1675",
+        "2070",
+        "#18: 2350"
+       ],
+       [
+        "110M24--20",
+        "400",
+        "1800",
+        "2005",
+        "#18: 2005"
+       ],
+       [
+        "135M24--20",
+        "290",
+        "1640",
+        "1925",
+        "#18: 1925"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/58SC0B-01SI.pdf",
+    "page": 24
+   },
+   "gas": {
+    "manifold": {
+     "ng": "3.2-3.8"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/58SC0B-01SI.pdf",
+    "page": 33
+   },
+   "readings": {
+    "limits": [
+     "Blocked vent shutoff switch (BVSS): manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/58SC0B-01SI.pdf",
+    "page": 31
+   }
+  },
+  {
+   "id": "carrier-59tp6c",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "59TP6C Performance",
+   "type": "furnace",
+   "prefixes": [
+    "59TP6C"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Low heat",
+       "High heat",
+       "Low cool",
+       "High cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "040V14--10",
+        "-",
+        "370",
+        "570",
+        "725",
+        "1035",
+        "#25: 1035"
+       ],
+       [
+        "040V17--12",
+        "205",
+        "350",
+        "550",
+        "760",
+        "1095",
+        "#25: 1105"
+       ],
+       [
+        "060V14--12",
+        "175",
+        "625",
+        "915",
+        "805",
+        "1155",
+        "#25: 1155"
+       ],
+       [
+        "060V17--16",
+        "345",
+        "575",
+        "880",
+        "1095",
+        "1565",
+        "#25: 1565"
+       ],
+       [
+        "100V21--20",
+        "340",
+        "1220",
+        "1590",
+        "1490",
+        "2170",
+        "#25: 2170"
+       ],
+       [
+        "100V21--22",
+        "525",
+        "1035",
+        "1585",
+        "1480",
+        "2085",
+        "#25: 2250"
+       ],
+       [
+        "120V24--22",
+        "165",
+        "1395",
+        "1870",
+        "1535",
+        "2100",
+        "#25: 2130"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/59TP6C-02SI.pdf",
+    "page": 49
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.2-3.8 / low 1.3-1.7"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/59TP6C-02SI.pdf",
+    "page": 23
+   }
+  },
+  {
+   "id": "carrier-59sc2d",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "59SC2D Comfort",
+   "type": "furnace",
+   "prefixes": [
+    "59SC2D"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "040E14--10",
+        "950",
+        "735",
+        "545",
+        "565",
+        "230"
+       ],
+       [
+        "040E17--12",
+        "950",
+        "720",
+        "630",
+        "520",
+        "315"
+       ],
+       [
+        "060E14--12",
+        "1000",
+        "840",
+        "610",
+        "930",
+        "390"
+       ],
+       [
+        "060E17--14",
+        "1135",
+        "940",
+        "675",
+        "735",
+        "485"
+       ],
+       [
+        "080E17--16",
+        "1320",
+        "930",
+        "730",
+        "1125",
+        "375"
+       ],
+       [
+        "080E21--20",
+        "1760",
+        "1370",
+        "1120",
+        "1200",
+        "875"
+       ],
+       [
+        "100E21--20",
+        "1800",
+        "1410",
+        "1115",
+        "1455",
+        "900"
+       ],
+       [
+        "100E21--22",
+        "2005",
+        "1915",
+        "1570",
+        "1435",
+        "1225"
+       ],
+       [
+        "120E24--20",
+        "1790",
+        "1150",
+        "970",
+        "1495",
+        "730"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/09/59SC2D-03SI.pdf",
+    "page": 54
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.6",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "2.8-3.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/09/59SC2D-03SI.pdf",
+    "page": 24
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/09/59SC2D-03SI.pdf",
+    "page": 49
+   }
+  },
+  {
+   "id": "carrier-58sb0a",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "58SB0A / 58SB1A Comfort 80%",
+   "type": "furnace",
+   "prefixes": [
+    "58SB0A",
+    "58SB1A"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "045E14--12",
+        "1080",
+        "855",
+        "600",
+        "540",
+        "415"
+       ],
+       [
+        "045E17--12",
+        "1215",
+        "955",
+        "745",
+        "580",
+        "320"
+       ],
+       [
+        "070E14--12",
+        "1070",
+        "765",
+        "520",
+        "960",
+        "315"
+       ],
+       [
+        "070E17--12",
+        "1005",
+        "800",
+        "605",
+        "790",
+        "385"
+       ],
+       [
+        "070E17--16",
+        "1515",
+        "1250",
+        "1090",
+        "1005",
+        "915"
+       ],
+       [
+        "070E21--16",
+        "1545",
+        "1290",
+        "935",
+        "1135",
+        "775"
+       ],
+       [
+        "090E17--14",
+        "1210",
+        "1140",
+        "845",
+        "1065",
+        "750"
+       ],
+       [
+        "090E21--16",
+        "1445",
+        "1235",
+        "1050",
+        "1255",
+        "845"
+       ],
+       [
+        "090E21--20",
+        "1980",
+        "1685",
+        "1095",
+        "1455",
+        "915"
+       ],
+       [
+        "090E24--20",
+        "1960",
+        "1625",
+        "1000",
+        "1320",
+        "845"
+       ],
+       [
+        "110E21--20",
+        "2040",
+        "1335",
+        "1140",
+        "1715",
+        "990"
+       ],
+       [
+        "110E24--20",
+        "2005",
+        "1235",
+        "980",
+        "1740",
+        "820"
+       ]
+      ]
+     },
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter) (cont.)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "135E24--20",
+        "1810",
+        "1485",
+        "1335",
+        "1560",
+        "1025"
+       ],
+       [
+        "155E24--20",
+        "1965",
+        "1605",
+        "1210",
+        "1810",
+        "835"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/58SB0A-05SI.pdf",
+    "page": 13
+   },
+   "gas": {
+    "manifold": {
+     "ng": "3.2-3.8"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/58SB0A-05SI.pdf",
+    "page": 27
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/58SB0A-05SI.pdf",
+    "page": 25
+   }
+  },
+  {
+   "id": "carrier-58su0a",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "58SU0A Ultra Low NOx 80%",
+   "type": "furnace",
+   "prefixes": [
+    "58SU0A"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "040E17--12",
+        "1370",
+        "905",
+        "450",
+        "720",
+        "250"
+       ],
+       [
+        "060E17--16",
+        "1545",
+        "1290",
+        "1115",
+        "790",
+        "940"
+       ],
+       [
+        "080E21--20",
+        "1990",
+        "1675",
+        "1330",
+        "1100",
+        "815"
+       ],
+       [
+        "100E21--20",
+        "2005",
+        "1595",
+        "1265",
+        "1715",
+        "950"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/58SU0A-06SI.pdf",
+    "page": 12
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.6"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed). Manifold set from the orifice/manifold tables for heat value and altitude.",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/58SU0A-06SI.pdf",
+    "page": 21
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/58SU0A-06SI.pdf",
+    "page": 20
+   }
+  },
+  {
+   "id": "carrier-59su5a",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "59SU5A Ultra Low NOx",
+   "type": "furnace",
+   "prefixes": [
+    "59SU5A"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "040E17--12",
+        "1211",
+        "836",
+        "543",
+        "668",
+        "326"
+       ],
+       [
+        "060E17--16",
+        "1515",
+        "1310",
+        "940",
+        "1050",
+        "765"
+       ],
+       [
+        "080E21--20",
+        "2025",
+        "1460",
+        "1310",
+        "1620",
+        "570"
+       ],
+       [
+        "100E21--20",
+        "2065",
+        "1515",
+        "1040",
+        "1730",
+        "475"
+       ],
+       [
+        "100E21--22",
+        "2025",
+        "1510",
+        "1270",
+        "1730",
+        "445"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/59SU5A-05SI.pdf",
+    "page": 22
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.6"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed). Manifold set from the orifice/manifold tables for heat value and altitude.",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/59SU5A-05SI.pdf",
+    "page": 45
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "limits": [
+     "Limit switch: auto reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/59SU5A-05SI.pdf",
+    "page": 51
+   }
+  },
+  {
+   "id": "bryant-915sb",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Bryant",
+   "series": "915SB Legacy",
+   "type": "furnace",
+   "prefixes": [
+    "915SB"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "30026E14",
+        "175",
+        "375",
+        "970",
+        "#18: 970"
+       ],
+       [
+        "30040E14",
+        "155",
+        "560",
+        "1000",
+        "#18: 1000"
+       ],
+       [
+        "36040E17",
+        "160",
+        "520",
+        "1075",
+        "#18: 1075"
+       ],
+       [
+        "36060E14",
+        "200",
+        "820",
+        "1165",
+        "#18: 1165"
+       ],
+       [
+        "48060E17",
+        "315",
+        "870",
+        "1580",
+        "#18: 1580"
+       ],
+       [
+        "48080E17",
+        "370",
+        "1155",
+        "1625",
+        "#18: 1625"
+       ],
+       [
+        "66120E24",
+        "290",
+        "1825",
+        "2240",
+        "#18: 2240"
+       ],
+       [
+        "66140E24",
+        "380",
+        "1890",
+        "2230",
+        "#18: 2230"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/II915SB-05.pdf",
+    "page": 49
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "2.8-3.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/II915SB-05.pdf",
+    "page": 23
+   },
+   "readings": {
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/II915SB-05.pdf",
+    "page": 53
+   }
+  },
+  {
+   "id": "bryant-916sb",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Bryant",
+   "series": "916SB",
+   "type": "furnace",
+   "prefixes": [
+    "916SB"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Low cool",
+       "High cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "30026M14",
+        "175",
+        "375",
+        "630",
+        "970",
+        "#18: 970"
+       ],
+       [
+        "30040M14",
+        "155",
+        "560",
+        "690",
+        "1000",
+        "#18: 1000"
+       ],
+       [
+        "36040M17",
+        "160",
+        "520",
+        "730",
+        "1075",
+        "#18: 1075"
+       ],
+       [
+        "36060M14",
+        "200",
+        "",
+        "820",
+        "1165",
+        "#18: 1165"
+       ],
+       [
+        "48060M17",
+        "315",
+        "870",
+        "1175",
+        "1580",
+        "#18: 1580"
+       ],
+       [
+        "48080M17",
+        "370",
+        "1155",
+        "1145",
+        "1625",
+        "#18: 1625"
+       ],
+       [
+        "66120M24",
+        "290",
+        "1825",
+        "1525",
+        "2240",
+        "#18: 2240"
+       ],
+       [
+        "66140M24",
+        "380",
+        "1890",
+        "1500",
+        "2230",
+        "#18: 2230"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/II916SB-01.pdf",
+    "page": 47
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "2.8-3.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/II916SB-01.pdf",
+    "page": 21
+   }
+  },
+  {
+   "id": "bryant-800sb",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Bryant",
+   "series": "800SB / 801SB Legacy 80%",
+   "type": "furnace",
+   "prefixes": [
+    "800SB",
+    "801SB"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "36045M14",
+        "175",
+        "530",
+        "1095",
+        "#18: 1095"
+       ],
+       [
+        "42045M17",
+        "210",
+        "505",
+        "1285",
+        "#18: 1285"
+       ],
+       [
+        "36070M14",
+        "180",
+        "965",
+        "1115",
+        "#18: 1115"
+       ],
+       [
+        "36070M17",
+        "155",
+        "950",
+        "1160",
+        "#18: 1160"
+       ],
+       [
+        "48070M17",
+        "235",
+        "1170",
+        "1700",
+        "#18: 1700"
+       ],
+       [
+        "48070M21",
+        "210",
+        "1110",
+        "1820",
+        "#18: 1820"
+       ],
+       [
+        "60090M24",
+        "265",
+        "1295",
+        "1980",
+        "#18: 1980"
+       ],
+       [
+        "60110M21",
+        "420",
+        "1675",
+        "2070",
+        "#18: 2350"
+       ],
+       [
+        "60110M24",
+        "400",
+        "1800",
+        "2005",
+        "#18: 2005"
+       ],
+       [
+        "60135M24",
+        "290",
+        "1640",
+        "1925",
+        "#18: 1925"
+       ],
+       [
+        "60155M24",
+        "290",
+        "1775",
+        "1985",
+        "#18: 1985"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/II800SB-01.pdf",
+    "page": 24
+   },
+   "gas": {
+    "manifold": {
+     "ng": "3.2-3.8"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/II800SB-01.pdf",
+    "page": 33
+   },
+   "readings": {
+    "limits": [
+     "Blocked vent shutoff switch (BVSS): manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0F/II800SB-01.pdf",
+    "page": 31
+   }
+  },
+  {
+   "id": "bryant-830sb",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Bryant",
+   "series": "830SB Legacy Ultra Low NOx 80%",
+   "type": "furnace",
+   "prefixes": [
+    "830SB"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Low cool",
+       "High cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "36040M17",
+        "300",
+        "540",
+        "865",
+        "1275",
+        "#18: 1415"
+       ],
+       [
+        "48060M17",
+        "340",
+        "915",
+        "1185",
+        "1635",
+        "#18: 1845"
+       ],
+       [
+        "60080M21",
+        "330",
+        "1270",
+        "1370",
+        "2080",
+        "#18: 2365"
+       ],
+       [
+        "60100M21",
+        "425",
+        "1665",
+        "1435",
+        "2110",
+        "#18: 2290"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/II830SB-03.pdf",
+    "page": 21
+   },
+   "gas": {
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed). Manifold set from the orifice/manifold tables for heat value and altitude.",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/II830SB-03.pdf",
+    "page": 27
+   }
+  },
+  {
+   "id": "payne-pg80esa",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Payne",
+   "series": "PG80ESA / PG80ESL",
+   "type": "furnace",
+   "prefixes": [
+    "PG80ESA",
+    "PG80ESL"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "36045A",
+        "1080",
+        "855",
+        "600",
+        "540",
+        "415"
+       ],
+       [
+        "36045B",
+        "1215",
+        "955",
+        "745",
+        "580",
+        "320"
+       ],
+       [
+        "36070A",
+        "1070",
+        "765",
+        "520",
+        "960",
+        "315"
+       ],
+       [
+        "36070B",
+        "1005",
+        "800",
+        "605",
+        "790",
+        "385"
+       ],
+       [
+        "48070B",
+        "1515",
+        "1250",
+        "1090",
+        "1005",
+        "915"
+       ],
+       [
+        "48070C",
+        "1545",
+        "1290",
+        "935",
+        "1135",
+        "775"
+       ],
+       [
+        "42090B",
+        "1210",
+        "1140",
+        "845",
+        "1065",
+        "750"
+       ],
+       [
+        "48090C",
+        "1445",
+        "1235",
+        "1050",
+        "1255",
+        "845"
+       ],
+       [
+        "60090C",
+        "1980",
+        "1685",
+        "1095",
+        "1455",
+        "915"
+       ],
+       [
+        "60090D",
+        "1960",
+        "1625",
+        "1000",
+        "1320",
+        "845"
+       ],
+       [
+        "60110C",
+        "2040",
+        "1335",
+        "1140",
+        "1715",
+        "990"
+       ],
+       [
+        "60110D",
+        "2005",
+        "1235",
+        "980",
+        "1740",
+        "820"
+       ]
+      ]
+     },
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter) (cont.)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "60135D",
+        "1810",
+        "1485",
+        "1335",
+        "1560",
+        "1025"
+       ],
+       [
+        "60155D",
+        "1965",
+        "1605",
+        "1210",
+        "1810",
+        "835"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/IM-PG80ESA-05.pdf",
+    "page": 13
+   },
+   "gas": {
+    "manifold": {
+     "ng": "3.2-3.8"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/IM-PG80ESA-05.pdf",
+    "page": 27
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/IM-PG80ESA-05.pdf",
+    "page": 25
+   }
+  },
+  {
+   "id": "payne-pg95esa",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Payne",
+   "series": "PG95ESA",
+   "type": "furnace",
+   "prefixes": [
+    "PG95ESA"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Black",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "30026A",
+        "950",
+        "895",
+        "630",
+        "435",
+        "375",
+        "235"
+       ],
+       [
+        "30040A",
+        "1010",
+        "",
+        "805",
+        "595",
+        "555",
+        "365"
+       ],
+       [
+        "36040B",
+        "1120",
+        "",
+        "745",
+        "320",
+        "470",
+        "270"
+       ],
+       [
+        "36060A",
+        "1330",
+        "",
+        "990",
+        "570",
+        "810",
+        "345"
+       ],
+       [
+        "42060B",
+        "1665",
+        "",
+        "1085",
+        "920",
+        "860",
+        "460"
+       ],
+       [
+        "48080B",
+        "1855",
+        "",
+        "1310",
+        "935",
+        "1185",
+        "-"
+       ],
+       [
+        "60080C",
+        "2125",
+        "",
+        "1480",
+        "1270",
+        "1130",
+        "895"
+       ],
+       [
+        "60100C",
+        "2105",
+        "",
+        "1690",
+        "1325",
+        "1580",
+        "1110"
+       ],
+       [
+        "66120D",
+        "2310",
+        "",
+        "1640",
+        "1260",
+        "1860",
+        "710"
+       ],
+       [
+        "66140D",
+        "",
+        "",
+        "1705",
+        "1325",
+        "1990",
+        "470"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/IM-PG95ESA-04.pdf",
+    "page": 51
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/IM-PG95ESA-04.pdf",
+    "page": 22,
+    "manifold": {
+     "ng": "2.8-3.8"
+    }
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/IM-PG95ESA-04.pdf",
+    "page": 47
+   }
+  },
+  {
+   "id": "payne-pg92esa",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Payne",
+   "series": "PG92ESA",
+   "type": "furnace",
+   "prefixes": [
+    "PG92ESA"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "30040A",
+        "950",
+        "735",
+        "545",
+        "565",
+        "230"
+       ],
+       [
+        "36040B",
+        "950",
+        "720",
+        "630",
+        "520",
+        "315"
+       ],
+       [
+        "36060A",
+        "1000",
+        "840",
+        "610",
+        "930",
+        "390"
+       ],
+       [
+        "42060B",
+        "1135",
+        "940",
+        "675",
+        "735",
+        "485"
+       ],
+       [
+        "48080B",
+        "1320",
+        "930",
+        "730",
+        "1125",
+        "375"
+       ],
+       [
+        "60080C",
+        "1760",
+        "1370",
+        "1120",
+        "1200",
+        "875"
+       ],
+       [
+        "60100C",
+        "1800",
+        "1410",
+        "1115",
+        "1455",
+        "900"
+       ],
+       [
+        "60120D",
+        "1790",
+        "1150",
+        "970",
+        "1495",
+        "730"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/IM-PG92ESA-04.pdf",
+    "page": 54
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "2.8-3.8"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/IM-PG92ESA-04.pdf",
+    "page": 23
+   },
+   "readings": {
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/IM-PG92ESA-04.pdf",
+    "page": 49
+   }
+  },
+  {
+   "id": "payne-pg80msa",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Payne",
+   "series": "PG80MSA / PG80MSLA",
+   "type": "furnace",
+   "prefixes": [
+    "PG80MSA",
+    "PG80MSL"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "36045A",
+        "175",
+        "530",
+        "1095",
+        "#18: 1095"
+       ],
+       [
+        "42045B",
+        "210",
+        "505",
+        "1285",
+        "#18: 1285"
+       ],
+       [
+        "36070A",
+        "180",
+        "965",
+        "1115",
+        "#18: 1115"
+       ],
+       [
+        "36070B",
+        "155",
+        "950",
+        "1160",
+        "#18: 1160"
+       ],
+       [
+        "48070B",
+        "235",
+        "1170",
+        "1700",
+        "#18: 1700"
+       ],
+       [
+        "48070C",
+        "210",
+        "1110",
+        "1820",
+        "#18: 1820"
+       ],
+       [
+        "60110C",
+        "420",
+        "1675",
+        "2070",
+        "#18: 2350"
+       ],
+       [
+        "60110D",
+        "400",
+        "1800",
+        "2005",
+        "#18: 2005"
+       ],
+       [
+        "60135D",
+        "290",
+        "1640",
+        "1925",
+        "#18: 1925"
+       ],
+       [
+        "60155D",
+        "290",
+        "1775",
+        "1985",
+        "#18: 1985"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/IM-PG80MSAA-02.pdf",
+    "page": 24
+   },
+   "gas": {
+    "manifold": {
+     "ng": "3.2-3.8"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/IM-PG80MSAA-02.pdf",
+    "page": 33
+   },
+   "readings": {
+    "limits": [
+     "Blocked vent shutoff switch (BVSS): manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/IM-PG80MSAA-02.pdf",
+    "page": 31
+   }
+  },
+  {
+   "id": "payne-pg95esu",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Payne",
+   "series": "PG95ESU Ultra Low NOx",
+   "type": "furnace",
+   "prefixes": [
+    "PG95ESU"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "36040B",
+        "1211",
+        "836",
+        "543",
+        "668",
+        "326"
+       ],
+       [
+        "48060B",
+        "1515",
+        "1310",
+        "940",
+        "1050",
+        "765"
+       ],
+       [
+        "60080C",
+        "2025",
+        "1460",
+        "1310",
+        "1620",
+        "570"
+       ],
+       [
+        "60100C",
+        "2065",
+        "1515",
+        "1040",
+        "1730",
+        "475"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/IM-PG95ESU-05.pdf",
+    "page": 22
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.6"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed). Manifold set from the orifice/manifold tables for heat value and altitude.",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/IM-PG95ESU-05.pdf",
+    "page": 45
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "limits": [
+     "Limit switch: auto reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/IM-PG95ESU-05.pdf",
+    "page": 51
+   }
+  },
+  {
+   "id": "icp-n80msn",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N80MSN / N80MSL",
+   "type": "furnace",
+   "prefixes": [
+    "N80MSN",
+    "N80MSL"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Low cool",
+       "High cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "0451412",
+        "175",
+        "530",
+        "775",
+        "1095",
+        "#18: 1095"
+       ],
+       [
+        "0451714",
+        "210",
+        "505",
+        "905",
+        "1285",
+        "#18: 1285"
+       ],
+       [
+        "0701412",
+        "180",
+        "965",
+        "760",
+        "1115",
+        "#18: 1115"
+       ],
+       [
+        "0701712",
+        "155",
+        "950",
+        "800",
+        "1160",
+        "#18: 1160"
+       ],
+       [
+        "0701716",
+        "235",
+        "1170",
+        "1245",
+        "1700",
+        "#18: 1700"
+       ],
+       [
+        "0702116",
+        "210",
+        "1110",
+        "1190",
+        "1820",
+        "#18: 1820"
+       ],
+       [
+        "0902120",
+        "325",
+        "1450",
+        "1560",
+        "2115",
+        "#18: 2315"
+       ],
+       [
+        "0902420",
+        "265",
+        "1295",
+        "1370",
+        "1980",
+        "#18: 1980"
+       ],
+       [
+        "1102120",
+        "420",
+        "1675",
+        "1495",
+        "2070",
+        "#18: 2350"
+       ],
+       [
+        "1102420",
+        "400",
+        "1800",
+        "1420",
+        "2005",
+        "#18: 2005"
+       ],
+       [
+        "1352420",
+        "290",
+        "1640",
+        "1370",
+        "1925",
+        "#18: 1925"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/N80MSNL3-01SI.pdf",
+    "page": 25
+   },
+   "gas": {
+    "manifold": {
+     "ng": "3.2-3.8"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/N80MSNL3-01SI.pdf",
+    "page": 34
+   }
+  },
+  {
+   "id": "icp-n95esn",
+   "brands": [
+    "icp",
+    "carrier"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N95ESN",
+   "type": "furnace",
+   "prefixes": [
+    "N95ESN"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "0261410",
+        "175",
+        "375",
+        "970",
+        "#18: 970"
+       ],
+       [
+        "0401410",
+        "155",
+        "560",
+        "1000",
+        "#18: 1000"
+       ],
+       [
+        "0401712",
+        "160",
+        "520",
+        "1075",
+        "#18: 1075"
+       ],
+       [
+        "0601412",
+        "200",
+        "820",
+        "1165",
+        "#18: 1165"
+       ],
+       [
+        "0601716",
+        "315",
+        "870",
+        "1580",
+        "#18: 1580"
+       ],
+       [
+        "0801716",
+        "370",
+        "1155",
+        "1625",
+        "#18: 1625"
+       ],
+       [
+        "1202422",
+        "290",
+        "1825",
+        "2240",
+        "#18: 2240"
+       ],
+       [
+        "1402422",
+        "380",
+        "1890",
+        "2230",
+        "#18: 2230"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/00/N95ESN-05SI.pdf",
+    "page": 49
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "2.8-3.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/00/N95ESN-05SI.pdf",
+    "page": 23
+   },
+   "readings": {
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/00/N95ESN-05SI.pdf",
+    "page": 53
+   }
+  },
+  {
+   "id": "icp-n92esn",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N92ESN",
+   "type": "furnace",
+   "prefixes": [
+    "N92ESN"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "0401410",
+        "950",
+        "735",
+        "545",
+        "565",
+        "230"
+       ],
+       [
+        "0401712",
+        "950",
+        "720",
+        "630",
+        "520",
+        "315"
+       ],
+       [
+        "0601412",
+        "1000",
+        "840",
+        "610",
+        "930",
+        "390"
+       ],
+       [
+        "0601714",
+        "1135",
+        "940",
+        "675",
+        "735",
+        "485"
+       ],
+       [
+        "0801716",
+        "1320",
+        "930",
+        "730",
+        "1125",
+        "375"
+       ],
+       [
+        "0802120",
+        "1760",
+        "1370",
+        "1120",
+        "1200",
+        "875"
+       ],
+       [
+        "1002120",
+        "1800",
+        "1410",
+        "1115",
+        "1455",
+        "900"
+       ],
+       [
+        "1002122",
+        "2005",
+        "1915",
+        "1570",
+        "1435",
+        "1225"
+       ],
+       [
+        "1202420",
+        "1790",
+        "1150",
+        "970",
+        "1495",
+        "730"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/07/N92ESN-04SI.pdf",
+    "page": 53
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "2.8-3.8"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/07/N92ESN-04SI.pdf",
+    "page": 23
+   },
+   "readings": {
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/07/N92ESN-04SI.pdf",
+    "page": 48
+   }
+  },
+  {
+   "id": "icp-n96msn",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N96MSN (Series B)",
+   "type": "furnace",
+   "prefixes": [
+    "N96MSN"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Low cool",
+       "High cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "0261410",
+        "175",
+        "375",
+        "630",
+        "970",
+        "#18: 970"
+       ],
+       [
+        "0401410",
+        "155",
+        "560",
+        "690",
+        "1000",
+        "#18: 1000"
+       ],
+       [
+        "0401712",
+        "160",
+        "520",
+        "730",
+        "1075",
+        "#18: 1075"
+       ],
+       [
+        "0601412",
+        "200",
+        "775",
+        "",
+        "1165",
+        "#18: 1165"
+       ],
+       [
+        "0601716",
+        "315",
+        "870",
+        "1175",
+        "1580",
+        "#18: 1580"
+       ],
+       [
+        "0801716",
+        "370",
+        "1155",
+        "1145",
+        "1625",
+        "#18: 1625"
+       ],
+       [
+        "1202422",
+        "290",
+        "1825",
+        "1525",
+        "2240",
+        "#18: 2240"
+       ],
+       [
+        "1402422",
+        "380",
+        "1890",
+        "1500",
+        "2230",
+        "#18: 2230"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/02/N96MSN3-01SI.pdf",
+    "page": 47
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.6",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "2.8-3.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/02/N96MSN3-01SI.pdf",
+    "page": 21
+   }
+  },
+  {
+   "id": "icp-n92msn",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N92MSN (Series B)",
+   "type": "furnace",
+   "prefixes": [
+    "N92MSN"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Low cool",
+       "High cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "0401412",
+        "195",
+        "560",
+        "765",
+        "1090",
+        "#18: 1090"
+       ],
+       [
+        "0401712",
+        "140",
+        "590",
+        "755",
+        "1100",
+        "#18: 1100"
+       ],
+       [
+        "0601412",
+        "320",
+        "950",
+        "880",
+        "1285",
+        "#18: 1285"
+       ],
+       [
+        "0601714",
+        "200",
+        "750",
+        "950",
+        "1340",
+        "#18: 1340"
+       ],
+       [
+        "0801716",
+        "270",
+        "",
+        "1180",
+        "1680",
+        "#18: 1790"
+       ],
+       [
+        "0802120",
+        "275",
+        "",
+        "1325",
+        "1890",
+        "#18: 1890"
+       ],
+       [
+        "1202420",
+        "355",
+        "1680",
+        "1340",
+        "1930",
+        "#18: 1930"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/09/N92MSN3-01SI.pdf",
+    "page": 47
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.6",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "2.8-3.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/09/N92MSN3-01SI.pdf",
+    "page": 21
+   }
+  },
+  {
+   "id": "icp-n96vsn",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N96VSN (Series B)",
+   "type": "furnace",
+   "prefixes": [
+    "N96VSN"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Low cool",
+       "High cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "0401410",
+        "-",
+        "550",
+        "690",
+        "990",
+        "#25: 990"
+       ],
+       [
+        "0401712",
+        "205",
+        "550",
+        "760",
+        "1095",
+        "#25: 1105"
+       ],
+       [
+        "0601412",
+        "175",
+        "805",
+        "",
+        "1155",
+        "#25: 1155"
+       ],
+       [
+        "0601716",
+        "345",
+        "880",
+        "1095",
+        "1565",
+        "#25: 1565"
+       ],
+       [
+        "1002120",
+        "400",
+        "1560",
+        "1515",
+        "2115",
+        "#25: 2120"
+       ],
+       [
+        "1202422",
+        "350",
+        "1820",
+        "1545",
+        "2100",
+        "#25: 2245"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0D/N96VSN2-03SI.pdf",
+    "page": 50
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed). Manifold set from the orifice/manifold tables for heat value and altitude.",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0D/N96VSN2-03SI.pdf",
+    "page": 24
+   }
+  },
+  {
+   "id": "icp-n80msu",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N80MSU Ultra Low NOx",
+   "type": "furnace",
+   "prefixes": [
+    "N80MSU"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "0401712",
+        "300",
+        "455",
+        "1275",
+        "#18: 1415"
+       ],
+       [
+        "0601716",
+        "340",
+        "750",
+        "1635",
+        "#18: 1845"
+       ],
+       [
+        "0802120",
+        "330",
+        "1270",
+        "2080",
+        "#18: 2365"
+       ],
+       [
+        "1002120",
+        "425",
+        "1590",
+        "2110",
+        "#18: 2290"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/N80MSU-01SI.pdf",
+    "page": 20
+   },
+   "gas": {
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed). Manifold set from the orifice/manifold tables for heat value and altitude.",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/N80MSU-01SI.pdf",
+    "page": 26
+   }
+  },
+  {
+   "id": "icp-n95esu",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N95ESU Ultra Low NOx",
+   "type": "furnace",
+   "prefixes": [
+    "N95ESU"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "0401712",
+        "1211",
+        "836",
+        "543",
+        "668",
+        "326"
+       ],
+       [
+        "0601716",
+        "1515",
+        "1310",
+        "940",
+        "1050",
+        "765"
+       ],
+       [
+        "0802120",
+        "2025",
+        "1460",
+        "1310",
+        "1620",
+        "570"
+       ],
+       [
+        "1002120",
+        "2065",
+        "1515",
+        "1040",
+        "1730",
+        "475"
+       ],
+       [
+        "1002122",
+        "2025",
+        "1510",
+        "1270",
+        "1730",
+        "445"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/44001460200.pdf",
+    "page": 22
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.6"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed). Manifold set from the orifice/manifold tables for heat value and altitude.",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/44001460200.pdf",
+    "page": 45
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "limits": [
+     "Limit switch: auto reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/44001460200.pdf",
+    "page": 51
+   }
+  },
+  {
+   "id": "icp-n80vsl",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N80VSL (Series B)",
+   "type": "furnace",
+   "prefixes": [
+    "N80VSL"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Heat",
+       "Low cool",
+       "High cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "0451412",
+        "185",
+        "595",
+        "850",
+        "1220",
+        "#25: 1345"
+       ],
+       [
+        "0701412",
+        "220",
+        "980",
+        "910",
+        "1245",
+        "#25: 1340"
+       ],
+       [
+        "0701716",
+        "245",
+        "1150",
+        "1190",
+        "1680",
+        "#25: 1680"
+       ],
+       [
+        "0901716",
+        "340",
+        "1070",
+        "1020",
+        "1480",
+        "#25: 1480"
+       ],
+       [
+        "1102122",
+        "375",
+        "1710",
+        "1535",
+        "2120",
+        "#25: 2345"
+       ],
+       [
+        "1352422",
+        "340",
+        "1765",
+        "1470",
+        "2105",
+        "#25: 2330"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/N80VSL2-01SI.pdf",
+    "page": 24
+   },
+   "gas": {
+    "manifold": {
+     "ng": "3.2-3.8"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0A/N80VSL2-01SI.pdf",
+    "page": 33
+   }
+  },
+  {
+   "id": "carrier-58tn0a",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "58TN0A / 58TN1A Infinity 80%",
+   "type": "furnace",
+   "prefixes": [
+    "58TN0A",
+    "58TN1A"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; cooling airflow set by setup switches SW2-1, SW2-2, SW2-3 (1.5 to 6 tons at 350 CFM/ton); SW1-5 ON raises it to 400 CFM/ton",
+    "steps": [
+     "Pick the SW2-1/2/3 combination for the outdoor unit tonnage (Fig. 14 / Table 13)",
+     "Turn SW1-5 ON for 400 CFM per ton if wanted",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/58TN0A-02SI.pdf",
+    "page": 31
+   },
+   "gas": {
+    "manifold": {
+     "ng": "high 3.2-3.8 / low 1.4-1.7"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/58TN0A-02SI.pdf",
+    "page": 28
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "limits": [
+     "Blocked vent shutoff switch (BVSS): manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/58TN0A-02SI.pdf",
+    "page": 26
+   }
+  },
+  {
+   "id": "carrier-58tn0b",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "58TN0B / 58TN1B Infinity 80%",
+   "type": "furnace",
+   "prefixes": [
+    "58TN0B",
+    "58TN1B"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; with an Infinity/Evolution control airflow is set by the wall control, otherwise by the furnace control setup; the manual lists constant CFM for each airflow setting by model",
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Pick the airflow setting that gives that CFM for the furnace model (tables in the manual)",
+     "Confirm static pressure is within the listed range and heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/58TN0B-03SI.pdf",
+    "page": 27
+   },
+   "gas": {
+    "manifold": {
+     "ng": "high 3.2-3.8 / low 1.4-1.7"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/58TN0B-03SI.pdf",
+    "page": 36
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/58TN0B-03SI.pdf",
+    "page": 34
+   }
+  },
+  {
+   "id": "carrier-59tn6c",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "59TN6C Infinity",
+   "type": "furnace",
+   "prefixes": [
+    "59TN6C"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; with an Infinity/Evolution control airflow is set by the wall control, otherwise by the furnace control setup; the manual lists constant CFM for each airflow setting by model",
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Pick the airflow setting that gives that CFM for the furnace model (tables in the manual)",
+     "Confirm static pressure is within the listed range and heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/59TN6C-04SI.pdf",
+    "page": 52
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.2-3.8 / low 1.3-1.7"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/59TN6C-04SI.pdf",
+    "page": 25
+   }
+  },
+  {
+   "id": "bryant-926tb",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Bryant",
+   "series": "926TB Preferred",
+   "type": "furnace",
+   "prefixes": [
+    "926TB"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; cooling airflow set by DIP switches SW2-6, SW2-7, SW2-8 on the furnace control (SW2-3/4/5 set low-cool and continuous fan; SW1 sets heat options)",
+    "tables": [
+     {
+      "title": "Cooling CFM at 0.5 in. w.c. by SW2-8 / SW2-7 / SW2-6 (0 = OFF, 1 = ON)",
+      "head": [
+       "Unit size",
+       "000",
+       "001",
+       "010",
+       "011",
+       "100",
+       "101",
+       "110",
+       "111"
+      ],
+      "rows": [
+       [
+        "30040V14",
+        "1030",
+        "445",
+        "625",
+        "840",
+        "1030",
+        "1030",
+        "1030",
+        "1030"
+       ],
+       [
+        "36040V17",
+        "1105",
+        "400",
+        "620",
+        "835",
+        "1050",
+        "1105",
+        "1105",
+        "1105"
+       ],
+       [
+        "36060V14",
+        "1075",
+        "445",
+        "670",
+        "875",
+        "1075",
+        "1115",
+        "1115",
+        "1115"
+       ],
+       [
+        "42060V17",
+        "1190",
+        "210",
+        "540",
+        "785",
+        "1010",
+        "1190",
+        "1475",
+        "1475"
+       ],
+       [
+        "48080V17",
+        "1470",
+        "360",
+        "595",
+        "860",
+        "1055",
+        "1245",
+        "1470",
+        "1655"
+       ],
+       [
+        "60080V21",
+        "1750",
+        "440",
+        "765",
+        "920",
+        "1145",
+        "1340",
+        "1750",
+        "2005"
+       ],
+       [
+        "60100V21",
+        "1700",
+        "405",
+        "690",
+        "890",
+        "1075",
+        "1315",
+        "1700",
+        "2005"
+       ],
+       [
+        "66100V21",
+        "1820",
+        "-",
+        "-",
+        "975",
+        "1210",
+        "1455",
+        "1820",
+        "1985"
+       ],
+       [
+        "66120V24",
+        "1885",
+        "505",
+        "785",
+        "1020",
+        "1230",
+        "1475",
+        "1885",
+        "2100"
+       ]
+      ]
+     }
+    ],
+    "notes": "Factory default cooling setting is shown in the manual as the Clg Default row.",
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Find the SW2-8/7/6 combination whose CFM at measured static is closest",
+     "Set low-stage cooling and continuous fan with SW2-5/4/3",
+     "Check rise in heating is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/II926TB-04.pdf",
+    "page": 21
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.2-3.8 / low 1.3-1.7"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/II926TB-04.pdf",
+    "page": 27
+   },
+   "readings": {
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/II926TB-04.pdf",
+    "page": 52
+   }
+  },
+  {
+   "id": "bryant-926tc",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Bryant",
+   "series": "926TC Preferred",
+   "type": "furnace",
+   "prefixes": [
+    "926TC"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Low heat",
+       "High heat",
+       "Low cool",
+       "High cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "30040V14",
+        "-",
+        "370",
+        "570",
+        "725",
+        "1035",
+        "#25: 1035"
+       ],
+       [
+        "36040V17",
+        "205",
+        "350",
+        "550",
+        "760",
+        "1095",
+        "#25: 1105"
+       ],
+       [
+        "36060V14",
+        "175",
+        "625",
+        "915",
+        "805",
+        "1155",
+        "#25: 1155"
+       ],
+       [
+        "48060V17",
+        "345",
+        "575",
+        "880",
+        "1095",
+        "1565",
+        "#25: 1565"
+       ],
+       [
+        "60080V21",
+        "270",
+        "835",
+        "1180",
+        "1500",
+        "2110",
+        "#25: 2110"
+       ],
+       [
+        "60100V21",
+        "340",
+        "1220",
+        "1590",
+        "1490",
+        "2170",
+        "#25: 2170"
+       ],
+       [
+        "66100V21",
+        "525",
+        "1035",
+        "1585",
+        "1480",
+        "2085",
+        "#25: 2250"
+       ],
+       [
+        "66120V24",
+        "165",
+        "1395",
+        "1870",
+        "1535",
+        "2100",
+        "#25: 2130"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/II926TC-03.pdf",
+    "page": 48
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.2-3.8 / low 1.3-1.7"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/II926TC-03.pdf",
+    "page": 23
+   }
+  },
+  {
+   "id": "bryant-986tc",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Bryant",
+   "series": "986TC Evolution",
+   "type": "furnace",
+   "prefixes": [
+    "986TC"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; cooling airflow set by DIP switches SW2-6, SW2-7, SW2-8 on the furnace control (SW2-3/4/5 set low-cool and continuous fan; SW1 sets heat options)",
+    "tables": [
+     {
+      "title": "Cooling CFM at 0.5 in. w.c. by SW2-8 / SW2-7 / SW2-6 (0 = OFF, 1 = ON)",
+      "head": [
+       "Unit size",
+       "000",
+       "001",
+       "010",
+       "011",
+       "100",
+       "101",
+       "110",
+       "111"
+      ],
+      "rows": [
+       [
+        "42060C17",
+        "530",
+        "530",
+        "705",
+        "935",
+        "1120",
+        "1285",
+        "1280",
+        "1280"
+       ],
+       [
+        "42080C17",
+        "520",
+        "520",
+        "700",
+        "910",
+        "1100",
+        "1275",
+        "1310",
+        "1310"
+       ],
+       [
+        "60080C21",
+        "750",
+        "750",
+        "960",
+        "1070",
+        "1235",
+        "1400",
+        "1755",
+        "1755"
+       ],
+       [
+        "66100C21",
+        "715",
+        "715",
+        "905",
+        "1090",
+        "1310",
+        "1470",
+        "1840",
+        "2140"
+       ],
+       [
+        "66120C24",
+        "915",
+        "705",
+        "915",
+        "1115",
+        "1295",
+        "1495",
+        "1825",
+        "2135"
+       ]
+      ]
+     }
+    ],
+    "notes": "Factory default cooling setting is shown in the manual as the Clg Default row.",
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Find the SW2-8/7/6 combination whose CFM at measured static is closest",
+     "Set low-stage cooling and continuous fan with SW2-5/4/3",
+     "Check rise in heating is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/II986TC-01.pdf",
+    "page": 52
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.2-3.8 / low 1.3-1.7"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/II986TC-01.pdf",
+    "page": 23
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/II986TC-01.pdf",
+    "page": 51
+   }
+  },
+  {
+   "id": "payne-pg96vtab",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Payne",
+   "series": "PG96VTAB",
+   "type": "furnace",
+   "prefixes": [
+    "PG96VTA"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Low heat",
+       "High heat",
+       "Low cool",
+       "High cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "30040A",
+        "-",
+        "370",
+        "570",
+        "725",
+        "1035",
+        "#25: 1035"
+       ],
+       [
+        "36040B",
+        "205",
+        "350",
+        "550",
+        "760",
+        "1095",
+        "#25: 1105"
+       ],
+       [
+        "36060A",
+        "175",
+        "625",
+        "915",
+        "805",
+        "1155",
+        "#25: 1155"
+       ],
+       [
+        "48060B",
+        "345",
+        "575",
+        "880",
+        "1095",
+        "1565",
+        "#25: 1565"
+       ],
+       [
+        "60100C",
+        "340",
+        "1220",
+        "1590",
+        "1490",
+        "2170",
+        "#25: 2170"
+       ],
+       [
+        "66120D",
+        "165",
+        "1395",
+        "1870",
+        "1535",
+        "2100",
+        "#25: 2130"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/08/IM-PG96VTAB-01.pdf",
+    "page": 48
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.2-3.8 / low 1.3-1.7"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/08/IM-PG96VTAB-01.pdf",
+    "page": 23
+   }
+  },
+  {
+   "id": "payne-pg96vat",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Payne",
+   "series": "PG96VAT",
+   "type": "furnace",
+   "prefixes": [
+    "PG96VAT"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; cooling airflow set by DIP switches SW2-6, SW2-7, SW2-8 on the furnace control (SW2-3/4/5 set low-cool and continuous fan; SW1 sets heat options)",
+    "tables": [
+     {
+      "title": "Cooling CFM at 0.5 in. w.c. by SW2-8 / SW2-7 / SW2-6 (0 = OFF, 1 = ON)",
+      "head": [
+       "Unit size",
+       "000",
+       "001",
+       "010",
+       "011",
+       "100",
+       "101",
+       "110",
+       "111"
+      ],
+      "rows": [
+       [
+        "30040",
+        "905",
+        "440",
+        "630",
+        "850",
+        "905",
+        "905",
+        "905",
+        "905"
+       ],
+       [
+        "42060",
+        "1190",
+        "210",
+        "540",
+        "785",
+        "1010",
+        "1190",
+        "1475",
+        "1475"
+       ],
+       [
+        "48080",
+        "1610",
+        "-",
+        "555",
+        "815",
+        "1025",
+        "1180",
+        "1410",
+        "1610"
+       ],
+       [
+        "60080",
+        "1750",
+        "440",
+        "765",
+        "920",
+        "1145",
+        "1340",
+        "1750",
+        "2005"
+       ],
+       [
+        "60100",
+        "1700",
+        "405",
+        "690",
+        "890",
+        "1075",
+        "1315",
+        "1700",
+        "2005"
+       ],
+       [
+        "66120",
+        "1800",
+        "480",
+        "765",
+        "935",
+        "1145",
+        "1370",
+        "1800",
+        "2010"
+       ]
+      ]
+     }
+    ],
+    "notes": "Factory default cooling setting is shown in the manual as the Clg Default row.",
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Find the SW2-8/7/6 combination whose CFM at measured static is closest",
+     "Set low-stage cooling and continuous fan with SW2-5/4/3",
+     "Check rise in heating is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/IM-PG96VAT-13.pdf",
+    "page": 30
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5 min (0.16 psig); 14.0 max (0.5 psig)"
+    },
+    "manifold": {
+     "ng": "high 3.2-3.8 / low 1.3-1.7"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/IM-PG96VAT-13.pdf",
+    "page": 66
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/IM-PG96VAT-13.pdf",
+    "page": 64
+   }
+  },
+  {
+   "id": "icp-g96vtn",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "F96VTN / G96VTN (Series B)",
+   "type": "furnace",
+   "prefixes": [
+    "F96VTN",
+    "G96VTN"
+   ],
+   "airflow": {
+    "method": "ECM blower with numbered airflow settings selected on the furnace control; table shows CFM at the factory-default settings",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. at default settings (with filter)",
+      "head": [
+       "Unit size",
+       "Cont. fan",
+       "Low heat",
+       "High heat",
+       "Low cool",
+       "High cool",
+       "Top setting"
+      ],
+      "rows": [
+       [
+        "0401410",
+        "-",
+        "370",
+        "570",
+        "725",
+        "1035",
+        "#25: 1035"
+       ],
+       [
+        "0401712",
+        "205",
+        "350",
+        "550",
+        "760",
+        "1095",
+        "#25: 1105"
+       ],
+       [
+        "0601412",
+        "175",
+        "625",
+        "915",
+        "805",
+        "1155",
+        "#25: 1155"
+       ],
+       [
+        "0601716",
+        "345",
+        "575",
+        "880",
+        "1095",
+        "1565",
+        "#25: 1565"
+       ],
+       [
+        "0802120",
+        "270",
+        "835",
+        "1180",
+        "1500",
+        "2110",
+        "#25: 2110"
+       ],
+       [
+        "1002120",
+        "340",
+        "1220",
+        "1590",
+        "1490",
+        "2170",
+        "#25: 2170"
+       ],
+       [
+        "1002122",
+        "525",
+        "1035",
+        "1585",
+        "1480",
+        "2085",
+        "#25: 2250"
+       ],
+       [
+        "1202422",
+        "165",
+        "1395",
+        "1870",
+        "1535",
+        "2100",
+        "#25: 2130"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static, then find the airflow setting number whose CFM matches the target",
+     "Select that setting for cooling on the furnace control (see manual for the selection method)",
+     "Confirm heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/06/FG96VTN2-03SI.pdf",
+    "page": 48
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.8",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.2-3.8 / low 1.3-1.7"
+    },
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/06/FG96VTN2-03SI.pdf",
+    "page": 23
+   }
+  },
+  {
+   "id": "carrier-59mn7c",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "59MN7C Infinity 98",
+   "type": "furnace",
+   "prefixes": [
+    "59MN7C"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; with an Infinity/Evolution control airflow is set by the wall control, otherwise by the furnace control setup; the manual lists constant CFM for each airflow setting by model",
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Pick the airflow setting that gives that CFM for the furnace model (tables in the manual)",
+     "Confirm static pressure is within the listed range and heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/59MN7C-03SI.pdf",
+    "page": 47
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.6",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.2-3.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/59MN7C-03SI.pdf",
+    "page": 22
+   }
+  },
+  {
+   "id": "bryant-987mc",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Bryant",
+   "series": "987MC Evolution",
+   "type": "furnace",
+   "prefixes": [
+    "987MC"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; with an Infinity/Evolution control airflow is set by the wall control, otherwise by the furnace control setup; the manual lists constant CFM for each airflow setting by model",
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Pick the airflow setting that gives that CFM for the furnace model (tables in the manual)",
+     "Confirm static pressure is within the listed range and heating rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/II987MC-04.pdf",
+    "page": 47
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.6",
+     "lp": "12-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.2-3.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/II987MC-04.pdf",
+    "page": 22
+   }
+  },
+  {
+   "id": "icp-g9mae",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "F9MAE / G9MAE",
+   "type": "furnace",
+   "prefixes": [
+    "F9MAE",
+    "G9MAE"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; cooling airflow set by A/C setup switches (SW2), continuous fan by SW3; SW1-5 / SW4-3 select CFM per ton (350 / 400 nominal)",
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Pick the airflow setting that gives that CFM for the furnace model (tables in the manual)",
+     "Confirm static pressure is within the listed range and heating rise is within the nameplate range"
+    ],
+    "notes": "Cooling and heating air delivery table (Table 6) gives CFM by switch setting.",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0E/44004470004.pdf",
+    "page": 18
+   },
+   "gas": {
+    "manifold": {
+     "ng": "maximum heat 3.2 minimum (set max and min heat from the manifold pressure tables)"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0E/44004470004.pdf",
+    "page": 6
+   },
+   "readings": {
+    "flameSensor": "4.0-6.0 µA DC nominal; below 0.5 µA check sensor / replace control",
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0E/44004470004.pdf",
+    "page": 4
+   }
+  },
+  {
+   "id": "icp-g9mxe",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "F9MXE / G9MXE",
+   "type": "furnace",
+   "prefixes": [
+    "G9MXE",
+    "F9MXE"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Gray",
+       "Black",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "0402610",
+        "925",
+        "895",
+        "630",
+        "435",
+        "",
+        ""
+       ],
+       [
+        "0401410",
+        "1085",
+        "",
+        "740",
+        "460",
+        "535",
+        "385"
+       ],
+       [
+        "0401712",
+        "1090",
+        "",
+        "805",
+        "380",
+        "540",
+        ""
+       ],
+       [
+        "0601412",
+        "1505",
+        "",
+        "1000",
+        "880",
+        "820",
+        "620"
+       ],
+       [
+        "0601714",
+        "1610",
+        "",
+        "1185",
+        "1000",
+        "835",
+        "530"
+       ],
+       [
+        "0801716",
+        "2015",
+        "",
+        "1405",
+        "1015",
+        "1240",
+        "920"
+       ],
+       [
+        "0802120",
+        "2110",
+        "",
+        "1640",
+        "1385",
+        "1200",
+        "795"
+       ],
+       [
+        "1002120",
+        "2055",
+        "",
+        "1755",
+        "1350",
+        "1555",
+        "1105"
+       ],
+       [
+        "1202422",
+        "",
+        "",
+        "1660",
+        "1215",
+        "1975",
+        "1385"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/02/44004431112.pdf",
+    "page": 15
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5 min (0.16 psig); 14.0 max (0.5 psig)"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed). Manifold set from the orifice/manifold tables for heat value and altitude.",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/02/44004431112.pdf",
+    "page": 3
+   },
+   "readings": {
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/02/44004431112.pdf",
+    "page": 4
+   }
+  },
+  {
+   "id": "icp-n9mse",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N9MSE (A Series)",
+   "type": "furnace",
+   "prefixes": [
+    "N9MSE"
+   ],
+   "airflow": {
+    "method": "Multi-tap blower motor; colored speed leads go on the furnace control HEAT and COOL terminals (Function column in the manual says which taps may be used for heat)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.c. by speed-tap lead color (with filter)",
+      "head": [
+       "Unit size",
+       "Black",
+       "Yellow",
+       "Orange",
+       "Blue",
+       "Red"
+      ],
+      "rows": [
+       [
+        "0261408",
+        "766",
+        "509",
+        "",
+        "425",
+        ""
+       ],
+       [
+        "0401410",
+        "905",
+        "790",
+        "",
+        "695",
+        "625"
+       ],
+       [
+        "0401712",
+        "1050",
+        "980",
+        "885",
+        "850",
+        "650"
+       ],
+       [
+        "0601410",
+        "1130",
+        "910",
+        "",
+        "755",
+        "675"
+       ],
+       [
+        "0601714",
+        "1420",
+        "1215",
+        "995",
+        "930",
+        "650"
+       ],
+       [
+        "0801716",
+        "1600",
+        "1365",
+        "1260",
+        "985",
+        "810"
+       ],
+       [
+        "0802120",
+        "1970",
+        "1805",
+        "1665",
+        "1570",
+        "1335"
+       ],
+       [
+        "1002114",
+        "1545",
+        "1130",
+        "",
+        "1380",
+        "915"
+       ],
+       [
+        "1002120",
+        "2065",
+        "1865",
+        "1685",
+        "1580",
+        "1345"
+       ],
+       [
+        "1202420",
+        "2105",
+        "1650",
+        "1470",
+        "2005",
+        "1320"
+       ],
+       [
+        "1402420",
+        "2035",
+        "1610",
+        "1435",
+        "1930",
+        "1290"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Measure external static and pick the tap lead whose CFM is closest",
+     "Move that lead to the COOL terminal; park unused leads",
+     "Use a heat-approved tap on HEAT and confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/04/44004440207.pdf",
+    "page": 15
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.6"
+    },
+    "manifold": {
+     "ng": "2.8-3.8"
+    },
+    "altitude": "Above 2000 ft reduce input 2% per 1000 ft (USA); orifice/manifold tables in the manual are as-measured at altitude",
+    "notes": "LP/propane: use the factory-specified LP conversion kit and set manifold pressure per the kit instructions (no kit number or LP manifold value printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/04/44004440207.pdf",
+    "page": 6
+   },
+   "readings": {
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/04/44004440207.pdf",
+    "page": 4
+   }
+  },
+  {
+   "id": "icp-n9mp",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N9MP1 / N9MP2 / N9MPD / (C,H,T)9MPD",
+   "type": "furnace",
+   "prefixes": [
+    "C9MPD",
+    "H9MPD",
+    "N9MP1",
+    "N9MP2",
+    "N9MPD",
+    "T9MPD"
+   ],
+   "airflow": {
+    "method": "Multi-speed blower; LOW / MED-L / MED-H / HIGH speed leads on the control board; manual lists CFM for each tap at 0.1-1.0 in. w.c. (rated at 0.5)",
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Choose the tap that gives that CFM at the measured static",
+     "Use a tap for heat that keeps rise within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/07/44001102402_ICP_20421.pdf",
+    "page": 56
+   },
+   "gas": {
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "Set manifold pressure to the value in the manual's orifice/manifold tables for the gas heat value and altitude. LP needs the factory LP conversion kit (no kit number printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/07/44001102402_ICP_20421.pdf",
+    "page": 35
+   },
+   "readings": {
+    "flameSensor": "2.0-4.0 µA nominal; 0.7 µA DC minimum",
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/07/44001102402_ICP_20421.pdf",
+    "page": 48
+   }
+  },
+  {
+   "id": "icp-n8mp",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite / Day & Night)",
+   "series": "N8MPN / N8MPL / (C,H,T)8MPN / (C,H,T)8MPL",
+   "type": "furnace",
+   "prefixes": [
+    "C8MPL",
+    "C8MPN",
+    "H8MPL",
+    "H8MPN",
+    "N8MPL",
+    "N8MPN",
+    "T8MPL",
+    "T8MPN"
+   ],
+   "airflow": {
+    "method": "Multi-speed blower; LOW / MED-L / MED-H / HIGH speed leads on the control board; manual lists CFM for each tap at 0.1-1.0 in. w.c. (rated at 0.5)",
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Choose the tap that gives that CFM at the measured static",
+     "Use a tap for heat that keeps rise within the nameplate range"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/01/44101261306_ICP_21560.pdf",
+    "page": 41
+   },
+   "gas": {
+    "altitude": "Use the manual's altitude orifice and manifold tables",
+    "notes": "Set manifold pressure to the value in the manual's orifice/manifold tables for the gas heat value and altitude. LP needs the factory LP conversion kit (no kit number printed).",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/01/44101261306_ICP_21560.pdf",
+    "page": 19
+   },
+   "readings": {
+    "flameSensor": "2.0-4.0 µA nominal; 0.7 µA DC minimum",
+    "limits": [
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/01/44101261306_ICP_21560.pdf",
+    "page": 35
+   }
+  },
+  {
+   "id": "trane-s9v2",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "S9V2 (XC97 / Platinum 97 two-stage)",
+   "type": "furnace",
+   "prefixes": [
+    "S9V2"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; cooling airflow set by outdoor tonnage and CFM/ton (290-450) on the control; factory = largest tonnage at 350 CFM/ton",
+    "tables": [
+     {
+      "title": "Cooling CFM at 0.5 in. w.c.",
+      "head": [
+       "Model",
+       "Tonnage settings",
+       "CFM at max tons, 350/ton",
+       "CFM at max tons, 400/ton"
+      ],
+      "rows": [
+       [
+        "B040 U/D",
+        "1.5-3.0",
+        "1050",
+        "1200"
+       ],
+       [
+        "B060D3",
+        "1.5-3.0",
+        "1039",
+        "1190"
+       ],
+       [
+        "B060U4",
+        "2.0-4.0",
+        "1394",
+        "1602"
+       ],
+       [
+        "B080 U/D",
+        "2.0-4.0",
+        "1391",
+        "1593"
+       ],
+       [
+        "C080U5",
+        "3.0-5.0",
+        "1746",
+        "1988"
+       ],
+       [
+        "C100 U/D",
+        "3.0-5.0",
+        "1768",
+        "2007"
+       ],
+       [
+        "D120 U/D",
+        "3.0-5.0",
+        "1745",
+        "1988"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Set the outdoor-unit tonnage and CFM-per-ton (290-450) on the control (DIP switches or MENU/OPTION)",
+     "Pick 350-400 CFM/ton for most systems; lower for humid climates, higher for dry",
+     "Confirm static pressure is within the table range; airflow stays constant up to about 0.9 in. w.c."
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX001D-EN_11212026.pdf",
+    "page": 21
+   },
+   "gas": {
+    "inlet": {
+     "ng": "5.0-13.8",
+     "lp": "11.0-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.0 / low 6.0"
+    },
+    "lpKit": [
+     "BAYLPSS400"
+    ],
+    "altitude": "Above 2,000 ft derate input 4% per 1,000 ft using the replacement orifice table; high-altitude pressure switch kits (BAYSWT**AHALTA) where listed; S9V2 high-altitude kits BAYHALT250-259",
+    "notes": "Installer's guide lists LP minimum 10.0; IOM lists 11.0.",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-CE19D1-1B-EN_02072022.pdf",
+    "page": 22
+   },
+   "readings": {
+    "flameSensor": "Acceptable 0.75-3 µA (flame-sense test pads: 1 VDC = 1 µA); below 0.5 µA check sensor, burners and ground",
+    "igniter": "Igniter good at 37-70 Ω (at ~75 °F)",
+    "limits": [
+     "Flame rollout switches: manual reset (push red reset button)"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX001D-EN_11212026.pdf",
+    "page": 85
+   }
+  },
+  {
+   "id": "trane-s8x",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "S8B1 / S8X1 / S8X2",
+   "type": "furnace",
+   "prefixes": [
+    "S8B1",
+    "S8X1",
+    "S8X2"
+   ],
+   "airflow": {
+    "method": "9-tap constant-torque ECM; taps chosen in the furnace control menu (S8X2 defaults: heat tap 2 / 5, cool tap 3 / 7; tap 9 not for gas heat)",
+    "tables": [
+     {
+      "title": "SCFM at 0.5 in. w.c. by tap",
+      "head": [
+       "Model",
+       "Tap 1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      "rows": [
+       [
+        "A040M3 (S8X1/S8X2)",
+        "93",
+        "268",
+        "299",
+        "638",
+        "733",
+        "820",
+        "957",
+        "1029",
+        "1392"
+       ],
+       [
+        "B040M2 (S8X1)",
+        "-",
+        "322",
+        "504",
+        "654",
+        "687",
+        "771",
+        "837",
+        "926",
+        "1088"
+       ],
+       [
+        "B060M4",
+        "—",
+        "483",
+        "893",
+        "961",
+        "1154",
+        "1221",
+        "1309",
+        "1401",
+        "1815"
+       ],
+       [
+        "B080M4",
+        "—",
+        "549",
+        "869",
+        "1136",
+        "1290",
+        "1408",
+        "1491",
+        "1661",
+        "1756"
+       ],
+       [
+        "C080M5",
+        "—",
+        "271",
+        "1105",
+        "1233",
+        "1414",
+        "1530",
+        "1643",
+        "1875",
+        "2295"
+       ],
+       [
+        "C100M5",
+        "64",
+        "1031",
+        "1321",
+        "1550",
+        "1572",
+        "1675",
+        "1869",
+        "2008",
+        "2245"
+       ],
+       [
+        "D120M5",
+        "355",
+        "900",
+        "1235",
+        "1605",
+        "1776",
+        "1898",
+        "2052",
+        "2250",
+        "2325"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure total external static pressure (after filter, before coil)",
+     "Target 350-400 CFM per ton (1st stage about 75% of 2nd stage on two-stage outdoor units)",
+     "Find the tap in the Service Facts table that gives that CFM at the measured static",
+     "Use MENU / OPTION on the furnace control to set the cooling tap (and heat tap for rise), then save with MENU"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX008A-EN_10312026.pdf",
+    "page": 24
+   },
+   "gas": {
+    "inlet": {
+     "ng": "5.0-13.8",
+     "lp": "11.0-13.8"
+    },
+    "manifold": {
+     "ng": "2nd 3.5 / 1st 1.6 (D120: 3.5 / 1.8)",
+     "lp": "2nd 10 / 1st 6 (D120: 10 / 7.5)"
+    },
+    "lpKit": [
+     "BAYLPSS400",
+     "BAYLPSS410 (S8B1A026 / S8X1A026)"
+    ],
+    "altitude": "Above 2,000 ft derate input 4% per 1,000 ft using the replacement orifice table; high-altitude pressure switch kits (BAYSWT**AHALTA) where listed; NG manifold may be set 3.0-3.7",
+    "notes": "Single-stage S8B1 uses the 2nd-stage value. Orifices #45 NG, #56 LP.",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-CE16D1-1C-EN_05052021.pdf",
+    "page": 21
+   },
+   "readings": {
+    "flameSensor": "Acceptable 0.75-3 µA (flame-sense test pads: 1 VDC = 1 µA); below 0.5 µA check sensor, burners and ground",
+    "igniter": "Igniter good at 37-70 Ω (at ~75 °F)",
+    "limits": [
+     "Flame rollout switches: manual reset (push red reset button)",
+     "E04 = open main limit, rollout or reverse airflow switch"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX008A-EN_10312026.pdf",
+    "page": 20
+   }
+  },
+  {
+   "id": "trane-s9x",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "S9B1 / S9X1 / S9X2",
+   "type": "furnace",
+   "prefixes": [
+    "S9B1",
+    "S9X1",
+    "S9X2"
+   ],
+   "airflow": {
+    "method": "9-tap constant-torque ECM; taps chosen in the furnace control menu (MENU / OPTION); tap 9 not for gas heat",
+    "tables": [
+     {
+      "title": "SCFM at 0.5 in. w.c. by tap (upflow; downflow in manual)",
+      "head": [
+       "Model",
+       "Tap 1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      "rows": [
+       [
+        "B040U3",
+        "118",
+        "150",
+        "620",
+        "693",
+        "843",
+        "908",
+        "983",
+        "1218",
+        "1378"
+       ],
+       [
+        "B060U4",
+        "565",
+        "786",
+        "963",
+        "1048",
+        "1148",
+        "1283",
+        "1315",
+        "1622",
+        "1691"
+       ],
+       [
+        "B080U4",
+        "622",
+        "851",
+        "1028",
+        "1077",
+        "1194",
+        "1321",
+        "1372",
+        "1538",
+        "1752"
+       ],
+       [
+        "C080U5",
+        "125",
+        "838",
+        "884",
+        "1246",
+        "1308",
+        "1331",
+        "1383",
+        "1726",
+        "2204"
+       ],
+       [
+        "C100U5",
+        "680",
+        "990",
+        "1296",
+        "1337",
+        "1554",
+        "1688",
+        "1853",
+        "2033",
+        "2212"
+       ],
+       [
+        "D120U5",
+        "179",
+        "1092",
+        "1307",
+        "1370",
+        "1722",
+        "1927",
+        "1958",
+        "2247",
+        "2329"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure total external static pressure (after filter, before coil)",
+     "Target 350-400 CFM per ton (1st stage about 75% of 2nd stage on two-stage outdoor units)",
+     "Find the tap in the Service Facts table that gives that CFM at the measured static",
+     "Use MENU / OPTION on the furnace control to set the cooling tap (and heat tap for rise), then save with MENU"
+    ],
+    "notes": "Same tables cover S9B1, S9X1 and S9X2.",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX002C-EN_11212026.pdf",
+    "page": 29
+   },
+   "gas": {
+    "inlet": {
+     "ng": "5.0-13.8",
+     "lp": "11.0-13.8"
+    },
+    "manifold": {
+     "ng": "2nd 3.5 / 1st 1.7",
+     "lp": "2nd 10 / 1st 6"
+    },
+    "lpKit": [
+     "BAYLPSS400"
+    ],
+    "altitude": "Above 2,000 ft derate input 4% per 1,000 ft using the replacement orifice table; high-altitude pressure switch kits (BAYSWT**AHALTA) where listed",
+    "notes": "Single-stage S9B1 uses the 2nd-stage value. Orifices #45 NG, #56 LP.",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-CE12D1-1D-EN_09162020.pdf",
+    "page": 24
+   },
+   "readings": {
+    "flameSensor": "Acceptable 0.75-3 µA (flame-sense test pads: 1 VDC = 1 µA); below 0.5 µA check sensor, burners and ground",
+    "igniter": "Igniter good at 37-70 Ω (at ~75 °F)",
+    "limits": [
+     "Flame rollout switches: manual reset (push red reset button)"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX002C-EN_11212026.pdf",
+    "page": 108
+   }
+  },
+  {
+   "id": "trane-s8v2",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "S8V2",
+   "type": "furnace",
+   "prefixes": [
+    "S8V2"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; cooling airflow set by outdoor tonnage and CFM/ton on the control (24 V DIP/menu or Link communicating)",
+    "tables": [
+     {
+      "title": "Cooling CFM at 0.5 in. w.c.",
+      "head": [
+       "Model",
+       "Tonnage settings",
+       "CFM at max tons, 350/ton",
+       "CFM at max tons, 400/ton"
+      ],
+      "rows": [
+       [
+        "A040M3",
+        "1.5-3.0",
+        "1004",
+        "1144"
+       ],
+       [
+        "B060M4",
+        "1.5-4.0",
+        "1410",
+        "1606"
+       ],
+       [
+        "B080M4",
+        "1.5-4.0",
+        "1392",
+        "1583"
+       ],
+       [
+        "C080M5",
+        "2.5-5.0",
+        "1677",
+        "1912"
+       ],
+       [
+        "C100M5",
+        "2.5-5.0",
+        "1739",
+        "1975"
+       ],
+       [
+        "D120M5",
+        "3.0-5.0",
+        "1789",
+        "2029"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Set the outdoor-unit tonnage and CFM-per-ton (290-450) on the control (DIP switches or MENU/OPTION)",
+     "Pick 350-400 CFM/ton for most systems; lower for humid climates, higher for dry",
+     "Confirm static pressure is within the table range; airflow stays constant up to about 0.9 in. w.c."
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX003A-EN_10312025.pdf",
+    "page": 19
+   },
+   "gas": {
+    "inlet": {
+     "ng": "5.0-13.8",
+     "lp": "11.0-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.6 (D120: 3.5 / 1.8)",
+     "lp": "high 10 / low 6 (D120: 10 / 7.5)"
+    },
+    "lpKit": [
+     "BAYLPSS400"
+    ],
+    "altitude": "Above 2,000 ft derate input 4% per 1,000 ft using the replacement orifice table; high-altitude pressure switch kits (BAYSWT**AHALTA) where listed",
+    "notes": "Orifices #45 NG, #56 LP.",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX003A-EN_10312025.pdf",
+    "page": 32
+   },
+   "readings": {
+    "flameSensor": "Acceptable 0.75-3 µA (flame-sense test pads: 1 VDC = 1 µA); below 0.5 µA check sensor, burners and ground",
+    "igniter": "Igniter good at 37-70 Ω (at ~75 °F)",
+    "limits": [
+     "Flame rollout switches: manual reset (push red reset button)"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX003A-EN_10312025.pdf",
+    "page": 73
+   }
+  },
+  {
+   "id": "trane-l8v1",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "L8V1",
+   "type": "furnace",
+   "prefixes": [
+    "L8V1"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; cooling airflow set by outdoor tonnage and CFM/ton on the control",
+    "tables": [
+     {
+      "title": "Cooling CFM at 0.5 in. w.c.",
+      "head": [
+       "Model",
+       "Tonnage settings",
+       "CFM at max tons, 350/ton",
+       "CFM at max tons, 400/ton"
+      ],
+      "rows": [
+       [
+        "A040U3",
+        "1.5-3.0",
+        "1030",
+        "1171"
+       ],
+       [
+        "A060U3",
+        "1.5-3.0",
+        "1054",
+        "1188"
+       ],
+       [
+        "B080U4",
+        "2.0-4.0",
+        "1384",
+        "1587"
+       ],
+       [
+        "C100U5",
+        "2.5-5.0",
+        "1717",
+        "1956"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Set the outdoor-unit tonnage and CFM-per-ton (290-450) on the control (DIP switches or MENU/OPTION)",
+     "Pick 350-400 CFM/ton for most systems; lower for humid climates, higher for dry",
+     "Confirm static pressure is within the table range; airflow stays constant up to about 0.9 in. w.c."
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX007A-EN_04182026.pdf",
+    "page": 16
+   },
+   "gas": {
+    "inlet": {
+     "ng": "5-13.8"
+    },
+    "manifold": {
+     "ng": "light-off (LO) 2.1 / run (HI) 3.0"
+    },
+    "altitude": "High-altitude kits BAYHALTMOD0008-0011",
+    "notes": "Natural gas only.",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX007A-EN_04182026.pdf",
+    "page": 24
+   },
+   "readings": {
+    "flameSensor": "Typical 0.75-3.0 µA",
+    "igniter": "37-70 Ω",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX007A-EN_04182026.pdf",
+    "page": 49
+   }
+  },
+  {
+   "id": "ameristar-a801x",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Ameristar / RunTru (Trane)",
+   "series": "A801X",
+   "type": "furnace",
+   "prefixes": [
+    "A801",
+    "A801X"
+   ],
+   "airflow": {
+    "method": "9-tap constant-torque ECM; taps chosen in the furnace control menu; tap 9 not for gas heat",
+    "tables": [
+     {
+      "title": "SCFM at 0.5 in. w.c. by tap",
+      "head": [
+       "Model",
+       "Tap 1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      "rows": [
+       [
+        "040AM3",
+        "93",
+        "268",
+        "299",
+        "638",
+        "733",
+        "820",
+        "957",
+        "1029",
+        "1392"
+       ],
+       [
+        "040BM2",
+        "—",
+        "322",
+        "504",
+        "654",
+        "687",
+        "771",
+        "837",
+        "926",
+        "1088"
+       ],
+       [
+        "060BM4",
+        "—",
+        "483",
+        "893",
+        "961",
+        "1154",
+        "1221",
+        "1309",
+        "1401",
+        "1815"
+       ],
+       [
+        "080BM4",
+        "—",
+        "549",
+        "869",
+        "1136",
+        "1290",
+        "1408",
+        "1491",
+        "1661",
+        "1756"
+       ],
+       [
+        "080CM5",
+        "—",
+        "271",
+        "1105",
+        "1233",
+        "1414",
+        "1530",
+        "1643",
+        "1875",
+        "2295"
+       ],
+       [
+        "100CM5",
+        "—",
+        "1031",
+        "1321",
+        "1550",
+        "1572",
+        "1675",
+        "1869",
+        "2008",
+        "2245"
+       ],
+       [
+        "120DM5",
+        "355",
+        "900",
+        "1235",
+        "1605",
+        "1776",
+        "1898",
+        "2052",
+        "2250",
+        "2325"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure total external static pressure (after filter, before coil)",
+     "Target 350-400 CFM per ton (1st stage about 75% of 2nd stage on two-stage outdoor units)",
+     "Find the tap in the Service Facts table that gives that CFM at the measured static",
+     "Use MENU / OPTION on the furnace control to set the cooling tap (and heat tap for rise), then save with MENU"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/A801X-SVX001-1D-EN_08092024.pdf",
+    "page": 16
+   },
+   "gas": {
+    "inlet": {
+     "ng": "5.0-13.8",
+     "lp": "11.0-13.8"
+    },
+    "manifold": {
+     "ng": "3.5",
+     "lp": "10"
+    },
+    "lpKit": [
+     "BAYLPSS400"
+    ],
+    "altitude": "Above 2,000 ft derate input 4% per 1,000 ft using the replacement orifice table; high-altitude pressure switch kits (BAYSWT**AHALTA) where listed (BAYSWT14AHALTA etc.)",
+    "notes": "Orifices #45 NG, #56 LP.",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/A801X-SVX001-1D-EN_08092024.pdf",
+    "page": 23
+   },
+   "readings": {
+    "flameSensor": "Acceptable 0.75-3 µA (flame-sense test pads: 1 VDC = 1 µA); below 0.5 µA check sensor, burners and ground",
+    "igniter": "Igniter good at 37-70 Ω (at ~75 °F)",
+    "limits": [
+     "Flame rollout switches: manual reset (push red reset button)"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/A801X-SVX001-1D-EN_08092024.pdf",
+    "page": 61
+   }
+  },
+  {
+   "id": "ameristar-a951x",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Ameristar / RunTru (Trane)",
+   "series": "A951X",
+   "type": "furnace",
+   "prefixes": [
+    "A951",
+    "A951X"
+   ],
+   "airflow": {
+    "method": "9-tap constant-torque ECM; taps chosen in the furnace control menu; tap 9 not for gas heat",
+    "tables": [
+     {
+      "title": "SCFM at 0.5 in. w.c. by tap (upflow; downflow in manual)",
+      "head": [
+       "Model",
+       "Tap 1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      "rows": [
+       [
+        "040BU3",
+        "118",
+        "150",
+        "620",
+        "693",
+        "843",
+        "908",
+        "983",
+        "1218",
+        "1378"
+       ],
+       [
+        "060BU4",
+        "565",
+        "786",
+        "963",
+        "1048",
+        "1148",
+        "1283",
+        "1315",
+        "1622",
+        "1691"
+       ],
+       [
+        "080BU4",
+        "622",
+        "851",
+        "1028",
+        "1077",
+        "1194",
+        "1321",
+        "1372",
+        "1538",
+        "1752"
+       ],
+       [
+        "080CU5",
+        "125",
+        "838",
+        "884",
+        "1246",
+        "1308",
+        "1331",
+        "1383",
+        "1726",
+        "2204"
+       ],
+       [
+        "100CU5",
+        "680",
+        "990",
+        "1296",
+        "1337",
+        "1554",
+        "1688",
+        "1853",
+        "2033",
+        "2212"
+       ],
+       [
+        "120DU5",
+        "179",
+        "1092",
+        "1307",
+        "1370",
+        "1722",
+        "1927",
+        "1958",
+        "2247",
+        "2329"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure total external static pressure (after filter, before coil)",
+     "Target 350-400 CFM per ton (1st stage about 75% of 2nd stage on two-stage outdoor units)",
+     "Find the tap in the Service Facts table that gives that CFM at the measured static",
+     "Use MENU / OPTION on the furnace control to set the cooling tap (and heat tap for rise), then save with MENU"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX004B-EN_09152026.pdf",
+    "page": 20
+   },
+   "gas": {
+    "inlet": {
+     "ng": "5.0-13.8",
+     "lp": "11.0-13.8"
+    },
+    "manifold": {
+     "ng": "3.5",
+     "lp": "10"
+    },
+    "lpKit": [
+     "BAYLPSS400"
+    ],
+    "altitude": "Above 2,000 ft derate input 4% per 1,000 ft using the replacement orifice table; high-altitude pressure switch kits (BAYSWT**AHALTA) where listed",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX004B-EN_09152026.pdf",
+    "page": 25
+   },
+   "readings": {
+    "flameSensor": "Acceptable 0.75-3 µA (flame-sense test pads: 1 VDC = 1 µA); below 0.5 µA check sensor, burners and ground",
+    "igniter": "Igniter good at 37-70 Ω (at ~75 °F)",
+    "limits": [
+     "Flame rollout switches: manual reset (push red reset button)"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX004B-EN_09152026.pdf",
+    "page": 84
+   }
+  },
+  {
+   "id": "ameristar-a952v",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Ameristar / RunTru (Trane)",
+   "series": "A952V",
+   "type": "furnace",
+   "prefixes": [
+    "A952",
+    "A952V"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; cooling airflow set by outdoor tonnage and CFM/ton on the control; factory = largest tonnage at 350 CFM/ton",
+    "tables": [
+     {
+      "title": "Cooling CFM at 0.5 in. w.c.",
+      "head": [
+       "Model",
+       "Tonnage settings",
+       "CFM at max tons, 350/ton",
+       "CFM at max tons, 400/ton"
+      ],
+      "rows": [
+       [
+        "040B U/D",
+        "1.5-3.0",
+        "1050",
+        "1200"
+       ],
+       [
+        "060BD3",
+        "1.5-3.0",
+        "1039",
+        "1182"
+       ],
+       [
+        "060BU4",
+        "1.5-4.0",
+        "1394",
+        "1602"
+       ],
+       [
+        "080B U/D",
+        "2.0-4.0",
+        "1391",
+        "1593"
+       ],
+       [
+        "080CU5",
+        "3.0-5.0",
+        "1745",
+        "1987"
+       ],
+       [
+        "100C U/D",
+        "2.5-5.0",
+        "1767",
+        "2007"
+       ],
+       [
+        "120D U/D",
+        "3.0-5.0",
+        "1744",
+        "1987"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Set the outdoor-unit tonnage and CFM-per-ton (290-450) on the control (DIP switches or MENU/OPTION)",
+     "Pick 350-400 CFM/ton for most systems; lower for humid climates, higher for dry",
+     "Confirm static pressure is within the table range; airflow stays constant up to about 0.9 in. w.c."
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX005C-EN_11212026.pdf",
+    "page": 19
+   },
+   "gas": {
+    "inlet": {
+     "ng": "5.0-13.8",
+     "lp": "10.0-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.0 / low 6.0"
+    },
+    "lpKit": [
+     "BAYLPSS400"
+    ],
+    "altitude": "Above 2,000 ft derate input 4% per 1,000 ft using the replacement orifice table; high-altitude pressure switch kits (BAYSWT**AHALTA) where listed",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX005C-EN_11212026.pdf",
+    "page": 36
+   },
+   "readings": {
+    "flameSensor": "Acceptable 0.75-3 µA (flame-sense test pads: 1 VDC = 1 µA); below 0.5 µA check sensor, burners and ground",
+    "igniter": "Igniter good at 37-70 Ω (at ~75 °F)",
+    "limits": [
+     "Flame rollout switches: manual reset (push red reset button)"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX005C-EN_11212026.pdf",
+    "page": 101
+   }
+  },
+  {
+   "id": "trane-s9vm",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "S9VM (modulating)",
+   "type": "furnace",
+   "prefixes": [
+    "S9VM"
+   ],
+   "airflow": {
+    "method": "Modulating furnace with variable-speed ECM; cooling airflow set by outdoor tonnage and CFM/ton on the control; factory = largest tonnage",
+    "tables": [
+     {
+      "title": "Cooling CFM at 0.5 in. w.c. (with filter)",
+      "head": [
+       "Model",
+       "Tonnage settings",
+       "CFM at max tons, 350/ton",
+       "CFM at max tons, 400/ton"
+      ],
+      "rows": [
+       [
+        "B060 U3/D3",
+        "1.5-3.0",
+        "1036",
+        "1180"
+       ],
+       [
+        "B060U4",
+        "1.5-4.0",
+        "1401",
+        "1599"
+       ],
+       [
+        "B080 U/D",
+        "2.0-4.0",
+        "1390",
+        "1573"
+       ],
+       [
+        "C100 U/D",
+        "2.5-5.0",
+        "1762",
+        "1997"
+       ],
+       [
+        "D120 U/D",
+        "3.0-5.0",
+        "1765",
+        "2005"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Set the outdoor-unit tonnage and CFM-per-ton (290-450) on the control (DIP switches or MENU/OPTION)",
+     "Pick 350-400 CFM/ton for most systems; lower for humid climates, higher for dry",
+     "Confirm static pressure is within the table range; airflow stays constant up to about 0.9 in. w.c."
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX006C-EN_12042026.pdf",
+    "page": 21
+   },
+   "gas": {
+    "inlet": {
+     "ng": "5.0-13.8",
+     "lp": "11.0-13.8"
+    },
+    "manifold": {
+     "ng": "100% 3.5 ±0.2 / 65% 1.7 ±0.2 / 40% 0.6 +0.2/-0",
+     "lp": "100% 10 ±0.5 / 65% 6.0 ±0.5 / 40% 2.1 +0.2/-0"
+    },
+    "lpKit": [
+     "BAYLPSS5AM22DA"
+    ],
+    "altitude": "Above 2,000 ft derate input 4% per 1,000 ft using the replacement orifice table; high-altitude pressure switch kits (BAYSWT**AHALTA) where listed",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX006C-EN_12042026.pdf",
+    "page": 48
+   },
+   "readings": {
+    "flameSensor": "Acceptable 0.75-3 µA (flame-sense test pads: 1 VDC = 1 µA)",
+    "igniter": "35-70 Ω cold",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/FNR-SVX006C-EN_12042026.pdf",
+    "page": 108
+   }
+  },
+  {
+   "id": "trane-tuhm",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "TUHM / TDHM / AUHM / ADHM (XC95m / AccuComfort)",
+   "type": "furnace",
+   "prefixes": [
+    "ADHM",
+    "AUHM",
+    "TDHM",
+    "TUHM"
+   ],
+   "airflow": {
+    "method": "Modulating furnace with variable-speed ECM; cooling airflow set by outdoor tonnage and CFM/ton; factory = largest tonnage at 400 CFM/ton",
+    "tables": [
+     {
+      "title": "Cooling CFM at 0.5 in. w.c. (*UHM upflow)",
+      "head": [
+       "Model",
+       "Tonnage settings",
+       "CFM at max tons, 350/ton",
+       "CFM at max tons, 400/ton"
+      ],
+      "rows": [
+       [
+        "B060",
+        "1.5-3.0",
+        "1073",
+        "1214"
+       ],
+       [
+        "B080",
+        "2.0-3.5",
+        "1208",
+        "1384"
+       ],
+       [
+        "C100",
+        "2.5-4.0",
+        "1402",
+        "1599"
+       ],
+       [
+        "D120",
+        "3.5-5.0",
+        "1748",
+        "1992"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Set the outdoor-unit tonnage and CFM-per-ton (290-450) on the control (DIP switches or MENU/OPTION)",
+     "Pick 350-400 CFM/ton for most systems; lower for humid climates, higher for dry",
+     "Confirm static pressure is within the table range; airflow stays constant up to about 0.9 in. w.c."
+    ],
+    "notes": "Continuous fan is about 50% of selected cooling airflow. Downflow *DHM tables in product data.",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Product%20and%20Submittal%20Data/FNR-PSD013B-EN_03272026.pdf",
+    "page": 13
+   },
+   "gas": {
+    "inlet": {
+     "ng": "5.0-13.8",
+     "lp": "11.0-13.8"
+    },
+    "manifold": {
+     "ng": "100% 3.5 ±0.2 / 40% 0.7 +0.2/-0.0 (upflow 120: 0.9, 45% low); 65% not adjustable",
+     "lp": "100% 10.0 ±0.5 / 40% 2.1 ±0.5 (upflow 120: 2.9)"
+    },
+    "lpKit": [
+     "BAYLPKT220B",
+     "BAYLPSS220B"
+    ],
+    "altitude": "High-altitude pressure switch kits BAYSWT07AHALTA / BAYSWT08AHALTA / BAYSWT09AHALTA by model",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-CD30D1-21-EN_09152023.pdf",
+    "page": 36
+   }
+  },
+  {
+   "id": "trane-tuh2",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "TUH2 / TDH2 / AUH2 / ADH2 (XV95)",
+   "type": "furnace",
+   "prefixes": [
+    "ADH2",
+    "AUH2",
+    "TDH2",
+    "TUH2"
+   ],
+   "gas": {
+    "inlet": {
+     "ng": "5.0-13.8",
+     "lp": "11.0-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.5 / low 6.0"
+    },
+    "altitude": "High-altitude pressure switch kits BAYSWT08AHALTA / BAYSWT10AHALTA",
+    "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CD26D1-23-EN_02012019",
+    "page": 33
+   }
+  },
+  {
+   "id": "trane-tud2",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "TUD2 / AUD2 (XR80 two-stage)",
+   "type": "furnace",
+   "prefixes": [
+    "AUD2",
+    "TUD2"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM set by DIP switches: SW1-SW2 outdoor tonnage, SW3-SW4 low / normal / high (350 / 400 / 450 CFM per ton), SW7-SW8 heating airflow",
+    "tables": [
+     {
+      "title": "Cooling CFM at NORMAL (400 CFM/ton), 0.5 in. w.c., smallest to largest tonnage",
+      "head": [
+       "Model",
+       "Smallest tonnage",
+       "CFM by tonnage setting"
+      ],
+      "rows": [
+       [
+        "B060A9V3",
+        "1.5",
+        "610 / 809 / 1038 / 1268"
+       ],
+       [
+        "B080A9V3",
+        "2.5",
+        "990 / 1190 / 1410"
+       ],
+       [
+        "C080A9V4",
+        "2.5",
+        "989 / 1188 / 1402 / 1591"
+       ],
+       [
+        "B100A9V3",
+        "1.5",
+        "633 / 843 / 1053 / 1251"
+       ],
+       [
+        "C100A9V5",
+        "3.0",
+        "1210 / 1470 / 1670 / 1945"
+       ],
+       [
+        "D120A9V5",
+        "3.5",
+        "1417 / 1633 / 1971"
+       ],
+       [
+        "D140A9V5",
+        "3.5",
+        "1400 / 1590 / 1950"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Set SW1-SW2 for the outdoor unit tonnage",
+     "Set SW3-SW4 for 350 (low), 400 (normal) or 450 (high) CFM per ton",
+     "Set SW7-SW8 heating airflow so rise is within the nameplate range"
+    ],
+    "notes": "Top tonnage labels not all readable in the table; see product data.",
+    "source": "https://elibrary.tranetechnologies.com/public/trane-history-b/Literature/Product%20Data/22-1650-18A-EN_05132020",
+    "page": 8
+   },
+   "gas": {
+    "inlet": {
+     "ng": "5.0-13.8",
+     "lp": "11.0-13.8"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.5 / low 6.0"
+    },
+    "lpKit": [
+     "BAYLPKT210A"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-CD24D1-6_03012011",
+    "page": 22
+   }
+  },
+  {
+   "id": "lennox-ml180uh",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "ML180UHVK (upflow/horizontal)",
+   "type": "furnace",
+   "prefixes": [
+    "ML180UH"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM set by HEAT and COOL speed DIP switches plus ADJUST (+ / NORM / -) switches on the integrated control",
+    "tables": [
+     {
+      "title": "CFM at NORM adjust setting (bottom return, less filter)",
+      "head": [
+       "Model",
+       "Heat Low",
+       "Heat Med-Low",
+       "Heat Med-Hi",
+       "Heat High",
+       "Cool Low",
+       "Cool Med-Low",
+       "Cool Med-Hi",
+       "Cool High"
+      ],
+      "rows": [
+       [
+        "030V36A",
+        "580",
+        "615",
+        "665",
+        "715",
+        "590",
+        "765",
+        "950",
+        "1200"
+       ],
+       [
+        "045V36A",
+        "825",
+        "915",
+        "1005",
+        "1135",
+        "590",
+        "765",
+        "950",
+        "1200"
+       ],
+       [
+        "070V36A",
+        "810",
+        "940",
+        "1045",
+        "1180",
+        "600",
+        "800",
+        "1000",
+        "1215"
+       ],
+       [
+        "070V36B",
+        "800",
+        "890",
+        "975",
+        "1100",
+        "600",
+        "755",
+        "935",
+        "1170"
+       ],
+       [
+        "070V48B",
+        "1060",
+        "1180",
+        "1310",
+        "1510",
+        "940",
+        "1250",
+        "1500",
+        "1700"
+       ],
+       [
+        "090V48B",
+        "1195",
+        "1315",
+        "1430",
+        "1615",
+        "1000",
+        "1210",
+        "1410",
+        "1600"
+       ],
+       [
+        "110V60C",
+        "1400",
+        "1560",
+        "1730",
+        "1960",
+        "1425",
+        "1620",
+        "1800",
+        "2000"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Pick the second-stage COOL DIP setting closest to that CFM; use ADJUST + or - to trim about 10%",
+     "First-stage cool runs about 70% of the selected cool CFM; continuous fan about 38%",
+     "Pick HEAT speed so rise is within the nameplate range"
+    ],
+    "notes": "Table values are 2nd-stage cool and heat at NORM; + and - columns are in the manual. Min blower 350 cfm with Harmony III zoning.",
+    "source": "https://www.lennox.com/dA/cdffa6e639/508547-01c.pdf",
+    "page": 43
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "3.5 (0-2000 ft)",
+     "lp": "10.0"
+    },
+    "lpKit": [
+     "19D59",
+     "19D58"
+    ],
+    "altitude": "NG manifold drops to 3.2 at 2001-4500 ft and 2.7-3.0 at 4501-7500 ft (by size); high-altitude pressure switch kits 80W52 (4501-7500 ft) / 80W51 (7501-10,000 ft); NG high-altitude orifice kit 14C90 or 73W37 above 7500 ft; LP high-altitude orifice kits 19H30 / 19H29",
+    "notes": "LP kit number depends on input size (Table 22).",
+    "source": "https://www.lennox.com/dA/cdffa6e639/508547-01c.pdf",
+    "page": 39
+   },
+   "readings": {
+    "flameSensor": "Normal >1.5 µA; low 0.5-1.4 µA; drop out <0.4 µA",
+    "limits": [
+     "Primary limit on vestibule panel and secondary limits on blower (if equipped): auto reset, factory set",
+     "Flame rollout switches on burner box: manual reset"
+    ],
+    "pressureSwitch": "Factory set, no adjustment",
+    "source": "https://www.lennox.com/dA/cdffa6e639/508547-01c.pdf",
+    "page": 40
+   }
+  },
+  {
+   "id": "lennox-ml180df",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "ML180DFEK (downflow)",
+   "type": "furnace",
+   "prefixes": [
+    "ML180DF"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM; speed taps wired to HEAT / COOL / FAN terminals on the integrated control",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g. external static (less filter)",
+      "head": [
+       "Model",
+       "High (Black)",
+       "Med-High (Brown)",
+       "Medium (Blue)",
+       "Med-Low (Yellow)",
+       "Low (Red)"
+      ],
+      "rows": [
+       [
+        "045E36A",
+        "1210",
+        "995",
+        "785",
+        "669",
+        "530"
+       ],
+       [
+        "070E36A",
+        "1321",
+        "1117",
+        "1012",
+        "992",
+        "816"
+       ],
+       [
+        "070E36B",
+        "1353",
+        "1095",
+        "986",
+        "951",
+        "736"
+       ],
+       [
+        "090E48B",
+        "1559",
+        "1352",
+        "1215",
+        "1152",
+        "984"
+       ],
+       [
+        "110E60C",
+        "2164",
+        "1864",
+        "1598",
+        "1439",
+        "1222"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Find the outdoor unit tonnage and target 350-400 CFM per ton for cooling",
+     "Measure external static pressure, then pick the tap whose CFM at that static is closest to the target",
+     "Move that speed wire to the COOL terminal on the control; put unused taps on the park terminals",
+     "Set the HEAT tap so temperature rise is inside the nameplate range, then recheck rise and static"
+    ],
+    "source": "https://www.lennox.com/dA/26efc7adc5/508543-01c.pdf",
+    "page": 40
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "3.5",
+     "lp": "10.0"
+    },
+    "lpKit": [
+     "11K49"
+    ],
+    "altitude": "NG manifold 3.3 at 4501-7500 ft on 070-110; high-altitude pressure switch kit 80W52/80W51 by size; NG orifice kit 73W37 above 7500 ft; LP kit 11K44 above 7500 ft; LP-to-NG kit 73W81",
+    "source": "https://www.lennox.com/dA/26efc7adc5/508543-01c.pdf",
+    "page": 34
+   },
+   "readings": {
+    "flameSensor": "Normal 1.5 µA or greater; low 0.5-1.4 µA; drop out 0.4 µA or less",
+    "limits": [
+     "Primary limit on vestibule panel and secondary limits on blower (if equipped): auto reset, factory set",
+     "Flame rollout switches on burner box: manual reset"
+    ],
+    "pressureSwitch": "Factory set, no adjustment",
+    "source": "https://www.lennox.com/dA/26efc7adc5/508543-01c.pdf",
+    "page": 34
+   }
+  },
+  {
+   "id": "lennox-el180uh",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "EL180UHNEK (ultra-low NOx)",
+   "type": "furnace",
+   "prefixes": [
+    "EL180UH"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM; speed taps wired to HEAT / COOL / FAN terminals on the integrated control (cool has priority, then heat, then fan)",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g. external static (less filter)",
+      "head": [
+       "Model",
+       "High (Black)",
+       "Med-High (Brown)",
+       "Medium (Blue)",
+       "Med-Low (Yellow)",
+       "Low (Red)"
+      ],
+      "rows": [
+       [
+        "040NE36A",
+        "1247",
+        "978",
+        "782",
+        "646",
+        "529"
+       ],
+       [
+        "060NE36A",
+        "1247",
+        "978",
+        "782",
+        "646",
+        "529"
+       ],
+       [
+        "080NE48B",
+        "1632",
+        "1422",
+        "1290",
+        "1200",
+        "991"
+       ],
+       [
+        "100NE60C",
+        "2030",
+        "1775",
+        "1515",
+        "1346",
+        "1134"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Find the outdoor unit tonnage and target 350-400 CFM per ton for cooling",
+     "Measure external static pressure, then pick the tap whose CFM at that static is closest to the target",
+     "Move that speed wire to the COOL terminal on the control; put unused taps on the park terminals",
+     "Set the HEAT tap so temperature rise is inside the nameplate range, then recheck rise and static"
+    ],
+    "notes": "100 size figures are bottom / two-side return; single side return is in the manual. Only some taps are allowed for heat on each size (Allowable Heating Speeds table).",
+    "source": "https://www.lennox.com/dA/77615f5ada/508545-01d.pdf",
+    "page": 40
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-10.5"
+    },
+    "manifold": {
+     "ng": "0.00-0.10 (not adjustable)"
+    },
+    "altitude": "Up to 7,500 ft with no changes",
+    "notes": "Ultra-low NOx, natural gas only; do not convert to LP. Check supply pressure, not manifold.",
+    "source": "https://www.lennox.com/dA/77615f5ada/508545-01d.pdf",
+    "page": 35
+   },
+   "readings": {
+    "flameSensor": "Normal 1.5 µA or greater; low 0.5-1.4 µA; drop out 0.4 µA or less",
+    "limits": [
+     "Primary limit on vestibule panel and secondary limits (if equipped): auto reset, factory set",
+     "Thermal switch on air/gas mixing elbow: manual reset",
+     "Flame rollout switch: manual reset"
+    ],
+    "source": "https://www.lennox.com/dA/77615f5ada/508545-01d.pdf",
+    "page": 35
+   }
+  },
+  {
+   "id": "lennox-el196uh",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "EL196UHEK",
+   "type": "furnace",
+   "prefixes": [
+    "EL196UH"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM; speed taps wired to HEAT / COOL / FAN terminals on the integrated control, unused taps on PARK",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g. external static (less filter)",
+      "head": [
+       "Model",
+       "High (Black)",
+       "Med-High (Brown)",
+       "Medium (Blue)",
+       "Med-Low (Yellow)",
+       "Low (Red)"
+      ],
+      "rows": [
+       [
+        "030XE36B",
+        "1265",
+        "985",
+        "794",
+        "540",
+        "351"
+       ],
+       [
+        "045XE36B",
+        "1254",
+        "1116",
+        "1002",
+        "728",
+        "673"
+       ],
+       [
+        "070XE36B",
+        "1273",
+        "1121",
+        "996",
+        "764",
+        "717"
+       ],
+       [
+        "090XE48C",
+        "1564",
+        "1347",
+        "1210",
+        "1120",
+        "983"
+       ],
+       [
+        "110XE60C",
+        "2024",
+        "1754",
+        "1581",
+        "1452",
+        "1247"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Find the outdoor unit tonnage and target 350-400 CFM per ton for cooling",
+     "Measure external static pressure, then pick the tap whose CFM at that static is closest to the target",
+     "Move that speed wire to the COOL terminal on the control; put unused taps on the park terminals",
+     "Set the HEAT tap so temperature rise is inside the nameplate range, then recheck rise and static"
+    ],
+    "notes": "110 size figures are bottom / two-side return.",
+    "source": "https://www.lennox.com/dA/ff2fb60043/508573-01d.pdf",
+    "page": 63
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-10.5",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "3.5",
+     "lp": "10.0"
+    },
+    "lpKit": [
+     "17H63 (-030)",
+     "11K49 (other sizes)"
+    ],
+    "altitude": "Manifold NG 3.3 / 3.2 / 3.1 and LP 9.4 / 9.1 / 8.9 at 4501-5500 / 5501-6500 / 6501-7500 ft; above 7500 ft use NG orifice kit 14C90 (-030) or 73W37, LP orifice kit 17H66 (-030) or 11K44; high-altitude pressure switch 11U66 / 11U70 (4501-7500 ft), 11U69 / 11U68 (7501-10,000 ft) by size",
+    "notes": "Altitude table lists NG supply 4.5-13.0. LP conversion adds a gas valve manifold spring from the kit.",
+    "source": "https://www.lennox.com/dA/ff2fb60043/508573-01d.pdf",
+    "page": 54
+   },
+   "readings": {
+    "flameSensor": "Normal 1.5 µA or greater; low 0.5-1.4 µA; drop out 0.4 µA or less",
+    "limits": [
+     "Primary limit on vestibule panel: factory set, no adjustment",
+     "Two flame rollout switches on burner box: manual reset"
+    ],
+    "pressureSwitch": "On cold end header box; factory set",
+    "source": "https://www.lennox.com/dA/ff2fb60043/508573-01d.pdf",
+    "page": 57
+   }
+  },
+  {
+   "id": "lennox-ml193uh",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "ML193UHEK",
+   "type": "furnace",
+   "prefixes": [
+    "ML193UH"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM; speed taps wired to HEAT / COOL / FAN terminals on the integrated control, unused taps on PARK",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g. external static (less filter)",
+      "head": [
+       "Model",
+       "High (Black)",
+       "Med-High (Brown)",
+       "Medium (Blue)",
+       "Med-Low (Yellow)",
+       "Low (Red)"
+      ],
+      "rows": [
+       [
+        "030XE36B",
+        "1308",
+        "1028",
+        "864",
+        "625",
+        "431"
+       ],
+       [
+        "045XE36B",
+        "1267",
+        "1143",
+        "984",
+        "731",
+        "544"
+       ],
+       [
+        "070XE36B",
+        "1286",
+        "1159",
+        "1001",
+        "747",
+        "559"
+       ],
+       [
+        "090XE36C",
+        "1327",
+        "1200",
+        "1037",
+        "774",
+        "576"
+       ],
+       [
+        "090XE48C",
+        "1550",
+        "1324",
+        "1194",
+        "1101",
+        "958"
+       ],
+       [
+        "110XE48C",
+        "1607",
+        "1369",
+        "1238",
+        "1154",
+        "1009"
+       ],
+       [
+        "110XE60C",
+        "1953",
+        "1707",
+        "1532",
+        "1419",
+        "1228"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Find the outdoor unit tonnage and target 350-400 CFM per ton for cooling",
+     "Measure external static pressure, then pick the tap whose CFM at that static is closest to the target",
+     "Move that speed wire to the COOL terminal on the control; put unused taps on the park terminals",
+     "Set the HEAT tap so temperature rise is inside the nameplate range, then recheck rise and static"
+    ],
+    "notes": "110XE60C figures are bottom / two-side return.",
+    "source": "https://www.lennox.com/dA/c26c5a9a53/508565-01d.pdf",
+    "page": 60
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-10.5",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "3.5",
+     "lp": "10.0"
+    },
+    "lpKit": [
+     "17H63 (-030)",
+     "11K49 (other sizes)"
+    ],
+    "altitude": "Manifold NG 3.3 / 3.2 / 3.1 and LP 9.4 / 9.1 / 8.9 at 4501-5500 / 5501-6500 / 6501-7500 ft; above 7500 ft NG orifice kit 14C90 (-030) or 73W37, LP orifice kit 17H66 (-030) or 11K44; high-altitude pressure switch 11U65 (4501-7500 ft) / 11U66 (7501-10,000 ft); LP-to-NG kit 73W81",
+    "notes": "Altitude table lists NG supply 4.5-13.0. Install the field-provided low pressure switch when converting to LP.",
+    "source": "https://www.lennox.com/dA/c26c5a9a53/508565-01d.pdf",
+    "page": 50
+   },
+   "readings": {
+    "flameSensor": "Normal 1.5 µA or greater; low 0.5-1.4 µA; drop out 0.4 µA or less",
+    "limits": [
+     "Primary limit on vestibule panel: factory set, no adjustment",
+     "Two flame rollout switches on front of burner box: manual reset"
+    ],
+    "source": "https://www.lennox.com/dA/c26c5a9a53/508565-01d.pdf",
+    "page": 53
+   }
+  },
+  {
+   "id": "lennox-el195uh",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "EL195UHNEK (ultra-low NOx)",
+   "type": "furnace",
+   "prefixes": [
+    "EL195UH"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM; speed taps wired to HEAT / COOL / FAN terminals on the integrated control, unused taps on PARK",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g. external static (less filter)",
+      "head": [
+       "Model",
+       "High (Black)",
+       "Med-High (Brown)",
+       "Medium (Blue)",
+       "Med-Low (Yellow)",
+       "Low (Red)"
+      ],
+      "rows": [
+       [
+        "040NE36B",
+        "1247",
+        "1080",
+        "965",
+        "697",
+        "636"
+       ],
+       [
+        "060NE36B",
+        "1247",
+        "1080",
+        "965",
+        "697",
+        "636"
+       ],
+       [
+        "080NE48C",
+        "1595",
+        "1361",
+        "1158",
+        "1041",
+        "762"
+       ],
+       [
+        "100NE60C",
+        "1813",
+        "1565",
+        "1397",
+        "1280",
+        "1079"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Find the outdoor unit tonnage and target 350-400 CFM per ton for cooling",
+     "Measure external static pressure, then pick the tap whose CFM at that static is closest to the target",
+     "Move that speed wire to the COOL terminal on the control; put unused taps on the park terminals",
+     "Set the HEAT tap so temperature rise is inside the nameplate range, then recheck rise and static"
+    ],
+    "source": "https://www.lennox.com/dA/45ee6be5b7/508575-02.pdf",
+    "page": 62
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-10.5"
+    },
+    "manifold": {
+     "ng": "0.00-0.10"
+    },
+    "altitude": "Up to 7,500 ft with no changes",
+    "notes": "Ultra-low NOx, natural gas; check supply pressure and combustion, not manifold.",
+    "source": "https://www.lennox.com/dA/45ee6be5b7/508575-02.pdf",
+    "page": 55
+   },
+   "readings": {
+    "flameSensor": "Normal 2.6 µA or greater; low 2.5 µA or less; drop out 1.1 µA",
+    "limits": [
+     "Primary limit on vestibule panel: factory set, no adjustment",
+     "Rollout switch on front of intake air elbow: auto reset"
+    ],
+    "source": "https://www.lennox.com/dA/45ee6be5b7/508575-02.pdf",
+    "page": 57
+   }
+  },
+  {
+   "id": "lennox-el296uhv",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "EL296UHV",
+   "type": "furnace",
+   "prefixes": [
+    "EL296UH"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM set by DIP switches on the two-stage integrated control (5-6 cool speed, 7-8 cool adjust, 11-13 heat speed, 14-15 continuous fan)",
+    "tables": [
+     {
+      "title": "CFM at factory-default adjust (bottom return, less filter)",
+      "head": [
+       "Model",
+       "2nd-stage heat (default)",
+       "2nd-stage cool Low",
+       "Med-Low",
+       "Med-High",
+       "High (factory)"
+      ],
+      "rows": [
+       [
+        "045XV36B",
+        "925",
+        "815",
+        "980",
+        "1120",
+        "1255"
+       ],
+       [
+        "070XV36B",
+        "995",
+        "810",
+        "960",
+        "1130",
+        "1265"
+       ],
+       [
+        "090XV36C",
+        "1070",
+        "800",
+        "945",
+        "1100",
+        "1245"
+       ],
+       [
+        "090XV48C",
+        "1325",
+        "1075",
+        "1265",
+        "1440",
+        "1645"
+       ],
+       [
+        "090XV60C",
+        "1625",
+        "1460",
+        "1645",
+        "1845",
+        "2010"
+       ],
+       [
+        "110XV48C",
+        "1305",
+        "1025",
+        "1205",
+        "1405",
+        "1565"
+       ],
+       [
+        "110XV60C",
+        "1630",
+        "1405",
+        "1565",
+        "1775",
+        "1945"
+       ],
+       [
+        "135XV60D",
+        "1740",
+        "1480",
+        "1660",
+        "1885",
+        "2035"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Set cooling DIP switches 5 and 6 to the Low / Med-Low / Med-High / High speed closest to that CFM",
+     "Use switches 7 and 8 for about +10% or -10% trim if needed",
+     "First-stage cool is about 70% of the selected second-stage CFM",
+     "Heat CFM is set by switches 11-13 (percent up or down from factory); confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.lennox.com/dA/795a74684b/508247-01a.pdf",
+    "page": 53
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.0 / low 4.5"
+    },
+    "lpKit": [
+     "11K51"
+    ],
+    "altitude": "Manifold NG high/low 3.3/1.6, 3.2/1.5, 3.1/1.5 and LP 9.4/4.2, 9.1/4.0, 8.9/3.9 at 4501-5500 / 5501-6500 / 6501-7500 ft; above 7500 ft NG orifice kit 73W37 and LP kit 11K46 (back to 3.5/1.7 and 10.0/4.5); high-altitude pressure switch by size at 4501-7500 and 7501-10,000 ft",
+    "notes": "LP conversion adds a gas valve manifold spring supplied in the kit.",
+    "source": "https://www.lennox.com/dA/795a74684b/508247-01a.pdf",
+    "page": 60
+   },
+   "readings": {
+    "limits": [
+     "Primary limit on vestibule panel: factory set, no adjustment",
+     "Two flame rollout switches on front of burner box: manual reset"
+    ],
+    "pressureSwitch": "Combustion air pressure switch factory set; high-altitude switch needed 4501-10,000 ft",
+    "source": "https://www.lennox.com/dA/795a74684b/508247-01a.pdf",
+    "page": 63
+   }
+  },
+  {
+   "id": "lennox-ml296uhvk",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "ML296UHVK",
+   "type": "furnace",
+   "prefixes": [
+    "ML296UH"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM set by HEAT and COOL speed jumpers/DIP switches plus ADJUST (+ / NORM / -) on the integrated control",
+    "tables": [
+     {
+      "title": "2nd-stage CFM at NORM adjust (less filter)",
+      "head": [
+       "Model",
+       "Heat Low",
+       "Heat Med-Low",
+       "Heat Med-High",
+       "Heat High",
+       "Cool Low",
+       "Cool Med-Low",
+       "Cool Med-High",
+       "Cool High"
+      ],
+      "rows": [
+       [
+        "045XV36B",
+        "690",
+        "775",
+        "855",
+        "950",
+        "800",
+        "990",
+        "1115",
+        "1255"
+       ],
+       [
+        "070XV36B",
+        "880",
+        "935",
+        "990",
+        "1070",
+        "840",
+        "990",
+        "1120",
+        "1200"
+       ],
+       [
+        "090XV48C",
+        "1075",
+        "1155",
+        "1200",
+        "1410",
+        "1080",
+        "1270",
+        "1435",
+        "1655"
+       ],
+       [
+        "110XV60C",
+        "1550",
+        "1665",
+        "1800",
+        "1950",
+        "1255",
+        "1455",
+        "1655",
+        "1860"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Pick the COOL speed setting closest to that CFM; ADJUST + or - trims it",
+     "First-stage cool is about 70% and first-stage heat about 90% of the second-stage values",
+     "Pick HEAT speed so rise is within the nameplate range"
+    ],
+    "notes": "Continuous fan is about 38% of second-stage cool; LZSV zoning minimum 300 cfm.",
+    "source": "https://www.lennox.com/dA/89ad7dbed4/508520-01d.pdf",
+    "page": 67
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.0 / low 4.5"
+    },
+    "lpKit": [
+     "11K51"
+    ],
+    "altitude": "Manifold NG high/low 3.3/1.6, 3.2/1.5, 3.1/1.5 and LP 9.4/4.2, 9.1/4.0, 8.9/3.9 at 4501-5500 / 5501-6500 / 6501-7500 ft; above 7500 ft NG orifice kit 73W37 and LP kit 11K46 (back to 3.5/1.7 and 10.0/4.5); high-altitude pressure switch by size at 4501-7500 and 7501-10,000 ft",
+    "notes": "LP conversion adds a gas valve manifold spring supplied in the kit.",
+    "source": "https://www.lennox.com/dA/89ad7dbed4/508520-01d.pdf",
+    "page": 57
+   },
+   "readings": {
+    "flameSensor": "Normal 1.5 µA or greater; low 1.0 µA or less; drop out 0.5 µA",
+    "limits": [
+     "Primary limit on vestibule panel: factory set, no adjustment",
+     "Two flame rollout switches on front of burner box: manual reset"
+    ],
+    "pressureSwitch": "Combustion air pressure switch factory set; high-altitude switch needed 4501-10,000 ft",
+    "other": [
+     "Flame current shows on the control's 7-segment display in flame signal (F) mode"
+    ],
+    "source": "https://www.lennox.com/dA/89ad7dbed4/508520-01d.pdf",
+    "page": 61
+   }
+  },
+  {
+   "id": "lennox-sl280uhvk",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "SL280UHVK",
+   "type": "furnace",
+   "prefixes": [
+    "SL280UH"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM set by DIP switches on the two-stage integrated control (cool speed, cool adjust, heat speed)",
+    "tables": [
+     {
+      "title": "CFM at factory-default adjust (bottom return, less filter)",
+      "head": [
+       "Model",
+       "2nd-stage heat (default)",
+       "2nd-stage cool Low",
+       "Med-Low",
+       "Med-High",
+       "High (factory)"
+      ],
+      "rows": [
+       [
+        "070V36A",
+        "925",
+        "940",
+        "1005",
+        "1100",
+        "1205"
+       ],
+       [
+        "090V36B",
+        "1170",
+        "940",
+        "1105",
+        "1210",
+        "1305"
+       ],
+       [
+        "090V48B",
+        "1135",
+        "920",
+        "1175",
+        "1400",
+        "1560"
+       ],
+       [
+        "090V60C",
+        "1260",
+        "1375",
+        "1540",
+        "1800",
+        "2055"
+       ],
+       [
+        "110V60C",
+        "1495",
+        "1510",
+        "1565",
+        "1710",
+        "1955"
+       ],
+       [
+        "135V60D",
+        "1665",
+        "1325",
+        "1455",
+        "1660",
+        "2005"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Set cooling DIP switches 5 and 6 to the Low / Med-Low / Med-High / High speed closest to that CFM",
+     "First-stage cool is about 70% of the selected second-stage CFM",
+     "Set heat speed so rise is within the nameplate range"
+    ],
+    "source": "https://www.lennox.com/dA/389027b75a/508553-02c.pdf",
+    "page": 60
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.0 / low 4.5"
+    },
+    "lpKit": [
+     "11K51"
+    ],
+    "altitude": "NG 4500-7500 ft: high 3.4 or 3.2, low 1.6 or 1.5 by size; above 7500 ft NG orifice kit 73W37, LP kit 11K46; high-altitude pressure switch 69W56 or 73W33 (4501-7500 ft), 73W35 or 73W34 (7501-10,000 ft); LP-to-NG kit 77W09",
+    "source": "https://www.lennox.com/dA/389027b75a/508553-02c.pdf",
+    "page": 54
+   },
+   "readings": {
+    "flameSensor": "Normal 2.6 µA or greater; low 2.5 µA or less; drop out 1.1 µA",
+    "limits": [
+     "Primary and secondary limits: auto reset, factory set",
+     "Flame rollout switches on burner baffle plate: manual reset"
+    ],
+    "source": "https://www.lennox.com/dA/389027b75a/508553-02c.pdf",
+    "page": 57
+   }
+  },
+  {
+   "id": "lennox-el280uhek",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "EL280UHEK",
+   "type": "furnace",
+   "prefixes": [
+    "EL280UH"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM; speed taps wired to the integrated control heat/cool terminals",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g. external static (less filter)",
+      "head": [
+       "Model",
+       "High (Black)",
+       "Med-High (Brown)",
+       "Medium (Blue)",
+       "Med-Low (Yellow)",
+       "Low (Red)"
+      ],
+      "rows": [
+       [
+        "045E36A",
+        "1350",
+        "1070",
+        "858",
+        "588",
+        "367"
+       ],
+       [
+        "070E36A",
+        "1334",
+        "1206",
+        "1047",
+        "780",
+        "594"
+       ],
+       [
+        "090E36B",
+        "1390",
+        "1259",
+        "1100",
+        "802",
+        "575"
+       ],
+       [
+        "090E48B",
+        "1599",
+        "1372",
+        "1239",
+        "1145",
+        "999"
+       ],
+       [
+        "110E48C",
+        "1644",
+        "1408",
+        "1272",
+        "1176",
+        "1023"
+       ],
+       [
+        "110E60C",
+        "2050",
+        "1800",
+        "1626",
+        "1503",
+        "1298"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Find the outdoor unit tonnage and target 350-400 CFM per ton for cooling",
+     "Measure external static pressure, then pick the tap whose CFM at that static is closest to the target",
+     "Move that speed wire to the COOL terminal on the control; put unused taps on the park terminals",
+     "Set the HEAT tap so temperature rise is inside the nameplate range, then recheck rise and static"
+    ],
+    "notes": "110E60C figures are bottom / two-side return.",
+    "source": "https://www.lennox.com/dA/962b064234/508549-01c.pdf",
+    "page": 50
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.0 / low 4.5"
+    },
+    "lpKit": [
+     "11K51"
+    ],
+    "altitude": "NG 4501-7500 ft: high 2.8-3.4 by size, low 1.5-1.6; above 7500 ft NG orifice kit 73W37; LP kit 11K46 above 7500 ft; high-altitude pressure switch kits 91W53 (4501-7500 ft) / 73W35 (7501-10,000 ft); LP-to-NG kit 77W09",
+    "source": "https://www.lennox.com/dA/962b064234/508549-01c.pdf",
+    "page": 42
+   },
+   "readings": {
+    "flameSensor": "Normal 2.6 µA or greater; low 2.5 µA or less; drop out 0.6 µA",
+    "limits": [
+     "Primary limit on vestibule panel and secondary limits on blower (if equipped): auto reset, factory set",
+     "Flame rollout switches on burner box: manual reset"
+    ],
+    "source": "https://www.lennox.com/dA/962b064234/508549-01c.pdf",
+    "page": 45
+   }
+  },
+  {
+   "id": "lennox-el280dfek",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "EL280DFEK (downflow)",
+   "type": "furnace",
+   "prefixes": [
+    "EL280DF"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM; speed taps wired to the integrated control heat/cool terminals",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g. external static (less filter)",
+      "head": [
+       "Model",
+       "High (Black)",
+       "Med-High (Brown)",
+       "Medium (Blue)",
+       "Med-Low (Yellow)",
+       "Low (Red)"
+      ],
+      "rows": [
+       [
+        "070E36A",
+        "1321",
+        "1193",
+        "1040",
+        "795",
+        "612"
+       ],
+       [
+        "090E48B",
+        "1608",
+        "1366",
+        "1267",
+        "1166",
+        "1031"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Find the outdoor unit tonnage and target 350-400 CFM per ton for cooling",
+     "Measure external static pressure, then pick the tap whose CFM at that static is closest to the target",
+     "Move that speed wire to the COOL terminal on the control; put unused taps on the park terminals",
+     "Set the HEAT tap so temperature rise is inside the nameplate range, then recheck rise and static"
+    ],
+    "source": "https://www.lennox.com/dA/e4dac02946/508551-01c.pdf",
+    "page": 46
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.0 / low 4.5"
+    },
+    "lpKit": [
+     "11K51"
+    ],
+    "altitude": "NG 4501-7500 ft: high 3.2 (070) or 3.0 (090), low 1.5; above 7500 ft needs NG orifice kit 73W37; LP kit 11K46 above 7500 ft; high-altitude pressure switch 73W36 at 4501-7500 ft; LP-to-NG kit 77W09",
+    "source": "https://www.lennox.com/dA/e4dac02946/508551-01c.pdf",
+    "page": 38
+   },
+   "readings": {
+    "flameSensor": "Normal 2.6 µA or greater; low 2.5 µA or less; drop out 0.6 µA",
+    "limits": [
+     "Primary limit on vestibule panel and secondary limits on blower (if equipped): auto reset, factory set",
+     "Flame rollout switches on burner box: manual reset"
+    ],
+    "source": "https://www.lennox.com/dA/e4dac02946/508551-01c.pdf",
+    "page": 41
+   }
+  },
+  {
+   "id": "lennox-el297uhvk",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "EL297UHVK",
+   "type": "furnace",
+   "prefixes": [
+    "EL297UH"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM set by DIP switches on the two-stage integrated control (5-6 cool speed, 7-8 cool adjust, 11-13 heat speed, 14-15 continuous fan)",
+    "tables": [
+     {
+      "title": "CFM at factory-default adjust (bottom return, less filter)",
+      "head": [
+       "Model",
+       "2nd-stage heat (default)",
+       "2nd-stage cool Low",
+       "Med-Low",
+       "Med-High",
+       "High (factory)"
+      ],
+      "rows": [
+       [
+        "045XV36B",
+        "925",
+        "830",
+        "965",
+        "1100",
+        "1225"
+       ],
+       [
+        "070XV36B",
+        "995",
+        "835",
+        "990",
+        "1135",
+        "1280"
+       ],
+       [
+        "090XV36C",
+        "1070",
+        "835",
+        "985",
+        "1125",
+        "1265"
+       ],
+       [
+        "090XV48C",
+        "1325",
+        "1015",
+        "1220",
+        "1430",
+        "1605"
+       ],
+       [
+        "090XV60C",
+        "1625",
+        "1390",
+        "1605",
+        "1800",
+        "1980"
+       ],
+       [
+        "110XV48C",
+        "1305",
+        "985",
+        "1185",
+        "1395",
+        "1565"
+       ],
+       [
+        "110XV60C",
+        "1630",
+        "1375",
+        "1580",
+        "1780",
+        "1970"
+       ],
+       [
+        "135XV60D",
+        "1740",
+        "1440",
+        "1635",
+        "1840",
+        "2030"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Set cooling DIP switches 5 and 6 to the Low / Med-Low / Med-High / High speed closest to that CFM",
+     "Use switches 7 and 8 for about +10% or -10% trim if needed",
+     "First-stage cool is about 70% of the selected second-stage CFM",
+     "Heat CFM is set by switches 11-13 (percent up or down from factory); confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.lennox.com/dA/31fa854051/508581-03.pdf",
+    "page": 57
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.0 / low 4.5"
+    },
+    "lpKit": [
+     "11K51"
+    ],
+    "altitude": "Manifold NG high/low 3.3/1.6, 3.2/1.5, 3.1/1.5 and LP 9.4/4.2, 9.1/4.0, 8.9/3.9 at 4501-5500 / 5501-6500 / 6501-7500 ft; above 7500 ft NG orifice kit 73W37 and LP kit 11K46 (back to 3.5/1.7 and 10.0/4.5); high-altitude pressure switch by size at 4501-7500 and 7501-10,000 ft",
+    "notes": "LP conversion adds a gas valve manifold spring supplied in the kit.",
+    "source": "https://www.lennox.com/dA/31fa854051/508581-03.pdf",
+    "page": 67
+   },
+   "readings": {
+    "limits": [
+     "Primary limit on vestibule panel: factory set, no adjustment",
+     "Two flame rollout switches on front of burner box: manual reset"
+    ],
+    "pressureSwitch": "Combustion air pressure switch factory set; high-altitude switch needed 4501-10,000 ft",
+    "source": "https://www.lennox.com/dA/31fa854051/508581-03.pdf",
+    "page": 70
+   }
+  },
+  {
+   "id": "lennox-slp99uhvk",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "SLP99UHVK (Dave Lennox Signature, modulating)",
+   "type": "furnace",
+   "prefixes": [
+    "SLP99UH"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM; heat CFM follows modulating input (35-100%); cool speed and +/- adjust set by DIP switches on the control",
+    "tables": [
+     {
+      "title": "Default CFM (bottom return, less filter)",
+      "head": [
+       "Model",
+       "Heat 35%",
+       "Heat 70%",
+       "Heat 100%",
+       "2nd-stage cool Low",
+       "Med-Low",
+       "Med-High",
+       "High (default)"
+      ],
+      "rows": [
+       [
+        "070XV36B",
+        "410",
+        "710",
+        "967",
+        "810",
+        "970",
+        "1125",
+        "1265"
+       ],
+       [
+        "090XV36C",
+        "621",
+        "891",
+        "1122",
+        "800",
+        "940",
+        "1090",
+        "1220"
+       ],
+       [
+        "090XV48C",
+        "656",
+        "1075",
+        "1434",
+        "1030",
+        "1235",
+        "1445",
+        "1615"
+       ],
+       [
+        "090XV60C",
+        "497",
+        "1012",
+        "1453",
+        "1425",
+        "1635",
+        "1855",
+        "2035"
+       ],
+       [
+        "110XV60C",
+        "708",
+        "1274",
+        "1759",
+        "1340",
+        "1540",
+        "1750",
+        "1925"
+       ],
+       [
+        "135XV60D",
+        "808",
+        "1317",
+        "1754",
+        "1415",
+        "1615",
+        "1825",
+        "2010"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Pick the cooling speed DIP setting closest to that CFM; +10% / -10% trim is available",
+     "First-stage cool runs the lower first-stage column in the manual",
+     "Heat CFM adjust is +15% to -15%; confirm rise is within the nameplate range"
+    ],
+    "source": "https://www.lennox.com/dA/f4c0d8f6b3/508587-03.pdf",
+    "page": 56
+   },
+   "gas": {
+    "manifold": {
+     "ng": "high 3.0-3.8 / low 0.40-0.95",
+     "lp": "high 9.1-10.5 / low 1.2-2.8"
+    },
+    "lpKit": [
+     "65W77",
+     "20A26 (090XV60C)"
+    ],
+    "altitude": "090XV60C needs LP kit 20A88 at 4501-10,000 ft; high-altitude pressure switch 14T65 or 20A87 above 7500 ft; up to 7500 ft no change",
+    "notes": "Operating pressure signal (delta P) low 0.20-0.40, high 0.95-1.25 in. w.c. 090-060C natural gas low fire 0.30-0.85. No manifold adjustment normally needed.",
+    "source": "https://www.lennox.com/dA/f4c0d8f6b3/508587-03.pdf",
+    "page": 64
+   },
+   "readings": {
+    "flameSensor": "Normal 2.6 µA or greater; low 2.5 µA or less; drop out 1.1 µA",
+    "limits": [
+     "Primary limit on vestibule panel: factory set",
+     "Two flame rollout switches on burner box: manual reset"
+    ],
+    "source": "https://www.lennox.com/dA/f4c0d8f6b3/508587-03.pdf",
+    "page": 64
+   }
+  },
+  {
+   "id": "allied-a801e",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied Air (Armstrong Air / AirEase / Ducane / Concord)",
+   "series": "A801E (A80UH1E / 80G1UHE)",
+   "type": "furnace",
+   "prefixes": [
+    "80G1UHE",
+    "A80DF1E",
+    "A80UH1E"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM; speed taps wired to heat / cool terminals on the integrated control",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.c. external static (less filter)",
+      "head": [
+       "Model",
+       "High",
+       "Med-High",
+       "Medium",
+       "Med-Low",
+       "Low"
+      ],
+      "rows": [
+       [
+        "045*12A",
+        "1230",
+        "990",
+        "790",
+        "660",
+        "535"
+       ],
+       [
+        "070*12B",
+        "1245",
+        "1115",
+        "980",
+        "930",
+        "695"
+       ],
+       [
+        "090*16B",
+        "1615",
+        "1395",
+        "1265",
+        "1180",
+        "955"
+       ],
+       [
+        "090*16C",
+        "2060",
+        "1760",
+        "1545",
+        "1370",
+        "1200"
+       ],
+       [
+        "110*20C",
+        "2025",
+        "1740",
+        "1500",
+        "1340",
+        "1130"
+       ],
+       [
+        "135*60D",
+        "2240",
+        "2060",
+        "1815",
+        "1610",
+        "1415"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Find the outdoor unit tonnage and target 350-400 CFM per ton for cooling",
+     "Measure external static pressure, then pick the tap whose CFM at that static is closest to the target",
+     "Move that speed wire to the COOL terminal on the control; put unused taps on the park terminals",
+     "Set the HEAT tap so temperature rise is inside the nameplate range, then recheck rise and static"
+    ],
+    "notes": "C and D cabinet figures are one return configuration; the manual shows both.",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A801E-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 33
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13",
+     "lp": "11-13"
+    },
+    "manifold": {
+     "ng": "3.5",
+     "lp": "10"
+    },
+    "lpKit": [
+     "72W47"
+    ],
+    "altitude": "NG manifold 3.2 (3.5 on 110/135) at 2001-4500 ft and 2.7-3 at 4501-7500 ft; LP 9.6 at 4501-7500 ft on 090-135; above 7500 ft NG orifice kit 51W01 and LP kit 73W65; high-altitude pressure switch 80W52 (80W57 on 110) at 4501-7500 ft, 80W51 (80W52 on 110) at 7501-10,000 ft; LP-to-NG kit 73W80",
+    "notes": "Table 12 is a graphic in the PDF.",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A801E-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 31
+   },
+   "readings": {
+    "limits": [
+     "Primary limit on vestibule panel and secondary limits (if equipped): auto reset, factory set",
+     "Flame rollout switches on top of burner box: manual reset"
+    ],
+    "pressureSwitch": "Factory set, no adjustment",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A801E-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 31
+   }
+  },
+  {
+   "id": "allied-a961e",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied Air (Armstrong Air / AirEase / Ducane / Concord)",
+   "series": "A961E (A96UH1E)",
+   "type": "furnace",
+   "prefixes": [
+    "A96DF1E",
+    "A96UH1E"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM; speed taps on the integrated control, unused taps on PARK",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.c. external static (less filter)",
+      "head": [
+       "Model",
+       "High",
+       "Med-High",
+       "Medium",
+       "Med-Low",
+       "Low"
+      ],
+      "rows": [
+       [
+        "030B12",
+        "1265",
+        "990",
+        "785",
+        "515",
+        "310"
+       ],
+       [
+        "045B12",
+        "1315",
+        "1145",
+        "1020",
+        "735",
+        "665"
+       ],
+       [
+        "070B12",
+        "1315",
+        "1150",
+        "1020",
+        "735",
+        "665"
+       ],
+       [
+        "090C16",
+        "1615",
+        "1370",
+        "1230",
+        "1125",
+        "965"
+       ],
+       [
+        "110C20",
+        "2045",
+        "1785",
+        "1610",
+        "1470",
+        "1265"
+       ],
+       [
+        "135D20",
+        "2230",
+        "2055",
+        "1845",
+        "1620",
+        "1435"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Find the outdoor unit tonnage and target 350-400 CFM per ton for cooling",
+     "Measure external static pressure, then pick the tap whose CFM at that static is closest to the target",
+     "Move that speed wire to the COOL terminal on the control; put unused taps on the park terminals",
+     "Set the HEAT tap so temperature rise is inside the nameplate range, then recheck rise and static"
+    ],
+    "notes": "Only some taps are allowed for heat (Table 19).",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A961E-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 51
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "3.5",
+     "lp": "10.0"
+    },
+    "lpKit": [
+     "17H62 (030)",
+     "11K49"
+    ],
+    "altitude": "Manifold NG 3.3 / 3.2 / 3.1 and LP 9.4 / 9.1 / 8.9 at 4501-5500 / 5501-6500 / 6501-7500 ft; back to 3.5 / 10.0 above 7500 ft with orifice kits; NG orifice kit 14C90 (030) or 73W37 and LP kit 17H90 (030) or 11K44 above 7500 ft; high-altitude pressure switch 11U66 / 11U70 (4501-7500 ft), 11U69 / 11U68 (7501-10,000 ft) by size",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A961E-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 48
+   },
+   "readings": {
+    "limits": [
+     "Primary limit: factory set",
+     "Flame rollout switches on front of burner box: manual reset"
+    ],
+    "other": [
+     "4 flashes = low flame signal, check flame sensor"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A961E-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 50
+   }
+  },
+  {
+   "id": "allied-a971ek",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied Air (Armstrong Air / AirEase / Ducane / Concord)",
+   "series": "A97UH1EK / 97G1UHEK",
+   "type": "furnace",
+   "prefixes": [
+    "97G1UH",
+    "A97UH1E"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM; speed taps on the integrated control, unused taps on PARK",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.c. external static (less filter)",
+      "head": [
+       "Model",
+       "High",
+       "Med-High",
+       "Medium",
+       "Med-Low",
+       "Low"
+      ],
+      "rows": [
+       [
+        "030B12",
+        "1265",
+        "985",
+        "794",
+        "540",
+        "351"
+       ],
+       [
+        "060B12",
+        "1273",
+        "1121",
+        "996",
+        "764",
+        "717"
+       ],
+       [
+        "080C16",
+        "1561",
+        "1337",
+        "1209",
+        "1117",
+        "987"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Find the outdoor unit tonnage and target 350-400 CFM per ton for cooling",
+     "Measure external static pressure, then pick the tap whose CFM at that static is closest to the target",
+     "Move that speed wire to the COOL terminal on the control; put unused taps on the park terminals",
+     "Set the HEAT tap so temperature rise is inside the nameplate range, then recheck rise and static"
+    ],
+    "notes": "Only some taps are allowed for heat (Table 13).",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_GASFURNACES_A97UH1EK_97G1UHEK_UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 61
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "3.5",
+     "lp": "10.0"
+    },
+    "lpKit": [
+     "17H62 (030)",
+     "32H22"
+    ],
+    "altitude": "Manifold NG 3.3 / 3.2 / 3.1 and LP 9.4 / 9.1 / 8.9 at 4501-5500 / 5501-6500 / 6501-7500 ft; back to 3.5 / 10.0 above 7500 ft with orifice kits; NG orifice kit 14C90 (030) or 32H25 and LP kit 17H66 (030) or 32H21 above 7500 ft",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_GASFURNACES_A97UH1EK_97G1UHEK_UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 58
+   },
+   "readings": {
+    "flameSensor": "Normal 1.5 µA or greater; low 0.5-1.4 µA; drop out 0.4 µA or less",
+    "limits": [
+     "Primary limit: factory set",
+     "Flame rollout switches on front of burner box: manual reset"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_GASFURNACES_A97UH1EK_97G1UHEK_UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 60
+   }
+  },
+  {
+   "id": "allied-a962v",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied Air (Armstrong Air / AirEase / Ducane / Concord)",
+   "series": "A962V (A96US2V / A96DS2V)",
+   "type": "furnace",
+   "prefixes": [
+    "A962V",
+    "A96US2V",
+    "A96DS2V"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM set by DIP switches on the two-stage integrated control (cool speed, cool adjust, heat speed, fan speed)",
+    "tables": [
+     {
+      "title": "CFM at factory default (less filter)",
+      "head": [
+       "Model",
+       "2nd-stage heat (default)",
+       "2nd-stage cool Low",
+       "Med-Low",
+       "Med-High",
+       "High (factory)"
+      ],
+      "rows": [
+       [
+        "045B12",
+        "900",
+        "800",
+        "950",
+        "1100",
+        "1250"
+       ],
+       [
+        "070B12",
+        "975",
+        "800",
+        "950",
+        "1100",
+        "1250"
+       ],
+       [
+        "090C12",
+        "1050",
+        "800",
+        "950",
+        "1100",
+        "1250"
+       ],
+       [
+        "090C16",
+        "1275",
+        "1000",
+        "1200",
+        "1400",
+        "1600"
+       ],
+       [
+        "090C20",
+        "1550",
+        "1200",
+        "1400",
+        "1600",
+        "1825"
+       ],
+       [
+        "110C16",
+        "1300",
+        "1000",
+        "1200",
+        "1400",
+        "1600"
+       ],
+       [
+        "110C20",
+        "1625",
+        "1200",
+        "1400",
+        "1600",
+        "1825"
+       ],
+       [
+        "135D20",
+        "1675",
+        "1200",
+        "1400",
+        "1600",
+        "1825"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Set the cooling speed DIP switches to the Low / Med-Low / Med-High / High setting closest to that CFM; +/- adjust trims about 10%",
+     "First-stage cool runs about 70% of second stage; continuous fan about 38%",
+     "Set heat speed DIP switches (percent up or down) so rise is within the nameplate range"
+    ],
+    "notes": "Continuous fan minimum 500 cfm.",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962V-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 53
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.0 / low 4.5"
+    },
+    "lpKit": [
+     "11K48"
+    ],
+    "altitude": "NG high/low 3.3/1.6, 3.2/1.5, 3.1/1.5 and LP 9.4/4.2, 9.1/4.0, 8.9/3.9 at 4501-5500 / 5501-6500 / 6501-7500 ft; above 7500 ft NG orifice kit 51W01 and LP kit 11K47; high-altitude pressure switch 14A47 / 14A54 / 14A57 / 14A46 / 14A49 (4501-7500 ft) by size",
+    "notes": "Text also states NG supply max 10.5 and LP minimum 13 in. w.c.",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962V-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 60
+   },
+   "readings": {
+    "limits": [
+     "Primary limit: factory set",
+     "Two flame rollout switches: manual reset"
+    ],
+    "other": [
+     "Flame current readable in control flame signal (F) mode"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962V-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 61
+   }
+  },
+  {
+   "id": "allied-a962e",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied Air (Armstrong Air / AirEase / Ducane / Concord)",
+   "series": "A962E (A96UH2E / 96G2UHE)",
+   "type": "furnace",
+   "prefixes": [
+    "A962E",
+    "A96UH2E"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM; speed taps on the two-stage integrated control",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.c. external static (less filter)",
+      "head": [
+       "Model",
+       "High",
+       "Med-High",
+       "Medium",
+       "Med-Low",
+       "Low"
+      ],
+      "rows": [
+       [
+        "030B*08",
+        "830",
+        "750",
+        "635",
+        "470",
+        "260"
+       ],
+       [
+        "045B*12",
+        "1215",
+        "1090",
+        "980",
+        "705",
+        "635"
+       ],
+       [
+        "070B*12",
+        "1215",
+        "1145",
+        "1045",
+        "745",
+        "670"
+       ],
+       [
+        "090C*16",
+        "1560",
+        "1310",
+        "1155",
+        "1055",
+        "895"
+       ],
+       [
+        "110C*20",
+        "2030",
+        "1755",
+        "1560",
+        "1425",
+        "1215"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Find the outdoor unit tonnage and target 350-400 CFM per ton for cooling",
+     "Measure external static pressure, then pick the tap whose CFM at that static is closest to the target",
+     "Move that speed wire to the COOL terminal on the control; put unused taps on the park terminals",
+     "Set the HEAT tap so temperature rise is inside the nameplate range, then recheck rise and static"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962E-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 52
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.0 / low 4.5"
+    },
+    "lpKit": [
+     "17H64 (030)",
+     "11K48"
+    ],
+    "altitude": "NG high/low 3.3/1.6, 3.2/1.5, 3.1/1.5 and LP 9.4/4.2, 9.1/4.0, 8.9/3.9 at 4501-5500 / 5501-6500 / 6501-7500 ft; above 7500 ft NG orifice kit 14C92 (030) or 51W01 and LP kit 17H65 (030) or 11K47; high-altitude pressure switch 14A47 / 14A54 / 14A57 / 14A46 (4501-7500 ft) and 14A50 / 14A53 / 14A54 / 14A51 (7501-10,000 ft) by size",
+    "notes": "Text also states NG supply 4.5-10.5 and LP minimum 13 in. w.c.; LP conversion adds a manifold spring from the kit.",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962E-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 56
+   },
+   "readings": {
+    "limits": [
+     "Primary limit: factory set",
+     "Flame rollout switches on front of burner box: manual reset"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962E-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 58
+   }
+  },
+  {
+   "id": "allied-a97mv",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied Air (Armstrong Air / AirEase / Ducane / Concord)",
+   "series": "A97MV (A97USMV)",
+   "type": "furnace",
+   "prefixes": [
+    "A97USMV"
+   ],
+   "airflow": {
+    "method": "Modulating furnace with variable-speed ECM; heat CFM follows firing rate, cooling speed and adjust set by DIP switches",
+    "tables": [
+     {
+      "title": "Default CFM (less filter)",
+      "head": [
+       "Model",
+       "Heat 100%",
+       "2nd-stage cool Low",
+       "Med-Low",
+       "Med-High",
+       "High (default)"
+      ],
+      "rows": [
+       [
+        "070B12",
+        "967",
+        "810",
+        "960",
+        "1130",
+        "1265"
+       ],
+       [
+        "090C12",
+        "1122",
+        "800",
+        "945",
+        "1100",
+        "1240"
+       ],
+       [
+        "090C16",
+        "1434",
+        "1075",
+        "1265",
+        "1440",
+        "1645"
+       ],
+       [
+        "090C20",
+        "1453",
+        "1226",
+        "1463",
+        "1647",
+        "1884"
+       ],
+       [
+        "110C20",
+        "1759",
+        "1219",
+        "1405",
+        "1569",
+        "1796"
+       ],
+       [
+        "135D20",
+        "1754",
+        "1202",
+        "1448",
+        "1616",
+        "1828"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Set the cooling speed DIP switches to the Low / Med-Low / Med-High / High setting closest to that CFM; +/- adjust trims about 10%",
+     "First-stage cool runs about 70% of second stage; continuous fan about 38%",
+     "Heat CFM adjusts with firing rate; confirm rise within the nameplate range"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A97MV-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 45
+   },
+   "gas": {
+    "manifold": {
+     "ng": "100% 3.2-3.8 (3.5 normal) / 40% 0.5-0.7 (0.6 normal)",
+     "lp": "100% 9.5-10.5 (10.0 normal) / 40% 1.3-1.9 (1.6 normal)"
+    },
+    "lpKit": [
+     "68W77"
+    ],
+    "altitude": "No manifold adjustment up to 10,000 ft; high-altitude pressure switch 14T65 at 7,501-10,000 ft",
+    "notes": "Values are measurements only; do not adjust the valve. 70% rate NG 1.7-2.1, LP 5.1-5.9. Delta-P signal at 100% 1.10-1.20.",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A97MV-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 52
+   },
+   "readings": {
+    "limits": [
+     "Two flame rollout switches on burner box: manual reset"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A97MV-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 54
+   }
+  },
+  {
+   "id": "allied-a98mv",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied Air (Armstrong Air / AirEase / Ducane / Concord)",
+   "series": "A98MV (A98USMV)",
+   "type": "furnace",
+   "prefixes": [
+    "A98USMV"
+   ],
+   "airflow": {
+    "method": "Modulating furnace with variable-speed ECM; heat CFM follows firing rate, cooling speed and adjust set by DIP switches",
+    "tables": [
+     {
+      "title": "Default CFM (less filter)",
+      "head": [
+       "Model",
+       "Heat 100%",
+       "2nd-stage cool Low",
+       "Med-Low",
+       "Med-High",
+       "High (default)"
+      ],
+      "rows": [
+       [
+        "070B12",
+        "967",
+        "810",
+        "960",
+        "1130",
+        "1265"
+       ],
+       [
+        "090C12",
+        "1122",
+        "800",
+        "945",
+        "1100",
+        "1240"
+       ],
+       [
+        "090C16",
+        "1434",
+        "1075",
+        "1265",
+        "1440",
+        "1645"
+       ],
+       [
+        "090C20",
+        "1453",
+        "1226",
+        "1463",
+        "1647",
+        "1884"
+       ],
+       [
+        "110C20",
+        "1759",
+        "1219",
+        "1405",
+        "1569",
+        "1796"
+       ],
+       [
+        "135D20",
+        "1754",
+        "1202",
+        "1448",
+        "1616",
+        "1828"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Set the cooling speed DIP switches to the Low / Med-Low / Med-High / High setting closest to that CFM; +/- adjust trims about 10%",
+     "First-stage cool runs about 70% of second stage; continuous fan about 38%",
+     "Heat CFM adjusts with firing rate; confirm rise within the nameplate range"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A98MV-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 45
+   },
+   "gas": {
+    "manifold": {
+     "ng": "100% 3.2-3.8 (3.5 normal) / 35% 0.4-0.7 (0.6 normal)",
+     "lp": "100% 9.5-10.5 (10.0 normal) / 35% 1.2-1.9 (1.6 normal)"
+    },
+    "lpKit": [
+     "68W77"
+    ],
+    "altitude": "No manifold adjustment up to 10,000 ft; high-altitude pressure switch 14T65 at 7,501-10,000 ft",
+    "notes": "Values are measurements only; do not adjust the valve. 70% rate NG 1.7-2.1, LP 5.1-5.9. Delta-P signal at 100% 1.10-1.20.",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A98MV-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 52
+   },
+   "readings": {
+    "limits": [
+     "Two flame rollout switches on burner box: manual reset"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A98MV-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 54
+   }
+  },
+  {
+   "id": "allied-a802v",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied Air (Armstrong Air / AirEase / Ducane / Concord)",
+   "series": "A802V (A80US2V / A80DS2V)",
+   "type": "furnace",
+   "prefixes": [
+    "A802V",
+    "A80US2V",
+    "A80DS2V"
+   ],
+   "airflow": {
+    "method": "Variable-speed ECM set by DIP switches on the two-stage integrated control",
+    "tables": [
+     {
+      "title": "CFM at factory default (less filter)",
+      "head": [
+       "Model",
+       "2nd-stage heat (default)",
+       "2nd-stage cool Low",
+       "Med-Low",
+       "Med-High",
+       "High (factory)"
+      ],
+      "rows": [
+       [
+        "070A12",
+        "950",
+        "915",
+        "995",
+        "1100",
+        "1225"
+       ],
+       [
+        "090B12",
+        "1150",
+        "845",
+        "1000",
+        "1100",
+        "1200"
+       ],
+       [
+        "090B16",
+        "1200",
+        "950",
+        "1200",
+        "1400",
+        "1600"
+       ],
+       [
+        "090C20",
+        "1200",
+        "1160",
+        "1355",
+        "1530",
+        "1755"
+       ],
+       [
+        "110C20",
+        "1500",
+        "1500",
+        "1575",
+        "1840",
+        "1840"
+       ],
+       [
+        "135D20",
+        "1660",
+        "1375",
+        "1475",
+        "1700",
+        "1840"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Target 350-400 CFM per ton of the outdoor unit",
+     "Set the cooling speed DIP switches to the Low / Med-Low / Med-High / High setting closest to that CFM; +/- adjust trims about 10%",
+     "First-stage cool runs about 70% of second stage; continuous fan about 38%",
+     "Set heat speed DIP switches (percent up or down) so rise is within the nameplate range"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A802V-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 39
+   },
+   "gas": {
+    "inlet": {
+     "ng": "4.5-13.0",
+     "lp": "11.0-13.0"
+    },
+    "manifold": {
+     "ng": "high 3.5 / low 1.7",
+     "lp": "high 10.0 / low 4.5"
+    },
+    "lpKit": [
+     "11K48"
+    ],
+    "altitude": "NG 4501-7500 ft: high 3.4 / 3.2 / 2.8 by size, low 1.6 or 1.5; above 7500 ft NG orifice kit 51W01 and LP kit 11K47; high-altitude pressure switch 69W56 or 73W33 (4501-7500 ft), 73W35 or 73W34 (7501-10,000 ft)",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A802V-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 45
+   },
+   "readings": {
+    "limits": [
+     "Two flame rollout switches: manual reset"
+    ],
+    "other": [
+     "Flame current readable in control flame signal (F) mode"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A802V-UPFLOW_INSTALLATIONMANUALpdf",
+    "page": 48
+   }
+  }
+ ]
+}

@@ -1,0 +1,4836 @@
+{
+ "entries": [
+  {
+   "id": "goodman-aruf-aspt",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "ARUF**14 (PSC) / ASPT**14 (constant-torque ECM) air handlers",
+   "type": "air_handler",
+   "prefixes": [
+    "ARUF",
+    "ASPT"
+   ],
+   "airflow": {
+    "method": "ARUF: PSC motor lead on the control board COM terminal (black high, blue medium, red low). ASPT: 24 VAC constant-torque ECM, taps T1-T5 on the motor terminal block",
+    "tables": [
+     {
+      "title": "ARUF**14 CFM at 0.5 in. w.c. (230 V, dry coil, no filter)",
+      "head": [
+       "Model",
+       "Low",
+       "Med",
+       "High"
+      ],
+      "rows": [
+       [
+        "ARUF25B14 / 29B14",
+        "490",
+        "750",
+        "965"
+       ],
+       [
+        "ARUF31B14",
+        "500",
+        "765",
+        "990"
+       ],
+       [
+        "ARUF37C14 / 43C14",
+        "940",
+        "1220",
+        "1375"
+       ],
+       [
+        "ARUF49C14",
+        "1120",
+        "1295",
+        "1425"
+       ],
+       [
+        "ARUF37D14",
+        "955",
+        "1300",
+        "1555"
+       ],
+       [
+        "ARUF43D14 / 49D14",
+        "1120",
+        "1300",
+        "1540"
+       ],
+       [
+        "ARUF47D14",
+        "1125",
+        "1350",
+        "1635"
+       ],
+       [
+        "ARUF61D14",
+        "1350",
+        "1745",
+        "1965"
+       ]
+      ]
+     },
+     {
+      "title": "ASPT**14 CFM at 0.5 in. w.c. by tap (230 V, no filter)",
+      "head": [
+       "Model",
+       "T1",
+       "T2",
+       "T3",
+       "T4",
+       "T5"
+      ],
+      "rows": [
+       [
+        "ASPT25B14",
+        "510",
+        "670",
+        "740",
+        "850",
+        "1335"
+       ],
+       [
+        "ASPT29B14",
+        "505",
+        "665",
+        "735",
+        "880",
+        "1385"
+       ],
+       [
+        "ASPT35B14",
+        "795",
+        "905",
+        "980",
+        "1115",
+        "1155"
+       ],
+       [
+        "ASPT37B14",
+        "875",
+        "995",
+        "1085",
+        "1290",
+        "1355"
+       ],
+       [
+        "ASPT33C14 / 39C14",
+        "480",
+        "720",
+        "905",
+        "1180",
+        "1395"
+       ],
+       [
+        "ASPT37C14",
+        "825",
+        "965",
+        "1085",
+        "1355",
+        "1240"
+       ],
+       [
+        "ASPT47C14",
+        "780",
+        "925",
+        "1035",
+        "1275",
+        "1360"
+       ],
+       [
+        "ASPT49C14",
+        "1160",
+        "1315",
+        "1355",
+        "1460",
+        "1555"
+       ],
+       [
+        "ASPT59C14",
+        "1215",
+        "1405",
+        "1545",
+        "1605",
+        "1605"
+       ],
+       [
+        "ASPT47D14",
+        "830",
+        "1015",
+        "1145",
+        "1455",
+        "1540"
+       ],
+       [
+        "ASPT49D14",
+        "1265",
+        "1370",
+        "1475",
+        "1625",
+        "2040"
+       ],
+       [
+        "ASPT61D14",
+        "1335",
+        "1505",
+        "1665",
+        "1935",
+        "2120"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure total external static, then pick the tap that lands 350-400 CFM per ton of the outdoor unit (the manual sizes ducts for 350-450 CFM/ton)",
+     "ARUF: swap the motor lead on COM with the lead parked on M1/M2 of the color you want",
+     "ASPT: move the 24 VAC call lead(s) to the wanted T1-T5 terminal on the motor; motor has a 60 s off delay built in",
+     "With a heat kit, never set a tap below the minimum blower speed (MBS) printed on the rating plate for that heater",
+     "Correct for position: multiply by 0.98 horizontal-left, 0.96 horizontal-right or downflow"
+    ],
+    "notes": "Tables are 230 V without filter; ASPT37C14 T5 at 0.5 is printed lower than T4 (as printed).",
+    "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-901N.pdf",
+    "page": 16
+   },
+   "readings": {
+    "other": [
+     "Electric heat rise: TR = (kW x 3412) x VC / (1.08 x CFM); VC = .96 at 230 V, .92 at 220 V, .87 at 208 V",
+     "Only HKS series heat kits are allowed in these air handlers",
+     "Example rise at 1200 CFM, 230 V: 5 kW 12 °F, 10 kW 25 °F, 15 kW 37 °F, 20 kW 49 °F"
+    ],
+    "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-901N.pdf",
+    "page": 11
+   }
+  },
+  {
+   "id": "goodman-avptc",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "AVPTC**14 variable-speed air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "AVPTC"
+   ],
+   "airflow": {
+    "method": "Tonnage menu (ton) on the 7-segment control board push buttons or Cool Cloud HVAC app; airflow = tonnage selection x 400 CFM (1.0-6.0 ton in 0.1 steps)",
+    "tables": [
+     {
+      "title": "Maximum airflow output by model",
+      "head": [
+       "Model",
+       "Max CFM"
+      ],
+      "rows": [
+       [
+        "AVPTC25B14 / 29B14 / 35B14 / 37B14",
+        "1200"
+       ],
+       [
+        "AVPTC33C14",
+        "1300"
+       ],
+       [
+        "AVPTC31C14 / 37C14 / 39C14",
+        "1600"
+       ],
+       [
+        "AVPTC37D14 / 49C14",
+        "1800"
+       ],
+       [
+        "AVPTC49D14 / 59C14",
+        "1900"
+       ],
+       [
+        "AVPTC59D14 / 61D14",
+        "2100"
+       ]
+      ]
+     },
+     {
+      "title": "Minimum CFM for heater kits (Table 9)",
+      "head": [
+       "Model",
+       "5 kW",
+       "10 kW",
+       "15 kW",
+       "19/20 kW"
+      ],
+      "rows": [
+       [
+        "AVPTC25B14",
+        "650",
+        "850",
+        "875",
+        "—"
+       ],
+       [
+        "AVPTC37B14",
+        "650",
+        "875",
+        "1050",
+        "—"
+       ],
+       [
+        "AVPTC31C14 / 37C14 / 39C14",
+        "700",
+        "970",
+        "1090",
+        "1280"
+       ],
+       [
+        "AVPTC33C14",
+        "700",
+        "920",
+        "950",
+        "—"
+       ],
+       [
+        "AVPTC49C14 / 59C14",
+        "800",
+        "1090",
+        "1290",
+        "1345"
+       ],
+       [
+        "AVPTC37D14",
+        "870",
+        "1120",
+        "1220",
+        "1250"
+       ],
+       [
+        "AVPTC61D14",
+        "1030",
+        "1320",
+        "1650",
+        "1690"
+       ]
+      ]
+     },
+     {
+      "title": "Cooling airflow profiles (CAP menu)",
+      "head": [
+       "Profile",
+       "Pre-run",
+       "Short-run",
+       "Off delay"
+      ],
+      "rows": [
+       [
+        "1",
+        "—",
+        "—",
+        "60 sec/100%"
+       ],
+       [
+        "2",
+        "—",
+        "30 sec/50%",
+        "60 sec/100%"
+       ],
+       [
+        "3",
+        "—",
+        "7.5 min/82%",
+        "60 sec/100%"
+       ],
+       [
+        "4",
+        "30 sec/50%",
+        "7.5 min/82%",
+        "60 sec/100%"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Non-communicating: set the OdS menu to the outdoor type (1AC, 1HP, 2AC, 2HP); default is OFF",
+     "Set the ton menu to the outdoor unit tonnage; the board delivers 400 CFM per ton (default 6.0 ton, so always set it)",
+     "Use CtF / HtF to trim cooling or heat pump airflow -10% to +10% in 2% steps (e.g. -10% for about 360 CFM/ton)",
+     "Pick a cooling ramp profile in CAP and the continuous-fan % in FSD if wanted",
+     "Set the electric heat kW (EHt menu) so heat airflow meets the minimum CFM table",
+     "Communicating systems take airflow from the outdoor unit/thermostat; adjust through the thermostat or app"
+    ],
+    "notes": "The system will not exceed the model's max airflow even if a larger tonnage is selected.",
+    "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOA-4030H.pdf",
+    "page": 26
+   },
+   "readings": {
+    "other": [
+     "Electric heat rise: TR = (kW x 3412) x VC / (1.08 x CFM)",
+     "Heat pump cooling/heating on delay default 5 s, off delay default 60 s (dealer menu)"
+    ],
+    "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOA-4030H.pdf",
+    "page": 11
+   }
+  },
+  {
+   "id": "goodman-amvt",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana / Daikin",
+   "series": "AMVT variable-speed air handler (R-32, P1300)",
+   "type": "air_handler",
+   "prefixes": [
+    "AMVT"
+   ],
+   "airflow": {
+    "method": "Tonnage menu (ton) via the board push buttons or Cool Cloud HVAC app; airflow = tonnage x 400 CFM, trim with CtF/HtF",
+    "tables": [
+     {
+      "title": "Maximum airflow (Table 13)",
+      "head": [
+       "Model",
+       "Max CFM"
+      ],
+      "rows": [
+       [
+        "AMVT24BP1300",
+        "1275"
+       ],
+       [
+        "AMVT30BP1300",
+        "1275"
+       ],
+       [
+        "AMVT36BP1300",
+        "1450"
+       ],
+       [
+        "AMVT36CP1300",
+        "1575"
+       ],
+       [
+        "AMVT42CP1300",
+        "1575"
+       ],
+       [
+        "AMVT48CP1300",
+        "1700"
+       ],
+       [
+        "AMVT60DP1300",
+        "2200"
+       ]
+      ]
+     },
+     {
+      "title": "Minimum cooling/heating CFM at 0.5 in. w.c. by outdoor tonnage (Table 12)",
+      "head": [
+       "Outdoor tons",
+       "1.5",
+       "2",
+       "2.5",
+       "3",
+       "3.5",
+       "4",
+       "5"
+      ],
+      "rows": [
+       [
+        "Min CFM",
+        "525",
+        "700",
+        "875",
+        "1050",
+        "1225",
+        "1400",
+        "1750"
+       ]
+      ]
+     },
+     {
+      "title": "Minimum CFM for heater kits (Table 9)",
+      "head": [
+       "Model",
+       "5 kW",
+       "10 kW",
+       "15 kW",
+       "19/20 kW"
+      ],
+      "rows": [
+       [
+        "AMVT24BP13",
+        "650",
+        "850",
+        "875",
+        "—"
+       ],
+       [
+        "AMVT30BP13 / 36BP13",
+        "650",
+        "875",
+        "1050",
+        "—"
+       ],
+       [
+        "AMVT36CP13 / 42CP13",
+        "735",
+        "1020",
+        "1145",
+        "1345"
+       ],
+       [
+        "AMVT48CP13",
+        "880",
+        "1200",
+        "1420",
+        "1480"
+       ],
+       [
+        "AMVT60DP13",
+        "1135",
+        "1455",
+        "1815",
+        "1860"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Non-communicating: set the outdoor type menu (single/two-stage AC or HP)",
+     "Set the tonnage menu; each 0.1 ton = 40 CFM (400 CFM/ton); two-stage outdoor units get low stage staged automatically",
+     "Use the AHRI-rated setting, otherwise at least 350 CFM per outdoor ton with ESP not over 0.5 in. w.c.",
+     "Trim with CtF/HtF if needed (e.g. 2 ton outdoor: 1.6T with 10% trim is the lowest valid on AMVT24BP1300, 704 SCFM at 0.5 in.)",
+     "Set heater kW so electric heat airflow is at or above the minimum table / nameplate M.B.S."
+    ],
+    "notes": "Only HKTS* heat kits are permitted. Data at 230 V without filter.",
+    "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4053C.pdf",
+    "page": 20
+   },
+   "readings": {
+    "other": [
+     "Electric heat rise: TR = (kW x 3412) x VC / (1.08 x CFM)",
+     "Cooling on delay default 5 s, off delay default 60 s (dealer menu)"
+    ],
+    "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4053C.pdf",
+    "page": 14
+   }
+  },
+  {
+   "id": "goodman-avpec",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "AVPEC communicating variable-speed air handler (with AVZC / ASZC inverter outdoor units)",
+   "type": "air_handler",
+   "prefixes": [
+    "AVPEC"
+   ],
+   "airflow": {
+    "method": "Fully communicating: the inverter outdoor unit commands indoor cooling/heat pump airflow; heater kit is selected with the board DIP switches",
+    "tables": [
+     {
+      "title": "Cooling/heat pump airflow at 0.5 in. w.c. (spec sheet)",
+      "head": [
+       "Model",
+       "High",
+       "Low"
+      ],
+      "rows": [
+       [
+        "AVPEC25B14A*",
+        "680",
+        "470"
+       ],
+       [
+        "AVPEC37C14A*",
+        "1145",
+        "765"
+       ],
+       [
+        "AVPEC59D14A*",
+        "1405",
+        "860"
+       ],
+       [
+        "AVPEC61D14A*",
+        "1630",
+        "1060"
+       ]
+      ]
+     },
+     {
+      "title": "Minimum CFM for heater kits (IOA-4018M Table 7)",
+      "head": [
+       "Model",
+       "5 kW",
+       "10 kW",
+       "15 kW",
+       "20 kW"
+      ],
+      "rows": [
+       [
+        "AVPEC25B14",
+        "650",
+        "875",
+        "—",
+        "—"
+       ],
+       [
+        "AVPEC37C14",
+        "850",
+        "1120",
+        "1220",
+        "—"
+       ],
+       [
+        "AVPEC59D14",
+        "990",
+        "1240",
+        "1520",
+        "1520"
+       ],
+       [
+        "AVPEC61D14",
+        "1030",
+        "1320",
+        "1650",
+        "1690"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Airflow for cooling/HP comes from the outdoor unit over the 1-2-R-C bus; no tonnage taps to set",
+     "Set the heater kit DIP switches to the installed kit (1st-7th valid kit per model, e.g. AVPEC37C14: 5, 6, 8, 10, 15, 19 kW)",
+     "Use the communicating thermostat installer menus for trim or dehumidification settings",
+     "Check ESP and confirm the delivered CFM is near the table value for the stage running"
+    ],
+    "notes": "Max airflow: AVPEC25B14-37B14 1200, 33C14 1300, 31C14/37C14/39C14 1600, 37D14/49C14 1800, 49D14/59C14/59D14 1900, 61D14 2100 CFM.",
+    "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/SS-AAVPECR6.pdf",
+    "page": 5
+   }
+  },
+  {
+   "id": "goodman-mbvc",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "MBVC variable-speed modular blower",
+   "type": "air_handler",
+   "prefixes": [
+    "MBVC"
+   ],
+   "airflow": {
+    "method": "DIP switches on the control board: S1-S2 cooling/HP tap A-D, S3-S4 trim (0, +10%, -10%), S5-S6 cooling profile A-D",
+    "tables": [
+     {
+      "title": "Cooling / heat pump airflow by DIP S1-S2 (SCFM)",
+      "head": [
+       "S1",
+       "S2",
+       "Tap",
+       "MBVC1201",
+       "MBVC1601",
+       "MBVC2001"
+      ],
+      "rows": [
+       [
+        "off",
+        "off",
+        "A",
+        "600",
+        "1000",
+        "1200"
+       ],
+       [
+        "on",
+        "off",
+        "B",
+        "800",
+        "1200",
+        "1600"
+       ],
+       [
+        "off",
+        "on",
+        "C",
+        "1000",
+        "1400",
+        "1800"
+       ],
+       [
+        "on",
+        "on",
+        "D",
+        "1200",
+        "1600",
+        "2000"
+       ]
+      ]
+     },
+     {
+      "title": "Trim DIP S3-S4",
+      "head": [
+       "S3",
+       "S4",
+       "Trim"
+      ],
+      "rows": [
+       [
+        "off",
+        "off",
+        "0"
+       ],
+       [
+        "on",
+        "off",
+        "10%"
+       ],
+       [
+        "off",
+        "on",
+        "-10%"
+       ],
+       [
+        "on",
+        "on",
+        "0"
+       ]
+      ]
+     },
+     {
+      "title": "Measured CFM at 0.5 in. w.c., high stage by tap",
+      "head": [
+       "Model",
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "rows": [
+       [
+        "MBVC1201A*",
+        "595",
+        "800",
+        "995",
+        "1200"
+       ],
+       [
+        "MBVC1601A*",
+        "975",
+        "1175",
+        "1360",
+        "1530"
+       ],
+       [
+        "MBVC2001A*",
+        "1150",
+        "1535",
+        "1760",
+        "1995"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Pick the S1-S2 tap closest to 400 CFM per ton of the outdoor unit (e.g. 3 ton = 1200 CFM)",
+     "Use S3-S4 -10% to get near 350-360 CFM/ton for humid climates or +10% if needed",
+     "Low stage on two-stage systems runs the lower value automatically",
+     "In a ComfortNet (communicating) system, airflow is set from the thermostat instead of DIPs",
+     "Heat kit airflow must meet the minimum blower setting on the rating plate"
+    ],
+    "notes": "Position factors: .98 horizontal left, .95 horizontal right, .96 downflow.",
+    "source": "https://apps.goodmanmfg.com/brochures/files/6052441c046b3SS-GMBVC.pdf",
+    "page": 4
+   }
+  },
+  {
+   "id": "goodman-mbr",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "MBR multi-speed PSC modular blower",
+   "type": "air_handler",
+   "prefixes": [
+    "MBR0800",
+    "MBR1200",
+    "MBR1600",
+    "MBR2000"
+   ],
+   "airflow": {
+    "method": "PSC motor speed leads (high / medium / low) moved on the control board",
+    "tables": [
+     {
+      "title": "SCFM at 0.5 in. w.c. by speed",
+      "head": [
+       "Model",
+       "Low",
+       "Medium",
+       "High"
+      ],
+      "rows": [
+       [
+        "MBR0800**-*",
+        "430",
+        "680",
+        "980"
+       ],
+       [
+        "MBR1200**-*",
+        "950",
+        "1,140",
+        "1,200"
+       ],
+       [
+        "MBR1600**-*",
+        "990",
+        "1,350",
+        "1,520"
+       ],
+       [
+        "MBR2000**-*",
+        "1,200",
+        "1,420",
+        "1,790"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP, then pick the speed that gives 350-400 CFM per ton of the outdoor unit",
+     "Move the chosen motor lead to the cool (and heat) terminal on the board; park unused leads",
+     "With a heat kit, the speed must meet or exceed the minimum blower speed on the rating plate",
+     "Correct for position: .98 horizontal left, .95 horizontal right, .96 downflow"
+    ],
+    "source": "https://apps.goodmanmfg.com/brochures/files/5995e37148711SS-GMBR.pdf",
+    "page": 5
+   },
+   "readings": {
+    "other": [
+     "HKR heater amps 208 / 240 V: 3 kW 10.8 / 12.5 A, 5 kW 17.2 / 19.8 A, 6 kW 21.7 / 25.0 A, 8 kW 25.3 / 29.2 A, 10 kW 34.3 / 39.6 A",
+     "HKA-15C: circuit 1 34.3 / 39.6 A + circuit 2 17.2 / 19.8 A; HKA-20C: 34.3 / 39.6 A per circuit",
+     "Blower only (no heat) MCA: MBR0800 1.9 A, MBR1200 2.3 A, MBR1600 3.8 A"
+    ],
+    "source": "https://apps.goodmanmfg.com/brochures/files/5995e37148711SS-GMBR.pdf",
+    "page": 6
+   }
+  },
+  {
+   "id": "carrier-fb4c",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier / Bryant",
+   "series": "FB4C fan coil (multi-tap ECM)",
+   "type": "air_handler",
+   "prefixes": [
+    "FB4C"
+   ],
+   "airflow": {
+    "method": "5-tap constant-torque ECM; 24 VAC leads on motor taps 1-5 (tap 4 white wire is electric heat only)",
+    "tables": [
+     {
+      "title": "FB4C CFM at 0.50 in. w.c. by tap (dry coil, 230 V, filter and heater in place)",
+      "head": [
+       "Size",
+       "Tap 1",
+       "Tap 2",
+       "Tap 3",
+       "Tap 4",
+       "Tap 5"
+      ],
+      "rows": [
+       [
+        "018",
+        "228",
+        "436",
+        "537",
+        "436",
+        "620"
+       ],
+       [
+        "024 & 025",
+        "472",
+        "537",
+        "706",
+        "706",
+        "763"
+       ],
+       [
+        "030",
+        "674",
+        "762",
+        "899",
+        "899",
+        "1009"
+       ],
+       [
+        "036",
+        "899",
+        "966",
+        "1105",
+        "1105",
+        "1176"
+       ],
+       [
+        "042",
+        "1069",
+        "1093",
+        "1279",
+        "1279",
+        "1424"
+       ],
+       [
+        "048",
+        "1142",
+        "1308",
+        "1531",
+        "1531",
+        "1610"
+       ],
+       [
+        "060",
+        "1286",
+        "1518",
+        "1693",
+        "1693",
+        "1774"
+       ],
+       [
+        "061",
+        "1278",
+        "1507",
+        "1664",
+        "1664",
+        "1888"
+       ]
+      ]
+     },
+     {
+      "title": "Minimum CFM with electric heat",
+      "head": [
+       "Size",
+       "5 kW",
+       "10 kW",
+       "15 kW",
+       "20 kW"
+      ],
+      "rows": [
+       [
+        "018",
+        "525",
+        "600",
+        "—",
+        "—"
+       ],
+       [
+        "024 & 025",
+        "700",
+        "700",
+        "775",
+        "—"
+       ],
+       [
+        "030",
+        "875",
+        "875",
+        "875",
+        "1060"
+       ],
+       [
+        "036",
+        "1050",
+        "970",
+        "920",
+        "1040"
+       ],
+       [
+        "042",
+        "—",
+        "1225",
+        "1225",
+        "1225"
+       ],
+       [
+        "048",
+        "—",
+        "1400",
+        "1400",
+        "1400"
+       ],
+       [
+        "060 & 061",
+        "—",
+        "1750",
+        "1750",
+        "1750"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP and pick the cooling tap giving 350-400 CFM per ton (table values above 450 CFM/ton are flagged in the data)",
+     "Move the cooling (Y/G) lead to the chosen motor tap; leave the white wire on tap 4 for electric heat",
+     "Heater element count changes available static: add +.02 in. with no heater (018-036) / +.04 (042-061); subtract for more elements",
+     "Airflow at 208 V is about the same as 230 V (constant-torque motor)"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/FB4CNF-11PD.pdf",
+    "page": 11
+   },
+   "readings": {
+    "limits": [
+     "Heater limits: auto-reset bimetal, stay closed at heat pump conditions (115 °F off coil) at minimum CFM, open to keep outlet air below 200 °F; replace only with identical opening temp/differential"
+    ],
+    "other": [
+     "KFC/KFD heater relays: 2nd stage 5 s on delay, 3rd stage 8 s, no off delay",
+     "Multi-tap ECM: phase-to-phase resistance under 20 Ω, all three within ±10%"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/SM-FANCOIL-09.pdf",
+    "page": 25
+   }
+  },
+  {
+   "id": "carrier-fv4c",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier / Bryant",
+   "series": "FV4C variable-speed fan coil (Easy Select board)",
+   "type": "air_handler",
+   "prefixes": [
+    "FV4C"
+   ],
+   "airflow": {
+    "method": "Easy Select board pins: AUX HEAT KW/CFM, AC/HP SIZE, SYSTEM TYPE (AC / HP-COMFORT / HP-EFF), AC/HP CFM ADJUST (NOM / HI +15% / LO -10%), ON/OFF DELAY, CONTINUOUS FAN",
+    "tables": [
+     {
+      "title": "Nominal A/C cooling CFM (ADJUST on NOM, dry coil, 230 V, 10 kW heater + filter)",
+      "head": [
+       "Fan coil",
+       "Outdoor size",
+       "Cooling",
+       "Dehum",
+       "Fan Lo / Med / High"
+      ],
+      "rows": [
+       [
+        "002",
+        "018",
+        "525",
+        "420",
+        "350 / 420 / 525"
+       ],
+       [
+        "002",
+        "024",
+        "700",
+        "560",
+        "350 / 560 / 700"
+       ],
+       [
+        "002 / 003 / 005",
+        "030",
+        "875",
+        "700",
+        "440 / 700 / 875"
+       ],
+       [
+        "002 / 003 / 005",
+        "036",
+        "1050",
+        "840",
+        "525 / 840 / 1050"
+       ],
+       [
+        "003 / 005 / 006",
+        "042",
+        "1225",
+        "980",
+        "610 / 980 / 1225"
+       ],
+       [
+        "005 / 006",
+        "048",
+        "1400",
+        "1120",
+        "700 / 1120 / 1400"
+       ],
+       [
+        "006",
+        "060",
+        "1750",
+        "1400",
+        "875 / 1400 / 1750"
+       ]
+      ]
+     },
+     {
+      "title": "Easy Select pin letters (service manual Table 5)",
+      "head": [
+       "Unit size",
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "rows": [
+       [
+        "24 AUX kW/CFM",
+        "0-20 / 1200",
+        "0-15 / 1050",
+        "0-10 / 750",
+        "0-5 / 700"
+       ],
+       [
+        "36 AUX kW/CFM",
+        "0-20 / 1225",
+        "0-15 / 1050",
+        "0-10 / 750",
+        "0-5 / 700"
+       ],
+       [
+        "48 AUX kW/CFM",
+        "0-30 / 1500",
+        "0-20 / 1350",
+        "0-15 / 1200",
+        "0-10 / 1000"
+       ],
+       [
+        "60 AUX kW/CFM",
+        "0-30 / 1750",
+        "0-20 / 1350",
+        "0-15 / 1250",
+        "0-10 / 1200"
+       ],
+       [
+        "24 AC/HP size",
+        "036",
+        "030",
+        "024",
+        "018"
+       ],
+       [
+        "36 AC/HP size",
+        "042",
+        "036",
+        "030",
+        "024"
+       ],
+       [
+        "48 AC/HP size",
+        "048",
+        "042",
+        "036",
+        "030"
+       ],
+       [
+        "60 AC/HP size",
+        "060",
+        "048",
+        "042",
+        "036"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Set AC/HP SIZE to the outdoor unit size (factory default is the largest size for the fan coil, so it must be changed on smaller systems)",
+     "Set SYSTEM TYPE: AC about 350 CFM/ton; HP-COMFORT about 315 CFM/ton in heat, 350 in cool; HP-EFF 350 CFM/ton both modes",
+     "Use CFM ADJUST LO (-10%) or HI (+15%) to trim; NOM for rated airflow",
+     "Set AUX HEAT KW/CFM to the installed heater range (factory default is the largest)",
+     "Pick ON/OFF delay (0/90, 0/0, 30/90, or ENH 30 s on / 150 s at 70%) and continuous fan LO 50% / MED 80% / HI 100%",
+     "Pull J1 only when a Thermidistat supplies the DH signal; pull J2 to stage W1/W2 separately"
+    ],
+    "notes": "Heat pump heating uses the same table with HP-COMFORT ~10% lower than HP-EFF (e.g. 036: 945 vs 1050 CFM).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/FV4C-05PD.pdf",
+    "page": 6
+   },
+   "readings": {
+    "limits": [
+     "Heater limits: auto-reset, stay closed at 115 °F off-coil heat pump air at minimum CFM, open to keep outlet air below 200 °F"
+    ],
+    "other": [
+     "KFC/KFD heater relays: 2nd stage 5 s on delay, 3rd stage 8 s, no off delay",
+     "ECM2.3/5.0 will not run on high voltage alone; it needs 24 VAC on the Easy Select inputs"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/SM-FANCOIL-09.pdf",
+    "page": 25
+   }
+  },
+  {
+   "id": "carrier-fe4a-fe5a",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier / Bryant",
+   "series": "FE4A / FE5A communicating fan coil (Infinity / Evolution)",
+   "type": "air_handler",
+   "prefixes": [
+    "FE4A",
+    "FE5A"
+   ],
+   "airflow": {
+    "method": "Communicating: airflow requested by the Infinity/Evolution User Interface (nominal 350 CFM/ton of outdoor size), modified by comfort/efficiency/zoning settings",
+    "tables": [
+     {
+      "title": "Electric heat airflow (UL minimum), FE4A, by heater kW",
+      "head": [
+       "Model",
+       "Outdoor BTUH",
+       "5",
+       "10",
+       "15",
+       "20"
+      ],
+      "rows": [
+       [
+        "002",
+        "Emergency",
+        "625",
+        "675",
+        "775",
+        "950"
+       ],
+       [
+        "002",
+        "36,000",
+        "975",
+        "975",
+        "1025",
+        "1125"
+       ],
+       [
+        "003",
+        "Emergency",
+        "675",
+        "775",
+        "850",
+        "1050"
+       ],
+       [
+        "003",
+        "42,000",
+        "1125",
+        "1125",
+        "1150",
+        "1350"
+       ],
+       [
+        "005",
+        "Emergency",
+        "675",
+        "775",
+        "850",
+        "1050"
+       ],
+       [
+        "005",
+        "48,000",
+        "1305",
+        "1305",
+        "1305",
+        "1350"
+       ],
+       [
+        "006",
+        "Emergency",
+        "1050",
+        "1050",
+        "1050",
+        "1125"
+       ],
+       [
+        "006",
+        "48,000",
+        "1300",
+        "1300",
+        "1350",
+        "1500"
+       ],
+       [
+        "006",
+        "60,000",
+        "1625",
+        "1625",
+        "1625",
+        "1750"
+       ]
+      ]
+     },
+     {
+      "title": "FE5A004 electric heat airflow",
+      "head": [
+       "Outdoor BTUH",
+       "5",
+       "10",
+       "15",
+       "20"
+      ],
+      "rows": [
+       [
+        "Emergency",
+        "675",
+        "775",
+        "900",
+        "1125"
+       ],
+       [
+        "24,000",
+        "975",
+        "975",
+        "—",
+        "—"
+       ],
+       [
+        "36,000",
+        "1050",
+        "1100",
+        "1350",
+        "1350"
+       ],
+       [
+        "42,000",
+        "1125",
+        "1150",
+        "1350",
+        "1350"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Install and commission through the User Interface; the fan coil reads the outdoor unit size over ABCD",
+     "Set airflow preference (comfort vs efficiency) and cooling CFM/ton in the UI installer setup if a trim is wanted",
+     "Confirm heater size is detected/entered so the fan coil enforces the minimum electric heat airflow",
+     "Dashes in the heater table mean that heater/outdoor combination is not approved"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/03/FE4A-12PD.pdf",
+    "page": 7
+   },
+   "readings": {
+    "limits": [
+     "Heater limits: auto-reset, open to keep outlet air below 200 °F; never bypass"
+    ],
+    "other": [
+     "KFC/KFD heater relays: 2nd stage 5 s on delay, 3rd stage 8 s, no off delay"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/SM-FANCOIL-09.pdf",
+    "page": 25
+   }
+  },
+  {
+   "id": "carrier-fx4d",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier / Bryant",
+   "series": "FX4D fan coil (multi-tap ECM)",
+   "type": "air_handler",
+   "prefixes": [
+    "FX4D"
+   ],
+   "airflow": {
+    "method": "5-tap constant-torque ECM; cooling lead moved among motor taps 1-5",
+    "tables": [
+     {
+      "title": "FX4D CFM at 0.50 in. w.c. by tap (dry coil, 230 V, filter + heater)",
+      "head": [
+       "Size",
+       "Tap 1",
+       "Tap 2",
+       "Tap 3",
+       "Tap 4",
+       "Tap 5"
+      ],
+      "rows": [
+       [
+        "019",
+        "367",
+        "409",
+        "494",
+        "494",
+        "609"
+       ],
+       [
+        "025",
+        "409",
+        "543",
+        "674",
+        "674",
+        "816"
+       ],
+       [
+        "031",
+        "526",
+        "704",
+        "837",
+        "837",
+        "1003"
+       ],
+       [
+        "037",
+        "609",
+        "888",
+        "1070",
+        "1070",
+        "1207"
+       ],
+       [
+        "043",
+        "1070",
+        "1090",
+        "1294",
+        "1294",
+        "1379"
+       ],
+       [
+        "049",
+        "1102",
+        "1298",
+        "1517",
+        "1517",
+        "1614"
+       ],
+       [
+        "061",
+        "1278",
+        "1507",
+        "1664",
+        "1664",
+        "1888"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP, pick the tap nearest 350-400 CFM per ton",
+     "Keep return static under 0.40 in. w.c.; horizontal 043-061 need supply static above 0.20 in. (condensate blow-off)",
+     "Above 400 CFM/ton on 049-061 may blow water off the coil",
+     "Taps 1-3 (low/med/high) have a 90 s blower off delay; tap 4 is electric heat (same CFM as tap 3, 0 s off delay); tap 5 is max (0 s off delay)"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/FX4D-09PD.pdf",
+    "page": 10
+   },
+   "readings": {
+    "limits": [
+     "Heater limits: auto-reset bimetal, stay closed at 115 °F off-coil heat pump air at minimum CFM, open to keep outlet air below 200 °F"
+    ],
+    "other": [
+     "KFC/KFD heater relays: 2nd stage 5 s on delay, 3rd stage 8 s, no off delay",
+     "Multi-tap ECM: phase-to-phase resistance under 20 Ω, each within ±10%"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/SM-FANCOIL-09.pdf",
+    "page": 25
+   }
+  },
+  {
+   "id": "carrier-fj4",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier / Bryant",
+   "series": "FJ4 fan coil (multi-tap ECM)",
+   "type": "air_handler",
+   "prefixes": [
+    "FJ4D"
+   ],
+   "airflow": {
+    "method": "5-tap constant-torque ECM; cooling lead moved among motor taps 1-5",
+    "tables": [
+     {
+      "title": "FJ4 CFM at 0.5 in. w.c. by tap (wet coil, 230 V, filter + heater)",
+      "head": [
+       "Size",
+       "Tap 1",
+       "Tap 2",
+       "Tap 3",
+       "Tap 4",
+       "Tap 5"
+      ],
+      "rows": [
+       [
+        "18",
+        "358",
+        "534",
+        "600",
+        "600",
+        "668"
+       ],
+       [
+        "24",
+        "521",
+        "702",
+        "779",
+        "779",
+        "876"
+       ],
+       [
+        "30",
+        "689",
+        "883",
+        "1009",
+        "1009",
+        "1122"
+       ],
+       [
+        "36",
+        "881",
+        "1051",
+        "1207",
+        "1207",
+        "1282"
+       ],
+       [
+        "42",
+        "1077",
+        "1226",
+        "1392",
+        "1392",
+        "1439"
+       ],
+       [
+        "48",
+        "1232",
+        "1388",
+        "1570",
+        "1570",
+        "1760"
+       ],
+       [
+        "60",
+        "1392",
+        "1737",
+        "1967",
+        "1967",
+        "1967"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP, pick the tap nearest 350-400 CFM per ton",
+     "Keep return static under 0.40 in. w.c.; horizontal 042-060 need supply static above 0.20 in.",
+     "Above 400 CFM/ton on 048-060 may blow water off the coil; above 0.6 in. ESP blow-off is more likely",
+     "Taps 1-3 (low/med/high) have a 90 s blower off delay; tap 4 is electric heat (same CFM as tap 3, 0 s off delay); tap 5 is max (0 s off delay)"
+    ],
+    "notes": "2023+ FJ4 uses KFFEH heaters only (not KFCEH).",
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/FJ4D-02PD.pdf",
+    "page": 8
+   },
+   "readings": {
+    "limits": [
+     "Heater limits: auto-reset bimetal, stay closed at 115 °F off-coil heat pump air at minimum CFM, open to keep outlet air below 200 °F"
+    ],
+    "other": [
+     "KFC/KFD heater relays: 2nd stage 5 s on delay, 3rd stage 8 s, no off delay",
+     "Multi-tap ECM: phase-to-phase resistance under 20 Ω, each within ±10%"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/SM-FANCOIL-09.pdf",
+    "page": 25
+   }
+  },
+  {
+   "id": "icp-fma4x",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite)",
+   "series": "FMA4X / FMA4P apartment fan coil",
+   "type": "air_handler",
+   "prefixes": [
+    "FMA4X",
+    "FMA4P"
+   ],
+   "airflow": {
+    "method": "FMA4P: 3-speed PSC lead on fan relay No. 4 (red medium factory, black high, blue low). FMA4X: 5-tap ECM, green (cool) and white (heat) wires on motor plug taps 1-5",
+    "tables": [
+     {
+      "title": "FMA4X ECM CFM at 0.5 in. w.c. by tap (dry coil, 230 V, filter, no heat)",
+      "head": [
+       "Model",
+       "Tap 1",
+       "Tap 2",
+       "Tap 3",
+       "Tap 4",
+       "Tap 5"
+      ],
+      "rows": [
+       [
+        "FMA4X1800AL / 2400AL",
+        "368",
+        "480",
+        "550",
+        "650",
+        "763"
+       ],
+       [
+        "FMA4X3000AL / 3600AL",
+        "850",
+        "929",
+        "1036",
+        "1071",
+        "1159"
+       ]
+      ]
+     },
+     {
+      "title": "FMA4P PSC CFM at 0.5 in. w.c. (includes heat + filter)",
+      "head": [
+       "Model",
+       "Low",
+       "Med",
+       "High"
+      ],
+      "rows": [
+       [
+        "FMA4P1800AL",
+        "393",
+        "498",
+        "609"
+       ],
+       [
+        "FMA4P2400AL",
+        "499",
+        "626",
+        "704"
+       ],
+       [
+        "FMA4P3000AL",
+        "782",
+        "960",
+        "1063"
+       ],
+       [
+        "FMA4P3600AL",
+        "909",
+        "1037",
+        "1116"
+       ]
+      ]
+     },
+     {
+      "title": "FMA4X tap off delays and factory defaults",
+      "head": [
+       "Tap",
+       "Off delay (s)",
+       "Default"
+      ],
+      "rows": [
+       [
+        "1",
+        "30",
+        "—"
+       ],
+       [
+        "2",
+        "90",
+        "19 and 31 sizes"
+       ],
+       [
+        "3",
+        "30",
+        "—"
+       ],
+       [
+        "4",
+        "90",
+        "25 and 37 sizes"
+       ],
+       [
+        "5",
+        "30",
+        "—"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Pick the speed giving 350-400 CFM per ton (the table flags anything outside 300-450 CFM/ton)",
+     "FMA4P high speed: black lead to fan relay No. 4; low: blue to No. 4 and red to No. 6; unused lead on the dummy terminal",
+     "FMA4X: move the green wire for cooling and the white wire for electric heat to the wanted tap",
+     "With a return grille deduct about 10 CFM (18/24) or 50 CFM (30/36) from the PSC table"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/05/49601800105.pdf",
+    "page": 7
+   },
+   "readings": {
+    "other": [
+     "PSC board keeps the fan on about 90 s after G drops (cut JW1 to defeat)",
+     "Sequencers open 60-90 s after the 24 V signal is removed"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/00/SM-FC-ICP-11.pdf",
+    "page": 3
+   }
+  },
+  {
+   "id": "icp-fem4x",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite)",
+   "series": "FEM4X / FEM4P multi-tap ECM fan coil",
+   "type": "air_handler",
+   "prefixes": [
+    "FEM4X",
+    "FEM4P",
+    "REM4X",
+    "REM4P",
+    "FXM4X"
+   ],
+   "airflow": {
+    "method": "5-tap constant-torque ECM; move the cooling lead among motor taps 1-3 (or 5 for max); tap 4 white wire is electric heat only",
+    "tables": [
+     {
+      "title": "FEM4P CFM at 0.50 in. w.c. by tap (dry coil, 230 V, filter + heater)",
+      "head": [
+       "Model",
+       "Tap 1",
+       "Tap 2",
+       "Tap 3",
+       "Tap 4",
+       "Tap 5"
+      ],
+      "rows": [
+       [
+        "FEM4P1800",
+        "436",
+        "436",
+        "537",
+        "436",
+        "620"
+       ],
+       [
+        "FEM4P2400",
+        "472",
+        "537",
+        "706",
+        "706",
+        "763"
+       ],
+       [
+        "FEM4P3000",
+        "674",
+        "762",
+        "899",
+        "899",
+        "1009"
+       ],
+       [
+        "FEM4P3600",
+        "899",
+        "966",
+        "1105",
+        "1105",
+        "1176"
+       ],
+       [
+        "FEM4P4200",
+        "1069",
+        "1093",
+        "1279",
+        "1279",
+        "1424"
+       ],
+       [
+        "FEM4P4800",
+        "1142",
+        "1308",
+        "1531",
+        "1531",
+        "1610"
+       ]
+      ]
+     },
+     {
+      "title": "Minimum CFM with electric heat",
+      "head": [
+       "Size",
+       "5 kW",
+       "10 kW",
+       "15 kW",
+       "20 kW"
+      ],
+      "rows": [
+       [
+        "1800",
+        "525",
+        "600",
+        "—",
+        "—"
+       ],
+       [
+        "2400",
+        "700",
+        "700",
+        "775",
+        "—"
+       ],
+       [
+        "3000",
+        "875",
+        "875",
+        "875",
+        "1060"
+       ],
+       [
+        "3600",
+        "1050",
+        "970",
+        "920",
+        "1040"
+       ],
+       [
+        "4200",
+        "—",
+        "1225",
+        "1225",
+        "1225"
+       ],
+       [
+        "4800",
+        "—",
+        "1400",
+        "1400",
+        "1400"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP, pick the tap nearest 350-400 CFM per ton (table flags >450 CFM/ton)",
+     "Reposition the cooling wire at the motor speed terminals; keep the white wire on tap 4 for heat",
+     "Check the wiring label so the chosen speed is not below the minimum for the installed heater",
+     "Heater element count shifts available static: no heater +0.02 in., 1 element +0.01, 3 elements -0.02, 4 elements -0.04"
+    ],
+    "notes": "Table is from the FEM4P (piston) technical manual; FEM4X (TXV) shares the cabinet and motor.",
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/49604550001_ICP_23207.pdf",
+    "page": 5
+   },
+   "readings": {
+    "limits": [
+     "Heater limit: auto-reset, opens on overheating; never bypass, replace with identical opening temperature"
+    ],
+    "other": [
+     "Sequencers open 60-90 s after the 24 V signal is removed",
+     "PSC board fan-off delay about 90 s after G drops (cut JW1 to defeat)",
+     "Multi-tap ECM: phase-to-phase resistance under 20 Ω, equal within ±10%; winding to ground over 100,000 Ω"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/00/SM-FC-ICP-11.pdf",
+    "page": 4
+   }
+  },
+  {
+   "id": "icp-fsm4x",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "ICP (Heil / Tempstar / Comfortmaker / Arcoaire / KeepRite)",
+   "series": "FSM4X / FSM4P / FSU4P PSC fan coil",
+   "type": "air_handler",
+   "prefixes": [
+    "FSM4X",
+    "FSM4P",
+    "FSU4X",
+    "FSU4P"
+   ],
+   "airflow": {
+    "method": "2- or 3-speed PSC motor; select by moving the motor lead on the fan relay / control (high black)",
+    "tables": [
+     {
+      "title": "FSM4P / FSU4P CFM at 0.50 in. w.c. (dry coil, filter + heater)",
+      "head": [
+       "Model",
+       "High 208V",
+       "High 230V",
+       "Low 208V",
+       "Low 230V"
+      ],
+      "rows": [
+       [
+        "1800",
+        "466",
+        "526",
+        "299",
+        "363"
+       ],
+       [
+        "2400",
+        "573",
+        "654",
+        "506",
+        "573"
+       ],
+       [
+        "3000",
+        "704",
+        "791",
+        "575",
+        "637"
+       ],
+       [
+        "3600",
+        "1043",
+        "1127",
+        "970",
+        "1048"
+       ],
+       [
+        "4200",
+        "1309",
+        "1340",
+        "1137",
+        "1200"
+       ],
+       [
+        "4800",
+        "1472",
+        "1512",
+        "1370",
+        "1412"
+       ]
+      ]
+     },
+     {
+      "title": "Minimum CFM with electric heat",
+      "head": [
+       "Size",
+       "5 kW",
+       "10 kW",
+       "15 kW",
+       "20 kW"
+      ],
+      "rows": [
+       [
+        "1800",
+        "525",
+        "600",
+        "—",
+        "—"
+       ],
+       [
+        "2400",
+        "700",
+        "700",
+        "775",
+        "—"
+       ],
+       [
+        "3000",
+        "875",
+        "875",
+        "875",
+        "1060"
+       ],
+       [
+        "3600",
+        "1050",
+        "970",
+        "920",
+        "1040"
+       ],
+       [
+        "4200",
+        "—",
+        "1225",
+        "1225",
+        "1225"
+       ],
+       [
+        "4800",
+        "—",
+        "1400",
+        "1400",
+        "1400"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP, pick the speed that gives 350-400 CFM per ton",
+     "PSC airflow drops at 208 V; use the 208 V column when supply is low",
+     "Minimum heater CFM values assume low or medium speed",
+     "FSM4X6000 at 0.5 in.: high 1778, medium 1663, low 1525 CFM (FSM4X technical manual)"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/49604550001_ICP_23207.pdf",
+    "page": 5
+   },
+   "readings": {
+    "limits": [
+     "Heater limit: auto-reset, opens on overheating; never bypass, replace with identical opening temperature"
+    ],
+    "other": [
+     "Sequencers open 60-90 s after the 24 V signal is removed",
+     "PSC board fan-off delay about 90 s after G drops (cut JW1 to defeat)",
+     "Multi-tap ECM: phase-to-phase resistance under 20 Ω, equal within ±10%; winding to ground over 100,000 Ω"
+    ],
+    "source": "https://www.shareddocs.com/hvac/docs/1011/Public/00/SM-FC-ICP-11.pdf",
+    "page": 4
+   }
+  },
+  {
+   "id": "trane-5tem6",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "5TEM6 / A5AHV convertible variable-speed air handler (R-454B)",
+   "type": "air_handler",
+   "prefixes": [
+    "5TEM6",
+    "A5AHV"
+   ],
+   "airflow": {
+    "method": "DIP switches on the AFC/air handler control: SW1-SW2 outdoor unit size, SW3-SW4 cooling/HP airflow Low / Normal / High, SW7-SW8 auxiliary (electric) heat airflow",
+    "tables": [
+     {
+      "title": "Cooling CFM at 0.5 in. w.c., Normal setting (SW3 OFF, SW4 OFF), wet coil, no filter",
+      "head": [
+       "Model",
+       "SW1 ON / SW2 ON",
+       "SW1 OFF / SW2 ON",
+       "SW1 ON / SW2 OFF",
+       "SW1 OFF / SW2 OFF"
+      ],
+      "rows": [
+       [
+        "5TEM6B02 / A5AHV002",
+        "1.5 T: 580",
+        "2 T: 780",
+        "2.5 T: 854 (default)",
+        "—"
+       ],
+       [
+        "5TEM6B03 / A5AHV003",
+        "1.5 T: 548",
+        "2 T: 788",
+        "2.5 T: 866",
+        "3 T: 1002 (default)"
+       ],
+       [
+        "5TEM6D04, D05 / A5AHV004, 005",
+        "2.5 T: 812",
+        "3 T: 1173",
+        "3.5 T: 1300",
+        "4 T: 1378 (default)"
+       ],
+       [
+        "5TEM6D06, D07 / A5AHV006, 007",
+        "3 T: 1096",
+        "3.5 T: 1239",
+        "4 T: 1380",
+        "5 T: 1794 (default)"
+       ]
+      ]
+     },
+     {
+      "title": "Airflow trim SW3-SW4 (B02 example, 1.5 ton, at 0.5 in.)",
+      "head": [
+       "Setting",
+       "SW3",
+       "SW4",
+       "CFM/ton",
+       "CFM"
+      ],
+      "rows": [
+       [
+        "Low",
+        "OFF",
+        "ON",
+        "353",
+        "482"
+       ],
+       [
+        "Normal",
+        "OFF",
+        "OFF",
+        "401",
+        "580"
+       ],
+       [
+        "High",
+        "ON",
+        "OFF",
+        "451",
+        "664"
+       ]
+      ]
+     },
+     {
+      "title": "Auxiliary heat airflow SW7-SW8 (nominal CFM)",
+      "head": [
+       "Setting",
+       "SW7",
+       "SW8",
+       "B02/B03",
+       "D04/D05",
+       "D06/D07"
+      ],
+      "rows": [
+       [
+        "Low",
+        "ON",
+        "ON",
+        "601",
+        "696",
+        "1000"
+       ],
+       [
+        "Med-Lo",
+        "OFF",
+        "ON",
+        "661",
+        "825",
+        "1130"
+       ],
+       [
+        "Med-Hi",
+        "ON",
+        "OFF",
+        "781",
+        "1150",
+        "1354"
+       ],
+       [
+        "High",
+        "OFF",
+        "OFF",
+        "973",
+        "1298",
+        "1596"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Set SW1-SW2 to the outdoor unit tonnage (factory default is the largest size for the cabinet)",
+     "Leave SW3-SW4 on Normal (about 350-400 CFM/ton) or pick Low (~350) for humid climates, High (~450) for dry",
+     "Set SW7-SW8 so electric heat airflow meets the minimum heater CFM on the nameplate for the installed BAYHTR kit",
+     "Verify ESP; tables are wet coil, no filter, no heater"
+    ],
+    "notes": "Minimum heater CFM with heat pump, e.g. B02/B03: BAYHTR1505 660, 1510 780, 1517 1050; D06/D07: 1510 1350, 1525 1810.",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Product%20and%20Submittal%20Data/AHR-PSD009C-EN_07312026.pdf",
+    "page": 8
+   }
+  },
+  {
+   "id": "trane-5tem4",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "5TEM4 / A5AHC convertible multi-speed (constant-torque) air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "5TEM4",
+    "A5AHC"
+   ],
+   "airflow": {
+    "method": "Constant-torque motor speed taps 2-5 (factory tap 3); move the cooling lead on the motor tap block",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.g. by tap, 208-230 V",
+      "head": [
+       "Model",
+       "Tap 2",
+       "Tap 3 (factory)",
+       "Tap 4",
+       "Tap 5"
+      ],
+      "rows": [
+       [
+        "5TEM4B02 / A5AHC002",
+        "606",
+        "746",
+        "828",
+        "943"
+       ],
+       [
+        "5TEM4B03 / A5AHC003",
+        "660",
+        "837",
+        "926",
+        "1053"
+       ],
+       [
+        "5TEM4B04 / A5AHC004",
+        "1004",
+        "1105",
+        "1196",
+        "1236"
+       ],
+       [
+        "5TEM4D05 / A5AHC005",
+        "1057",
+        "1144",
+        "1246",
+        "1410"
+       ],
+       [
+        "5TEM4D06 / A5AHC006",
+        "1379",
+        "1424",
+        "1656",
+        "1839"
+       ],
+       [
+        "5TEM4D07 / A5AHC007",
+        "1425",
+        "1506",
+        "1651",
+        "1814"
+       ]
+      ]
+     },
+     {
+      "title": "Minimum heat speed tap (with heat pump / without)",
+      "head": [
+       "Model",
+       "4-5 kW",
+       "8-10 kW",
+       "17 kW",
+       "23-25 kW"
+      ],
+      "rows": [
+       [
+        "5TEM4B02",
+        "Tap 2 / 2",
+        "Tap 5 / 5",
+        "—",
+        "—"
+       ],
+       [
+        "5TEM4B03",
+        "Tap 3 / 3",
+        "Tap 4 / 3",
+        "Tap 5 / 3",
+        "—"
+       ],
+       [
+        "5TEM4B04",
+        "Tap 2 / 2",
+        "Tap 5 / 3",
+        "Tap 5 / 3",
+        "Tap 5 / 3"
+       ],
+       [
+        "5TEM4D05",
+        "Tap 2 / 2",
+        "Tap 4 / 4",
+        "Tap 5 / 3",
+        "Tap 4 / 3"
+       ],
+       [
+        "5TEM4D06",
+        "Tap 2 / 2",
+        "Tap 2 / 2",
+        "Tap 4 / 4",
+        "Tap 5 / 4"
+       ],
+       [
+        "5TEM4D07",
+        "Tap 2 / 2",
+        "Tap 2 / 2",
+        "Tap 3 / 3",
+        "Tap 5 / 3"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP, pick the tap nearest 350-400 CFM per ton of the outdoor unit",
+     "B-cabinet horizontal/downflow: keep airflow at or under 1000 CFM (condensate blow-off)",
+     "Heat speed must be at or above the minimum heat tap for the installed BAYHTR heater"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Product%20and%20Submittal%20Data/AHR-PSD006C-EN_03212026.pdf",
+    "page": 10
+   }
+  },
+  {
+   "id": "trane-5tam5",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "5TAM5 multi-speed (constant-torque) air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "5TAM5"
+   ],
+   "airflow": {
+    "method": "Constant-torque motor speed taps 2-5 (factory tap 3)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. w.g. by tap, 208-230 V",
+      "head": [
+       "Model",
+       "Tap 2",
+       "Tap 3 (factory)",
+       "Tap 4",
+       "Tap 5"
+      ],
+      "rows": [
+       [
+        "5TAM5B01",
+        "607",
+        "668",
+        "709",
+        "838"
+       ],
+       [
+        "5TAM5B02",
+        "667",
+        "735",
+        "848",
+        "931"
+       ],
+       [
+        "5TAM5C03",
+        "707",
+        "825",
+        "994",
+        "1071"
+       ],
+       [
+        "5TAM5C04",
+        "913",
+        "1005",
+        "1141",
+        "1195"
+       ],
+       [
+        "5TAM5D05",
+        "1014",
+        "1159",
+        "1356",
+        "1442"
+       ],
+       [
+        "5TAM5D06",
+        "1436",
+        "1500",
+        "1555",
+        "1721"
+       ],
+       [
+        "5TAM5D07",
+        "1628",
+        "1670",
+        "1937",
+        "2000"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP, pick the tap nearest 350-400 CFM per ton",
+     "B01 horizontal/downflow: limit airflow to 800 CFM (condensate blow-off)",
+     "Check the nameplate minimum heat tap when a BAYHTR heater is installed"
+    ],
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Product%20and%20Submittal%20Data/AHR-PSD004B-EN_10132025.pdf",
+    "page": 10
+   }
+  },
+  {
+   "id": "trane-5tamx-5temc",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "5TAMX / 5TEMC variable-speed air handlers (Link or 24 V)",
+   "type": "air_handler",
+   "prefixes": [
+    "5TAMX",
+    "5TEMC"
+   ],
+   "airflow": {
+    "method": "Constant-CFM ECM set by outdoor tonnage multiplier and CFM/ton (290 / 350 / 400 / 450) from the Trane or American Standard Diagnostics mobile app (24 V mode) or the UX360 UI (Link mode)",
+    "tables": [
+     {
+      "title": "5TAMXB02 cooling CFM at 0.5 in. (constant CFM, wet coil, no filter)",
+      "head": [
+       "Outdoor",
+       "290/ton",
+       "350/ton",
+       "400/ton",
+       "450/ton"
+      ],
+      "rows": [
+       [
+        "1.5 ton",
+        "398",
+        "542",
+        "632",
+        "707"
+       ],
+       [
+        "2 ton",
+        "607",
+        "733",
+        "827 (default)",
+        "920"
+       ]
+      ]
+     },
+     {
+      "title": "5TEMCB02 cooling CFM at 0.5 in. (constant CFM)",
+      "head": [
+       "Outdoor",
+       "290/ton",
+       "350/ton",
+       "400/ton",
+       "450/ton"
+      ],
+      "rows": [
+       [
+        "1.5 ton",
+        "430",
+        "520",
+        "590",
+        "660"
+       ],
+       [
+        "2 ton",
+        "570",
+        "690",
+        "790",
+        "880"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Link mode: airflow comes from the communicating system; adjust it in the UX360 UI",
+     "24 V mode: connect with the Diagnostics app (BLE button S1 on the board) and set outdoor tons and CFM/ton; 350-400 CFM/ton for most jobs",
+     "AC-only in 24 V mode without the app: set DIP switch 1 ON",
+     "Single-stage outdoor: connect Y1-in and Y2-in together for full airflow",
+     "Status LED blinks once per 100 CFM requested; torque mode can drop airflow above about 0.3 in. w.c."
+    ],
+    "notes": "5TAMX heating default is 430 CFM/ton. 5TEMCB02 values are from AHR-PSD012B p.9. Accessories must be set in the app in 24 V mode (no defaults).",
+    "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Product%20and%20Submittal%20Data/AHR-PSD002B-EN_10212025.pdf",
+    "page": 10
+   }
+  },
+  {
+   "id": "lennox-cba25uh",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox (Merit)",
+   "series": "CBA25UH PSC air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "CBA25UH"
+   ],
+   "airflow": {
+    "method": "3-speed PSC motor (5-speed on -048/-060); medium tap is the usual cooling lead",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g. (dry coil, 1 in. filter)",
+      "head": [
+       "Model",
+       "High",
+       "Med-High",
+       "Medium",
+       "Med-Low",
+       "Low"
+      ],
+      "rows": [
+       [
+        "CBA25UH-018",
+        "710",
+        "—",
+        "550",
+        "—",
+        "420"
+       ],
+       [
+        "CBA25UH-024",
+        "855",
+        "—",
+        "740",
+        "—",
+        "590"
+       ],
+       [
+        "CBA25UH-030",
+        "1085",
+        "—",
+        "935",
+        "—",
+        "770"
+       ],
+       [
+        "CBA25UH-036",
+        "1325",
+        "—",
+        "1085",
+        "—",
+        "805"
+       ],
+       [
+        "CBA25UH-042",
+        "1530",
+        "—",
+        "1345",
+        "—",
+        "1155"
+       ],
+       [
+        "CBA25UH-048",
+        "1775",
+        "1645",
+        "1597",
+        "1348",
+        "1099"
+       ],
+       [
+        "CBA25UH-060",
+        "1883",
+        "1782",
+        "1704",
+        "1526",
+        "954"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP, pick the tap giving 350-400 CFM per ton",
+     "Move the motor lead on the blower relay to the chosen speed; park unused leads",
+     "Electric heaters add no appreciable air resistance"
+    ],
+    "source": "https://www.lennox.com/dA/077f5580d2/ehb_cba25uh_2604.pdf",
+    "page": 9
+   },
+   "readings": {
+    "other": [
+     "Blower relay: 1 s motor-on delay, runs 100% for 45 s after cooling demand ends",
+     "ECB45 heater output derates with voltage, e.g. 5 kW kit: 3.6 kW at 208 V, 4.4 kW at 230 V, 4.8 kW at 240 V"
+    ],
+    "source": "https://www.lennox.com/dA/87c33c268c/corp1705a.pdf",
+    "page": 7
+   }
+  },
+  {
+   "id": "lennox-cbk45uhpt",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox (Merit)",
+   "series": "CBK45UHPT PSC air handler (R-410A / R-454B)",
+   "type": "air_handler",
+   "prefixes": [
+    "CBK45UHPT"
+   ],
+   "airflow": {
+    "method": "3-speed PSC motor leads on the blower relay",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g. (dry coil, 1 in. filter)",
+      "head": [
+       "Model",
+       "High",
+       "Medium",
+       "Low"
+      ],
+      "rows": [
+       [
+        "CBK45UHPT-018",
+        "710",
+        "550",
+        "420"
+       ],
+       [
+        "CBK45UHPT-024",
+        "855",
+        "740",
+        "590"
+       ],
+       [
+        "CBK45UHPT-030",
+        "1085",
+        "935",
+        "770"
+       ],
+       [
+        "CBK45UHPT-036",
+        "1325",
+        "1085",
+        "805"
+       ],
+       [
+        "CBK45UHPT-042",
+        "1530",
+        "1345",
+        "1155"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP, pick the speed giving 350-400 CFM per ton",
+     "Move the motor lead on the blower relay; park unused leads"
+    ],
+    "source": "https://www.lennox.com/dA/39dc1bfa9e/ehb_cbk45uhpt-01_2407.pdf",
+    "page": 9
+   }
+  },
+  {
+   "id": "lennox-cba25uhe",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox (Merit)",
+   "series": "CBA25UHE constant-torque air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "CBA25UHE"
+   ],
+   "airflow": {
+    "method": "5-tap constant-torque ECM (24 VAC taps on the motor)",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g. by tap (dry coil, 1 in. filter)",
+      "head": [
+       "Model",
+       "Tap 1",
+       "Tap 2",
+       "Tap 3",
+       "Tap 4",
+       "Tap 5"
+      ],
+      "rows": [
+       [
+        "CBA25UHE-024",
+        "940",
+        "899",
+        "899",
+        "678",
+        "400"
+       ],
+       [
+        "CBA25UHE-030",
+        "1239",
+        "1014",
+        "1014",
+        "870",
+        "565"
+       ],
+       [
+        "CBA25UHE-036",
+        "1403",
+        "1285",
+        "1285",
+        "1153",
+        "620"
+       ],
+       [
+        "CBA25UHE-042",
+        "1543",
+        "1437",
+        "1437",
+        "1325",
+        "745"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Tap numbering on this model runs high (tap 1) to low (tap 5), as printed",
+     "Pick the tap giving about 400 CFM per ton at measured ESP",
+     "Confirm the heat tap meets the heater minimum on the unit label"
+    ],
+    "source": "https://www.lennox.com/dA/77a7c671f9/ehb_cba25uhe_2604.pdf",
+    "page": 9
+   }
+  },
+  {
+   "id": "lennox-cbk45uhet",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox (Merit)",
+   "series": "CBK45UHET constant-torque air handler (R-410A / R-454B)",
+   "type": "air_handler",
+   "prefixes": [
+    "CBK45UHET"
+   ],
+   "airflow": {
+    "method": "5-tap constant-torque ECM: tap 1 continuous fan, 2 lower tonnage, 3 AC/HP no heat, 4 electric heat (minimum for heat), 5 high static",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g. by tap (dry coil, 1 in. filter)",
+      "head": [
+       "Model",
+       "Tap 1",
+       "Tap 2",
+       "Tap 3",
+       "Tap 4",
+       "Tap 5"
+      ],
+      "rows": [
+       [
+        "CBK45UHET-024",
+        "400",
+        "678",
+        "899",
+        "899",
+        "940"
+       ],
+       [
+        "CBK45UHET-030",
+        "565",
+        "870",
+        "1014",
+        "1014",
+        "1239"
+       ],
+       [
+        "CBK45UHET-036",
+        "620",
+        "1153",
+        "1285",
+        "1285",
+        "1403"
+       ],
+       [
+        "CBK45UHET-042",
+        "745",
+        "1325",
+        "1437",
+        "1437",
+        "1543"
+       ],
+       [
+        "CBK45UHET-048",
+        "1099",
+        "1348",
+        "1597",
+        "1645",
+        "1775"
+       ],
+       [
+        "CBK45UHET-060",
+        "954",
+        "1526",
+        "1704",
+        "1782",
+        "1883"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Cooling speed is factory set for the air handler's full rated tonnage; re-tap when the outdoor unit is smaller",
+     "Pick the tap giving about 400 CFM per ton at measured ESP (350-400 for humid climates)",
+     "Tap 4 is energized on a call for electric heat and is the minimum setting for heat",
+     "Motor has a 45 s off delay on all taps except the electric heat tap (120 s)"
+    ],
+    "source": "https://www.lennox.com/dA/f28ba9b989/ehb_cbk45uhet-01_2407.pdf",
+    "page": 9
+   },
+   "readings": {
+    "other": [
+     "Motor off delay 45 s on taps 1-3 and 5; tap 4 (electric heat) 120 s"
+    ],
+    "source": "https://www.lennox.com/dA/cc150a17a5/100110.pdf",
+    "page": 9
+   }
+  },
+  {
+   "id": "lennox-cba25uhv",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox (Merit)",
+   "series": "CBA25UHV variable-speed air handler (BDC3 jumpers)",
+   "type": "air_handler",
+   "prefixes": [
+    "CBA25UHV"
+   ],
+   "airflow": {
+    "method": "Jumpers on the blower control: COOL 1-4, HEAT 1-4, ADJUST (+ / NORM / -, about ±10%), DELAY; CFM LED flashes once per 100 CFM",
+    "tables": [
+     {
+      "title": "NORM adjust: 2nd-stage COOL and HEAT CFM by jumper position (includes filter/heater effect)",
+      "head": [
+       "Model",
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "rows": [
+       [
+        "CBA25UHV-018",
+        "465",
+        "650",
+        "850",
+        "1050"
+       ],
+       [
+        "CBA25UHV-024",
+        "420",
+        "620",
+        "820",
+        "1050"
+       ],
+       [
+        "CBA25UHV-030",
+        "620",
+        "810",
+        "1020",
+        "1220"
+       ],
+       [
+        "CBA25UHV-036",
+        "830",
+        "1050",
+        "1260",
+        "1450"
+       ],
+       [
+        "CBA25UHV-042",
+        "1020",
+        "1255",
+        "1440",
+        "1650"
+       ],
+       [
+        "CBA25UHV-048",
+        "1260",
+        "1455",
+        "1655",
+        "2085"
+       ],
+       [
+        "CBA25UHV-060",
+        "1465",
+        "1675",
+        "1855",
+        "2085"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Factory recommendation: COOL and HEAT on pin 2 (-018) or pin 3 (other sizes) for nominal match-ups; heat pin is the minimum for electric heat",
+     "For other outdoor sizes choose the COOL pin that gives about 400 CFM per ton",
+     "Pick one ADJUST row (+, NORM or -) first; all COOL/HEAT values must come from that row",
+     "First-stage cooling runs 70% of COOL; continuous fan about 50% of COOL",
+     "Change jumpers only with the motor stopped; count CFM LED flashes to verify (10 flashes = 1000 CFM)"
+    ],
+    "notes": "Harmony III zoning minimum 250 CFM (-018 to -036) / 450 CFM (-042 to -060).",
+    "source": "https://www.lennox.com/dA/867e9e1385/corp1917a.pdf",
+    "page": 6
+   }
+  },
+  {
+   "id": "lennox-cbx32m",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "CBX32M multi-position PSC air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "CBX32M-"
+   ],
+   "airflow": {
+    "method": "3-speed PSC motor leads (high / medium / low)",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.g., 208/230 V (filter in place, bottom return)",
+      "head": [
+       "Model",
+       "High",
+       "Medium",
+       "Low"
+      ],
+      "rows": [
+       [
+        "CBX32M-018/024",
+        "780",
+        "685",
+        "535"
+       ],
+       [
+        "CBX32M-030",
+        "720",
+        "675",
+        "615"
+       ],
+       [
+        "CBX32M-036",
+        "1230",
+        "1060",
+        "915"
+       ],
+       [
+        "CBX32M-042",
+        "1290",
+        "1195",
+        "1090"
+       ],
+       [
+        "CBX32M-048",
+        "1425",
+        "1350",
+        "1170"
+       ],
+       [
+        "CBX32M-060",
+        "1755",
+        "1690",
+        "1540"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP, pick the speed giving 350-400 CFM per ton",
+     "Move the lead on the blower relay; electric heaters have no appreciable air resistance"
+    ],
+    "notes": "CBX32M-030 values printed lower than -018/024 at 0.5 in.; check the 0.3 in. column (1115 CFM high) if in doubt.",
+    "source": "https://www.lennox.com/dA/490c910aac/ehb_cbx32m_1710.pdf",
+    "page": 6
+   }
+  },
+  {
+   "id": "lennox-cbk45uhvt",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox (Merit)",
+   "series": "CBK45UHVT variable-speed air handler (R-410A / R-454B, jumper pins)",
+   "type": "air_handler",
+   "prefixes": [
+    "CBK45UHVT"
+   ],
+   "airflow": {
+    "method": "Jumpers on the blower control: COOL 1-4, HEAT 1-4, ADJUST (+ / NORM / -, about ±10%), DELAY; CFM LED flashes once per 100 CFM",
+    "tables": [
+     {
+      "title": "NORM adjust: 2nd-stage COOL and HEAT CFM by jumper position (dry coil, 1 in. filter)",
+      "head": [
+       "Model",
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "rows": [
+       [
+        "CBK45UHVT-018",
+        "465",
+        "650",
+        "850",
+        "1050"
+       ],
+       [
+        "CBK45UHVT-024",
+        "420",
+        "620",
+        "820",
+        "1050"
+       ],
+       [
+        "CBK45UHVT-030",
+        "620",
+        "810",
+        "1020",
+        "1220"
+       ],
+       [
+        "CBK45UHVT-036",
+        "830",
+        "1050",
+        "1260",
+        "1450"
+       ],
+       [
+        "CBK45UHVT-042",
+        "1020",
+        "1255",
+        "1440",
+        "1650"
+       ],
+       [
+        "CBK45UHVT-048",
+        "1260",
+        "1455",
+        "1655",
+        "2085"
+       ],
+       [
+        "CBK45UHVT-060",
+        "1465",
+        "1675",
+        "1855",
+        "2085"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Select COOL and HEAT pins for the matched outdoor tonnage; HEAT pin must meet the electric heat minimum",
+     "For other outdoor sizes choose the COOL pin that gives about 400 CFM per ton",
+     "Pick one ADJUST row (+, NORM or -) first; all COOL/HEAT values must come from that row",
+     "First-stage cooling runs 70% of COOL; continuous fan about 50% of COOL",
+     "Change jumpers only with the motor stopped; count CFM LED flashes to verify (10 flashes = 1000 CFM)"
+    ],
+    "notes": "Same CFM values as CBA25UHV. LZSV zoning minimum 250 CFM.",
+    "source": "https://www.lennox.com/dA/ac1aa1347c/ehb_cbk45uhvt-01_2407.pdf",
+    "page": 8
+   }
+  },
+  {
+   "id": "rheem-rh1t-rh2t",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)H1T constant-torque / (-)H2T EcoNet-ready air handlers",
+   "type": "air_handler",
+   "prefixes": [
+    "RH1T",
+    "RH2T",
+    "UH1T",
+    "UH2T"
+   ],
+   "airflow": {
+    "method": "(-)H1T: 5-tap constant-torque motor, blue wire moved among taps T1-T5. (-)H2T: factory taps 4 and 5, pre-set for Rheem outdoor units (DIP switches have no effect)",
+    "tables": [
+     {
+      "title": "Airflow operating limits by outdoor tonnage",
+      "head": [
+       "Tons",
+       "Min CFM (360/ton)",
+       "Nominal (400/ton)",
+       "Max (450/ton)",
+       "Max kW / min heat CFM",
+       "Max heat rise °F"
+      ],
+      "rows": [
+       [
+        "1.5",
+        "540",
+        "600",
+        "675",
+        "13 / 487",
+        "80"
+       ],
+       [
+        "2",
+        "720",
+        "800",
+        "900",
+        "13 / 617",
+        "63"
+       ],
+       [
+        "2.5",
+        "900",
+        "1000",
+        "1125",
+        "18 / 814",
+        "66"
+       ],
+       [
+        "3",
+        "1080",
+        "1200",
+        "1350",
+        "18 / 1054",
+        "51"
+       ],
+       [
+        "3.5",
+        "1260",
+        "1400",
+        "1575",
+        "20 / 1171",
+        "49"
+       ],
+       [
+        "4",
+        "1440",
+        "1600",
+        "1800",
+        "25 / 1502",
+        "50"
+       ],
+       [
+        "5 (24 in. cabinet)",
+        "1620",
+        "1800",
+        "1930",
+        "30 / 1666",
+        "54"
+       ]
+      ]
+     },
+     {
+      "title": "(-)H1T tap use",
+      "head": [
+       "Tap",
+       "Use"
+      ],
+      "rows": [
+       [
+        "T1",
+        "Continuous fan (50% of T4)"
+       ],
+       [
+        "T2",
+        "Lower tonnage, ESP up to 0.5 in."
+       ],
+       [
+        "T3",
+        "Lower tonnage, ESP above 0.5 in."
+       ],
+       [
+        "T4",
+        "Higher tonnage, ESP up to 0.5 in."
+       ],
+       [
+        "T5",
+        "Higher tonnage, ESP above 0.5 in. (factory, except -4824 on T3)"
+       ]
+      ]
+     },
+     {
+      "title": "RH2T airflow with (-)A17 / (-)P17 outdoor units",
+      "head": [
+       "Outdoor",
+       "2nd stage / max",
+       "1st stage / min-int"
+      ],
+      "rows": [
+       [
+        "(-)A1724",
+        "720",
+        "535"
+       ],
+       [
+        "(-)A1736",
+        "1080",
+        "800"
+       ],
+       [
+        "(-)A1748",
+        "1400",
+        "1050"
+       ],
+       [
+        "(-)A1760",
+        "1600",
+        "1200"
+       ],
+       [
+        "(-)P1724",
+        "750",
+        "535"
+       ],
+       [
+        "(-)P1736",
+        "1230",
+        "670"
+       ],
+       [
+        "(-)P1748",
+        "1430",
+        "890"
+       ],
+       [
+        "(-)P1760",
+        "1600",
+        "900"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Add the external filter drop to the duct ESP before choosing a tap",
+     "Keep cooling airflow between 360 and 450 CFM per ton (400 nominal)",
+     "H1T: move the blue wire to T2/T4 for ESP up to 0.5 in., T3/T5 above 0.5 in.",
+     "RH2T with (-)P17: move the Y wire from tap 4 to tap 1 for the right minimum/intermediate CFM",
+     "Tables are wet coil, no filter; operate in the 0.3-0.7 in. ESP range for best blower performance"
+    ],
+    "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Airhand/H1T/92-20521-66-09_H1T_H2T.pdf",
+    "page": 26
+   },
+   "readings": {
+    "other": [
+     "Heater sequencer HR1 brings on elements and blower on W; a second sequencer HR2 can be tied to HR1 or staged on W2",
+     "Smaller heater airflow estimate: CFM ≈ CFM no heater − (CFM no heater − CFM max heater) × (kW installed / max kW)"
+    ],
+    "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Airhand/H1T/92-20521-66-09_H1T_H2T.pdf",
+    "page": 29
+   }
+  },
+  {
+   "id": "rheem-rh1p",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)H1P PSC air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "RH1P",
+    "UH1P"
+   ],
+   "airflow": {
+    "method": "2-speed PSC motor: low for ESP up to 0.5 in., high above 0.5 in. (factory high); swapped on the blower control board COM terminal",
+    "tables": [
+     {
+      "title": "240 V CFM at 0.5 in. w.c., no heater, dry coil, no filter (low / high)",
+      "head": [
+       "Model",
+       "Low",
+       "High"
+      ],
+      "rows": [
+       [
+        "(-)H1P1817ST",
+        "523",
+        "705"
+       ],
+       [
+        "(-)H1P2417ST",
+        "682",
+        "897"
+       ],
+       [
+        "(-)H1P3017ST",
+        "883",
+        "1015"
+       ],
+       [
+        "(-)H1P3617ST / 3621ST",
+        "1104",
+        "1194"
+       ],
+       [
+        "(-)H1P4221ST",
+        "1211",
+        "1514"
+       ],
+       [
+        "(-)H1P4821ST / 4824ST",
+        "1455",
+        "1787"
+       ],
+       [
+        "(-)H1P6024ST",
+        "1766",
+        "1965"
+       ]
+      ]
+     },
+     {
+      "title": "Airflow operating limits by outdoor tonnage",
+      "head": [
+       "Tons",
+       "Min CFM (360/ton)",
+       "Nominal (400/ton)",
+       "Max (450/ton)",
+       "Max kW / min heat CFM",
+       "Max heat rise °F"
+      ],
+      "rows": [
+       [
+        "1.5",
+        "540",
+        "600",
+        "675",
+        "13 / 487",
+        "80"
+       ],
+       [
+        "2",
+        "720",
+        "800",
+        "900",
+        "13 / 617",
+        "63"
+       ],
+       [
+        "2.5",
+        "900",
+        "1000",
+        "1125",
+        "18 / 814",
+        "66"
+       ],
+       [
+        "3",
+        "1080",
+        "1200",
+        "1350",
+        "18 / 1054",
+        "51"
+       ],
+       [
+        "3.5",
+        "1260",
+        "1400",
+        "1575",
+        "20 / 1171",
+        "49"
+       ],
+       [
+        "4",
+        "1440",
+        "1600",
+        "1800",
+        "25 / 1502",
+        "50"
+       ],
+       [
+        "5 (24 in. cabinet)",
+        "1620",
+        "1800",
+        "1930",
+        "30 / 1666",
+        "54"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Include the external filter drop in total ESP",
+     "To go to low speed (115/208/240 V): move the black lead off COM, put the red lead on COM, cap the black lead",
+     "480 V models: same swap on blower relay terminal 3 (3-4 ton: join black and yellow)",
+     "Keep airflow 360-450 CFM per ton and above the minimum electric heat CFM"
+    ],
+    "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Airhand/H1P/H1P_H1T_92-20521-110-01.pdf",
+    "page": 33
+   },
+   "readings": {
+    "other": [
+     "Heater sequencer HR1 brings on elements and blower on W; a second sequencer HR2 can be tied to HR1 or staged on W2",
+     "Smaller heater airflow estimate: CFM ≈ CFM no heater − (CFM no heater − CFM max heater) × (kW installed / max kW)"
+    ],
+    "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Airhand/H1T/92-20521-66-09_H1T_H2T.pdf",
+    "page": 29
+   }
+  },
+  {
+   "id": "rheem-rhmv",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)HMV variable-speed EcoNet air handler (RHMV / UHMV)",
+   "type": "air_handler",
+   "prefixes": [
+    "RHMV",
+    "UHMV"
+   ],
+   "airflow": {
+    "method": "EcoNet: airflow set automatically from the outdoor unit tonnage; trim ±10% in the EcoNet Control Center installer menu. 24 VAC: CAF / PAF and TRIM DIP switches on the EcoNet air handler control",
+    "tables": [
+     {
+      "title": "EcoNet Control Center trim menu",
+      "head": [
+       "Option",
+       "Result"
+      ],
+      "rows": [
+       [
+        "None",
+        "No adjustment"
+       ],
+       [
+        "High",
+        "+10%"
+       ],
+       [
+        "Low",
+        "-10%"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Communicating (E1/E2 wired): DIP switches do nothing; airflow follows the outdoor unit",
+     "24 VAC thermostat: set CAF (cooling airflow) and PAF DIP switches for the outdoor tonnage per the unit label",
+     "Trim is for cooling only; ignored in heating or with electric heat",
+     "Electric heat airflow is factory set for the largest heater; lower kW settings are in the EcoNet installer menu",
+     "Verify with the CFM LED: 1 flash per 100 CFM"
+    ],
+    "notes": "Legacy 24 V installs: the two TRIM DIP switches give 0%, +10%, -10% or 0%; follow the switch figure on the control/unit label.",
+    "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Airhand/IO/92-20521-102-05_H2T_HMV.pdf",
+    "page": 26
+   }
+  },
+  {
+   "id": "york-avc",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "AVC variable-speed ECM multi-position air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "AVC18B",
+    "AVC24B",
+    "AVC30B",
+    "AVC36B",
+    "AVC36C",
+    "AVC42C",
+    "AVC48C",
+    "AVC48D",
+    "AVC49C",
+    "AVC60C",
+    "AVC60D"
+   ],
+   "airflow": {
+    "method": "Jumper taps on the control board: COOL A-D, ADJ A (normal) / B (higher) / C (lower), HEAT A-D; LED2 flashes once per 100 CFM",
+    "tables": [
+     {
+      "title": "High-speed cooling/HP CFM by COOL tap with ADJ tap A (dry coil, no filter)",
+      "head": [
+       "Model",
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "rows": [
+       [
+        "AVC18B",
+        "720",
+        "600",
+        "475",
+        "400"
+       ],
+       [
+        "AVC24B",
+        "900",
+        "700",
+        "675",
+        "500"
+       ],
+       [
+        "AVC30B",
+        "1000",
+        "900",
+        "750",
+        "625"
+       ],
+       [
+        "AVC36B / AVC36C",
+        "1200",
+        "1100",
+        "1000",
+        "800"
+       ],
+       [
+        "AVC42C",
+        "1425",
+        "1250",
+        "1200",
+        "1000"
+       ],
+       [
+        "AVC48C / AVC48D",
+        "1600",
+        "1400",
+        "1200",
+        "1000"
+       ],
+       [
+        "AVC49C",
+        "1617",
+        "1412",
+        "1189",
+        "964"
+       ],
+       [
+        "AVC60C",
+        "1750",
+        "1600",
+        "1375",
+        "1150"
+       ],
+       [
+        "AVC60D",
+        "1800",
+        "1575",
+        "1325",
+        "1200"
+       ]
+      ]
+     },
+     {
+      "title": "High-speed heat CFM by HEAT tap",
+      "head": [
+       "Model",
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "rows": [
+       [
+        "AVC18B",
+        "850",
+        "750",
+        "675",
+        "425"
+       ],
+       [
+        "AVC24B",
+        "1025",
+        "960",
+        "725",
+        "580"
+       ],
+       [
+        "AVC30B",
+        "1025",
+        "960",
+        "750",
+        "580"
+       ],
+       [
+        "AVC36B",
+        "1225",
+        "1150",
+        "950",
+        "725"
+       ],
+       [
+        "AVC36C",
+        "1425",
+        "1150",
+        "925",
+        "675"
+       ],
+       [
+        "AVC42C",
+        "1430",
+        "1375",
+        "1150",
+        "900"
+       ],
+       [
+        "AVC48C",
+        "1650",
+        "1550",
+        "1375",
+        "1150"
+       ],
+       [
+        "AVC48D",
+        "1650",
+        "1600",
+        "1325",
+        "1125"
+       ],
+       [
+        "AVC49C",
+        "1668",
+        "1564",
+        "1392",
+        "1127"
+       ],
+       [
+        "AVC60C",
+        "1850",
+        "1775",
+        "1570",
+        "1370"
+       ],
+       [
+        "AVC60D",
+        "1825",
+        "1775",
+        "1570",
+        "1375"
+       ]
+      ]
+     },
+     {
+      "title": "ADJ tap effect, COOL tap A (example)",
+      "head": [
+       "Model",
+       "ADJ C",
+       "ADJ A",
+       "ADJ B"
+      ],
+      "rows": [
+       [
+        "AVC18B",
+        "630",
+        "720",
+        "810"
+       ],
+       [
+        "AVC36B",
+        "1050",
+        "1200",
+        "1350"
+       ],
+       [
+        "AVC60C",
+        "1531",
+        "1750",
+        "1860"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Pick COOL tap (with ADJ A) closest to 350-400 CFM per ton; use ADJ B/C to nudge up or down",
+     "Low-speed cooling (two-stage outdoor) is preset at 65% of high; dehumidify runs 85% of the selected COOL/ADJ",
+     "Set HEAT tap for the electric heat kit minimum; ADJ does not affect HEAT, and HP + strip heat runs the HEAT tap CFM",
+     "Y/Y2 must be wired for full CFM and the 60 s off delay",
+     "Verify by counting LED2 flashes (12 flashes = 1200 CFM, ±10%); above 0.5 in. ESP CFM drops about 2% per 0.1 in."
+    ],
+    "source": "https://www.yorknow.com/pub/media/documentation/avc_techguide.pdf",
+    "page": 14
+   }
+  },
+  {
+   "id": "york-ae",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "AE multi-position air handler (constant-torque ECM)",
+   "type": "air_handler",
+   "prefixes": [
+    "AE18B",
+    "AE24B",
+    "AE30B",
+    "AE36B",
+    "AE36C",
+    "AE42C",
+    "AE48C",
+    "AE48D",
+    "AE60C",
+    "AE60D"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM: #1 LO, #2 MED-LO, #3 MED, #4 MED-HI, #5 HI; cooling/heat leads moved on the motor taps",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.c. by motor speed (230 V, dry coil, no filter)",
+      "head": [
+       "Model",
+       "#1 LO",
+       "#2 MED-LO",
+       "#3 MED",
+       "#4 MED-HI",
+       "#5 HI"
+      ],
+      "rows": [
+       [
+        "AE18B",
+        "181",
+        "414",
+        "657",
+        "912",
+        "1023"
+       ],
+       [
+        "AE24B",
+        "187",
+        "440",
+        "698",
+        "928",
+        "1007"
+       ],
+       [
+        "AE30B",
+        "261",
+        "460",
+        "728",
+        "947",
+        "1007"
+       ],
+       [
+        "AE36B",
+        "463",
+        "691",
+        "927",
+        "1140",
+        "1210"
+       ],
+       [
+        "AE36C",
+        "451",
+        "658",
+        "899",
+        "1133",
+        "1416"
+       ],
+       [
+        "AE42C",
+        "623",
+        "840",
+        "1082",
+        "1298",
+        "1459"
+       ],
+       [
+        "AE48C",
+        "909",
+        "1121",
+        "1347",
+        "1536",
+        "1611"
+       ],
+       [
+        "AE48D",
+        "890",
+        "1114",
+        "1321",
+        "1548",
+        "1614"
+       ],
+       [
+        "AE60C",
+        "1123",
+        "1335",
+        "1551",
+        "1747",
+        "1823"
+       ],
+       [
+        "AE60D",
+        "1055",
+        "1289",
+        "1492",
+        "1699",
+        "1762"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP (0.2-0.5 in. recommended), pick the speed nearest 350-400 CFM per ton of the outdoor unit",
+     "Move the cooling lead to the chosen tap; heat tap must meet the heater kit minimum",
+     "Constant-torque motor: airflow is about the same at other supply voltages"
+    ],
+    "source": "https://www.yorknow.com/pub/media/documentation/ae_techguide.pdf",
+    "page": 14
+   }
+  },
+  {
+   "id": "york-me",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "ME modular blower (constant-torque ECM) with CM coils",
+   "type": "air_handler",
+   "prefixes": [
+    "ME08B",
+    "ME12B",
+    "ME14D",
+    "ME16C",
+    "ME20D"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM (#1 LO to #5 HI) on the motor taps",
+    "tables": [
+     {
+      "title": "CFM at 0.50 in. w.c. by motor speed with matching coil",
+      "head": [
+       "Blower / coil",
+       "#1",
+       "#2",
+       "#3",
+       "#4",
+       "#5"
+      ],
+      "rows": [
+       [
+        "ME08B / CM24B",
+        "203",
+        "328",
+        "442",
+        "710",
+        "797"
+       ],
+       [
+        "ME08B / CM30B",
+        "252",
+        "321",
+        "463",
+        "667",
+        "798"
+       ],
+       [
+        "ME12B / CM36B",
+        "431",
+        "682",
+        "929",
+        "1126",
+        "1222"
+       ],
+       [
+        "ME14D / CM36D",
+        "694",
+        "909",
+        "1132",
+        "1350",
+        "1450"
+       ],
+       [
+        "ME14D / CM42D",
+        "644",
+        "877",
+        "1100",
+        "1305",
+        "1411"
+       ],
+       [
+        "ME16C / CM48C",
+        "839",
+        "1088",
+        "1373",
+        "1525",
+        "1608"
+       ],
+       [
+        "ME16C / CM60C",
+        "889",
+        "1115",
+        "1356",
+        "1543",
+        "1639"
+       ],
+       [
+        "ME20D / CM60D",
+        "1131",
+        "1370",
+        "1567",
+        "1791",
+        "1862"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP (0.2-0.5 in. recommended), pick the speed nearest 350-400 CFM per ton of the outdoor unit",
+     "Airflow depends on the coil paired with the blower; use the row for the installed CM coil"
+    ],
+    "source": "https://www.yorknow.com/pub/media/documentation/me_techguide.pdf",
+    "page": 13
+   }
+  },
+  {
+   "id": "york-mvc",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "MVC variable-speed modular blower",
+   "type": "air_handler",
+   "prefixes": [
+    "MVC08B",
+    "MVC12B",
+    "MVC12C",
+    "MVC14D",
+    "MVC16C",
+    "MVC20D"
+   ],
+   "airflow": {
+    "method": "Control board jumpers: COOL tap A-D, ADJ A (normal) / B (higher) / C (lower), HEAT A-D; LED flashes once per 100 CFM",
+    "tables": [
+     {
+      "title": "High-speed cooling/HP CFM by COOL tap, ADJ tap A",
+      "head": [
+       "Model",
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "rows": [
+       [
+        "MVC08B",
+        "900",
+        "700",
+        "675",
+        "500"
+       ],
+       [
+        "MVC12B",
+        "1200",
+        "1100",
+        "1000",
+        "800"
+       ],
+       [
+        "MVC12C",
+        "1200",
+        "1000",
+        "875",
+        "600"
+       ],
+       [
+        "MVC14D",
+        "1425",
+        "1250",
+        "1200",
+        "1000"
+       ],
+       [
+        "MVC16C",
+        "1600",
+        "1400",
+        "1200",
+        "1000"
+       ],
+       [
+        "MVC20D",
+        "1800",
+        "1575",
+        "1325",
+        "1200"
+       ]
+      ]
+     },
+     {
+      "title": "ADJ tap effect, COOL tap A",
+      "head": [
+       "Model",
+       "ADJ C",
+       "ADJ A",
+       "ADJ B"
+      ],
+      "rows": [
+       [
+        "MVC08B",
+        "783",
+        "900",
+        "1022"
+       ],
+       [
+        "MVC12B",
+        "1050",
+        "1200",
+        "1350"
+       ],
+       [
+        "MVC20D",
+        "1665",
+        "1800",
+        "1935"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Choose COOL tap with ADJ A nearest 350-400 CFM per ton; nudge with ADJ B (up) or C (down)",
+     "Low cooling speed (two-stage outdoor) runs about 65% of high",
+     "Set HEAT tap for the electric heat minimum",
+     "Count LED flashes to verify (1 per 100 CFM)"
+    ],
+    "source": "https://www.yorknow.com/pub/media/documentation/mvc_techguide.pdf",
+    "page": 14
+   }
+  },
+  {
+   "id": "york-jhet",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "JHET multi-position air handler (constant-torque ECM, R-454B)",
+   "type": "air_handler",
+   "prefixes": [
+    "JHET"
+   ],
+   "airflow": {
+    "method": "5-speed constant-torque ECM: Low (1), Medium low (2), Medium (3), Medium high (4), High (5)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. W.C. by speed (no heat, dry coil, no filter, 230 V)",
+      "head": [
+       "Model",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "rows": [
+       [
+        "JHET B18B",
+        "—",
+        "425",
+        "650",
+        "725",
+        "800"
+       ],
+       [
+        "JHET B24C",
+        "—",
+        "425",
+        "575",
+        "825",
+        "1025"
+       ],
+       [
+        "JHET B30D",
+        "—",
+        "450",
+        "600",
+        "825",
+        "1025"
+       ],
+       [
+        "JHET B36D",
+        "450",
+        "750",
+        "825",
+        "1225",
+        "1425"
+       ],
+       [
+        "JHET C36D",
+        "450",
+        "725",
+        "900",
+        "1225",
+        "1450"
+       ],
+       [
+        "JHET C42F",
+        "425",
+        "700",
+        "850",
+        "1200",
+        "1375"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP (0.2-0.5 in. recommended), pick the speed nearest 350-400 CFM per ton of the outdoor unit",
+     "Rated CFM: B18B 600, B24C 800, B30D 1000, B36D/C36D 1200, C42F 1400, C48G/D48G/C60H 1600"
+    ],
+    "notes": "Larger sizes (C48G to D60) are on page 14 of the guide.",
+    "source": "https://www.yorknow.com/pub/media/documentation/jhet_techguide.pdf",
+    "page": 13
+   }
+  },
+  {
+   "id": "york-jhe",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "JHE standard ECM single-piece air handler (9-tap)",
+   "type": "air_handler",
+   "prefixes": [
+    "JHE18",
+    "JHE24",
+    "JHE30",
+    "JHE36",
+    "JHE42",
+    "JHE48",
+    "JHE60"
+   ],
+   "airflow": {
+    "method": "Constant-torque ECM with 9 speed taps (1 lowest to 9 highest)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. W.C. by tap (taps 5-9)",
+      "head": [
+       "Model",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      "rows": [
+       [
+        "JHE18B5*B",
+        "500",
+        "550",
+        "650",
+        "750",
+        "850"
+       ],
+       [
+        "JHE24B5*C",
+        "600",
+        "675",
+        "800",
+        "925",
+        "1025"
+       ],
+       [
+        "JHE30B5*D",
+        "750",
+        "825",
+        "1025",
+        "1225",
+        "1425"
+       ],
+       [
+        "JHE36B5*D",
+        "600",
+        "800",
+        "925",
+        "1225",
+        "1400"
+       ],
+       [
+        "JHE36C5*D",
+        "725",
+        "875",
+        "1025",
+        "1200",
+        "1400"
+       ],
+       [
+        "JHE42C5*F",
+        "700",
+        "850",
+        "1025",
+        "1200",
+        "1375"
+       ],
+       [
+        "JHE48C5*G",
+        "1025",
+        "1250",
+        "1350",
+        "1625",
+        "1825"
+       ],
+       [
+        "JHE48D5*G",
+        "900",
+        "1075",
+        "1500",
+        "1750",
+        "1950"
+       ],
+       [
+        "JHE60C5*H",
+        "1000",
+        "1200",
+        "1425",
+        "1625",
+        "1825"
+       ],
+       [
+        "JHE60D5*H",
+        "1050",
+        "1275",
+        "1425",
+        "1675",
+        "1850"
+       ],
+       [
+        "JHE60D5*J",
+        "1175",
+        "1375",
+        "1675",
+        "1875",
+        "2050"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP (0.2-0.5 in. recommended), pick the speed nearest 350-400 CFM per ton of the outdoor unit",
+     "Move the cooling lead to the tap that lands in range; lower taps 1-4 are for fan-only/low airflow",
+     "Check the heat tap against the heater kit minimum on the label"
+    ],
+    "source": "https://www.yorknow.com/pub/media/documentation/jhe_techguide.pdf",
+    "page": 22
+   }
+  },
+  {
+   "id": "york-jhc",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "JHC premium variable-speed single-piece air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "JHC18",
+    "JHC24",
+    "JHC36",
+    "JHC42",
+    "JHC48",
+    "JHC60"
+   ],
+   "airflow": {
+    "method": "3-position COOL DIP switch (000-111) sets high/low cooling CFM; HEAT DIP and heat-kit selection DIPs set electric heat airflow",
+    "tables": [
+     {
+      "title": "High cool CFM by COOL DIP setting (low cool in the guide)",
+      "head": [
+       "DIP",
+       "JHC18B",
+       "JHC24B",
+       "JHC36B",
+       "JHC42C",
+       "JHC48C",
+       "JHC60C"
+      ],
+      "rows": [
+       [
+        "000",
+        "575",
+        "700",
+        "800",
+        "1100",
+        "1150",
+        "1400"
+       ],
+       [
+        "001",
+        "625",
+        "725",
+        "900",
+        "1200",
+        "1250",
+        "1525"
+       ],
+       [
+        "010",
+        "675",
+        "800",
+        "975",
+        "1300",
+        "1350",
+        "1650"
+       ],
+       [
+        "011",
+        "725",
+        "850",
+        "1075",
+        "1400",
+        "1450",
+        "1800"
+       ],
+       [
+        "100",
+        "775",
+        "925",
+        "1150",
+        "1500",
+        "1575",
+        "1925"
+       ],
+       [
+        "101",
+        "850",
+        "975",
+        "1250",
+        "1625",
+        "1675",
+        "2050"
+       ],
+       [
+        "110",
+        "900",
+        "1075",
+        "1325",
+        "1725",
+        "1775",
+        "2050"
+       ],
+       [
+        "111",
+        "950",
+        "1100",
+        "1400",
+        "1825",
+        "1875",
+        "2050"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Set the COOL DIP switches to the row nearest 350-400 CFM per ton (e.g. 3 ton JHC36B: 100 = 1150 CFM)",
+     "Low cool (two-stage outdoor only) follows automatically",
+     "Set heat-kit selection DIPs for the installed kit; HEAT DIP 00 to 01 raises heat airflow about 20%",
+     "Dehumidify runs 85% of high cool; above 0.5 in. ESP CFM drops about 2% per 0.1 in."
+    ],
+    "source": "https://www.yorknow.com/pub/media/documentation/jhc_techguide.pdf",
+    "page": 24
+   }
+  },
+  {
+   "id": "york-jmc",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "JMC variable-speed modular air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "JMC12",
+    "JMC16",
+    "JMC17",
+    "JMC20"
+   ],
+   "airflow": {
+    "method": "3-position airflow configuration DIP (000-111) for cooling/HP; 4-position AUX heat DIP for the heat kit",
+    "tables": [
+     {
+      "title": "High / low cool CFM by airflow DIP",
+      "head": [
+       "DIP",
+       "JMC12B",
+       "JMC16C",
+       "JMC17C",
+       "JMC20D"
+      ],
+      "rows": [
+       [
+        "000",
+        "800 / 550",
+        "1100 / 700",
+        "1150 / 725",
+        "1500 / 925"
+       ],
+       [
+        "001",
+        "900 / 600",
+        "1200 / 750",
+        "1250 / 775",
+        "1475 / 1050"
+       ],
+       [
+        "010",
+        "975 / 650",
+        "1300 / 800",
+        "1350 / 850",
+        "1750 / 1125"
+       ],
+       [
+        "011",
+        "1075 / 700",
+        "1400 / 850",
+        "1450 / 900",
+        "1875 / 1225"
+       ],
+       [
+        "100",
+        "1150 / 775",
+        "1500 / 925",
+        "1575 / 975",
+        "2000 / 1350"
+       ],
+       [
+        "101",
+        "1250 / 825",
+        "1625 / 975",
+        "1675 / 1025",
+        "2000 / 1400"
+       ],
+       [
+        "110",
+        "1325 / 900",
+        "1725 / 1050",
+        "1775 / 1100",
+        "2000 / 1475"
+       ],
+       [
+        "111",
+        "1400 / 950",
+        "1825 / 1100",
+        "1875 / 1150",
+        "2000 / 1575"
+       ]
+      ]
+     },
+     {
+      "title": "Electric heat airflow by AUX heat DIP (high / low)",
+      "head": [
+       "DIP",
+       "JMC12B",
+       "JMC16C",
+       "JMC17C",
+       "JMC20D"
+      ],
+      "rows": [
+       [
+        "0001",
+        "625 / 625",
+        "825 / 825",
+        "825 / 825",
+        "825 / 825"
+       ],
+       [
+        "0010",
+        "650 / 650",
+        "825 / 825",
+        "825 / 825",
+        "825 / 825"
+       ],
+       [
+        "0011",
+        "750 / 750",
+        "1100 / 1100",
+        "1100 / 1100",
+        "1150 / 1150"
+       ],
+       [
+        "0100",
+        "750 / 750",
+        "1100 / 1100",
+        "1100 / 1100",
+        "1500 / 1500"
+       ],
+       [
+        "0101",
+        "975 / 650",
+        "1100 / 825",
+        "1100 / 825",
+        "1700 / 825"
+       ],
+       [
+        "0110",
+        "975 / 750",
+        "1300 / 1100",
+        "1300 / 1100",
+        "1700 / 1500"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Set the airflow DIP to the row nearest 350-400 CFM per ton",
+     "Set the AUX heat DIP to match the installed heat kit",
+     "HP plus electric heat runs whichever airflow is greater",
+     "Dehumidify runs 85% of high cool"
+    ],
+    "source": "https://www.yorknow.com/pub/media/documentation/jmc_techguide.pdf",
+    "page": 25
+   }
+  },
+  {
+   "id": "allied-bce5e",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied Air (Armstrong / Ducane / AirEase / Concord)",
+   "series": "BCE5E compact air handler (constant-torque)",
+   "type": "air_handler",
+   "prefixes": [
+    "BCE5E"
+   ],
+   "airflow": {
+    "method": "5-tap constant-torque motor: 1 fan only, 2 half-ton-smaller outdoor, 3 nominal cooling, 4 electric heat (minimum for heat), 5 high static",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. W.C. by tap (wet coil, no filter)",
+      "head": [
+       "Model",
+       "Tap 1",
+       "Tap 2",
+       "Tap 3",
+       "Tap 4",
+       "Tap 5"
+      ],
+      "rows": [
+       [
+        "BCE5E24",
+        "430",
+        "480",
+        "690",
+        "920",
+        "1050"
+       ],
+       [
+        "BCE5E30",
+        "490",
+        "665",
+        "890",
+        "980",
+        "1245"
+       ],
+       [
+        "BCE5E36",
+        "600",
+        "775",
+        "1060",
+        "1240",
+        "1300"
+       ],
+       [
+        "BCE5E42",
+        "725",
+        "1020",
+        "1230",
+        "1510",
+        "1600"
+       ],
+       [
+        "BCE5E48",
+        "1110",
+        "1360",
+        "1575",
+        "1650",
+        "1760"
+       ],
+       [
+        "BCE5E60",
+        "830",
+        "1490",
+        "1685",
+        "1765",
+        "1860"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Tap 3 for a nominal-tonnage outdoor match, tap 2 when the outdoor unit is 1/2 ton smaller",
+     "Tap 4 is the heating speed with electric heat and the minimum for heat",
+     "Tap 5 only for high static; tap 1 continuous fan",
+     "Confirm 350-400 CFM per ton at the measured ESP"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_AIRHANDLERS_BCE5E-OMNIGUARD_SPECSHEETpdf",
+    "page": 5
+   }
+  },
+  {
+   "id": "allied-bce5c",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied Air (Armstrong / Ducane / AirEase / Concord)",
+   "series": "BCE5C compact air handler (PSC; 4-5 ton constant-torque)",
+   "type": "air_handler",
+   "prefixes": [
+    "BCE5C"
+   ],
+   "airflow": {
+    "method": "PSC motor leads Low (red) / Med (blue) / High (black); 48/60 use 5-speed motor (green, brown, yellow, white, black)",
+    "tables": [
+     {
+      "title": "CFM at 0.5 in. W.C. (wet coil, filter installed)",
+      "head": [
+       "Model",
+       "Low",
+       "Med-Low",
+       "Med",
+       "Med-High",
+       "High"
+      ],
+      "rows": [
+       [
+        "BCE5C18",
+        "420",
+        "—",
+        "550",
+        "—",
+        "710"
+       ],
+       [
+        "BCE5C24",
+        "590",
+        "—",
+        "740",
+        "—",
+        "855"
+       ],
+       [
+        "BCE5C30",
+        "770",
+        "—",
+        "935",
+        "—",
+        "1085"
+       ],
+       [
+        "BCE5C36",
+        "805",
+        "—",
+        "1085",
+        "—",
+        "1325"
+       ],
+       [
+        "BCE5C42",
+        "1155",
+        "—",
+        "1345",
+        "—",
+        "1530"
+       ],
+       [
+        "BCE5C48",
+        "1110",
+        "1360",
+        "1575",
+        "1650",
+        "1760"
+       ],
+       [
+        "BCE5C60",
+        "830",
+        "1490",
+        "1685",
+        "1765",
+        "1860"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Factory speed is set for heating and cooling; do not set cooling below the factory speed",
+     "A different (higher) speed may be used for heating",
+     "Move the motor lead on the blower relay; confirm 350-400 CFM per ton at measured ESP"
+    ],
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_AIRHANDLERS_BCE5C-OMNIGUARD_SPECSHEETpdf",
+    "page": 5
+   }
+  },
+  {
+   "id": "allied-bce5v",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied Air (Armstrong / Ducane / AirEase / Concord)",
+   "series": "BCE5V compact variable-speed air handler (jumper pins)",
+   "type": "air_handler",
+   "prefixes": [
+    "BCE5V"
+   ],
+   "airflow": {
+    "method": "Control jumpers: HEAT 1-4 (W), COOL 1-4 (Y1 / Y1+Y2), ADJUST + / NORM / - (about ±10%)",
+    "tables": [
+     {
+      "title": "NORM adjust: 2nd-stage COOL (Y1+Y2) and HEAT CFM by jumper position",
+      "head": [
+       "Model",
+       "1",
+       "2",
+       "3",
+       "4"
+      ],
+      "rows": [
+       [
+        "BCE5V18",
+        "465",
+        "650",
+        "850",
+        "1050"
+       ],
+       [
+        "BCE5V24",
+        "420",
+        "620",
+        "820",
+        "1050"
+       ],
+       [
+        "BCE5V30",
+        "620",
+        "810",
+        "1020",
+        "1220"
+       ],
+       [
+        "BCE5V36 (printed as BCE5V30)",
+        "830",
+        "1050",
+        "1260",
+        "1450"
+       ],
+       [
+        "BCE5V42",
+        "1020",
+        "1255",
+        "1440",
+        "1650"
+       ],
+       [
+        "BCE5V48",
+        "1260",
+        "1455",
+        "1655",
+        "2085"
+       ],
+       [
+        "BCE5V60",
+        "1465",
+        "1675",
+        "1855",
+        "2085"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Select one ADJUST row first, then COOL and HEAT positions from that row",
+     "Choose COOL for about 400 CFM per ton (350 in humid climates); HEAT must meet the heater minimum",
+     "First stage (Y1) runs 70% of COOL; continuous fan about 50%",
+     "Table already includes static, filter and heater effects (0-0.8 in. range)"
+    ],
+    "notes": "The spec sheet repeats the BCE5V30 heading for the fourth table; values match the 3-ton size.",
+    "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_AIRHANDLERS_BCE5V-OMNIGUARD_SPECSHEETpdf",
+    "page": 5
+   }
+  },
+  {
+   "id": "nordyne-b64bm",
+   "brands": [
+    "nordyne"
+   ],
+   "brandName": "Nordyne (Frigidaire / Maytag / Westinghouse / Broan / Tappan / Gibson)",
+   "series": "B64BM multi-speed air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "B64BM",
+    "B6BM"
+   ],
+   "airflow": {
+    "method": "Multi-speed motor leads (low / medium / high) on the blower relay / plug-in connections",
+    "tables": [
+     {
+      "title": "SCFM at 0.5 in. w.c., dry coil, with horizontal drain pan",
+      "head": [
+       "Size / cabinet",
+       "Low",
+       "Medium",
+       "High"
+      ],
+      "rows": [
+       [
+        "18K A",
+        "520",
+        "702",
+        "808"
+       ],
+       [
+        "24K A",
+        "755",
+        "1022",
+        "1082"
+       ],
+       [
+        "24K B",
+        "790",
+        "1362",
+        "1557"
+       ],
+       [
+        "30K B",
+        "738",
+        "1016",
+        "1126"
+       ],
+       [
+        "36K B",
+        "1125",
+        "1253",
+        "1376"
+       ],
+       [
+        "42K C",
+        "1527",
+        "1631",
+        "1706"
+       ],
+       [
+        "48K C",
+        "1543",
+        "1640",
+        "1690"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Measure ESP, pick the speed giving 350-400 CFM per ton",
+     "Without the horizontal drain pan airflow runs a little higher (second table in the spec sheet)",
+     "Check the nameplate maximum ESP and heater minimum speed"
+    ],
+    "notes": "Airflow shown ±5%.",
+    "source": "https://literature.nordyne.com/pdf/852f.pdf?docuid=8608022d-fc7b-11ec-9f28-0016e1e579b9&brandkey=Unbranded&lgt=2066667971a27362b698279193017",
+    "page": 6
+   }
+  },
+  {
+   "id": "bosch-bva",
+   "brands": [
+    "bosch"
+   ],
+   "brandName": "Bosch",
+   "series": "IDS BVA 15 air handler",
+   "type": "air_handler",
+   "prefixes": [
+    "BVA15"
+   ],
+   "airflow": {
+    "method": "3-speed motor (Low / Medium default / High) chosen by the motor wiring at the indoor control board",
+    "tables": [
+     {
+      "title": "SCFM at 0.5 in. w.c. (coil, no filter)",
+      "head": [
+       "Size",
+       "Low",
+       "Medium (default)",
+       "High"
+      ],
+      "rows": [
+       [
+        "24",
+        "409",
+        "656",
+        "807"
+       ],
+       [
+        "36",
+        "712",
+        "981",
+        "1184"
+       ],
+       [
+        "48",
+        "1140",
+        "1394",
+        "1651"
+       ],
+       [
+        "60",
+        "1500",
+        "1685",
+        "1797"
+       ]
+      ]
+     }
+    ],
+    "steps": [
+     "Heat pump systems need 350-450 CFM per ton (400 nominal)",
+     "Measure ESP and move the motor lead at the indoor control board per the wiring diagram",
+     "Stay inside the min/max static limits so cooling and electric heat both work"
+    ],
+    "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/bosch_ids_bva15_iom_10.2020.pdf",
+    "page": 15
+   }
+  }
+ ]
+}

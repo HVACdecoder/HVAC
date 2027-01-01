@@ -408,3 +408,10 @@ try:
     _ms = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_ms)
     _ms.run(ROOT)
 except Exception as e: print("PROBLEM: seqop", e)
+
+# ---- unit specs (blower & airflow, gas pressures, readings): data/unitspecs_*.json -> app/tools/unitspecs.json ----
+try:
+    _sp = _ilu.spec_from_file_location('merge_unitspecs', os.path.join(ROOT, 'scripts', 'merge_unitspecs.py'))
+    _mu = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_mu)
+    _mu.run(ROOT)
+except Exception as e: print("PROBLEM: unitspecs", e)

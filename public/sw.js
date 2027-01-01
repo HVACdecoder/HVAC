@@ -13,10 +13,10 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "d47456fff411";
+const VERSION = "cd03801318b2";
 const PRECACHE = [
-  ["./", "c0212b956a1515f1", 65945],
-  ["./about-tab.js", "5e5f456db67beece", 14701],
+  ["./", "9ab0570a62aa71c2", 66180],
+  ["./about-tab.js", "66a6f5ca7ed176ed", 14829],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
   ["./barcode/LICENSE-zxing-cpp.txt", "ff2caf147ba5d1ec", 11696],
@@ -69,7 +69,7 @@ const PRECACHE = [
   ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
   ["./places.js", "305dcd37270c8f3b", 5347],
   ["./pwa.js", "c0a8d4834a7d4dc8", 18753],
-  ["./sections.js", "3dc4fe2ec667287c", 10564],
+  ["./sections.js", "999417d79212f934", 10741],
   ["./testmodes.json", "acc702d2160b0f9b", 391677],
   ["./thermostat.js", "17aa39a38796a782", 19910],
   ["./tools/about.js", "8d7a0b3e689dca5d", 7102],
@@ -90,10 +90,12 @@ const PRECACHE = [
   ["./tools/startup-tool.js", "74208b69928f6c9c", 9886],
   ["./tools/startup.json", "6efefe4c9bfd3fc3", 1115784],
   ["./tools/tstat.json", "29568b009a62083e", 239969],
+  ["./tools/unitspecs-tool.js", "e019af67482b9f87", 5157],
+  ["./tools/unitspecs.json", "b40099b188a7ea8f", 309846],
   ["./tools/warranty.json", "54c75c191bcd9417", 21579],
   ["./tools/xref-tool.js", "c1fdeb8bd8b88ef6", 3839],
   ["./tools/xref.json", "4bdd4afe299add25", 3315121],
-  ["./unitinfo.js", "974a8fd8a76970b5", 17028],
+  ["./unitinfo.js", "12d617c3d0c963c9", 17158],
   ["./wiring.json", "6c17ed838de407af", 1797636]
 ];
 // @@BUILD-END@@
