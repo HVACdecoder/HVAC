@@ -97,11 +97,62 @@ async function save(meta) {
   refresh(); manualPanel(meta);
 }
 
+// Offline pack: every downloadable manual for one unit, one after another. Sites that don't allow direct downloads
+// are collected and listed at the end (open each, download it, add it) instead of interrupting after each one.
+const canSave = m => /\.pdf($|[?#])|\/dA\/|shareddocs\.com|\/documents?\/|download/i.test(m.u);
+let packBusy = false;
+async function saveAll(metas, label) {
+  if (packBusy) return;
+  const todo = metas.filter(m => canSave(m) && !saved.has(m.u));
+  if (!todo.length) { toast('All manuals for this unit are already saved on this phone.'); return; }
+  if (!N && navigator.onLine === false) { toast('No signal. Saving manuals needs a connection.'); return; }
+  packBusy = true; refresh();
+  const failed = []; let ok = 0, bytes = 0;
+  for (let i = 0; i < todo.length; i++) {
+    const meta = todo[i];
+    toast(`Saving ${i + 1} of ${todo.length}: “${meta.ti}”…`);
+    if (N) {   // the Android app downloads natively and reports back through onNativeSave
+      await new Promise(res => { const id = idFor(meta.u); pending.set(id, { ...meta, _done: res, _quiet: true }); busy.add(meta.u); N.saveManual(meta.u, id); });
+      if (saved.has(meta.u)) { ok++; bytes += saved.get(meta.u).size || 0; } else failed.push(meta);
+      continue;
+    }
+    busy.add(meta.u); refresh();
+    let blob = null;
+    try { blob = await tryFetch(meta.u); } catch (e) {}
+    if (!blob && canRelay()) { try { blob = await tryRelay(meta.u); } catch (e) {} }
+    busy.delete(meta.u);
+    if (blob) { try { await put(meta, blob); ok++; bytes += blob.size; } catch (e) { failed.push(meta); toast('This phone’s storage is full or blocked for this app.'); break; } }
+    else failed.push(meta);
+    refresh();
+  }
+  packBusy = false; refresh();
+  toast(`Saved ${ok} of ${todo.length} for offline${bytes ? ' · ' + (bytes / 1048576).toFixed(1) + ' MB' : ''}.`);
+  if (failed.length) packPanel(failed, label);
+}
+function packPanel(list, label) {
+  closePanel();
+  const p = document.createElement('div');
+  p.className = 'off-panel'; p.id = 'off-panel'; p.dataset.pack = '1'; p.setAttribute('role', 'dialog');
+  p.innerHTML = `<div class="off-card"><h3>${list.length === 1 ? 'One manual' : list.length + ' manuals'} need a browser</h3>
+   <p class="meta">${label ? 'For ' + esc(label) + ': these' : 'These'} manufacturer sites don’t let apps download directly. For each: open it, use your browser’s download button, then come back and add the file.</p>
+   <div class="links">${list.map(m => `<div class="off-row"><span><span class="kind kind-${esc(m.k || '')}">${esc(m.kl || 'PDF')}</span> ${esc(m.ti)}</span>
+     <span><a class="chip" href="${esc(m.u)}" target="_blank" rel="noopener">Open</a> <label class="chip off-pick">Add file<input type="file" accept="application/pdf,.pdf" hidden data-for="${esc(m.u)}"></label></span></div>`).join('')}</div>
+   <button class="back" data-off-close="1">Close</button></div>`;
+  const t = document.getElementById('off-toast'); if (t) t.hidden = true;
+  document.body.appendChild(p);
+  p.addEventListener('click', e => { if (e.target === p) closePanel(); });
+}
+
 // Progress reports from the Android app's downloader.
 window.onNativeSave = async (id, status, bytes, msg) => {
   const meta = pending.get(id); if (!meta) return;
   if (status === 'progress') { toast(`Saving… ${(bytes / 1048576).toFixed(1)} MB`); return; }
   pending.delete(id); busy.delete(meta.u);
+  if (meta._done) {   // part of an offline pack: no per-manual panel
+    const { _done, _quiet, ...m } = meta;
+    if (status === 'done') { try { await putMeta({ ...m, native: true, id, size: bytes, savedAt: new Date().toISOString() }); } catch (e) {} }
+    _done(); return;
+  }
   if (status === 'done') {
     try { await putMeta({ ...meta, native: true, id, size: bytes, savedAt: new Date().toISOString() }); toast(`Saved for offline · ${(bytes / 1048576).toFixed(1)} MB`); }
     catch (e) { toast('Saved, but the list couldn’t be updated.'); }
@@ -174,6 +225,15 @@ window.OfflineDocs = {
   isSaved: u => saved.has(u),
   mine: () => [...saved.values()].filter(m => m.mine),
   isBusy: u => busy.has(u),
+  packBusy: () => packBusy,
+  saveAll,
+  // "Save all for offline" button for a unit's manuals ('' when there is nothing downloadable)
+  packButton(metas, label) {
+    const d = metas.filter(canSave), left = d.filter(m => !saved.has(m.u));
+    if (!d.length) return '';
+    if (!left.length) return `<p class="meta off-pack">All ${d.length} downloadable manuals for this unit are saved on this phone.</p>`;
+    return `<p class="off-pack"><button class="chip" data-off-all="${esc(d.map(m => m.u).join('\n'))}" data-label="${esc(label || '')}"${packBusy ? ' disabled' : ''}>${packBusy ? 'Saving…' : `Save all ${left.length === d.length ? d.length : left.length + ' remaining'} for offline`}</button> <span class="meta">for jobs with no signal</span></p>`;
+  },
   list: () => [...saved.values()].sort((a, b) => (b.savedAt || '').localeCompare(a.savedAt || '')),
   totalBytes: () => [...saved.values()].reduce((s, m) => s + (m.size || 0), 0),
   button: m => !saved.has(m.u) && !/\.pdf($|[?#])|\/dA\/|shareddocs\.com|\/documents?\/|download/i.test(m.u) ? '' : saved.has(m.u)
@@ -190,6 +250,8 @@ window.OfflineDocs = {
 const metaFor = u => (window.manualByUrl && window.manualByUrl(u)) || { u, ti: 'Manual' };
 
 document.addEventListener('click', e => {
+  const pk = e.target.closest('[data-off-all]');
+  if (pk) { e.preventDefault(); saveAll(pk.dataset.offAll.split('\n').filter(Boolean).map(metaFor), pk.dataset.label); return; }
   const b = e.target.closest('[data-off-save],[data-off-open],[data-off-del],[data-off-close]'); if (!b) return;
   e.preventDefault();
   if (b.dataset.offSave) save(metaFor(b.dataset.offSave));
@@ -206,7 +268,12 @@ document.addEventListener('change', async e => {
   if (!(await isPdf(f))) { toast('That file isn’t a PDF.'); return; }
   if (inp.dataset.for === '__import__') { importPanel(f); return; }
   const meta = metaFor(inp.dataset.for);
-  try { await put(meta, f); closePanel(); toast('Saved for offline'); refresh(); }
+  const packRow = inp.closest('#off-panel[data-pack] .off-row');
+  try {
+    await put(meta, f); toast('Saved for offline'); refresh();
+    if (packRow) { packRow.innerHTML = `<span>${esc(meta.ti)}</span><span class="meta">Saved ✓</span>`; if (!packRow.parentNode.querySelector('input[type=file]')) closePanel(); }
+    else closePanel();
+  }
   catch (err) { toast('This phone’s storage is full or blocked for this app.'); }
 });
 

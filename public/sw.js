@@ -13,10 +13,10 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "6840cccd62fd";
+const VERSION = "d47456fff411";
 const PRECACHE = [
   ["./", "c0212b956a1515f1", 65945],
-  ["./about-tab.js", "38fe6e269455c946", 14612],
+  ["./about-tab.js", "5e5f456db67beece", 14701],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
   ["./barcode/LICENSE-zxing-cpp.txt", "ff2caf147ba5d1ec", 11696],
@@ -25,7 +25,7 @@ const PRECACHE = [
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
   ["./data.json", "2a6bcfc48ef3da36", 1817215],
-  ["./decode-ui.js", "f808f1f0fa82a9e8", 302678],
+  ["./decode-ui.js", "513cdafd75fe24f5", 302081],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "fd92a53796ffc613", 310817],
   ["./favorites.js", "4a7b413c29538ef6", 6858],
@@ -61,7 +61,7 @@ const PRECACHE = [
   ["./ocr/tesseract.min.js", "000c27d9cd0def65", 62961],
   ["./ocr/worker-wrap.js", "389b1c4bca4bf4bf", 566],
   ["./ocr/worker.min.js", "576b7df7e3393e13", 111307],
-  ["./offline.js", "b1cfac64d12c2d9a", 13897],
+  ["./offline.js", "aa2566251875fc78", 18487],
   ["./parts-ui.js", "033d18636c366a0a", 14038],
   ["./pdfjs/LICENSE-pdfjs.txt", "0d542e0c8804e39a", 10174],
   ["./pdfjs/pdf.min.mjs", "44ec6f011027ee77", 398237],
