@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "436c7e14452d";
+const VERSION = "75a04d01a174";
 const PRECACHE = [
   ["./", "a7e89edf69ec1a23", 64639],
   ["./about-tab.js", "ed6ded279fd74755", 12235],
@@ -24,7 +24,7 @@ const PRECACHE = [
   ["./barcode/zxing-reader.js", "456a27a109cfc601", 44273],
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
-  ["./data.json", "b1a09f0146cd38ad", 1817215],
+  ["./data.json", "2a6bcfc48ef3da36", 1817215],
   ["./decode-ui.js", "059e4158d1b08d06", 298103],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "fd92a53796ffc613", 310817],
@@ -40,7 +40,7 @@ const PRECACHE = [
   ["./icon.svg", "375c8c57a94a35f4", 405],
   ["./learn.js", "9637edfbc4d3df8d", 8317],
   ["./manifest.webmanifest", "2c56bbc25bdac9c5", 1371],
-  ["./manuals.json", "632f3e6ff0355cbd", 12380216],
+  ["./manuals.json", "a1a15467aca2c5d6", 13126269],
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./models.txt", "61debbc9073f8961", 733514],
   ["./names.js", "e30ff6073d27c494", 1575],

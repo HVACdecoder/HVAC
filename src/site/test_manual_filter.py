@@ -23,7 +23,7 @@ try:
         txt = pg.inner_text('#view')
         check('thermostat documents listed', ' documents' in txt and 'Type a model number above (e.g.' not in txt)
         names = pg.eval_on_selector_all('#man-brand option', 'els => els.map(e => e.textContent)')
-        check('brand list follows filter (no Rinnai)', not any('Rinnai' in n for n in names))
+        check('brand list follows filter (no Generac)', not any('Generac' in n for n in names))
         check('thermostat brands present', any('Honeywell' in n for n in names) and any('ecobee' in n for n in names))
         heads = pg.eval_on_selector_all('#view h3', 'els => els.map(e => e.textContent)')
         check('no furnace groups under Thermostats', not any('furnace' in h.lower() for h in heads))
