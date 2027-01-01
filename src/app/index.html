@@ -47,6 +47,7 @@ a{color:var(--blue2)}
 .ts-pass input{font:inherit;width:5.5em;padding:4px 6px;margin:6px 6px 0 0}.ts-pinv b,.ts-pinin{font-size:1.15em;color:#073F2C;background:#e3f1ea;padding:1px 6px;border-radius:4px}
 .ts-codes{width:100%;border-collapse:collapse;margin:6px 0}.ts-codes td{border-top:1px solid var(--line,#ccd);padding:4px 6px;vertical-align:top}.ts-codes td:first-child{font-weight:600;white-space:nowrap}
 </style>
+
 </head>
 <body>
 
@@ -67,16 +68,15 @@ nav button[aria-selected=true]{opacity:1;border-color:var(--red)}
 </style>
 <header>
  <div class="wrap">
-  <button id="theme" class="theme-btn" aria-label="Theme">Auto</button>
   <h1><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 20 L30 11" stroke="#d7262e" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="20" r="3.5" fill="#fff"/><path d="M8 27h24" stroke="#fff" stroke-width="2" opacity=".6"/></svg>HVAC Tools</h1>
   <p id="stats">Loading code library…</p>
   <input id="q" type="search" placeholder="Code, brand or model" autocomplete="off" enterkeyhint="search" aria-label="Search codes">
   <nav role="tablist">
-   <button role="tab" data-v="decode" aria-selected="true">Decode</button>
-   <button role="tab" data-v="codes" aria-selected="false">Codes</button>
-   <button role="tab" data-v="manuals" aria-selected="false">Manuals</button>
-   <button role="tab" data-v="tools" aria-selected="false">Tools</button>
-   <button role="tab" data-v="about" aria-selected="false">Settings</button>
+   <button role="tab" data-v="decode" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg><span>Decode</span></button>
+   <button role="tab" data-v="codes" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 19.5h19L12 3z"/><path d="M12 10v4.5M12 17.2v.1"/></svg><span>Codes</span></button>
+   <button role="tab" data-v="manuals" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5v-13zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5v-13z"/></svg><span>Manuals</span></button>
+   <button role="tab" data-v="tools" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.6 17.2a1.8 1.8 0 0 0 2.5 2.5l5.7-5.7a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.3-.5-.5-2.3 2.4-2.4z"/></svg><span>Tools</span></button>
+   <button role="tab" data-v="about" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
   </nav>
  </div>
 </header>
@@ -366,12 +366,100 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);fo
 details summary.meta{padding:12px 0;cursor:pointer}
 #tool-host input[type=checkbox]{width:28px;height:28px}
 </style>
+<style id="polish">
+/* ---- polish layer: thin header, bottom tab bar, calmer type and spacing, motion ---- */
+:root{--radius:14px;--nav-h:64px;--shadow:0 1px 2px rgb(0 0 0/.06),0 4px 14px rgb(0 0 0/.06)}
+:root[data-theme=dark],:root:not([data-theme=light]){--shadow:0 1px 2px rgb(0 0 0/.3)}
+body{font-size:16px;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 8px) 0 10px;box-shadow:0 1px 0 rgb(0 0 0/.15)}
+header h1{font-size:20px!important;padding:0 0 0 0!important;gap:8px;letter-spacing:-.01em;min-height:32px}
+header h1 svg{width:26px!important;height:26px!important}
+#q{margin-top:10px;min-height:46px;font-size:17px;padding:11px 14px;border-radius:12px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)}
+#q[hidden]{display:none}
+/* bottom tab bar */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0!important;gap:0;display:flex;background:var(--bg);border-top:1px solid var(--line);
+  padding:4px max(6px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right));box-shadow:0 -4px 16px rgb(0 0 0/.06)}
+nav button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:4px 2px!important;border:0!important;border-radius:12px;
+  color:var(--mute)!important;opacity:1!important;font-size:11.5px!important;font-weight:650;letter-spacing:0;transition:color .15s,background .15s}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+nav button[aria-selected=true]{color:var(--blue2)!important;background:color-mix(in srgb,var(--blue2) 12%,transparent)}
+nav button[aria-selected=true] svg{transform:translateY(-1px);stroke-width:2.2}
+nav button:active svg{transform:scale(.9)}
+main{padding:14px 0 calc(var(--nav-h) + 28px + env(safe-area-inset-bottom))}
+footer{padding-bottom:calc(var(--nav-h) + 24px + env(safe-area-inset-bottom))!important}
+#off-toast{bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom))!important}
+/* type */
+h2{font-size:24px;margin:2px 0 6px;letter-spacing:-.01em}
+h3{font-size:17px}
+.meta{font-size:14px;line-height:1.45}
+/* controls: thinner borders, softer feel, press feedback */
+.chip{border-width:1.5px;font-size:14.5px;padding:8px 14px;min-height:42px;transition:background .15s,border-color .15s,transform .08s}
+.chip:active,.go:active,.dec-scanbtn:active,.row:active,.off-btn:active,.fav-star:active{transform:scale(.97)}
+.off-import{display:flex;width:fit-content;margin:10px 0 0}
+.chips.scroll{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.go,.yn button{font-size:17px;min-height:52px;border-radius:var(--radius);font-weight:750;transition:transform .08s,filter .15s}
+.row{border-radius:var(--radius);padding:12px 14px;transition:transform .08s,background .15s}
+.row .big{font-size:21px}
+.box,.dec-card{border-radius:var(--radius)}
+.off-btn,.off-del{border-width:1.5px;font-size:13.5px;min-height:40px;padding:6px 10px;border-radius:10px}
+.fav-star{min-width:44px;min-height:44px;font-size:21px}
+.star{border-width:1.5px}
+select,input[type=text],input[type=search],input[type=number],input:not([type]){transition:border-color .15s,box-shadow .15s}
+.dec-form input,.dec-form select{border-width:1.5px;font-size:16.5px;min-height:46px}
+.dec-form input:focus,.dec-form select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue2) 25%,transparent);outline:0}
+/* Decode: compact capture buttons */
+.dec-scanbtn{font-size:17px;min-height:54px;padding:12px;border-radius:var(--radius);margin:10px 0;box-shadow:var(--shadow)}
+.dec-scanrow .dec-scanbtn{font-size:15.5px;padding:12px 8px}
+.dec-alt{border-width:2px!important;box-shadow:none}
+.dec-brand h2{font-size:21px}
+/* result sections: one card level, lighter borders */
+.dsec{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.dsec>summary{font-size:16px;padding:13px 14px;font-weight:750}
+.dsec>summary::before{content:'';width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);margin:0 4px 0 2px;transition:transform .2s}
+.dsec[open]>summary::before{transform:rotate(45deg)}
+.dsec>.dsec-b{padding:0 14px 12px}
+.dsec[open]>.dsec-b{animation:secIn .18s ease-out}
+.dsec .dec-card{background:transparent;box-shadow:none;border:0;padding:4px 0 8px;margin:0}
+.dsec .dec-card+.dec-card{border-top:1px solid var(--line);padding-top:12px}
+.dsec .box:not(.warn):not(.rc-maybe){background:var(--bg);box-shadow:none;border:1px solid var(--line);padding:12px 14px}
+.dsec-bar{flex-wrap:wrap}
+.dsec-bar .chip{min-height:36px;padding:5px 12px;font-size:13.5px}
+/* manual links: tidy rows, no underlines */
+.links a,.man-row a{text-decoration:none;font-weight:600;line-height:1.35}
+.links a:hover,.man-row a:hover{text-decoration:underline}
+.man-row{padding:2px 0}
+/* tab change and sheet motion */
+@keyframes secIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#view.v-in{animation:viewIn .18s ease-out}
+.off-panel .off-card{animation:viewIn .2s ease-out}
+/* first-run welcome */
+.wel-back{position:fixed;inset:0;z-index:80;background:rgb(0 0 0/.55);display:grid;place-items:end center;padding:10px;animation:viewIn .2s ease-out}
+.wel{background:var(--bg);color:var(--ink);width:100%;max-width:520px;max-height:calc(100dvh - 20px);overflow:auto;border-radius:20px;padding:20px 18px calc(14px + env(safe-area-inset-bottom));box-shadow:0 10px 40px rgb(0 0 0/.35)}
+.wel h2{font-size:23px}.wel section{border-top:1px solid var(--line);padding:12px 0 4px;margin-top:10px}.wel h3{margin:0 0 6px;font-size:16px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:10px 6px;font-weight:650;min-height:42px;color:var(--mute)}
+.seg button[aria-checked=true]{background:var(--blue);color:#fff;box-shadow:var(--shadow)}
+.wel-loc{display:flex;gap:8px}.wel-loc input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--edge);background:var(--bg);color:var(--ink);min-height:44px}
+.wel-tg{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.wel-tg input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--blue2)}
+.wel .go{margin-top:16px;background:var(--blue);color:#fff}.wel:focus{outline:0}.wel-skip{display:block;margin:4px auto 0}
+body.wel-open{overflow:hidden}
+/* footer: one line, details behind a tap */
+footer{font-size:12.5px;color:var(--mute)}
+.foot-d>summary{list-style:none;cursor:pointer;padding:6px 0}
+.foot-d>summary::-webkit-details-marker{display:none}
+.foot-d>summary span{color:var(--blue2);font-weight:600;margin-inline-start:4px}
+.foot-d[open]>summary span{display:none}
+@media(min-width:760px){nav{left:50%;right:auto;transform:translateX(-50%);width:min(560px,100%);bottom:12px;border:1px solid var(--line);border-radius:20px}}
+</style>
 <footer class="wrap">
- <p>For qualified HVAC technicians. Code meanings vary by board revision — always confirm against the label on the unit and the manufacturer's current literature. Never bypass a safety control. Not affiliated with or endorsed by any manufacturer; brand names belong to their owners. Plate scanning runs on your phone; photos are not uploaded unless you turn on plate-photo sharing (off by default), which sends only a crop of the rating plate and the model/serial you confirmed to the developer’s Google Drive. The site counts anonymous usage (screens and actions, no numbers or photos). Saved manuals are downloaded from the manufacturer by you and stay on this phone. Text recognition by Tesseract.js (Apache 2.0) and PaddleOCR models (Apache 2.0) run with ONNX Runtime Web (MIT). PDF.js (Apache 2.0). HEIC conversion by heic-to / libheif (LGPL-3.0). Archivo font (SIL OFL).</p>
+ <details class="foot-d"><summary>For qualified HVAC technicians. Confirm against the unit's label and the manufacturer's current literature. <span>More</span></summary><p>For qualified HVAC technicians. Code meanings vary by board revision — always confirm against the label on the unit and the manufacturer's current literature. Never bypass a safety control. Not affiliated with or endorsed by any manufacturer; brand names belong to their owners. Plate scanning runs on your phone; photos are not uploaded unless you turn on plate-photo sharing (off by default), which sends only a crop of the rating plate and the model/serial you confirmed to the developer’s Google Drive. The site counts anonymous usage (screens and actions, no numbers or photos). Saved manuals are downloaded from the manufacturer by you and stay on this phone. Text recognition by Tesseract.js (Apache 2.0) and PaddleOCR models (Apache 2.0) run with ONNX Runtime Web (MIT). PDF.js (Apache 2.0). HEIC conversion by heic-to / libheif (LGPL-3.0). Archivo font (SIL OFL).</p>
+ </details>
  <p id="built"></p>
 </footer>
 
 <script src="names.js"></script>
+<script src="welcome.js" defer></script>
 <script src="favorites.js"></script>
 <script src="decoder.js"></script>
 <script>
@@ -386,11 +474,11 @@ let st={mk:null,tab:'decode',type:null,brand:null,eq:null,rec:null,tree:null,pat
 let favs=store.get('hvac-favs',[]);
 
 const themeBtn=$('#theme'),THEMES=['auto','light','dark'],TL={auto:'Auto',light:'Light',dark:'Dark'};
-const applyTheme=t=>{if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;themeBtn.textContent=TL[t];themeBtn.setAttribute('aria-label','Theme: '+TL[t]+'. Tap to change.');store.set('hvac-theme-v',t);try{localStorage.setItem('hvac-theme',t)}catch(e){}};
+const applyTheme=t=>{if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;if(themeBtn){themeBtn.textContent=TL[t];themeBtn.setAttribute('aria-label','Theme: '+TL[t]+'. Tap to change.')}store.set('hvac-theme-v',t);try{localStorage.setItem('hvac-theme',t)}catch(e){}};
 applyTheme(store.get('hvac-theme-v','auto'));
 window.setTheme=applyTheme;window.HVACRender=()=>render();window.HVACStore=store;
-themeBtn.onclick=()=>{const c=store.get('hvac-theme-v','auto');applyTheme(THEMES[(THEMES.indexOf(c)+1)%3])};
-const setTab=t=>{if(t!==st.tab&&typeof tabQ!=='undefined'){tabQ[st.tab]=q.value;q.value=tabQ[t]||''}st.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===t));if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);render()};
+if(themeBtn)themeBtn.onclick=()=>{const c=store.get('hvac-theme-v','auto');applyTheme(THEMES[(THEMES.indexOf(c)+1)%3])};
+const setTab=t=>{const V=document.getElementById('view');if(V&&t!==st.tab){V.classList.remove('v-in');void V.offsetWidth;V.classList.add('v-in')}if(t!==st.tab&&typeof tabQ!=='undefined'){tabQ[st.tab]=q.value;q.value=tabQ[t]||''}st.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===t));if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);render()};
 // each tab keeps its own search text, so a Troubleshoot search doesn't follow you to Codes
 const tabQ={};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{st.eq=st.rec=st.tree=null;st.eqFrom=null;st.path=[];setTab(b.dataset.v)});
@@ -521,7 +609,7 @@ function render(){
    const fv=favs.map(k=>recs.find(r=>r.key===k)).filter(Boolean);
    if(fv.length)h.push(`<h3>Saved codes</h3><div class="list">${fv.map(codeRow).join('')}</div>`);
    h.push(cfBar());
-   h.push(`<h3>Browse by equipment</h3>`+chips([[null,'All'],...typesPresent().map(t=>[t,TYPES[t]])],st.type,'data-type'));
+   h.push(`<h3>Browse by equipment</h3>`+chips([[null,'All'],...typesPresent().map(t=>[t,TYPES[t]])],st.type,'data-type','scroll'));
    const SPL=l=>window.HVACSplitNames?window.HVACSplitNames(l):l;
    const ids=cfIds();
    const rows=[];for(const b of D.brands.filter(b=>(!st.type||b.equipment.some(e=>e.type===st.type))&&(!ids||ids.has(b.id)))){const eqs=b.equipment.filter(e=>!st.type||e.type===st.type),n=eqs.reduce((s,e)=>s+(e.codes||[]).length,0),ns=SPL([b.name,...(b.family||[])]);for(const nm of ns)rows.push({b,n,nm,g:ns[0]})}

@@ -3481,7 +3481,7 @@ document.addEventListener('change', e => {
 const manMemo = new Map();
 function results() {
   if (!LIB) return '<p class="empty">Loading decoder…</p>';
-  if (!ds.model && !ds.serial) return '<p class="meta">Type or scan a model or serial number. Brand is detected automatically when the format is distinctive; otherwise pick it above.</p>';
+  if (!ds.model && !ds.serial) return '<p class="meta">Brand is detected automatically; pick it above if it isn’t.</p>';
   let r = HVACDecoder.decode(LIB, ds);
   // OCR-friendly retry: swap common misreads if nothing matched
   if (!r.serials.length && ds.serial && /[OIL]/.test(HVACDecoder.clean(ds.serial))) {
@@ -3682,12 +3682,12 @@ function plateCrop() {
 // for 20 s — and only then, when the next photo is picked, Clear is tapped or Decode is left, a sample is queued.
 let shareScan = null;
 function shareStart() {
-  shareScan = ds.trace && (ds.model || ds.serial) ? { at: Date.now(), touched: false, done: false, read: { model: (ds.scanned && ds.scanned.model) || '', serial: (ds.scanned && ds.scanned.serial) || '' }, guess: { ...(ds.guess || {}) } } : null;
+  shareScan = ds.trace && (ds.model || ds.serial || ds.tstat) ? { at: Date.now(), touched: false, done: false, read: { model: (ds.scanned && ds.scanned.model) || '', serial: (ds.scanned && ds.scanned.serial) || '' }, guess: { ...(ds.guess || {}) } } : null;
 }
 function shareFinish(why) {
   learnCommit('model'); learnCommit('serial');
   const s = shareScan; if (!s || s.done || !shareOn() || !ds.canvas) return;
-  if (!(ds.model || ds.serial)) return;
+  if (!(ds.model || ds.serial || ds.tstat)) return;
   if (!s.touched && Date.now() - s.at < 20000) return;   // not confirmed yet
   s.done = true;
   const crop = plateCrop(); if (!crop) return;
@@ -3698,6 +3698,7 @@ function shareFinish(why) {
     brand: ds.brand || fin.brand || '', read: { model: s.read.model || s.guess.model || '', serial: s.read.serial || s.guess.serial || '' }, confirmed: conf,
     edited: { model: conf.model !== HVACDecoder.clean(s.read.model || ''), serial: conf.serial !== HVACDecoder.clean(s.read.serial || '') },
     readSource: (fin.src) || { model: 'ocr', serial: 'ocr' }, level: t.level || null, trigger: why,
+    thermostat: ds.tstat ? { matches: ds.tstat.cands.slice(0, 3).map(c => c.t.id), byModel: !!ds.tstat.byModel, dateCode: ds.tstat.date ? ds.tstat.date.code : '' } : undefined,
     // fix-it feedback: the person's changes to what the photo read, when they looked like misreads (learn.js)
     corrections: (ds.corrections || []).map(c => ({ field: c.field, brandFamily: c.brandFamily, read: c.read, corrected: c.corrected, kind: c.kind, pairs: c.pairs.map(p => p.from + '>' + p.to), level: c.level, ocrConfidence: c.ocrConfidence, how: c.how })),
     learnedSwaps: t.learned || null,
@@ -3866,7 +3867,7 @@ document.addEventListener('click', e => {
 });
 window.renderDecode = function (view) {
   view.innerHTML = `<h2>Decode a unit</h2>
-  <p class="meta">Photograph the rating plate or the thermostat (its back label, or on the wall), pick a photo you already took, or type the model and serial number.</p>
+  <p class="meta">Scan a rating plate or thermostat, or type the numbers.</p>
   ${camOK() ? '<button type="button" class="dec-scanbtn dec-cam" id="dec-cam">Scan with camera</button>' : ''}
   <div class="dec-scanrow">
     <label class="dec-scanbtn"><input type="file" id="dec-file" accept="image/*" capture="environment" hidden>Take photo</label>

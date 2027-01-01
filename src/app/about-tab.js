@@ -9,7 +9,8 @@
 
   // Update log: general features only (not each fix, rename, data refresh or small tweak). Newest first. Add a line when a new feature ships.
   const UPDATES = [
-    ['Jan 1, 2027', ['Blower & airflow settings, gas pressures (with LP kits) and flame sensor / igniter / limit readings after a plate scan',
+    ['Jan 1, 2027', ['New look: tabs at the bottom, a slimmer header and smoother screens; a quick setup the first time the app opens (appearance, location, photo sharing)',
+      'Blower & airflow settings, gas pressures (with LP kits) and flame sensor / igniter / limit readings after a plate scan',
       'Save all manuals for a scanned unit for offline use in one tap']],
     ['Dec 31, 2026', ['Sequence of operation after a plate scan: step by step for heating, cooling, defrost, fan and hot water, with the manual\u2019s timings, for furnaces, AC and heat pumps, air handlers, ductless, boilers and water heaters',
       'Customize the Decode results: put the sections in your own order and hide the ones you don\u2019t use',
@@ -110,7 +111,7 @@ ${l.map((p, i) => `<div class="tg" style="align-items:center"><label style="flex
     css();
     const theme = (() => { try { return localStorage.getItem('hvac-theme') || 'auto'; } catch (e) { return 'auto'; } })();
     view.innerHTML = `<div class="abt"><h2>Settings</h2>
-<p class="note"><b>${esc(ASK)}</b></p>
+
 <h3>Help improve scanning</h3>${shareCard()}
 <h3>Preferences</h3>
 <div class="card"><div class="tg" style="align-items:center"><span style="flex:1"><b>Appearance</b></span>

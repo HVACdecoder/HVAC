@@ -13,10 +13,10 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "cd03801318b2";
+const VERSION = "ba75e9968300";
 const PRECACHE = [
-  ["./", "9ab0570a62aa71c2", 66180],
-  ["./about-tab.js", "66a6f5ca7ed176ed", 14829],
+  ["./", "3840da3845bfde85", 75100],
+  ["./about-tab.js", "c52151b029c5c33f", 14950],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
   ["./barcode/LICENSE-zxing-cpp.txt", "ff2caf147ba5d1ec", 11696],
@@ -25,7 +25,7 @@ const PRECACHE = [
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
   ["./data.json", "2a6bcfc48ef3da36", 1817215],
-  ["./decode-ui.js", "513cdafd75fe24f5", 302081],
+  ["./decode-ui.js", "d9dc55815a227298", 302124],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "fd92a53796ffc613", 310817],
   ["./favorites.js", "4a7b413c29538ef6", 6858],
@@ -96,6 +96,7 @@ const PRECACHE = [
   ["./tools/xref-tool.js", "c1fdeb8bd8b88ef6", 3839],
   ["./tools/xref.json", "4bdd4afe299add25", 3315121],
   ["./unitinfo.js", "12d617c3d0c963c9", 17158],
+  ["./welcome.js", "adab289db787891e", 5845],
   ["./wiring.json", "6c17ed838de407af", 1797636]
 ];
 // @@BUILD-END@@
