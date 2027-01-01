@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HVAC Tools</title>
 <meta name="claude:search" content="An HVAC field reference app for technicians: look up furnace, AC, heat pump, ductless and water heater error codes by brand, model or code, decode model and serial numbers from a rating-plate photo, use field calculators, and open manufacturer manuals. Big search bar on a blue band, code cards with causes and checks, works on a phone. Like a fault-code lookup or service handbook.">
 <meta name="theme-color" content="#073F2C">
@@ -368,7 +368,7 @@ details summary.meta{padding:12px 0;cursor:pointer}
 </style>
 <style id="polish">
 /* ---- polish layer: thin header, bottom tab bar, calmer type and spacing, motion ---- */
-:root{--radius:14px;--nav-h:64px;--shadow:0 1px 2px rgb(0 0 0/.06),0 4px 14px rgb(0 0 0/.06)}
+:root{--radius:14px;--nav-h:84px;--shadow:0 1px 2px rgb(0 0 0/.06),0 4px 14px rgb(0 0 0/.06)}
 :root[data-theme=dark],:root:not([data-theme=light]){--shadow:0 1px 2px rgb(0 0 0/.3)}
 body{font-size:16px;-webkit-tap-highlight-color:transparent}
 header{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 8px) 0 10px;box-shadow:0 1px 0 rgb(0 0 0/.15)}
@@ -377,9 +377,11 @@ header h1 svg{width:26px!important;height:26px!important}
 #q{margin-top:10px;min-height:46px;font-size:17px;padding:11px 14px;border-radius:12px;box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)}
 #q[hidden]{display:none}
 /* bottom tab bar */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0!important;gap:0;display:flex;background:var(--bg);border-top:1px solid var(--line);
-  padding:4px max(6px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right));box-shadow:0 -4px 16px rgb(0 0 0/.06)}
-nav button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:4px 2px!important;border:0!important;border-radius:12px;
+/* floating bar, lifted off the bottom edge so it's easy to reach one-handed */
+nav{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;margin:0 auto!important;max-width:560px;gap:2px;display:flex;
+  background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:5px;
+  box-shadow:0 8px 28px rgb(0 0 0/.18),0 1px 3px rgb(0 0 0/.12)}
+nav button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;padding:6px 2px!important;border:0!important;border-radius:17px;
   color:var(--mute)!important;opacity:1!important;font-size:11.5px!important;font-weight:650;letter-spacing:0;transition:color .15s,background .15s}
 nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 nav button[aria-selected=true]{color:var(--blue2)!important;background:color-mix(in srgb,var(--blue2) 12%,transparent)}
@@ -450,7 +452,7 @@ footer{font-size:12.5px;color:var(--mute)}
 .foot-d>summary::-webkit-details-marker{display:none}
 .foot-d>summary span{color:var(--blue2);font-weight:600;margin-inline-start:4px}
 .foot-d[open]>summary span{display:none}
-@media(min-width:760px){nav{left:50%;right:auto;transform:translateX(-50%);width:min(560px,100%);bottom:12px;border:1px solid var(--line);border-radius:20px}}
+
 </style>
 <footer class="wrap">
  <details class="foot-d"><summary>For qualified HVAC technicians. Confirm against the unit's label and the manufacturer's current literature. <span>More</span></summary><p>For qualified HVAC technicians. Code meanings vary by board revision — always confirm against the label on the unit and the manufacturer's current literature. Never bypass a safety control. Not affiliated with or endorsed by any manufacturer; brand names belong to their owners. Plate scanning runs on your phone; photos are not uploaded unless you turn on plate-photo sharing (off by default), which sends only a crop of the rating plate and the model/serial you confirmed to the developer’s Google Drive. The site counts anonymous usage (screens and actions, no numbers or photos). Saved manuals are downloaded from the manufacturer by you and stay on this phone. Text recognition by Tesseract.js (Apache 2.0) and PaddleOCR models (Apache 2.0) run with ONNX Runtime Web (MIT). PDF.js (Apache 2.0). HEIC conversion by heic-to / libheif (LGPL-3.0). Archivo font (SIL OFL).</p>
@@ -760,7 +762,8 @@ window.openTool=id=>{st.tool=id;setTab('tools');scrollTo(0,0)};
 window.openBrand=id=>{if(!brandById[id])return false;st.brand=id;st.eq=null;st.rec=null;q.value='';setTab('codes');scrollTo(0,0);return true};window.hasBrand=id=>!!brandById[id];window.openEq=(b,e)=>{if(!brandById[b])return false;st.brand=b;st.eq=e;st.rec=null;q.value='';setTab('codes');scrollTo(0,0);return true};
 let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{st.rec=null;render()},120)});
 
-const h0=location.hash.slice(1);if(h0==='codes')history.replaceState(null,'','#decode');if(['decode','manuals','tools','about'].includes(h0)){st.tab=h0;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===h0))}
+// every launch opens on Decode (the scanner), even if the address still remembers the last tab; links inside the app still switch tabs (hashchange)
+if(location.hash!=='#decode')history.replaceState(null,'',location.pathname+location.search+'#decode');
 view.innerHTML='<p class="empty">Loading…</p>';
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;D.brands=D.brands||[];D.trees=D.trees||[];window.HVAC_DATA=D;index();
  const ne=D.brands.reduce((s,b)=>s+b.equipment.length,0);
