@@ -13,10 +13,10 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "3841376d52c1";
+const VERSION = "c544e9f35b75";
 const PRECACHE = [
   ["./", "9ad50ed9c366b758", 65901],
-  ["./about-tab.js", "2381fb652a679d69", 14475],
+  ["./about-tab.js", "a8a52088349a8f28", 14383],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
   ["./barcode/LICENSE-zxing-cpp.txt", "ff2caf147ba5d1ec", 11696],
@@ -68,11 +68,11 @@ const PRECACHE = [
   ["./pdfjs/pdf.worker.min.mjs", "bd88805178a26c72", 1417586],
   ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
   ["./places.js", "305dcd37270c8f3b", 5347],
-  ["./pwa.js", "b6edaff629aa9f54", 18768],
+  ["./pwa.js", "c0a8d4834a7d4dc8", 18753],
   ["./sections.js", "46673a66f365bb31", 10428],
   ["./testmodes.json", "acc702d2160b0f9b", 391677],
   ["./thermostat.js", "17aa39a38796a782", 19910],
-  ["./tools/about.js", "2082240abf6b7b6f", 6137],
+  ["./tools/about.js", "8d7a0b3e689dca5d", 7102],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/geo-us.json", "eeef93e994f8825f", 1879032],
   ["./tools/lineset-tool.js", "030eeeb143cfea1e", 30117],

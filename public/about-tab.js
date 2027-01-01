@@ -7,10 +7,9 @@
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch (e) {} };
 
-  // Update log: general features only (not each fix or data refresh). Newest first. Add a line when a new feature ships.
+  // Update log: general features only (not each fix, rename, data refresh or small tweak). Newest first. Add a line when a new feature ships.
   const UPDATES = [
     ['Dec 31, 2026', ['Customize the Decode results: put the sections in your own order and hide the ones you don\u2019t use',
-      'Update log (this list) and the About tab renamed to Settings',
       'Thermostats: photograph the back label or the thermostat on the wall with the same photo button as rating plates; installer setup, test mode, alert history and reset steps for 172 thermostat series',
       'Installer PIN worked out from the thermostat\u2019s date code (e.g. MHK2: date code + 1234) and written into the steps',
       'Manuals tab: equipment filter (thermostats, furnaces, AC & heat pumps, and more); about 2,500 more thermostat manuals']],
@@ -43,8 +42,7 @@
   }
 
   function shareCard() {
-    if (!window.HVACShare) return `<div class="card" id="abt-share"><p class="meta">Photo sharing is coming in the next update.
-Once it's here, you'll be able to turn it on right here.</p></div>`;
+    if (!window.HVACShare) return `<div class="card" id="abt-share"><p class="meta">Photo sharing couldn't load. Reload the app to try again.</p></div>`;
     const on = get('share.enabled', false), wifi = get('share.wifiOnly', true);
     const S = window.HVACShare, s = S && S.status ? S.status() : null;
     const waiting = s && s.waiting ? `<p class="wait">${s.waiting} photo${s.waiting === 1 ? '' : 's'} waiting (about ${(s.bytes / 1048576).toFixed(1)} MB)

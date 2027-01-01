@@ -186,7 +186,7 @@
       <ol><li>Tap the <b>Share</b> button ${share} ${/iPad/.test(ua) || navigator.maxTouchPoints > 1 && !/iPhone/.test(ua) ? 'at the top of the screen' : 'at the bottom of the screen (or in the ⋯ menu)'}.</li>
       <li>Scroll down and tap <b>Add to Home Screen</b> ${plus}.</li>
       <li>Make sure <b>Open as Web App</b> is on (if shown), then tap <b>Add</b>.</li></ol>
-      <p class="meta">Open it from the new Home Screen icon. Sign in once, keep it open until “Saved for offline use” shows, and it works with no signal after that.</p>
+      <p class="meta">Open it from the new Home Screen icon and keep it open until “Saved for offline use” shows; it works with no signal after that.</p>
       <button class="pri" data-pwa="close-sheet">OK</button></div>`;
     p.addEventListener('click', e => { if (e.target === p) closeSheet(); });
     document.body.appendChild(p);
