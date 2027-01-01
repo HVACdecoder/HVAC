@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "78276c976eab";
+const VERSION = "def535d82856";
 const PRECACHE = [
   ["./", "c0212b956a1515f1", 65945],
   ["./about-tab.js", "38fe6e269455c946", 14612],
@@ -69,7 +69,7 @@ const PRECACHE = [
   ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
   ["./places.js", "305dcd37270c8f3b", 5347],
   ["./pwa.js", "c0a8d4834a7d4dc8", 18753],
-  ["./sections.js", "8af22f05fcb9bcb8", 10505],
+  ["./sections.js", "3dc4fe2ec667287c", 10564],
   ["./testmodes.json", "acc702d2160b0f9b", 391677],
   ["./thermostat.js", "17aa39a38796a782", 19910],
   ["./tools/about.js", "8d7a0b3e689dca5d", 7102],

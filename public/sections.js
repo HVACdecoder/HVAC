@@ -35,7 +35,7 @@
       return el.querySelector('.dec-date') ? 'Serial & date' : null;
     }
     if (first && first.tagName === 'H3' && !el.classList.contains('dec-brand')) return first.textContent.trim();
-    if (el.classList && el.classList.contains('box') && /serial|date/i.test(el.textContent) && !el.closest('.dsec')) return 'Serial & date';
+    if (el.classList && el.classList.contains('box') && !el.id && !/recall/i.test(el.textContent.slice(0, 200)) && /serial|date/i.test(el.textContent) && !el.closest('.dsec')) return 'Serial & date';
     if (el.classList && el.classList.contains('box') && /model number not recognised/i.test(el.textContent)) return 'Model decode';
     return null;
   };
