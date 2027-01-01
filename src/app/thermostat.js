@@ -14,7 +14,7 @@
   function load() {
     return loading ||= fetch('tools/tstat.json').then(r => r.ok ? r.json() : { t: [], m: [], u: [] }).catch(() => ({ t: [], m: [], u: [] })).then(d => {
       const modes = (d.m || []).map(m => ({ name: m[0], purpose: m[1], steps: m[2], exit: m[3], warnings: m[4], codes: m[5], source: (d.u || [])[m[6]], page: m[7] }));
-      const list = (d.t || []).map(r => ({ id: r[0], brand: r[1], bn: r[2], series: r[3], pre: r[4], face: r[5], look: r[6], label: r[7], notes: r[8], modes: r[9].map(i => modes[i]).filter(Boolean) }));
+      const list = (d.t || []).map(r => ({ id: r[0], brand: r[1], bn: r[2], series: r[3], pre: r[4], face: r[5], look: r[6], label: r[7], notes: r[8], modes: r[9].map(i => modes[i]).filter(Boolean), pass: r[10] && r[10][0] ? { rule: r[10][0], where: r[10][1] } : null }));
       for (const t of list) {
         const bw = new Set(clean(t.bn).length >= 3 ? [clean(t.bn)] : []);
         for (const w of String(t.bn).split(/[\s/()&-]+/)) if (clean(w).length >= 3) bw.add(clean(w));
@@ -76,11 +76,38 @@
     return [...seen.keys()];
   }
 
+  // ---- installer PIN from the date code on the back ----
+  // the 4-digit date code is year + week (2227 = 2022 week 27); a labelled one ("DATE CODE 2227", "DC:2227") wins,
+  // otherwise a lone year+week-looking number on the label, flagged so the tech checks it against the back
+  function dateCodeIn(text) {
+    const up = String(text || '').toUpperCase();
+    const lab = up.match(/(?<![A-Z])(?:DATE\s*CODE|DATECODE|D\.?\s?C\.?|DATE)\s*[:#.\-]?\s*([0-9OIl]{4})(?![0-9])/);
+    const fix = v => v.replace(/O/g, '0').replace(/[Il]/g, '1');
+    const yy = new Date().getFullYear() % 100;
+    const okYW = v => { const y = +v.slice(0, 2), w = +v.slice(2); return y >= 5 && y <= yy + 1 && w >= 1 && w <= 53; };
+    if (lab && okYW(fix(lab[1]))) return { code: fix(lab[1]), sure: true };
+    const c = [...new Set((up.match(/(?<![0-9A-Z])[0-9]{4}(?![0-9A-Z])/g) || []).filter(okYW))];
+    return c.length === 1 ? { code: c[0], sure: false } : null;
+  }
+  const pinFor = (rule, dc) => !/^\d{4}$/.test(dc || '') ? '' : rule === 'date+1234' ? String(+dc + 1234).padStart(4, '0') : dc;
+  let dateRead = null;      // date code read from the last photo
+  function passBox(t) {
+    if (!t.pass) return '';
+    const dc = dateRead ? dateRead.code : '', pin = pinFor(t.pass.rule, dc);
+    return `<div class="box ts-pass" data-rule="${esc(t.pass.rule)}"><b>Installer PIN</b> — ${t.pass.rule === 'date+1234' ? 'date code + 1234' : 'the date code itself'}.<br>
+      <span class="meta">${esc(t.pass.where)}</span><br>
+      <label>Date code <input id="ts-dc" inputmode="numeric" maxlength="4" pattern="[0-9]*" value="${esc(dc)}" placeholder="4 digits" size="5"></label>
+      <span id="ts-pin" class="ts-pinv">${pin ? `PIN: <b>${pin}</b>` : ''}</span>
+      ${dateRead && !dateRead.sure ? '<br><span class="meta">Read from the photo — check it matches the date code on the back.</span>' : ''}</div>`;
+  }
+  // steps that ask for the PIN get the number written in
+  const pinStep = (s, t, pin) => t.pass && pin && /PIN|date code|password|passcode|security code/i.test(s) && /enter|asks|password|PIN/i.test(s) ? esc(s) + ` → <b class="ts-pinin">${pin}</b>` : esc(s);
+
   // ---- drawing ----
-  function modeHtml(m, open) {
+  function modeHtml(m, open, t, pin) {
     const src = m.source ? `<p class="meta"><a href="${esc(m.source)}${m.page ? '#page=' + m.page : ''}" rel="noopener">Manufacturer's manual${m.page ? ', page ' + m.page : ''}</a></p>` : '';
     return `<details class="ts-mode"${open ? ' open' : ''}><summary><b>${esc(m.name)}</b>${m.purpose ? `<br><span class="meta">${esc(m.purpose)}</span>` : ''}</summary>
-      <ol class="b">${m.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      <ol class="b">${m.steps.map(s => `<li>${t ? pinStep(s, t, pin) : esc(s)}</li>`).join('')}</ol>
       ${m.exit ? `<p><b>To leave:</b> ${esc(m.exit)}</p>` : ''}
       ${(m.warnings || []).length ? `<div class="box warn">${m.warnings.map(esc).join('<br>')}</div>` : ''}
       ${(m.codes || []).length ? `<table class="ts-codes"><tbody>${m.codes.map(c => `<tr><td>${esc(c[0])}</td><td>${esc(c[1])}</td></tr>`).join('')}</tbody></table>` : ''}
@@ -103,9 +130,9 @@
     if (window.HVACUnit && HVACUnit.modesFor) for (const p of t.pre.slice(0, 4)) for (const m of HVACUnit.modesFor(p, []).modes || []) if (!t.modes.some(x => x.name === m.name) && !extra.some(x => x.name === m.name)) extra.push(m);
     const modes = t.modes.concat(extra);
     const mans = manualsFor(t);
-    return `<div class="ts-card"><h3>${esc(title(t))}</h3>
+    return `<div class="ts-card" data-id="${esc(t.id)}"><h3>${esc(title(t))}</h3>
       ${t.pre.length ? `<p class="meta">Models: ${esc(t.pre.slice(0, 10).join(', '))}${t.pre.length > 10 ? '…' : ''}</p>` : ''}
-      ${modes.length ? `<h4>Installer setup &amp; test modes</h4>${modes.map((m, i) => modeHtml(m, i === 0)).join('')}` : '<p class="empty">No installer or test-mode steps on file for this one yet. The install manual below has them.</p>'}
+      ${passBox(t)}${modes.length ? `<h4>Installer setup &amp; test modes</h4>${modes.map((m, i) => modeHtml(m, i === 0, t, t.pass ? pinFor(t.pass.rule, dateRead && dateRead.code) : '')).join('')}` : '<p class="empty">No installer or test-mode steps on file for this one yet. The install manual below has them.</p>'}
       ${t.notes ? `<div class="box">${esc(t.notes)}</div>` : ''}
       ${t.label ? `<p class="meta"><b>Model number:</b> ${esc(t.label)}</p>` : ''}
       ${mans.length ? `<h4>Manuals</h4><div class="links">${mans.map(m => window.manLink ? window.manLink(m) : `<a href="${esc(m.u)}">${esc(m.ti)}</a>`).join('')}</div>` : ''}
@@ -143,6 +170,7 @@
       const lines = await HVACPPOCR.read(c, { maxSide: 2048 });
       const text = lines.map(l => l.t).join('\n');
       const cands = identify(text);
+      dateRead = dateCodeIn(text);
       st.innerHTML = lines.length ? `<span class="meta">Read: ${esc(lines.map(l => l.t).filter(t => /[A-Za-z]{3}/.test(t)).slice(0, 8).join(' · ').slice(0, 160))}</span>` : 'No words found in the photo.';
       show(host, cands, text || ' ');
     } catch (e) { st.textContent = 'Could not read that photo: ' + (e && e.message || e); }
@@ -166,7 +194,18 @@
       <button class="linkbtn" id="ts-noword" type="button">No words on it?</button>
       <div id="ts-status" aria-live="polite"></div><div id="ts-res" aria-live="polite"></div></div>`;
     load().then(() => { const q = host.querySelector('#ts-q'); if (q.value) show(host, identify(q.value), q.value); });
-    host.addEventListener('input', e => { if (e.target.id === 'ts-q') { const v = e.target.value; load().then(() => show(host, v.trim().length >= 2 ? identify(v) : [], v.trim().length >= 2 ? v : '')); } });
+    host.addEventListener('input', e => { if (e.target.id === 'ts-dc') {
+        const card = e.target.closest('.ts-card'), t = card && D && D.list.find(x => x.id === card.dataset.id); if (!t || !t.pass) return;
+        const v = e.target.value.replace(/\D/g, '').slice(0, 4); if (v !== e.target.value) e.target.value = v;
+        dateRead = v.length === 4 ? { code: v, sure: true } : null;
+        const pin = pinFor(t.pass.rule, v);
+        card.querySelector('#ts-pin').innerHTML = pin ? `PIN: <b>${pin}</b>` : '';
+        // redraw the step lists with the new PIN, keeping which sections are open
+        const tmp = document.createElement('div'); tmp.innerHTML = detailHtml(t);
+        card.querySelectorAll('details.ts-mode').forEach((d, i) => { const n = tmp.querySelectorAll('details.ts-mode')[i]; if (n) d.querySelector('ol').innerHTML = n.querySelector('ol').innerHTML; });
+        return;
+      }
+      if (e.target.id === 'ts-q') { dateRead = null; const v = e.target.value; load().then(() => show(host, v.trim().length >= 2 ? identify(v) : [], v.trim().length >= 2 ? v : '')); } });
     host.addEventListener('change', e => { if ((e.target.id === 'ts-file' || e.target.id === 'ts-file2') && e.target.files[0]) { const f = e.target.files[0]; e.target.value = ''; readPhoto(host, f); } });
     host.addEventListener('click', e => {
       const b = e.target.closest('[data-ts],[data-ts-back],#ts-noword'); if (!b) return;
@@ -175,5 +214,5 @@
       const t = D && D.list.find(x => x.id === b.dataset.ts); if (t) { host.querySelector('#ts-res').innerHTML = detailHtml(t); host.querySelector('#ts-res').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     });
   }
-  window.HVACTstat = { render, identify, load, brandsIn };
+  window.HVACTstat = { render, identify, load, brandsIn, dateCodeIn, pinFor };
 })();

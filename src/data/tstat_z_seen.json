@@ -1,7 +1,72 @@
-{"_about": "Words seen on installed units in the field (bezel/screen), added to the helpers' entries by id (merge_tstat.py unions face words).",
+{
+ "_about": "Words seen on installed units in the field (bezel/screen), added to the helpers' entries by id (merge_tstat.py unions face words). 'pass' = how the installer PIN comes from the 4-digit date code printed on the back: 'date+1234' (add 1234) or 'date' (the date code itself).",
  "thermostats": [
-  {"id": "honeywell-t6-pro", "series": "T6 Pro", "face": ["PROSERIES"]},
-  {"id": "honeywell-t4-pro", "series": "T4 Pro", "face": ["PROSERIES"]},
-  {"id": "trane-xl824", "series": "XL824 / 824 Smart Control (Wi-Fi, 24 V)", "face": ["AMERICAN STANDARD", "SYSTEM MODE", "SYSTEM STATUS"]},
-  {"id": "trane-xl850", "series": "ComfortLink II XL850 / 850 Communicating Control", "face": ["AMERICAN STANDARD", "SYSTEM STATUS"]}
- ]}
+  {
+   "id": "honeywell-t6-pro",
+   "series": "T6 Pro",
+   "face": [
+    "PROSERIES"
+   ]
+  },
+  {
+   "id": "honeywell-t4-pro",
+   "series": "T4 Pro",
+   "face": [
+    "PROSERIES"
+   ]
+  },
+  {
+   "id": "trane-xl824",
+   "series": "XL824 / 824 Smart Control (Wi-Fi, 24 V)",
+   "face": [
+    "AMERICAN STANDARD",
+    "SYSTEM MODE",
+    "SYSTEM STATUS"
+   ]
+  },
+  {
+   "id": "trane-xl850",
+   "series": "ComfortLink II XL850 / 850 Communicating Control",
+   "face": [
+    "AMERICAN STANDARD",
+    "SYSTEM STATUS"
+   ]
+  },
+  {
+   "id": "mitsubishi-mhk2-kumo-touch",
+   "series": "MHK2 Kumo Touch",
+   "pass": "date+1234",
+   "passWhere": "Date code: 4 digits on the back of the controller, bottom-right corner (slide it off its wall plate)."
+  },
+  {
+   "id": "honeywell-visionpro-redlink-wifi",
+   "series": "VisionPRO with RedLINK / VisionPRO 8000 Smart Wi-Fi",
+   "pass": "date",
+   "passWhere": "Date code: 4 digits on the back, or Menu > Dealer Information."
+  },
+  {
+   "id": "honeywell-prestige",
+   "series": "Prestige / Prestige IAQ / Prestige HD (THX9000)",
+   "pass": "date",
+   "passWhere": "Date code: 4 digits on the back, or MENU > EQUIPMENT STATUS."
+  },
+  {
+   "id": "honeywell-t10-pro",
+   "series": "T10 Pro",
+   "pass": "date",
+   "passWhere": "Date code: Menu > Thermostat Information, or on the back."
+  },
+  {
+   "id": "honeywell-round-smart",
+   "series": "Round Smart",
+   "pass": "date",
+   "passWhere": "Date code: Menu > Device Details, or on the back."
+  },
+  {
+   "id": "goodman-ctk04-comfortnet",
+   "series": "ComfortNet CTK04",
+   "pass": "date",
+   "passWhere": "Date code: 4 digits on the back, or MENU > EQUIPMENT STATUS."
+  }
+ ]
+}
