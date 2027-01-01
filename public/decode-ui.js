@@ -3149,8 +3149,10 @@ async function scan(file, opts = {}) {
     shareStart();
     draw();
     // bring the filled-in numbers and their close-ups into view
-    const mf = document.getElementById('dec-model');
-    if (mf && (got.model || got.serial)) { const r = mf.closest('div').getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.5) scrollBy({ top: r.top - 12, behavior: 'smooth' }); }
+    const mf = document.getElementById('dec-model'), tsh = document.getElementById('tstat-host');
+    // a thermostat: bring its card into view, not the model/serial check (unless a rating-plate serial was read too)
+    if (ds.tstat && tsh && !tsh.hidden && !(got.serial && fieldsFit('serial', HVACDecoder.clean(got.serial), got.brand || '') > 0)) { const r = tsh.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.35) scrollBy({ top: r.top - 12, behavior: 'smooth' }); }
+    else if (mf && (got.model || got.serial)) { const r = mf.closest('div').getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.5) scrollBy({ top: r.top - 12, behavior: 'smooth' }); }
     const finishCharge = () => {
       const ci = chargeInfo(texts);
       trace.charge = { sc: ci.scCands, refrig: ci.refCands };
