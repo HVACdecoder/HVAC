@@ -1408,3 +1408,44 @@ with both builds.
 
 One serial went from wrong (*check*) to right (*check*). Two more wrong *check* serials changed value but stayed wrong
 (another character in the same serial was misread). No field got worse, and *sure* / *check* did not change on any photo.
+
+## 27. Nightly run 2027-01-01: the UPC on Rheem water-heater labels read as the serial
+
+**Why.** Every Rheem / Ruud / Richmond water-heater rating label prints a UPC in its top corner, `0 20352 12345 6`
+(Rheem's company prefix 0-20352; the item number here is made-up). PaddleOCR reads its digits as one 10-12 digit number
+(`2035212345`) right beside the SERIAL NO. line, with the 2.4 weight a read next to its label gets. On the owner's job
+photos that number (which also fits Empire's loose "YYWW + digits" serial format) out-voted the real serial — even a
+Code 39 barcode read of the real serial — and when the brand name in small print ("Rheem Sales Company") was not read,
+the plate had no brand to hold the numbers to.
+
+**What changed (`app/decode-ui.js`).**
+- `NOT_ID`: an all-digit 10-12 character read starting `20352` / `020352` (also `28352`, a common misread) is never a
+  model or serial read. No brand's serial has that shape (Trane serials that start `20352…` carry letters in places 6-10).
+- `parsePlate` / `RHEEM_UPC`: when no brand name is found, a plate whose text holds that UPC (`0 20352 12345 6`, with or
+  without the spaces) is a Rheem plate, the same way Rinnai's patent number marks a Rinnai plate (section 24).
+
+**Method.** Both rules can only act on a photo whose text holds the Rheem UPC, which in the labelled sets means the
+Rheem-family water-heater labels. All 36 Rheem-family water-heater job photos and the 4 Rheem-family water-heater HEIC
+photos were read with the published build (b36cb1a) and with this build. The 510 px set and real3 have no Rheem water
+heaters. Synthetic plates: a fresh set (seeds 20270101 ×2/family + 20270102 tilted ×1/family, 45; the generator prints no
+UPC) read with both builds. (Also read tonight with the published build only: all 18 Daikin ductless job photos — their
+older stored reads had most models blank, but the published build now reads 17 of 18 models right, so a planned
+look-alike fold for them was dropped.)
+
+**Results** (right / readable fields; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos, Rheem-family water heaters (36) | 31/36 → 31/36 (ws 1 → 1) | 28/34 → 29/34 (ws 1 → 1) |
+| real2 HEIC, Rheem-family water heaters (4) | 4/4 → 4/4 (ws 0 → 0) | 3/4 → 3/4 (ws 1 → 1) |
+| synthetic (45, fresh seed) | 42/45 → 42/45 (ws 0 → 0) | 38/45 → 38/45 (ws 0 → 0) |
+
+One serial went from wrong (the UPC, *check*) to right and *sure* (the Code 39 barcode read and PaddleOCR reads agree); on
+that photo the brand now comes from the UPC. Every other photo came out identical. The real2 wrong-but-sure serial is a
+labelling convention (the label prints a prefix before the serial), the same on both builds.
+
+Still open on these labels: a label whose MODEL NO. / SERIAL NO. captions lost their first word on a curved tank (both
+fields blank), a serial whose first letter M is read as N, and a `PROE50 T2 RH CG` model cut before its last group.
+
+Time to the first result (bench.py, 4× CPU throttle, 5 photos × 2 rounds): median 12.7 s → 12.4 s. Tests:
+`node scripts/test_decoders.js` (826), `test_calcs.js` (124), `test_recalls.js` (7488), `test_model_cross.js`,
+`test_barcode_classify.js` (44), every `site/test_*.py` UI suite, prtest `ui.py`–`ui4.py`.

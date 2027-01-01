@@ -81,9 +81,13 @@ function parsePlate(text) {
   // Rinnai tankless plates: the name is small, worn or out of frame, but every plate prints Rinnai's design patent
   // ("US PAT. D533,928 S") and most the internal "REU-…" model code
   else if (RINNAI_MARK.test(T)) out.brand = 'rinnai';
+  // Rheem / Ruud / Richmond water heaters: the rating label's corner prints a UPC with Rheem's company prefix,
+  // "0 20352 12345 6" (made-up item number) — read even when "Rheem Sales Company" in small print is not
+  else if (RHEEM_UPC.test(T)) out.brand = 'rheem';
   return out;
 }
 const RINNAI_MARK = /PAT\.?\s*D\s*[35]33[,.\s]?\s*928|\bREU-[A-Z]{1,3}\d{4}/;
+const RHEEM_UPC = /(?:^|[^\d])(?:0\s?)?20352\s?\d{5}(?:\s?\d)?(?!\d)/;
 
 // ---------- OCR ----------
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
@@ -495,7 +499,10 @@ function boxFor(lines, value, labelRe) {
 // (otherwise the value is read with the label's last letters glued on: "EABC123…", "IE1234…")
 const ppColon = t => t.replace(/^([^:]{0,30}?\/\s*(?:M[O0]DE[L1I]E?|M[O0]DEL[O0]|[S5]ER[I1L]A[L1I]|[S5]ER[I1L]E)\s*):(?=[A-Z0-9])/, '$1: ');
 // (also Rinnai's design patent "US PAT. D533,928 S", printed on every Rinnai plate beside the serial)
-const NOT_ID = /BTU(H|HR)?$|^\d+MBH$|^(ANSI?)?Z(21|83)\d{3}|^CSA\d{3}|^(US)?(PAT)?D[35]33928S?$/;
+// (also the UPC printed big over Rheem / Ruud / Richmond water-heater rating labels, "0 20352 12345 6" (made-up item
+// number): its company prefix 0-20352 read as a 10-12 digit number — 2.4-weight PaddleOCR reads of it beside the SERIAL
+// label out-voted the real serial, even a Code 39 barcode read of it. No brand's serial is all digits starting 20352.)
+const NOT_ID = /BTU(H|HR)?$|^\d+MBH$|^(ANSI?)?Z(21|83)\d{3}|^CSA\d{3}|^(US)?(PAT)?D[35]33928S?$|^0?2[08]352\d{5,6}$/;
 // A serial read with the build date glued on ("0805123456MAY2008", made-up — Rinnai prints the date right after it):
 // the month and year are not part of the serial.
 const MONTH_TAIL = /^([A-Z0-9]{6,}?)(?:JAN|FEB|MAR|APR|MAY|JUNE?|JULY?|AUG|SEPT?|[O0]?CT|NOV|DEC)(?:19|20)\d{2}$/;
