@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "8be9f7d6b1bd";
+const VERSION = "78276c976eab";
 const PRECACHE = [
   ["./", "c0212b956a1515f1", 65945],
   ["./about-tab.js", "38fe6e269455c946", 14612],
@@ -86,7 +86,7 @@ const PRECACHE = [
   ["./tools/recalls.js", "76ecf3386ef5dec9", 10088],
   ["./tools/recalls.json", "cc7fb00d95196be8", 303526],
   ["./tools/seqop-tool.js", "5a70214dac8417ae", 3387],
-  ["./tools/seqop.json", "754acd8b900ec2e8", 451898],
+  ["./tools/seqop.json", "fe9cdd53ffee1194", 541348],
   ["./tools/startup-tool.js", "74208b69928f6c9c", 9886],
   ["./tools/startup.json", "6efefe4c9bfd3fc3", 1115784],
   ["./tools/tstat.json", "29568b009a62083e", 239969],
