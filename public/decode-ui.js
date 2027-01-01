@@ -2119,7 +2119,7 @@ async function scan(file, opts = {}) {
   const prev = opts.rotate && ds.photo ? { q: ds.readQ || 0, model: ds.model, serial: ds.serial, crops: { ...ds.crops }, boxes: ds.warped ? {} : { ...ds.boxes }, rot: ds.photoRot || 0,
     brand: ds.brandSrc === 'plate' ? ds.brand : '', plateDate: ds.plateDate, refrig: ds.refrig, scTarget: ds.scTarget,
     level: { model: ds.unsure && ds.unsure.model || 'ok', serial: ds.unsure && ds.unsure.serial || 'ok' } } : null;
-  ds.file = file; ds.busy = true; ds.refining = false; ds.alt = {}; ds.ocrText = ''; ds.status = ''; ds.firstLoad = !worker; ds.readAlts = {};
+  ds.file = file; ds.tstat = null; ds.tsText = ''; ds.busy = true; ds.refining = false; ds.alt = {}; ds.ocrText = ''; ds.status = ''; ds.firstLoad = !worker; ds.readAlts = {};
   ds.step = 1; ds.pct = 0; ds.overall = 0; ds.loading = !mainReady; ds.sub = null;
   if (!prev) { ds.crops = {}; ds.boxes = {}; ds.photo = null; ds.photoW = 0; ds.plateDate = null; ds.refrig = null; ds.scTarget = null; ds.canvas = null; ds.words = []; ds.trace = null; ds.userFixes = []; try { ds.img = URL.createObjectURL(file); } catch (e) { ds.img = null; } }
   progressFn = (s, p) => { if (my === scanId && ds.busy) showProgress(s, p); };
@@ -2232,7 +2232,7 @@ async function scan(file, opts = {}) {
       const q = ww.bbox; ww.bbox = { x0: q.x0 * sf, y0: q.y0 * sf, x1: q.x1 * sf, y1: q.y1 * sf };
     }
     const words1 = wordsOf(data), text1 = data.text || '';
-    ds.ocrText = text1;
+    ds.ocrText = text1; ds.tsText = text1; ds.tstat = null;
     await loadLib(); live();
     let got = plateRead(data, ds.ocrText);
     const passLog = (name, r, extra) => trace.passes.push({ name, model: r.model || '', serial: r.serial || '', brand: r.brand || '', plateDate: r.plateDate || null, ...extra });
@@ -2258,6 +2258,7 @@ async function scan(file, opts = {}) {
       const pp = await T('pp wait', ppP); live();
       if (pp && pp.length) {
         const ppData = ppToData(pp), ppText = pp.map(l => l.t.toUpperCase()).join('\n');
+        ds.tsText = ppText + '\n' + text1;
         const gp = plateRead(ppData, ppText);
         passLog('pp whole photo', gp, { text: ppText, lines: pp.length });
         // PaddleOCR runs a label into its value and a value into the next word ("MODELNO:ADD2B…", "…1000ACVOLTS"):
@@ -3134,7 +3135,15 @@ async function scan(file, opts = {}) {
     ds.busy = false; ds.refining = refineNeeded; progressFn = null;
     if (wp) note = 'The plate was at an angle, so the photo was straightened to read it. ' + note;
     if (opts.autoRot) note = 'The photo was sideways, so it was turned to read it. ' + note;
-    ds.status = got.model || got.serial ? note + 'Check the numbers below against the close-ups — the reader can confuse O/0, I/1, S/5, A/4 and B/8.'
+    // the same photo may be a thermostat (back label, or on the wall): show its card with the installer steps
+    if (window.HVACTstat) try {
+      await HVACTstat.load();
+      const f = HVACTstat.fromScan(ds.tsText || '', got.model && fieldsFit('model', HVACDecoder.clean(got.model), got.brand || '') > 0 ? got.model : '', got.model || '');
+      if (f) { ds.tstat = f; trace.tstat = f.cands.slice(0, 3).map(c => c.t.id); }
+    } catch (e) {}
+    if (ds.tstat && !ds.tstat.byModel && !(got.model || got.serial)) { ds.status = 'This looks like a thermostat — pick yours below. For the exact model, photograph the label on the back (slide it off its wall plate).'; }
+    else if (ds.tstat && ds.tstat.byModel && !got.serial) { ds.status = 'Thermostat found — its installer and test-mode steps are below.'; }
+    else ds.status = got.model || got.serial ? note + 'Check the numbers below against the close-ups — the reader can confuse O/0, I/1, S/5, A/4 and B/8.'
       : 'Couldn\'t find MODEL or SERIAL labels. Try a closer, straighter photo, tap Rotate, use “Point to it” on the photo, or type the numbers in.';
     perf.toResult = Math.round(performance.now() - t0);
     shareStart();
@@ -3565,7 +3574,8 @@ function results() {
 function draw() {
   const v = document.getElementById('view');
   if (!v || !document.getElementById('dec-res')) return;
-  document.getElementById('dec-res').innerHTML = results();
+  drawTstat();
+  document.getElementById('dec-res').innerHTML = ds.tstat && ds.tstat.byModel && !ds.serial && !plateDecodes() ? '' : results();
   if (window.HVACSections) try { window.HVACSections.apply(document.getElementById('dec-res')); } catch (e) {}
   const st = document.getElementById('dec-scan');
   const thumb = ds.img ? `<button class="dec-imgbtn" data-zoom="all" aria-label="View whole photo"${ds.photo ? '' : ' disabled'}><span class="dec-pic"><img src="${esc(ds.img)}" alt="Rating plate photo" class="dec-img">${ds.photo && ds.img === ds.photo ? outlines() : ''}</span></button>` : '';
@@ -3824,27 +3834,45 @@ function brandSelectValue() {
   const o = ds.brandName && brandOptions().find(x => x.id === ds.brand && x.name === ds.brandName) || familyOption(ds.brand);
   return o ? o.value : '';
 }
-// Thermostat panel (app/thermostat.js): opened by the Thermostat button, stays open across tabs for this visit
+// Thermostats (app/thermostat.js) share the Decode photo buttons and model box: a thermostat read from the photo,
+// or a thermostat model typed in the model box, shows its card (installer PIN, setup and test modes) above the results
+function plateDecodes() { try { const r = HVACDecoder.decode(LIB, ds); return !!(r && ((r.models || []).length || (r.serials || []).length)); } catch (e) { return false; } }
+let tsShown = '';
+function drawTstat() {
+  const host = document.getElementById('tstat-host'); if (!host || !window.HVACTstat) return;
+  if (ds.tsNoWords) { if (tsShown !== 'nowords') { tsShown = 'nowords'; host.hidden = false; host._tsInner = false; HVACTstat.showNoWords(host); } return; }
+  let f = ds.tstat;
+  // typed model: only a thermostat model number (not words) and only when it isn't a rating-plate model
+  if (!f && ds.model && !ds.file && HVACDecoder.clean(ds.model).length >= 4) {
+    const c = HVACTstat.identify(HVACDecoder.clean(ds.model)).filter(x => /^model /.test(x.why[0] || ''));
+    if (c.length && !plateDecodes()) f = { cands: c, date: null, byModel: true };
+  }
+  const key = f ? f.cands.map(c => c.t.id).join(',') + '|' + (f.date ? f.date.code : '') : '';
+  if (key === tsShown) return;
+  tsShown = key; host._tsInner = false;
+  if (!f) { host.hidden = true; host.innerHTML = ''; return; }
+  host.hidden = false;
+  HVACTstat.showIn(host, f, ds.tsText || ds.model || ' ');
+}
+let tsT = 0; const drawTstatSoon = () => { clearTimeout(tsT); tsT = setTimeout(() => { tsShown = '~'; drawTstat(); }, 50); };
 document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('#dec-tstat'); if (!b) return;
-  const host = document.getElementById('tstat-host'); if (!host) return;
-  const open = host.hidden;
-  host.hidden = !open; b.setAttribute('aria-expanded', String(open));
-  try { sessionStorage.setItem('ts.open', open ? '1' : ''); } catch (err) {}
-  if (open && !host.firstChild && window.HVACTstat) HVACTstat.render(host);
-  if (open) host.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  const b = e.target.closest && e.target.closest('#dec-tsnw'); if (!b) return;
+  ds.tsNoWords = !ds.tsNoWords; tsShown = ''; b.setAttribute('aria-expanded', String(ds.tsNoWords));
+  if (!ds.tsNoWords) { const h = document.getElementById('tstat-host'); if (h) { h.hidden = true; h.innerHTML = ''; } }
+  drawTstat();
+  if (ds.tsNoWords) document.getElementById('tstat-host').scrollIntoView({ block: 'start', behavior: 'smooth' });
 });
 window.renderDecode = function (view) {
   view.innerHTML = `<h2>Decode a unit</h2>
-  <p class="meta">Photograph the rating plate, pick a photo you already took, or type the model and serial number.</p>
+  <p class="meta">Photograph the rating plate or the thermostat (its back label, or on the wall), pick a photo you already took, or type the model and serial number.</p>
   ${camOK() ? '<button type="button" class="dec-scanbtn dec-cam" id="dec-cam">Scan with camera</button>' : ''}
   <div class="dec-scanrow">
     <label class="dec-scanbtn"><input type="file" id="dec-file" accept="image/*" capture="environment" hidden>Take photo</label>
     <label class="dec-scanbtn dec-alt"><input type="file" id="dec-file2" accept="image/*" hidden>Choose saved photo</label>
   </div>
-  <button type="button" class="dec-scanbtn dec-alt dec-tsbtn" id="dec-tstat" aria-expanded="false">Thermostat</button>
-  <div id="tstat-host" hidden></div>
+  <button type="button" class="linkbtn" id="dec-tsnw" aria-expanded="false">Thermostat with no words on it?</button>
   <div id="dec-scan"></div>
+  <div id="tstat-host" hidden></div>
   <div id="dec-share"></div>
   <div class="dec-form">
     <div><label>Model number<input id="dec-model" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 24ACC636A003"></label><div id="crop-model"></div></div>
@@ -3853,7 +3881,8 @@ window.renderDecode = function (view) {
     <div class="dec-btns"><button class="chip" id="dec-clear">Clear</button><button class="chip" id="dec-colors">Colors</button><button class="chip dec-rep" id="dec-report" hidden>Report read error</button></div>
   </div>
   <div id="dec-res" aria-live="polite"></div>`;
-  try { if (sessionStorage.getItem('ts.open') && window.HVACTstat) { const h = document.getElementById('tstat-host'); h.hidden = false; document.getElementById('dec-tstat').setAttribute('aria-expanded', 'true'); HVACTstat.render(h); } } catch (err) {}
+  tsShown = '';
+  if (window.HVACTstat) HVACTstat.load().then(() => { tsShown = '~'; drawTstat(); });
   loadLib().then(() => {
     const sel = document.getElementById('dec-brand');
     if (sel && sel.options.length === 1) fillBrandSelect(sel);
@@ -3894,7 +3923,7 @@ document.addEventListener('click', e => {
   // tap a table row or a colored part of the number: outline the matching characters / rows
   const mk = e.target.closest('.dec-card [data-a]'); if (mk) { markSeg(mk); return; }
   const t = e.target.closest('button'); if (!t) return;
-  if (t.id === 'dec-clear') { shareFinish('clear'); shareScan = null; cancelScan(); Object.assign(ds, { readOf: {}, corrections: [], refrig: null, scTarget: null, model: '', serial: '', brand: '', brandName: '', img: null, status: '', ocrText: '', file: null, photo: null, photoW: 0, crops: {}, boxes: {}, plateDate: null, alt: {}, busy: false, canvas: null, words: [], trace: null, scanned: null, userFixes: [], readAlts: {}, unsure: {}, guess: {}, autoRot: 0 }); draw(); }
+  if (t.id === 'dec-clear') { shareFinish('clear'); shareScan = null; cancelScan(); Object.assign(ds, { readOf: {}, corrections: [], refrig: null, scTarget: null, model: '', serial: '', brand: '', brandName: '', img: null, status: '', ocrText: '', file: null, photo: null, photoW: 0, crops: {}, boxes: {}, plateDate: null, alt: {}, busy: false, canvas: null, words: [], trace: null, scanned: null, userFixes: [], readAlts: {}, unsure: {}, guess: {}, autoRot: 0, tstat: null, tsText: '' }); draw(); }
   if (t.id === 'dec-cancel') { cancelScan(); ds.status = ds.photo ? 'Scan cancelled — kept the earlier read.' : 'Scan cancelled. Pick the photo again, or type the numbers in.'; if (!ds.photo) { ds.img = null; ds.ocrText = ''; } draw(); }
   if (t.id === 'dec-cam') openCamera();
   if (t.id === 'dec-colors') colorsPanel();

@@ -81,13 +81,22 @@
   // otherwise a lone year+week-looking number on the label, flagged so the tech checks it against the back
   function dateCodeIn(text) {
     const up = String(text || '').toUpperCase();
-    const lab = up.match(/(?<![A-Z])(?:DATE\s*CODE|DATECODE|D\.?\s?C\.?|DATE)\s*[:#.\-]?\s*([0-9OIl]{4})(?![0-9])/);
-    const fix = v => v.replace(/O/g, '0').replace(/[Il]/g, '1');
+    const fix = v => v.replace(/O/g, '0').replace(/[IL]/g, '1');
     const yy = new Date().getFullYear() % 100;
-    const okYW = v => { const y = +v.slice(0, 2), w = +v.slice(2); return y >= 5 && y <= yy + 1 && w >= 1 && w <= 53; };
-    if (lab && okYW(fix(lab[1]))) return { code: fix(lab[1]), sure: true };
-    const c = [...new Set((up.match(/(?<![0-9A-Z])[0-9]{4}(?![0-9A-Z])/g) || []).filter(okYW))];
-    return c.length === 1 ? { code: c[0], sure: false } : null;
+    // plausible year+week: the last 25 years, week 01-53
+    const okYW = v => { const y = +v.slice(0, 2), w = +v.slice(2); return /^\d{4}$/.test(v) && (y >= Math.max(5, yy - 25) && y <= yy + 1) && w >= 1 && w <= 53; };
+    const lab = up.match(/(?<![A-Z])(?:DATE\s*C[O0]DE|DATEC[O0]DE|MFG\.?\s*DATE|D\s?\/\s?C|D\.?\s?C\.?|DATE)\s*[:#.\-]?\s*([0-9OIL]{2}\s?[0-9OIL]{2})(?![0-9])/);
+    if (lab) { const v = fix(lab[1].replace(/\s/g, '')); if (okYW(v)) return { code: v, sure: true, alts: [] }; }
+    // numbers that are something else: voltage, frequency, FCC/IC ids, part/lot numbers run into letters
+    const c = [];
+    const re = /(?<![0-9A-Z\-\/.])([0-9]{4})[A-Z]?(?![0-9\-\/.])/g; let m;
+    while ((m = re.exec(up))) {
+      const before = up.slice(Math.max(0, m.index - 6), m.index);
+      if (/(VAC|VDC|HZ|FCC|IC:?|ID:?|NO\.?|P\/N|PN:?|#)\s*$/.test(before) || /^\s*(V|HZ|MA|W|MHZ)\b/.test(up.slice(m.index + 4, m.index + 8))) continue;
+      if (okYW(m[1]) && !c.includes(m[1])) c.push(m[1]);
+    }
+    if (!c.length) return null;
+    return { code: c[0], sure: false, alts: c.slice(1, 4) };
   }
   const pinFor = (rule, dc) => !/^\d{4}$/.test(dc || '') ? '' : rule === 'date+1234' ? String(+dc + 1234).padStart(4, '0') : dc;
   let dateRead = null;      // date code read from the last photo
@@ -98,7 +107,7 @@
       <span class="meta">${esc(t.pass.where)}</span><br>
       <label>Date code <input id="ts-dc" inputmode="numeric" maxlength="4" pattern="[0-9]*" value="${esc(dc)}" placeholder="4 digits" size="5"></label>
       <span id="ts-pin" class="ts-pinv">${pin ? `PIN: <b>${pin}</b>` : ''}</span>
-      ${dateRead && !dateRead.sure ? '<br><span class="meta">Read from the photo — check it matches the date code on the back.</span>' : ''}</div>`;
+      ${dateRead && !dateRead.sure ? `<br><span class="meta">Read from the photo — check it matches the date code on the back${(dateRead.alts || []).length ? '. Other numbers on the label that could be it:' : '.'}</span>${(dateRead.alts || []).map(a => ` <button class="chip" data-ts-dc="${esc(a)}">${esc(a)}</button>`).join('')}` : ''}</div>`;
   }
   // steps that ask for the PIN get the number written in
   const pinStep = (s, t, pin) => t.pass && pin && /PIN|date code|password|passcode|security code/i.test(s) && /enter|asks|password|PIN/i.test(s) ? esc(s) + ` → <b class="ts-pinin">${pin}</b>` : esc(s);
@@ -194,6 +203,10 @@
       <button class="linkbtn" id="ts-noword" type="button">No words on it?</button>
       <div id="ts-status" aria-live="polite"></div><div id="ts-res" aria-live="polite"></div></div>`;
     load().then(() => { const q = host.querySelector('#ts-q'); if (q.value) show(host, identify(q.value), q.value); });
+    bind(host);
+  }
+  function bind(host) {
+    if (host._tsBound) return; host._tsBound = true;
     host.addEventListener('input', e => { if (e.target.id === 'ts-dc') {
         const card = e.target.closest('.ts-card'), t = card && D && D.list.find(x => x.id === card.dataset.id); if (!t || !t.pass) return;
         const v = e.target.value.replace(/\D/g, '').slice(0, 4); if (v !== e.target.value) e.target.value = v;
@@ -208,11 +221,38 @@
       if (e.target.id === 'ts-q') { dateRead = null; const v = e.target.value; load().then(() => show(host, v.trim().length >= 2 ? identify(v) : [], v.trim().length >= 2 ? v : '')); } });
     host.addEventListener('change', e => { if ((e.target.id === 'ts-file' || e.target.id === 'ts-file2') && e.target.files[0]) { const f = e.target.files[0]; e.target.value = ''; readPhoto(host, f); } });
     host.addEventListener('click', e => {
+      const dcb = e.target.closest('[data-ts-dc]'); if (dcb) { const inp = host.querySelector('#ts-dc'); if (inp) { inp.value = dcb.dataset.tsDc; inp.dispatchEvent(new Event('input', { bubbles: true })); } return; }
       const b = e.target.closest('[data-ts],[data-ts-back],#ts-noword'); if (!b) return;
       if (b.id === 'ts-noword') { load().then(() => noWords(host)); return; }
-      if (b.dataset.tsBack) { show(host, last.length > 1 ? last : [], lastRead); if (!last.length) noWords(host); return; }
+      if (b.dataset.tsBack) { if (last.length > 1) show(host, last, lastRead); else noWords(host); return; }
       const t = D && D.list.find(x => x.id === b.dataset.ts); if (t) { host.querySelector('#ts-res').innerHTML = detailHtml(t); host.querySelector('#ts-res').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     });
   }
-  window.HVACTstat = { render, identify, load, brandsIn, dateCodeIn, pinFor };
+  // ---- used by the Decode page: one photo button for rating plates and thermostats ----
+  // is this text from a thermostat? a thermostat model number always; face/screen words or a series name only when
+  // no rating-plate model was read (plates carry words like FAN, HEAT, MODE)
+  function fromScan(text, plateModel, rawModel) {
+    if (!D) return null;
+    const c = identify(text);
+    if (!c.length) return null;
+    const pm = clean(plateModel || rawModel);
+    if (pm) { const keep = c.filter(x => !(/^model /.test(x.why[0] || '') && pm.startsWith(x.why[0].slice(6)))); if (keep.length < c.length) { c.length = 0; c.push(...keep); } }
+    if (!c.length) return null;
+    const top = c[0], byModel = /^model /.test(top.why[0] || '');
+    if (!(byModel || (!plateModel && top.score >= 40 && top.why.length))) return null;
+    return { cands: c.filter(x => x.score >= Math.max(20, top.score * 0.6)), date: dateCodeIn(text), byModel };
+  }
+  // draw the match (card, or "Pick yours" list) into host; date = date code read from the same photo
+  function showIn(host, found, read) {
+    if (!host._tsInner) { host.innerHTML = '<div class="ts-panel ts-inline"><div id="ts-res" aria-live="polite"></div></div>'; host._tsInner = true; }
+    bind(host);
+    dateRead = found && found.date || null;
+    show(host, found ? found.cands : [], read || ' ');
+  }
+  function showNoWords(host) {
+    if (!host._tsInner) { host.innerHTML = '<div class="ts-panel ts-inline"><div id="ts-res" aria-live="polite"></div></div>'; host._tsInner = true; }
+    bind(host);
+    return load().then(() => noWords(host));
+  }
+  window.HVACTstat = { render, identify, load, brandsIn, dateCodeIn, pinFor, fromScan, showIn, showNoWords };
 })();

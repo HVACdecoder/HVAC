@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "70e47f0298fe";
+const VERSION = "358fa7bc9bc3";
 const PRECACHE = [
   ["./", "c50b8fe6811ae021", 65499],
   ["./about-tab.js", "ed6ded279fd74755", 12235],
@@ -25,7 +25,7 @@ const PRECACHE = [
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
   ["./data.json", "2a6bcfc48ef3da36", 1817215],
-  ["./decode-ui.js", "fe70eec2e80c0784", 299146],
+  ["./decode-ui.js", "03a625b82887d36b", 301461],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "fd92a53796ffc613", 310817],
   ["./favorites.js", "4a7b413c29538ef6", 6858],
@@ -71,7 +71,7 @@ const PRECACHE = [
   ["./pwa.js", "b6edaff629aa9f54", 18768],
   ["./sections.js", "01ed41a6e829a5ca", 5463],
   ["./testmodes.json", "acc702d2160b0f9b", 391677],
-  ["./thermostat.js", "f3b313abdfc5f5ce", 17152],
+  ["./thermostat.js", "17aa39a38796a782", 19910],
   ["./tools/about.js", "2082240abf6b7b6f", 6137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/geo-us.json", "eeef93e994f8825f", 1879032],
