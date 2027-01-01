@@ -13,9 +13,9 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "de6288353f7b";
+const VERSION = "ebbe6899d92e";
 const PRECACHE = [
-  ["./", "177631df2e8769e3", 75200],
+  ["./", "435210d2c411d0ff", 75212],
   ["./about-tab.js", "c52151b029c5c33f", 14950],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
@@ -96,7 +96,7 @@ const PRECACHE = [
   ["./tools/xref-tool.js", "c1fdeb8bd8b88ef6", 3839],
   ["./tools/xref.json", "4bdd4afe299add25", 3315121],
   ["./unitinfo.js", "12d617c3d0c963c9", 17158],
-  ["./welcome.js", "adab289db787891e", 5845],
+  ["./welcome.js", "8e96a5722d859759", 5849],
   ["./wiring.json", "6c17ed838de407af", 1797636]
 ];
 // @@BUILD-END@@

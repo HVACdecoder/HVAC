@@ -18,7 +18,7 @@
       <h2 id="wel-h">Welcome to HVAC Tools</h2>
       <p class="meta">Three quick choices. You can change any of them later in Settings.</p>
       <section><h3>Appearance</h3>
-        <div class="seg" role="radiogroup" aria-label="Appearance">${['auto', 'light', 'dark'].map(t => `<button type="button" role="radio" data-wt="${t}" aria-checked="${t === theme}">${{ auto: 'Auto', light: 'Light', dark: 'Dark' }[t]}</button>`).join('')}</div>
+        <div class="wel-seg" role="radiogroup" aria-label="Appearance">${['auto', 'light', 'dark'].map(t => `<button type="button" role="radio" data-wt="${t}" aria-checked="${t === theme}">${{ auto: 'Auto', light: 'Light', dark: 'Dark' }[t]}</button>`).join('')}</div>
         <p class="meta">Auto follows your phone's setting.</p></section>
       <section><h3>Your location <span class="meta">optional</span></h3>
         <p class="meta">Sorts supply houses by distance under "Where to get parts". Stays on this phone.</p>
