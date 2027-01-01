@@ -42,6 +42,7 @@ a{color:var(--blue2)}
 .ts-card h3{margin-top:6px}.ts-card h4{margin:14px 0 6px}
 .ts-mode{border:1px solid var(--line,#ccd);border-radius:10px;padding:8px 10px;margin:8px 0}
 .ts-mode summary{cursor:pointer}
+.dsec-cust{border:1px solid #cfd8d3;border-radius:10px;padding:10px;margin:8px 0}.dsec-list{list-style:none;margin:6px 0;padding:0}.dsec-list li{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #eef2ef}.dsec-list label{display:flex;gap:8px;align-items:center;flex:1}.dsec-list input{width:20px;height:20px}.dsec-list .chip{min-width:40px;margin-left:4px}
 .ts-pass input{font:inherit;width:5.5em;padding:4px 6px;margin:6px 6px 0 0}.ts-pinv b,.ts-pinin{font-size:1.15em;color:#073F2C;background:#e3f1ea;padding:1px 6px;border-radius:4px}
 .ts-codes{width:100%;border-collapse:collapse;margin:6px 0}.ts-codes td{border-top:1px solid var(--line,#ccd);padding:4px 6px;vertical-align:top}.ts-codes td:first-child{font-weight:600;white-space:nowrap}
 </style>
@@ -60,7 +61,7 @@ header p{margin:6px 0 14px;opacity:.85;font-size:15px}
 nav{display:flex;gap:4px;margin-top:14px}
 nav button{flex:1 1 auto;letter-spacing:-.02em;font-size:14px!important;padding-inline:2px!important;background:none;border:0;color:#fff;opacity:.75;padding:12px 4px;font-weight:700;font-size:15px;border-bottom:4px solid transparent;min-height:48px}
 nav button[aria-selected=true]{opacity:1;border-color:var(--red)}
-/* small phones: the library counts live in Tools → About; keep the header short so answers sit higher */
+/* small phones: the library counts live in Settings; keep the header short so answers sit higher */
 @media(max-width:480px){#stats{display:none}header{padding-top:12px}header h1{font-size:clamp(26px,7vw,34px);padding-bottom:10px}header h1 svg{width:32px;height:32px}nav{margin-top:10px}}
 </style>
 <header>
@@ -74,7 +75,7 @@ nav button[aria-selected=true]{opacity:1;border-color:var(--red)}
    <button role="tab" data-v="codes" aria-selected="false">Codes</button>
    <button role="tab" data-v="manuals" aria-selected="false">Manuals</button>
    <button role="tab" data-v="tools" aria-selected="false">Tools</button>
-   <button role="tab" data-v="about" aria-selected="false">About</button>
+   <button role="tab" data-v="about" aria-selected="false">Settings</button>
   </nav>
  </div>
 </header>

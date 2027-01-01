@@ -3603,7 +3603,7 @@ function draw() {
 }
 
 // ---------- opt-in: share plate photos to improve reading ----------
-// Off unless the person turns it on (one-time card on Decode, or the About tab). After a scan's numbers are
+// Off unless the person turns it on (one-time card on Decode, or the Settings tab). After a scan's numbers are
 // confirmed, a crop of just the plate (re-encoded, so no EXIF/GPS) and the confirmed model/serial go to the app
 // owner's Google Drive through the same receiver as read-error reports. "Wi-Fi only" (on by default) holds photos
 // until the phone says it is on Wi-Fi; phones that don't say (iPhone Safari) wait for "Send now".
@@ -3749,10 +3749,10 @@ function drawShareLine() {
 function shareCardHTML() {
   if (!lsGet('share.asked', '') && !shareOn() && ds.photo && !ds.busy && (ds.model || ds.serial)) {
     return `<div class="dec-share-card" role="region" aria-label="Help improve plate reading"><b>Help improve plate reading?</b>
-      <p class="meta">When you turn this on, after you confirm a model and serial the app sends a crop of just the rating plate (not the whole photo) and the numbers you confirmed. Location and photo details are removed, there’s no name or account — only an anonymous ID for this phone. Only the app’s developer can see them, and you can turn it off anytime in the About tab. Photos go on Wi-Fi only unless you change that.</p>
+      <p class="meta">When you turn this on, after you confirm a model and serial the app sends a crop of just the rating plate (not the whole photo) and the numbers you confirmed. Location and photo details are removed, there’s no name or account — only an anonymous ID for this phone. Only the app’s developer can see them, and you can turn it off anytime in the Settings tab. Photos go on Wi-Fi only unless you change that.</p>
       <div class="dec-btns"><button class="chip dec-share-on" data-share="on">Turn on</button><button class="chip" data-share="no">No thanks</button></div></div>`;
   }
-  if (SH.justOn) return `<p class="meta dec-share-note">Thanks — plate sharing is on${wifiOnly() ? ' (Wi-Fi only)' : ''}. <a href="#about" data-share="settings">Settings: About tab</a></p>`;
+  if (SH.justOn) return `<p class="meta dec-share-note">Thanks — plate sharing is on${wifiOnly() ? ' (Wi-Fi only)' : ''}. <a href="#about" data-share="settings">Settings tab</a></p>`;
   if (shareOn() && SH.waiting && !autoSendOK()) return `<p class="meta dec-share-note">${SH.waiting} plate photo${SH.waiting === 1 ? '' : 's'} waiting (about ${(SH.bytes / 1048576).toFixed(1)} MB). <button class="chip" data-share="send"${SH.sending ? ' disabled' : ''}>${SH.sending ? 'Sending…' : 'Send now'}</button></p>`;
   return '';
 }
@@ -3881,6 +3881,7 @@ window.renderDecode = function (view) {
     <div class="dec-btns"><button class="chip" id="dec-clear">Clear</button><button class="chip" id="dec-colors">Colors</button><button class="chip dec-rep" id="dec-report" hidden>Report read error</button></div>
   </div>
   <div id="dec-res" aria-live="polite"></div>`;
+  if (window.HVACSections) HVACSections.onReset = draw;
   tsShown = '';
   if (window.HVACTstat) HVACTstat.load().then(() => { tsShown = '~'; drawTstat(); });
   loadLib().then(() => {

@@ -13,10 +13,10 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "358fa7bc9bc3";
+const VERSION = "0402c66f6512";
 const PRECACHE = [
-  ["./", "c50b8fe6811ae021", 65499],
-  ["./about-tab.js", "ed6ded279fd74755", 12235],
+  ["./", "9ad50ed9c366b758", 65901],
+  ["./about-tab.js", "2381fb652a679d69", 14475],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
   ["./barcode/LICENSE-zxing-cpp.txt", "ff2caf147ba5d1ec", 11696],
@@ -25,7 +25,7 @@ const PRECACHE = [
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
   ["./data.json", "2a6bcfc48ef3da36", 1817215],
-  ["./decode-ui.js", "03a625b82887d36b", 301461],
+  ["./decode-ui.js", "0e2d554b9f075b1f", 301516],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "fd92a53796ffc613", 310817],
   ["./favorites.js", "4a7b413c29538ef6", 6858],
@@ -69,7 +69,7 @@ const PRECACHE = [
   ["./pdfview.js", "cca8dd688fa3f8f8", 29881],
   ["./places.js", "305dcd37270c8f3b", 5347],
   ["./pwa.js", "b6edaff629aa9f54", 18768],
-  ["./sections.js", "01ed41a6e829a5ca", 5463],
+  ["./sections.js", "46673a66f365bb31", 10428],
   ["./testmodes.json", "acc702d2160b0f9b", 391677],
   ["./thermostat.js", "17aa39a38796a782", 19910],
   ["./tools/about.js", "2082240abf6b7b6f", 6137],

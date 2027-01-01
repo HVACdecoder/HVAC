@@ -1,4 +1,4 @@
-/* About tab: a note from the developer, photo-sharing and other settings (incl. the fix-it corrections count and
+/* Settings tab (data-v "about"): a note from the developer, photo-sharing and other settings (incl. the fix-it corrections count and
    "Forget corrections", window.HVACLearn from learn.js), install & offline, and help.
    Photo-sharing settings live in localStorage ('share.enabled', default off; 'share.wifiOnly', default on).
    decode-ui.js reads the same keys and, when present, window.HVACShare provides { status(), sendNow(), refresh() }. */
@@ -7,6 +7,23 @@
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v === '1'; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch (e) {} };
 
+  // Update log: general features only (not each fix or data refresh). Newest first. Add a line when a new feature ships.
+  const UPDATES = [
+    ['Dec 31, 2026', ['Customize the Decode results: put the sections in your own order and hide the ones you don\u2019t use',
+      'Update log (this list) and the About tab renamed to Settings',
+      'Thermostats: photograph the back label or the thermostat on the wall with the same photo button as rating plates; installer setup, test mode, alert history and reset steps for 172 thermostat series',
+      'Installer PIN worked out from the thermostat\u2019s date code (e.g. MHK2: date code + 1234) and written into the steps',
+      'Manuals tab: equipment filter (thermostats, furnaces, AC & heat pumps, and more); about 2,500 more thermostat manuals']],
+    ['Dec 27, 2026', ['Much better photo reading: a second text reader (PaddleOCR) and checks against known model numbers']],
+    ['Dec 24, 2026', ['Decode results in collapsible sections that remember which ones you closed']],
+    ['Dec 22, 2026', ['Startup and combustion targets from manufacturer manuals', 'Line set charge calculator', 'Favorite manufacturers at the top of every brand list; Codes exact-match toggle and manufacturer filter']],
+    ['Dec 20, 2026', ['Recalls and safety notices on decoded units', 'Wiring diagram and control board chart links', 'Learns from numbers you correct after a scan']],
+    ['Dec 19, 2026', ['First release: error codes, model and serial decoder, rating-plate photo scan, manuals and installable offline app',
+      'Stored fault codes and test modes; fireplaces, boilers, generators, water heaters, unit heaters and thermostats',
+      'Where to get parts: parts stores, distributors and nearby supply houses',
+      'Guided camera with auto-capture']]
+  ];
+  const updatesHtml = () => `<details class="card abt-upd"><summary><b>What\u2019s new</b> <span class="meta">Last update ${esc(UPDATES[0][0])}</span></summary>${UPDATES.map(([d, items]) => `<p class="meta" style="margin:.7em 0 .2em"><b>${esc(d)}</b></p><ul style="margin:0 0 0 1.1em;padding:0">${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>`;
   const ASK = `Turning on photo sharing helps the app get better at reading model and serial numbers from photos.`;
 
   function css() {
@@ -91,10 +108,10 @@ ${l.map((p, i) => `<div class="tg" style="align-items:center"><label style="flex
   window.renderAbout = function (view) {
     css();
     const theme = (() => { try { return localStorage.getItem('hvac-theme') || 'auto'; } catch (e) { return 'auto'; } })();
-    view.innerHTML = `<div class="abt"><h2>About</h2>
+    view.innerHTML = `<div class="abt"><h2>Settings</h2>
 <p class="note"><b>${esc(ASK)}</b></p>
 <h3>Help improve scanning</h3>${shareCard()}
-<h3>Settings</h3>
+<h3>Preferences</h3>
 <div class="card"><div class="tg" style="align-items:center"><span style="flex:1"><b>Appearance</b></span>
 <span class="seg" role="group" aria-label="Appearance">${['auto', 'light', 'dark'].map(t => `<button data-abt-theme="${t}" aria-pressed="${t === theme}">${t[0].toUpperCase() + t.slice(1)}</button>`).join('')}</span></div>
 <div class="tg" style="align-items:center"><span style="flex:1"><b>Your state</b><span class="meta">Shows nearby supply houses first under "Where to get parts". Stays on this phone.</span></span><select id="abt-state"><option value="">Not set</option>${['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'].map(x => `<option${x === (localStorage.getItem('parts.state') || '') ? ' selected' : ''}>${x}</option>`).join('')}</select></div>
@@ -103,6 +120,7 @@ ${favRow()}
 <div class="tg"><span><b>Number colors</b><span class="meta">Change the colors used for each part of a model or serial number from Decode → Colors.</span></span></div></div>
 <h3>Saved places</h3><div class="card" id="abt-places"></div>
 <h3>Install &amp; offline</h3><div id="abt-install"></div>
+<h3>Updates</h3>${updatesHtml()}
 <h3>What the app does</h3><div id="abt-help"></div></div>`;
     drawPlaces();
     const T = window.HVACTools || [], ctx = { esc, store: window.HVACStore || { get: (k, d) => d, set() {} } };
