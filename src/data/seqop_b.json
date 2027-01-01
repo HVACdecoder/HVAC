@@ -1,0 +1,4898 @@
+{
+ "entries": [
+  {
+   "id": "goodman-gm9s80",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GM9S80 / AM9S80",
+   "type": "furnace",
+   "kind": "80% single-stage gas furnace (7-segment control)",
+   "prefixes": [
+    "GM9S80",
+    "AM9S80"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W; display shows heat mode (gh)",
+      "Control checks the safety circuits",
+      "Inducer starts and runs the pre-purge; pressure sensor contacts close",
+      "Igniter warm-up starts when pre-purge ends",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Control proves flame; the valve stays open only while flame is sensed",
+      "Blower starts on the chosen heat speed after the fixed on delay; EAC and HUM outputs come on with it",
+      "Call ends: gas valve closes",
+      "Inducer runs the post-purge then stops; HUM output drops",
+      "Blower runs the heat off delay, then stops with the EAC output"
+     ],
+     "timings": [
+      "Pre-purge 30 s",
+      "Heat blower on delay 30 s (fixed)",
+      "Post-purge 30 s",
+      "Heat fan off delay 90 s default (30–120 s menu)"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2031A.pdf",
+     "page": 17
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat closes Y1 (or Y1+G); display shows 1AC",
+      "Outdoor unit (compressor and condenser fan) is energized",
+      "Blower starts on low cool speed after the cool on delay; EAC output closes",
+      "Y2 call (with Y1 present) shows 2AC and moves the blower to high cool speed",
+      "Call ends: compressor stops and the cool fan off delay runs",
+      "Blower and EAC output turn off after the off delay"
+     ],
+     "notes": "Outdoor system type (AC1/AC2/HP1/HP2) must be set in the OdS menu; a Y2 call without Y1 is ignored.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2031A.pdf",
+     "page": 17
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Thermostat closes R to G",
+      "Control checks the safety circuits",
+      "Blower runs on the chosen continuous fan speed; EAC output on",
+      "G opens: blower and EAC output turn off"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2031A.pdf",
+     "page": 18
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "If the furnace cannot light after three tries it locks out",
+      "Control resets itself and tries again after the lockout period, or reset by cycling power/thermostat"
+     ],
+     "timings": [
+      "3 ignition attempts before lockout",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2031A.pdf",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "id": "goodman-gmvc96",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GMVC96 / AMVC96 / GCVC96 / ACVC96",
+   "type": "furnace",
+   "kind": "96% two-stage variable-speed condensing gas furnace (ComfortBridge)",
+   "prefixes": [
+    "GMVC96",
+    "AMVC96",
+    "ACVC96",
+    "GCVC96"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "After power-up the control waits out a power-up delay before it accepts calls (shows IdL)",
+      "W closes; control checks the safety circuits",
+      "Inducer runs on high speed for pre-purge",
+      "Inducer steps to low speed; low pressure switch is closed",
+      "Igniter warm-up begins",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Control algorithm keeps low fire or moves valve and inducer to high fire (first call after a power cycle runs high fire)",
+      "Blower starts on heat airflow after the on delay and ramps up; EAC output on",
+      "High-to-low change: valve and inducer drop at once; blower stays on high heat airflow 30 s then drops",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge then stops",
+      "Blower runs the heat off delay (30 s at high airflow first if last call was high fire), then stops with EAC"
+     ],
+     "timings": [
+      "Power-up delay 3 min",
+      "Pre-purge 15 s (inducer high)",
+      "Post-purge 15 s",
+      "Gas heat fan on delay 30 s default",
+      "Gas heat fan off delay 90 s default"
+     ],
+     "notes": "Staging is decided by the furnace's own algorithm (single-stage or communicating thermostat).",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2015L.pdf",
+     "page": 40
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat or communicating outdoor unit calls cooling",
+      "Blower starts after the cooling on delay and follows the selected cooling airflow profile",
+      "Call ends: blower finishes the profile's off delay, then stops"
+     ],
+     "timings": [
+      "Cooling airflow on delay 5 s default",
+      "Cooling airflow off delay 60 s default",
+      "Profile A: 1 min off delay at 100%",
+      "Profile B: 30 s at 50% on ramp, then 100%",
+      "Profile C: 85% for about 7½ min, 1 min 100% off delay",
+      "Profile D (default): 50% for ½ min, 85% for about 7½ min, ½ min 50% off delay"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2015L.pdf",
+     "page": 36
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "If the furnace cannot light after three tries in one call it locks out",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts per call",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2015L.pdf",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "id": "goodman-gmvm97",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GMVM97 / AMVM97 / GCVM97 / ACVM97",
+   "type": "furnace",
+   "kind": "97% modulating variable-speed condensing gas furnace (ComfortBridge)",
+   "prefixes": [
+    "GMVM97",
+    "AMVM97",
+    "ACVM97",
+    "GCVM97"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W closes; control checks the safety circuits",
+      "Inducer runs on high speed for pre-purge",
+      "Inducer steps to low speed; low pressure switch is closed",
+      "Igniter warm-up begins",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Valve and inducer modulate to the input the control algorithm asks for (first call after a power cycle runs high fire)",
+      "Blower starts on heat airflow after the on delay and ramps up; EAC output on",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge then stops",
+      "Blower runs the heat off delay, then stops with EAC"
+     ],
+     "timings": [
+      "Pre-purge 15 s (inducer high)",
+      "Post-purge 15 s",
+      "Gas heat fan on delay 30 s default",
+      "Gas heat fan off delay 90 s default"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2017H.pdf",
+     "page": 38
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat or communicating outdoor unit calls cooling",
+      "Blower starts after the cooling on delay and follows the selected cooling airflow profile",
+      "Call ends: blower finishes the profile's off delay, then stops"
+     ],
+     "timings": [
+      "Cooling airflow on delay 5 s default",
+      "Profile A: 1 min off delay at 100%",
+      "Profile C: 85% for about 7½ min, 1 min 100% off delay",
+      "Profile D (default): ½ min 50% off delay"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2017H.pdf",
+     "page": 34
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "If the furnace cannot light after three tries in one call it locks out",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts per call",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2017H.pdf",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "id": "goodman-gmec96",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GMEC96 / AMEC96 / GCEC96 / ACEC96",
+   "type": "furnace",
+   "kind": "96% two-stage multi-speed ECM condensing gas furnace",
+   "prefixes": [
+    "GMEC96",
+    "AMEC96",
+    "ACEC96",
+    "GCEC96"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W1 closes; control runs its self-check; amber LED slow flash",
+      "Control checks the limit(s) are closed and the low pressure switch is open",
+      "Gas valve relay is checked; inducer starts on high speed and humidifier output is enabled",
+      "Low pressure switch closes and pre-purge runs with the inducer on high",
+      "Inducer drops to low speed and igniter warm-up begins",
+      "Trial for ignition: first stage of the gas valve opens",
+      "Igniter turns off when flame is sensed or at the end of the ignition period",
+      "Heat on delay times from flame; blower then starts on low heat speed with EAC",
+      "W2 call: inducer goes to high, second pressure switch closes, high fire valve stage and high heat blower speed come on",
+      "W2 satisfied: inducer back to low, high stage of the valve drops; blower drops to low heat after the high heat off delay",
+      "Call ends: valve closes, inducer post-purges, blower runs the selected heat off delay"
+     ],
+     "timings": [
+      "Post-purge 15 s",
+      "Heat fan off delay 90/120/150/180 s (DIP, factory 150 s)",
+      "Single-stage thermostat: W2 step-up after 10 or 20 min fixed, or 1–12 min AUTO (DIP)"
+     ],
+     "notes": "A W2 call without W1 is ignored (3 amber flashes).",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2011U.pdf",
+     "page": 48
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "YLO+G (low) or Y+G (single/high stage) closes; green LED flashes 1 or 2",
+      "Compressor and condenser fan are energized",
+      "Blower starts on low or high cool speed after the cool on delay; EAC on",
+      "Call ends: compressor stops and the fan off delay runs",
+      "Blower and EAC turn off"
+     ],
+     "timings": [
+      "Cool fan off delay 45 s"
+     ],
+     "notes": "If YLO and Y are both present, Y has priority.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2011U.pdf",
+     "page": 48
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G closes; green LED flashes rapidly",
+      "Blower and EAC output run on the continuous fan speed"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2011U.pdf",
+     "page": 48
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries in one call put the control in lockout",
+      "Limit opening five times in one call, or pressure switch opening five times in one cycle, also locks out",
+      "Control waits the lockout period and then tries again"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Limit cycling: 5 opens per call",
+      "Lockout 1 hour, auto-reset"
+     ],
+     "notes": "An open limit that stays open past 5 min is treated as a blower fault (11 flashes); past 15 min as an open rollout/fuse (5 flashes).",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2011U.pdf",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "id": "goodman-gm9c96",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GM9C96 / AM9C96 / GC9C96 / AC9C96",
+   "type": "furnace",
+   "kind": "96% two-stage multi-speed ECM condensing gas furnace (7-segment control)",
+   "prefixes": [
+    "GM9C96",
+    "AM9C96",
+    "GC9C96",
+    "AC9C96"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W1 closes; control runs its self-check",
+      "Control confirms the limit is closed and the pressure switch circuit is open",
+      "Gas valve circuit check",
+      "Inducer starts",
+      "Pre-purge starts when the low-fire pressure switch closes",
+      "Igniter is energized after pre-purge",
+      "Gas valve opens after the igniter warm-up",
+      "Igniter turns off as soon as flame is sensed",
+      "Blower starts on heat speed after the on delay",
+      "W2 (or staging timer): inducer to high, high pressure switch closes, high fire valve stage and 2nd stage blower speed come on",
+      "Call ends: gas valve closes",
+      "Inducer post-purges",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Heat blower on delay 30 s (5–30 s menu)",
+      "Post-purge 15 s",
+      "Heat off delay 90 s default (30–180 s)"
+     ],
+     "notes": "With a single-stage thermostat the furnace steps to high fire by fixed time or AUTO, set in the menu.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2027E.pdf",
+     "page": 39
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y/Y1 (or Y1+G) closes; display 1AC",
+      "Compressor and condenser fan are energized",
+      "Blower starts on low cool speed after the cool on delay; EAC on",
+      "Y2 call shows 2AC and runs the blower on high cool speed",
+      "Call ends: compressor stops, cool fan off delay runs, then blower and EAC stop"
+     ],
+     "notes": "A Y2 call without Y1 is ignored.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2027E.pdf",
+     "page": 40
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G closes: blower runs the chosen continuous fan speed with EAC",
+      "G opens: blower stops unless another call needs it"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2027E.pdf",
+     "page": 39
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries in one call cause lockout",
+      "Control resets itself after the lockout period and tries again"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2027E.pdf",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "id": "goodman-r9t80",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GR9T80 / GD9T80",
+   "type": "furnace",
+   "kind": "80% two-stage multi-speed ECM gas furnace (7-segment control, R-32 ready)",
+   "prefixes": [
+    "GR9T80",
+    "GD9T80",
+    "AR9T80",
+    "AD9T80"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W1 closes; control runs its self-check",
+      "Control confirms the limit is closed and the pressure switch circuit is open",
+      "Gas valve relay/circuit check",
+      "Inducer starts",
+      "Pre-purge starts once the low-fire pressure switch closes",
+      "Igniter is energized after pre-purge",
+      "Gas valve opens after the igniter warm-up",
+      "Igniter turns off as soon as flame is sensed",
+      "Blower starts on low heat speed after the heat on delay",
+      "W2 (or staging timer): inducer to high, high-fire pressure switch closes, high fire valve stage and 2nd stage heat speed come on",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Heat blower on delay 30 s default (5–30 s)",
+      "Post-purge 15 s",
+      "Heat off delay 90 s default (30–180 s)"
+     ],
+     "notes": "With a single-stage heat thermostat the furnace moves to high fire on a fixed timer or AUTO, set in the menu.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2036D.pdf",
+     "page": 19
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y/Y1 (or Y1+G) closes; display 1AC",
+      "Compressor and condenser fan are energized",
+      "Blower starts on low cool speed after the cool on delay; EAC on",
+      "Y2 call shows 2AC and moves the blower to high cool speed",
+      "Call ends: compressor stops; cool fan off delay runs, then blower and EAC stop"
+     ],
+     "timings": [
+      "Cool on delay 7 s default (0–35 s)",
+      "Cool off delay 65 s default (0–120 s)"
+     ],
+     "notes": "A Y2 call without Y1 is ignored.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2036D.pdf",
+     "page": 20
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G closes: blower runs the chosen continuous fan speed (EAC on)",
+      "G opens: blower stops unless another call needs it"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2036D.pdf",
+     "page": 20
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries in one call cause lockout (display shows the lockout code)",
+      "Control resets itself after the lockout period and tries again"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2036D.pdf",
+     "page": 31
+    },
+    {
+     "name": "R-32 leak mitigation",
+     "steps": [
+      "Coil sensor detects R-32 above the set level; display shows EAL",
+      "Gas heat is shut down",
+      "Optional ventilation and alarm outputs are energized",
+      "Blower runs at maximum airflow",
+      "After the sensor clears, blower keeps running, then outputs drop and the furnace returns to normal"
+     ],
+     "timings": [
+      "Blower run-on after leak clears 5 min"
+     ],
+     "notes": "The A2L function is on by default and can be disabled or tested (A2u menu) at the control.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2036D.pdf",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "id": "goodman-r9t96",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GR9T96 / GD9T96",
+   "type": "furnace",
+   "kind": "96% two-stage multi-speed ECM condensing gas furnace (7-segment control, R-32 ready)",
+   "prefixes": [
+    "GR9T96",
+    "GD9T96",
+    "AR9T96",
+    "AD9T96"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W1 closes; control runs its self-check",
+      "Control confirms the limit is closed and the pressure switch circuit is open",
+      "Gas valve relay/circuit check",
+      "Inducer starts",
+      "Pre-purge starts once the low-fire pressure switch closes",
+      "Igniter is energized after pre-purge",
+      "Gas valve opens after the igniter warm-up",
+      "Igniter turns off as soon as flame is sensed",
+      "Blower starts on low heat speed after the heat on delay",
+      "W2 (or staging timer): inducer to high, high-fire pressure switch closes, high fire valve stage and 2nd stage heat speed come on",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Heat blower on delay 30 s default (5–30 s)",
+      "Post-purge 15 s",
+      "Heat off delay 90 s default (30–180 s)"
+     ],
+     "notes": "With a single-stage heat thermostat the furnace moves to high fire on a fixed timer or AUTO, set in the menu.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2038F.pdf",
+     "page": 43
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y/Y1 (or Y1+G) closes; display 1AC",
+      "Compressor and condenser fan are energized",
+      "Blower starts on low cool speed after the cool on delay; EAC on",
+      "Y2 call shows 2AC and moves the blower to high cool speed",
+      "Call ends: compressor stops; cool fan off delay runs, then blower and EAC stop"
+     ],
+     "timings": [
+      "Cool on delay 7 s default (0–35 s)",
+      "Cool off delay 65 s default (0–120 s)"
+     ],
+     "notes": "A Y2 call without Y1 is ignored.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2038F.pdf",
+     "page": 44
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G closes: blower runs the chosen continuous fan speed (EAC on)",
+      "G opens: blower stops unless another call needs it"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2038F.pdf",
+     "page": 44
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries in one call cause lockout (display shows the lockout code)",
+      "Control resets itself after the lockout period and tries again"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2038F.pdf",
+     "page": 46
+    },
+    {
+     "name": "R-32 leak mitigation",
+     "steps": [
+      "Coil sensor detects R-32 above the set level; display shows EAL",
+      "Gas heat is shut down",
+      "Optional ventilation and alarm outputs are energized",
+      "Blower runs at maximum airflow",
+      "After the sensor clears, blower keeps running, then outputs drop and the furnace returns to normal"
+     ],
+     "timings": [
+      "Blower run-on after leak clears 5 min"
+     ],
+     "notes": "The A2L function is on by default and can be disabled or tested (A2u menu) at the control.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2038F.pdf",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "id": "goodman-r9s96",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GR9S96 / GR9S92 / GD9S96",
+   "type": "furnace",
+   "kind": "92–96% single-stage multi-speed ECM condensing gas furnace (7-segment control, R-32 ready)",
+   "prefixes": [
+    "GR9S96",
+    "GR9S92",
+    "GD9S96",
+    "AR9S96",
+    "AR9S92",
+    "AD9S96"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W closes; control runs its self-check",
+      "Control confirms the limit is closed and the pressure switch circuit is open",
+      "Gas valve relay/circuit check",
+      "Inducer starts",
+      "Pre-purge starts once the pressure switch closes",
+      "Igniter is energized after pre-purge",
+      "Gas valve opens after the igniter warm-up",
+      "Igniter turns off as soon as flame is sensed",
+      "Blower starts on heat speed after the heat on delay",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Heat blower on delay 30 s default (5–30 s)",
+      "Post-purge 15 s",
+      "Heat off delay 90 s default (30–180 s)"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2037E.pdf",
+     "page": 36
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y/Y1 (or Y1+G) closes; display 1AC",
+      "Compressor and condenser fan are energized",
+      "Blower starts on low cool speed after the cool on delay; EAC on",
+      "Y2 call shows 2AC and moves the blower to high cool speed",
+      "Call ends: compressor stops; cool fan off delay runs, then blower and EAC stop"
+     ],
+     "timings": [
+      "Cool on delay 7 s default (0–35 s)",
+      "Cool off delay 65 s default (0–120 s)"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2037E.pdf",
+     "page": 37
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G closes: blower runs the chosen continuous fan speed (EAC on)",
+      "G opens: blower stops unless another call needs it"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2037E.pdf",
+     "page": 37
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries cause lockout",
+      "Control resets itself after the lockout period and tries again"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2037E.pdf",
+     "page": 43
+    },
+    {
+     "name": "R-32 leak mitigation",
+     "steps": [
+      "Coil sensor detects R-32 above the set level; display shows EAL",
+      "Gas heat is shut down",
+      "Optional ventilation and alarm outputs are energized",
+      "Blower runs at maximum airflow",
+      "After the sensor clears, blower keeps running, then outputs drop and the furnace returns to normal"
+     ],
+     "timings": [
+      "Blower run-on after leak clears 5 min"
+     ],
+     "notes": "The A2L function is on by default and can be disabled or tested (A2u menu) at the control.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2037E.pdf",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "id": "goodman-m9s96",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GM9S96 / GM9S92 / GC9S96",
+   "type": "furnace",
+   "kind": "92–96% single-stage multi-speed ECM condensing gas furnace (7-segment control)",
+   "prefixes": [
+    "GM9S96",
+    "GM9S92",
+    "GC9S96",
+    "AM9S96",
+    "AM9S92",
+    "AC9S96"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W closes; control runs its self-check",
+      "Control confirms the limit is closed and the pressure switch circuit is open",
+      "Gas valve relay/circuit check",
+      "Inducer starts",
+      "Pre-purge starts once the pressure switch closes",
+      "Igniter is energized after pre-purge",
+      "Gas valve opens after the igniter warm-up",
+      "Igniter turns off as soon as flame is sensed",
+      "Blower starts on heat speed after the heat on delay",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Heat blower on delay 30 s default (5–30 s)",
+      "Post-purge 15 s",
+      "Heat off delay 90 s default (30–180 s)"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2029D.pdf",
+     "page": 32
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y/Y1 (or Y1+G) closes; display 1AC",
+      "Compressor and condenser fan are energized",
+      "Blower starts on low cool speed after the cool on delay; EAC on",
+      "Y2 call shows 2AC and moves the blower to high cool speed",
+      "Call ends: compressor stops; cool fan off delay runs, then blower and EAC stop"
+     ],
+     "timings": [
+      "Cool on delay 7 s default (0–35 s)",
+      "Cool off delay 65 s default (0–120 s)"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2029D.pdf",
+     "page": 33
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G closes: blower runs the chosen continuous fan speed (EAC on)",
+      "G opens: blower stops unless another call needs it"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2029D.pdf",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "id": "goodman-m9c80",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GM9C80 / GC9C80",
+   "type": "furnace",
+   "kind": "80% two-stage multi-speed ECM gas furnace (7-segment control)",
+   "prefixes": [
+    "GM9C80",
+    "GC9C80",
+    "AM9C80",
+    "AC9C80"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W1 closes; control runs its self-check",
+      "Control confirms the limit is closed and the pressure switch circuit is open",
+      "Gas valve relay/circuit check",
+      "Inducer starts",
+      "Pre-purge starts once the low-fire pressure switch closes",
+      "Igniter is energized after pre-purge",
+      "Gas valve opens after the igniter warm-up",
+      "Igniter turns off as soon as flame is sensed",
+      "Blower starts on low heat speed after the heat on delay",
+      "W2 (or staging timer): inducer to high, high-fire pressure switch closes, high fire valve stage and 2nd stage heat speed come on",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Heat blower on delay 30 s default (5–30 s)",
+      "Post-purge 15 s",
+      "Heat off delay 90 s default (30–180 s)",
+      "AUTO staging with 1-stage thermostat: high fire after 12/10/7/5/3 min depending on the last cycles' duty"
+     ],
+     "notes": "With a single-stage heat thermostat the furnace moves to high fire on a fixed timer or AUTO, set in the menu.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2026B.pdf",
+     "page": 19
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y/Y1 (or Y1+G) closes; display 1AC",
+      "Compressor and condenser fan are energized",
+      "Blower starts on low cool speed after the cool on delay; EAC on",
+      "Y2 call shows 2AC and moves the blower to high cool speed",
+      "Call ends: compressor stops; cool fan off delay runs, then blower and EAC stop"
+     ],
+     "timings": [
+      "Cool on delay 7 s default (0–35 s)",
+      "Cool off delay 65 s default (0–120 s)"
+     ],
+     "notes": "A Y2 call without Y1 is ignored.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2026B.pdf",
+     "page": 20
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G closes: blower runs the chosen continuous fan speed (EAC on)",
+      "G opens: blower stops unless another call needs it"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2026B.pdf",
+     "page": 20
+    }
+   ]
+  },
+  {
+   "id": "daikin-dr80tn",
+   "brands": [
+    "daikin",
+    "goodman"
+   ],
+   "brandName": "Daikin",
+   "series": "DR80TN / DD80TN",
+   "type": "furnace",
+   "kind": "80% two-stage multi-speed ECM gas furnace (7-segment control)",
+   "prefixes": [
+    "DR80TN",
+    "DD80TN"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W1 closes; control runs its self-check",
+      "Control confirms the limit is closed and the pressure switch circuit is open",
+      "Gas valve relay/circuit check",
+      "Inducer starts",
+      "Pre-purge starts once the low-fire pressure switch closes",
+      "Igniter is energized after pre-purge",
+      "Gas valve opens after the igniter warm-up",
+      "Igniter turns off as soon as flame is sensed",
+      "Blower starts on low heat speed after the heat on delay",
+      "W2 (or staging timer): inducer to high, high-fire pressure switch closes, high fire valve stage and 2nd stage heat speed come on",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Heat blower on delay 30 s default (5–30 s)",
+      "Post-purge 15 s",
+      "Heat off delay 90 s default (30–180 s)"
+     ],
+     "notes": "With a single-stage heat thermostat the furnace moves to high fire on a fixed timer or AUTO, set in the menu.",
+     "source": "https://daikincomfort.com/docs/default-source/dd80tn/im-iod-2036a.pdf",
+     "page": 19
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y/Y1 (or Y1+G) closes; display 1AC",
+      "Compressor and condenser fan are energized",
+      "Blower starts on low cool speed after the cool on delay; EAC on",
+      "Y2 call shows 2AC and moves the blower to high cool speed",
+      "Call ends: compressor stops; cool fan off delay runs, then blower and EAC stop"
+     ],
+     "timings": [
+      "Cool on delay 7 s default (0–35 s)",
+      "Cool off delay 65 s default (0–120 s)"
+     ],
+     "notes": "A Y2 call without Y1 is ignored.",
+     "source": "https://daikincomfort.com/docs/default-source/dd80tn/im-iod-2036a.pdf",
+     "page": 20
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G closes: blower runs the chosen continuous fan speed (EAC on)",
+      "G opens: blower stops unless another call needs it"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dd80tn/im-iod-2036a.pdf",
+     "page": 20
+    }
+   ]
+  },
+  {
+   "id": "daikin-dm96sn",
+   "brands": [
+    "daikin",
+    "goodman"
+   ],
+   "brandName": "Daikin",
+   "series": "DM96SN / DM92SN / DC96SN",
+   "type": "furnace",
+   "kind": "92–96% single-stage multi-speed ECM condensing gas furnace (7-segment control)",
+   "prefixes": [
+    "DM96SN",
+    "DM92SN",
+    "DC96SN"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W closes; control runs its self-check",
+      "Control confirms the limit is closed and the pressure switch circuit is open",
+      "Gas valve relay/circuit check",
+      "Inducer starts",
+      "Pre-purge starts once the pressure switch closes",
+      "Igniter is energized after pre-purge",
+      "Gas valve opens after the igniter warm-up",
+      "Igniter turns off as soon as flame is sensed",
+      "Blower starts on heat speed after the heat on delay",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Heat blower on delay 30 s default (5–30 s)",
+      "Post-purge 15 s",
+      "Heat off delay 90 s default (30–180 s)"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dc96sn/im-iod-2029d.pdf",
+     "page": 33
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y/Y1 (or Y1+G) closes; display 1AC",
+      "Compressor and condenser fan are energized",
+      "Blower starts on low cool speed after the cool on delay; EAC on",
+      "Y2 call shows 2AC and moves the blower to high cool speed",
+      "Call ends: compressor stops; cool fan off delay runs, then blower and EAC stop"
+     ],
+     "timings": [
+      "Cool on delay 7 s default (0–35 s)",
+      "Cool off delay 65 s default (0–120 s)"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dc96sn/im-iod-2029d.pdf",
+     "page": 34
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G closes: blower runs the chosen continuous fan speed (EAC on)",
+      "G opens: blower stops unless another call needs it"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dc96sn/im-iod-2029d.pdf",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "id": "daikin-dr96sn",
+   "brands": [
+    "daikin",
+    "goodman"
+   ],
+   "brandName": "Daikin",
+   "series": "DR96SN / DR92SN / DD96SN",
+   "type": "furnace",
+   "kind": "92–96% single-stage multi-speed ECM condensing gas furnace (7-segment control)",
+   "prefixes": [
+    "DR96SN",
+    "DR92SN",
+    "DD96SN"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W closes; control runs its self-check",
+      "Control confirms the limit is closed and the pressure switch circuit is open",
+      "Gas valve relay/circuit check",
+      "Inducer starts",
+      "Pre-purge starts once the pressure switch closes",
+      "Igniter is energized after pre-purge",
+      "Gas valve opens after the igniter warm-up",
+      "Igniter turns off as soon as flame is sensed",
+      "Blower starts on heat speed after the heat on delay",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Heat blower on delay 30 s default (5–30 s)",
+      "Post-purge 15 s",
+      "Heat off delay 90 s default (30–180 s)"
+     ],
+     "source": "https://www.daikinac.com/docs/default-source/dd96sn/im-iod-2037b.pdf",
+     "page": 36
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y/Y1 (or Y1+G) closes; display 1AC",
+      "Compressor and condenser fan are energized",
+      "Blower starts on low cool speed after the cool on delay; EAC on",
+      "Y2 call shows 2AC and moves the blower to high cool speed",
+      "Call ends: compressor stops; cool fan off delay runs, then blower and EAC stop"
+     ],
+     "timings": [
+      "Cool on delay 7 s default (0–35 s)",
+      "Cool off delay 65 s default (0–120 s)"
+     ],
+     "source": "https://www.daikinac.com/docs/default-source/dd96sn/im-iod-2037b.pdf",
+     "page": 37
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G closes: blower runs the chosen continuous fan speed (EAC on)",
+      "G opens: blower stops unless another call needs it"
+     ],
+     "source": "https://www.daikinac.com/docs/default-source/dd96sn/im-iod-2037b.pdf",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "id": "goodman-gr9s80",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GR9S80 / AR9S80",
+   "type": "furnace",
+   "kind": "80% single-stage gas furnace (7-segment control, R-32 ready)",
+   "prefixes": [
+    "GR9S80",
+    "AR9S80"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W; display shows gh",
+      "Control checks the safety circuits",
+      "Inducer starts for the pre-purge; pressure switch closes",
+      "Igniter warm-up starts when pre-purge ends",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Blower starts on the chosen heat speed after the fixed on delay; EAC and HUM outputs on",
+      "Call ends: gas valve closes",
+      "Inducer post-purges, then stops; HUM output drops",
+      "Blower runs the heat off delay, then stops with EAC"
+     ],
+     "timings": [
+      "Pre-purge 30 s",
+      "Heat blower on delay 30 s (fixed)",
+      "Post-purge 30 s"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2039F.pdf",
+     "page": 18
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y1 (or Y1+G) closes; display 1AC",
+      "Compressor and condenser fan are energized",
+      "Blower starts on low cool speed after the cool on delay; EAC output closes",
+      "Y2 with Y1 shows 2AC and runs high cool speed",
+      "Call ends: compressor stops; blower and EAC stop after the cool fan off delay"
+     ],
+     "notes": "A Y2 call without Y1 is ignored.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2039F.pdf",
+     "page": 19
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries cause lockout",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2039F.pdf",
+     "page": 28
+    },
+    {
+     "name": "R-32 leak mitigation",
+     "steps": [
+      "Coil sensor detects R-32 above the set level; display shows EAL",
+      "Gas heat is shut down",
+      "Optional ventilation and alarm outputs are energized",
+      "Blower runs at maximum airflow",
+      "After the sensor clears, blower keeps running, then outputs drop and the furnace returns to normal"
+     ],
+     "timings": [
+      "Blower run-on after leak clears 5 min"
+     ],
+     "notes": "The A2L function is on by default and can be disabled or tested (A2u menu) at the control.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2039F.pdf",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "id": "goodman-gmes80",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GMES80 / AMES80",
+   "type": "furnace",
+   "kind": "80% single-stage multi-speed ECM gas furnace (LED control)",
+   "prefixes": [
+    "GMES80",
+    "AMES80"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W",
+      "Control checks the safety circuits",
+      "Inducer runs the pre-purge; pressure switch closes",
+      "Igniter warm-up starts after pre-purge",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Blower starts on high heat speed after the fixed on delay; EAC on",
+      "Call ends: gas valve closes",
+      "Inducer post-purges, then stops; HUM drops",
+      "Blower runs the heat off delay, then stops with EAC"
+     ],
+     "timings": [
+      "Pre-purge 30 s",
+      "Heat blower on delay 5 s (fixed)",
+      "Post-purge 30 s",
+      "Heat off delay 150 s factory (field adjustable)"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2019G.pdf",
+     "page": 16
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat closes R, Y and G",
+      "Control checks the safety circuits",
+      "Outdoor fan and compressor are energized",
+      "Blower starts on cool speed after the on delay; EAC on",
+      "Call ends: outdoor unit stops",
+      "Blower stops after the cool off delay; EAC off"
+     ],
+     "timings": [
+      "Cool blower on delay 6 s",
+      "Cool blower off delay 45 s"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2019G.pdf",
+     "page": 17
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Thermostat closes R to G",
+      "Control checks the safety circuits",
+      "Blower runs on low heat speed; EAC on",
+      "G opens: blower and EAC turn off"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2019G.pdf",
+     "page": 17
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries cause lockout",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2019G.pdf",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "id": "goodman-mes92-96",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GMES92 / GMES96 / GCES96 / AMES92",
+   "type": "furnace",
+   "kind": "92–96% single-stage multi-speed ECM condensing gas furnace (LED control)",
+   "prefixes": [
+    "GMES92",
+    "GMES96",
+    "GCES96",
+    "AMES92",
+    "AMES96"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W",
+      "Control checks the safety circuits",
+      "Inducer runs the pre-purge",
+      "Igniter warm-up starts once the pressure switch is closed",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Blower starts on heat speed after the on delay",
+      "Call ends: gas valve closes",
+      "Inducer post-purges, then stops; HUM drops",
+      "Blower runs the heat off delay, then stops; EAC off"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Heat blower on delay 30 s",
+      "Post-purge 15 s",
+      "Heat off delay 150 s factory"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2020J.pdf",
+     "page": 35
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Thermostat closes R to G",
+      "Control checks the safety circuits",
+      "Blower runs on heat speed; EAC terminal on",
+      "G opens: blower and EAC turn off"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2020J.pdf",
+     "page": 36
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries in one call cause lockout",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2020J.pdf",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "id": "goodman-rvt80",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GRVT80 / GDVT80",
+   "type": "furnace",
+   "kind": "80% two-stage variable-speed gas furnace (ComfortBridge, R-32 ready)",
+   "prefixes": [
+    "GRVT80",
+    "GDVT80",
+    "ARVT80",
+    "ADVT80"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "After power-up the control waits out a power-up delay before it accepts calls",
+      "W closes; control checks the safety circuits",
+      "Inducer runs on high speed for pre-purge",
+      "Inducer steps to low speed; low pressure switch is closed",
+      "Igniter warm-up begins",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Control keeps low fire or moves valve and inducer to high fire (first call after a power cycle runs high fire)",
+      "Blower starts on heat airflow after the on delay and ramps up; EAC on",
+      "High-to-low change: valve and inducer drop at once; blower stays at high heat airflow 30 s, then drops",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge then stops",
+      "Blower runs the heat off delay, then stops with EAC"
+     ],
+     "timings": [
+      "Power-up delay 3 min",
+      "Pre-purge 15 s (inducer high)",
+      "Post-purge 15 s",
+      "Gas heat fan on delay 30 s default",
+      "Gas heat fan off delay 90 s default"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2043B.pdf",
+     "page": 28
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat or communicating outdoor unit calls cooling",
+      "Blower starts after the cooling on delay and follows the selected airflow profile",
+      "Call ends: blower finishes the profile's off delay, then stops"
+     ],
+     "timings": [
+      "Cooling airflow on delay 5 s default",
+      "Cooling airflow off delay 60 s default",
+      "Profile D default: 50% for ½ min, 85% for about 7½ min, ½ min 50% off delay",
+      "Profile A: 1 min off delay at 100%"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2043B.pdf",
+     "page": 24
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries in one call cause lockout",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2043B.pdf",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "id": "goodman-rvt96",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GRVT96 / GDVT96",
+   "type": "furnace",
+   "kind": "96% two-stage variable-speed condensing gas furnace (ComfortBridge, R-32 ready)",
+   "prefixes": [
+    "GRVT96",
+    "GDVT96",
+    "ARVT96",
+    "ADVT96"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "After power-up the control waits out a power-up delay before it accepts calls",
+      "W closes; control checks the safety circuits",
+      "Inducer runs on high speed for pre-purge",
+      "Inducer steps to low speed; low pressure switch is closed",
+      "Igniter warm-up begins",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Control keeps low fire or moves valve and inducer to high fire (first call after a power cycle runs high fire)",
+      "Blower starts on heat airflow after the on delay and ramps up; EAC on",
+      "High-to-low change: valve and inducer drop at once; blower stays at high heat airflow 30 s, then drops",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge then stops",
+      "Blower runs the heat off delay, then stops with EAC"
+     ],
+     "timings": [
+      "Power-up delay 3 min",
+      "Pre-purge 15 s (inducer high)",
+      "Post-purge 15 s",
+      "Gas heat fan on delay 30 s default",
+      "Gas heat fan off delay 90 s default"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2044B.pdf",
+     "page": 43
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat or communicating outdoor unit calls cooling",
+      "Blower starts after the cooling on delay and follows the selected airflow profile",
+      "Call ends: blower finishes the profile's off delay, then stops"
+     ],
+     "timings": [
+      "Cooling airflow on delay 5 s default",
+      "Cooling airflow off delay 60 s default",
+      "Profile D default: 50% for ½ min, 85% for about 7½ min, ½ min 50% off delay",
+      "Profile A: 1 min off delay at 100%"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2044B.pdf",
+     "page": 38
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries in one call cause lockout",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2044B.pdf",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "id": "goodman-rvm97",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GRVM97 / GDVM97",
+   "type": "furnace",
+   "kind": "97% modulating variable-speed condensing gas furnace (ComfortBridge, R-32 ready)",
+   "prefixes": [
+    "GRVM97",
+    "GDVM97",
+    "ARVM97",
+    "ADVM97"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W closes; control checks the safety circuits",
+      "Inducer runs on high speed for pre-purge",
+      "Inducer steps to low speed; low pressure switch is closed",
+      "Igniter warm-up begins",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Valve and inducer modulate to the input the control asks for (first call after a power cycle runs high fire)",
+      "Blower starts on heat airflow after the on delay and ramps up; EAC on",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge then stops",
+      "Blower runs the heat off delay, then stops with EAC"
+     ],
+     "timings": [
+      "Pre-purge 15 s (inducer high)",
+      "Post-purge 15 s",
+      "Gas heat fan on delay 30 s default",
+      "Gas heat fan off delay 90 s default"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2045A.pdf",
+     "page": 43
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat or communicating outdoor unit calls cooling",
+      "Blower starts after the cooling on delay and follows the selected airflow profile",
+      "Call ends: blower finishes the profile's off delay, then stops"
+     ],
+     "timings": [
+      "Cooling airflow on delay 5 s default",
+      "Cooling airflow off delay 60 s default",
+      "Profile D default: 50% for ½ min, 85% for about 7½ min, ½ min 50% off delay",
+      "Profile A: 1 min off delay at 100%"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2045A.pdf",
+     "page": 39
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries in one call cause lockout",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2045A.pdf",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "id": "goodman-mvc80",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GMVC80 / GCVC80",
+   "type": "furnace",
+   "kind": "80% two-stage variable-speed gas furnace (ComfortBridge)",
+   "prefixes": [
+    "GMVC80",
+    "GCVC80",
+    "AMVC80",
+    "ACVC80"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "After power-up the control waits out a power-up delay before it accepts calls",
+      "W closes; control checks the safety circuits",
+      "Inducer runs on high speed for pre-purge",
+      "Inducer steps to low speed; low pressure switch is closed",
+      "Igniter warm-up begins",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Control keeps low fire or moves valve and inducer to high fire (first call after a power cycle runs high fire)",
+      "Blower starts on heat airflow after the on delay and ramps up; EAC on",
+      "High-to-low change: valve and inducer drop at once; blower stays at high heat airflow 30 s, then drops",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge then stops",
+      "Blower runs the heat off delay, then stops with EAC"
+     ],
+     "timings": [
+      "Power-up delay 3 min",
+      "Pre-purge 15 s (inducer high)",
+      "Post-purge 15 s",
+      "Gas heat fan on delay 30 s default",
+      "Gas heat fan off delay 90 s default"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2023E.pdf",
+     "page": 25
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat or communicating outdoor unit calls cooling",
+      "Blower starts after the cooling on delay and follows the selected airflow profile",
+      "Call ends: blower finishes the profile's off delay, then stops"
+     ],
+     "timings": [
+      "Cooling airflow on delay 5 s default",
+      "Cooling airflow off delay 60 s default",
+      "Profile D default: 50% for ½ min, 85% for about 7½ min, ½ min 50% off delay",
+      "Profile A: 1 min off delay at 100%"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2023E.pdf",
+     "page": 21
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries in one call cause lockout",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-2023E.pdf",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "id": "daikin-dr96tc",
+   "brands": [
+    "daikin",
+    "goodman"
+   ],
+   "brandName": "Daikin",
+   "series": "DR96TC / DD96TC",
+   "type": "furnace",
+   "kind": "96% two-stage variable-speed condensing gas furnace (ComfortBridge)",
+   "prefixes": [
+    "DR96TC",
+    "DD96TC"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "After power-up the control waits out a power-up delay before it accepts calls",
+      "W closes; control checks the safety circuits",
+      "Inducer runs on high speed for pre-purge",
+      "Inducer steps to low speed; low pressure switch is closed",
+      "Igniter warm-up begins",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Control keeps low fire or moves valve and inducer to high fire (first call after a power cycle runs high fire)",
+      "Blower starts on heat airflow after the on delay and ramps up; EAC on",
+      "High-to-low change: valve and inducer drop at once; blower stays at high heat airflow 30 s, then drops",
+      "Call ends: gas valve closes",
+      "Inducer runs post-purge then stops",
+      "Blower runs the heat off delay, then stops with EAC"
+     ],
+     "timings": [
+      "Power-up delay 3 min",
+      "Pre-purge 15 s (inducer high)",
+      "Post-purge 15 s",
+      "Gas heat fan on delay 30 s default",
+      "Gas heat fan off delay 90 s default"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dr96tc/im-iod-2044.pdf",
+     "page": 42
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat or communicating outdoor unit calls cooling",
+      "Blower starts after the cooling on delay and follows the selected airflow profile",
+      "Call ends: blower finishes the profile's off delay, then stops"
+     ],
+     "timings": [
+      "Cooling airflow on delay 5 s default",
+      "Cooling airflow off delay 60 s default",
+      "Profile D default: 50% for ½ min, 85% for about 7½ min, ½ min 50% off delay",
+      "Profile A: 1 min off delay at 100%"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dr96tc/im-iod-2044.pdf",
+     "page": 45
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries in one call cause lockout",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dr96tc/im-iod-2044.pdf",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "id": "daikin-dm96vc",
+   "brands": [
+    "daikin",
+    "goodman"
+   ],
+   "brandName": "Daikin",
+   "series": "DM96VC / DC96VC",
+   "type": "furnace",
+   "kind": "96% two-stage variable-speed condensing gas furnace (ComfortNet)",
+   "prefixes": [
+    "DM96VC",
+    "DC96VC"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls heat; control checks the safety circuits",
+      "Inducer runs on high speed for pre-purge",
+      "Inducer steps to low speed; low pressure switch is closed",
+      "Igniter warm-up begins",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Furnace runs low or high fire as the thermostat (or the control) calls",
+      "Blower starts on heat airflow after the on delay (airflow follows the firing rate); EAC on",
+      "Call ends: gas valve closes",
+      "Inducer post-purges; humidifier contacts open",
+      "Blower runs the heat off delay (30 s at high airflow first if last call was high), then ramps down to off"
+     ],
+     "timings": [
+      "Pre-purge 15 s (inducer high)",
+      "Heat blower on delay 30 s",
+      "Post-purge 15 s",
+      "Heat off delay 90/120/150/180 s (DIP)",
+      "Blower ramp-down 30 s after the off delay"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dm96vc/332784873.pdf",
+     "page": 46
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "R and Y1/G or Y2/G close; control checks the safety circuits",
+      "Outdoor fan and compressor start at the called speed",
+      "Blower follows the selected ramping profile; EAC on",
+      "Call ends: outdoor unit stops",
+      "Blower runs the profile's off delay, then stops with EAC"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dm96vc/332784873.pdf",
+     "page": 46
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "R and G close; control checks the safety circuits",
+      "Blower runs continuous fan airflow (25/50/75/100% by DIP on a conventional thermostat); EAC on; HUM dry contacts close",
+      "G opens: blower and EAC turn off"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dm96vc/332784873.pdf",
+     "page": 46
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries (or flame recycles) in one call cause lockout (E0)",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dm96vc/332784873.pdf",
+     "page": 49
+    }
+   ]
+  },
+  {
+   "id": "daikin-dm80vc",
+   "brands": [
+    "daikin",
+    "goodman"
+   ],
+   "brandName": "Daikin",
+   "series": "DM80VC / DC80VC",
+   "type": "furnace",
+   "kind": "80% two-stage variable-speed gas furnace (ComfortNet)",
+   "prefixes": [
+    "DM80VC",
+    "DC80VC"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls heat; control checks the safety circuits",
+      "Inducer runs on high speed for pre-purge",
+      "Inducer steps to low speed; low pressure switch is closed",
+      "Igniter warm-up begins",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Furnace runs low or high fire as the thermostat (or the control) calls",
+      "Blower starts on heat airflow after the on delay (airflow follows the firing rate); EAC on",
+      "Call ends: gas valve closes",
+      "Inducer post-purges; humidifier contacts open",
+      "Blower runs the heat off delay (30 s at high airflow first if last call was high), then ramps down to off"
+     ],
+     "timings": [
+      "Pre-purge 15 s (inducer high)",
+      "Heat blower on delay 30 s",
+      "Post-purge 15 s",
+      "Heat off delay 90/120/150/180 s (DIP)",
+      "Blower ramp-down 30 s after the off delay"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dm80vc/129869.pdf",
+     "page": 37
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "R and Y1/G or Y2/G close; control checks the safety circuits",
+      "Outdoor fan and compressor start at the called speed",
+      "Blower follows the selected ramping profile; EAC on",
+      "Call ends: outdoor unit stops",
+      "Blower runs the profile's off delay, then stops with EAC"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dm80vc/129869.pdf",
+     "page": 37
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "R and G close; control checks the safety circuits",
+      "Blower runs continuous fan airflow (25/50/75/100% by DIP on a conventional thermostat); EAC on; HUM dry contacts close",
+      "G opens: blower and EAC turn off"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dm80vc/129869.pdf",
+     "page": 37
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries (or flame recycles) in one call cause lockout (E0)",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dm80vc/129869.pdf",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "id": "daikin-dm97mc",
+   "brands": [
+    "daikin",
+    "goodman"
+   ],
+   "brandName": "Daikin",
+   "series": "DM97MC / DC97MC",
+   "type": "furnace",
+   "kind": "97% modulating variable-speed condensing gas furnace (ComfortNet)",
+   "prefixes": [
+    "DM97MC",
+    "DC97MC"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls heat; control checks the safety circuits",
+      "Inducer runs on high speed for pre-purge",
+      "Inducer steps to low speed; low pressure switch is closed",
+      "Igniter warm-up begins",
+      "Gas valve opens at the end of warm-up and burners light",
+      "Flame is proven; valve stays open only while flame is sensed",
+      "Inducer speed follows the heating demand and the gas valve modulates with it",
+      "Blower starts on heat airflow after the on delay (airflow follows the firing rate); EAC on",
+      "Call ends: gas valve closes",
+      "Inducer post-purges; humidifier contacts open",
+      "Blower runs the heat off delay (30 s at high airflow first if last call was high), then ramps down to off"
+     ],
+     "timings": [
+      "Pre-purge 15 s (inducer high)",
+      "Heat blower on delay 30 s",
+      "Post-purge 15 s",
+      "Heat off delay 90/120/150/180 s (DIP)",
+      "Blower ramp-down 30 s after the off delay"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dc97mc/im-iod-2007q.pdf",
+     "page": 47
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "R and Y1/G or Y2/G close; control checks the safety circuits",
+      "Outdoor fan and compressor start at the called speed",
+      "Blower follows the selected ramping profile; EAC on",
+      "Call ends: outdoor unit stops",
+      "Blower runs the profile's off delay, then stops with EAC"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dc97mc/im-iod-2007q.pdf",
+     "page": 47
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "R and G close; control checks the safety circuits",
+      "Blower runs continuous fan airflow (25/50/75/100% by DIP on a conventional thermostat); EAC on; HUM dry contacts close",
+      "G opens: blower and EAC turn off"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dc97mc/im-iod-2007q.pdf",
+     "page": 47
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Three failed ignition tries (or flame recycles) in one call cause lockout (E0)",
+      "Control resets itself after the lockout period"
+     ],
+     "timings": [
+      "3 ignition attempts",
+      "Auto-reset after 1 hour"
+     ],
+     "source": "https://daikincomfort.com/docs/default-source/dc97mc/im-iod-2007q.pdf",
+     "page": 49
+    }
+   ]
+  },
+  {
+   "id": "rheem-801t",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)801T",
+   "type": "furnace",
+   "kind": "80% single-stage gas furnace",
+   "prefixes": [
+    "R801T",
+    "U801T",
+    "W801T"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W closes; control checks the pressure switch is open",
+      "Inducer starts the pre-purge; pressure switch closes",
+      "After pre-purge the gas valve opens for the trial for ignition",
+      "Spark igniter lights the burners, then shuts off",
+      "Flame sensor must prove flame by the end of the trial",
+      "Main blower starts after the on delay",
+      "Call ends: gas valve closes and flame goes out",
+      "Inducer post-purges, then stops; pressure switch opens",
+      "Blower runs the heat off delay set on the DIP switches, then stops"
+     ],
+     "timings": [
+      "Pre-purge 30 s",
+      "Trial for ignition 8 s",
+      "Spark on up to 7 s after valve opens",
+      "Blower on about 20 s after ignition",
+      "Post-purge 10 s",
+      "Heat off delay 90 (factory)/120/160/180 s (DIP)",
+      "Cool/HP off delay 30 s (factory) or 45 s (DIP)"
+     ],
+     "notes": "Direct spark ignition; 7-segment display shows H in gas heat, C in cooling, F in continuous fan.",
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/R801T_92-24161-144-09_UP.pdf",
+     "page": 38
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame by the end of the trial: gas valve closes and the spark stops",
+      "Inducer stops and the control confirms the pressure switch has opened",
+      "Next try starts with a fresh pre-purge",
+      "After the fourth failed try the control goes into a one-hour soft lockout (codes 10 + 11)",
+      "Flame lost five times in one call also gives a one-hour lockout (10 + 13)",
+      "Limit open over 150 s is treated as a dead blower (61) and gives a one-hour lockout; the fourth time in one call is a hard lockout",
+      "Soft lockouts clear by cycling power, or by removing the heat call for 2–20 s"
+     ],
+     "timings": [
+      "4 ignition trials",
+      "Flame loss: 5 per call",
+      "Pressure switch not closed in 60 s: 5-minute soft lockout",
+      "One-hour soft lockout",
+      "Dead-blower limit time 150 s"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/R801T_92-24161-144-09_UP.pdf",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "id": "rheem-801sp",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)801S / (-)801P",
+   "type": "furnace",
+   "kind": "80% single-stage gas furnace",
+   "prefixes": [
+    "R801S",
+    "R801P",
+    "U801S",
+    "U801P",
+    "W801S",
+    "W801P"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W closes; control checks the pressure switch is open",
+      "Inducer starts the pre-purge; pressure switch closes",
+      "After pre-purge the gas valve opens for the trial for ignition",
+      "Spark igniter lights the burners, then shuts off",
+      "Flame sensor must prove flame by the end of the trial",
+      "Main blower starts after the on delay",
+      "Call ends: gas valve closes and flame goes out",
+      "Inducer post-purges, then stops; pressure switch opens",
+      "Blower runs the heat off delay set on the DIP switches, then stops"
+     ],
+     "timings": [
+      "Pre-purge 30 s",
+      "Trial for ignition 8 s",
+      "Spark on up to 7 s after valve opens",
+      "Blower on about 20 s after ignition",
+      "Post-purge 10 s",
+      "Heat off delay 90 (factory)/120/160/180 s (DIP)",
+      "Cool/HP off delay 30 s (factory) or 45 s (DIP)"
+     ],
+     "notes": "Direct spark ignition; 7-segment display shows H in gas heat, C in cooling, F in continuous fan.",
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/92-24161-142-15.pdf",
+     "page": 38
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame by the end of the trial: gas valve closes and the spark stops",
+      "Inducer stops and the control confirms the pressure switch has opened",
+      "Next try starts with a fresh pre-purge",
+      "After the fourth failed try the control goes into a one-hour soft lockout (codes 10 + 11)",
+      "Flame lost five times in one call also gives a one-hour lockout (10 + 13)",
+      "Limit open over 150 s is treated as a dead blower (61) and gives a one-hour lockout; the fourth time in one call is a hard lockout",
+      "Soft lockouts clear by cycling power, or by removing the heat call for 2–20 s"
+     ],
+     "timings": [
+      "4 ignition trials",
+      "Flame loss: 5 per call",
+      "Pressure switch not closed in 60 s: 5-minute soft lockout",
+      "One-hour soft lockout",
+      "Dead-blower limit time 150 s"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/92-24161-142-15.pdf",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "id": "rheem-95t",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)95T",
+   "type": "furnace",
+   "kind": "95% single-stage condensing gas furnace",
+   "prefixes": [
+    "R95T",
+    "U95T",
+    "W95T"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W closes; control checks the pressure switch is open",
+      "Inducer starts the pre-purge; pressure switch closes",
+      "After pre-purge the gas valve opens for the trial for ignition",
+      "Spark igniter lights the burners, then shuts off",
+      "Flame sensor must prove flame by the end of the trial",
+      "Main blower starts after the on delay",
+      "Call ends: gas valve closes and flame goes out",
+      "Inducer post-purges, then stops; pressure switch opens",
+      "Blower runs the heat off delay set on the DIP switches, then stops"
+     ],
+     "timings": [
+      "Pre-purge 30 s",
+      "Trial for ignition 8 s",
+      "Spark on up to 7 s after valve opens",
+      "Blower on about 20 s after ignition",
+      "Post-purge 10 s",
+      "Heat off delay 90 (factory)/120/160/180 s (DIP)",
+      "Cool/HP off delay 30 s (factory) or 45 s (DIP)"
+     ],
+     "notes": "Direct spark ignition; 7-segment display shows H in gas heat, C in cooling, F in continuous fan.",
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/R95T_92-24161-120-16.pdf",
+     "page": 86
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame by the end of the trial: gas valve closes and the spark stops",
+      "Inducer stops and the control confirms the pressure switch has opened",
+      "Next try starts with a fresh pre-purge",
+      "After the fourth failed try the control goes into a one-hour soft lockout (codes 10 + 11)",
+      "Flame lost five times in one call also gives a one-hour lockout (10 + 13)",
+      "Limit open over 150 s is treated as a dead blower (61) and gives a one-hour lockout; the fourth time in one call is a hard lockout",
+      "Soft lockouts clear by cycling power, or by removing the heat call for 2–20 s"
+     ],
+     "timings": [
+      "4 ignition trials",
+      "Flame loss: 5 per call",
+      "Pressure switch not closed in 60 s: 5-minute soft lockout",
+      "One-hour soft lockout",
+      "Dead-blower limit time 150 s"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/R95T_92-24161-120-16.pdf",
+     "page": 88
+    }
+   ]
+  },
+  {
+   "id": "rheem-92p",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)92P",
+   "type": "furnace",
+   "kind": "92% single-stage condensing gas furnace",
+   "prefixes": [
+    "R92P",
+    "U92P",
+    "W92P"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W closes; control checks the pressure switch is open",
+      "Inducer starts the pre-purge; pressure switch closes",
+      "After pre-purge the gas valve opens for the trial for ignition",
+      "Spark igniter lights the burners, then shuts off",
+      "Flame sensor must prove flame by the end of the trial",
+      "Main blower starts after the on delay",
+      "Call ends: gas valve closes and flame goes out",
+      "Inducer post-purges, then stops; pressure switch opens",
+      "Blower runs the heat off delay set on the DIP switches, then stops"
+     ],
+     "timings": [
+      "Pre-purge 30 s",
+      "Trial for ignition 8 s",
+      "Spark on up to 7 s after valve opens",
+      "Blower on about 20 s after ignition",
+      "Post-purge 10 s",
+      "Heat off delay 90 (factory)/120/160/180 s (DIP)",
+      "Cool/HP off delay 30 s (factory) or 45 s (DIP)"
+     ],
+     "notes": "Direct spark ignition; 7-segment display shows H in gas heat, C in cooling, F in continuous fan.",
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/R92P_92-24161-118-16.pdf",
+     "page": 86
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame by the end of the trial: gas valve closes and the spark stops",
+      "Inducer stops and the control confirms the pressure switch has opened",
+      "Next try starts with a fresh pre-purge",
+      "After the fourth failed try the control goes into a one-hour soft lockout (codes 10 + 11)",
+      "Flame lost five times in one call also gives a one-hour lockout (10 + 13)",
+      "Limit open over 150 s is treated as a dead blower (61) and gives a one-hour lockout; the fourth time in one call is a hard lockout",
+      "Soft lockouts clear by cycling power, or by removing the heat call for 2–20 s"
+     ],
+     "timings": [
+      "4 ignition trials",
+      "Flame loss: 5 per call",
+      "Pressure switch not closed in 60 s: 5-minute soft lockout",
+      "One-hour soft lockout",
+      "Dead-blower limit time 150 s"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/R92P_92-24161-118-16.pdf",
+     "page": 88
+    }
+   ]
+  },
+  {
+   "id": "rheem-96t",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)96T",
+   "type": "furnace",
+   "kind": "96% two-stage condensing gas furnace",
+   "prefixes": [
+    "R96T",
+    "U96T",
+    "W96T"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W (or a communicated heat call) starts; control checks both pressure switches are open",
+      "Inducer runs the pre-purge on high stage; low and high pressure switches close",
+      "After pre-purge the gas valve opens on high stage for the trial for ignition",
+      "Spark lights the burners; flame must be proven by the end of the trial",
+      "After the stabilisation delay the valve goes to the called stage (low or high)",
+      "Main blower starts on the matching low or high heat airflow",
+      "Call ends: gas valve closes",
+      "Inducer post-purges, then stops",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Pre-purge 30 s (inducer high)",
+      "Trial for ignition 8 s",
+      "Spark on up to 7 s after valve opens",
+      "Stage set and blower on 20 s after flame",
+      "Post-purge 10 s",
+      "Heat off delay 90 (factory)/120/160/180 s (DIP, legacy mode)"
+     ],
+     "notes": "Direct spark ignition.",
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/R96T_92-24161-157-04.pdf",
+     "page": 87
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame by the end of the trial: gas valve closes and the spark stops",
+      "Inducer stops and the control confirms the pressure switch has opened",
+      "Next try starts with a fresh pre-purge",
+      "After the fourth failed try the control goes into a one-hour soft lockout (codes 10 + 11)",
+      "Flame lost five times in one call also gives a one-hour lockout (10 + 13)",
+      "Limit open over 150 s is treated as a dead blower (61) and gives a one-hour lockout; the fourth time in one call is a hard lockout",
+      "Soft lockouts clear by cycling power, or by removing the heat call for 2–20 s"
+     ],
+     "timings": [
+      "4 ignition trials",
+      "Flame loss: 5 per call",
+      "Pressure switch not closed in 60 s: 5-minute soft lockout",
+      "One-hour soft lockout",
+      "Dead-blower limit time 150 s"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/R96T_92-24161-157-04.pdf",
+     "page": 89
+    }
+   ]
+  },
+  {
+   "id": "rheem-96v",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)96V",
+   "type": "furnace",
+   "kind": "96% two-stage communicating condensing gas furnace (EcoNet)",
+   "prefixes": [
+    "R96V",
+    "U96V",
+    "W96V"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W (or a communicated heat call) starts; control checks both pressure switches are open",
+      "Inducer runs the pre-purge on high stage; low and high pressure switches close",
+      "After pre-purge the gas valve opens on high stage for the trial for ignition",
+      "Spark lights the burners; flame must be proven by the end of the trial",
+      "After the stabilisation delay the valve goes to the called stage (low or high)",
+      "Main blower starts on the matching low or high heat airflow",
+      "Call ends: gas valve closes",
+      "Inducer post-purges, then stops",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Pre-purge 30 s (inducer high)",
+      "Trial for ignition 8 s",
+      "Spark on up to 7 s after valve opens",
+      "Stage set and blower on 20 s after flame",
+      "Post-purge 10 s",
+      "Heat off delay 90 (factory)/120/160/180 s (DIP, legacy mode)"
+     ],
+     "notes": "Communicating (EcoNet) or legacy 24 V thermostat. Direct spark ignition.",
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/(-)96V_92-24161-124-12.pdf",
+     "page": 83
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame by the end of the trial: gas valve closes and the spark stops",
+      "Inducer stops and the control confirms the pressure switch has opened",
+      "Next try starts with a fresh pre-purge",
+      "After the fourth failed try the control goes into a one-hour soft lockout (codes 10 + 11)",
+      "Flame lost five times in one call also gives a one-hour lockout (10 + 13)",
+      "Limit open over 150 s is treated as a dead blower (61) and gives a one-hour lockout; the fourth time in one call is a hard lockout",
+      "Soft lockouts clear by cycling power, or by removing the heat call for 2–20 s"
+     ],
+     "timings": [
+      "4 ignition trials",
+      "Flame loss: 5 per call",
+      "Pressure switch not closed in 60 s: 5-minute soft lockout",
+      "One-hour soft lockout",
+      "Dead-blower limit time 150 s"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/(-)96V_92-24161-124-12.pdf",
+     "page": 93
+    }
+   ]
+  },
+  {
+   "id": "rheem-802v",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)802V",
+   "type": "furnace",
+   "kind": "80% two-stage communicating gas furnace (EcoNet)",
+   "prefixes": [
+    "R802V",
+    "U802V",
+    "W802V"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W (or a communicated heat call) starts; control checks both pressure switches are open",
+      "Inducer runs the pre-purge on high stage; low and high pressure switches close",
+      "Inducer shifts to low speed",
+      "After pre-purge the gas valve opens on low stage for the trial for ignition",
+      "Spark lights the burners; flame must be proven by the end of the trial",
+      "After the stabilisation delay the valve goes to the called stage (low or high)",
+      "Main blower starts on the matching low or high heat airflow",
+      "Call ends: gas valve closes",
+      "Inducer post-purges, then stops",
+      "Blower runs the heat off delay, then stops"
+     ],
+     "timings": [
+      "Pre-purge 30 s (inducer high)",
+      "Trial for ignition 8 s",
+      "Spark on up to 7 s after valve opens",
+      "Stage set and blower on 20 s after flame",
+      "Post-purge 10 s",
+      "Heat off delay 90 (factory)/120/160/180 s (DIP, legacy mode)"
+     ],
+     "notes": "Communicating (EcoNet) or legacy 24 V thermostat. Direct spark ignition.",
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/R802V_92-24161-148-07_UP.pdf",
+     "page": 35
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame by the end of the trial: gas valve closes and the spark stops",
+      "Inducer stops and the control confirms the pressure switch has opened",
+      "Next try starts with a fresh pre-purge",
+      "After the fourth failed try the control goes into a one-hour soft lockout (codes 10 + 11)",
+      "Flame lost five times in one call also gives a one-hour lockout (10 + 13)",
+      "Limit open over 150 s is treated as a dead blower (61) and gives a one-hour lockout; the fourth time in one call is a hard lockout",
+      "Soft lockouts clear by cycling power, or by removing the heat call for 2–20 s"
+     ],
+     "timings": [
+      "4 ignition trials",
+      "Flame loss: 5 per call",
+      "Pressure switch not closed in 60 s: 5-minute soft lockout",
+      "One-hour soft lockout",
+      "Dead-blower limit time 150 s"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/R802V_92-24161-148-07_UP.pdf",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "id": "rheem-98v",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)98V",
+   "type": "furnace",
+   "kind": "98% modulating communicating condensing gas furnace (EcoNet)",
+   "prefixes": [
+    "R98V",
+    "U98V",
+    "W98V"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Heat call starts; on the first call after power-up (and periodically) the control runs a cold calibration, ramping the inducer until each pressure switch closes; display shows CL",
+      "Control runs the pre-purge with the valve commanded to 100%",
+      "Spark trial for ignition; flame sensor proves flame",
+      "Furnace holds 100% input during the warm-up; if calibrating, it then learns each switch's warm RPM at 100%, 65% and 40%",
+      "Main blower starts after its on delay",
+      "Steady heat: inducer and valve modulate to the demand; blower airflow follows the firing rate",
+      "Call ends: gas valve closes",
+      "Inducer post-purges",
+      "Blower runs the off delay at the last airflow, then stops (or switches to cooling airflow if a Y call is present)"
+     ],
+     "timings": [
+      "Calibration about 9.5 min (first call after power-up, then every 1000 calls)",
+      "Pre-purge 30 s at the calibrated high-switch inducer speed",
+      "Trial for ignition 7–8 s (spark)",
+      "Warm-up 2 min at 100% after cold calibration",
+      "Blower on 22 s after the ignition trial starts",
+      "Post-purge 28 s at mid-fire speed",
+      "Heat off delay 90 s (SW17 off) or 120 s (SW17 on)"
+     ],
+     "notes": "Modulating gas valve with inducer RPM calibrated against low, mid and high pressure switches.",
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/98V_92-24161-159-03_Upflow.pdf",
+     "page": 62
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame by the end of the trial: gas valve closes and the spark stops",
+      "Inducer stops and the control confirms the pressure switch has opened",
+      "Next try starts with a fresh pre-purge",
+      "After the fourth failed try the control goes into a one-hour soft lockout (codes 10 + 11)",
+      "Flame lost five times in one call also gives a one-hour lockout (10 + 13)",
+      "Limit open over 150 s is treated as a dead blower (61) and gives a one-hour lockout; the fourth time in one call is a hard lockout",
+      "Soft lockouts clear by cycling power, or by removing the heat call for 2–20 s"
+     ],
+     "timings": [
+      "4 ignition trials",
+      "Flame loss: 5 per call",
+      "Pressure switch not closed in 60 s: 5-minute soft lockout",
+      "One-hour soft lockout",
+      "Dead-blower limit time 150 s"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/98V_92-24161-159-03_Upflow.pdf",
+     "page": 73
+    }
+   ]
+  },
+  {
+   "id": "rheem-97v",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)97V",
+   "type": "furnace",
+   "kind": "97% modulating communicating condensing gas furnace (EcoNet)",
+   "prefixes": [
+    "R97V",
+    "U97V",
+    "W97V"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Heat call starts; on the first call after power-up (and periodically) the control runs a cold calibration, ramping the inducer until each pressure switch closes; display shows CL",
+      "Control runs the pre-purge with the valve commanded to 100%",
+      "Spark trial for ignition; flame sensor proves flame",
+      "Furnace holds 100% input during the warm-up; if calibrating, it then learns each switch's warm RPM at 100%, 65% and 40%",
+      "Main blower starts after its on delay",
+      "Steady heat: inducer and valve modulate to the demand; blower airflow follows the firing rate",
+      "Call ends: gas valve closes",
+      "Inducer post-purges",
+      "Blower runs the off delay at the last airflow, then stops (or switches to cooling airflow if a Y call is present)"
+     ],
+     "timings": [
+      "Calibration failure: 5-minute wait, then retry",
+      "Pre-purge 30 s at the calibrated high-switch inducer speed",
+      "Trial for ignition 7–8 s (spark)",
+      "Warm-up 2 min at 100% after cold calibration",
+      "Blower on 22 s after the ignition trial starts"
+     ],
+     "notes": "Modulating gas valve with inducer RPM calibrated against low, mid and high pressure switches.",
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Gas_Furnace/IO/97V_UP_92-24161-126-04.pdf",
+     "page": 63
+    }
+   ]
+  },
+  {
+   "id": "york-tm9e",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "TM9E",
+   "type": "furnace",
+   "kind": "96% single-stage PSC condensing gas furnace",
+   "prefixes": [
+    "TM9E"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W",
+      "Inducer starts; pressure switch(es) close once combustion airflow is proven",
+      "Igniter warm-up",
+      "Gas valve opens and burners light; flame sensor starts sensing",
+      "Blower starts after its on delay once flame is proven",
+      "Call ends: igniter circuit and gas valve drop; flames go out",
+      "Inducer post-purges",
+      "Blower runs the fan-off delay, then stops"
+     ],
+     "timings": [
+      "Igniter warm-up 17 s",
+      "Blower on 30 s after gas valve opens",
+      "Inducer post-purge 15 s",
+      "Heat fan-off delay 60/90/120/180 s, factory 120 s"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9e_installguide.pdf",
+     "page": 33
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat closes R, Y and G",
+      "Blower runs on the cool speed tap (low cool on Y1, high cool on Y1+Y2 where two-stage)",
+      "Call ends: blower runs the fixed off delay, then stops"
+     ],
+     "timings": [
+      "Cool fan-off 60 s (fixed)"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9e_installguide.pdf",
+     "page": 33
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Fan switch ON closes R to G",
+      "Blower runs continuously on the speed connected to/selected for G"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9e_installguide.pdf",
+     "page": 33
+    },
+    {
+     "name": "Flame loss / retry / lockout",
+     "steps": [
+      "No flame within the trial time after the valve opens: valve closes and a retry starts",
+      "Flame lost for 2 s during the stabilisation period also starts a retry",
+      "Retry: inducer runs an inter-purge and the igniter warms up longer",
+      "A flame held over 10 s on a retry clears the retry counter",
+      "Three retries in one call: furnace shuts down for 1 hour, then starts a normal cycle if still calling",
+      "Flame lost during a run: valve closes and the control recycles after an inter-purge; after five recycles it locks out",
+      "Power loss of 50 ms or more drops the gas valve; ignition restarts when power returns"
+     ],
+     "timings": [
+      "Ignition trial 7 s",
+      "Stabilisation period 10 s",
+      "Inter-purge 15 s",
+      "Retry igniter warm-up 27 s",
+      "3 retries then 1 h lockout",
+      "5 recycles then 60 min lockout"
+     ],
+     "notes": "Limit tripping five times in a call also gives a 1 h soft lockout; a limit open more than 5 min is treated as a failed blower (hard lockout, cycle power).",
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9e_installguide.pdf",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "id": "york-tm9y",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "TM9Y",
+   "type": "furnace",
+   "kind": "96% two-stage ECM condensing gas furnace",
+   "prefixes": [
+    "TM9Y"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W",
+      "Inducer starts; pressure switch(es) close once combustion airflow is proven",
+      "Igniter warm-up",
+      "Gas valve opens and burners light; flame sensor starts sensing",
+      "Ignition is at high fire; after 10 s the furnace drops to low fire unless W2 is calling",
+      "Blower starts after its on delay once flame is proven",
+      "Call ends: igniter circuit and gas valve drop; flames go out",
+      "Inducer post-purges",
+      "Blower runs the fan-off delay, then stops"
+     ],
+     "timings": [
+      "Igniter warm-up 17 s",
+      "Blower on 30 s after gas valve opens",
+      "Inducer post-purge 15 s",
+      "Heat fan-off delay set by the fan-off delay DIP switches",
+      "High fire 10 s at light-off"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9y_installguide.pdf",
+     "page": 34
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat closes R, Y and G",
+      "Blower runs on the cool speed tap (low cool on Y1, high cool on Y1+Y2 where two-stage)",
+      "Call ends: blower runs the fixed off delay, then stops"
+     ],
+     "timings": [
+      "Cool fan-off 60 s (fixed)"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9y_installguide.pdf",
+     "page": 34
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Fan switch ON closes R to G",
+      "Blower runs continuously on the speed connected to/selected for G"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9y_installguide.pdf",
+     "page": 34
+    },
+    {
+     "name": "Flame loss / retry / lockout",
+     "steps": [
+      "No flame within the trial time after the valve opens: valve closes and a retry starts",
+      "Flame lost for 2 s during the stabilisation period also starts a retry",
+      "Retry: inducer runs an inter-purge and the igniter warms up longer",
+      "A flame held over 10 s on a retry clears the retry counter",
+      "Three retries in one call: furnace shuts down for 1 hour, then starts a normal cycle if still calling",
+      "Flame lost during a run: valve closes and the control recycles after an inter-purge; after five recycles it locks out",
+      "Power loss of 50 ms or more drops the gas valve; ignition restarts when power returns"
+     ],
+     "timings": [
+      "Ignition trial 7 s",
+      "Stabilisation period 10 s",
+      "Inter-purge 15 s",
+      "Retry igniter warm-up 27 s",
+      "3 retries then 1 h lockout",
+      "5 recycles then 60 min lockout"
+     ],
+     "notes": "Limit tripping five times in a call also gives a 1 h soft lockout; a limit open more than 5 min is treated as a failed blower (hard lockout, cycle power).",
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9y_installguide.pdf",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "id": "york-tg8s",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "TG8S / TGLS",
+   "type": "furnace",
+   "kind": "80% single-stage gas furnace",
+   "prefixes": [
+    "TG8S",
+    "TGLS"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W",
+      "Inducer starts; pressure switch(es) close once combustion airflow is proven",
+      "Igniter warm-up",
+      "Gas valve opens and burners light; flame sensor starts sensing",
+      "Blower starts after its on delay once flame is proven",
+      "Call ends: igniter circuit and gas valve drop; flames go out",
+      "Inducer post-purges",
+      "Blower runs the fan-off delay, then stops"
+     ],
+     "timings": [
+      "Igniter warm-up 17 s",
+      "Blower on 30 s after gas valve opens",
+      "Inducer post-purge 15 s",
+      "Heat fan-off delay 60/90/120/180 s, factory 120 s"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/TG8S_Install.pdf",
+     "page": 26
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat closes R, Y and G",
+      "Blower runs on the cool speed tap (low cool on Y1, high cool on Y1+Y2 where two-stage)",
+      "Call ends: blower runs the fixed off delay, then stops"
+     ],
+     "timings": [
+      "Cool fan-off 60 s (fixed)"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/TG8S_Install.pdf",
+     "page": 26
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Fan switch ON closes R to G",
+      "Blower runs continuously on the speed connected to/selected for G"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/TG8S_Install.pdf",
+     "page": 26
+    },
+    {
+     "name": "Flame loss / retry / lockout",
+     "steps": [
+      "No flame within the trial time after the valve opens: valve closes and a retry starts",
+      "Flame lost for 2 s during the stabilisation period also starts a retry",
+      "Retry: inducer runs an inter-purge and the igniter warms up longer",
+      "A flame held over 10 s on a retry clears the retry counter",
+      "Three retries in one call: furnace shuts down for 1 hour, then starts a normal cycle if still calling",
+      "Flame lost during a run: valve closes and the control recycles after an inter-purge; after five recycles it locks out",
+      "Power loss of 50 ms or more drops the gas valve; ignition restarts when power returns"
+     ],
+     "timings": [
+      "Ignition trial 7 s",
+      "Stabilisation period 10 s",
+      "Inter-purge 15 s",
+      "Retry igniter warm-up 27 s",
+      "3 retries then 1 h lockout",
+      "5 recycles then 60 min lockout"
+     ],
+     "notes": "Limit tripping five times in a call also gives a 1 h soft lockout; a limit open more than 5 min is treated as a failed blower (hard lockout, cycle power).",
+     "source": "https://www.yorknow.com/pub/media/documentation/TG8S_Install.pdf",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "id": "york-tg9s",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "TG9S",
+   "type": "furnace",
+   "kind": "95.5% single-stage condensing gas furnace",
+   "prefixes": [
+    "TG9S"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W",
+      "Inducer starts; pressure switch(es) close once combustion airflow is proven",
+      "Igniter warm-up",
+      "Gas valve opens and burners light; flame sensor starts sensing",
+      "Blower starts after its on delay once flame is proven",
+      "Call ends: igniter circuit and gas valve drop; flames go out",
+      "Inducer post-purges",
+      "Blower runs the fan-off delay, then stops"
+     ],
+     "timings": [
+      "Igniter warm-up 17 s",
+      "Blower on 30 s after gas valve opens",
+      "Inducer post-purge 15 s",
+      "Heat fan-off delay 60/90/120/180 s, factory 120 s"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/TG9S_Install.pdf",
+     "page": 38
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat closes R, Y and G",
+      "Blower runs on the cool speed tap (low cool on Y1, high cool on Y1+Y2 where two-stage)",
+      "Call ends: blower runs the fixed off delay, then stops"
+     ],
+     "timings": [
+      "Cool fan-off 60 s (fixed)"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/TG9S_Install.pdf",
+     "page": 38
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Fan switch ON closes R to G",
+      "Blower runs continuously on the speed connected to/selected for G"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/TG9S_Install.pdf",
+     "page": 38
+    },
+    {
+     "name": "Flame loss / retry / lockout",
+     "steps": [
+      "No flame within the trial time after the valve opens: valve closes and a retry starts",
+      "Flame lost for 2 s during the stabilisation period also starts a retry",
+      "Retry: inducer runs an inter-purge and the igniter warms up longer",
+      "A flame held over 10 s on a retry clears the retry counter",
+      "Three retries in one call: furnace shuts down for 1 hour, then starts a normal cycle if still calling",
+      "Flame lost during a run: valve closes and the control recycles after an inter-purge; after five recycles it locks out",
+      "Power loss of 50 ms or more drops the gas valve; ignition restarts when power returns"
+     ],
+     "timings": [
+      "Ignition trial 7 s",
+      "Stabilisation period 10 s",
+      "Inter-purge 15 s",
+      "Retry igniter warm-up 27 s",
+      "3 retries then 1 h lockout",
+      "5 recycles then 60 min lockout"
+     ],
+     "notes": "Limit tripping five times in a call also gives a 1 h soft lockout; a limit open more than 5 min is treated as a failed blower (hard lockout, cycle power).",
+     "source": "https://www.yorknow.com/pub/media/documentation/TG9S_Install.pdf",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "id": "york-tm8x",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "TM8X / TMLX",
+   "type": "furnace",
+   "kind": "80% single-stage multi-speed ECM gas furnace",
+   "prefixes": [
+    "TM8X",
+    "TMLX"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W",
+      "Inducer starts; pressure switch(es) close once combustion airflow is proven",
+      "Igniter warm-up",
+      "Gas valve opens and burners light; flame sensor starts sensing",
+      "Blower starts after its on delay once flame is proven",
+      "Call ends: igniter circuit and gas valve drop; flames go out",
+      "Inducer post-purges",
+      "Blower runs the fan-off delay, then stops"
+     ],
+     "timings": [
+      "Igniter warm-up 17 s",
+      "Blower on 30 s after gas valve opens",
+      "Inducer post-purge 15 s",
+      "Heat fan-off delay 60/90/120/180 s, factory 120 s"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/TM8X_Install.pdf",
+     "page": 22
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat closes R, Y and G",
+      "Blower runs on the cool speed tap (low cool on Y1, high cool on Y1+Y2 where two-stage)",
+      "Call ends: blower runs the fixed off delay, then stops"
+     ],
+     "timings": [
+      "Cool fan-off 60 s (fixed)"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/TM8X_Install.pdf",
+     "page": 22
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Fan switch ON closes R to G",
+      "Blower runs continuously on the speed connected to/selected for G"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/TM8X_Install.pdf",
+     "page": 22
+    },
+    {
+     "name": "Flame loss / retry / lockout",
+     "steps": [
+      "No flame within the trial time after the valve opens: valve closes and a retry starts",
+      "Flame lost for 2 s during the stabilisation period also starts a retry",
+      "Retry: inducer runs an inter-purge and the igniter warms up longer",
+      "A flame held over 10 s on a retry clears the retry counter",
+      "Three retries in one call: furnace shuts down for 1 hour, then starts a normal cycle if still calling",
+      "Flame lost during a run: valve closes and the control recycles after an inter-purge; after five recycles it locks out",
+      "Power loss of 50 ms or more drops the gas valve; ignition restarts when power returns"
+     ],
+     "timings": [
+      "Ignition trial 7 s",
+      "Stabilisation period 10 s",
+      "Inter-purge 15 s",
+      "Retry igniter warm-up 27 s",
+      "3 retries then 1 h lockout",
+      "5 recycles then 60 min lockout"
+     ],
+     "notes": "Limit tripping five times in a call also gives a 1 h soft lockout; a limit open more than 5 min is treated as a failed blower (hard lockout, cycle power).",
+     "source": "https://www.yorknow.com/pub/media/documentation/TM8X_Install.pdf",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "id": "york-tm9v",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "TM9V",
+   "type": "furnace",
+   "kind": "96% two-stage variable-speed condensing gas furnace",
+   "prefixes": [
+    "TM9V"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W",
+      "Inducer starts; pressure switches close once combustion airflow is proven",
+      "Igniter warm-up",
+      "Gas valve opens at high fire and burners light",
+      "After 10 s of flame with no W2 signal the control drops to low fire",
+      "Blower starts after its on delay once flame is proven and ramps per the delay profile",
+      "Call ends: gas valve drops; flames go out",
+      "Inducer post-purges",
+      "Blower runs the BLOWER OFF DELAY setting, then ramps down"
+     ],
+     "timings": [
+      "Igniter warm-up 17 s",
+      "Blower on 30 s after gas valve opens",
+      "High fire 10 s at light-off",
+      "Inducer post-purge 15 s",
+      "Airflow ramp 30 s between speeds"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9v_installguide.pdf",
+     "page": 36
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat closes R, Y and G",
+      "Blower runs low cool airflow on Y1, high cool on Y1+Y2, shaped by the DELAY tap profile",
+      "Humidistat (HUM STAT = YES) cuts cooling airflow 15% on high humidity",
+      "Call ends: blower finishes the profile's off ramp"
+     ],
+     "timings": [
+      "Cool fan-off 60 s (fixed)",
+      "Tap A (default): 30 s ramp up and 30 s ramp down",
+      "Tap B humid: 50% for 2 min, 82% for 5 min, then 100%",
+      "Tap C dry: 100%, then 50% for 60 s at the end",
+      "Tap D normal: 63% for 90 s, then 100%; 63% for 30 s at the end"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9v_installguide.pdf",
+     "page": 36
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Fan switch ON: blower runs continuously",
+      "Speed is a share of the COOL/ADJ airflow set on the FAN SPEED tap"
+     ],
+     "timings": [
+      "H = 100%, M = 70%, L = 40% (shipped on L)"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9v_installguide.pdf",
+     "page": 36
+    },
+    {
+     "name": "Flame loss / retry / lockout",
+     "steps": [
+      "No flame within the trial time after the valve opens: valve closes and a retry starts",
+      "Flame lost for 2 s during the stabilisation period also starts a retry",
+      "Retry: inducer runs an inter-purge and the igniter warms up longer",
+      "A flame held over 10 s on a retry clears the retry counter",
+      "Three retries in one call: furnace shuts down for 1 hour, then starts a normal cycle if still calling",
+      "Flame lost during a run: valve closes and the control recycles after an inter-purge; after five recycles it locks out",
+      "Power loss of 50 ms or more drops the gas valve; ignition restarts when power returns"
+     ],
+     "timings": [
+      "Ignition trial 7 s",
+      "Stabilisation period 10 s",
+      "Inter-purge 15 s",
+      "Retry igniter warm-up 27 s",
+      "3 retries then 1 h lockout",
+      "5 recycles then 60 min lockout"
+     ],
+     "notes": "Limit tripping five times in a call also gives a 1 h soft lockout; a limit open more than 5 min is treated as a failed blower (hard lockout, cycle power).",
+     "source": "https://www.yorknow.com/pub/media/documentation/tm9v_installguide.pdf",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "id": "york-tm8v",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "TM8V / TMLV",
+   "type": "furnace",
+   "kind": "80% two-stage variable-speed gas furnace",
+   "prefixes": [
+    "TM8V",
+    "TMLV"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls heat; inducer starts and comes up to speed",
+      "Hot surface igniter glows for the warm-up",
+      "Ignition module opens the main gas valve",
+      "Burners light at high fire; drops to low fire if only low fire is called",
+      "Supply blower starts after flame is established",
+      "Single-stage thermostat: staging jumper moves low to high fire after the set time (OFF = low fire only)",
+      "Call ends: valve closes; blower runs the fan-off delay"
+     ],
+     "timings": [
+      "Igniter warm-up about 17 s",
+      "Blower on about 30 s after flame",
+      "Staging jumper 10 / 15 / 20 min or OFF",
+      "Heat fan-off delay 60/90/120/180 s, factory 120 s"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm8v_installguide.pdf",
+     "page": 21
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat closes R, Y and G",
+      "Blower runs LOW COOL on Y1, HI COOL on Y1+Y2, shaped by the DELAY tap profile",
+      "Humidistat jumper YES cuts cooling airflow 15% on high humidity",
+      "Call ends: blower runs the off delay/profile, then stops"
+     ],
+     "timings": [
+      "Cool fan-off 60 s (fixed)",
+      "Tap A (default): 30 s ramps",
+      "Tap B humid: 50% 2 min, 82% 5 min, then 100%",
+      "Tap C dry: 50% for 60 s at the end",
+      "Tap D normal: 63% for 90 s; 63% for 30 s at the end"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm8v_installguide.pdf",
+     "page": 25
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Fan switch ON: blower runs continuously at the FAN SPEED jumper share of cooling airflow"
+     ],
+     "timings": [
+      "L = 40%, M = 70%, H = 100%"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm8v_installguide.pdf",
+     "page": 25
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Flame not established in three trials: control flashes 7 red and soft-locks",
+      "Limit opening five times in a call: 1 h soft lockout",
+      "Limit open over 5 min: treated as failed blower, hard lockout (cycle power)",
+      "Soft lockout resets itself after one hour"
+     ],
+     "timings": [
+      "3 ignition trials",
+      "Soft lockout 1 h"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/tm8v_installguide.pdf",
+     "page": 27
+    }
+   ]
+  },
+  {
+   "id": "york-yp9c",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "YP9C / TP9C",
+   "type": "furnace",
+   "kind": "98% modulating variable-speed condensing gas furnace",
+   "prefixes": [
+    "YP9C",
+    "TP9C"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W; control works out a firing rate from the thermostat and past demand",
+      "Inducer ramps up until the pressure switch and board pressure sensor prove airflow",
+      "Hot surface igniter is energized",
+      "After warm-up the gas valve opens and burners light",
+      "Blower starts on low speed once flame is sensed",
+      "Furnace fires at 70% briefly, then drops to minimum (35%)",
+      "Firing rate rises gradually toward 100% if the thermostat stays unsatisfied",
+      "Thermostat opens: control recalculates; if demand is above minimum the burners keep firing at a reduced rate, otherwise they shut off at once",
+      "After the burners stop, the blower runs until the supply-air sensor sees the air cool down"
+     ],
+     "timings": [
+      "Igniter warm-up 17–20 s",
+      "Light-off 70% for 30–45 s, then 35% minimum",
+      "Blower run-on after burner off about 30–90 s (supply-air sensor)"
+     ],
+     "notes": "The wall thermostat does not simply switch the burner: the furnace may keep firing during part of the thermostat off cycle.",
+     "source": "https://www.yorknow.com/pub/media/documentation/yp9c_installguide.pdf",
+     "page": 36
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "The ignition control makes three attempts to light, then locks out"
+     ],
+     "timings": [
+      "3 ignition attempts"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/yp9c_installguide.pdf",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "id": "allied-a801e",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A801E (A80UH1E / 80G1UHE)",
+   "type": "furnace",
+   "kind": "80% single-stage gas furnace",
+   "prefixes": [
+    "A80UH1E",
+    "A80DF1E",
+    "80G1UHE"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls heat; combustion air inducer starts",
+      "Pressure switch proves the inducer",
+      "Pre-purge, then the hot surface igniter is energized",
+      "After the warm-up the gas valve opens and the trial for ignition begins",
+      "Burners light and the flame sensor proves flame",
+      "Indoor blower starts after its fixed on delay",
+      "Call ends: gas valve closes; blower runs the fan off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Trial for ignition 4 s",
+      "Blower on 45 s after the gas valve opens (fixed)",
+      "Heat fan off 60/90/120/180 s (jumper), factory 90 s"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A801E-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 29
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame on the first trial: control repeats the warm-up and trial four more times",
+      "Then the gas valve is locked out",
+      "Control starts the sequence again by itself after 60 minutes",
+      "To skip the wait, turn the thermostat from Heat to Off and back to Heat"
+     ],
+     "timings": [
+      "5 ignition trials in total",
+      "Auto-restart after 60 min"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A801E-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "id": "allied-a801ek",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A801EK (A80UH1EK / 80G1UHELK)",
+   "type": "furnace",
+   "kind": "80% single-stage constant-torque gas furnace",
+   "prefixes": [
+    "A80UH1EK",
+    "80G1UHEK",
+    "80G1UHELK"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls heat; combustion air inducer starts",
+      "Pressure switch proves the inducer",
+      "Pre-purge, then the hot surface igniter is energized",
+      "After the warm-up the gas valve opens and the trial for ignition begins",
+      "Burners light and the flame sensor proves flame",
+      "Indoor blower starts after its fixed on delay",
+      "Call ends: gas valve closes; blower runs the fan off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Trial for ignition 4 s",
+      "Blower on 30 s (fixed)",
+      "Heat fan off 90/120/180/210 s (DIP SW1), factory 120 s",
+      "Post-purge 5 s"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RES-GF-A80UH1EK-80G1UHELK-UPFLOW-INSTALLATIONMANUALpdf",
+     "page": 33
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame on the first trial: control repeats the warm-up and trial four more times",
+      "Then the gas valve is locked out",
+      "Control starts the sequence again by itself after 60 minutes",
+      "To skip the wait, turn the thermostat from Heat to Off and back to Heat"
+     ],
+     "timings": [
+      "5 ignition trials in total",
+      "Auto-restart after 60 min"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RES-GF-A80UH1EK-80G1UHELK-UPFLOW-INSTALLATIONMANUALpdf",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "id": "allied-a931ek",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A931EK (A93UH1EK / 92G1UHEK)",
+   "type": "furnace",
+   "kind": "93% single-stage condensing gas furnace",
+   "prefixes": [
+    "A93UH1E",
+    "A93DF1E",
+    "92G1UHE"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls heat; combustion air inducer starts",
+      "Pressure switch proves the inducer",
+      "Pre-purge, then the hot surface igniter is energized",
+      "After the warm-up the gas valve opens and the trial for ignition begins",
+      "Burners light and the flame sensor proves flame",
+      "Indoor blower starts after its fixed on delay",
+      "Call ends: gas valve closes; blower runs the fan off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Trial for ignition 4 s",
+      "Blower on 30 s (fixed)",
+      "Heat fan off 90/120/180/210 s (DIP SW1), factory 120 s"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI-GF-A93UH1EK-92G1UHEK-UPFLOW-INSTALLATIONMANUALpdf",
+     "page": 55
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame on the first trial: control repeats the warm-up and trial four more times",
+      "Then the gas valve is locked out",
+      "Control starts the sequence again by itself after 60 minutes",
+      "To skip the wait, turn the thermostat from Heat to Off and back to Heat"
+     ],
+     "timings": [
+      "5 ignition trials in total",
+      "Auto-restart after 60 min"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI-GF-A93UH1EK-92G1UHEK-UPFLOW-INSTALLATIONMANUALpdf",
+     "page": 55
+    }
+   ]
+  },
+  {
+   "id": "allied-a961ek",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A961EK (A96UH1EK / 96G1UHEK)",
+   "type": "furnace",
+   "kind": "96% single-stage condensing gas furnace",
+   "prefixes": [
+    "A96UH1EK",
+    "96G1UHEK"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls heat; combustion air inducer starts",
+      "Pressure switch proves the inducer",
+      "Pre-purge, then the hot surface igniter is energized",
+      "After the warm-up the gas valve opens and the trial for ignition begins",
+      "Burners light and the flame sensor proves flame",
+      "Indoor blower starts after its fixed on delay",
+      "Call ends: gas valve closes; blower runs the fan off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Trial for ignition 4 s",
+      "Blower on 30 s (fixed)",
+      "Heat fan off 90/120/180/210 s (DIP SW1), factory 120 s"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI-GF-A96UH1EK-96G1UHEK-UPFLOW-INSTALLATIONMANUALpdf",
+     "page": 57
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame on the first trial: control repeats the warm-up and trial four more times",
+      "Then the gas valve is locked out",
+      "Control starts the sequence again by itself after 60 minutes",
+      "To skip the wait, turn the thermostat from Heat to Off and back to Heat"
+     ],
+     "timings": [
+      "5 ignition trials in total",
+      "Auto-restart after 60 min"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI-GF-A96UH1EK-96G1UHEK-UPFLOW-INSTALLATIONMANUALpdf",
+     "page": 57
+    }
+   ]
+  },
+  {
+   "id": "allied-a971ek",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A971EK (A97UH1EK / 97G1UHEK)",
+   "type": "furnace",
+   "kind": "97% single-stage condensing gas furnace",
+   "prefixes": [
+    "A97UH1E",
+    "97G1UHE"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls heat; combustion air inducer starts",
+      "Pressure switch proves the inducer",
+      "Pre-purge, then the hot surface igniter is energized",
+      "After the warm-up the gas valve opens and the trial for ignition begins",
+      "Burners light and the flame sensor proves flame",
+      "Indoor blower starts after its fixed on delay",
+      "Call ends: gas valve closes; blower runs the fan off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Trial for ignition 4 s",
+      "Blower on 30 s (fixed)",
+      "Heat fan off 90/120/180/210 s (DIP SW1), factory 120 s"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_GASFURNACES_A97UH1EK_97G1UHEK_UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 57
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame on the first trial: control repeats the warm-up and trial four more times",
+      "Then the gas valve is locked out",
+      "Control starts the sequence again by itself after 60 minutes",
+      "To skip the wait, turn the thermostat from Heat to Off and back to Heat"
+     ],
+     "timings": [
+      "5 ignition trials in total",
+      "Auto-restart after 60 min"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_GASFURNACES_A97UH1EK_97G1UHEK_UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 57
+    }
+   ]
+  },
+  {
+   "id": "allied-a961e",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A961E (A96UH1E / A96DF1E)",
+   "type": "furnace",
+   "kind": "96% single-stage condensing gas furnace",
+   "prefixes": [
+    "A96UH1E",
+    "A96DF1E",
+    "96G1UH"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls heat; combustion air inducer starts",
+      "Pressure switch proves the inducer",
+      "Pre-purge, then the hot surface igniter is energized",
+      "After the warm-up the gas valve opens and the trial for ignition begins",
+      "Burners light and the flame sensor proves flame",
+      "Indoor blower starts after its fixed on delay",
+      "Call ends: gas valve closes; blower runs the fan off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Trial for ignition 4 s",
+      "Blower on 45 s after the gas valve opens (fixed)",
+      "Heat fan off 60/90/120/180 s (jumper), factory 90 s"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A961E-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 47
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "No flame on the first trial: control repeats the warm-up and trial four more times",
+      "Then the gas valve is locked out",
+      "Control starts the sequence again by itself after 60 minutes",
+      "To skip the wait, turn the thermostat from Heat to Off and back to Heat"
+     ],
+     "timings": [
+      "5 ignition trials in total",
+      "Auto-restart after 60 min"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A961E-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "id": "allied-a802ek",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A802EK (A80UH2EK / 80G2UHELK)",
+   "type": "furnace",
+   "kind": "80% two-stage constant-torque gas furnace",
+   "prefixes": [
+    "A80UH2E",
+    "80G2UH"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "First-stage call: control self-checks, confirms limits closed and pressure switches open",
+      "Inducer starts on low speed; pre-purge begins once the low-fire pressure switch closes",
+      "Igniter warm-up with the inducer still on low",
+      "Gas valve opens on low fire and burners light; blower on delay starts at the same moment",
+      "Blower starts on low-fire heat speed; HUM contacts close and the 120 V ACC terminal powers",
+      "Second-stage call: after the recognition delay the inducer goes to high, the high-fire pressure switch is checked, and high fire plus high heat airflow come on",
+      "Single-stage thermostat (DIP 1 set): control steps to high fire on its own after the second-stage delay",
+      "Call ends: gas valve closes; inducer post-purges; blower runs the off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Blower on delay 30 s (not adjustable on conventional thermostat)",
+      "Second-stage recognition delay 30 s",
+      "Single-stage thermostat step-up 7 min (factory) or 12 min",
+      "Heat blower off delay 60/90/120/180 s (DIP 3–4), factory 90 s",
+      "Post-purge 5 s"
+     ],
+     "notes": "If the low-fire pressure switch will not close, the inducer goes to high, the furnace lights on high fire and drops to low after 10–20 s.",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/resi_gf_a80uh2ek_80g2uhelk_installationmanualpdf",
+     "page": 39
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Cooling call runs the blower on the cooling speed",
+      "Call ends: blower runs the cooling off delay"
+     ],
+     "timings": [
+      "Cooling blower off delay 45 s (factory) or 2 s (DIP 5)"
+     ],
+     "notes": "Continuous fan runs on low heat speed (factory DIP 6–7).",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/resi_gf_a80uh2ek_80g2uhelk_installationmanualpdf",
+     "page": 35
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Failed ignition leads to lockout",
+      "Built-in Watchguard: after one hour of continuous heat demand it breaks and remakes the demand, resetting the control to try again"
+     ],
+     "timings": [
+      "Watchguard auto-reset 1 h"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/resi_gf_a80uh2ek_80g2uhelk_installationmanualpdf",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "id": "allied-a962e",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A962E (A96UH2E)",
+   "type": "furnace",
+   "kind": "96% two-stage condensing gas furnace",
+   "prefixes": [
+    "A962E",
+    "A96UH2E"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "First-stage call: control self-checks, confirms limits closed and pressure switches open",
+      "Inducer starts on low speed; pre-purge begins once the low-fire pressure switch closes",
+      "Igniter warm-up with the inducer still on low",
+      "Gas valve opens on low fire and burners light; blower on delay starts at the same moment",
+      "Blower starts on low-fire heat speed; HUM contacts close and the 120 V ACC terminal powers",
+      "Second-stage call: after the recognition delay the inducer goes to high, the high-fire pressure switch is checked, and high fire plus high heat airflow come on",
+      "Single-stage thermostat (DIP 1 set): control steps to high fire on its own after the second-stage delay",
+      "Call ends: gas valve closes; inducer post-purges; blower runs the off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Blower on delay 30 s (not adjustable on conventional thermostat)",
+      "Second-stage recognition delay 30 s",
+      "Single-stage thermostat step-up 7 min (factory) or 12 min",
+      "Heat blower off delay 60/90/120/180 s (DIP 3–4), factory 90 s"
+     ],
+     "notes": "If the low-fire pressure switch will not close, the inducer goes to high, the furnace lights on high fire and drops to low after 10–20 s.",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962E-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 56
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Cooling call runs the blower on the cooling speed",
+      "Call ends: blower runs the cooling off delay"
+     ],
+     "timings": [
+      "Cooling blower off delay 45 s (factory) or 2 s (DIP 5)"
+     ],
+     "notes": "Continuous fan runs on low heat speed (factory DIP 6–7).",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962E-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 45
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Failed ignition leads to lockout",
+      "Built-in Watchguard: after one hour of continuous heat demand it breaks and remakes the demand, resetting the control to try again"
+     ],
+     "timings": [
+      "Watchguard auto-reset 1 h"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962E-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 56
+    }
+   ]
+  },
+  {
+   "id": "allied-a972ek",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A972EK (A97UH2EK / 97G2UHEK)",
+   "type": "furnace",
+   "kind": "97% two-stage condensing gas furnace",
+   "prefixes": [
+    "A97UH2E",
+    "A97DF2E",
+    "97G2UH"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "First-stage call: control self-checks, confirms limits closed and pressure switches open",
+      "Inducer starts on low speed; pre-purge begins once the low-fire pressure switch closes",
+      "Igniter warm-up with the inducer still on low",
+      "Gas valve opens on low fire and burners light; blower on delay starts at the same moment",
+      "Blower starts on low-fire heat speed; HUM contacts close and the 120 V ACC terminal powers",
+      "Second-stage call: after the recognition delay the inducer goes to high, the high-fire pressure switch is checked, and high fire plus high heat airflow come on",
+      "Single-stage thermostat (DIP 1 set): control steps to high fire on its own after the second-stage delay",
+      "Call ends: gas valve closes; inducer post-purges; blower runs the off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Blower on delay 30 s (not adjustable on conventional thermostat)",
+      "Second-stage recognition delay 30 s",
+      "Single-stage thermostat step-up 7 min (factory) or 12 min",
+      "Heat blower off delay 90/120/180/210 s (DIP 3–4), factory 120 s"
+     ],
+     "notes": "If the low-fire pressure switch will not close, the inducer goes to high, the furnace lights on high fire and drops to low after 10–20 s.",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/resi_gf_a97uh2ek_97g2uhek_installationmanualpdf",
+     "page": 58
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Cooling call runs the blower on the cooling speed",
+      "Call ends: blower runs the cooling off delay"
+     ],
+     "timings": [
+      "Cooling blower off delay 45 s (factory) or 2 s (DIP 5)"
+     ],
+     "notes": "Continuous fan runs on low heat speed (factory DIP 6–7).",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/resi_gf_a97uh2ek_97g2uhek_installationmanualpdf",
+     "page": 51
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Failed ignition leads to lockout",
+      "Built-in Watchguard: after one hour of continuous heat demand it breaks and remakes the demand, resetting the control to try again"
+     ],
+     "timings": [
+      "Watchguard auto-reset 1 h"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/resi_gf_a97uh2ek_97g2uhek_installationmanualpdf",
+     "page": 58
+    }
+   ]
+  },
+  {
+   "id": "allied-a802v",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A802V (A80US2V / A80DS2V)",
+   "type": "furnace",
+   "kind": "80% two-stage variable-speed gas furnace",
+   "prefixes": [
+    "A802V",
+    "A80US2V",
+    "A80DS2V"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "First-stage call: control self-checks, confirms limits closed and pressure switches open",
+      "Inducer starts on low speed; pre-purge begins once the low-fire pressure switch closes",
+      "Igniter warm-up with the inducer still on low",
+      "Gas valve opens on low fire and burners light; blower on delay starts at the same moment",
+      "Blower starts on low-fire heat speed (variable-speed airflow); HUM contacts close and the 120 V ACC terminal powers",
+      "Second-stage call: after the recognition delay the inducer goes to high, the high-fire pressure switch is checked, and high fire plus high heat airflow come on",
+      "Single-stage thermostat (DIP 1 set): control steps to high fire on its own after the second-stage delay",
+      "Call ends: gas valve closes; inducer post-purges; blower runs the off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Trial for ignition 4 s",
+      "Blower on delay 30 s (Comfort Sync thermostat: 15–45 s)",
+      "Second-stage recognition delay 30 s",
+      "Single-stage thermostat step-up 7 min (factory) or 12 min",
+      "Heat blower off delay 60/90/120/180 s (DIP 3–4), factory 90 s"
+     ],
+     "notes": "If the low-fire pressure switch will not close, the inducer goes to high, the furnace lights on high fire and drops to low after 10–20 s.",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A802V-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 48
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Cooling call runs the blower at the DIP-selected cooling airflow",
+      "Optional ramping profiles (DIP 9–10) shape start-up and shut-down airflow for dehumidification"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A802V-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 42
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Failed ignition leads to lockout",
+      "Built-in Watchguard: after one hour of continuous heat demand it breaks and remakes the demand, resetting the control to try again"
+     ],
+     "timings": [
+      "Watchguard auto-reset 1 h"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A802V-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "id": "allied-a962v",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A962V (A96US2V / A96DS2V)",
+   "type": "furnace",
+   "kind": "96% two-stage variable-speed condensing gas furnace",
+   "prefixes": [
+    "A962V",
+    "A96US2V",
+    "A96DS2V"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "First-stage call: control self-checks, confirms limits closed and pressure switches open",
+      "Inducer starts on low speed; pre-purge begins once the low-fire pressure switch closes",
+      "Igniter warm-up with the inducer still on low",
+      "Gas valve opens on low fire and burners light; blower on delay starts at the same moment",
+      "Blower starts on low-fire heat speed (variable-speed airflow); HUM contacts close and the 120 V ACC terminal powers",
+      "Second-stage call: after the recognition delay the inducer goes to high, the high-fire pressure switch is checked, and high fire plus high heat airflow come on",
+      "Single-stage thermostat (DIP 1 set): control steps to high fire on its own after the second-stage delay",
+      "Call ends: gas valve closes; inducer post-purges; blower runs the off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Blower on delay 30 s (not adjustable on conventional thermostat)",
+      "Second-stage recognition delay 30 s",
+      "Single-stage thermostat step-up 7 min (factory) or 12 min",
+      "Heat blower off delay 60/90/120/180 s (DIP 3–4), factory 90 s",
+      "Post-purge 20 s"
+     ],
+     "notes": "If the low-fire pressure switch will not close, the inducer goes to high, the furnace lights on high fire and drops to low after 10–20 s.",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962V-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 61
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Cooling call runs the blower at the DIP-selected cooling airflow",
+      "Optional ramping profiles (DIP 9–10) shape start-up and shut-down airflow for dehumidification"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962V-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 57
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Failed ignition leads to lockout",
+      "Built-in Watchguard: after one hour of continuous heat demand it breaks and remakes the demand, resetting the control to try again"
+     ],
+     "timings": [
+      "Watchguard auto-reset 1 h"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A962V-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 61
+    }
+   ]
+  },
+  {
+   "id": "allied-a972vk",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A972VK (A97US2VK / A97DS2VK)",
+   "type": "furnace",
+   "kind": "97% two-stage variable-speed condensing gas furnace",
+   "prefixes": [
+    "A97US2V",
+    "A97DS2V"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "First-stage call: control self-checks, confirms limits closed and pressure switches open",
+      "Inducer starts on low speed; pre-purge begins once the low-fire pressure switch closes",
+      "Igniter warm-up with the inducer still on low",
+      "Gas valve opens on low fire and burners light; blower on delay starts at the same moment",
+      "Blower starts on low-fire heat speed (variable-speed airflow); HUM contacts close and the 120 V ACC terminal powers",
+      "Second-stage call: after the recognition delay the inducer goes to high, the high-fire pressure switch is checked, and high fire plus high heat airflow come on",
+      "Single-stage thermostat (DIP 1 set): control steps to high fire on its own after the second-stage delay",
+      "Call ends: gas valve closes; inducer post-purges; blower runs the off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Blower on delay 30 s (not adjustable on conventional thermostat)",
+      "Second-stage recognition delay 30 s",
+      "Single-stage thermostat step-up 7 min (factory) or 12 min",
+      "Heat blower off delay 60/90/120/180 s (DIP 3–4), factory 90 s"
+     ],
+     "notes": "If the low-fire pressure switch will not close, the inducer goes to high, the furnace lights on high fire and drops to low after 10–20 s.",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/resi_gf_a97us2vk_installationmanualpdf",
+     "page": 75
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Cooling call runs the blower at the DIP-selected cooling airflow",
+      "Optional ramping profiles (DIP 9–10) shape start-up and shut-down airflow for dehumidification"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/resi_gf_a97us2vk_installationmanualpdf",
+     "page": 44
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Failed ignition leads to lockout",
+      "Built-in Watchguard: after one hour of continuous heat demand it breaks and remakes the demand, resetting the control to try again"
+     ],
+     "timings": [
+      "Watchguard auto-reset 1 h"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/resi_gf_a97us2vk_installationmanualpdf",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "id": "allied-a97mv",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A97MV (A97USMV)",
+   "type": "furnace",
+   "kind": "97% modulating variable-speed condensing gas furnace",
+   "prefixes": [
+    "A97USMV",
+    "A97MV"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "On the first call after power-up the control runs a pressure-switch calibration",
+      "Heat call (variable-capacity DIP): control self-checks; inducer starts at ignition speed (about the 70% rate)",
+      "Pre-purge once the low-fire pressure switch closes",
+      "Igniter warm-up",
+      "Gas valve opens and burners light; blower on delay starts",
+      "Blower starts at an airflow matching the firing rate",
+      "After the ignition stabilisation delay the inducer moves to the target rate (first cycle after power-up about 35%; later cycles 35–90% learned from thermostat cycles)",
+      "Second-stage call: rate goes to 70% (or +10% if already above 60%), then +10% every 5 min up to 100%",
+      "Call ends: gas valve closes; inducer post-purges; blower runs the off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Blower on delay 30 s (not adjustable)",
+      "Ignition stabilisation 10 s",
+      "Post-purge 20 s",
+      "Step-up +10% every 5 min",
+      "Heat blower off 60/90/120/180 s (DIP 4–5), factory 90 s",
+      "Single-stage thermostat second-stage delay 7 or 12 min"
+     ],
+     "notes": "Comfort Sync thermostats override the DIP settings.",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A97MV-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 55
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Failed ignition leads to lockout; Watchguard breaks and remakes the heat demand after one hour to retry",
+      "Calibration failure shows E228"
+     ],
+     "timings": [
+      "Watchguard auto-reset 1 h"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A97MV-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 55
+    }
+   ]
+  },
+  {
+   "id": "allied-a98mv",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "A98MV (A98USMV)",
+   "type": "furnace",
+   "kind": "98% modulating variable-speed condensing gas furnace",
+   "prefixes": [
+    "A98USMV",
+    "A98MV"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "On the first call after power-up the control runs a pressure-switch calibration",
+      "Heat call (variable-capacity DIP): control self-checks; inducer starts at ignition speed (about the 70% rate)",
+      "Pre-purge once the low-fire pressure switch closes",
+      "Igniter warm-up",
+      "Gas valve opens and burners light; blower on delay starts",
+      "Blower starts at an airflow matching the firing rate",
+      "After the ignition stabilisation delay the inducer moves to the target rate (first cycle after power-up about 35%; later cycles 35–90% learned from thermostat cycles)",
+      "Second-stage call: rate goes to 70% (or +10% if already above 60%), then +10% every 5 min up to 100%",
+      "Call ends: gas valve closes; inducer post-purges; blower runs the off delay"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Igniter warm-up 20 s",
+      "Blower on delay 30 s (not adjustable)",
+      "Ignition stabilisation 10 s",
+      "Post-purge 20 s",
+      "Step-up +10% every 5 min",
+      "Heat blower off 60/90/120/180 s (DIP 4–5), factory 90 s",
+      "Single-stage thermostat second-stage delay 7 or 12 min"
+     ],
+     "notes": "Comfort Sync thermostats override the DIP settings.",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A98MV-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 55
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "Failed ignition leads to lockout; Watchguard breaks and remakes the heat demand after one hour to retry",
+      "Calibration failure shows E228"
+     ],
+     "timings": [
+      "Watchguard auto-reset 1 h"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_GASFURNACES_A98MV-UPFLOW_INSTALLATIONMANUALpdf",
+     "page": 55
+    }
+   ]
+  },
+  {
+   "id": "nordyne-n7sa",
+   "brands": [
+    "nordyne"
+   ],
+   "brandName": "Nordyne / Nortek (Frigidaire, Maytag, Tappan, Westinghouse, Intertherm, Broan, Gibson, Miller)",
+   "series": "*7SA / *7SK (G7 / FG7 / KG7 / MGC2 / VG7)",
+   "type": "furnace",
+   "kind": "80% single-stage gas furnace",
+   "prefixes": [
+    "FG7SA",
+    "FG7SK",
+    "KG7SA",
+    "KG7SK",
+    "MGC2SA",
+    "MGC2SK",
+    "VG7SA",
+    "VG7SK"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat energizes W with 24 V",
+      "Control checks the pressure switch is open",
+      "Inducer starts; the pressure switch must close within the proving time",
+      "Inducer runs the pre-purge",
+      "Igniter is powered for its warm-up time",
+      "Gas valve opens for the ignition trial",
+      "When flame is proven the igniter turns off; valve and inducer stay on",
+      "Blower starts on the HEAT speed after the on delay",
+      "Call ends: gas valve closes; inducer post-purges",
+      "Blower runs the off delay on HEAT speed, then stops"
+     ],
+     "timings": [
+      "Pressure switch must close within 10 s",
+      "Pre-purge 30 s",
+      "Gas valve trial 3 s",
+      "Blower on 30 s after the valve opens",
+      "Post-purge 30 s",
+      "Blower off delay 60/90/120/180 s (jumper); 120 s if no jumper"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708807D.pdf",
+     "page": 20
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat energizes Y",
+      "Control runs the blower on cooling speed and sends 24 V to the condensing unit contactor",
+      "Call ends: contactor drops; blower keeps running, then stops"
+     ],
+     "timings": [
+      "Fan run-on after cooling 60 s"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708807D.pdf",
+     "page": 20
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G energized (no heat or cool call): blower runs the FAN speed",
+      "A cooling call during fan switches the blower to COOL speed",
+      "A heat call during continuous fan stops the blower until the heat sequence brings it back",
+      "Fan calls are ignored during lockout"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708807D.pdf",
+     "page": 20
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "After five failed ignition attempts the furnace locks out",
+      "It tries again every hour while the heat call remains"
+     ],
+     "timings": [
+      "5 ignition attempts",
+      "Retry every 1 h"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708807D.pdf",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "id": "nordyne-n7sc",
+   "brands": [
+    "nordyne"
+   ],
+   "brandName": "Nordyne / Nortek (Frigidaire, Maytag, Tappan, Westinghouse, Intertherm, Broan, Gibson, Miller)",
+   "series": "*7SC / *7SL (FG7 / KG7 / MGC2)",
+   "type": "furnace",
+   "kind": "92% single-stage condensing gas furnace",
+   "prefixes": [
+    "FG7SC",
+    "FG7SL",
+    "KG7SC",
+    "KG7SL",
+    "MGC2SC",
+    "MGC2SL"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat energizes W with 24 V",
+      "Control checks the pressure switch is open",
+      "Inducer starts; the pressure switch must close within the proving time",
+      "Inducer runs the pre-purge",
+      "Igniter is powered for its warm-up time",
+      "Gas valve opens for the ignition trial",
+      "When flame is proven the igniter turns off; valve and inducer stay on",
+      "Blower starts on the HEAT speed after the on delay",
+      "Call ends: gas valve closes; inducer post-purges",
+      "Blower runs the off delay on HEAT speed, then stops"
+     ],
+     "timings": [
+      "Pressure switch must close within 10 s",
+      "Pre-purge 30 s",
+      "Gas valve trial 3 s",
+      "Blower on 30 s after the valve opens",
+      "Post-purge 30 s",
+      "Blower off delay 60/90/120/180 s (jumper); 120 s if no jumper"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708809D.pdf",
+     "page": 25
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat energizes Y",
+      "Control runs the blower on cooling speed and sends 24 V to the condensing unit contactor",
+      "Call ends: contactor drops; blower keeps running, then stops"
+     ],
+     "timings": [
+      "Fan run-on after cooling 60 s"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708809D.pdf",
+     "page": 25
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G energized (no heat or cool call): blower runs the FAN speed",
+      "A cooling call during fan switches the blower to COOL speed",
+      "A heat call during continuous fan stops the blower until the heat sequence brings it back",
+      "Fan calls are ignored during lockout"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708809D.pdf",
+     "page": 25
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "After five failed ignition attempts the furnace locks out",
+      "It tries again every hour while the heat call remains"
+     ],
+     "timings": [
+      "5 ignition attempts",
+      "Retry every 1 h"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708809D.pdf",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "id": "nordyne-n7ta",
+   "brands": [
+    "nordyne"
+   ],
+   "brandName": "Nordyne / Nortek (Frigidaire, Maytag, Tappan, Westinghouse, Intertherm, Broan, Gibson, Miller)",
+   "series": "*7TA / *7TK (FG7 / KG7 / MGC2 / PGC2)",
+   "type": "furnace",
+   "kind": "80% two-stage gas furnace",
+   "prefixes": [
+    "FG7TA",
+    "FG7TK",
+    "KG7TA",
+    "KG7TK",
+    "MGC2TA",
+    "MGC2TK",
+    "PGC2TA",
+    "PGC2TK"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat energizes W1 with 24 V",
+      "Control checks the pressure switch is open (if closed, it waits 5 min and retries)",
+      "Inducer starts; the pressure switch must close within the proving time",
+      "Inducer runs the pre-purge",
+      "Igniter is powered for its adaptive warm-up time",
+      "Burners always light on high fire, then drop to low fire after the flame settles if only low is called",
+      "When flame is proven the igniter turns off; valve and inducer stay on",
+      "Blower starts on the HEAT speed after the on delay",
+      "W2 call: valve goes to high fire and blower speed rises",
+      "Single-stage thermostat with autostage on: furnace moves to high fire after the set time",
+      "Call ends: gas valve closes; inducer post-purges",
+      "Blower runs the selected off delay, then stops"
+     ],
+     "timings": [
+      "Pressure switch must close within 12 s",
+      "Pre-purge 30 s",
+      "Blower on 30 s after the valve opens",
+      "Autostage SHORT 8 min / LONG 12 min / OFF (P7)",
+      "Post-purge 30 s",
+      "Blower off delay 60/90/120 s (P5)"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708808A.pdf",
+     "page": 23
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat energizes Y/Y2 or Y1",
+      "Control runs the blower on cooling speed and sends 24 V to the condensing unit contactor",
+      "Call ends: contactor drops; blower keeps running, then stops"
+     ],
+     "timings": [
+      "Fan run-on after cooling 60 s"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708808A.pdf",
+     "page": 23
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G energized (no heat or cool call): blower runs the FAN speed",
+      "A cooling call during fan switches the blower to COOL speed",
+      "A heat call during continuous fan stops the blower until the heat sequence brings it back",
+      "Fan calls are ignored during lockout",
+      "Continuous fan runs at 50% of the high cooling speed"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708808A.pdf",
+     "page": 23
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "After five failed ignition attempts the furnace locks out",
+      "It tries again every hour while the heat call remains"
+     ],
+     "timings": [
+      "5 ignition attempts",
+      "Retry every 1 h"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708808A.pdf",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "id": "nordyne-n7tc",
+   "brands": [
+    "nordyne"
+   ],
+   "brandName": "Nordyne / Nortek (Frigidaire, Maytag, Tappan, Westinghouse, Intertherm, Broan, Gibson, Miller)",
+   "series": "*7TC / *7TL (FG7 / KG7 / MGC2 / PGC2)",
+   "type": "furnace",
+   "kind": "95.1% two-stage condensing gas furnace",
+   "prefixes": [
+    "FG7TC",
+    "FG7TL",
+    "KG7TC",
+    "KG7TL",
+    "MGC2TC",
+    "MGC2TL",
+    "PGC2TC",
+    "PGC2TL"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat energizes W1 with 24 V",
+      "Control checks the pressure switch is open (if closed, it waits 5 min and retries)",
+      "Inducer starts; the pressure switch must close within the proving time",
+      "Inducer runs the pre-purge",
+      "Igniter is powered for its adaptive warm-up time",
+      "Burners always light on high fire, then drop to low fire after the flame settles if only low is called",
+      "When flame is proven the igniter turns off; valve and inducer stay on",
+      "Blower starts on the HEAT speed after the on delay",
+      "W2 call: valve goes to high fire and blower speed rises",
+      "Single-stage thermostat with autostage on: furnace moves to high fire after the set time",
+      "Call ends: gas valve closes; inducer post-purges",
+      "Blower runs the selected off delay, then stops"
+     ],
+     "timings": [
+      "Pressure switch must close within 12 s",
+      "Pre-purge 30 s",
+      "Blower on 30 s after the valve opens",
+      "Autostage SHORT 8 min / LONG 12 min / OFF (P7)",
+      "Post-purge 30 s",
+      "Blower off delay 60/90/120 s (P5)"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708810a.pdf",
+     "page": 26
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat energizes Y/Y2 or Y1",
+      "Control runs the blower on cooling speed and sends 24 V to the condensing unit contactor",
+      "Call ends: contactor drops; blower keeps running, then stops"
+     ],
+     "timings": [
+      "Fan run-on after cooling 60 s"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708810a.pdf",
+     "page": 26
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G energized (no heat or cool call): blower runs the FAN speed",
+      "A cooling call during fan switches the blower to COOL speed",
+      "A heat call during continuous fan stops the blower until the heat sequence brings it back",
+      "Fan calls are ignored during lockout",
+      "Continuous fan runs at 50% of the high cooling speed"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708810a.pdf",
+     "page": 26
+    },
+    {
+     "name": "Ignition failure / lockout",
+     "steps": [
+      "After five failed ignition attempts the furnace locks out",
+      "It tries again every hour while the heat call remains"
+     ],
+     "timings": [
+      "5 ignition attempts",
+      "Retry every 1 h"
+     ],
+     "source": "https://files.rheem.com/LiteratureArchive/708810a.pdf",
+     "page": 28
+    }
+   ]
+  },
+  {
+   "id": "bosch-bgh97",
+   "brands": [
+    "bosch"
+   ],
+   "brandName": "Bosch",
+   "series": "BGH97",
+   "type": "furnace",
+   "kind": "97% two-stage condensing gas furnace",
+   "prefixes": [
+    "BGH97"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W1 closes: inducer starts on high speed (humidifier output on) and the control waits for the low pressure switch",
+      "Low pressure switch closes and pre-purge runs",
+      "Inducer drops to low speed and the igniter is powered",
+      "After the warm-up the first (low-fire) stage of the gas valve opens; flame must be proven within the trial",
+      "Heat delay-to-fan-on runs, then the blower starts on low heat speed with the EAC output",
+      "W2 (two-stage thermostat): inducer and blower go to high; the second pressure switch closes and energizes high fire",
+      "Single-stage thermostat: high fire comes on after the 10 or 20 min timer, or the AUTO delay from the last cycles' duty",
+      "W2 satisfied: inducer back to low, high stage drops; blower stays at high heat 30 s, then low heat",
+      "W1 satisfied: valve closes; inducer post-purges, then inducer and humidifier stop",
+      "Blower runs the heat delay-to-fan-off, then stops with EAC"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Trial for ignition 4 s",
+      "Ignition activation period 3 s",
+      "Heat fan on 30 s in the sequence text (timing table lists 45 s)",
+      "Post-purge 15 s",
+      "Heat fan off 90/120/150/180 s",
+      "AUTO staging delay 12/10/7/5/3/1 min (by duty cycle)"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/furnaces/bosch_bgh97_furnace_iom_en_07.2026.pdf",
+     "page": 63
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Cooling call: blower starts at cool speed after the cool delay-to-fan-on",
+      "Call ends: blower runs the cool delay-to-fan-off, then stops"
+     ],
+     "timings": [
+      "Cool fan on 1 s",
+      "Cool fan off 60/90/120/150 s"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/furnaces/bosch_bgh97_furnace_iom_en_07.2026.pdf",
+     "page": 64
+    },
+    {
+     "name": "Flame loss / retry / lockout",
+     "steps": [
+      "No flame in the trial, or flame lost before 10 s: gas valve and igniter turn off and a retry starts",
+      "Retry: 60 s wait with the inducer inter-purging, then a new ignition attempt",
+      "Two retries, then system lockout",
+      "A flame held over 10 s clears the retry counter; flame lost after that restarts ignition",
+      "A loss of flame signal is sensed within 2 s and the valve is closed",
+      "Reset a lockout by removing power for 10 s or more"
+     ],
+     "timings": [
+      "Inter-purge 60 s",
+      "2 retries",
+      "Flame loss sensed within 2 s",
+      "Lockout time 300 s (timing table)"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/furnaces/bosch_bgh97_furnace_iom_en_07.2026.pdf",
+     "page": 63
+    }
+   ]
+  },
+  {
+   "id": "bosch-bgh96",
+   "brands": [
+    "bosch"
+   ],
+   "brandName": "Bosch",
+   "series": "BGH96",
+   "type": "furnace",
+   "kind": "96% two-stage condensing gas furnace",
+   "prefixes": [
+    "BGH96"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W1 closes: inducer starts on high speed (humidifier output on) and the control waits for the low pressure switch",
+      "Low pressure switch closes and pre-purge runs",
+      "Inducer drops to low speed and the igniter is powered",
+      "After the warm-up the first (low-fire) stage of the gas valve opens; flame must be proven within the trial",
+      "Heat delay-to-fan-on runs, then the blower starts on low heat speed with the EAC output",
+      "W2 (two-stage thermostat): inducer and blower go to high; the second pressure switch closes and energizes high fire",
+      "Single-stage thermostat: high fire comes on after the 10 or 20 min timer, or the AUTO delay from the last cycles' duty",
+      "W2 satisfied: inducer back to low, high stage drops; blower stays at high heat 30 s, then low heat",
+      "W1 satisfied: valve closes; inducer post-purges, then inducer and humidifier stop",
+      "Blower runs the heat delay-to-fan-off, then stops with EAC"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Trial for ignition 4 s",
+      "Ignition activation period 3 s",
+      "Heat fan on 30 s",
+      "Post-purge 15 s",
+      "Heat fan off 90/120/150/180 s",
+      "AUTO staging delay 12/10/7/5/3/1 min (by duty cycle)"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/bgh96_furnace_revc_iom_en_06.2025.pdf",
+     "page": 63
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Cooling call: blower starts at cool speed after the cool delay-to-fan-on",
+      "Call ends: blower runs the cool delay-to-fan-off, then stops"
+     ],
+     "timings": [
+      "Cool fan off 60/90/120/150 s (factory 90 s)"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/bgh96_furnace_revc_iom_en_06.2025.pdf",
+     "page": 64
+    },
+    {
+     "name": "Flame loss / retry / lockout",
+     "steps": [
+      "No flame in the trial, or flame lost before 10 s: gas valve and igniter turn off and a retry starts",
+      "Retry: 60 s wait with the inducer inter-purging, then a new ignition attempt",
+      "Two retries, then system lockout",
+      "A flame held over 10 s clears the retry counter; flame lost after that restarts ignition",
+      "A loss of flame signal is sensed within 2 s and the valve is closed",
+      "Reset a lockout by removing power for 10 s or more"
+     ],
+     "timings": [
+      "Inter-purge 60 s",
+      "2 retries",
+      "Flame loss sensed within 2 s",
+      "Lockout time 300 s (timing table)"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/bgh96_furnace_revc_iom_en_06.2025.pdf",
+     "page": 63
+    }
+   ]
+  },
+  {
+   "id": "bosch-bgs80",
+   "brands": [
+    "bosch"
+   ],
+   "brandName": "Bosch",
+   "series": "BGS80",
+   "type": "furnace",
+   "kind": "80% single-stage gas furnace",
+   "prefixes": [
+    "BGS80"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W; control self-checks and confirms the pressure switch is open",
+      "Inducer (and humidifier output) start; pressure switch closes and the pre-purge begins",
+      "Hot surface igniter warms up (adaptive time)",
+      "Gas valve opens for the trial for ignition; flame sensor proves flame",
+      "Blower starts on HEAT-H speed after the on delay; EAC output on",
+      "Call ends: gas valve closes; inducer post-purges; humidifier off",
+      "Blower and EAC run the HEAT-OFF delay, then stop"
+     ],
+     "timings": [
+      "Pre-purge 30 s",
+      "Igniter warm-up 17 s initial (adaptive 5–21 s)",
+      "Trial for ignition 4 s",
+      "Blower on 30 s after the valve opens (30 or 45 s)",
+      "Post-purge 15 s",
+      "Heat off 60/90/120/180 s, factory 180 s"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/downloads-for-bosch-products/gas-furnace-manuals/bosch_80_afue_furnace_installation_operation__maintenance_manual_09.2018_us.pdf",
+     "page": 32
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Cooling call: blower starts on cool speed after the cool delay",
+      "Call ends: blower runs the cool delay-to-fan-off"
+     ],
+     "timings": [
+      "Cool fan on 5 s",
+      "Cool fan off 45 s (factory)"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/downloads-for-bosch-products/gas-furnace-manuals/bosch_80_afue_furnace_installation_operation__maintenance_manual_09.2018_us.pdf",
+     "page": 32
+    },
+    {
+     "name": "Flame loss / retry / lockout",
+     "steps": [
+      "No flame: valve and igniter off, 60 s wait, then a retry with 2 s more igniter warm-up",
+      "Second retry fails: system lockout",
+      "Flame proven then lost: the ignition sequence repeats, up to four recycles, then lockout",
+      "A flame held over 10 s clears the retry counter"
+     ],
+     "timings": [
+      "Inter-purge 60 s",
+      "2 retries",
+      "4 recycles",
+      "Lockout time 300 s"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/downloads-for-bosch-products/gas-furnace-manuals/bosch_80_afue_furnace_installation_operation__maintenance_manual_09.2018_us.pdf",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "id": "olsen-bml",
+   "brands": [
+    "olsen"
+   ],
+   "brandName": "Olsen (ECR)",
+   "series": "BML / BMLB / BMLV",
+   "type": "oil",
+   "kind": "Oil-fired highboy furnace",
+   "prefixes": [
+    "BML8",
+    "BML9",
+    "BMLB",
+    "BMLV"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat energizes W; fan timer board closes the oil primary T–T contacts",
+      "Oil primary and ignition start the burner; oil flows only while flame is sensed",
+      "Burner motor starts and the heat fan-on delay begins",
+      "Circulator starts on heat speed when the delay ends",
+      "Call ends: primary control shuts the burner down",
+      "Heat fan-off delay runs, then the circulator stops"
+     ],
+     "timings": [
+      "Fan on delay 30/60/90/120 s (DIP)",
+      "Fan off delay 2/3/4/6 min (DIP)"
+     ],
+     "notes": "Control: 1158-120 Electronic Fan Timer (EFT) board.",
+     "source": "https://us.olsenhvac.com/sites/default/files/30149%20BML%20IOM%20REV%20M.pdf",
+     "page": 22
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y and G energized: cooling contactor and circulator (cool speed) come on at once",
+      "Call ends: contactor and circulator drop at once"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/30149%20BML%20IOM%20REV%20M.pdf",
+     "page": 22
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G energized: circulator runs at cooling speed at once",
+      "G removed: circulator stops at once",
+      "Optional continuous-fan tap runs when no other call is present"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/30149%20BML%20IOM%20REV%20M.pdf",
+     "page": 22
+    },
+    {
+     "name": "Flame loss / lockout",
+     "steps": [
+      "Burner fails to light: primary control locks out within its lockout time and the burner motor stops even with a heat call",
+      "Established flame lost: burner motor stops and the primary goes into recycle; the fan may run through the next trial if its off delay is longer",
+      "Limit string opens: burner stops and the circulator runs on heat speed while the limit is open; when it closes the fan-off delay runs and the burner relights if still calling"
+     ],
+     "timings": [
+      "Primary lockout timing 15 s"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/30149%20BML%20IOM%20REV%20M.pdf",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "id": "olsen-htl",
+   "brands": [
+    "olsen"
+   ],
+   "brandName": "Olsen (ECR)",
+   "series": "HTL / HTLV",
+   "type": "oil",
+   "kind": "Oil-fired lowboy furnace",
+   "prefixes": [
+    "HTL9",
+    "HTL1",
+    "HTLV"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat energizes W; fan timer board closes the oil primary T–T contacts",
+      "Oil primary and ignition start the burner; oil flows only while flame is sensed",
+      "Burner motor starts and the heat fan-on delay begins",
+      "Circulator starts on heat speed when the delay ends",
+      "Call ends: primary control shuts the burner down",
+      "Heat fan-off delay runs, then the circulator stops"
+     ],
+     "timings": [
+      "Fan on delay 30/60/90/120 s (DIP)",
+      "Fan off delay 2/3/4/6 min (DIP)"
+     ],
+     "notes": "Control: 1158-120 Electronic Fan Timer (EFT) board.",
+     "source": "https://us.olsenhvac.com/sites/default/files/240007799%20HTL%20HTLV%20IOM%20REV%20J.pdf",
+     "page": 19
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y and G energized: cooling contactor and circulator (cool speed) come on at once",
+      "Call ends: contactor and circulator drop at once"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/240007799%20HTL%20HTLV%20IOM%20REV%20J.pdf",
+     "page": 19
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G energized: circulator runs at cooling speed at once",
+      "G removed: circulator stops at once",
+      "Optional continuous-fan tap runs when no other call is present"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/240007799%20HTL%20HTLV%20IOM%20REV%20J.pdf",
+     "page": 19
+    },
+    {
+     "name": "ECM models",
+     "steps": [
+      "W: oil primary T–T closed; blower follows the heating profile",
+      "Y/Y2 or Y1: blower follows the cooling profile",
+      "G: blower runs continuous low profile"
+     ],
+     "timings": [
+      "Continuous fan 50% of cooling speed"
+     ],
+     "notes": "1168-1 ECM tap board (HTLV).",
+     "source": "https://us.olsenhvac.com/sites/default/files/240007799%20HTL%20HTLV%20IOM%20REV%20J.pdf",
+     "page": 19
+    },
+    {
+     "name": "Flame loss / lockout",
+     "steps": [
+      "Burner fails to light: primary control locks out within its lockout time and the burner motor stops even with a heat call",
+      "Established flame lost: burner motor stops and the primary goes into recycle; the fan may run through the next trial if its off delay is longer",
+      "Limit string opens: burner stops and the circulator runs on heat speed while the limit is open; when it closes the fan-off delay runs and the burner relights if still calling"
+     ],
+     "timings": [
+      "Primary lockout timing 15 s"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/240007799%20HTL%20HTLV%20IOM%20REV%20J.pdf",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "id": "olsen-wml",
+   "brands": [
+    "olsen"
+   ],
+   "brandName": "Olsen (ECR)",
+   "series": "WML / WMLV / MPLV",
+   "type": "oil",
+   "kind": "Oil-fired multi-position furnace",
+   "prefixes": [
+    "WML8",
+    "WML9",
+    "WMLV",
+    "MPLV"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat energizes W; fan timer board closes the oil primary T–T contacts",
+      "Oil primary and ignition start the burner; oil flows only while flame is sensed",
+      "Burner motor starts and the heat fan-on delay begins",
+      "Circulator starts on heat speed when the delay ends",
+      "Call ends: primary control shuts the burner down",
+      "Heat fan-off delay runs, then the circulator stops"
+     ],
+     "timings": [
+      "Fan on delay 30/60/90/120 s (DIP)",
+      "Fan off delay 2/3/4/6 min (DIP)"
+     ],
+     "notes": "Control: 1158-120 Electronic Fan Timer (EFT) board.",
+     "source": "https://us.olsenhvac.com/sites/default/files/240012867%20WML%20WMLV%20MPLV%20IOM%20REV%20B.pdf",
+     "page": 23
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y and G energized: cooling contactor and circulator (cool speed) come on at once",
+      "Call ends: contactor and circulator drop at once"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/240012867%20WML%20WMLV%20MPLV%20IOM%20REV%20B.pdf",
+     "page": 23
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G energized: circulator runs at cooling speed at once",
+      "G removed: circulator stops at once",
+      "Optional continuous-fan tap runs when no other call is present"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/240012867%20WML%20WMLV%20MPLV%20IOM%20REV%20B.pdf",
+     "page": 23
+    },
+    {
+     "name": "ECM models",
+     "steps": [
+      "W: oil primary T–T closed; blower follows the heating profile",
+      "Y/Y2 or Y1: blower follows the cooling profile",
+      "G: blower runs continuous low profile"
+     ],
+     "timings": [
+      "Continuous fan 50% of cooling speed"
+     ],
+     "notes": "1168-1 ECM tap board (WMLV / MPLV).",
+     "source": "https://us.olsenhvac.com/sites/default/files/240012867%20WML%20WMLV%20MPLV%20IOM%20REV%20B.pdf",
+     "page": 23
+    },
+    {
+     "name": "Flame loss / lockout",
+     "steps": [
+      "Burner fails to light: primary control locks out within its lockout time and the burner motor stops even with a heat call",
+      "Established flame lost: burner motor stops and the primary goes into recycle; the fan may run through the next trial if its off delay is longer",
+      "Limit string opens: burner stops and the circulator runs on heat speed while the limit is open; when it closes the fan-off delay runs and the burner relights if still calling"
+     ],
+     "timings": [
+      "Primary lockout timing 15 s"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/240012867%20WML%20WMLV%20MPLV%20IOM%20REV%20B.pdf",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "id": "olsen-bcl",
+   "brands": [
+    "olsen"
+   ],
+   "brandName": "Olsen (ECR)",
+   "series": "BCL / BFL",
+   "type": "oil",
+   "kind": "Oil-fired counterflow / horizontal furnace",
+   "prefixes": [
+    "BCL1",
+    "BCL9",
+    "BCLB",
+    "BFL9",
+    "BFL1",
+    "BFLB"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat energizes W; fan timer board closes the oil primary T–T contacts",
+      "Oil primary and ignition start the burner; oil flows only while flame is sensed",
+      "Burner motor starts and the heat fan-on delay begins",
+      "Circulator starts on heat speed when the delay ends",
+      "Call ends: primary control shuts the burner down",
+      "Heat fan-off delay runs, then the circulator stops"
+     ],
+     "timings": [
+      "Fan on delay 30/60/90/120 s (DIP)",
+      "Fan off delay 2/3/4/6 min (DIP)"
+     ],
+     "notes": "Control: 1158-120 Electronic Fan Timer (EFT) board.",
+     "source": "https://us.olsenhvac.com/sites/default/files/28141%20BCL%20%26%20BFL%20IOM%20REV%20P.pdf",
+     "page": 27
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Y and G energized: cooling contactor and circulator (cool speed) come on at once",
+      "Call ends: contactor and circulator drop at once"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/28141%20BCL%20%26%20BFL%20IOM%20REV%20P.pdf",
+     "page": 27
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G energized: circulator runs at cooling speed at once",
+      "G removed: circulator stops at once",
+      "Optional continuous-fan tap runs when no other call is present"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/28141%20BCL%20%26%20BFL%20IOM%20REV%20P.pdf",
+     "page": 27
+    },
+    {
+     "name": "Flame loss / lockout",
+     "steps": [
+      "Burner fails to light: primary control locks out within its lockout time and the burner motor stops even with a heat call",
+      "Established flame lost: burner motor stops and the primary goes into recycle; the fan may run through the next trial if its off delay is longer",
+      "Limit string opens: burner stops and the circulator runs on heat speed while the limit is open; when it closes the fan-off delay runs and the burner relights if still calling"
+     ],
+     "timings": [
+      "Primary lockout timing 15 s"
+     ],
+     "source": "https://us.olsenhvac.com/sites/default/files/28141%20BCL%20%26%20BFL%20IOM%20REV%20P.pdf",
+     "page": 27
+    }
+   ]
+  },
+  {
+   "id": "williamson-chb-clb-vs",
+   "brands": [
+    "williamson"
+   ],
+   "brandName": "Williamson-Thermoflo",
+   "series": "CHB / CLB Series 2 (variable speed)",
+   "type": "oil",
+   "kind": "Oil-fired highboy / lowboy furnace, ECM variable speed",
+   "prefixes": [
+    "CHB1",
+    "CLB1"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat closes R to W",
+      "Burner motor fan pre-purges the chamber while the spark is established",
+      "Blower starts at low airflow for the Pre-Run Delay",
+      "Oil solenoid valve opens and flame is established; spark stops shortly after",
+      "After the Pre-Run Delay the blower steps up for the Short-Run Delay",
+      "Blower then ramps to full heating airflow",
+      "Call ends: solenoid closes, burner motor stops, flame goes out",
+      "Blower slows to a reduced airflow for the Off-Delay, then stops"
+     ],
+     "timings": [
+      "Burner pre-purge 10–15 s",
+      "Pre-Run blower 13% of nominal heating airflow",
+      "Pre-Run / Short-Run / Off-Delay times per model tables"
+     ],
+     "source": "https://www.williamson-thermoflo.com/williamson/wp-content/uploads/sites/2/2026/09/CHB-CLB-Series-2-Oil-Furnace-Manual-Variable-Speed-670000007_0624.pdf",
+     "page": 19
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "R–G and R–Y/Y2 close: outdoor unit starts and blower runs cooling airflow (Y1 cuts airflow 20% for two-stage)",
+      "Call ends: outdoor unit stops; blower stops after the off delay"
+     ],
+     "timings": [
+      "Blower off delay 1½ min"
+     ],
+     "source": "https://www.williamson-thermoflo.com/williamson/wp-content/uploads/sites/2/2026/09/CHB-CLB-Series-2-Oil-Furnace-Manual-Variable-Speed-670000007_0624.pdf",
+     "page": 19
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "With W and Y/Y2 both closed during heat pump defrost, the control runs the oil burner and blower in oil heating mode"
+     ],
+     "notes": "A dual-fuel thermostat is needed with a heat pump.",
+     "source": "https://www.williamson-thermoflo.com/williamson/wp-content/uploads/sites/2/2026/09/CHB-CLB-Series-2-Oil-Furnace-Manual-Variable-Speed-670000007_0624.pdf",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "id": "williamson-plb-210",
+   "brands": [
+    "williamson"
+   ],
+   "brandName": "Williamson-Thermoflo",
+   "series": "PLB-210 (direct drive)",
+   "type": "oil",
+   "kind": "Oil-fired lowboy furnace",
+   "prefixes": [
+    "PLB210"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls for heat; burner starts under its primary control (see burner manual for burner timings)",
+      "Blower waits until the Limit/Fan switch senses supply air above the fan ON setting",
+      "Thermostat satisfied: burner stops",
+      "Blower runs until the Limit/Fan switch senses air below the fan OFF setting"
+     ],
+     "timings": [
+      "Recommended fan ON 110 °F / fan OFF 90 °F"
+     ],
+     "notes": "Fan timing is temperature-based (Limit/Fan switch), not a timer.",
+     "source": "https://www.williamson-thermoflo.com/williamson/wp-content/uploads/sites/2/2024/08/PLB-210-Oil-Furnace-Manual-Direct-Drive-670000001_0722.pdf",
+     "page": 22
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "If the burner shuts down on flame failure, the primary control locks out",
+      "Reset per the primary control instructions; do not press reset repeatedly"
+     ],
+     "source": "https://www.williamson-thermoflo.com/williamson/wp-content/uploads/sites/2/2024/08/PLB-210-Oil-Furnace-Manual-Direct-Drive-670000001_0722.pdf",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "id": "williamson-pmp-210",
+   "brands": [
+    "williamson"
+   ],
+   "brandName": "Williamson-Thermoflo",
+   "series": "PMP-210 Series 2 (direct drive)",
+   "type": "oil",
+   "kind": "Oil-fired multi-position furnace",
+   "prefixes": [
+    "PMP210"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls for heat; burner starts under its primary control (see burner manual for burner timings)",
+      "Blower waits until the Limit/Fan switch senses supply air above the fan ON setting",
+      "Thermostat satisfied: burner stops",
+      "Blower runs until the Limit/Fan switch senses air below the fan OFF setting"
+     ],
+     "notes": "Fan timing is temperature-based (Limit/Fan switch), not a timer.",
+     "source": "https://www.williamson-thermoflo.com/williamson/wp-content/uploads/sites/2/2024/08/WT-PMP-210-DD-S2-Oil-Furnace-Manual-670000003_0726.pdf",
+     "page": 22
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "If the burner shuts down on flame failure, the primary control locks out",
+      "Reset per the primary control instructions; do not press reset repeatedly"
+     ],
+     "source": "https://www.williamson-thermoflo.com/williamson/wp-content/uploads/sites/2/2024/08/WT-PMP-210-DD-S2-Oil-Furnace-Manual-670000003_0726.pdf",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "id": "allied-l83-oil",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied / Armstrong Air / AirEase / Ducane",
+   "series": "L83 (L83UF / HF / BF / BR / HR)",
+   "type": "oil",
+   "kind": "Oil-fired furnace (Beckett burner, 7505B primary)",
+   "prefixes": [
+    "L83UF",
+    "L83HF",
+    "L83BF",
+    "L83BR",
+    "L83HR"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls for heat: burner motor and igniter start",
+      "Pre-purge runs, then the oil solenoid valve opens and flame is established",
+      "Blower starts after its on delay",
+      "Thermostat satisfied: burner power is cut and the burner stops",
+      "Blower runs its off delay, then stops"
+     ],
+     "timings": [
+      "Pre-purge 15 s",
+      "Blower on delay 60 s (standard oil setting, DIP)",
+      "Blower off delay 2 min (standard oil setting, DIP)"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_OILFURNACES_L83UF-L83HF-L83BF-L83BR-L83HR_INSTALLATIONMANUALpdf",
+     "page": 12
+    },
+    {
+     "name": "Priming / lockout",
+     "steps": [
+      "Pressing reset briefly during ignition (when not locked out since the last full cycle) extends the lockout time and keeps ignition on for the whole cycle, for priming",
+      "If prime is not established within the extended time the control locks out",
+      "Holding reset 15 s clears the 7505B lockout counter and returns it to standby"
+     ],
+     "timings": [
+      "Extended lockout time 4 min"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/VALUE_OILFURNACES_L83UF-L83HF-L83BF-L83BR-L83HR_INSTALLATIONMANUALpdf",
+     "page": 11
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2214 @@
+{
+ "entries": [
+  {
+   "id": "goodman-gpgm3-gpgm5",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GPGM3 / APGM3 / GPGM5 / APGM5",
+   "type": "packaged",
+   "kind": "Gas/electric packaged unit (single-stage *PGM3 with PCBAG123, two-stage *PGM5 with PCBAG127)",
+   "prefixes": [
+    "GPGM3",
+    "APGM3",
+    "GPGM5",
+    "APGM5"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat energizes Y",
+      "Control checks the compressor has been off for the anti-short-cycle time; if not, it waits out the remainder",
+      "Compressor contactor and condenser fan energize",
+      "Indoor blower starts on the cool speed after the cool on delay",
+      "Y opens: compressor and condenser fan stop",
+      "Indoor blower runs through the cool off delay, then stops"
+     ],
+     "timings": [
+      "PCBAG123: cool on delay 7 s, cool off delay 60 s",
+      "Compressor short-cycle delay 3 min",
+      "A call for cooling takes priority over continuous fan"
+     ],
+     "notes": "Single-stage PCBAG123 sequence. Cooling fan operation still works when the control is in heat lockout.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6300012R9.pdf",
+     "page": 7
+    },
+    {
+     "name": "Cooling (two-stage, PCBAG127)",
+     "steps": [
+      "Y1 (thermostat set to two-stage) calls low-stage cooling",
+      "Control checks the IDT/ODT, pressure and loss-of-charge switch circuits are closed; cooling proceeds only if they are",
+      "Low-stage compressor output and low-speed condenser fan energize",
+      "Blower starts on low cool speed after the cool on delay",
+      "Y1+Y2 call high stage: both compressor outputs energize and the condenser fan goes to high speed; blower runs high cool speed",
+      "Control keeps monitoring thermostat, gas valve, flame and the safety switches",
+      "When the call ends, compressor outputs and condenser fan drop; blower runs low cool speed through the cool off delay, then the control returns to standby"
+     ],
+     "timings": [
+      "Cool on delay 6 s",
+      "Cool off delay 45 s",
+      "Pressure switch lockout delay 5 min",
+      "Compressor short-cycle delay active shown as LED code 6"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6300012R9.pdf",
+     "page": 9
+    },
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat energizes W",
+      "Control confirms the pressure switch is open; if it is closed it flashes code 3 and waits",
+      "Inducer starts; control waits for the pressure switch to close (flashes code 2 while waiting)",
+      "Pre-purge runs once the pressure switch closes",
+      "Gas valve and spark energize for the ignition trial",
+      "Flame not proven within the trial: valve and spark drop and the control inter-purges and retries",
+      "Flame proven: spark stops and the heat on delay starts, then the blower runs heat speed",
+      "Steady heat: limit, pressure switch, flame and call are monitored",
+      "Call ends: gas valve closes at once, inducer post-purges",
+      "Blower stops after the selected heat off delay"
+     ],
+     "timings": [
+      "PCBAG123: pre-purge 15 s, inter-purge 15 s, post-purge 29 s",
+      "Trial for ignition 7 s, flame stabilization 10 s",
+      "Heat on delay 30 s; heat off delay selectable 120/135/150 s",
+      "3 ignition attempts; 60 min automatic restart",
+      "PCBAG127: inter-purge 30 s, post-purge 30 s, heat off delay 90/120/150/180 s (default 150 s), low-to-high stage delay 5 or 10 min (default 10)"
+     ],
+     "notes": "On two-stage units the inducer runs high for pre-purge and ignition, then low stage drops the high valve and inducer goes to low within 5 s of flame.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6300012R9.pdf",
+     "page": 7
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Thermostat energizes G without Y or W",
+      "Blower starts on the heat speed after the fan on delay (cool speed if the configuration tab is broken)",
+      "A Y call moves the blower to cool speed; a W call keeps it running through the heat cycle",
+      "G removed: blower stops after the fan off delay"
+     ],
+     "timings": [
+      "PCBAG123: fan on delay 7 s, off delay 60 s",
+      "PCBAG127: continuous fan runs low heat speed with 0 s on/off delay"
+     ],
+     "notes": "Continuous fan still works while the control is in heat lockout.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RS6300012R9.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "goodman-gph14-gpc14",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GPC14 / GPH14 / APC14 / APH14 (H series)",
+   "type": "packaged",
+   "kind": "14 SEER packaged air conditioner / packaged heat pump",
+   "prefixes": [
+    "GPH14",
+    "APH14",
+    "GPC14",
+    "APC14"
+   ],
+   "modes": [
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "Thermostat calls heat (Y); reversing valve stays de-energized (it is powered only in cooling and defrost)",
+      "Compressor and outdoor fan run; EEM blower runs on the tap shared by cooling and heat pump heating",
+      "Supplemental heat comes on from second-stage heat, or is staged by optional outdoor thermostats"
+     ],
+     "timings": [
+      "Optional outdoor thermostats stage electric heat between 0 °F and 45 °F"
+     ],
+     "notes": "Reversing valve coil is powered in cooling and in defrost.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-3009B.pdf",
+     "page": 9
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Timing starts only when the coil sensor is closed and the thermostat is calling heat",
+      "At the end of the selected interval, defrost starts if the sensor is still closed",
+      "Control shifts the reversing valve to cooling, stops the outdoor fan and brings on supplemental heat; indoor blower keeps running",
+      "Defrost ends when the sensor opens, or on the time override",
+      "With the delay jumper on DLY the compressor is stopped at defrost start and end"
+     ],
+     "timings": [
+      "Interval 30, 60 or 90 min (jumper)",
+      "Sensor closes about 34 °F ±5 °F, opens about 60 °F",
+      "Maximum defrost 12 min override",
+      "Typical defrost 2–3 min",
+      "Compressor off 30 s at initiation and termination (delay option, factory set)",
+      "Low-pressure switch ignored for 5 min after initiation and 5 min after termination",
+      "Test pins: up to 22 s to force defrost; leaving the short in ends defrost after 3 s"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-3009B.pdf",
+     "page": 9
+    },
+    {
+     "name": "Compressor delay",
+     "steps": [
+      "Defrost control holds the compressor off after each cycle"
+     ],
+     "timings": [
+      "3 min off-cycle compressor delay"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-3009B.pdf",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "id": "carrier-25hcb3-25hcc5",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "25HCB3 / 25HCC5 Performance",
+   "type": "ac_hp",
+   "kind": "Single-stage split heat pump (Puron)",
+   "prefixes": [
+    "25HCB3",
+    "25HCC5"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat makes R–O, R–Y and R–G",
+      "O energizes the reversing valve to the cooling position",
+      "Y passes through the safeties to board terminal T1",
+      "If the 5-minute time guard has expired, the OF2 relay and T2 energize the contactor: compressor and outdoor fan start",
+      "Y opens: compressor and outdoor fan stop and the time guard restarts"
+     ],
+     "timings": [
+      "Time guard 5 min after each cycle and after any power interruption",
+      "Indoor blower off delay (if enabled) up to 90 s"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/09/25HCB-C-6SI.pdf",
+     "page": 6
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "Thermostat makes R–Y and R–G (reversing valve off)",
+      "Y passes through the safeties to T1, which also enables the defrost logic",
+      "After the time guard, OF2/T2 close the contactor: compressor and outdoor fan start",
+      "Y opens: compressor and fan stop and the time guard restarts"
+     ],
+     "timings": [
+      "Time guard 5 min"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/09/25HCB-C-6SI.pdf",
+     "page": 6
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Defrost thermostat closes at about 32 °F and powers DFT, starting the interval timer",
+      "When DFT has been powered for the selected time, defrost begins",
+      "Defrost ends when the defrost thermostat opens or on the time limit",
+      "Quiet Shift on (DIP 3): compressor stops 30 s after the valve shifts, then restarts for defrost; on return to heat the compressor stops another 30 s and the fan 40 s",
+      "Forced defrost: short J1 speedup pins 5 s and release"
+     ],
+     "timings": [
+      "Interval 30/60/90/120 min, factory 90 min",
+      "Defrost thermostat closes about 32 °F",
+      "Maximum defrost 10 min",
+      "Speedup with DFT open: 30 s short defrost (1 min with Quiet Shift)",
+      "Board has a 5 min lockout after any power interruption"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/09/25HCB-C-6SI.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "carrier-24acb3-24acc6-24apb6",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "24ACB3 / 24ACC6 / 24APB6",
+   "type": "ac_hp",
+   "kind": "Single-stage split air conditioner",
+   "prefixes": [
+    "24ACB3",
+    "24ACC6",
+    "24APB6"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat makes R–Y and R–G",
+      "Y energizes the contactor: compressor and outdoor fan start",
+      "G energizes the indoor blower relay: blower starts on high speed",
+      "Thermostat satisfied: contactor and blower relay drop and everything stops",
+      "If the indoor unit has a time-delay relay, the blower runs on after the cycle"
+     ],
+     "timings": [
+      "Indoor blower time-delay run-on 90 s (if equipped)"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/24ACB-CC-PB-10SI.pdf",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "carrier-27sca5",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "27SCA5 Comfort",
+   "type": "ac_hp",
+   "kind": "Single-stage split heat pump (Puron Advance R-454B)",
+   "prefixes": [
+    "27SCA5"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat makes R–O, R–Y and R–G",
+      "O energizes the reversing valve to cooling",
+      "Y energizes the contactor: compressor and outdoor fan start",
+      "G starts the indoor blower on high speed",
+      "Thermostat satisfied: contactor and blower relay drop"
+     ],
+     "timings": [
+      "Indoor blower time-delay run-on 90 s (if equipped)"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/27SCA5-1SI.pdf",
+     "page": 8
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "Thermostat makes R–Y and R–G; compressor, outdoor fan and indoor blower start",
+      "If temperature keeps falling, R–W2 brings on the first bank of electric heat",
+      "An optional outdoor thermostat closes below its setting to add the second bank",
+      "Thermostat satisfied: all heaters and motors stop"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/27SCA5-1SI.pdf",
+     "page": 8
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Defrost thermostat closes at about 32 °F and powers DFT",
+      "Timer runs only while DFT is closed and the contactor is energized",
+      "At the end of the interval the unit runs as in cooling, except the outdoor fan stops and second-stage heat comes on",
+      "Quiet Shift-2 on (DIP 3): compressor stops about 1 min, valve shifts, compressor restarts a few seconds later; the same happens at termination"
+     ],
+     "timings": [
+      "Interval 30/60/90/120 min (first period only; later intervals vary with defrost length)",
+      "Defrost thermostat closes about 32 °F",
+      "Quiet Shift-2 compressor off about 1 min at start and end"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/27SCA5-1SI.pdf",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "carrier-25hnb6-25hnb9",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "25HNB6 / 25HNB9 Infinity",
+   "type": "ac_hp",
+   "kind": "Two-stage split heat pump (Infinity or 2-stage thermostat)",
+   "prefixes": [
+    "25HNB6",
+    "25HNB9"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "First stage call (Y1+O) starts the outdoor fan and the compressor in low stage",
+      "If low stage cannot keep up, second stage (Y1+Y2+O) moves the compressor to high stage on the fly",
+      "When second stage is satisfied the unit drops back to low until first stage is satisfied",
+      "Compressor always starts unloaded and stays unloaded briefly even on a high call",
+      "Above 100 °F outdoor the fan runs on after the compressor stops"
+     ],
+     "timings": [
+      "5 min delay before cooling/heating starts on a call (bypass by shorting forced-defrost pins)",
+      "Compressor starts unloaded for 5 s",
+      "No delay when staging low↔high",
+      "Outdoor fan run-on 1 min at or above 100 °F OAT",
+      "Carrier non-communicating thermostats: 15 min staging timer (high stage sooner if ≥5 °F from set point)"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HNB6-9-6SI.pdf",
+     "page": 7
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "First stage heat energizes Y1 (no O); compressor runs low stage",
+      "Second stage energizes Y1+Y2; compressor goes to high stage",
+      "W1 output on the board drives auxiliary heat on non-communicating systems"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HNB6-9-6SI.pdf",
+     "page": 7
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Board accumulates compressor run time toward the selected interval",
+      "Near the end of the interval it checks the coil sensor for a defrost demand (coil at or below 32 °F for 4 min)",
+      "If demand exists, defrost starts at the end of the interval; if not, the interval resets",
+      "Above 25 °F OAT defrost runs in the stage being called; at or below 25 °F it runs in high stage only",
+      "Defrost ends on coil temperature or the time limit",
+      "Aux heat (W1) stays on briefly after termination; outdoor fan stays off 20 s after termination to limit the steam cloud"
+     ],
+     "timings": [
+      "Interval 30/60/90/120 min or AUTO (first interval after power-up is 30 min)",
+      "AUTO: defrost <3 min → next 120; 3–5 → 90; 5–7 → 60; >7 → 30 min",
+      "Terminate at 65 °F coil or 10 min; at ≤25 °F OAT terminate at 50 °F coil with at least 2.5 min in defrost",
+      "Defrost only allowed below 50 °F OAT",
+      "W1 off 15 s after termination; outdoor fan off 20 s after termination (can be defeated)",
+      "Quiet Shift-2 compressor delays 70 s and 60 s"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HNB6-9-6SI.pdf",
+     "page": 8
+    },
+    {
+     "name": "Pressure switch lockout",
+     "steps": [
+      "Control sees the high- or low-pressure switch open",
+      "Compressor contactor drops; outdoor fan keeps running",
+      "Fault code is displayed",
+      "After the delay, if the switch has reset and a call exists, the compressor restarts",
+      "If the switch is still open after the delay, the outdoor fan stops; operation resumes when it closes",
+      "Three consecutive trips lock the unit out"
+     ],
+     "timings": [
+      "Outdoor fan runs 15 min after a trip; 15 min restart delay",
+      "Lockout after 3 consecutive trips for 4 hours (or until 24 V is recycled)",
+      "Brown-out: drops at <187 V for 4 s, restarts at ≥190 V; 5 min recycle delay"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/25HNB6-9-6SI.pdf",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "id": "carrier-25vna4",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "25VNA4 Infinity variable-speed",
+   "type": "ac_hp",
+   "kind": "Variable-speed inverter split heat pump (Infinity communicating)",
+   "prefixes": [
+    "25VNA4"
+   ],
+   "modes": [
+    {
+     "name": "Cooling / heating start",
+     "steps": [
+      "Infinity user interface calls cooling or heating",
+      "Outdoor control waits out the start delay (short and release the forced-defrost pins to skip it)",
+      "Pressure equalization valve may briefly hold the start until pressures equalize",
+      "Inverter ramps the compressor; speed and outdoor fan speed follow demand, OAT and pressures",
+      "High-pressure switch must be closed for the inverter (VFD) to be powered"
+     ],
+     "timings": [
+      "5 min delay to start cooling or heating on a call",
+      "5 min compressor recycle delay after a brown-out"
+     ],
+     "notes": "Low-ambient cooling to 0 °F is available with Low Ambient enabled in the Infinity control; the fan cycles on coil temp, OAT and suction pressure.",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/25VNA4-03SI.pdf",
+     "page": 15
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Board accumulates compressor run time while the coil is below 32 °F",
+      "When run time reaches the selected interval, defrost starts (only if coil is below 35 °F)",
+      "Outdoor fan does not run during defrost; compressor speed varies with conditions",
+      "Defrost ends when the outdoor coil thermistor reaches its termination temperature (varies by model and OAT)",
+      "If the maximum defrost time expires first, the unit goes back to heating",
+      "Forced defrost: short J9 pins more than 5 s in heating"
+     ],
+     "timings": [
+      "Interval 30/60/90/120 min or AUTO (default AUTO; set in the Infinity UI)",
+      "AUTO: defrost <3 min → 120; 3–5 → 90; 5–7 → 60; >7 → 30 min",
+      "First interval after power-up 30 min"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/25VNA4-03SI.pdf",
+     "page": 15
+    },
+    {
+     "name": "Pressure switch / protection",
+     "steps": [
+      "If the high-pressure switch opens the inverter loses line power and compressor and fan stop",
+      "PCM logs a diagnostic code; it watches the discharge transducer and slows the compressor to keep the switch from opening",
+      "Repeated events lock the unit out for a set time depending on the condition"
+     ],
+     "timings": [
+      "High-pressure switch opens 670 ±10 psig, closes 470 ±25 psig",
+      "Malfunction lockouts 1–4 h depending on condition (Table 9)"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/25VNA4-03SI.pdf",
+     "page": 16
+    }
+   ]
+  },
+  {
+   "id": "carrier-24vna6",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "24VNA6 Infinity variable-speed",
+   "type": "ac_hp",
+   "kind": "Variable-speed inverter split air conditioner (Infinity communicating)",
+   "prefixes": [
+    "24VNA6"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Infinity user interface calls cooling",
+      "Control waits out the start delay (short and release forced-defrost pins to skip)",
+      "Inverter runs the compressor and fan at speeds set by demand and conditions",
+      "High-pressure switch must be closed for the inverter to be powered; if it opens, compressor and fan stop and a code is set"
+     ],
+     "timings": [
+      "5 min delay to start cooling on a call",
+      "5 min recycle delay after a brown-out",
+      "High-pressure switch opens 670 ±10 psig, closes 470 ±25 psig"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/09/24VNA6-03SI.pdf",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "id": "icp-n4h4-r4h4-wch4-nxh5",
+   "brands": [
+    "icp"
+   ],
+   "brandName": "Heil / Tempstar / Comfortmaker / Arcoaire / Day & Night",
+   "series": "N4H4 / R4H4 / WCH4 / NXH5",
+   "type": "ac_hp",
+   "kind": "Single-stage split heat pump (R-410A)",
+   "prefixes": [
+    "N4H4",
+    "R4H4",
+    "WCH4",
+    "NXH5"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat makes R–O, R–Y and R–G",
+      "O energizes the reversing valve to cooling",
+      "Y energizes the contactor: compressor and outdoor fan start",
+      "G starts the indoor blower on high speed",
+      "Thermostat satisfied: contactor and blower relay drop"
+     ],
+     "timings": [
+      "Indoor blower time-delay run-on 90 s (if equipped)"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/06/42801510710.pdf",
+     "page": 7
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "Thermostat makes R–Y and R–G: compressor, outdoor fan and blower start",
+      "If temperature keeps falling, W2 brings on the first electric heat bank",
+      "Optional outdoor thermostat adds the second bank below its setting",
+      "Thermostat satisfied: heaters and motors stop"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/06/42801510710.pdf",
+     "page": 7
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Defrost thermostat closes at about 32 °F and powers DFT",
+      "Timer runs only while DFT is closed and the contactor is energized",
+      "At the end of the interval the unit runs as in cooling, outdoor fan off, second-stage heat on",
+      "Defrost ends when the defrost thermostat reopens or on the time limit",
+      "Quiet Shift-2 on (DIP 3): compressor off about 1 min before the valve shifts and again at termination",
+      "Forced defrost (Quiet Shift-2 boards): short J1 speedup pins 5 s and release"
+     ],
+     "timings": [
+      "Interval 30/60/90/120 min (HK32EA011+ boards: initial only, then varies with defrost length)",
+      "HK32EA012+ with Quiet Shift-2: variable intervals disabled, set interval holds",
+      "Defrost thermostat closes about 32 °F (about 30 °F on older boards), reopens about 65 °F",
+      "Normal defrost cycle 10 min maximum",
+      "Speedup: 30 s short defrost with DFT open (about 3 min with Quiet Shift-2)",
+      "Older boards: speedup runs timing at 1/25 speed; leaving pins shorted ends defrost in about 2 s"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/06/42801510710.pdf",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "lennox-xp16",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "XP16",
+   "type": "ac_hp",
+   "kind": "Two-stage split heat pump with demand defrost control (A108)",
+   "prefixes": [
+    "XP16"
+   ],
+   "modes": [
+    {
+     "name": "Two-stage operation",
+     "steps": [
+      "Y1 energizes the compressor contactor output (first stage)",
+      "Y2 with first stage active energizes the second-stage compressor solenoid, in heating or cooling",
+      "In heating, if OAT is below the selected lock-in temperature, second stage comes on without Y2",
+      "Second stage drops at once when Y2 is removed, OAT rises 5 °F above the lock-in, or first stage stops"
+     ],
+     "timings": [
+      "Lock-in temperature 40/45/50/55 °F (P3 pins); default 40 °F with no jumper"
+     ],
+     "source": "https://www.lennox.com/lib/legacy-res/pdfs/installation_maintenance/lennox_xp16_iom.pdf",
+     "page": 33
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Control logs compressor run time when the valve is de-energized (heating), Y1 is on and the coil is below 35 °F",
+      "Uncalibrated (power-up, after cooling, or coil above termination in heat): defrost after 30 min run time, then calibrates",
+      "Calibrated: defrost when the clear/frosted coil difference exceeds the allowed value, or after 6 h run time",
+      "In defrost: outdoor fan off, reversing valve on, W1 output on",
+      "Terminates when coil exceeds the termination setting, or on the time limit",
+      "At termination: run-time counter resets, fan on, valve off, W1 off",
+      "Delay jumper: compressor off 30 s going into and out of defrost"
+     ],
+     "timings": [
+      "Termination 50/70/90/100 °F, factory 50 °F; 90 °F if no shunt",
+      "Maximum defrost 14 min; if ended on time, next defrost after 30 min run time",
+      "Failed calibration (20 min window): next defrost after 45 min",
+      "Compressor off 30 s in/out (DELAY pins, shipped installed)"
+     ],
+     "source": "https://www.lennox.com/lib/legacy-res/pdfs/installation_maintenance/lennox_xp16_iom.pdf",
+     "page": 35
+    },
+    {
+     "name": "Emergency heat",
+     "steps": [
+      "Thermostat set to emergency heat isolates the outdoor unit control circuit",
+      "Field relays bypass the outdoor thermostats so all auxiliary heat can run",
+      "Amber light shows emergency heat is on"
+     ],
+     "timings": [
+      "After a power outage over 1 h with OAT below 50 °F, run emergency heat at least 6 h to let the crankcase heater work"
+     ],
+     "source": "https://www.lennox.com/lib/legacy-res/pdfs/installation_maintenance/lennox_xp16_iom.pdf",
+     "page": 34
+    },
+    {
+     "name": "Pressure switch lockout",
+     "steps": [
+      "A high- or low-pressure switch trip cycles the compressor off and counts one strike",
+      "After the switch closes, the 5-minute anti-short-cycle runs",
+      "Strikes are counted only while Y1 is active; four trips then a clean end of Y1 resets the count",
+      "A fifth trip within one Y1 call locks the unit out",
+      "Reset by cycling 24 V or shorting the TEST pins 1–2 s"
+     ],
+     "timings": [
+      "High-pressure switch trips 590 psig, resets 418 psig",
+      "Low-pressure switch trips 25 psig, resets 40 psig",
+      "Low-pressure switch ignored in defrost and 90 s after, for 90 s after compressor start, in test mode and below 15 °F average ambient (0 °F in Table 9)",
+      "5 min anti-short-cycle on power-up, after a safety trip and at end of demand",
+      "Discharge line over 285 °F stops the compressor until below 225 °F"
+     ],
+     "source": "https://www.lennox.com/lib/legacy-res/pdfs/installation_maintenance/lennox_xp16_iom.pdf",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "id": "rheem-rp14-rp15",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)P13 / (-)P14 / (-)P15 (RP14, UP14, RP15, UP15)",
+   "type": "ac_hp",
+   "kind": "Single-stage split heat pump with demand defrost",
+   "prefixes": [
+    "RP13",
+    "RP14",
+    "RP15",
+    "UP13",
+    "UP14",
+    "UP15"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat calls cooling: compressor, outdoor fan and indoor blower start",
+      "Call satisfied or thermostat off: compressor and fan stop",
+      "Indoor blower runs on to pull the last cooling from the coil"
+     ],
+     "timings": [
+      "Blower run-on 30–45 s"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/IO/92-105074-04-13_RP13_RP14_RP15.pdf",
+     "page": 30
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "Thermostat set to HEAT powers the B terminal, energizing the reversing valve to heating",
+      "Heat call starts compressor, outdoor fan and blower",
+      "Call satisfied: compressor and fan stop, blower runs on",
+      "Thermostat turned OFF de-energizes the valve, which shifts to cooling until HEAT is selected again"
+     ],
+     "timings": [
+      "Blower run-on 30–45 s"
+     ],
+     "notes": "Rheem heat pumps energize the reversing valve in HEAT (B terminal), not in cooling.",
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/IO/92-105074-04-13_RP13_RP14_RP15.pdf",
+     "page": 30
+    },
+    {
+     "name": "Emergency/aux heat",
+     "steps": [
+      "If load exceeds heat pump capacity, thermostat brings on air-handler electric heat (W1, then W2 on 13 kW and larger)",
+      "Compressor and outdoor fan keep running at full capacity with the strips",
+      "Dual fuel: below the thermostat balance point, or in EMERGENCY HEAT, the outdoor unit shuts down and the furnace heats"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/IO/92-105074-04-13_RP13_RP14_RP15.pdf",
+     "page": 31
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Initiates when the coil is below 35 °F, the compressor has run the minimum time with coil below 35 °F, and the ambient/coil difference exceeds the calculated value",
+      "Reversing valve de-energizes (cooling position) and outdoor fan stops",
+      "Compressor stops for the noise-abatement delay",
+      "Indoor unit is told to bring on supplemental heat",
+      "Compressor restarts and defrosts the coil",
+      "Ends on termination temperature or time limit: valve re-energizes, compressor pauses again, supplemental heat drops, then compressor and fan restart in heating"
+     ],
+     "timings": [
+      "Coil below 35 °F with at least 34 min run time",
+      "Noise abatement: compressor off 30 s at start and end",
+      "Termination 70 °F factory (50/60/80 °F jumper)",
+      "Maximum defrost 14 min",
+      "Failed ambient sensor: defrost every 34 min with coil below 35 °F; failed coil sensor: no defrost"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/IO/92-105074-04-13_RP13_RP14_RP15.pdf",
+     "page": 31
+    },
+    {
+     "name": "Pressure switch lockout",
+     "steps": [
+      "High-pressure control open: compressor and fan stop, restart when it resets",
+      "Three high-pressure opens in one heating or cooling call lock out compressor and fan",
+      "Low-pressure control open: compressor and fan stop, restart when it resets",
+      "Cooling: three low-pressure opens in one call lock out",
+      "Heating: three trips within 120 min of one call lock out; if that happens below 5 °F, the lockout clears itself when OAT rises to 5 °F",
+      "Clear a lockout by removing 24 V or shorting the TEST pins"
+     ],
+     "timings": [
+      "High-pressure opens about 610 psig, closes about 420 psig",
+      "Low-pressure opens about 15 psig, closes about 40 psig",
+      "Heating low-pressure window 120 min; auto-exit at 5 °F"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/IO/92-105074-04-13_RP13_RP14_RP15.pdf",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "id": "daikin-dz11-dz16-legacy",
+   "brands": [
+    "daikin",
+    "goodman"
+   ],
+   "brandName": "Daikin",
+   "series": "DZ11 / DZ13 / DZ14 / DZ16 (legacy thermostat)",
+   "type": "ac_hp",
+   "kind": "Split heat pump (legacy 24 V wiring)",
+   "prefixes": [
+    "DZ11S",
+    "DZ13S",
+    "DZ14S",
+    "DZ16S",
+    "DZ18"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat closes R to Y1 and G (low stage) or Y1, Y2 and G (high stage); O energizes the reversing valve",
+      "Compressor contactor and indoor fan relay pull in: compressor, condenser fan and indoor blower start",
+      "On a high-stage call the UC board also powers the compressor high-stage solenoid",
+      "Thermostat satisfied: contactor and fan relay open"
+     ],
+     "notes": "Reversing valve stays energized whenever the thermostat is in cooling, except during defrost.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6200006R50.pdf",
+     "page": 48
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "Thermostat closes R to Y and G with O off",
+      "Contactor and fan relay pull in: compressor, outdoor fan and indoor blower run",
+      "Thermostat satisfied: all stop"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6200006R50.pdf",
+     "page": 49
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Timing accumulates only while the coil sensor is closed and the thermostat calls heat",
+      "At the end of the interval defrost starts if the sensor is still closed",
+      "Board powers O (valve to cooling), opens the outdoor fan relay and powers W/W2 for supplemental heat",
+      "Defrost ends when the sensor opens and the timer resets",
+      "If the sensor does not open, the override ends defrost"
+     ],
+     "timings": [
+      "Interval 30, 60 or 90 min (jumper)",
+      "Sensor closes about 31 °F, opens about 75 °F (sensor part 0130M00009P closes 34 ±5 °F; 0130M00001P/B1370803 31 ±3 °F)",
+      "Override 10 min (12 min on upgraded control)",
+      "Test: jumper DFT-R and test pins, defrost within 21 s"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6200006R50.pdf",
+     "page": 49
+    }
+   ]
+  },
+  {
+   "id": "goodman-gsz1-glzs4",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "GSZ1 / VSZ1 / ANZ1 / GLZS4 / ALZS4",
+   "type": "ac_hp",
+   "kind": "Single-stage split heat pump",
+   "prefixes": [
+    "GSZ130",
+    "GSZ140",
+    "GSZ160",
+    "VSZ130",
+    "VSZ140",
+    "ANZ130",
+    "ANZ140",
+    "GLZS4",
+    "ALZS4"
+   ],
+   "modes": [
+    {
+     "name": "Defrost",
+     "steps": [
+      "Time/temperature defrost control runs defrost at the selected interval when the coil sensor calls for it",
+      "SmartShift delays the compressor at defrost start and end to quiet the shift",
+      "To turn SmartShift off, move the jumper from DLY to NORM"
+     ],
+     "timings": [
+      "Interval 30, 60 or 90 min"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4002F.pdf",
+     "page": 7
+    },
+    {
+     "name": "Defrost (GLZS4 interval guide)",
+     "steps": [
+      "Set the defrost interval by tonnage in Region IV before start-up",
+      "SmartShift delays the compressor at defrost start and end (DLY jumper; NORM disables)"
+     ],
+     "timings": [
+      "90 min for 1.5, 2, 2.5, 3.5, 4 and 5 ton; 60 min for 3 ton"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOG-4047E.pdf",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "york-xh4-yh4-rh4",
+   "brands": [
+    "york"
+   ],
+   "brandName": "York / Coleman / Luxaire",
+   "series": "YH4 / XH4 / RH4 (R-454B)",
+   "type": "ac_hp",
+   "kind": "Single-phase split heat pump with demand defrost control",
+   "prefixes": [
+    "XH418",
+    "XH424",
+    "XH430",
+    "XH436",
+    "XH442",
+    "XH448",
+    "XH460",
+    "YH418",
+    "YH424",
+    "YH430",
+    "YH436",
+    "YH442",
+    "YH448",
+    "YH460",
+    "RH418",
+    "RH424",
+    "RH430",
+    "RH436",
+    "RH442",
+    "RH448",
+    "RH460"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat energizes Y (Y+Y2 for second stage) and O",
+      "Control energizes M (M+M2) to pull in the compressor contactor",
+      "COND FAN terminals power the outdoor fan",
+      "REV VALVE terminal gets 24 V to shift the reversing valve"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/xh4_installguide.pdf",
+     "page": 65
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "Thermostat energizes Y (Y+Y2 for second stage)",
+      "Control energizes M (M+M2) and the outdoor fan; reversing valve stays off",
+      "Below 40 °F outdoor the control energizes M2 and Y2 out, forcing second stage for the rest of the call"
+     ],
+     "timings": [
+      "Forced second stage below 40 °F OAT"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/xh4_installguide.pdf",
+     "page": 65
+    },
+    {
+     "name": "Emergency/aux heat",
+     "steps": [
+      "W without Y is treated as emergency heat",
+      "Control energizes W out at once"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/xh4_installguide.pdf",
+     "page": 65
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Control starts defrost when coil temperature stays below the initiate point for the measured ambient (selected curve) for the set time",
+      "Also forces a defrost every 6 h of compressor run time, and after the inhibit time if the last defrost ended on max time",
+      "To defrost it powers Y2 out (high airflow), M2 (high compressor), turns the outdoor fan off, energizes the reversing valve and W out, and starts the max-time timer",
+      "If Y drops during defrost, the defrost pauses and resumes on the next heat call",
+      "Ends when liquid line reaches the terminate temperature or on max time: fan on, valve off, W out off, inhibit timer restarts",
+      "TEST short over 5 s with Y and pressure switch closed forces defrost ignoring temperatures"
+     ],
+     "timings": [
+      "Initiate after 4½ min continuously below the curve",
+      "Forced defrost every 6 h run time",
+      "No defrost if liquid line above 32 °F (40 °F for curve 4) unless forced",
+      "Inhibit 40 min run time after power-up and after each defrost",
+      "Maximum defrost 14 min",
+      "Curve jumper 2 for 18/24/36/60, 3 for 48"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/xh4_installguide.pdf",
+     "page": 64
+    },
+    {
+     "name": "Anti-short-cycle delay",
+     "steps": [
+      "Timer applies at first power-up and right after every compressor run cycle",
+      "Compressor and outdoor fan stay off while it runs",
+      "Bypass by shorting TEST for about 3 s with Y present"
+     ],
+     "timings": [
+      "ASCD 5 min",
+      "Below about 19 VAC no new relays energize; below about 16 VAC all relay outputs drop"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/xh4_installguide.pdf",
+     "page": 62
+    },
+    {
+     "name": "Pressure switch lockout",
+     "steps": [
+      "High-pressure switch open more than 40 ms stops the compressor; when it recloses with a call, the 5 min ASCD runs then the compressor restarts",
+      "Low-pressure switch open for 5 s (when not ignored) is a fault",
+      "After a switch fault, a 6 h run-time timer starts; a second opening longer than 160 ms within it causes a soft lockout",
+      "Soft lockout: compressor off, LED flashes the code",
+      "Reset by cycling R or Y (thermostat satisfied or OFF and back) or shorting TEST more than 2 s"
+     ],
+     "timings": [
+      "Low-pressure switch ignored in defrost, first 120 s of run, 120 s after defrost and below 5 °F OAT",
+      "6 h pressure-switch timer",
+      "Second opening 40–160 ms stops the compressor without a lockout"
+     ],
+     "source": "https://www.yorknow.com/pub/media/documentation/xh4_installguide.pdf",
+     "page": 66
+    }
+   ]
+  },
+  {
+   "id": "rheem-ra17",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "RA17 / UA17 (EcoNet 2-stage ICC)",
+   "type": "ac_hp",
+   "kind": "Two-stage split air conditioner with integrated compressor control (ICC)",
+   "prefixes": [
+    "RA17",
+    "UA17"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "ICC receives a first- or second-stage cooling command (display c or C)",
+      "If the anti-short-cycle timer is active, display flashes and the compressor waits (UP button bypasses)",
+      "Compressor starts; outdoor fan starts shortly after to limit inrush",
+      "Low-pressure control is ignored at first start",
+      "If the command is removed early, the compressor keeps running until the minimum run time ends",
+      "On stop the outdoor fan stops shortly after the compressor"
+     ],
+     "timings": [
+      "Anti-short-cycle 3 min",
+      "Minimum run 30 s",
+      "Compressor/fan stagger 1 s on and off",
+      "Low-pressure control ignored first 90 s of run"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/AC/RA17/92-104921-07-06_RA17.pdf",
+     "page": 23
+    },
+    {
+     "name": "Pressure switch lockout",
+     "steps": [
+      "Low-pressure control opening 3 times in the same cooling command locks out the compressor (code 21 then L)",
+      "High-pressure control opening 3 times in the same command locks out (code 29 then L)",
+      "These lockouts need a manual reset",
+      "Reset by cycling line voltage, cycling 24 V to the ICC, or pressing TEST for 1 s"
+     ],
+     "timings": [
+      "3 opens per call → lockout",
+      "Compressor protector not reset within 4 h changes the display code"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/AC/RA17/92-104921-07-06_RA17.pdf",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "id": "trane-5wcz",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "5WCZ packaged heat pump",
+   "type": "packaged",
+   "kind": "Two-stage packaged heat pump with demand defrost",
+   "prefixes": [
+    "5WCZ"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat in COOL powers O: switchover valve (SOV) goes to cooling and ECM board gets O",
+      "Y1 powers the compressor contactor, the defrost control and the ECM control; G runs the blower on low",
+      "Compressor runs first stage (low) with the outdoor fan",
+      "Y2 powers the rectifier (ACR) to switch the compressor to high and the blower to high",
+      "Thermostat cycles between stages as needed"
+     ],
+     "timings": [
+      "Cooling off-delay options 0 s, 45 s, 1.5 min or enhanced ramping (DIP 5/6)",
+      "Enhanced ramp: 50% for 1 min, 80% for 7.5 min, then 100% as needed; 50% for 3 min after off"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX002D-EN_07292026.pdf",
+     "page": 31
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "Thermostat in HEAT leaves O off, SOV stays in the heating position",
+      "Y1 powers contactor, defrost control and ECM control: compressor low stage, outdoor fan, blower on heating speed",
+      "Y2 switches the compressor to high and blower to high"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX002D-EN_07292026.pdf",
+     "page": 31
+    },
+    {
+     "name": "Emergency/aux heat",
+     "steps": [
+      "Electric heat comes on when indoor temperature falls 1½ °F below set point (W)",
+      "Optional outdoor thermostat blocks the second heater stage above its setting",
+      "Emergency heat switch disables the compressor, bypasses outdoor thermostats and runs heaters and blower"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX002D-EN_07292026.pdf",
+     "page": 31
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Demand defrost control compares outdoor ambient and coil temperatures (delta-T)",
+      "When delta-T is met, it stops the outdoor fan and energizes the SOV (cooling mode)",
+      "Scroll units: compressor stops briefly at the shift",
+      "Supplementary heat runs if fitted; blower runs at second-stage cooling speed",
+      "Coil sensor ends defrost, or time limit; fan restarts, then the SOV drops back to heating"
+     ],
+     "timings": [
+      "Compressor off at least 30 s (scroll units)",
+      "Maximum defrost 12 min",
+      "SOV de-energizes 12 s after the outdoor fan restarts"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX002D-EN_07292026.pdf",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "id": "trane-5ycc",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "5YCC gas/electric packaged",
+   "type": "packaged",
+   "kind": "Packaged gas heat / electric cooling unit",
+   "prefixes": [
+    "5YCC"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "R–W closes; ignition control self-checks pressure switch open, limit closed and rollout closed",
+      "Induced draft blower starts; control confirms the pressure switch closes",
+      "Pre-purge runs",
+      "Gas valve and spark energize; flame must be proven within the trial",
+      "Indoor blower starts after the heat fan on delay",
+      "Call ends: gas valve closes, inducer post-purges, blower runs the off delay",
+      "Single-stage thermostat with W1–W2 jumpered: second stage starts after a delay"
+     ],
+     "timings": [
+      "Pre-purge 20 s",
+      "Trial for ignition 7 s",
+      "Blower on delay about 45 s",
+      "Post-purge about 5 s",
+      "Blower off delay 60 or 90 s (field selectable)",
+      "Second stage 10 min after first with W1/W2 jumpered"
+     ],
+     "notes": "Rollout switch is manual reset and locks out the control; TCO limit is auto reset.",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX004D-EN_04182026.pdf",
+     "page": 42
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat in COOL with fan AUTO energizes the compressor contactor and indoor fan",
+      "Contactor runs the compressor and outdoor fan if the compressor safeties are closed",
+      "Thermostat cycles compressor and fans"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX004D-EN_04182026.pdf",
+     "page": 42
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Fan switch ON (G only) runs the indoor fan continuously regardless of heating or cooling"
+     ],
+     "timings": [
+      "Constant circulation at 40–50% of the selected tap airflow"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX004D-EN_04182026.pdf",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "id": "goodman-avptc",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "AVPTC**14 variable-speed air handler",
+   "type": "air_handler",
+   "kind": "Communicating variable-speed air handler (electric heat optional)",
+   "prefixes": [
+    "AVPTC"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Cooling call starts the blower after the cooling on delay",
+      "Blower follows the selected ramping profile up to full cooling airflow",
+      "Low-stage cooling runs a set percentage of high-stage airflow",
+      "Call ends: blower runs the profile's off delay, then stops"
+     ],
+     "timings": [
+      "Cooling airflow on delay default 5 s, off delay default 60 s",
+      "Low stage airflow default 70% of high",
+      "Profile A: 1 min off delay at 100%",
+      "Profile B: 50% for 30 s, then 100%; 1 min off delay",
+      "Profile C: 82% for about 7½ min, then 100%; 1 min off delay",
+      "Profile D (default): 50% for ½ min, 82% for about 7½ min, then 100%; ½ min at 50% off delay"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOA-4030H.pdf",
+     "page": 19
+    },
+    {
+     "name": "Heat pump heating / defrost settings",
+     "steps": [
+      "Heat pump heating call starts the blower after the heat pump on delay",
+      "Low-stage heating runs a set percentage of high-stage airflow",
+      "In defrost the air handler runs electric heat at the selected stage",
+      "Compressor is held off at the start and end of each defrost",
+      "Compressor will not run below the balance point setting"
+     ],
+     "timings": [
+      "HP heating airflow on delay 5 s, off delay 60 s (defaults)",
+      "Low stage 70% of high (default)",
+      "Electric heat during defrost: high stage (default) or low stage",
+      "Compressor run time between defrosts default 30 min (2-stage units)",
+      "Compressor off delay at start/end of defrost default 30 s",
+      "Balance point default 0 °F"
+     ],
+     "notes": "These are air handler menu defaults used with a communicating outdoor unit.",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOA-4030H.pdf",
+     "page": 23
+    },
+    {
+     "name": "Emergency/aux heat staging",
+     "steps": [
+      "After a power cycle or mode change, the first call runs full capacity",
+      "Control measures how long the heat pump takes against the target runtime",
+      "If the heat call runs past target time plus the stage-up percentage, backup electric heat comes on and a strike is logged",
+      "After the over-target strike count, the heat pump is temporarily locked out and backup heat becomes primary",
+      "If heat pump plus backup heat satisfies well under target for the under-target count, backup heat is removed again"
+     ],
+     "timings": [
+      "Comfort options 1–5: target 10/15/20/25/30 min, stage-up and stage-down 20%",
+      "Option 6 adjustable: target 1–240 min (default 60), SUP/SdP 0–100% (default 20%), Ott/Utt 1–254 strikes (default 20)",
+      "Example: 20 min target + 20% → backup heat at 24 min"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOA-4030H.pdf",
+     "page": 12
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G call runs the blower at the constant fan speed"
+     ],
+     "timings": [
+      "Constant fan default 30% of maximum airflow"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IOA-4030H.pdf",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "id": "goodman-aruf-aspt",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "ARUF**14 / ASPT**14 air handlers",
+   "type": "air_handler",
+   "kind": "Multi-position air handler (PSC with time-delay relay, or EEM constant-torque) with optional electric heat",
+   "prefixes": [
+    "ARUF",
+    "ASPT"
+   ],
+   "modes": [
+    {
+     "name": "Fan only / cooling blower (ARUF)",
+     "steps": [
+      "24 V on G energizes the electronic blower time delay relay",
+      "Relay powers the blower motor after the on delay",
+      "When G is removed the blower keeps running through the off delay, then stops"
+     ],
+     "timings": [
+      "Turn on delay 7 s (60 Hz)",
+      "Turn off delay 65 s (60 Hz)"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-901N.pdf",
+     "page": 23
+    },
+    {
+     "name": "Fan only / cooling blower (ASPT)",
+     "steps": [
+      "EEM constant-torque motor is energized by 24 V on its speed-tap leads from the thermostat",
+      "Each call (fan, cool/HP heat, electric heat) drives its assigned tap",
+      "After the call ends the motor runs its built-in off delay"
+     ],
+     "timings": [
+      "Programmed off delay 60 s"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-901N.pdf",
+     "page": 15
+    },
+    {
+     "name": "Emergency/aux heat",
+     "steps": [
+      "W1/W2 from the thermostat bring on the heater stages",
+      "Optional outdoor thermostats OT-1/OT-2 stage the heat; OT-1 must close first and open last",
+      "Optional emergency heat relay (EHR) bypasses the outdoor thermostats",
+      "If OT-2 is not used, W1 and W2 are jumpered"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-901N.pdf",
+     "page": 21
+    }
+   ]
+  },
+  {
+   "id": "goodman-amst",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "AMST air handlers",
+   "type": "air_handler",
+   "kind": "Multi-speed constant-torque air handler",
+   "prefixes": [
+    "AMST"
+   ],
+   "modes": [
+    {
+     "name": "Fan only / cooling blower",
+     "steps": [
+      "24 V speed-tap inputs start the blower at the programmed airflow",
+      "After the call ends the motor runs its off delay"
+     ],
+     "timings": [
+      "Programmed off delay 60 s"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-4004D.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "carrier-48vl",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "48VL-C / 48VL-E / 48VL-F",
+   "type": "packaged",
+   "kind": "Packaged air conditioner with gas heat (14 SEER, Puron)",
+   "prefixes": [
+    "48VL"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "W energizes; induced-draft motor starts (pre-purge on single-phase models)",
+      "Pressure switch proves combustion air; IGC begins the burner sequence",
+      "Spark; burners should light within the trial",
+      "No light: wait, then retry; repeat until lockout",
+      "Indoor fan starts after the on delay from flame",
+      "W de-energized: burners stop, indoor fan runs the off delay",
+      "IGC can shorten the fan on delay and lengthen the off delay with high duct static or a dirty filter"
+     ],
+     "timings": [
+      "Single-phase: 5 s pre-purge; fan on 30 s after flame; fan off 90 s",
+      "3-phase: fan on 45 s after flame; fan off 45 s",
+      "Ignition try 5 s, 22 s between tries",
+      "Lockout: single-phase after the 4th try; 3-phase if no light within 15 min; reset by breaking 24 V to W",
+      "Burners stay on at least 60 s once W is energized",
+      "IGC code 9: temporary 1 h auto reset"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/48VL-17SI.pdf",
+     "page": 25
+    },
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat in COOL, fan AUTO: compressor, condenser fan and evaporator blower start",
+      "Thermostat satisfied: cooling stops, evaporator fan runs on"
+     ],
+     "timings": [
+      "Evaporator fan run-on 90 s",
+      "Allow 5 min between compressor on cycles",
+      "Do not run compressor below 40 °F OAT without low-ambient kit"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/48VL-17SI.pdf",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "id": "carrier-50vl",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "50VL-C / 50VL-E",
+   "type": "packaged",
+   "kind": "Packaged air conditioner (electric cooling, optional electric heat)",
+   "prefixes": [
+    "50VL"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Room temperature rises above set point: thermostat makes R to Y and G",
+      "Y energizes contactor C; G energizes the time delay relay / interface fan board",
+      "Contactor starts the compressor and outdoor fan together",
+      "Interface board contacts start the indoor fan",
+      "Set point reached: thermostat opens Y and G; compressor and condenser fan stop",
+      "Blower stops after the off delay"
+     ],
+     "timings": [
+      "Compressor restart held off 5 min after it stops",
+      "Blower off delay 90 s"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/50VL-17SI.pdf",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "id": "carrier-fb4c",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "FB4C fan coil",
+   "type": "air_handler",
+   "kind": "Multi-speed fan coil (no circuit board; delays built into motor) with optional electric heat",
+   "prefixes": [
+    "FB4C"
+   ],
+   "modes": [
+    {
+     "name": "Fan only / cooling blower",
+     "steps": [
+      "Thermostat G energizes the selected motor tap",
+      "Motor runs its built-in off delay after the call ends"
+     ],
+     "timings": [
+      "Taps 1–3 (low/medium/high): 90 s off delay",
+      "Tap 4 electric heat (same cfm as tap 3): 0 s off delay",
+      "Tap 5 max: 0 s off delay"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/IM-FB4C-FX4D-03.pdf",
+     "page": 6
+    },
+    {
+     "name": "Emergency/aux heat",
+     "steps": [
+      "Electric heat call drives the heat tap",
+      "Heater staging needs a multi-stage heating thermostat"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/IM-FB4C-FX4D-03.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "carrier-fv4c",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "FV4C fan coil (Easy Select)",
+   "type": "air_handler",
+   "kind": "Variable-speed ECM fan coil with optional electric heat",
+   "prefixes": [
+    "FV4C"
+   ],
+   "modes": [
+    {
+     "name": "Cooling / heat pump blower delays",
+     "steps": [
+      "Select ON/OFF DELAY profile on the Easy Select board (cooling and HP heating only)",
+      "Blower follows the chosen on delay and ramp, then full airflow",
+      "After the call the blower follows the chosen off delay"
+     ],
+     "timings": [
+      "Standard: 90 s off delay at 100% (factory)",
+      "No delay: for service or when the thermostat handles delays",
+      "30 s on (no airflow) / 90 s off at 100%",
+      "ENH: 30 s on delay, 150 s at 70%, no off delay"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/02/IM-FV4C-04.pdf",
+     "page": 11
+    },
+    {
+     "name": "Emergency/aux heat",
+     "steps": [
+      "Electric heat runs at the AUX HEAT KW/CFM airflow",
+      "Intelligent Heat Staging heaters need jumper J2 removed"
+     ],
+     "timings": [
+      "Aux heat: 0 s on delay, 1 min off delay (fixed in motor)"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/02/IM-FV4C-04.pdf",
+     "page": 11
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G runs the blower at the continuous fan setting"
+     ],
+     "timings": [
+      "LO 50% of cooling airflow (factory), MED 80%, HI 100%",
+      "Do not use HI with 2-speed outdoor units"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/02/IM-FV4C-04.pdf",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "carrier-fe4a-fe5a",
+   "brands": [
+    "carrier"
+   ],
+   "brandName": "Carrier",
+   "series": "FE4A / FE5A communicating fan coil",
+   "type": "air_handler",
+   "kind": "Communicating variable-speed fan coil with optional electric heat",
+   "prefixes": [
+    "FE4A",
+    "FE5A"
+   ],
+   "modes": [
+    {
+     "name": "All modes",
+     "steps": [
+      "Fan coil follows commands from the communicating user interface, not a standard thermostat (except some emergency cases)",
+      "It runs the blower at the requested airflow and, with a non-communicating outdoor unit, controls the AC or heat pump",
+      "Nominal airflow is 350 cfm per ton, adjusted using indoor/outdoor temperature and humidity",
+      "For electric heat, if requested airflow is below the heater's safe minimum, the control raises it to the minimum"
+     ],
+     "timings": [
+      "Nominal 350 cfm/ton"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/IM-FE4A-02.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "bosch-ids2-bova",
+   "brands": [
+    "bosch"
+   ],
+   "brandName": "Bosch",
+   "series": "IDS 2.0 BOVA heat pump / BVA air handler",
+   "type": "ac_hp",
+   "kind": "Inverter ducted split heat pump (24 V thermostat)",
+   "prefixes": [
+    "BOVA"
+   ],
+   "modes": [
+    {
+     "name": "Cooling / heating",
+     "steps": [
+      "Inverter compressor speed is set from the pressure transducer reading",
+      "Pressure equalizer valve balances pressure before the compressor starts",
+      "EEV is fully open in cooling and modulates on discharge superheat in heating",
+      "High-pressure switch open stops compressor and outdoor fan; they restart when it closes",
+      "Air handler: Y1 runs low blower, Y2 high, G alone low, W/W1/W2 (heat kit) high"
+     ],
+     "timings": [
+      "High-pressure switch opens above 580 psig, closes below 435 psig",
+      "Force (charge) mode runs 100% and exits after 2 h"
+     ],
+     "source": "https://www.bosch-homecomfort.com/ca/media/country_pool/service/technical_guides/bosch_ids2.0_bova-bva_service_manual_external_rev3.pdf",
+     "page": 30
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Demand defrost control reads coil (T3), ambient (T4), run time and high pressure",
+      "Defrost starts on any one of: delta-T held for 3 min; minimum run time reached; high-pressure saturation temperature low for 20 min",
+      "Display shows dF plus compressor Hz during defrost",
+      "Defrost ends when T3 reaches 64 °F for 1 min or on max time",
+      "SW5-1 on shortens operating time between defrosts by 10%; SW5-2 on extends each defrost by 60 s",
+      "Manual defrost: with a heat call running at least 8 min, hold Force 6 s; defrost starts in about 40 s"
+     ],
+     "timings": [
+      "Delta-T: T4 ≥ 39 °F → 18 °F; T4 ≥ 30 °F → 16 °F; T4 ≥ 19 °F → 14 °F",
+      "T4 < 19 °F: T3 < 9 °F and 80 min run time",
+      "Minimum run time 4 h below 23 °F, 2 h from 23 to 42 °F",
+      "High-pressure saturation below 82 °F for 20 min",
+      "Terminate at T3 64 °F for 1 min, max 8 min",
+      "Wait 5 min between manual defrost tests"
+     ],
+     "source": "https://www.bosch-homecomfort.com/ca/media/country_pool/service/technical_guides/bosch_ids2.0_bova-bva_service_manual_external_rev3.pdf",
+     "page": 31
+    },
+    {
+     "name": "Heat pump heating (indoor fan)",
+     "steps": [
+      "SW6-3 ON: anti-cold-air delay holds the blower off while coil T2 is below 82.4 °F with heat kit off and Y1 called",
+      "Blower starts at first-stage speed once T2 reaches 89.6 °F, the heat kit comes on, or heat mode ends",
+      "SW6-3 OFF: blower starts after a fixed delay at the Y1/Y2 speed"
+     ],
+     "timings": [
+      "Anti-cold-air exits after 15 min of heating regardless",
+      "Heating fan delay 90 s (SW6-3 OFF)"
+     ],
+     "source": "https://www.bosch-homecomfort.com/ca/media/country_pool/service/technical_guides/bosch_ids2.0_bova-bva_service_manual_external_rev3.pdf",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "id": "rheem-rh1t-rh2t",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)H1T / (-)H2T air handlers",
+   "type": "air_handler",
+   "kind": "Multi-position air handler with optional electric heat",
+   "prefixes": [
+    "RH1T",
+    "RH2T",
+    "UH1T",
+    "UH2T"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "R–G energizes the blower relay/time delay: indoor blower runs",
+      "R–Y closes the outdoor contactor: compressor and outdoor fan run",
+      "Call ends: blower runs on after the time delay drops"
+     ],
+     "timings": [
+      "Blower time delay run-on 30 s"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Airhand/H1T/92-20521-66-09_H1T_H2T.pdf",
+     "page": 40
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "R–B energizes the reversing valve to heating (stays on while the thermostat is in HEAT)",
+      "R–Y starts compressor and outdoor fan; R–G starts the blower",
+      "Room keeps falling: R–W2 energizes heat sequencer HR1 for supplemental heat (HR2 on W2 or a third stage)",
+      "Defrost heat: purple pigtail in the outdoor unit to W lets the defrost relay bring on heat during defrost"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Airhand/H1T/92-20521-66-09_H1T_H2T.pdf",
+     "page": 41
+    },
+    {
+     "name": "Emergency/aux heat",
+     "steps": [
+      "R–W energizes sequencer HR1: elements and blower come on",
+      "Second sequencer HR2 on W or W2",
+      "Emergency heat locks the heat pump out; jumper W2 to E so electric heat follows first stage and the blower cycles with it"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/Airhand/H1T/92-20521-66-09_H1T_H2T.pdf",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "id": "lennox-cba25uh",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "CBA25UH PSC air handler",
+   "type": "air_handler",
+   "kind": "Multi-position PSC air handler with optional electric heat",
+   "prefixes": [
+    "CBA25UH"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Cooling call puts 24 V on the blower time-delay relay; blower relay closes and the blower runs",
+      "R–Y closes the outdoor contactor: compressor and outdoor fan start",
+      "Heat pumps: R–O energizes the reversing valve to cooling and keeps it there while in COOL",
+      "Demand ends: outdoor unit stops; air handler stops after the run-on"
+     ],
+     "timings": [
+      "Air handler stops 45 s after the outdoor unit"
+     ],
+     "source": "https://www.lennox.com/dA/87c33c268c/corp1705a.pdf",
+     "page": 31
+    },
+    {
+     "name": "Blower time delay",
+     "steps": [
+      "Cooling demand starts the motor after a short on delay",
+      "Motor ramps to 100% and runs until demand is met",
+      "Motor keeps running at 100% after demand, then ramps down to stop"
+     ],
+     "timings": [
+      "On delay 1 s",
+      "Run-on 45 s at 100%"
+     ],
+     "source": "https://www.lennox.com/dA/87c33c268c/corp1705a.pdf",
+     "page": 7
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "Heat call puts 24 V on the blower time-delay relay: blower runs",
+      "R–Y starts compressor and outdoor fan",
+      "Room keeps falling: R–W1 energizes a heat sequencer for supplemental heat; a second sequencer can go on W1 or W2"
+     ],
+     "source": "https://www.lennox.com/dA/87c33c268c/corp1705a.pdf",
+     "page": 31
+    },
+    {
+     "name": "Emergency/aux heat",
+     "steps": [
+      "R–W energizes the heat sequencer",
+      "After the sequencer delay, elements and blower come on",
+      "Emergency heat locks out the heat pump; jumper W2 to E so electric heat runs on first stage and the blower cycles with it"
+     ],
+     "source": "https://www.lennox.com/dA/87c33c268c/corp1705a.pdf",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "id": "carrier-icp-spp-r454b",
+   "brands": [
+    "carrier",
+    "icp"
+   ],
+   "brandName": "Carrier / Bryant / Payne / ICP (Heil, Tempstar, Comfortmaker, Arcoaire, Day & Night)",
+   "series": "13.4 / 15.2 SEER2 small packaged units, R-454B (48NL/50NL/48NT/50NT, 705C/575C/605C/675C, PY5G/PH5G, PAB4/PGB4/PHB4/PDB4, WPA5/WPG5/WPH5)",
+   "type": "packaged",
+   "kind": "Small packaged AC, heat pump, gas/electric and dual fuel (R-454B)",
+   "prefixes": [
+    "48NL",
+    "50NL",
+    "48NT",
+    "50NT",
+    "48NR",
+    "50NR",
+    "48NG",
+    "705C",
+    "575C",
+    "605C",
+    "675C",
+    "PY5G",
+    "PH5G",
+    "PAB4",
+    "PGB4",
+    "PHB4",
+    "PDB4",
+    "WPA5",
+    "WPG5",
+    "WPH5"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat makes R–O (heat pumps: valve to cooling), R–Y and R–G",
+      "Y passes through the safeties to the contactor: compressor starts and board terminal T1 is powered",
+      "OF2 relay starts the outdoor fan",
+      "Indoor fan runs from G",
+      "Y off: compressor and outdoor fan stop; indoor fan runs its tap off delay"
+     ],
+     "timings": [
+      "No compressor delay built into the unit control (thermostat provides anti-cycle)",
+      "Indoor ECM off delay: tap 1 60 s, tap 2 30 s, tap 3 0 s"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SM10-R454B-06.pdf",
+     "page": 8
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "Thermostat makes R–Y and R–G (valve off)",
+      "Contactor starts the compressor and powers T1, which enables the defrost logic",
+      "OF2 relay starts the outdoor fan",
+      "If Y cannot satisfy, W2 brings on backup heat; W3 on staged heaters",
+      "Demand met: W3, W2 and Y drop in turn"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SM10-R454B-06.pdf",
+     "page": 8
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Defrost thermostat closes on a cold coil and powers DFT",
+      "Timer runs only while the contactor is energized and DFT is closed",
+      "At the end of the interval the control shifts the reversing valve to cooling and stops the outdoor fan (OF1/OF2 open)",
+      "Optional electric heat bank comes on",
+      "Defrost ends when the defrost thermostat opens",
+      "Interval self-adjusts: two short defrosts in a row lengthen it, two long ones shorten it"
+     ],
+     "timings": [
+      "Initial interval 30/60/90/120 min, factory 60 min",
+      "Two defrosts <2 min: +15 min (max 120 or setpoint +30)",
+      "Two defrosts >5 min: −15 min (min 30 or setpoint −30)",
+      "Defrost thermostat closes 32 ±3 °F, opens 65 ±5 °F"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SM10-R454B-06.pdf",
+     "page": 8
+    },
+    {
+     "name": "Emergency/aux heat",
+     "steps": [
+      "Emergency heat call energizes W: heater relay and electric heaters on",
+      "Indoor fan runs with the heaters",
+      "Staged heaters: W2 brings on the second stage",
+      "Demand met: heaters and fan stop"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SM10-R454B-06.pdf",
+     "page": 26
+    },
+    {
+     "name": "Heating (gas models)",
+     "steps": [
+      "W energizes: induced-draft motor pre-purges",
+      "Pressure switch proves airflow; IGC starts the direct-spark burner sequence",
+      "Indoor fan starts after the on delay from flame",
+      "W off: burners stop; indoor fan runs the off delay"
+     ],
+     "timings": [
+      "Pre-purge 5 s",
+      "Fan on 30 s after flame",
+      "Fan off 90 s"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SM10-R454B-06.pdf",
+     "page": 31
+    },
+    {
+     "name": "Pressure switches",
+     "steps": [
+      "High-pressure switch (AC and HP) and loss-of-charge switch (HP) are in the 24 V circuit and shut the compressor off when open"
+     ],
+     "timings": [
+      "High-pressure switch opens 650 psig, closes 420 psig",
+      "Loss of charge opens 20 psig, closes 45 psig"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SM10-R454B-06.pdf",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "id": "allied-prpac14-prphp14",
+   "brands": [
+    "allied"
+   ],
+   "brandName": "Allied (Armstrong / AirEase / Ducane)",
+   "series": "*RPAC14 / *RPHP14 packaged AC and heat pump",
+   "type": "packaged",
+   "kind": "Residential packaged air conditioner / heat pump",
+   "prefixes": [
+    "PRPAC14",
+    "PRPHP14",
+    "PRAC14",
+    "PRHP14"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Thermostat in cooling powers O: reversing valve energized",
+      "R–Y closes the contactor: compressor and outdoor fan start; R–G starts the blower",
+      "Demand satisfied: contactor opens, compressor and fan stop",
+      "With a delay timer the blower runs on"
+     ],
+     "timings": [
+      "Blower run-on 60–90 s (if delay timer fitted)"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_PACKAGEDUNITS_PRPAC14-PRPHP14-PRAC14-PRHP14_SEER2_INSTALLATIONMANUALpdf",
+     "page": 14
+    },
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "R–Y closes the contactor: compressor and outdoor fan start (valve not energized)",
+      "Blower starts with the call",
+      "Demand satisfied: unit stops"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_PACKAGEDUNITS_PRPAC14-PRPHP14-PRAC14-PRHP14_SEER2_INSTALLATIONMANUALpdf",
+     "page": 14
+    },
+    {
+     "name": "Emergency/aux heat",
+     "steps": [
+      "R–W energizes the heater sequencers and the blower",
+      "Demand satisfied: elements sequence off; blower runs until all elements are off"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_PACKAGEDUNITS_PRPAC14-PRPHP14-PRAC14-PRHP14_SEER2_INSTALLATIONMANUALpdf",
+     "page": 14
+    },
+    {
+     "name": "Defrost (2-ton, demand defrost)",
+     "steps": [
+      "Board logs run time when the valve is off, Y1 is on and coil is below 35 °F",
+      "Uncalibrated: defrost after 30 min heating run time, then self-calibrates",
+      "Calibrated: defrost when clear/frosted coil difference exceeds the limit, or after 6 h run time",
+      "Ends when coil exceeds the termination setting, or on the time limit",
+      "Delay jumper: compressor off 30 s going in and out of defrost"
+     ],
+     "timings": [
+      "Termination 50/70/90/100 °F, factory 50 °F; 90 °F with no shunt",
+      "Maximum 14 min; if ended on time, next defrost after 30 min",
+      "Calibration window 20 min; failed → next defrost after 45 min",
+      "5 strikes in one demand → lockout"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_PACKAGEDUNITS_PRPAC14-PRPHP14-PRAC14-PRHP14_SEER2_INSTALLATIONMANUALpdf",
+     "page": 15
+    },
+    {
+     "name": "Defrost (2.5–5 ton, time/temperature)",
+     "steps": [
+      "Defrost thermostat closes at 35 °F or colder and starts defrost timing",
+      "Control accumulates compressor run time to the selected interval",
+      "If the thermostat is still closed at the end, the defrost relay energizes and defrost begins",
+      "Defrost ends when the liquid line warms to 60 °F or on the time limit",
+      "A low-pressure switch trip with the defrost thermostat closed also starts a defrost"
+     ],
+     "timings": [
+      "Interval 30 (T1), 60 (T2) or 90 (T3) min; 90 min with no jumper; 60 min recommended",
+      "Maximum defrost 14 min (fixed)",
+      "Low-pressure switch bypassed below about 15 °F in heating",
+      "Test: jumper TEST 2 s to enter defrost; remove within 5 more s to run a full defrost"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_PACKAGEDUNITS_PRPAC14-PRPHP14-PRAC14-PRHP14_SEER2_INSTALLATIONMANUALpdf",
+     "page": 16
+    },
+    {
+     "name": "Pressure switch lockout",
+     "steps": [
+      "Board counts pressure switch opens only while Y1 is active",
+      "An open switch during Y1 Out gives a 5-minute short-cycle delay after it closes",
+      "Fifth open in one Y1 demand locks the unit out; four then end of Y1 resets the count",
+      "Reset by cycling 24 V or jumpering TEST pins"
+     ],
+     "timings": [
+      "Anti-short-cycle 5 min (bypass: TEST jumper 0.5 s)",
+      "Low-pressure switch ignored in TEST, in defrost, during the 90 s start-up and 90 s after each valve shift",
+      "Lockout reset: TEST 0.5 s (2.5–5 ton) or 1–2 s (strike lockout)"
+     ],
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/RESI_PACKAGEDUNITS_PRPAC14-PRPHP14-PRAC14-PRHP14_SEER2_INSTALLATIONMANUALpdf",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "id": "rheem-rp16",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud",
+   "series": "(-)P16 two-stage heat pump (RP16 / UP16)",
+   "type": "ac_hp",
+   "kind": "Two-stage split heat pump with enhanced-feature demand defrost",
+   "prefixes": [
+    "RP16",
+    "UP16"
+   ],
+   "modes": [
+    {
+     "name": "Defrost",
+     "steps": [
+      "Defrost starts when the coil is below 35 °F, the compressor has run the minimum time with coil below 35 °F, and the ambient/coil difference exceeds the calculated value",
+      "Control stops the compressor for a noise-abatement pause at the start and end of defrost",
+      "Defrost ends on termination temperature or the time limit",
+      "Failed ambient sensor: defrost every 34 min of run time with coil below 35 °F",
+      "Test: with a heat call, short the test pins to skip the anti-short-cycle timer; hold to force a defrost"
+     ],
+     "timings": [
+      "Coil below 35 °F with 34 min run time",
+      "Compressor off 30 s at start and end",
+      "Termination 70 °F factory (50/60/80 °F jumper)",
+      "Maximum defrost 14 min"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/RP16/92-105074-12-01_RP16_IO.pdf",
+     "page": 33
+    },
+    {
+     "name": "Pressure switch lockout",
+     "steps": [
+      "High-pressure control open stops compressor and fan; restart on reset",
+      "Three high-pressure opens in one call lock out compressor and fan",
+      "Low-pressure control open stops compressor and fan; restart on reset",
+      "Cooling: three low-pressure trips in one call lock out",
+      "Heating: three trips within 120 min lock out; a lockout below 5 °F clears itself when OAT rises 5 °F",
+      "Exit lockout by removing 24 V or shorting the test pins"
+     ],
+     "timings": [
+      "High-pressure opens about 610 psig, closes about 420 psig",
+      "Low-pressure opens about 15 psig, closes about 40 psig",
+      "Low-pressure control ignored 90 s at start-up and around defrost in heating"
+     ],
+     "source": "https://pts.rheem.com/docstore/webdocs/Public/ServicePublic/Trouble2a/pdfs/HP/RP16/92-105074-12-01_RP16_IO.pdf",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "id": "goodman-gph13-gpc13",
+   "brands": [
+    "goodman",
+    "daikin"
+   ],
+   "brandName": "Goodman / Amana",
+   "series": "*PC13 / *PH13 / *PC14 / *PH14 H series (IO-398E)",
+   "type": "packaged",
+   "kind": "13/14 SEER packaged air conditioner / heat pump",
+   "prefixes": [
+    "GPH13",
+    "GPC13",
+    "APH13",
+    "APC13"
+   ],
+   "modes": [
+    {
+     "name": "Fan only",
+     "steps": [
+      "Fan switch ON: blower starts after the on delay",
+      "Fan switch AUTO: blower stops after the off delay"
+     ],
+     "timings": [
+      "Blower on delay 7 s",
+      "Blower off delay 65 s (also after cooling)"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-398E.pdf",
+     "page": 7
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Timing counts only while the coil sensor is closed and the thermostat calls heat",
+      "At the end of the interval defrost starts if the sensor is still closed",
+      "Valve shifts to cooling, outdoor fan stops, supplemental heat comes on; blower keeps running",
+      "Sensor opening ends defrost and resets the timer; override ends it otherwise",
+      "DLY jumper stops the compressor at defrost start and end"
+     ],
+     "timings": [
+      "Interval 30/60/90 min",
+      "Sensor closes about 34 ±5 °F, opens about 60 °F",
+      "Override 12 min",
+      "Compressor off 30 s at initiation and termination (delay option)",
+      "Low-pressure switch ignored 5 min after initiation and after termination",
+      "3 min off-cycle compressor delay"
+     ],
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-398E.pdf",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "id": "lennox-ml14xp1",
+   "brands": [
+    "lennox"
+   ],
+   "brandName": "Lennox",
+   "series": "ML14XP1 Merit",
+   "type": "ac_hp",
+   "kind": "Single-stage split heat pump with time/temperature defrost control (CMC1)",
+   "prefixes": [
+    "ML14XP1"
+   ],
+   "modes": [
+    {
+     "name": "Defrost",
+     "steps": [
+      "When the defrost thermostat is closed, the control accumulates compressor run time",
+      "When the selected interval is reached the defrost relay energizes and defrost begins",
+      "Defrost ends when the defrost thermostat opens or on the fixed maximum time",
+      "Compressor delay jumper: compressor off briefly going into and out of defrost",
+      "Force defrost needs Y1 on, high-pressure switch closed, defrost thermostat closed and no 24 V on O; short TEST 2 s"
+     ],
+     "timings": [
+      "Interval 30 (T1), 60 (T2) or 90 (T3) min; factory 90 min; 90 min if jumper missing",
+      "Maximum defrost 14 min (fixed)",
+      "Compressor delay 30 s in/out (jumper installed by default; ignored in TEST)",
+      "Forced defrost: remove jumper within 5 s to run a full defrost; left on 7 s total it ends defrost"
+     ],
+     "source": "https://www.lennox.com/dA/346f5c4338/507957-01.pdf",
+     "page": 13
+    },
+    {
+     "name": "Anti-short-cycle delay",
+     "steps": [
+      "Control holds the compressor off between cycles, after a power interruption or after a pressure switch opens",
+      "Bypass by jumpering the TEST pins briefly with Y1 on and the high-pressure circuit closed"
+     ],
+     "timings": [
+      "Timed-off delay 5 min",
+      "Bypass: TEST jumper 0.5 s"
+     ],
+     "source": "https://www.lennox.com/dA/346f5c4338/507957-01.pdf",
+     "page": 13
+    },
+    {
+     "name": "Pressure switch lockout",
+     "steps": [
+      "High- or low-pressure switch opening 5 times in one thermostat demand locks out the compressor",
+      "Low-pressure switch is ignored at low outdoor temperature (on-board thermistor)",
+      "Reset by cycling 24 V or shorting TEST pins for 2 s"
+     ],
+     "timings": [
+      "High-pressure opens 590 ±15 psig, resets 418 ±15 psig",
+      "Low-pressure opens 25 ±5 psig, resets 40 ±5 psig",
+      "Low-pressure switch ignored below about 15 °F"
+     ],
+     "source": "https://www.lennox.com/dA/346f5c4338/507957-01.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "nordyne-b64bm",
+   "brands": [
+    "nordyne"
+   ],
+   "brandName": "Nordyne (Frigidaire / Maytag / Westinghouse / Broan / Tappan / Gibson)",
+   "series": "B64BM air handler",
+   "type": "air_handler",
+   "kind": "Multi-speed air handler with electric heat control board",
+   "prefixes": [
+    "B64BM"
+   ],
+   "modes": [
+    {
+     "name": "Cooling / heat pump",
+     "steps": [
+      "Y1 on: cool blower starts after the on delay",
+      "Y1 off: cool blower stops after the off delay"
+     ],
+     "timings": [
+      "Blower on delay 3 s",
+      "Cooling/HP blower off delay 40 s"
+     ],
+     "source": "https://literature.nordyne.com/pdf/10434200.pdf?docuid=cec0209a-f663-11ec-9f28-0016e1e579b9&brandkey=Unbranded&lgt=2066667971a27362b698279193017",
+     "page": 17
+    },
+    {
+     "name": "Emergency/aux heat",
+     "steps": [
+      "W1 alone (electric heat): stage 1 heat on at once, heat blower after the on delay",
+      "Larger kits bring on stage 2 and stage 3 after short delays",
+      "W1 off: heat stages drop at once, blower stops after the heat off delay",
+      "W1 with Y (aux heat with heat pump): same staging, blower runs on cool speed; off delay is the cooling one",
+      "Heat pump with no outdoor thermostat: jumper W2 to E at the thermostat"
+     ],
+     "timings": [
+      "Blower on 3 s",
+      "Stage 2 on after 5 s (15 kW and up); stage 3 after 10 s (20–25 kW)",
+      "Heat blower off delay 15 s (W1 only); 40 s with W1+Y"
+     ],
+     "source": "https://literature.nordyne.com/pdf/10434200.pdf?docuid=cec0209a-f663-11ec-9f28-0016e1e579b9&brandkey=Unbranded&lgt=2066667971a27362b698279193017",
+     "page": 17
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "G on: blower starts after the on delay",
+      "G off: blower stops at once"
+     ],
+     "timings": [
+      "Fan on delay 3 s, off 0 s"
+     ],
+     "source": "https://literature.nordyne.com/pdf/10434200.pdf?docuid=cec0209a-f663-11ec-9f28-0016e1e579b9&brandkey=Unbranded&lgt=2066667971a27362b698279193017",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "id": "trane-5dcz",
+   "brands": [
+    "trane"
+   ],
+   "brandName": "Trane / American Standard",
+   "series": "5DCZ5 EarthWise hybrid dual fuel packaged",
+   "type": "packaged",
+   "kind": "Two-stage packaged heat pump with two-stage gas heat (dual fuel)",
+   "prefixes": [
+    "5DCZ"
+   ],
+   "modes": [
+    {
+     "name": "Heat pump heating",
+     "steps": [
+      "HEAT with no O: switchover valve stays in heating; ECM board runs heating speeds",
+      "Y1 + G: compressor contactor, defrost control and ECM control powered; compressor low stage, outdoor fan on, blower low",
+      "Y2: rectifier switches the compressor to high stage"
+     ],
+     "notes": "Restricted mode uses an outdoor sensor to pick heat pump above and gas below the changeover temperature; non-restricted lets the heat pump run first and second stage before gas.",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX006C-EN_07292026.pdf",
+     "page": 38
+    },
+    {
+     "name": "Heating (gas, after heat pump)",
+     "steps": [
+      "Heat pump cannot keep up: thermostat drops Y and powers W1; G stays on so airflow is not interrupted",
+      "Ignition control checks pressure switch open, limit and rollout closed",
+      "Inducer runs high briefly, pressure switch must close, then inducer low for pre-purge",
+      "First-stage gas valve and spark; flame proven within the trial",
+      "Control takes over the blower after the on delay and runs it low",
+      "W2/X2 added: inducer high, second-stage valve, blower to high after a delay",
+      "W1 off: gas valve closes, inducer post-purges, blower runs its off delay",
+      "Back to heat pump: after W1 drops the thermostat waits, then powers Y1 and G"
+     ],
+     "timings": [
+      "Inducer high about 5 s, pre-purge 20 s, trial 7 s",
+      "Blower on about 45 s after flame",
+      "Blower to high about 30 s after W2; back to low about 30 s after W2 drops",
+      "Post-purge about 5 s; blower off delay 45 or 90 s",
+      "G held at least 2 min on changeover to gas",
+      "About 45 s delay before compressor restarts after gas",
+      "CONT802/803 with W1 only: low fire 10 min, then high fire"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX006C-EN_07292026.pdf",
+     "page": 38
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Demand defrost control compares coil and outdoor temperatures; the initiate delta-T is learned after each defrost",
+      "When delta-T reaches the initiate value, outdoor fan stops and the switchover valve energizes (cooling)",
+      "Gas heat runs to temper the supply air during defrost",
+      "Coil sensor or time limit ends defrost; fan restarts, then the valve drops back to heating"
+     ],
+     "timings": [
+      "Maximum defrost 12, 15 or 20 min",
+      "Valve de-energizes 15 s after the fan restarts"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation%20Operation%20and%20Maintenance/PKGR-SVX006C-EN_07292026.pdf",
+     "page": 39
+    }
+   ]
+  }
+ ]
+}

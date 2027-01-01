@@ -13,12 +13,12 @@
   const loadA = k => { try { const v = JSON.parse(localStorage.getItem(k) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const saveA = (k, a) => { try { localStorage.setItem(k, JSON.stringify(a)); } catch (e) {} };
   const LABEL = { serial: 'Serial & date', model: 'Model decode', charging: 'Charging info', manuals: 'Manuals', recalls: 'Recalls', age: 'Unit age',
-    codes: 'Error codes', testmodes: 'Test modes', stored: 'Stored faults', wiring: 'Wiring', startup: 'Startup targets', lineset: 'Line set',
+    codes: 'Error codes', testmodes: 'Test modes', seqop: 'Sequence of operation', stored: 'Stored faults', wiring: 'Wiring', startup: 'Startup targets', lineset: 'Line set',
     parts: 'Parts', warranty: 'Warranty' };
-  const KNOWN = ['serial', 'model', 'charging', 'manuals', 'recalls', 'age', 'codes', 'testmodes', 'stored', 'wiring', 'startup', 'lineset', 'parts', 'warranty'];
+  const KNOWN = ['serial', 'model', 'charging', 'manuals', 'recalls', 'age', 'codes', 'testmodes', 'seqop', 'stored', 'wiring', 'startup', 'lineset', 'parts', 'warranty'];
   const keyOf = t => {
     const s = t.toLowerCase();
-    const map = [['recall', 'recalls'], ['unit age', 'age'], ['error code', 'codes'], ['test', 'testmodes'], ['stored', 'stored'],
+    const map = [['sequence of operation', 'seqop'], ['recall', 'recalls'], ['unit age', 'age'], ['error code', 'codes'], ['test', 'testmodes'], ['stored', 'stored'],
       ['manual', 'manuals'], ['startup', 'startup'], ['line set', 'lineset'], ['wiring', 'wiring'], ['parts', 'parts'],
       ['warranty', 'warranty'], ['serial', 'serial'], ['model', 'model'], ['charging', 'charging']];
     for (const [w, k] of map) if (s.includes(w)) return k;

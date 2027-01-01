@@ -1,0 +1,2698 @@
+{
+ "entries": [
+  {
+   "id": "burnham-alpine-alp",
+   "brands": [
+    "burnham"
+   ],
+   "brandName": "Burnham",
+   "series": "Alpine ALP080B–ALP285B (Sage2.x control)",
+   "type": "boiler",
+   "kind": "Floor-standing condensing gas boiler",
+   "prefixes": [
+    "ALP080B",
+    "ALP105B",
+    "ALP150B",
+    "ALP210B",
+    "ALP285B",
+    "ALP080",
+    "ALP105",
+    "ALP150",
+    "ALP210",
+    "ALP285"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Standby: burner and circulators off, no call",
+      "Central Heat call: circulators start; burner waits while supply is above setpoint minus Diff Below",
+      "Supply drops: Safe Startup tests the flame circuit",
+      "Drive purge: blower ramps to purge speed",
+      "Prepurge runs once purge speed is reached",
+      "Drive light-off: blower goes to light-off rate",
+      "Pre-ignition: safety relay test, spark on, control confirms no flame is present",
+      "Direct ignition: spark and main gas valve energized",
+      "Flame proven: run stabilization and low-fire hold",
+      "Boiler modulates to setpoint (outdoor reset if a sensor is fitted)",
+      "Call ends: main gas valve closes, blower goes to post-purge speed and runs the post-purge",
+      "Standby Delay may follow (e.g. anti-short-cycle time), then Standby"
+     ],
+     "timings": [
+      "Prepurge 10 s at fan purge speed",
+      "Post-purge 30 s",
+      "Boost raises setpoint 10°F every 20 min if CH call is unmet (field adjustable)"
+     ],
+     "notes": "Priority order: Sequencer, DHW, Central Heat, Auxiliary Heat, Frost Protection, WWSD, Standby. Low-fire hold time is field adjustable.",
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/Alpine+IO+Manual.pdf",
+     "page": 99
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "DHW call arrives while Central Heat is running",
+      "DHW becomes the priority; setpoint, Diff Above/Below and pump settings switch to the DHW values",
+      "Pumps follow the DHW priority setup (indirect pump on, CH pumps off when DHW priority is enabled)",
+      "When DHW priority time expires or the call ends, Central Heat resumes"
+     ],
+     "notes": "DHW is not blocked by warm weather shutdown.",
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/Alpine+IO+Manual.pdf",
+     "page": 96
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "Burner-mounted flame sensor watches ignition",
+      "On ignition failure the control retries",
+      "After the retries the control enters a soft lockout, then restarts on its own",
+      "Hard (manual reset) lockouts come from the high limit or flue over-temperature",
+      "Last 10 lockouts are stored in Lockout History"
+     ],
+     "timings": [
+      "5 retries, then soft lockout for 1 hour",
+      "Manual-reset hard lockout above 210°F supply or 204°F flue"
+     ],
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/Alpine+IO+Manual.pdf",
+     "page": 97
+    }
+   ]
+  },
+  {
+   "id": "burnham-k2-firetube",
+   "brands": [
+    "burnham"
+   ],
+   "brandName": "Burnham",
+   "series": "K2 fire-tube (K2FT-085 to -270, K2FTC)",
+   "type": "boiler",
+   "kind": "Condensing fire-tube gas boiler (touch-screen Sage control)",
+   "prefixes": [
+    "K2FT",
+    "K2FTC"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Standby: burner and circulators off, no call",
+      "Central Heat call: circulators start; burner waits while supply is above setpoint minus Diff Below",
+      "Supply drops: Safe Startup tests the flame circuit",
+      "Drive purge: blower ramps to purge speed",
+      "Prepurge runs once purge speed is reached",
+      "Drive light-off: blower goes to light-off rate",
+      "Pre-ignition: safety relay test, spark on, control confirms no flame is present",
+      "Direct ignition: spark and main gas valve energized",
+      "Flame proven: run stabilization and low-fire hold",
+      "Boiler modulates to setpoint (outdoor reset if a sensor is fitted)",
+      "Call ends: main gas valve closes, blower goes to post-purge speed and purges the chamber",
+      "Standby Delay may follow before the burner is available again, then Standby"
+     ],
+     "timings": [
+      "Prepurge 10 s at fan purge speed",
+      "Spark about 4 s per try for ignition (start-up section)"
+     ],
+     "notes": "Lockout history keeps the last 5 lockouts. Low-fire hold time is field adjustable.",
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/K2FT+IO.pdf",
+     "page": 104
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "DHW call arrives while Central Heat is running",
+      "DHW becomes the priority; setpoint and Diff Above/Below switch to DHW settings",
+      "Burner modulates to the DHW setpoint",
+      "When the DHW call ends, Central Heat resumes"
+     ],
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/K2FT+IO.pdf",
+     "page": 104
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "Burner-mounted flame sensor watches each try for ignition",
+      "On ignition failure the control retries",
+      "After the last retry it enters a soft lockout and waits",
+      "Soft lockout can be cleared by removing power for a few seconds",
+      "Manual-reset hard lockouts come from limit or flue over-temperature faults"
+     ],
+     "timings": [
+      "5 retries (start-up section says 4 tries), then soft lockout for 1 hour"
+     ],
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/K2FT+IO.pdf",
+     "page": 102
+    }
+   ]
+  },
+  {
+   "id": "burnham-series2e",
+   "brands": [
+    "burnham"
+   ],
+   "brandName": "Burnham",
+   "series": "Series 2 (202E–209E)",
+   "type": "boiler",
+   "kind": "Atmospheric cast-iron gas water boiler, intermittent pilot, vent damper",
+   "prefixes": [
+    "202E",
+    "203E",
+    "204E",
+    "205E",
+    "206E",
+    "207E",
+    "208E",
+    "209E"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat calls: control starts the system circulator (STA 1)",
+      "If boiler water is above the start temperature and the circulator pre-purge time has not run out, it keeps running on stored heat only",
+      "If the call is not satisfied, the vent damper is energized (STA 18, Drive Damper Open)",
+      "Damper end switch closes, short delay (STA 4)",
+      "Pilot valve opens and sparking starts (STA 6)",
+      "Main valve opens and flame is proven (STA 7)",
+      "Burner runs (STA 8) until the call ends or operating setpoint is reached",
+      "At setpoint the burners stop while the circulator keeps running; burners restart when water falls below setpoint minus differential",
+      "Thermostat satisfied: burners and circulator stop (after any overrun time) and the damper closes"
+     ],
+     "timings": [
+      "Start temperature 140°F default (140–180°F)",
+      "Circulator pre-purge time 2 min default (2–20 min)",
+      "Circulator overrun 0 min default (0–10 min)",
+      "Damper end switch must close within 60 s or STA 20",
+      "2 s delay after damper opens",
+      "High limit 180°F default, differential 15°F"
+     ],
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/Series+2e+IO+Manual.pdf",
+     "page": 26
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Indirect aquastat wired to the DHW input calls",
+      "Control starts the DHW circulator",
+      "Vent damper is energized with no stored-heat delay",
+      "Ignition sequence starts right away"
+     ],
+     "notes": "Priority time (Pt) is on by default.",
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/Series+2e+IO+Manual.pdf",
+     "page": 26
+    },
+    {
+     "name": "Flame failure / retry / lockout",
+     "steps": [
+      "No flame signal at light-off: control waits, then retries (STA 10)",
+      "Flame lost while running: short wait, then recycle",
+      "Repeated failures give a soft lockout with an enforced delay (STA 13)",
+      "Hard lockout (STA 14) needs a manual or power reset",
+      "Flame sensed when none is expected shows STA 16"
+     ],
+     "timings": [
+      "Retry after 5 min wait on failed light-off",
+      "Recycle 10 s after flame loss while running",
+      "Soft lockout 1 hour enforced delay"
+     ],
+     "source": "https://s3-us-west-2.amazonaws.com/catsy.782/Series+2e+IO+Manual.pdf",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "id": "laars-mascot-ft-wall-combi",
+   "brands": [
+    "laars"
+   ],
+   "brandName": "Laars",
+   "series": "Mascot FT wall combi (FTCW 140 / 199)",
+   "type": "boiler",
+   "kind": "Wall-hung condensing fire-tube combi boiler",
+   "prefixes": [
+    "FTCW"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Thermostat (TT) or 0–10 V input calls for central heat",
+      "Blower runs the prepurge",
+      "Direct spark ignition with the gas valve open during the safety time",
+      "Flame proven: burner modulates to the CH target (outdoor reset when a sensor is connected)",
+      "Burner reaches its off temperature: burner stops and stays off for the heating re-fire delay",
+      "Call ends: blower postpurges; heating pump runs its post-purge time"
+     ],
+     "timings": [
+      "Pre-purge 1–10 s",
+      "Ignition safety time 3 s",
+      "Igniting interval 10 s",
+      "Post-purge 120 s (60 s + 60 s)",
+      "Pump post-circulation 60 s (control table)",
+      "Heating re-fire delay (Ft) 0–20 min, default 1 min",
+      "Heating pump post-purge (PP) 1–60 min, default 40 min",
+      "Warm weather shutdown default 100°F"
+     ],
+     "notes": "Control-setting table and installer parameters; the manual gives no narrative step list, so steps follow the listed timers.",
+     "source": "https://www.laars.com/document-library/file/1318",
+     "page": 48
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Hot water draw starts DHW mode (DHW icon shows)",
+      "3-way valve sends boiler water to the DHW side",
+      "Burner modulates to the DHW set point",
+      "After the draw, the control waits the DHW-to-CH delay before going back to space heat"
+     ],
+     "timings": [
+      "DHW-to-CH changeover delay (dt) 0–2 min, default 2 min",
+      "DHW max temperature 120–140°F, default 140°F"
+     ],
+     "notes": "Summer mode runs DHW only.",
+     "source": "https://www.laars.com/document-library/file/1318",
+     "page": 60
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "Control sparks and looks for flame",
+      "If flame is not detected the control retries",
+      "After the set number of failed attempts the display shows an ignition fault and the boiler hard-locks",
+      "Reset by cycling power after fixing the cause"
+     ],
+     "timings": [
+      "Ignition fault after 8 attempts (troubleshooting table); fault table also lists a hard lock when ignition fails 10 times"
+     ],
+     "source": "https://www.laars.com/document-library/file/1318",
+     "page": 70
+    }
+   ]
+  },
+  {
+   "id": "lochinvar-knight-floor-khb",
+   "brands": [
+    "aosmith"
+   ],
+   "brandName": "Lochinvar",
+   "series": "Knight Floor Mount fire-tube (KHB 055–285)",
+   "type": "boiler",
+   "kind": "Condensing floor-standing fire-tube boiler (SMART SYSTEM control)",
+   "prefixes": [
+    "KHB055",
+    "KHB085",
+    "KHB110",
+    "KHB155",
+    "KHB199",
+    "KHB285"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Call for heat arrives (room thermostat, tank thermostat/sensor or 0–10 V BMS)",
+      "Control checks that the gas pressure switch(es) are closed",
+      "Control starts the boiler and system pumps; flow switch and/or LWCO must prove",
+      "Louver relay is powered; louver proving switch and air pressure switch must close",
+      "Blower runs the prepurge",
+      "Trial for ignition: spark electrode fires and gas valve opens",
+      "Once flame is proven the firing rate is held briefly so the flame can settle",
+      "Burner then modulates to the set point (or follows the 0–10 V command)",
+      "When the call is satisfied the burner shuts off and the blower runs the postpurge",
+      "Pumps run on for their programmed pump-delay times, then stop",
+      "Anti-cycle timer holds off a new call, then the boiler returns to Standby"
+     ],
+     "timings": [
+      "Anti-cycle period 60 s after a cycle ends",
+      "Up to 4 ignition attempts before lockout"
+     ],
+     "notes": "Display status bar shows START, PREPURGE, IGNITION, firing %, POSTPURGE, SETPOINT MET or BLOCKED as it steps through the sequence.",
+     "source": "https://assets.lochinvar.com/damroot/Original/10014/KHB-I-O_Rev_M_100305277_2000558126_(60752).pdf",
+     "page": 70
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Tank thermostat or tank sensor makes a DHW call",
+      "If a space-heating call is already running, the boiler switches to DHW mode",
+      "DHW pump starts first, then the boiler pump stops (the two briefly overlap to keep flow through the boiler)",
+      "Boiler outlet water is sent to the indirect tank coil instead of the heating system",
+      "Control modulates to hold the DHW boiler set point",
+      "If both calls stay active (non-Cascade), the boiler alternates between the two modes until one is satisfied"
+     ],
+     "notes": "Applies when DHW is set up as normal DHW, not as a zone.",
+     "source": "https://assets.lochinvar.com/damroot/Original/10014/KHB-I-O_Rev_M_100305277_2000558126_(60752).pdf",
+     "page": 71
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "If no flame is sensed when sparking ends, the control runs a postpurge",
+      "It then runs another prepurge and retries ignition",
+      "After the last failed try the control locks out"
+     ],
+     "timings": [
+      "4 ignition attempts total before lockout"
+     ],
+     "source": "https://assets.lochinvar.com/damroot/Original/10014/KHB-I-O_Rev_M_100305277_2000558126_(60752).pdf",
+     "page": 70
+    }
+   ]
+  },
+  {
+   "id": "lochinvar-knight-wall-whb",
+   "brands": [
+    "aosmith"
+   ],
+   "brandName": "Lochinvar",
+   "series": "Knight Wall Mount fire-tube (WHB 055–399)",
+   "type": "boiler",
+   "kind": "Condensing wall-hung fire-tube boiler (SMART SYSTEM control)",
+   "prefixes": [
+    "WHB055",
+    "WHB085",
+    "WHB110",
+    "WHB155",
+    "WHB199",
+    "WHB285",
+    "WHB399"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Call for heat arrives (room thermostat, tank thermostat/sensor or 0–10 V BMS)",
+      "Control checks that the gas pressure switch(es) are closed",
+      "Control starts the boiler and system pumps; flow switch and/or LWCO must prove",
+      "Louver relay is powered; louver proving switch and air pressure switch must close",
+      "Blower runs the prepurge",
+      "Trial for ignition: spark electrode fires and gas valve opens",
+      "Once flame is proven the firing rate is held briefly so the flame can settle",
+      "Burner then modulates to the set point (or follows the 0–10 V command)",
+      "When the call is satisfied the burner shuts off and the blower runs the postpurge",
+      "Pumps run on for their programmed pump-delay times, then stop",
+      "Anti-cycle timer holds off a new call, then the boiler returns to Standby"
+     ],
+     "timings": [
+      "Anti-cycle period 60 s after a cycle ends",
+      "Up to 4 ignition attempts before lockout"
+     ],
+     "notes": "Display status bar shows START, PREPURGE, IGNITION, firing %, POSTPURGE, SETPOINT MET or BLOCKED as it steps through the sequence.",
+     "source": "https://assets.lochinvar.com/damroot/Original/10014/100305186_2000558066_Rev%20T_WHB%20I%26O_(60752).pdf",
+     "page": 72
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Tank thermostat or tank sensor makes a DHW call",
+      "If a space-heating call is already running, the boiler switches to DHW mode",
+      "DHW pump starts first, then the boiler pump stops (the two briefly overlap to keep flow through the boiler)",
+      "Boiler outlet water is sent to the indirect tank coil instead of the heating system",
+      "Control modulates to hold the DHW boiler set point",
+      "If both calls stay active (non-Cascade), the boiler alternates between the two modes until one is satisfied"
+     ],
+     "notes": "Applies when DHW is set up as normal DHW, not as a zone.",
+     "source": "https://assets.lochinvar.com/damroot/Original/10014/100305186_2000558066_Rev%20T_WHB%20I%26O_(60752).pdf",
+     "page": 73
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "If no flame is sensed when sparking ends, the control runs a postpurge",
+      "It then runs another prepurge and retries ignition",
+      "After the last failed try the control locks out"
+     ],
+     "timings": [
+      "4 ignition attempts total before lockout"
+     ],
+     "source": "https://assets.lochinvar.com/damroot/Original/10014/100305186_2000558066_Rev%20T_WHB%20I%26O_(60752).pdf",
+     "page": 72
+    }
+   ]
+  },
+  {
+   "id": "lochinvar-knight-xl-kbx",
+   "brands": [
+    "aosmith"
+   ],
+   "brandName": "Lochinvar",
+   "series": "Knight XL floor mount (KBX 400–800)",
+   "type": "boiler",
+   "kind": "Condensing floor-standing fire-tube boiler (touch-screen control)",
+   "prefixes": [
+    "KBX0400",
+    "KBX0500",
+    "KBX0650",
+    "KBX0800",
+    "KBX0",
+    "KBX1"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Call for heat arrives (room thermostat, tank thermostat/sensor or 0–10 V BMS)",
+      "Control checks that the gas pressure switch(es) are closed",
+      "Control starts the boiler and system pumps; flow switch and/or LWCO must prove",
+      "Louver relay is powered; louver proving, air pressure and blocked drain switches must close",
+      "Blower runs the prepurge",
+      "Trial for ignition: spark electrode fires and gas valve opens",
+      "Once flame is proven the firing rate is held briefly so the flame can settle",
+      "Burner then modulates to the set point (or follows the 0–10 V command)",
+      "When the call is satisfied the burner shuts off and the blower runs the postpurge",
+      "Pumps run on for their programmed pump-delay times, then stop",
+      "Anti-cycle timer holds off a new call, then the boiler returns to Standby"
+     ],
+     "timings": [
+      "Anti-cycle period 60 s after a cycle ends"
+     ],
+     "notes": "Status, demand, modulation and sensor values show on the touch-screen home page.",
+     "source": "https://assets.lochinvar.com/damroot/Original/10017/100383073_2000837361_Rev_E_(KBX_I%26O_69836).pdf",
+     "page": 74
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Tank thermostat or tank sensor makes a DHW call",
+      "If a space-heating call is already running, the boiler switches to DHW mode",
+      "DHW pump starts first, then the boiler pump stops (the two briefly overlap to keep flow through the boiler)",
+      "Boiler outlet water is sent to the indirect tank coil instead of the heating system",
+      "Control modulates to hold the DHW boiler set point",
+      "If both calls stay active (non-Cascade), the boiler alternates between the two modes until one is satisfied"
+     ],
+     "notes": "Applies when DHW is set up as normal DHW, not as a zone.",
+     "source": "https://assets.lochinvar.com/damroot/Original/10017/100383073_2000837361_Rev_E_(KBX_I%26O_69836).pdf",
+     "page": 74
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "If no flame is sensed when sparking ends, the control runs a postpurge",
+      "It then re-purges and retries ignition",
+      "After the last failed try the control locks out; press RESET on the touch screen"
+     ],
+     "timings": [
+      "Models 500 and larger: lockout after the 2nd failed attempt",
+      "Model 400: 4 attempts total before lockout"
+     ],
+     "source": "https://assets.lochinvar.com/damroot/Original/10017/100383073_2000837361_Rev_E_(KBX_I%26O_69836).pdf",
+     "page": 74
+    }
+   ]
+  },
+  {
+   "id": "lochinvar-noble",
+   "brands": [
+    "aosmith"
+   ],
+   "brandName": "Lochinvar",
+   "series": "Noble boiler / combi (NKB 80–199, NKC / NCF 110–199)",
+   "type": "boiler",
+   "kind": "Condensing fire-tube wall-hung boiler and combi",
+   "prefixes": [
+    "NKB80",
+    "NKB1",
+    "NKC1",
+    "NCF1"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Call for heat: control starts the needed pumps",
+      "Low water cutoff must prove closed",
+      "Auxiliary limit switch must close",
+      "Blower runs the pre-purge",
+      "Trial for ignition: spark fires and gas valve opens",
+      "Flame proven: firing rate is held briefly to stabilize",
+      "Burner modulates to set point (or external command)",
+      "All calls satisfied: burner off, blower runs postpurge",
+      "Pumps run on for their pump-delay times",
+      "Anti-cycle delay holds off a new space-heating call, then Standby"
+     ],
+     "timings": [
+      "Anti-cycle 60 s before a new space-heat call"
+     ],
+     "source": "https://assets.lochinvar.com/damroot/Original/10017/100275091_2000533998_I%26O_Rev_AN_(71382).pdf",
+     "page": 75
+    },
+    {
+     "name": "Domestic hot water (combi NKC / NCF)",
+     "steps": [
+      "In Standby the diverter valve rests in the DHW position, isolating the heating system",
+      "A DHW draw trips the DHW flow switch and starts a DHW call",
+      "If a space-heat call is running, the diverter moves to DHW and the boiler switches to DHW mode",
+      "Internal pump circulates boiler water between the main heat exchanger and the plate heat exchanger",
+      "Control modulates to hold the DHW outlet set point",
+      "On a space-heat call the diverter moves to the heating position and bypasses the plate heat exchanger"
+     ],
+     "source": "https://assets.lochinvar.com/damroot/Original/10017/100275091_2000533998_I%26O_Rev_AN_(71382).pdf",
+     "page": 76
+    },
+    {
+     "name": "Domestic hot water (boiler NKB with indirect tank)",
+     "steps": [
+      "Tank thermostat or sensor starts a DHW call",
+      "DHW pump starts first, then the boiler pump stops (short overlap keeps flow)",
+      "Boiler outlet water goes to the tank coil",
+      "Control modulates to the DHW boiler set point"
+     ],
+     "notes": "Normal DHW setup (not DHW as a zone).",
+     "source": "https://assets.lochinvar.com/damroot/Original/10017/100275091_2000533998_I%26O_Rev_AN_(71382).pdf",
+     "page": 76
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "No flame when spark ends: control runs a postpurge",
+      "Control re-purges and retries ignition",
+      "After the final failed try the control locks out"
+     ],
+     "timings": [
+      "4 ignition attempts total before lockout"
+     ],
+     "source": "https://assets.lochinvar.com/damroot/Original/10017/100275091_2000533998_I%26O_Rev_AN_(71382).pdf",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "id": "peerless-purefire-pf",
+   "brands": [
+    "peerless"
+   ],
+   "brandName": "Peerless",
+   "series": "PureFire PF-50 to PF-399",
+   "type": "boiler",
+   "kind": "Condensing gas boiler (PureFire control)",
+   "prefixes": [
+    "PF50",
+    "PF80",
+    "PF110",
+    "PF140",
+    "PF200",
+    "PF210",
+    "PF300",
+    "PF399",
+    "PUREFIRE"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Standby: display shows Standby and supply temperature",
+      "CH (or DHW) demand starts the ignition cycle",
+      "Pre-purge: combustion fan starts and ramps to ignition speed; display shows the call source and Trial for ignition",
+      "Safety on/off: gas valve relays are briefly cycled to self-test (CH pump off during the test)",
+      "Pre-ignition: igniter on with gas valve off; a flame seen now causes a lockout",
+      "Ignition: igniter on, gas valve open, then igniter off while flame is checked on both the electrode and the flame sensor",
+      "Burner on: runs until demand ends, setpoint is exceeded or a blocking error occurs",
+      "Post purge 1: control confirms the flame has gone out",
+      "Post purge 2: fan runs at high speed to clear the heat exchanger",
+      "Pump purge: circulators run on per pump mode"
+     ],
+     "timings": [
+      "Igniter on 4 s of ignition, then 2 s flame check",
+      "Post purge 1 max 10 s (flame still present = lockout)",
+      "Post purge 2 default 30 s, adjustable to 120 s",
+      "Max continuous burn 24 h, then forced restart",
+      "Pump post purge 0–900 s, default 60 s",
+      "Anti-cycling minimum off time 0–15 min, default 3 min",
+      "Warm weather shutdown default 70°F"
+     ],
+     "notes": "Once ignition starts it continues even if the demand ends.",
+     "source": "https://www.peerlessboilers.com/wp-content/uploads/2023/04/PF8248-R10_PF50-399_IOM_web1226.pdf",
+     "page": 45
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "A DHW demand during a CH call immediately stops the CH pump",
+      "DHW pump starts and the control targets the DHW setpoint",
+      "Control stays on DHW until the demand is met or the CH/DHW switch time runs out",
+      "If CH is still calling, DHW pump stops, CH pump starts and the control targets the CH setpoint",
+      "Optional DHW heat dump sends leftover boiler heat to the tank after a call"
+     ],
+     "timings": [
+      "Max DHW input limit 50–100%, default 100%"
+     ],
+     "source": "https://www.peerlessboilers.com/wp-content/uploads/2023/04/PF8248-R10_PF50-399_IOM_web1226.pdf",
+     "page": 52
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "No flame at the end of the ignition period: control post-purges",
+      "Control starts the ignition cycle again",
+      "After repeated failures the control post-purges and locks out",
+      "Control retries automatically after a waiting period"
+     ],
+     "timings": [
+      "Lockout after 3 consecutive ignition failures",
+      "Automatic retry 1 hour after an ignition lockout"
+     ],
+     "source": "https://www.peerlessboilers.com/wp-content/uploads/2023/04/PF8248-R10_PF50-399_IOM_web1226.pdf",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "id": "rinnai-i-series-combi",
+   "brands": [
+    "rinnai"
+   ],
+   "brandName": "Rinnai",
+   "series": "I-Series condensing combi (I060–I150)",
+   "type": "boiler",
+   "kind": "Wall-hung condensing combi boiler",
+   "prefixes": [
+    "I060",
+    "I090",
+    "I120",
+    "I150"
+   ],
+   "modes": [
+    {
+     "name": "Domestic hot water / CH priority",
+     "steps": [
+      "Default setup is DHW priority: a hot water draw moves the 3-way valve to the DHW position and central heating waits",
+      "After the draw, the 3-way valve holds in the DHW position for the set time (parameter 11) even if CH is calling, for quicker hot water on the next draw",
+      "CH then resumes through the 3-way valve",
+      "With DIP switch 4 ON the boiler can split flow and run CH and DHW at the same time",
+      "If the CH setpoint is below 140°F, simultaneous mode is blocked and the boiler stays on DHW priority",
+      "Parameter 15 = b biases the 3-way valve toward more CH flow during simultaneous operation"
+     ],
+     "timings": [
+      "3-way valve DHW hold (parameter 11): 3 min or 10 s",
+      "Boost (parameter 02): off, 30 or 60 min",
+      "CH max outdoor firing temperature (parameter 03): off or 77°F",
+      "Max DHW set point (parameter 10): 120°F or 140°F"
+     ],
+     "notes": "The I&O manual does not print a burner prepurge/ignition timing table.",
+     "source": "https://media.rinnai.us/salsify_asset/s-aaae6bef-cb31-4a32-ba1d-72d476b9398d/800000111-I-Series%20Condensing%20Combi%20Boiler%20Installation%20and%20Operation%20Manual.pdf",
+     "page": 99
+    }
+   ]
+  },
+  {
+   "id": "triangle-tube-challenger-combi",
+   "brands": [
+    "triangle-tube"
+   ],
+   "brandName": "Triangle Tube",
+   "series": "Challenger combi (CC85 / CC105 / CC125 / CC150)",
+   "type": "boiler",
+   "kind": "Wall-hung condensing combi boiler",
+   "prefixes": [
+    "CC85",
+    "CC105",
+    "CC125",
+    "CC150",
+    "CHALLENGER"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Power up: self check [A], then no call [ ]",
+      "Thermostat calls: blower and CH circulator start, prepurge runs [1]",
+      "Ignition [2]: gas valve opens and spark begins",
+      "Flame proven: burner modulates on outlet temperature vs CH set point [3]",
+      "Set point reached: gas valve closes and blower postpurges; CH circulator keeps running while the thermostat still calls",
+      "Water cools: burner relights through the same sequence",
+      "Thermostat satisfied: postpurge, then CH circulator post-pump [7], then Standby"
+     ],
+     "timings": [
+      "Prepurge 5 s",
+      "Postpurge 10 s",
+      "CH post-pump 1 min",
+      "Pump exercise 10 s every 24 h after the last call"
+     ],
+     "source": "https://assets.ctfassets.net/sj902orc9wh4/13kkvDnWkLfaYGV6ecMsC0/905c35090d8eb81dc2e908919f2be183/2016-23-Challenger-Combi-Installation-Maintenance-Manual.pdf",
+     "page": 39
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "A hot water tap opens and starts a DHW call",
+      "Blower starts prepurge [1]; CH circulator stays off (DHW priority)",
+      "Ignition [2]: gas valve and spark",
+      "Flame proven: burner modulates on DHW outlet temperature vs DHW set point [4]",
+      "Tap closes: gas valve closes and blower postpurges"
+     ],
+     "timings": [
+      "Prepurge 5 s",
+      "Postpurge about 10 s",
+      "DHW set point 104–149°F, factory 120°F"
+     ],
+     "source": "https://assets.ctfassets.net/sj902orc9wh4/13kkvDnWkLfaYGV6ecMsC0/905c35090d8eb81dc2e908919f2be183/2016-23-Challenger-Combi-Installation-Maintenance-Manual.pdf",
+     "page": 41
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "Burner fails to light or flame is not proven: control waits, then repeats ignition",
+      "After the last failed attempt the control locks out",
+      "Display shows [4], fault LED above reset flashes and [E] flashes",
+      "Press reset to clear"
+     ],
+     "timings": [
+      "Retry after about 15 s",
+      "Lockout after 4 attempts"
+     ],
+     "source": "https://assets.ctfassets.net/sj902orc9wh4/13kkvDnWkLfaYGV6ecMsC0/905c35090d8eb81dc2e908919f2be183/2016-23-Challenger-Combi-Installation-Maintenance-Manual.pdf",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "id": "viessmann-vitodens100-b1ha-b1ka",
+   "brands": [
+    "viessmann"
+   ],
+   "brandName": "Viessmann",
+   "series": "Vitodens 100-W B1HA / B1KA (26–125)",
+   "type": "boiler",
+   "kind": "Wall-hung condensing gas boiler / combi",
+   "prefixes": [
+    "B1HA",
+    "B1KA"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Phase 0 Standby: gas valve and blower off",
+      "Call for heat: Phase 1 confirms the blower is standing still",
+      "Phase 2 checks the blower reaches its purge speed",
+      "Phase 3 pre-purge with fan speed above 1500 rpm",
+      "Phase 4 pre-ignition: spark starts",
+      "Phase 5 ignition / safety time: combination gas valve opens and flame must be proven",
+      "Phase 6 flame stabilization",
+      "Phase 7 forced low fire, then release to modulation",
+      "Phase 8 burner runs under the temperature controller",
+      "Phase 9 call ends: both gas valves close and post-purge runs",
+      "Phase 10 gas valve proof-of-closure test, then back to standby"
+     ],
+     "timings": [
+      "Stand-still check: blower < 300 rpm within 70 s (50 s no-flame check + 20 s blower check)",
+      "Pre-purge max 20 s",
+      "Ignition safety time min 4.2 s (max 4.8 s)",
+      "Flame stabilization 5 s",
+      "Forced shutdown after 24 h continuous firing",
+      "15 min fan run if the fixed high limit trips",
+      "20 s fan run after a flame failure"
+     ],
+     "source": "https://www.viessmann-us.com/content/dam/public-brands/ca/pdfs/doc/b1ha/vitodens_100-b1ha_is.pdf/_jcr_content/renditions/original./vitodens_100-b1ha_is.pdf",
+     "page": 75
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "B1KA: a DHW draw is sensed and the diverting valve sends boiler water to the plate heat exchanger",
+      "B1HA: an indirect tank sensor or aquastat calls DHW heating",
+      "Burner fires through the same burner program",
+      "Comfort setting (B1KA) keeps the heat exchanger warm so DHW arrives faster; Eco turns this off"
+     ],
+     "source": "https://www.viessmann-us.com/content/dam/public-brands/ca/pdfs/doc/b1ha/vitodens_100-b1ha_is.pdf/_jcr_content/renditions/original./vitodens_100-b1ha_is.pdf",
+     "page": 44
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "Fan does not start: fault 9 after about 1 minute",
+      "No spark, gas valve does not open, or no ionization current: fault F4",
+      "Burner locks out when the fault symbol flashes with R; reset from the display",
+      "Burner stopping below set temperature and restarting right away points to flue-gas recirculation or gas pressure"
+     ],
+     "timings": [
+      "Ionization current must exceed 2 µA"
+     ],
+     "source": "https://www.viessmann-us.com/content/dam/public-brands/ca/pdfs/doc/b1ha/vitodens_100-b1ha_is.pdf/_jcr_content/renditions/original./vitodens_100-b1ha_is.pdf",
+     "page": 60
+    }
+   ]
+  },
+  {
+   "id": "weil-mclain-cga-s4",
+   "brands": [
+    "weil-mclain"
+   ],
+   "brandName": "Weil-McLain",
+   "series": "CGa Series 4 (CGa-25 to CGa-8)",
+   "type": "boiler",
+   "kind": "Atmospheric cast-iron gas water boiler, spark-ignited intermittent pilot, vent damper",
+   "prefixes": [
+    "CGA2",
+    "CGA3",
+    "CGA4",
+    "CGA5",
+    "CGA6",
+    "CGA7",
+    "CGA8"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Standby: vent damper and circulator are off, no gas to pilot or main valve",
+      "Thermostat closes: control first checks boiler water temperature and may run only the circulator if stored heat will satisfy the call",
+      "If more heat is needed, circulator and vent damper are energized and the damper drives open",
+      "Display shows OPENING DAMPER; once the damper end switch is proven closed the display goes to PILOT IGNITION",
+      "Control sparks and opens the pilot valve",
+      "Pilot flame sensed and stable: spark stops and the main gas valve opens",
+      "Main burner runs while the control keeps watching pilot flame signal",
+      "If a limit opens, main gas closes but the circulator keeps running and the damper stays open",
+      "Thermostat satisfied: pilot and main valves close, damper closes, circulator stops, back to standby"
+     ],
+     "timings": [
+      "Damper end switch must be closed 2 s before pilot ignition",
+      "Pilot flame must stay stable 2 s before main valve",
+      "Pilot trial 15 s"
+     ],
+     "notes": "A DHW (indirect aquastat) call skips the stored-heat check and fires right away.",
+     "source": "https://www.weil-mclain.com/wp-content/uploads/CGa-Series-4-Boiler-Manual-0425.pdf",
+     "page": 37
+    },
+    {
+     "name": "Vent damper fault",
+     "steps": [
+      "Call for heat drives the damper open",
+      "If the end switch does not prove, control shows DAMPER FAULT and turns on the alarm",
+      "Control holds with the damper still powered",
+      "If the end switch then closes, ignition starts at once"
+     ],
+     "timings": [
+      "Damper must prove within 45 s",
+      "6-minute hold after a damper fault"
+     ],
+     "source": "https://www.weil-mclain.com/wp-content/uploads/CGa-Series-4-Boiler-Manual-0425.pdf",
+     "page": 50
+    },
+    {
+     "name": "Flame failure / retry / lockout",
+     "steps": [
+      "Pilot not proven within the trial: pilot valve and spark shut off",
+      "Natural gas: control waits, then retries with no limit on retries",
+      "Propane: control waits, retries, and locks out after the last trial; damper stays open between trials",
+      "Flame lost while running: main valve closes, spark comes back on and the pilot trial repeats",
+      "Propane lockout needs a manual reset from the fault screen"
+     ],
+     "timings": [
+      "Pilot flame sense timer 15 s",
+      "Natural gas: 6 min wait between trials, unlimited retries (p.37 states 5 min)",
+      "Propane: 60 s wait after trial 1, 300 s after trials 2 and 3, lockout after 4th failed trial (p.37 describes 1 min then 2 more tries 5 min apart)"
+     ],
+     "source": "https://www.weil-mclain.com/wp-content/uploads/CGa-Series-4-Boiler-Manual-0425.pdf",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "id": "weil-mclain-cgi-s5",
+   "brands": [
+    "weil-mclain"
+   ],
+   "brandName": "Weil-McLain",
+   "series": "CGi Series 5 (CGi-25 to CGi-8)",
+   "type": "boiler",
+   "kind": "Induced-draft cast-iron gas water boiler, spark-ignited intermittent pilot",
+   "prefixes": [
+    "CGI2",
+    "CGI3",
+    "CGI4",
+    "CGI5",
+    "CGI6",
+    "CGI7",
+    "CGI8"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Standby: inducer and circulator off, no gas to pilot or main",
+      "Thermostat closes: control checks boiler temperature and may run only the circulator if stored heat will do",
+      "More heat needed: circulator starts; with the limit circuit closed the inducer starts",
+      "Air pressure switch proves draft, then the prepurge runs",
+      "Control sparks and opens the pilot valve",
+      "Pilot flame proven: spark off, main gas valve opens",
+      "Main burner runs; if pilot signal is lost the main valve closes and the pilot trial repeats",
+      "If a limit trips: gas valves close, inducer postpurges and the circulator keeps running",
+      "Thermostat satisfied: gas valves close, inducer postpurges, circulator stops"
+     ],
+     "timings": [
+      "Prepurge 10 s after air switch proves (p.45); ignition-process page states a 15 s pre-purge timer (p.60)",
+      "Pilot trial 15 s",
+      "Postpurge 15 s"
+     ],
+     "notes": "A DHW call skips the stored-heat check. CGi-4, -7, -8 have a dual pressure switch: the high-fire switch enables full manifold pressure. Circulator exercise: 30 s run if idle 30 days.",
+     "source": "https://www.weil-mclain.com/wp-content/uploads/CGi-Series-5-Boiler-Manual-550100629-0926.pdf",
+     "page": 45
+    },
+    {
+     "name": "Flame failure / retry",
+     "steps": [
+      "Pilot not sensed within the trial: pilot valve and spark shut off",
+      "Inducer runs a postpurge",
+      "Control starts a new ignition cycle",
+      "Cycles repeat until the pilot lights or power is removed",
+      "Ignition lockout is cleared from the fault screen (Enter, confirm Yes)"
+     ],
+     "timings": [
+      "Pilot trial 15 s",
+      "Postpurge 15 s between tries"
+     ],
+     "source": "https://www.weil-mclain.com/wp-content/uploads/CGi-Series-5-Boiler-Manual-550100629-0926.pdf",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "weil-mclain-ecotec-s3",
+   "brands": [
+    "weil-mclain"
+   ],
+   "brandName": "Weil-McLain",
+   "series": "ECO Tec Series 3 (heat-only and combi)",
+   "type": "boiler",
+   "kind": "Wall-hung condensing gas boiler / combi with ECO Tec touch-screen control",
+   "prefixes": [
+    "ECOTEC",
+    "ECT8",
+    "ECT1"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Standby: no calls (dots cycle on the display)",
+      "Call for heat seen: blue banner for space heat, purple for DHW",
+      "If several inputs call, the highest priority runs first and its min/max timers start",
+      "Circulators for that priority start (after any set pre-pump time)",
+      "Control works out the target temperature; firing starts only if the sensor is below target",
+      "Blower goes to ignition speed for prepurge",
+      "Gas valve and spark come on for the ignition period",
+      "Spark stops and the electrode checks for flame",
+      "Flame proven: boiler is released to modulate",
+      "If the priority timer runs out while other calls wait, the control switches to the next priority",
+      "Demand satisfied (target or limit reached): gas valve closes",
+      "Blower runs at ignition speed for postpurge, pumps run their post-pump time, then standby"
+     ],
+     "timings": [
+      "Default priority MIN ON TIME 15 min",
+      "Default MAX ON TIME 30 min (some wizard setups 60 min)"
+     ],
+     "notes": "WWSD stops space heating above the outdoor setting; DHW is not affected. Up to 3 priority levels across the inputs.",
+     "source": "https://www.weil-mclain.com/wp-content/uploads/ECO-Tec-Series-3-Boiler-Manual-1225.pdf",
+     "page": 84
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "DHW call (indirect aquastat/sensor, or combi DHW flow sensor) brings up the purple banner",
+      "Usually set as the top priority, so lower priorities are turned off during the DHW call",
+      "Boiler fires through the same prepurge, ignition and modulation steps",
+      "Combi PREHEAT (Economy / High Performance) keeps the exchanger warm to shorten wait time",
+      "ECO BOOST can keep firing after a combi draw ends to recover exchanger temperature"
+     ],
+     "timings": [
+      "MAX ON TIME limits how long DHW holds priority"
+     ],
+     "source": "https://www.weil-mclain.com/wp-content/uploads/ECO-Tec-Series-3-Boiler-Manual-1225.pdf",
+     "page": 85
+    },
+    {
+     "name": "Flame failure / retry",
+     "steps": [
+      "No flame after the ignition period: gas valve closes",
+      "Blower runs an interpurge at purge speed to clear the chamber",
+      "Control restarts the ignition cycle",
+      "After repeated failures the control waits a long delay, then tries again"
+     ],
+     "timings": [
+      "After 5 failures the control waits 60 min, then retries"
+     ],
+     "source": "https://www.weil-mclain.com/wp-content/uploads/ECO-Tec-Series-3-Boiler-Manual-1225.pdf",
+     "page": 84
+    }
+   ]
+  },
+  {
+   "id": "weil-mclain-evergreen-s2",
+   "brands": [
+    "weil-mclain"
+   ],
+   "brandName": "Weil-McLain",
+   "series": "Evergreen Series 2 (EVG 110–399)",
+   "type": "boiler",
+   "kind": "Floor-standing condensing fire-tube gas boiler with touch-screen control",
+   "prefixes": [
+    "EVERGREEN",
+    "EVG1",
+    "EVG2",
+    "EVG3"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Standby: no calls (dots cycle on the display)",
+      "Call for heat seen: blue banner for space heat, purple for DHW",
+      "If several inputs call, the highest priority runs first and its min/max timers start",
+      "Circulators for that priority start (after any set pre-pump time)",
+      "Control works out the target temperature; firing starts only if the sensor is below target",
+      "Blower goes to ignition speed for prepurge",
+      "Gas valve and spark come on for the ignition period",
+      "Spark stops and the electrode checks for flame",
+      "Flame proven: boiler is released to modulate",
+      "If the priority timer runs out while other calls wait, the control switches to the next priority",
+      "Demand satisfied (target or limit reached): gas valve closes",
+      "Blower runs at ignition speed for postpurge, pumps run their post-pump time, then standby"
+     ],
+     "timings": [],
+     "notes": "WWSD stops space heating above the outdoor setting; DHW is not affected. Three priority levels for up to four heat inputs.",
+     "source": "https://www.weil-mclain.com/wp-content/uploads/Evergreen-Series-2-Boiler-Manual-0526.pdf",
+     "page": 92
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Indirect tank call brings up the purple DHW banner",
+      "DHW priority runs first when set highest; its min/max timers start",
+      "Circulators set for the DHW priority start",
+      "Boiler fires through the normal prepurge, ignition and modulation steps",
+      "When the priority timer runs out with other calls waiting, the control moves to the next priority"
+     ],
+     "source": "https://www.weil-mclain.com/wp-content/uploads/Evergreen-Series-2-Boiler-Manual-0526.pdf",
+     "page": 92
+    },
+    {
+     "name": "Flame failure / retry",
+     "steps": [
+      "No flame after the ignition period, or poor flame quality: gas valve closes",
+      "Blower runs an interpurge at purge speed",
+      "Control restarts the ignition cycle",
+      "After repeated failures the control waits, then tries again"
+     ],
+     "timings": [
+      "After 5 failures the control waits 60 min, then retries"
+     ],
+     "source": "https://www.weil-mclain.com/wp-content/uploads/Evergreen-Series-2-Boiler-Manual-0526.pdf",
+     "page": 92
+    }
+   ]
+  },
+  {
+   "id": "weil-mclain-ultra-gas-s3",
+   "brands": [
+    "weil-mclain"
+   ],
+   "brandName": "Weil-McLain",
+   "series": "Ultra Gas Series 3 / 3-CT (U-Control)",
+   "type": "boiler",
+   "kind": "Condensing gas boiler with U-Control",
+   "prefixes": [
+    "ULTRA80",
+    "ULTRA105",
+    "ULTRA155",
+    "ULTRA230",
+    "ULTRA310"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Standby: no calls (dots cycle on the display)",
+      "Call for heat: blue light for space heat (purple for DHW)",
+      "If more than one system calls, min/max timers start and the highest priority runs first",
+      "Circulators for that priority start",
+      "Control works out the target; firing begins if the sensor is below target",
+      "Blower goes to ignition speed for prepurge",
+      "Multi-boiler setups start the additional-heat timer by boiler type",
+      "Gas valve and spark on for the ignition period, then spark off and the electrode checks flame",
+      "Flame proven: space heating holds low fire, then releases to modulation",
+      "Priority timer expiry switches to the next waiting priority",
+      "Demand satisfied: gas valve off, blower at ignition speed for postpurge, then standby"
+     ],
+     "timings": [
+      "Space heating low-fire hold 1 min after flame proof"
+     ],
+     "source": "https://www.weil-mclain.com/wp-content/uploads/ultra-series-3-ct-manual_1.pdf",
+     "page": 59
+    },
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "DHW call shows the purple light and runs as its assigned priority",
+      "Circulators for the DHW priority start",
+      "Burner lights through the same prepurge and ignition",
+      "Flame proven: released to modulation right away (no low-fire hold)",
+      "Priority timer expiry switches to the next waiting priority"
+     ],
+     "source": "https://www.weil-mclain.com/wp-content/uploads/ultra-series-3-ct-manual_1.pdf",
+     "page": 59
+    },
+    {
+     "name": "Flame failure / retry",
+     "steps": [
+      "No flame after the ignition period: gas valve off",
+      "Blower postpurges and the control starts the cycle again",
+      "After repeated failures the control waits, then tries again",
+      "A flashing red display means a lockout"
+     ],
+     "timings": [
+      "After 5 failures the control waits 60 min, then retries"
+     ],
+     "source": "https://www.weil-mclain.com/wp-content/uploads/ultra-series-3-ct-manual_1.pdf",
+     "page": 59
+    }
+   ]
+  },
+  {
+   "id": "aosmith-takagi-110-310-510",
+   "brands": [
+    "aosmith",
+    "takagi"
+   ],
+   "brandName": "A.O. Smith / Takagi",
+   "series": "110 / 310 / 510 (Takagi T-KJr2 / T-K4 / T-D2)",
+   "type": "tankless",
+   "kind": "Non-condensing tankless gas water heater (Takagi-built)",
+   "prefixes": [
+    "ATI110",
+    "ATO110",
+    "ATI310",
+    "ATO310",
+    "ATI510",
+    "ATO510",
+    "TKJR2",
+    "TK4IN",
+    "TK4OS",
+    "TD2IN",
+    "TD2OS"
+   ],
+   "modes": [
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Hot water tap opens; flow sensor must see more than the activation flow",
+      "Fan starts once flow is detected",
+      "Control runs its pre-start self-check",
+      "Spark igniter starts (buzzing)",
+      "Main, proportional and solenoid gas valves open (deep clunk)",
+      "Flame sensed: red LED on the control board lights",
+      "Proportional valve and fan speed modulate to demand and temperature rise; only some of the three burner sections may light",
+      "In multi-heater setups the next heater is brought on in 2–4 gpm steps"
+     ],
+     "timings": [
+      "Activation flow 0.75 gpm"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/321923.pdf",
+     "page": 5
+    },
+    {
+     "name": "Shutdown / post-purge",
+     "steps": [
+      "Flow drops below the deactivation point",
+      "Main and solenoid gas valves close and the flame goes out",
+      "Red LED turns off",
+      "Fan speeds up to purge the vent",
+      "Heater returns to standby"
+     ],
+     "timings": [
+      "Deactivation flow 0.4 gpm",
+      "Post-purge up to 1½ min"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/321923.pdf",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "aosmith-takagi-320-520",
+   "brands": [
+    "aosmith",
+    "takagi"
+   ],
+   "brandName": "A.O. Smith / Takagi",
+   "series": "320 / 520 (Takagi T-H2S / T-H2)",
+   "type": "tankless",
+   "kind": "Condensing tankless gas water heater (Takagi-built)",
+   "prefixes": [
+    "ATI320",
+    "ATO320",
+    "ATI520",
+    "ATO520",
+    "TH2DV",
+    "TH2SDV",
+    "TH2S"
+   ],
+   "modes": [
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Hot water tap opens; flow sensor must see more than the activation flow",
+      "Fan starts once flow is detected",
+      "Control runs its pre-start self-check",
+      "Spark igniter starts (buzzing)",
+      "Main, proportional and solenoid gas valves open (deep clunk)",
+      "Flame sensed: red LED on the control board lights",
+      "Proportional valve and fan speed modulate to demand and temperature rise; only some of the three burner sections may light",
+      "In multi-heater setups the next heater is brought on in 2–4 gpm steps"
+     ],
+     "timings": [
+      "Activation flow 0.5 gpm"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/321922.pdf",
+     "page": 5
+    },
+    {
+     "name": "Shutdown / post-purge",
+     "steps": [
+      "Flow drops below the deactivation point",
+      "Main and solenoid gas valves close and the flame goes out",
+      "Red LED turns off",
+      "Fan speeds up to purge the vent",
+      "Heater returns to standby"
+     ],
+     "timings": [
+      "Deactivation flow 0.4 gpm",
+      "Post-purge up to 1½ min"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/321922.pdf",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "aosmith-takagi-710",
+   "brands": [
+    "aosmith",
+    "takagi"
+   ],
+   "brandName": "A.O. Smith / Takagi",
+   "series": "710 / 710 ASME (Takagi T-M32)",
+   "type": "tankless",
+   "kind": "Commercial tankless gas water heater (Takagi-built)",
+   "prefixes": [
+    "ATI710",
+    "ATO710",
+    "TM32"
+   ],
+   "modes": [
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Hot water tap opens; flow sensor must see more than the activation flow",
+      "Fan starts once flow is detected",
+      "Control runs its pre-start self-check",
+      "Spark igniter starts (buzzing)",
+      "Main, proportional and solenoid gas valves open (deep clunk)",
+      "Flame sensed: red LED on the control board lights",
+      "Proportional valve and fan speed modulate to demand and temperature rise; only some of the three burner sections may light",
+      "In multi-heater setups the next heater is brought on in 2–4 gpm steps"
+     ],
+     "timings": [
+      "Activation flow 0.5 gpm"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/321924.pdf",
+     "page": 5
+    },
+    {
+     "name": "Shutdown / post-purge",
+     "steps": [
+      "Flow drops below the deactivation point",
+      "Main and solenoid gas valves close and the flame goes out",
+      "Red LED turns off",
+      "Fan speeds up to purge the vent",
+      "Heater returns to standby"
+     ],
+     "timings": [
+      "Deactivation flow 0.4 gpm",
+      "Post-purge up to 1½ min"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/321924.pdf",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "aosmith-takagi-910",
+   "brands": [
+    "aosmith",
+    "takagi"
+   ],
+   "brandName": "A.O. Smith / Takagi",
+   "series": "910 / 910 ASME (Takagi T-M50)",
+   "type": "tankless",
+   "kind": "Twin-module commercial tankless gas water heater (Takagi-built)",
+   "prefixes": [
+    "ATI910",
+    "ATO910",
+    "TM50"
+   ],
+   "modes": [
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Two heaters share one case; the control runs both the left and right heat exchanger sides",
+      "Hot water tap opens; flow sensor must see more than the activation flow",
+      "Fan starts once flow is detected",
+      "Control runs its pre-start self-check",
+      "Spark igniter starts (buzzing)",
+      "Main, proportional and solenoid gas valves open (deep clunk)",
+      "Flame sensed: red LED on the control board lights",
+      "Proportional valve and fan speed modulate to demand and temperature rise; only some of the three burner sections may light",
+      "In multi-heater setups the next heater is brought on in 2–4 gpm steps"
+     ],
+     "timings": [
+      "Activation flow 0.5 gpm"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/321925.pdf",
+     "page": 5
+    },
+    {
+     "name": "Shutdown / post-purge",
+     "steps": [
+      "Flow drops below the deactivation point",
+      "Main and solenoid gas valves close and the flame goes out",
+      "Red LED turns off",
+      "Fan speeds up to purge the vent",
+      "Heater returns to standby"
+     ],
+     "timings": [
+      "Deactivation flow 0.4 gpm",
+      "Post-purge up to 1½ min"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/321925.pdf",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "aosmith-x3p-condensing",
+   "brands": [
+    "aosmith"
+   ],
+   "brandName": "A.O. Smith",
+   "series": "160X3P / 180X3P / 199X3P condensing tankless (Series 100)",
+   "type": "tankless",
+   "kind": "Condensing tankless gas water heater with X3 scale reduction",
+   "prefixes": [
+    "AT160X3",
+    "AT180X3",
+    "AT199X3",
+    "ATI160X3",
+    "ATI180X3",
+    "ATI199X3",
+    "ATO199X3"
+   ],
+   "modes": [
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Hot water fixture opens; flow sensor must see more than the activation flow",
+      "Temperature rise must call for at least the minimum input, or the heater stays in standby",
+      "Fan runs to purge",
+      "Igniter sparks",
+      "Gas valve opens (deep clunk)",
+      "Flame sensed: green In Use LED lights on the controller",
+      "Fan and gas solenoid valve assembly modulate to the energy needed",
+      "If flow is more than the heater can heat, the water flow control valve restricts flow to hold outlet temperature",
+      "Bypass valve mixes to help hold outlet temperature"
+     ],
+     "timings": [
+      "Activation flow above 0.4 GPM",
+      "Minimum input 9,000 Btu/h (NG and LP)"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10005/2000585401.pdf",
+     "page": 6
+    },
+    {
+     "name": "Shutdown / post-purge",
+     "steps": [
+      "Flow falls below the deactivation point",
+      "Main and solenoid gas valves close",
+      "Flame sensor loses flame and the In Use LED goes out",
+      "Fan speeds up to clear exhaust",
+      "Heater goes to standby"
+     ],
+     "timings": [
+      "Deactivation flow 0.26 GPM",
+      "Post-purge up to 1½ min"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10005/2000585401.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "bradford-white-infiniti-rtgk",
+   "brands": [
+    "bradford-white"
+   ],
+   "brandName": "Bradford White",
+   "series": "Infiniti K condensing tankless (RTG-K-160 / RTG-K-199)",
+   "type": "tankless",
+   "kind": "Condensing tankless gas water heater",
+   "prefixes": [
+    "RTGK160",
+    "RTGK199",
+    "RTGK"
+   ],
+   "modes": [
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Standby: control checks power, thermal fuse, temperature sensors and zero ionization",
+      "Tap opens: flow turbine reports flow",
+      "If flow is at or above the start flow, the burner is allowed on",
+      "Fan purges, then spark starts at the ignition electrodes",
+      "Gas valve solenoid opens",
+      "Ionization above the threshold proves flame and the spark stops",
+      "Burner modulates; safety devices are monitored during delivery",
+      "Flow drops below start flow (or inlet reaches set point in solar mode): burner off and post-purge"
+     ],
+     "timings": [
+      "Start flow 0.45 gpm",
+      "Flame proven above 0.5 µA ionization",
+      "Each ignition attempt 3 s with 3 s purge between attempts",
+      "Post-purge 8 s (1st and 2nd ignition sequences)"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-53328-00_Current.pdf",
+     "page": 38
+    },
+    {
+     "name": "Flame failure / lockout",
+     "steps": [
+      "Each ignition sequence makes up to three spark attempts with purges between",
+      "If flame is lost during operation, the ignition sequence restarts",
+      "If no ionization is found through the ignition sequences, EA flashes",
+      "EA is a non-volatile lockout: manual reset only"
+     ],
+     "timings": [
+      "1st and 2nd sequences: safety time 23 s (3 attempts, 8 s post-purge)",
+      "3rd sequence: safety time 15 s + 30 s post-purge"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-53328-00_Current.pdf",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "id": "noritz-nr-nc-ncc-nrc-2011",
+   "brands": [
+    "noritz"
+   ],
+   "brandName": "Noritz",
+   "series": "NR66 / NR71 / NR98 / NC199 / NCC199 / NRC111 / NR111 / NC250 (2011 service manual family)",
+   "type": "tankless",
+   "kind": "Tankless gas water heater (non-condensing and condensing)",
+   "prefixes": [
+    "NR50",
+    "NR66",
+    "NR71",
+    "NR98",
+    "NC199",
+    "NCC199",
+    "NRC111",
+    "NR111",
+    "NC250",
+    "NC380",
+    "N0531S",
+    "N0631S",
+    "N0751M",
+    "N0841MC",
+    "N0842MC",
+    "N0931M",
+    "N1321M"
+   ],
+   "modes": [
+    {
+     "name": "Domestic hot water",
+     "steps": [
+      "Unit is powered (and switched on at the remote, if fitted)",
+      "Hot water demand: flow sensor must read above the activation flow",
+      "Control runs its initial checks (thermistors, thermal fuse, circuit board, flame rod circuit) and an inlet-temperature check",
+      "Fan starts and pre-purges the combustion chamber, then must reach its target speed",
+      "Igniter sparks",
+      "Primary gas solenoid, gas solenoid valve 1 and the gas proportioning valve open",
+      "Flame rod proves flame and the igniter stops",
+      "Control modulates gas and the water/flow control valve to hold the set temperature"
+     ],
+     "timings": [
+      "Activation flow > 0.5 GPM",
+      "Flame must be proven > 1 µA: within 5 s on the 1st, 4th and 7th tries, 2 s on the others"
+     ],
+     "source": "https://support-embed.noritz.com/file-download/NRC111-SV-NG/service_manual",
+     "page": 39
+    },
+    {
+     "name": "Shutdown / post-purge",
+     "steps": [
+      "Flow falls below the shut-off flow",
+      "Gas valves close and the burner goes out",
+      "Fan post-purges to clear the combustion chamber",
+      "Unit stops and waits for the next demand"
+     ],
+     "timings": [
+      "Shut-off flow < 0.4 GPM"
+     ],
+     "source": "https://support-embed.noritz.com/file-download/NRC111-SV-NG/service_manual",
+     "page": 46
+    },
+    {
+     "name": "Flame failure / retry / lockout",
+     "steps": [
+      "No flame at ignition: control re-tries ignition",
+      "After the last failed try, code 11 (ignition failure)",
+      "Flame lost during burning: control re-lights",
+      "Too many flame losses: code 12",
+      "Reset by turning power off and on (remote power button or supply)",
+      "Thermal fuse trips cannot be reset; the unit needs service"
+     ],
+     "timings": [
+      "Up to 8 re-ignition tries before code 11",
+      "Up to 5 flame-loss re-lights before code 12"
+     ],
+     "source": "https://support-embed.noritz.com/file-download/NRC111-SV-NG/service_manual",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "id": "aosmith-fvir-standing-pilot-s300",
+   "brands": [
+    "aosmith"
+   ],
+   "brandName": "A.O. Smith",
+   "series": "Residential FVIR atmospheric (GCV / GCVH / GVR / GCVL / GCVT, XCV / XVR / XGV, Series 300/301)",
+   "type": "water_heater",
+   "kind": "Atmospheric standing-pilot gas water heater, Honeywell thermopile gas control",
+   "prefixes": [
+    "GCVH",
+    "GCVL",
+    "GCVT",
+    "GCV3",
+    "GCV4",
+    "GCV5",
+    "GVRL",
+    "GVR4",
+    "GVR5",
+    "XCVL",
+    "XCVT",
+    "XCV3",
+    "XCV4",
+    "XCV5",
+    "XVRL",
+    "XVR4",
+    "XVR5",
+    "XGV4",
+    "XGV5"
+   ],
+   "modes": [
+    {
+     "name": "Pilot lighting / standby",
+     "steps": [
+      "Set the control knob to Pilot and hold it in",
+      "Click the piezo igniter until the pilot lights",
+      "Keep holding while the pilot heats the thermopile",
+      "Once the status light blinks, release the knob and set the temperature",
+      "Pilot stays lit; thermopile voltage powers the gas valve power head and the status LED (1 flash = normal)"
+     ],
+     "timings": [
+      "Hold up to 90 s for the pilot to heat the thermopile",
+      "Wait 10 min between lighting attempts",
+      "Thermopile 750–900 mV open circuit, at least 350 mV closed circuit"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/327726.pdf",
+     "page": 9
+    },
+    {
+     "name": "Heating",
+     "steps": [
+      "Tank temperature falls below the knob setting",
+      "Thermostat in the gas control opens the main valve",
+      "Pilot lights the main burner",
+      "Set temperature reached: main valve closes, pilot stays lit"
+     ],
+     "timings": [
+      "Setting range 55–155°F (91–155°F without Vacation setting)",
+      "Manifold 5.0 in. WC natural gas, 10.0 in. WC LP"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/327726.pdf",
+     "page": 7
+    },
+    {
+     "name": "Safety shutdown",
+     "steps": [
+      "ECO (energy cut-off) in the gas control shuts off main burner and pilot if water gets too hot; after relighting the LED shows 4 flashes",
+      "Flammable vapor / combustion-air problem trips the resettable thermal switch (TCO) in the combustion chamber and shuts off pilot and burner",
+      "Low thermopile output shows 2 flashes"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/327726.pdf",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "aosmith-intelli-vent-power-vent",
+   "brands": [
+    "aosmith"
+   ],
+   "brandName": "A.O. Smith",
+   "series": "Intelli-Vent power vent / power direct vent (GPSH / GPDH 40–50)",
+   "type": "water_heater",
+   "kind": "Residential power-vent gas water heater, hot surface ignition, Intelli-Vent gas control",
+   "prefixes": [
+    "GPSH",
+    "GPDH"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Power applied: control checks field wiring (error 1 or 2 locks out)",
+      "Tank thermostat calls for heat",
+      "Air pressure switch must be proven open before the blower starts (else error 3 and wait)",
+      "Blower starts and pre-purges",
+      "Air pressure switch must prove closed (else error 4 and wait)",
+      "Control checks the hot surface igniter (bad igniter: blower off, error 5)",
+      "Igniter warms up",
+      "Main gas valve opens for the trial for ignition",
+      "Flame must be sensed during the trial and then held",
+      "Call satisfied: main valve closes",
+      "Blower post-purges, then the heater goes to standby"
+     ],
+     "timings": [
+      "Pressure switch must prove open, then closed, within 5 s each",
+      "Pre-purge 5 s",
+      "Igniter warm-up 20 s",
+      "Trial for ignition 4 s",
+      "Post-purge 5 s",
+      "Temperature range 70–160°F (residential)",
+      "ECO 195°F (residential, single use)"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/320988-000.pdf",
+     "page": 8
+    },
+    {
+     "name": "Flame failure / retry / lockout",
+     "steps": [
+      "No flame in the trial, or flame lost: main valve closes",
+      "Blower runs an inter-purge, then stops",
+      "Control restarts from the beginning of the sequence",
+      "After the last failed try: blower off after post-purge, error 6",
+      "One-hour lockout, then the control retries from the start",
+      "Igniter fault (error 5) also gives a one-hour lockout and retry",
+      "Clear error codes by turning power off 10–20 s and back on"
+     ],
+     "timings": [
+      "Inter-purge 5 s",
+      "2 retries (3 trials) before lockout",
+      "2 recycles (3 flame losses) before lockout",
+      "Lockout 1 hour, then retries"
+     ],
+     "source": "https://assets.aosmith.com/damroot/Original/10004/320988-000.pdf",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "bradford-white-pdv-series",
+   "brands": [
+    "bradford-white"
+   ],
+   "brandName": "Bradford White",
+   "series": "Power Direct Vent (RG2PDV 40–75)",
+   "type": "water_heater",
+   "kind": "Power direct-vent gas water heater, intermittent spark pilot",
+   "prefixes": [
+    "RG2PDV",
+    "LG2PDV"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Power up: safe-start check, then flammable vapor sensor (or simulated resistive device) range check",
+      "Thermostat sensor calls for heat",
+      "Control checks the safety circuit is open (pressure switch open, blower temperature switch closed)",
+      "Blower starts",
+      "Pressure switch proves blower and vent operation",
+      "Blower pre-purge",
+      "Trial for pilot ignition: spark and pilot gas on",
+      "Pilot sensed: main valve opens; flame and pressure-switch signals ignored briefly while the burner settles",
+      "Steady state: control watches temperature, pressure/blower temperature switches and flame",
+      "Set point reached: gas valve closes and blower post-purges; LED idles with a short flash every 4 s"
+     ],
+     "timings": [
+      "Safe-start about 5 s",
+      "Pre-purge 15 s",
+      "Trial for ignition 90 s",
+      "Flame stabilization 3 s",
+      "Post-purge 15 s",
+      "Pressure switch must close within 30 s (else 30 s blower bursts every 2 min)"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-51541-00_Current.pdf",
+     "page": 10
+    },
+    {
+     "name": "Flame failure / retry / lockout",
+     "steps": [
+      "Pilot not sensed in the trial: igniter and pilot gas off, blower post-purges, LED 6 then 1 flashes",
+      "Flame lost during run: pilot and main close and the blower inter-purges",
+      "Recycle count goes up and another trial starts",
+      "Recycle limit reached: blower off, LED 6 then 3 flashes, then a timed lockout",
+      "Pressure or blower temperature switch opening in a run also counts as a recycle (LED 6 then 2 at the limit)",
+      "Flame seen out of sequence: control waits for flame loss (LED 5 flashes), then locks out",
+      "ECO trip: gas off, blower keeps running until the control is reset (knob to minimum for 6 s)"
+     ],
+     "timings": [
+      "Inter-purge 15 s",
+      "Recycle limit 4",
+      "Soft lockout 5 min, then the ignition sequence repeats"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-51541-00_Current.pdf",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "bradford-white-pv-series",
+   "brands": [
+    "bradford-white"
+   ],
+   "brandName": "Bradford White",
+   "series": "Power Vent PV Series (RG1PV / RG2PV / LG1PV / LG2PV)",
+   "type": "water_heater",
+   "kind": "Power-vent gas water heater, intermittent spark pilot",
+   "prefixes": [
+    "RG1PV",
+    "RG2PV",
+    "LG1PV",
+    "LG2PV"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Power up: safe-start check, then flammable vapor sensor (or simulated resistive device) range check",
+      "Thermostat sensor calls for heat",
+      "Control checks the safety circuit is open (pressure switch open, blower temperature switch closed)",
+      "Blower starts",
+      "Pressure switch proves blower and vent operation",
+      "Blower pre-purge",
+      "Trial for pilot ignition: spark and pilot gas on",
+      "Pilot sensed: main valve opens; flame and pressure-switch signals ignored briefly while the burner settles",
+      "Steady state: control watches temperature, pressure/blower temperature switches and flame",
+      "Set point reached: gas valve closes and blower post-purges; LED idles with a short flash every 4 s"
+     ],
+     "timings": [
+      "Safe-start about 5 s",
+      "Pre-purge 2 s",
+      "Trial for ignition 90 s",
+      "Flame stabilization 3 s",
+      "Post-purge 15 s",
+      "Pressure switch must close within 30 s (else 30 s blower bursts every 2 min)"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-51540-00_Current.pdf",
+     "page": 11
+    },
+    {
+     "name": "Flame failure / retry / lockout",
+     "steps": [
+      "Pilot not sensed in the trial: igniter and pilot gas off, blower post-purges, LED 6 then 1 flashes",
+      "Flame lost during run: pilot and main close and the blower inter-purges",
+      "Recycle count goes up and another trial starts",
+      "Recycle limit reached: blower off, LED 6 then 3 flashes, then a timed lockout",
+      "Pressure or blower temperature switch opening in a run also counts as a recycle (LED 6 then 2 at the limit)",
+      "Flame seen out of sequence: control waits for flame loss (LED 5 flashes), then locks out",
+      "ECO trip: gas off, blower keeps running until the control is reset (knob to minimum for 6 s)"
+     ],
+     "timings": [
+      "Inter-purge 15 s",
+      "Recycle limit 4",
+      "Soft lockout 5 min, then the ignition sequence repeats"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-51540-00_Current.pdf",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "id": "bradford-white-rg1d-damper",
+   "brands": [
+    "bradford-white"
+   ],
+   "brandName": "Bradford White",
+   "series": "Residential D Series flue damper (RG1D30T / RG1D40S)",
+   "type": "water_heater",
+   "kind": "Atmospheric gas water heater with motorized flue damper, intermittent spark pilot",
+   "prefixes": [
+    "RG1D30",
+    "RG1D40"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Power up: safe-start check, then flammable vapor sensor range check",
+      "Thermostat sensor calls for heat",
+      "Control checks the damper safety circuit is open (blade closed) before powering the damper",
+      "Damper is powered open",
+      "Damper end switch must close (blade vertical)",
+      "Damper hold period",
+      "Trial for pilot ignition: spark and pilot gas on",
+      "Pilot sensed: main valve opens; flame signal ignored briefly while the main burner settles",
+      "Steady state: control watches the temperature sensor, damper position and flame",
+      "Set point reached: gas valve closes",
+      "Damper is powered closed; LED idles with one short flash every 4 s"
+     ],
+     "timings": [
+      "Safe-start about 5 s",
+      "Damper open and verify 15 s",
+      "Trial for ignition 90 s",
+      "Flame stabilization 3 s",
+      "Damper close and verify 15 s",
+      "Flame failure response 1.5 s (1–2 s)"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-51637-00_Current.pdf",
+     "page": 8
+    },
+    {
+     "name": "Damper faults",
+     "steps": [
+      "Damper circuit already closed at the call: LED 2 flashes; control waits, drives the damper closed, and repeats until the circuit opens",
+      "Damper circuit will not close: LED 3 flashes; damper is powered open in bursts while the call remains",
+      "Damper position changes during a call: pilot and main close and the control re-drives the damper open"
+     ],
+     "timings": [
+      "Damper must prove within 30 s",
+      "Retry every 2 min (30 s drive)"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-51637-00_Current.pdf",
+     "page": 8
+    },
+    {
+     "name": "Flame failure / retry / lockout",
+     "steps": [
+      "Pilot not sensed in the trial: spark and pilot gas off, damper stays open, LED 6 flashes",
+      "Flame lost while running: pilot and main close, damper held open",
+      "Control tries to re-light the pilot",
+      "Re-lights fail: damper closes and the control enters a soft lockout",
+      "After the lockout it starts over at damper open"
+     ],
+     "timings": [
+      "4 re-light attempts",
+      "Soft lockout 5 min, then retry",
+      "ECO limit lockout indefinite"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-51637-00_Current.pdf",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "id": "bradford-white-rg2f-fan-assist",
+   "brands": [
+    "bradford-white"
+   ],
+   "brandName": "Bradford White",
+   "series": "High EF atmospheric vent fan assist (RG2F40S / RG2F50S)",
+   "type": "water_heater",
+   "kind": "Fan-assisted atmospheric vent gas water heater, intermittent spark pilot",
+   "prefixes": [
+    "RG2F40",
+    "RG2F50"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Power up: gas control runs a safe-start check",
+      "Control confirms the flammable vapor sensor is in range before energizing anything",
+      "Thermostat (tank sensor) calls for heat",
+      "Control checks the safety circuit is in its resting state (pressure switch open, blower temperature switch closed)",
+      "Blower starts",
+      "Safety circuit must close (pressure switch proves)",
+      "Blower pre-purge",
+      "Trial for pilot ignition: spark and pilot gas on",
+      "Pilot flame sensed: main valve opens; flame signal is ignored briefly while the main burner settles",
+      "Steady state: control watches the temperature sensor, pressure/blower temperature switches and flame sensor",
+      "Set point reached: gas valves close and the blower post-purges",
+      "Idle: LED gives one short flash every 4 s"
+     ],
+     "timings": [
+      "Safe-start check about 5 s",
+      "Pre-purge 15 s",
+      "Trial for (pilot) ignition 90 s",
+      "Flame stabilization 3 s",
+      "Post-purge 15 s",
+      "Flame failure response 1.5 s (1–2 s)"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-51617-00_Current.pdf",
+     "page": 8
+    },
+    {
+     "name": "Safety circuit faults",
+     "steps": [
+      "Safety circuit already closed at the call: LED 2 flashes; control waits, runs the blower briefly, and repeats until the circuit opens",
+      "Safety circuit will not close: LED 3 flashes; blower runs in bursts while the call remains",
+      "Pressure switch or blower temperature switch opens while running: pilot and main close, blower runs trying to re-close the circuit"
+     ],
+     "timings": [
+      "Wait 2 min, then blower 30 s, repeating",
+      "Safety circuit must close within 30 s",
+      "Pressure switch fault delay: retry after 2 min"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-51617-00_Current.pdf",
+     "page": 8
+    },
+    {
+     "name": "Flame failure / retry / lockout",
+     "steps": [
+      "Pilot not proven in the trial: spark and pilot gas off, blower post-purges, LED 6 then 1 flashes",
+      "Flame lost while running: pilot and main valves close and the blower runs",
+      "Control tries to re-light the pilot",
+      "If re-lights fail, blower stops and the control enters a soft lockout",
+      "After the lockout the control starts over from blower start"
+     ],
+     "timings": [
+      "Inter-purge 15 s",
+      "4 re-light attempts after flame loss",
+      "Soft lockout 5 min, then retry",
+      "ECO limit lockout is indefinite"
+     ],
+     "source": "https://docs.bradfordwhite.com/Service_Manual/238-51617-00_Current.pdf",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "id": "rheem-rshe-ghe-condensing",
+   "brands": [
+    "rheem"
+   ],
+   "brandName": "Rheem / Ruud / Richmond",
+   "series": "Super High Efficiency condensing tank (RSHE40/50, GHE50/75; Maximus, Triton LD)",
+   "type": "water_heater",
+   "kind": "Condensing fan-assisted gas tank water heater, direct spark",
+   "prefixes": [
+    "RSHE40",
+    "RSHE50",
+    "GHE50",
+    "GHE75"
+   ],
+   "modes": [
+    {
+     "name": "Heating",
+     "steps": [
+      "Standby: tank temperature within set-point limits",
+      "Call for heat: blower pre-purges the heat exchanger, sealed system and combustion chamber",
+      "Proof-of-fan, intake and exhaust pressure switches must all be closed",
+      "Ignition: spark starts, then the gas valve opens",
+      "Flame rod proves flame (flame rectification)",
+      "Heating: burner fires until the call is satisfied",
+      "Gas valve closes and the blower post-purges",
+      "Back to Standby"
+     ],
+     "timings": [
+      "Pre-purge 21 s",
+      "Spark starts 2 s before the gas valve opens; valve held open 4 s for the trial",
+      "Post-purge 60 s",
+      "Minimum flame current 0.5 µA (typical 4–7 µA)",
+      "Exhaust over-temperature A017 above 160°F, clears below 155°F for 3 s"
+     ],
+     "source": "https://files.myrheem.com/webpartners/ProductDocuments/57B654EB-D509-4F98-9916-C999DA49457A.pdf",
+     "page": 30
+    },
+    {
+     "name": "Flame failure / retry / lockout",
+     "steps": [
+      "Failed trial: control finishes the ignition sequence, closes the gas valve and post-purges",
+      "Blower stops, control waits for the proof-of-fan switch to open and checks the gas valve relay",
+      "Blower restarts, proof-of-fan switch must close, and ignition is tried again (T029 shows while retrying)",
+      "After a set of failed tries the heater is disabled for a recycle delay, then tries again",
+      "After the third recycle set fails, A001 locks out until power is cycled",
+      "Flame lost during a cycle gives A030; three losses in one call gives A002 and disables the heater"
+     ],
+     "timings": [
+      "9 attempts per set, 30 min recycle delay between sets",
+      "27 consecutive failed attempts = A001 lockout",
+      "Max 3 recycle delays"
+     ],
+     "source": "https://files.myrheem.com/webpartners/ProductDocuments/57B654EB-D509-4F98-9916-C999DA49457A.pdf",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "id": "bosch-climate5000-g3-wall",
+   "brands": [
+    "bosch"
+   ],
+   "brandName": "Bosch",
+   "series": "Climate 5000 G3 wall mount single zone (BMS500-AAU / AAS)",
+   "type": "ductless",
+   "kind": "Inverter wall-mounted heat pump / AC",
+   "prefixes": [
+    "BMS500AAU",
+    "BMS500AAS",
+    "BMS500"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Compressor start is delayed (short delay on first power-up, longer on restarts)",
+      "Louver opens first; indoor fan starts after a set time or once the louver is in place",
+      "Compressor speed follows room (T1) vs adjusted set point (Tsc)",
+      "Indoor fan runs continuously; in Auto it steps 100 / 80 / 60 / 40 / 20 / 1% as the room nears set point",
+      "Compressor stops when it has run at minimum speed for 10 min and the room is at or below set point minus the differential",
+      "Outdoor fan speed follows outdoor temperature and compressor speed",
+      "Condenser and evaporator temperature protections cut speed or stop the compressor"
+     ],
+     "timings": [
+      "Compressor delay up to 10 s on first start, up to 3 min on restarts",
+      "Stop after 10 min at minimum speed with T1 ≤ Tsc − 2°C (CDIFTEMP; −0.5°C more within the first 120 min)"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/climate5000g3_ductless_wall_single_zone_service_manual_05.2025.pdf",
+     "page": 18
+    },
+    {
+     "name": "Heating",
+     "steps": [
+      "Compressor preheat runs when outdoor temperature (T4) is below the set value",
+      "Indoor fan runs continuously, but the anti-cold-wind function has priority: fan speed is held by indoor coil (T2) and room (T1) temperature until the coil is warm",
+      "Auto fan steps down 80 / 60 / 40 / 20% as the room reaches set point",
+      "Compressor stops after 10 min at minimum speed with the room at or above set point plus the differential",
+      "High indoor coil temperature makes the control hold, lower or stop compressor speed"
+     ],
+     "timings": [
+      "Stop after 10 min at minimum speed with T1 ≥ Tsc + 2°C (HDIFTEMP2)"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/climate5000g3_ductless_wall_single_zone_service_manual_05.2025.pdf",
+     "page": 19
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Defrost starts from outdoor coil (T3), outdoor air (T4) and compressor run time",
+      "Compressor keeps running; indoor and outdoor fans stop; defrost lamp / dF shows",
+      "Defrost ends on coil temperature, coil temperature held for a time, or maximum time",
+      "Unit returns to heating under anti-cold-wind fan control",
+      "Forced defrost: hold AUTO/COOL 5 s while in forced cooling"
+     ],
+     "timings": [
+      "End when T3 > 1°C (33.8°F), or T3 > 2°C for 80 s, or 15 min in defrost",
+      "At T4 ≤ −22°C: end after 10 min or T3 > 10°C",
+      "Some models: start if T3 < 3°C with > 120 min compressor time and T3 < TCDI1 + 4°C for 3 min"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/climate5000g3_ductless_wall_single_zone_service_manual_05.2025.pdf",
+     "page": 20
+    },
+    {
+     "name": "Fan only / Dry / Auto",
+     "steps": [
+      "Fan mode: outdoor fan and compressor off, set point disabled, indoor fan 1–100% or auto (acts as cooling auto fan at 24°C)",
+      "Dry mode: runs like cooling with auto fan",
+      "Auto mode: picks cooling, heating or fan only from room, set point, outdoor temperature and humidity"
+     ],
+     "timings": [
+      "Auto set range 61–86°F (16–30°C)"
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/climate5000g3_ductless_wall_single_zone_service_manual_05.2025.pdf",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "id": "daikin-lv-ftxs-rxs",
+   "brands": [
+    "daikin"
+   ],
+   "brandName": "Daikin",
+   "series": "LV Series wall mount / slim duct (FTXS / FDXS / RXS / RKS 09–36 LVJU)",
+   "type": "ductless",
+   "kind": "Inverter ductless heat pump / cooling-only",
+   "prefixes": [
+    "FTXS",
+    "FDXS",
+    "FTKS",
+    "RXS0",
+    "RXS1",
+    "RXS2",
+    "RXS3",
+    "RKS0",
+    "RKS1",
+    "RKS2",
+    "RKS3"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Unit starts; compressor is held off if it stopped less than 3 minutes ago",
+      "Compressor frequency is set from the room-vs-target temperature difference",
+      "Indoor fan in Auto steps between LL and MH on the temperature difference (higher difference, faster fan)",
+      "Thermostat OFF when the room falls to the OFF zone below target",
+      "Thermostat ON when it rises back to the ON zone, or after sitting in the middle zone for the monitoring time",
+      "Four-way valve is not energized in cooling"
+     ],
+     "timings": [
+      "3-minute compressor restart delay",
+      "Thermostat OFF at 2.0°C (3.6°F) below target, ON at 0.5°C (0.9°F) below (FTXS)",
+      "Middle-zone monitoring time 10 min (cooling/dry)",
+      "FTXS fan capped at M for the first 30 min"
+     ],
+     "source": "https://daikinac.com/docs/default-source/lv-series-wall-mount/sm-fd(t)xs09-36lvju-rk(x)s09-36lvju.pdf",
+     "page": 45
+    },
+    {
+     "name": "Heating",
+     "steps": [
+      "Four-way valve is energized for heating",
+      "Compressor runs at a raised minimum frequency for a set time so the four-way valve shifts",
+      "Hot start: indoor fan stays off or very low until the indoor coil warms, to avoid a cold blast",
+      "Fan speed then follows indoor coil temperature and room-vs-target difference",
+      "Thermostat OFF 2.0°C above target, ON again 0.5°C above target",
+      "On stop, the four-way valve coil stays energized for a short delay to avoid a switching noise"
+     ],
+     "timings": [
+      "Four-way valve OFF delay 150–160 s after stop",
+      "Middle-zone monitoring time 10 s (heating)",
+      "Crankcase preheat (open-phase) starts below 0°C discharge pipe, stops at 8–12°C"
+     ],
+     "source": "https://daikinac.com/docs/default-source/lv-series-wall-mount/sm-fd(t)xs09-36lvju-rk(x)s09-36lvju.pdf",
+     "page": 55
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Defrost may start only in heating, after the compressor has run a minimum time and enough accumulated heating time has passed",
+      "Start is judged on outdoor air and outdoor coil temperature",
+      "Compressor ramps down, four-way valve switches to the cooling cycle (short pauses around the switch)",
+      "Indoor fan is stopped during defrost",
+      "Outdoor coil is defrosted by reverse cycle",
+      "Defrost ends when the outdoor coil reaches the end temperature (or on time)",
+      "Four-way valve returns to heating; hot start prevents cold air when heat resumes"
+     ],
+     "timings": [
+      "Compressor must have run 6 min",
+      "Accumulated time before defrost 15–44 min depending on class and last defrost",
+      "Defrost ends at outdoor coil 4–18°C (39–64°F) depending on class",
+      "5 s pauses at the four-way valve switch"
+     ],
+     "source": "https://daikinac.com/docs/default-source/lv-series-wall-mount/sm-fd(t)xs09-36lvju-rk(x)s09-36lvju.pdf",
+     "page": 60
+    },
+    {
+     "name": "Dry",
+     "steps": [
+      "Program dry sets temperature and fan automatically (buttons locked out)",
+      "Target is set from the room temperature at start-up",
+      "Unit runs at a capacity that removes moisture without over-cooling",
+      "Thermostat cycles between the OFF and ON points; ON also after 10 min in the middle zone"
+     ],
+     "timings": [
+      "Target = start temperature minus 2.0–2.5°C (min 18°C start band)"
+     ],
+     "source": "https://daikinac.com/docs/default-source/lv-series-wall-mount/sm-fd(t)xs09-36lvju-rk(x)s09-36lvju.pdf",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "id": "fujitsu-asu-aou-rls3h",
+   "brands": [
+    "fujitsu"
+   ],
+   "brandName": "Fujitsu",
+   "series": "Halcyon XLTH wall mount ASU9/12/15RLS3 with AOU9/12/15RLS3H",
+   "type": "ductless",
+   "kind": "Inverter wall-mounted extra-low-temperature heat pump",
+   "prefixes": [
+    "ASU9RLS3",
+    "ASU12RLS3",
+    "ASU15RLS3",
+    "AOU9RLS3H",
+    "AOU12RLS3H",
+    "AOU15RLS3H"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Room thermistor compares room and set temperature",
+      "Compressor runs at maximum when the room is well above set point",
+      "Compressor stops when the room drops just below set point",
+      "Between those points the compressor speed is modulated, capped by indoor fan mode and outdoor temperature zone",
+      "Moisture return prevention: after the compressor stops, the indoor fan drops to S-Lo or off in a timed pattern so coil water is not blown back"
+     ],
+     "timings": [
+      "Max compressor speed at room ≥ 7°F (3.5°C) above set",
+      "Compressor off at 1°F (0.5°C) below set",
+      "Speed range 10–80 rps (9/12), 12–91 rps (15); max drops after 30 min continuous at top speed"
+     ],
+     "source": "https://docs.fujitsugeneral.com/assets/AOU_RLS3H_Service%20Instructions__%20RLS3H_05-07-2021.pdf",
+     "page": 5
+    },
+    {
+     "name": "Heating",
+     "steps": [
+      "Compressor runs at maximum when the room is well below set point and stops just above set point",
+      "Indoor fan in Auto steps Lo / Me / Me+ on the room-vs-set difference",
+      "Cool air prevention: indoor fan top speed is limited by indoor coil temperature; below the lowest point the fan holds at S-Lo or off until the coil warms",
+      "After a defrost the outdoor fan runs at a higher speed for a time"
+     ],
+     "timings": [
+      "Max compressor speed at room ≥ 9°F (4.5°C) below set",
+      "Compressor off at 1°F (0.5°C) above set",
+      "Cool air prevention steps at about 82–108°F indoor coil (S-Lo below ~86°F)",
+      "Speed range 10–119 rps (9/12), 16–130 rps (15)"
+     ],
+     "source": "https://docs.fujitsugeneral.com/assets/AOU_RLS3H_Service%20Instructions__%20RLS3H_05-07-2021.pdf",
+     "page": 9
+    },
+    {
+     "name": "Dry",
+     "steps": [
+      "Compressor runs a fixed speed for a short start period",
+      "Compressor speed then steps by zone (X, J, Y) on the room-vs-set difference",
+      "Compressor stops in the Y zone (room below set)"
+     ],
+     "timings": [
+      "Start period 40 rps for 80 s",
+      "Zone speeds 26 / 18 / 0 rps (9/12), 24 / 16 / 0 rps (15)"
+     ],
+     "source": "https://docs.fujitsugeneral.com/assets/AOU_RLS3H_Service%20Instructions__%20RLS3H_05-07-2021.pdf",
+     "page": 6
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Normal defrost starts on accumulated compressor time plus a low outdoor coil temperature (limits depend on outdoor air temperature)",
+      "Integrating defrost starts after long continuous runs with a cold coil, or after many short compressor cycles",
+      "Operation lamp flashes 7 s ON / 2 s OFF",
+      "Outdoor fan stops, compressor goes to 0, EEV opens to the defrost position, 4-way valve switches off (cooling cycle)",
+      "Compressor restarts at the defrost speed",
+      "Defrost ends when the outdoor coil is warm or the maximum time is reached",
+      "OFF defrost: if heating is stopped with a frosted coil, the outdoor unit finishes a defrost before stopping"
+     ],
+     "timings": [
+      "Normal defrost after > 25 min (9/12) or > 40 min (15) accumulated compressor time",
+      "Coil trigger ≤ 1.4°F (-17°C) at outdoor ≥ 14°F, or ≤ outdoor − 12.6°F (7°C)",
+      "Integrating defrost: > 240 min (coil < 26.6°F) or > 213 min (coil < 23°F) continuous, or 40 compressor-off counts of < 10 min runs",
+      "EEV 480 pulses; defrost speed 70 rps (9/12), 80 rps (15)",
+      "End: outdoor coil > 60.8°F (16°C) or 15 min max",
+      "OFF defrost if coil < 24.8°F, ≥ 10 min continuous run and ≥ 30 min accumulated"
+     ],
+     "source": "https://docs.fujitsugeneral.com/assets/AOU_RLS3H_Service%20Instructions__%20RLS3H_05-07-2021.pdf",
+     "page": 21
+    },
+    {
+     "name": "Auto changeover",
+     "steps": [
+      "AUTO picks Heating, Cooling, Dry or Monitoring from the room vs set temperature at start",
+      "Cooling if the room is more than 4°F above set, Heating if more than 4°F below",
+      "Mode switches automatically as the room temperature changes"
+     ],
+     "timings": [
+      "Set range 64–86°F in 2°F steps",
+      "±4°F (2°C) start thresholds"
+     ],
+     "source": "https://docs.fujitsugeneral.com/assets/AOU_RLS3H_Service%20Instructions__%20RLS3H_05-07-2021.pdf",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "gree-livo-gen4",
+   "brands": [
+    "gree"
+   ],
+   "brandName": "Gree",
+   "series": "Livo Gen4 (4LIV 09–24)",
+   "type": "ductless",
+   "kind": "Inverter wall-mounted heat pump",
+   "prefixes": [
+    "4LIV09",
+    "4LIV12",
+    "4LIV18",
+    "4LIV24",
+    "4LIV"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Compressor off and room far enough above set point: cooling starts",
+      "Compressor starts and the outdoor fan starts with it",
+      "Outdoor fan runs forced high at start, then follows outdoor temperature",
+      "Once started, the compressor must run its minimum run time before it may stop (except faults, remote off or mode change)",
+      "Cooling keeps running inside the dead band and stops once the room is far enough below set point",
+      "4-way valve stays unpowered",
+      "Evaporator freeze protection (after 6 min of run) limits or cuts compressor speed",
+      "After stop, the outdoor fan runs on, then stops; compressor waits before restart"
+     ],
+     "timings": [
+      "Start when set − room ≥ 32.9°F difference value; stop at ≥ 35.6°F value (control band as printed)",
+      "Outdoor fan forced high 80 s at start; runs on 1 min after compressor stops",
+      "Compressor restart delay 3 min (180–195 s)",
+      "Low ambient: minimum set point 77°F"
+     ],
+     "source": "https://www.greecomfort.com/assets/our-products/livo-gen4/documents/livo-gen4-service-manual-9mbh-24mbh-a.pdf",
+     "page": 45
+    },
+    {
+     "name": "Heating",
+     "steps": [
+      "Unit starts in heating: indoor unit enters cold air prevention (fan held until the coil warms)",
+      "4-way valve is powered at once",
+      "Compressor and outdoor fan start",
+      "Heating runs inside the dead band and stops once the room is far enough above set point",
+      "When heating is turned off, the indoor fan blows residual heat, then stops",
+      "4-way valve stays powered for a delay after the compressor stops"
+     ],
+     "timings": [
+      "4-way valve off 2 min after compressor stop (4 min after a protection stop)"
+     ],
+     "source": "https://www.greecomfort.com/assets/our-products/livo-gen4/documents/livo-gen4-service-manual-9mbh-24mbh-a.pdf",
+     "page": 46
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Defrost timing condition is met, then the defrost temperature condition must hold for 3 minutes",
+      "Compressor stops, then restarts after a delay",
+      "4-way valve de-energizes (cooling cycle) shortly after the defrost compressor starts",
+      "Defrost ends when the outdoor coil rises enough above outdoor air, or at the maximum defrost time",
+      "Compressor stops, restarts after a delay, and the 4-way valve re-energizes for heating",
+      "Forced defrost: in HEAT at 60.8°F press + − + − + − within 5 s (heat lamp flashes 10 s on / 0.5 s off)"
+     ],
+     "timings": [
+      "Temperature condition held 3 min before defrost",
+      "Compressor restart 55 s after defrost start and end",
+      "4-way valve switches 50 s after entering / leaving defrost"
+     ],
+     "source": "https://www.greecomfort.com/assets/our-products/livo-gen4/documents/livo-gen4-service-manual-9mbh-24mbh-a.pdf",
+     "page": 46
+    },
+    {
+     "name": "Dry / Fan / Auto",
+     "steps": [
+      "Dry: runs like cooling with the indoor fan on low",
+      "Fan: indoor fan only at the set speed; compressor, outdoor fan, 4-way valve and heater off",
+      "Auto: switches between modes on room temperature",
+      "X-fan (if on): indoor fan runs on low after the unit is turned off to dry the coil"
+     ],
+     "timings": [
+      "X-fan run-on 2 min",
+      "Set range 60.8–86°F"
+     ],
+     "source": "https://www.greecomfort.com/assets/our-products/livo-gen4/documents/livo-gen4-service-manual-9mbh-24mbh-a.pdf",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "id": "lg-multi-zone-kumx-kn",
+   "brands": [
+    "lg"
+   ],
+   "brandName": "LG",
+   "series": "Multi-zone outdoor KUMXA / KUMXB with KNMAB / KNSLB / KNUJB indoor units",
+   "type": "ductless",
+   "kind": "Inverter multi-zone heat pump",
+   "prefixes": [
+    "KUMXA",
+    "KUMXB",
+    "KNMAB",
+    "KNSLB",
+    "KNUJB"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Compressor speed follows room vs set temperature and frequency limits",
+      "Once set, compressor speed is held at least 30 s before changing",
+      "Compressor stops when intake air sits within ±1°F of set point for 3 min, or falls 2°F below set point",
+      "Low ambient control slows or stops the outdoor fan on outdoor pipe temperature to prevent liquid back and evaporator frosting"
+     ],
+     "timings": [
+      "Speed hold 30 s",
+      "Compressor off after 3 min within ±0.5°C (±1°F), or at 1°C (2°F) below set",
+      "Compressor restart delay 3 min"
+     ],
+     "source": "https://media.us.lg.com/asset/d887f0f2-0325-4646-ae04-3a2ff9867679/SVC-General_MZ_MFL68280210.pdf",
+     "page": 45
+    },
+    {
+     "name": "Heating",
+     "steps": [
+      "Hot start: indoor fan is off or very slow at heat start until the indoor coil warms",
+      "Compressor speed follows room vs set temperature",
+      "Thermo OFF above set point, thermo ON again as the room cools",
+      "Indoor fan stops if the indoor pipe is too cool (lower limit with compressor on, higher with compressor off)",
+      "Indoor and outdoor fans stop during defrost"
+     ],
+     "timings": [
+      "Indoor fan starts at about 86°F (30°C) coil (model by model)",
+      "Wall mount: compressor off at +7°F (4°C) above set, on at +4°F (2°C) above set",
+      "Indoor fan off below 68°F pipe (compressor on) or 86°F (compressor off)",
+      "Compressor restart delay 2 min in heating"
+     ],
+     "source": "https://media.us.lg.com/asset/d887f0f2-0325-4646-ae04-3a2ff9867679/SVC-General_MZ_MFL68280210.pdf",
+     "page": 44
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Defrost is started by timer and outdoor pipe temperature",
+      "First defrost allowed once the outdoor pipe is very cold after the compressor has run a while",
+      "Outdoor fan off, 4-way valve off (reverse cycle), compressor and EEV to set values",
+      "Indoor fan off; defrost signal sent to the indoor units",
+      "Defrost ends on time or when the outdoor pipe warms, then normal heating resumes with hot start"
+     ],
+     "timings": [
+      "First defrost: outdoor pipe below 1.4°F (-17°C) after > 10 min compressor run (varies by outdoor temp and model)",
+      "Ends after 15 min, or earlier when outdoor pipe rises over 77°F (25°C)"
+     ],
+     "source": "https://media.us.lg.com/asset/d887f0f2-0325-4646-ae04-3a2ff9867679/SVC-General_MZ_MFL68280210.pdf",
+     "page": 52
+    },
+    {
+     "name": "Oil recovery",
+     "steps": [
+      "Oil return collects oil held up in the piping back to the compressor",
+      "Outdoor fan off; 4-way valve off; compressor and EEV go to set values (thermo-off EEVs from minimum to set value)",
+      "Indoor fans off while the oil return signal is on",
+      "Components return to normal control when it ends"
+     ],
+     "source": "https://media.us.lg.com/asset/d887f0f2-0325-4646-ae04-3a2ff9867679/SVC-General_MZ_MFL68280210.pdf",
+     "page": 55
+    },
+    {
+     "name": "Dry",
+     "steps": [
+      "Soft dry: set point is chosen from intake air temperature",
+      "Between compressor on and off points the unit repeats a dehumidify run and a compressor-off period",
+      "Indoor fan on low during the dehumidify run; low/stop cycling while the compressor is off"
+     ],
+     "timings": [
+      "10 min dehumidify / 4 min compressor off",
+      "Compressor on at set +1°F, off at set −1°F"
+     ],
+     "source": "https://media.us.lg.com/asset/d887f0f2-0325-4646-ae04-3a2ff9867679/SVC-General_MZ_MFL68280210.pdf",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "id": "mitsubishi-msz-msy-muz-muy-gl",
+   "brands": [
+    "mitsubishi-electric"
+   ],
+   "brandName": "Mitsubishi Electric",
+   "series": "M-Series MSZ-GL / MSY-GL with MUZ-GL / MUY-GL (06–24)",
+   "type": "ductless",
+   "kind": "Inverter wall-mounted heat pump (MSZ/MUZ) or cooling-only (MSY/MUY)",
+   "prefixes": [
+    "MSZGL",
+    "MSYGL",
+    "MUZGL",
+    "MUYGL"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Unit is turned on (beep, operation lamp) and COOL is selected",
+      "Compressor speed follows the room vs set temperature",
+      "Coil frost prevention: if the indoor coil gets too cold the compressor stops while the indoor fan keeps running at set speed, until the coil warms",
+      "Low outside temperature operation: outdoor fan slows or stops"
+     ],
+     "timings": [
+      "Set range 61–88°F (16–31°C)"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-MSY-GL06-24NA_SERVICE_OBH732D.pdf",
+     "page": 17
+    },
+    {
+     "name": "Dry",
+     "steps": [
+      "DRY selected: set temperature is chosen from the starting room temperature",
+      "Coil frost prevention and low-outdoor-temperature control work as in COOL"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-MSY-GL06-24NA_SERVICE_OBH732D.pdf",
+     "page": 17
+    },
+    {
+     "name": "Fan only (MSY)",
+     "steps": [
+      "Only the indoor fan runs at the chosen speed (AUTO = Low)",
+      "Outdoor unit stays off"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-MSY-GL06-24NA_SERVICE_OBH732D.pdf",
+     "page": 17
+    },
+    {
+     "name": "Heating",
+     "steps": [
+      "HEAT selected and set point chosen",
+      "Cold air prevention: indoor fan is off or Very Low while the compressor is off or starting, while the indoor coil or room is cold, and during defrost",
+      "High pressure protection: compressor speed is cut back if the indoor coil gets too hot",
+      "Pre-heat (if enabled by jumper) energizes the compressor winding when it is cold, to prevent start-up trouble",
+      "Horizontal vane set upward during cold air prevention"
+     ],
+     "timings": [
+      "Pre-heat on at 68°F (20°C) or below (about 50 W on 09–18)"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-MSY-GL06-24NA_SERVICE_OBH732D.pdf",
+     "page": 17
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Defrost starts when the outdoor coil gets too cold",
+      "Compressor stops briefly",
+      "Indoor and outdoor fans stop",
+      "4-way valve reverses",
+      "Compressor restarts in the defrost (cooling) cycle",
+      "Defrost ends when the outdoor coil warms to the finish temperature or a fixed time passes"
+     ],
+     "timings": [
+      "Defrost finish 41°F (5°C) on 09–15, 50°F (10°C) on 18/24 (jumper JS soldered, factory); 50°F / 64°F with JS cut"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MUZ-MUY-GL06-24NA2_NAH_SERVICE_OBH733J_06-21.pdf",
+     "page": 40
+    },
+    {
+     "name": "Cooling extras",
+     "steps": [
+      "ECONO COOL raises the set point and swings the vane",
+      "Dew prevention: after 1 h of compressor run in COOL/DRY with the vane low (angle 4 or 5), the vane moves to angle 1"
+     ],
+     "timings": [
+      "ECONO COOL +4°F (2°C)"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-MSY-GL06-24NA_SERVICE_OBH732D.pdf",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "id": "mitsubishi-msz-muz-fh",
+   "brands": [
+    "mitsubishi-electric"
+   ],
+   "brandName": "Mitsubishi Electric",
+   "series": "M-Series MSZ-FH / MUZ-FH (06–18)",
+   "type": "ductless",
+   "kind": "Inverter wall-mounted heat pump (Hyper-Heat on NAH)",
+   "prefixes": [
+    "MSZFH",
+    "MUZFH"
+   ],
+   "modes": [
+    {
+     "name": "Cooling",
+     "steps": [
+      "Unit is turned on (beep, operation lamp) and COOL is selected",
+      "Compressor speed follows the room vs set temperature",
+      "Coil frost prevention: if the indoor coil gets too cold the compressor stops while the indoor fan keeps running at set speed, until the coil warms",
+      "Low outside temperature operation: outdoor fan slows or stops"
+     ],
+     "timings": [
+      "Set range 61–88°F (16–31°C)"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FH06-18NA_SERVICE_OBH683E_11-21.pdf",
+     "page": 12
+    },
+    {
+     "name": "Dry",
+     "steps": [
+      "DRY selected: set temperature is chosen from the starting room temperature",
+      "Coil frost prevention and low-outdoor-temperature control work as in COOL"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FH06-18NA_SERVICE_OBH683E_11-21.pdf",
+     "page": 12
+    },
+    {
+     "name": "Fan only",
+     "steps": [
+      "Only the indoor fan runs at the chosen speed (AUTO = Low)",
+      "Outdoor unit stays off"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FH06-18NA_SERVICE_OBH683E_11-21.pdf",
+     "page": 12
+    },
+    {
+     "name": "Heating",
+     "steps": [
+      "HEAT selected and set point chosen",
+      "Cold air prevention: indoor fan is off or Very Low while the compressor is off or starting, while the indoor coil or room is cold, and during defrost",
+      "High pressure protection: compressor speed is cut back if the indoor coil gets too hot",
+      "Pre-heat (if enabled by jumper) energizes the compressor winding when it is cold, to prevent start-up trouble"
+     ],
+     "timings": [
+      "Pre-heat turns on at 68°F (20°C) or below (about 50 W on 06–12, 70 W on 15/18)"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FH06-18NA_SERVICE_OBH683E_11-21.pdf",
+     "page": 12
+    },
+    {
+     "name": "Defrost",
+     "steps": [
+      "Defrost starts when the outdoor coil gets too cold",
+      "Compressor stops briefly",
+      "Indoor and outdoor fans stop",
+      "4-way valve reverses",
+      "Compressor restarts in the defrost (cooling) cycle",
+      "Defrost ends when the outdoor coil warms to the finish temperature or a fixed time passes",
+      "NAH models: base-pan defrost heater runs when outdoor air and coil are very cold"
+     ],
+     "timings": [
+      "Defrost finish 41°F (5°C) on 06–12, 50°F (10°C) on 15/18 (jumper JS soldered, factory); 50°F / 64°F with JS cut",
+      "Heater check condition: ambient ≤ 32°F and defrost thermistor ≤ 30°F for 5 min in HEAT"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MUZ-FH06NA_09-12NA-1_18NA2_SERVICE_OBH684E_06-21.pdf",
+     "page": 28
+    },
+    {
+     "name": "Auto changeover",
+     "steps": [
+      "Starting in AUTO: COOL if room is above set point, HEAT if at or below",
+      "COOL switches to HEAT after about 15 min with the room 2°F below set point",
+      "HEAT switches to COOL after about 15 min with the room 2°F above set point"
+     ],
+     "timings": [
+      "About 15 min at ±2°F (1°C) before changeover"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-FH06-18NA_SERVICE_OBH683E_11-21.pdf",
+     "page": 12
+    }
+   ]
+  }
+ ]
+}

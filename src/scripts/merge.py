@@ -401,3 +401,10 @@ try:
     _mt = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_mt)
     _mt.run(ROOT)
 except Exception as e: print("PROBLEM: tstat", e)
+
+# ---- sequence of operation: data/seqop_*.json -> app/tools/seqop.json (read by app/tools/seqop-tool.js) ----
+try:
+    _sp = _ilu.spec_from_file_location('merge_seqop', os.path.join(ROOT, 'scripts', 'merge_seqop.py'))
+    _ms = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_ms)
+    _ms.run(ROOT)
+except Exception as e: print("PROBLEM: seqop", e)

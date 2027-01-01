@@ -9,7 +9,8 @@
 
   // Update log: general features only (not each fix, rename, data refresh or small tweak). Newest first. Add a line when a new feature ships.
   const UPDATES = [
-    ['Dec 31, 2026', ['Customize the Decode results: put the sections in your own order and hide the ones you don\u2019t use',
+    ['Dec 31, 2026', ['Sequence of operation after a plate scan: step by step for heating, cooling, defrost, fan and hot water, with the manual\u2019s timings, for furnaces, AC and heat pumps, air handlers, ductless, boilers and water heaters',
+      'Customize the Decode results: put the sections in your own order and hide the ones you don\u2019t use',
       'Thermostats: photograph the back label or the thermostat on the wall with the same photo button as rating plates; installer setup, test mode, alert history and reset steps for 172 thermostat series',
       'Installer PIN worked out from the thermostat\u2019s date code (e.g. MHK2: date code + 1234) and written into the steps',
       'Manuals tab: equipment filter (thermostats, furnaces, AC & heat pumps, and more); about 2,500 more thermostat manuals']],
