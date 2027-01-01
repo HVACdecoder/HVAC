@@ -1,0 +1,2770 @@
+{
+ "thermostats": [
+  {
+   "id": "carrier-infinity-system-control",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "Infinity System Control / Infinity Touch Control",
+   "prefixes": [
+    "SYSTXCCITC01",
+    "SYSTXCCWIC01",
+    "SYSTXCCICF01",
+    "SYSTXCCWIF01",
+    "SYSTXCCITW01",
+    "SYSTXCCITN01"
+   ],
+   "face": [
+    "CARRIER",
+    "ROOM TEMP",
+    "FEATURES",
+    "MODE",
+    "HEAT TO",
+    "COOL TO",
+    "TOUCH-N-GO",
+    "HOLD UNTIL",
+    "BACK",
+    "MENU"
+   ],
+   "look": "Wide rectangular color touch screen control that talks to Infinity equipment over the four-wire ABCD bus.",
+   "label": "Pull the control off its wall plate; model and serial are on the back. Also shown in Menu > (hold) Service > Model/Serial Numbers.",
+   "modes": [
+    {
+     "name": "Service menu (installer / service screens)",
+     "purpose": "Equipment summary, installation (re-learn equipment), setup of thermostat and each piece of equipment, checkout and service information.",
+     "steps": [
+      "Touch MENU",
+      "Touch and hold the SERVICE icon for at least 10 seconds until it turns green",
+      "Choose Equipment Summary, Installation, Setup, Checkout or Service Information"
+     ],
+     "exit": "Touch DONE (BACK steps back one screen)",
+     "warnings": [
+      "Service screens show °F only, whatever the user units setting"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SYSTXCCITC-12SI.pdf",
+     "page": 29
+    },
+    {
+     "name": "Installation (re-learn equipment / airflow verification)",
+     "purpose": "Runs the start-up learn of all communicating equipment; Airflow Verification Test reruns the duct assessment after duct changes.",
+     "steps": [
+      "Menu > hold SERVICE 10 s > INSTALLATION",
+      "Select FULL INSTALLATION and touch NEXT to learn all equipment",
+      "Or pick Airflow Verification Test to rerun the duct assessment only"
+     ],
+     "exit": "Touch DONE",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SYSTXCCITC-12SI.pdf",
+     "page": 30
+    },
+    {
+     "name": "System test (Checkout)",
+     "purpose": "Exercises furnace, electric heat, hydronic, AC, heat pump heating, humidifier, ventilator and zoning with set run times.",
+     "steps": [
+      "Menu > hold SERVICE 10 s > CHECKOUT",
+      "Pick the equipment (Electric Heat, Furnace, Hydronic, Air Conditioning, Heat Pump Heating, Humidifier, Ventilator, Zoning)",
+      "Set low/high run times (0–120 min, default 5)",
+      "Touch START; the screen shows the ignition sequence and operating status",
+      "Variable-speed units: use Change on the status screen to alter stage/time"
+     ],
+     "exit": "Touch STOP, then BACK / DONE",
+     "warnings": [
+      "Make sure all equipment is properly installed before running checkout",
+      "Checkout airflow is fixed to the EFFICIENCY setting, not normal comfort airflow"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SYSTXCCITC-12SI.pdf",
+     "page": 57
+    },
+    {
+     "name": "Diagnostics / fault history (Service Information)",
+     "purpose": "Live status of each component, Advanced Diagnostics (top 3 likely causes of the last fault), Last 10 System Events and Run/Fault History from each board.",
+     "steps": [
+      "Menu > hold SERVICE 10 s > SERVICE INFORMATION",
+      "Open the unit status screen (Furnace, Fan Coil, AC/Heat Pump, Zoning…) — View Diagnostics shows likely root causes on compatible equipment",
+      "LAST 10 SYSTEM EVENTS lists dated events and which equipment logged them",
+      "RUN/FAULT HISTORY shows resettable fault counters, cycle counters and run hours per unit",
+      "MODEL/SERIAL NUMBERS lists every component"
+     ],
+     "exit": "Touch DONE",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SYSTXCCITC-12SI.pdf",
+     "page": 67
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Resets program schedule, user settings, install settings and/or the Last 10 Events list.",
+     "steps": [
+      "Menu > hold SERVICE 10 s > SETUP > THERMOSTAT",
+      "Select RESET FACTORY DEFAULTS",
+      "Pick Program Schedule, User Settings, Install Settings and/or Last 10 Events",
+      "Touch SAVE"
+     ],
+     "exit": "Touch DONE",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0D/SYSTXCCITC-12SI.pdf",
+     "page": 34
+    }
+   ],
+   "notes": "Communicating (ABCD bus) — equipment setup is done from the control, overriding board DIP switches. Dealer logo/contact upload is also under the SERVICE icon."
+  },
+  {
+   "id": "bryant-evolution-connex",
+   "brand": "carrier",
+   "brandName": "Bryant",
+   "series": "Evolution Connex Control",
+   "prefixes": [
+    "SYSTXBBECC01",
+    "SYSTXBBECW01",
+    "SYSTXBBECN01",
+    "SYSTXBBWEC01",
+    "SYSTXBBECF01",
+    "SYSTXBBWEF01"
+   ],
+   "face": [
+    "FEATURES",
+    "MODE",
+    "HEAT TO",
+    "COOL TO",
+    "TOUCH-N-GO",
+    "HOLD UNTIL",
+    "BACK",
+    "MENU"
+   ],
+   "look": "Wide rectangular color touch screen communicating control (Bryant version of the Infinity System Control).",
+   "label": "Model and serial are on the back of the control; also listed in the Service menu under Model/Serial Numbers.",
+   "modes": [
+    {
+     "name": "Service menu (installer / service screens)",
+     "purpose": "Equipment summary, installation (re-learn), setup, checkout and service information.",
+     "steps": [
+      "Touch MENU",
+      "Touch and hold the SERVICE icon for at least 10 seconds until it turns green",
+      "Pick Equipment Summary, Installation, Setup, Checkout or Service Information"
+     ],
+     "exit": "Touch DONE",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/II-SYSTXBBECC-12.pdf",
+     "page": 29
+    },
+    {
+     "name": "System test (Checkout)",
+     "purpose": "Runs each installed piece of equipment (furnace, electric heat, AC/HP, humidifier, ventilator, zoning) for set times.",
+     "steps": [
+      "Menu > hold SERVICE 10 s > CHECKOUT",
+      "Select the equipment and set run times (0–120 min)",
+      "Touch START; watch the status screen (Change alters stage/time on variable-speed units)"
+     ],
+     "exit": "Touch STOP, then DONE",
+     "warnings": [
+      "Checkout airflow is fixed to the EFFICIENCY setting"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/II-SYSTXBBECC-12.pdf",
+     "page": 57
+    },
+    {
+     "name": "Diagnostics / fault history",
+     "purpose": "Service Information: unit status screens, Last 10 System Events and Run/Fault History.",
+     "steps": [
+      "Menu > hold SERVICE 10 s > SERVICE INFORMATION",
+      "Open LAST 10 SYSTEM EVENTS or RUN/FAULT HISTORY, or a unit's status screen"
+     ],
+     "exit": "Touch DONE",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/II-SYSTXBBECC-12.pdf",
+     "page": 67
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Reset schedule, user settings, install settings or Last 10 Events.",
+     "steps": [
+      "Menu > hold SERVICE 10 s > SETUP > THERMOSTAT > RESET FACTORY DEFAULTS",
+      "Choose what to reset and touch SAVE"
+     ],
+     "exit": "Touch DONE",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/II-SYSTXBBECC-12.pdf",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "id": "carrier-infinity-control-uid",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "Infinity Control / Infinity Zone Control (button UI)",
+   "prefixes": [
+    "SYSTXCCUID01",
+    "SYSTXCCUIZ01"
+   ],
+   "face": [
+    "CARRIER",
+    "INFINITY SYSTEM",
+    "OUTSIDE:",
+    "FAN:",
+    "ACTUAL TEMPERATURE",
+    "PERIOD:",
+    "HEAT AT",
+    "HOLD",
+    "HEAT",
+    "COOL"
+   ],
+   "look": "Rectangular control with a monochrome text display and push buttons including ADVANCED, HEAT, COOL and FAN.",
+   "label": "Model number is on the back of the control; Equipment Summary in the Install/Service menu lists the connected units.",
+   "modes": [
+    {
+     "name": "Install/Service menu",
+     "purpose": "Equipment Summary, Install (add/change/un-install equipment), Setup of thermostat and equipment, Checkout and Service.",
+     "steps": [
+      "Press and hold the ADVANCED button for at least 10 seconds",
+      "Pick EQUIPMENT SUMMARY, INSTALL, SETUP, CHECKOUT or SERVICE with the arrows and SELECT"
+     ],
+     "exit": "Choose EXIT; the menu also closes after 60 minutes without a button press",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/UID01-06SI.pdf",
+     "page": 8
+    },
+    {
+     "name": "System test (Checkout)",
+     "purpose": "Exercises furnace, electric heat, heat pump heating (with optional defrost) and cooling, humidifier, ventilator; variable-capacity HPs add charging, evacuation, EXV position and charge calculation.",
+     "steps": [
+      "Hold ADVANCED 10 s > CHECKOUT",
+      "Choose the equipment and set low/high run times (5–120 min)",
+      "Press START (right-side button); the display shows operating status"
+     ],
+     "exit": "Back out of the Checkout screen, then EXIT",
+     "warnings": [
+      "Checkout airflow is fixed to the Efficiency setting"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/UID01-06SI.pdf",
+     "page": 13
+    },
+    {
+     "name": "Diagnostics / fault history (Service)",
+     "purpose": "Last 10 System Events and Run/Fault History of each communicating unit, plus dealer name/phone.",
+     "steps": [
+      "Hold ADVANCED 10 s > SERVICE",
+      "Open LAST 10 SYSTEM EVENTS or the unit's RUN/FAULT HISTORY"
+     ],
+     "exit": "EXIT",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0C/UID01-06SI.pdf",
+     "page": 14
+    },
+    {
+     "name": "Service Tool mode (-V model)",
+     "purpose": "A -V model UI (software 21+) connected anywhere on the ABCD bus can take over as the system controller for diagnosis.",
+     "steps": [
+      "Connect the -V control to the ABCD bus (e.g. at the indoor or outdoor unit)",
+      "At power-up answer Yes to enter service mode; the installed control shows IN SERVICE MODE",
+      "The -V control learns and runs the system"
+     ],
+     "exit": "Disconnect the -V control; control returns to the installed UI after about 2 minutes",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/07/UIZ01-07SI.pdf"
+    }
+   ]
+  },
+  {
+   "id": "bryant-evolution-control-uid",
+   "brand": "carrier",
+   "brandName": "Bryant",
+   "series": "Evolution Control / Evolution Zone Control (button UI)",
+   "prefixes": [
+    "SYSTXBBUID01",
+    "SYSTXBBUIZ01"
+   ],
+   "face": [
+    "BRYANT",
+    "EVOLUTION",
+    "ROOM TEMP",
+    "OUTSIDE"
+   ],
+   "look": "Rectangular control with a text display and push buttons including ADVANCED (Bryant version of the Infinity Control).",
+   "label": "Model number is on the back of the control.",
+   "modes": [
+    {
+     "name": "Install/Service menu",
+     "purpose": "Equipment Summary, Install, Setup, Checkout and Service (fault history).",
+     "steps": [
+      "Press and hold ADVANCED for at least 10 seconds",
+      "Select EQUIPMENT SUMMARY, INSTALL, SETUP, CHECKOUT or SERVICE"
+     ],
+     "exit": "EXIT (auto-exit after 60 minutes idle)",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/IIUID01-08.pdf",
+     "page": 7
+    },
+    {
+     "name": "System test (Checkout)",
+     "purpose": "Runs furnace, electric heat, heat pump/AC stages, humidifier, ventilator and SAM checks for set times.",
+     "steps": [
+      "Hold ADVANCED 10 s > CHECKOUT",
+      "Pick equipment, set run times, press START"
+     ],
+     "exit": "Back, then EXIT",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/06/IIUID01-08.pdf",
+     "page": 12
+    },
+    {
+     "name": "Diagnostics / fault history (Service)",
+     "purpose": "Last 10 System Events and Run/Fault History per unit.",
+     "steps": [
+      "Hold ADVANCED 10 s > SERVICE",
+      "Open LAST 10 SYSTEM EVENTS or RUN/FAULT HISTORY"
+     ],
+     "exit": "EXIT",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/IIUIZ01-08.pdf",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "id": "carrier-cor-tp-wem",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "Côr Wi-Fi Thermostat (Performance TP-WEM01)",
+   "prefixes": [
+    "TPWEM01"
+   ],
+   "face": [
+    "CÔR"
+   ],
+   "look": "Slim rectangular color touch screen Wi-Fi thermostat.",
+   "label": "Model and serial are on the back of the thermostat; also under Menu > Settings/About.",
+   "modes": [
+    {
+     "name": "Installer settings (Service menu)",
+     "purpose": "Equipment setup (AC, furnace, heat pump, fan coil, accessories), operating thresholds, view wiring, reconfigure equipment and dealer contact info.",
+     "steps": [
+      "Touch Menu",
+      "Touch and hold the Service icon about 10 seconds until the service menu with Installation Settings shows",
+      "Open Installation Settings > Equipment Setup or Operating Thresholds"
+     ],
+     "exit": "Touch Done / back arrow to the home screen",
+     "warnings": [
+      "Service menu settings are for professional installers; wrong configuration can damage equipment"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/TP-WEM01-03SUP.pdf",
+     "page": 13
+    },
+    {
+     "name": "Reconfigure equipment",
+     "purpose": "Re-detects the connected equipment without wiping the account or user preferences.",
+     "steps": [
+      "Menu > (hold) Service > Installation Settings > Equipment Setup > Reconfigure Equipment",
+      "Review each Equipment Setup and Threshold setting afterwards"
+     ],
+     "exit": "Done",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/TP-WEM01-03SUP.pdf",
+     "page": 50
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Returns all settings to defaults.",
+     "steps": [
+      "Menu > Settings > Reset > Reset All"
+     ],
+     "exit": "Thermostat restarts setup",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0B/TP-WEM01-03SUP.pdf",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "id": "bryant-housewise-t6-wem",
+   "brand": "carrier",
+   "brandName": "Bryant",
+   "series": "Housewise Wi-Fi Thermostat (Preferred T6-WEM01)",
+   "prefixes": [
+    "T6WEM01"
+   ],
+   "face": [],
+   "look": "Slim rectangular color touch screen Wi-Fi thermostat (Bryant twin of the Carrier Côr TP-WEM01).",
+   "label": "Model and serial are on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (Service menu)",
+     "purpose": "Equipment setup, operating thresholds, reconfigure equipment and dealer info.",
+     "steps": [
+      "Touch Menu",
+      "Touch and hold the Service icon about 10 seconds",
+      "Open Installation Settings"
+     ],
+     "exit": "Done / back arrow",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/02/SUP-T6WEM01-02.pdf"
+    }
+   ]
+  },
+  {
+   "id": "carrier-cor-5-7",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "Côr 5 / Côr 5C / Côr 7 / Côr 7C",
+   "prefixes": [
+    "TSTPHA01",
+    "TSTWHA01",
+    "TSTPRH01",
+    "TSTWRH01"
+   ],
+   "face": [
+    "CÔR",
+    "FAN",
+    "MENU",
+    "INFO",
+    "NEXT",
+    "HEAT",
+    "COOL",
+    "HOLD",
+    "DONE"
+   ],
+   "look": "Square touch-button thermostat with a segment display; Côr 7 versions add humidity control and a START button may show instead of MENU.",
+   "label": "Model number is on the back of the thermostat; Menu > Settings > About shows model, serial and software.",
+   "modes": [
+    {
+     "name": "Installer setup (Dealer options SW menu)",
+     "purpose": "Numbered SW options: equipment type, fan with W, lockouts, reversing valve, deadband, offsets, cycles per hour, staging, humidity/dehumidify options and factory reset.",
+     "steps": [
+      "Côr 7/7C: press START if MENU is not showing",
+      "On the main screen touch and hold MENU about 5 seconds until SW01 blinks",
+      "Use the up/down arrows to move between SW options, NEXT/SELECT to edit the value"
+     ],
+     "exit": "Touch DONE or START",
+     "codes": [
+      {
+       "n": "SW01",
+       "what": "Equipment type"
+      },
+      {
+       "n": "SW04",
+       "what": "Fan (G) on with W/W1"
+      },
+      {
+       "n": "SW06",
+       "what": "Cooling lockout below 55°F (needs outdoor sensor)"
+      },
+      {
+       "n": "SW08",
+       "what": "Aux heat lockout temperature"
+      },
+      {
+       "n": "SW09",
+       "what": "Heat pump lockout / balance point"
+      },
+      {
+       "n": "SW10",
+       "what": "Reversing valve O or B"
+      },
+      {
+       "n": "SW11",
+       "what": "Heat/cool deadband"
+      },
+      {
+       "n": "SW13",
+       "what": "Room temperature offset"
+      },
+      {
+       "n": "SW14",
+       "what": "Humidity offset (Côr 7)"
+      },
+      {
+       "n": "SW15",
+       "what": "Enable Auto mode"
+      },
+      {
+       "n": "SW16",
+       "what": "Cycles per hour"
+      },
+      {
+       "n": "SW17",
+       "what": "Time between stages"
+      },
+      {
+       "n": "SW24",
+       "what": "Programmable / non-programmable"
+      },
+      {
+       "n": "SW41",
+       "what": "Variable-speed blower"
+      },
+      {
+       "n": "SW99",
+       "what": "Reset to factory defaults"
+      }
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/IM-TST-03.pdf",
+     "page": 12
+    },
+    {
+     "name": "System test (Installer Output Test)",
+     "purpose": "Runs heat, cool, aux heat stages in 3-minute steps with no delays; fan can be toggled.",
+     "steps": [
+      "Press and hold the FAN button 10 seconds",
+      "Press Heat/Cool to pick the mode to test (Auto not available)",
+      "Stage 1 runs 3 minutes (STG 1 countdown from 180 s), then stage 1+2 for 3 more minutes",
+      "Press FAN to switch fan AUTO/On"
+     ],
+     "exit": "Press DONE or START; auto-exit after 15 minutes without a key press",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/IM-TST-03.pdf",
+     "page": 19
+    },
+    {
+     "name": "Reset to factory settings (SW99)",
+     "purpose": "Returns thermostat to out-of-box condition, erasing configuration, schedule and clock.",
+     "steps": [
+      "Hold MENU 5 s to enter the SW menu and go to SW99",
+      "Press NEXT to move the box to the 10",
+      "Press and hold DOWN until the count reaches 0 (Fd / RESETTING shows)"
+     ],
+     "exit": "Thermostat restarts",
+     "warnings": [
+      "All equipment configuration is lost; reconfigure afterwards"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/IM-TST-03.pdf",
+     "page": 19
+    }
+   ],
+   "notes": "User-preference reset only: Menu > Settings > RST DEFAULT (hold 10 s) — keeps equipment setup."
+  },
+  {
+   "id": "carrier-smart-thermostat-intelisense",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "Carrier / Bryant Smart Thermostat (InteliSense) and ICP Ion Gray Smart Thermostat",
+   "prefixes": [
+    "TSTATCCIEWF01",
+    "TSTATCCEWF01",
+    "TSTATBBEWF01",
+    "TSTATBBIEWF01",
+    "TSTATIIEWF01",
+    "TSTATIIIEWF01"
+   ],
+   "face": [],
+   "look": "Round-cornered dead-front segment display that lights up on approach, with Mode, Fan and up/down touch keys and perimeter lighting.",
+   "label": "QR code and model number are on the back of the thermostat (also on the hang tag/installation guide front).",
+   "modes": [
+    {
+     "name": "Installer setup (Service Tech app)",
+     "purpose": "Full HVAC configuration, advanced settings and testing from the phone.",
+     "steps": [
+      "Open the Carrier Service Technician app (Bryant/ICP: the brand's Service Tech app), sign in with HVACPartners or continue as guest",
+      "Connect to Equipment > Smart Thermostat",
+      "Scan the QR code on the back of the thermostat or connect by Bluetooth and follow the guided setup"
+     ],
+     "exit": "Finish the guided setup in the app",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/02/TSTATCCIEWF-04SI.pdf",
+     "page": 17
+    },
+    {
+     "name": "Installer setup (on the thermostat)",
+     "purpose": "Manual HVAC system type selection at first power-up: temperature format, then L1 Standard / heat pump types with stage count and fan control (F0 thermostat, F1 furnace).",
+     "steps": [
+      "At first power-up the display shows F: pick F or C with up/down, press FAN to select",
+      "At L1 use up/down to choose the system type and sub-type (e.g. 11 = 1 heat 1 cool), FAN selects, MODE goes back",
+      "Choose F0 or F1 for fan control when asked"
+     ],
+     "exit": "After the last parameter the room temperature shows; stat defaults to Off / fan Auto",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/02/TSTATCCIEWF-04SI.pdf",
+     "page": 19
+    },
+    {
+     "name": "System test (Output Test Mode)",
+     "purpose": "Forces each heat, aux, cool stage or fan for 20 minutes with no delays.",
+     "steps": [
+      "Hold the MODE key 10 seconds (system must be configured)",
+      "Display shows S0; up/down cycles H1, H2, A1, A2, C1, C2, F1",
+      "Press FAN to start the selected test"
+     ],
+     "exit": "Choose S0, pick another test, or 20-minute timeout",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/02/TSTATCCIEWF-04SI.pdf",
+     "page": 24
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "nr network reset, Ir InteliSense relearn, Fr full factory reset.",
+     "steps": [
+      "Press FAN + MODE together for 10 seconds",
+      "Up/down to choose nr, Ir or Fr",
+      "Single-press FAN to confirm nr/Ir; double-press FAN to confirm Fr"
+     ],
+     "exit": "Thermostat reboots",
+     "warnings": [
+      "Fr erases HVAC system type and Wi-Fi"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/02/TSTATCCIEWF-04SI.pdf",
+     "page": 30
+    }
+   ],
+   "notes": "Needs R and C. After the homeowner connects, configuration changes can be made through the Connected/Dealer portal. Ir (InteliSense reset) appears only on InteliSense models; the Bryant TSTATBBEWF-01 offers nr and Fr."
+  },
+  {
+   "id": "icp-ion-smart-thermostat-advanced",
+   "brand": "icp",
+   "brandName": "Ion",
+   "series": "Ion Smart Thermostat Advanced (SmartSense)",
+   "prefixes": [
+    "TSTATIIIAWF01"
+   ],
+   "face": [],
+   "look": "Color touch screen smart thermostat with a hamburger menu.",
+   "label": "Model and QR code are on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (commissioning)",
+     "purpose": "Guided system type, stages, fan and advanced settings on the screen or in the Service Tech app.",
+     "steps": [
+      "Power up the system and pick a language",
+      "Select Service Technician (a QR code appears for the Service Tech app) or Continue on Device",
+      "Pick the system type and follow the prompts for stages and fan operation"
+     ],
+     "exit": "Finish setup and go on to Wi-Fi",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/TSTATIIIAWF-01SI.pdf",
+     "page": 16
+    },
+    {
+     "name": "System test (Installer Test Mode)",
+     "purpose": "Tests every heat, cool, aux and fan stage at the end of setup.",
+     "steps": [
+      "At the Installer Test Mode screen during setup, select Test for each stage",
+      "Check vents and equipment for each stage; stop early once airflow is confirmed",
+      "Select Next when done"
+     ],
+     "exit": "Next (goes on to Wi-Fi setup)",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/TSTATIIIAWF-01SI.pdf",
+     "page": 20
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Network, SmartSense or full factory reset.",
+     "steps": [
+      "Hamburger menu > System > Reset",
+      "Choose the reset type and press Reset Now"
+     ],
+     "exit": "Thermostat reboots",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/TSTATIIIAWF-01SI.pdf",
+     "page": 50
+    }
+   ],
+   "notes": "SmartSense Service Mode: the dealer can work remotely through the Dealer Portal/Service Tech app; homeowner can cancel from the stat or app."
+  },
+  {
+   "id": "carrier-performance-tp-pac",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "Performance Series AC/HP Thermostat (Edge TP-PAC/PHP/NAC/NHP)",
+   "prefixes": [
+    "TPPAC01",
+    "TPPHP01",
+    "TPNAC01",
+    "TPNHP01",
+    "TPPAC",
+    "TPPHP",
+    "TPNAC",
+    "TPNHP"
+   ],
+   "face": [
+    "CARRIER"
+   ],
+   "look": "Rectangular push-button thermostat with a backlit segment LCD; programmable versions have soft keys under the display.",
+   "label": "Model number is on the back of the display module (pull it off the wall base).",
+   "modes": [
+    {
+     "name": "Installer setup (Configuration mode)",
+     "purpose": "Numbered options: equipment type, filter timer, fan with W, lockouts, reversing valve, deadband, offsets, auto mode, cycles per hour, staging, setpoint limits, variable-speed blower and factory reset.",
+     "steps": [
+      "Press and hold FAN about 10 seconds",
+      "Option number shows in the heat setpoint spot, value in the cool spot",
+      "Press MODE (or the soft keys) to move the box between number and value; UP/DOWN changes it"
+     ],
+     "exit": "Press FAN or DONE; auto-exit after 3 minutes",
+     "codes": [
+      {
+       "n": "01",
+       "what": "Equipment type (HP, AC, H, C, H2, A2)"
+      },
+      {
+       "n": "02",
+       "what": "Clean filter timer"
+      },
+      {
+       "n": "04",
+       "what": "Fan (G) on with W/W1"
+      },
+      {
+       "n": "06",
+       "what": "Cooling lockout below 55°F (outdoor sensor)"
+      },
+      {
+       "n": "07",
+       "what": "Zoning (disables timers)"
+      },
+      {
+       "n": "08",
+       "what": "Aux heat lockout temperature"
+      },
+      {
+       "n": "10",
+       "what": "Reversing valve energized in heat or cool"
+      },
+      {
+       "n": "11",
+       "what": "Setpoint deadband"
+      },
+      {
+       "n": "13",
+       "what": "Room temperature offset"
+      },
+      {
+       "n": "15",
+       "what": "Enable Auto mode"
+      },
+      {
+       "n": "16",
+       "what": "Cycles per hour"
+      },
+      {
+       "n": "17",
+       "what": "Time between stages"
+      },
+      {
+       "n": "21",
+       "what": "Keypad lockout"
+      },
+      {
+       "n": "41",
+       "what": "Variable-speed blower"
+      },
+      {
+       "n": "99",
+       "what": "Reset to factory defaults"
+      }
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/TP-PAC-07SI.pdf",
+     "page": 26
+    },
+    {
+     "name": "System test (Installer Test Mode)",
+     "purpose": "Runs heat, cool or Em heat stages in 3-minute steps without delays; fan test.",
+     "steps": [
+      "Press and hold FAN: at 10 s it enters Configuration; keep holding to 15 s for Installer Test",
+      "Press MODE to pick Heat, Cool or Em Heat (no Auto)",
+      "Stage 1 runs 3 minutes, then stage 1+2 for 3 more (clock counts down 180 s)",
+      "Press FAN to toggle fan On/Auto"
+     ],
+     "exit": "Press DONE, or 15 minutes with no key press",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/TP-PAC-07SI.pdf",
+     "page": 41
+    },
+    {
+     "name": "Reset to factory settings (Option 99)",
+     "purpose": "Returns the stat to out-of-box settings.",
+     "steps": [
+      "Enter Configuration mode (hold FAN 10 s) and go to Option 99",
+      "Press MODE so the 10 is boxed/flashing",
+      "Press and hold DOWN until the count reaches 0"
+     ],
+     "exit": "Stat restarts",
+     "warnings": [
+      "All configuration and programs are lost"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0A/TP-PAC-07SI.pdf",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "id": "bryant-preferred-t6-pac",
+   "brand": "carrier",
+   "brandName": "Bryant",
+   "series": "Preferred Series AC/HP Thermostat (T6-PAC/PHP/NAC/NHP)",
+   "prefixes": [
+    "T6PAC01",
+    "T6PHP01",
+    "T6NAC01",
+    "T6NHP01",
+    "T6PAC",
+    "T6PHP",
+    "T6NAC",
+    "T6NHP"
+   ],
+   "face": [
+    "BRYANT"
+   ],
+   "look": "Rectangular push-button thermostat with backlit segment LCD (Bryant twin of the Carrier Performance TP series).",
+   "label": "Model number is on the back of the display module.",
+   "modes": [
+    {
+     "name": "Installer setup (Configuration mode)",
+     "purpose": "Numbered options 01–99 (same numbering as Carrier TP/TC/TB series).",
+     "steps": [
+      "Press and hold FAN about 10 seconds",
+      "MODE moves between option number and value, UP/DOWN changes"
+     ],
+     "exit": "FAN or DONE; auto-exit after 3 minutes",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/IIT6-PACA-02.pdf",
+     "page": 26
+    },
+    {
+     "name": "System test (Installer Test Mode)",
+     "purpose": "Timed 3-minute stage tests of heat, cool, Em heat.",
+     "steps": [
+      "Hold FAN through 15 seconds (passes Configuration at 10 s)",
+      "MODE selects Heat, Cool or Em Heat",
+      "Each stage runs 3 minutes; FAN toggles the fan"
+     ],
+     "exit": "DONE, or 15 minutes idle",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/IIT6-PACA-02.pdf",
+     "page": 41
+    },
+    {
+     "name": "Reset to factory settings (Option 99)",
+     "purpose": "Out-of-box reset.",
+     "steps": [
+      "Configuration mode > Option 99",
+      "MODE to flash the 10, then hold DOWN until it counts to 0"
+     ],
+     "exit": "Stat restarts",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/IIT6-PACA-02.pdf",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "id": "carrier-performance-edge-thermidistat",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "Performance Edge Thermidistat (TP-PRH / TP-NRH)",
+   "prefixes": [
+    "TPPRH01",
+    "TPNRH01",
+    "TPPRH",
+    "TPNRH"
+   ],
+   "face": [],
+   "look": "Rectangular push-button thermostat/humidistat with backlit LCD showing temperature and humidity.",
+   "label": "Model number is on the back of the display module.",
+   "modes": [
+    {
+     "name": "Installer setup (Configuration mode)",
+     "purpose": "Options 01–99 incl. equipment type, lockouts, balance point, reversing valve, humidity offset, latch temperatures, reminders and dehumidify options.",
+     "steps": [
+      "Press and hold FAN about 10 seconds",
+      "MODE moves between option number and value; UP/DOWN changes"
+     ],
+     "exit": "FAN or DONE; auto-exit after 3 minutes",
+     "codes": [
+      {
+       "n": "01",
+       "what": "Equipment type"
+      },
+      {
+       "n": "09",
+       "what": "Heat pump lockout / balance point"
+      },
+      {
+       "n": "10",
+       "what": "Reversing valve"
+      },
+      {
+       "n": "14",
+       "what": "Humidity offset"
+      },
+      {
+       "n": "22",
+       "what": "High cool latch temperature"
+      },
+      {
+       "n": "23",
+       "what": "High heat latch temperature"
+      },
+      {
+       "n": "99",
+       "what": "Reset to factory defaults"
+      }
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/TP-PRH-10SI.pdf",
+     "page": 28
+    },
+    {
+     "name": "System test (Installer Test Mode)",
+     "purpose": "Timed stage tests without delays.",
+     "steps": [
+      "Hold FAN: 10 s = Configuration, keep holding to 15 s for Installer Test",
+      "Press MODE to change the test mode"
+     ],
+     "exit": "DONE, or 15 minutes idle",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/TP-PRH-10SI.pdf",
+     "page": 47
+    },
+    {
+     "name": "Reset to factory settings (Option 99)",
+     "purpose": "Out-of-box reset.",
+     "steps": [
+      "Configuration mode > Option 99",
+      "Flash the 10 with MODE, then hold DOWN until it reaches 0"
+     ],
+     "exit": "Stat restarts",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/01/TP-PRH-10SI.pdf",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "id": "bryant-preferred-thermidistat-t6-prh",
+   "brand": "carrier",
+   "brandName": "Bryant",
+   "series": "Preferred Series Thermidistat (T6-PRH / T6-NRH)",
+   "prefixes": [
+    "T6PRH01",
+    "T6NRH01",
+    "T6PRH",
+    "T6NRH"
+   ],
+   "face": [],
+   "look": "Rectangular push-button thermostat/humidistat with backlit LCD (Bryant twin of the Carrier TP-PRH).",
+   "label": "Model number is on the back of the display module.",
+   "modes": [
+    {
+     "name": "Installer setup (Configuration mode)",
+     "purpose": "Options 01–99.",
+     "steps": [
+      "Press and hold FAN about 10 seconds",
+      "MODE toggles option number/value; UP/DOWN changes"
+     ],
+     "exit": "FAN or DONE; 3-minute timeout",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/IIT6-PRHB-02.pdf",
+     "page": 28
+    },
+    {
+     "name": "System test (Installer Test Mode)",
+     "purpose": "Timed stage tests.",
+     "steps": [
+      "Hold FAN through 15 seconds",
+      "MODE selects the mode to test"
+     ],
+     "exit": "DONE, or 15 minutes idle",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/04/IIT6-PRHB-02.pdf",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "id": "carrier-comfort-tc-pac",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "Comfort Series AC/HP Thermostat (TC-PAC/PHP/NAC/NHP)",
+   "prefixes": [
+    "TCPAC01",
+    "TCPHP01",
+    "TCNAC01",
+    "TCNHP01",
+    "TCSNAC01",
+    "TCSNHP01",
+    "TCPAC",
+    "TCPHP",
+    "TCNAC",
+    "TCNHP"
+   ],
+   "face": [
+    "CARRIER"
+   ],
+   "look": "Rectangular push-button thermostat with segment LCD and MODE, FAN and up/down keys.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Configuration mode)",
+     "purpose": "Options: equipment type, °F/°C, fan with W, zoning, reversing valve, deadband, smart recovery, offset, auto changeover, cycles per hour, stage timer, backlight, keypad lockout, setpoint limits, reset.",
+     "steps": [
+      "Press and hold FAN about 10 seconds until only two pairs of digits show",
+      "Left/upper digits = option number (flashing; UP/DOWN to pick)",
+      "Press MODE to flash the value, UP/DOWN to change"
+     ],
+     "exit": "Press FAN; auto-exit after 3 minutes",
+     "codes": [
+      {
+       "n": "01",
+       "what": "Equipment type (HP, H2, AC, A2, H, C)"
+      },
+      {
+       "n": "04",
+       "what": "Fan (G) on with W"
+      },
+      {
+       "n": "07",
+       "what": "Zoning"
+      },
+      {
+       "n": "10",
+       "what": "Reversing valve"
+      },
+      {
+       "n": "11",
+       "what": "Heat/cool deadband"
+      },
+      {
+       "n": "13",
+       "what": "Room temperature offset"
+      },
+      {
+       "n": "15",
+       "what": "Auto changeover"
+      },
+      {
+       "n": "16",
+       "what": "Cycles per hour"
+      },
+      {
+       "n": "17",
+       "what": "Time between stages"
+      },
+      {
+       "n": "21",
+       "what": "Keypad lockout"
+      },
+      {
+       "n": "99",
+       "what": "Reset to factory defaults"
+      }
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/07/TC-PACA-02SI.pdf",
+     "page": 14
+    },
+    {
+     "name": "System test (Installer Test mode)",
+     "purpose": "Runs heat, cool or Em heat 3 minutes per stage without delays.",
+     "steps": [
+      "Press and hold FAN about 15 seconds until In St (programmable) or InS (non-programmable) shows",
+      "MODE selects heat, cool or emergency heat — equipment starts at once",
+      "Each stage runs 3 minutes, then mode returns to Off"
+     ],
+     "exit": "Press DONE or FAN; reverts after 15 minutes",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/07/TC-PACA-02SI.pdf",
+     "page": 20
+    },
+    {
+     "name": "Reset to factory settings (Option 99)",
+     "purpose": "Out-of-box reset.",
+     "steps": [
+      "Configuration mode > Option 99",
+      "Press MODE so the 10 flashes, then hold DOWN until it counts to 0"
+     ],
+     "exit": "Stat restarts",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/07/TC-PACA-02SI.pdf",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "id": "bryant-legacy-t2-pac",
+   "brand": "carrier",
+   "brandName": "Bryant",
+   "series": "Legacy Series Thermostat (T2-PAC/PHP/NAC/NHP)",
+   "prefixes": [
+    "T2PAC01",
+    "T2PHP01",
+    "T2NAC01",
+    "T2NHP01",
+    "T2SNAC01",
+    "T2SNHP01",
+    "T2PAC",
+    "T2PHP",
+    "T2NAC",
+    "T2NHP"
+   ],
+   "face": [],
+   "look": "Rectangular push-button thermostat with segment LCD (Bryant twin of the Carrier Comfort TC series).",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Configuration mode)",
+     "purpose": "Numbered options 01–99.",
+     "steps": [
+      "Press and hold FAN about 10 seconds until two pairs of digits show",
+      "UP/DOWN picks the option; MODE switches to the value"
+     ],
+     "exit": "Press FAN; 3-minute timeout",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/IIT2-PACA-02.pdf",
+     "page": 14
+    },
+    {
+     "name": "System test (Installer Test mode)",
+     "purpose": "3-minute stage tests.",
+     "steps": [
+      "Hold FAN about 15 seconds until In St / InS shows",
+      "MODE selects heat, cool or Em heat"
+     ],
+     "exit": "DONE or FAN; 15-minute timeout",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/IIT2-PACA-02.pdf",
+     "page": 20
+    },
+    {
+     "name": "Reset to factory settings (Option 99)",
+     "purpose": "Out-of-box reset.",
+     "steps": [
+      "Configuration mode > Option 99, MODE to flash 10, hold DOWN to 0"
+     ],
+     "exit": "Stat restarts",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/IIT2-PACA-02.pdf",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "id": "carrier-base-tb-pac",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "Base Series Programmable Thermostat (TB-PAC / TB-PHP)",
+   "prefixes": [
+    "TBPAC01",
+    "TBPHP01",
+    "TBNAC01",
+    "TBNHP01",
+    "TBPAC",
+    "TBPHP",
+    "TBNAC",
+    "TBNHP"
+   ],
+   "face": [],
+   "look": "Basic rectangular push-button thermostat with segment LCD.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Configuration mode)",
+     "purpose": "Options 01 equipment type, 03 °F/°C, 04 fan with W, 10 reversing valve, 13 offset, 21 keypad lockout, 26/27 setpoint limits.",
+     "steps": [
+      "Press and hold FAN about 10 seconds until two pairs of digits show",
+      "Option number (flashing) changes with UP/DOWN; MODE switches to the value"
+     ],
+     "exit": "Press FAN; auto-exit after 3 minutes",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/TB-PACA-02SI.pdf",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "id": "carrier-tstat-programmable-b",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "TSTAT Programmable / Thermidistat (PAC01-B, PHP01-B, P2S01-B, PRH01)",
+   "prefixes": [
+    "TSTATCCPAC01",
+    "TSTATCCPHP01",
+    "TSTATCCP2S01",
+    "TSTATBBPAC01",
+    "TSTATBBPHP01",
+    "TSTATBBP2S01",
+    "TSTATCCPRH01",
+    "TSTATBBPRH01"
+   ],
+   "face": [],
+   "look": "Older rectangular Carrier/Bryant programmable thermostat with hinged cover over the buttons and a 4-position DIP switch inside.",
+   "label": "Model number is inside the thermostat / on the back half; DIP switches are on the circuit board inside the case.",
+   "modes": [
+    {
+     "name": "Installer setup (Configuration mode + DIP switches)",
+     "purpose": "DIP switches set zoning, recovery, AC/HP, 1/2-speed etc.; configuration options set aux lockout, offset, Auto mode and more.",
+     "steps": [
+      "Set the 4 DIP switches on the board before mounting (power off)",
+      "Press and hold FAN about 10 seconds until the COOL setpoint area shows a flashing 01",
+      "Use UP/DOWN to pick the option, SET TIME/TEMP to change its value"
+     ],
+     "exit": "Press END; auto-exit after 3 minutes",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/00/TSTAT-15SI.pdf",
+     "page": 3
+    },
+    {
+     "name": "System test (Installer test — Thermidistat)",
+     "purpose": "Thermidistat TSTATCCPRH01: DIP switch 4 ON puts it in installer test; MODE runs heat/cool stages (aux heat 4 minutes), FAN tests fan.",
+     "steps": [
+      "Open the case and slide DIP switch 4 to ON",
+      "Clock shows InSt; MODE controls heating/cooling, FAN toggles the fan"
+     ],
+     "exit": "Return DIP switch 4 to OFF",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/TSTAT-32SI.pdf",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "carrier-tstat-nonprog-c",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "TSTAT Non-Programmable (TSTATCCNAC01-C / NHP01-C / N2S01-C)",
+   "prefixes": [
+    "TSTATCCNAC01",
+    "TSTATCCNHP01",
+    "TSTATCCN2S01",
+    "TSTATBBNAC01",
+    "TSTATBBNHP01",
+    "TSTATBBN2S01"
+   ],
+   "face": [],
+   "look": "Non-programmable push-button thermostat with segment LCD and SERVICE icon.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Configuration mode)",
+     "purpose": "Up to 14 options incl. reversing valve, zoning, offset, Auto mode, backlight, keypad lockout.",
+     "steps": [
+      "Hold FAN about 15 seconds until Option 01 and the SERVICE icon show",
+      "UP/DOWN to pick the option; MODE (SET icon on) to edit the value, MODE again to return"
+     ],
+     "exit": "Press FAN; auto-exit after 3 minutes",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/TSTAT-30SI.pdf",
+     "page": 3
+    },
+    {
+     "name": "System test (Installer test mode)",
+     "purpose": "Runs heating and cooling tests without delays (Auto not available).",
+     "steps": [
+      "Hold FAN about 20 seconds (15 s enters setup) until InS shows with the SERVICE icon",
+      "Press MODE to change the test mode; test heat and cool separately"
+     ],
+     "exit": "Press FAN to leave test",
+     "source": "https://www.shareddocs.com/hvac/docs/1009/Public/05/TSTAT-30SI.pdf",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "icp-ion-system-control",
+   "brand": "icp",
+   "brandName": "Ion",
+   "series": "Ion System Control (SYST0101CW)",
+   "prefixes": [
+    "SYST0101CW",
+    "SYST0201CW"
+   ],
+   "face": [
+    "FEATURES",
+    "MODE",
+    "ACTIVITY",
+    "ROOM TEMP",
+    "HEAT TO",
+    "COOL TO",
+    "HOLD UNTIL",
+    "BACK",
+    "MENU"
+   ],
+   "look": "Wide rectangular color touch screen communicating control (ICP's version of the Infinity/Evolution touch control).",
+   "label": "Model and serial are on the back of the control; also in the Service menu Model/Serial screen.",
+   "modes": [
+    {
+     "name": "Service menu (installer / service screens)",
+     "purpose": "Equipment summary, installation (re-learn), setup, checkout and service information.",
+     "steps": [
+      "Touch MENU",
+      "Touch and hold the SERVICE icon at least 10 seconds until it turns green",
+      "Pick Equipment Summary, Installation, Setup, Checkout or Service Information"
+     ],
+     "exit": "Touch DONE",
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/61601160003.pdf",
+     "page": 18
+    },
+    {
+     "name": "System test (Checkout)",
+     "purpose": "Exercises each installed unit for set run times; SmartSense heat pumps can choose the stage.",
+     "steps": [
+      "Menu > hold SERVICE 10 s > CHECKOUT",
+      "Pick the equipment, set run times, touch START",
+      "Use Change on the status screen to alter stage/time"
+     ],
+     "exit": "STOP, then DONE",
+     "warnings": [
+      "Checkout airflow is fixed to the EFFICIENCY setting"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/61601160003.pdf",
+     "page": 35
+    },
+    {
+     "name": "Diagnostics / fault history",
+     "purpose": "Last 10 System Events and Run/Fault History per unit.",
+     "steps": [
+      "Menu > hold SERVICE 10 s > SERVICE INFORMATION",
+      "Open LAST 10 SYSTEM EVENTS or RUN/FAULT HISTORY"
+     ],
+     "exit": "DONE",
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/61601160003.pdf",
+     "page": 40
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Resets schedule, user settings, install settings and/or Last 10 Events.",
+     "steps": [
+      "Menu > hold SERVICE 10 s > SETUP > THERMOSTAT > RESET FACTORY DEFAULTS",
+      "Pick items and SAVE"
+     ],
+     "exit": "DONE",
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/03/61601160003.pdf",
+     "page": 21
+    }
+   ]
+  },
+  {
+   "id": "icp-observer",
+   "brand": "icp",
+   "brandName": "Observer",
+   "series": "Observer Communicating Wall Control (TSTAT0201CW / TSTAT0101SC)",
+   "prefixes": [
+    "TSTAT0201CW",
+    "TSTAT0101SC"
+   ],
+   "face": [
+    "OBSERVER",
+    "SETUP",
+    "MODE",
+    "FAN",
+    "HOLD",
+    "HEAT TO",
+    "COOL TO",
+    "OUTSIDE"
+   ],
+   "look": "Rectangular color touch-screen communicating wall control for ICP (Heil, Tempstar, Comfortmaker, Arcoaire, KeepRite, Day & Night) equipment.",
+   "label": "Model number is on the back of the control.",
+   "modes": [
+    {
+     "name": "Installer configuration (Install/Service menu)",
+     "purpose": "Equipment summary, installer configuration of thermostat and equipment, status screens and fault history; works in communicating and non-communicating mode.",
+     "steps": [
+      "Press and hold the FAN button at least 10 seconds",
+      "Pick the menu item (grayed-out items don't apply to the configured equipment)"
+     ],
+     "exit": "Back out to the home screen; auto-exit after 90 seconds idle",
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0C/61601101901.pdf",
+     "page": 30
+    },
+    {
+     "name": "Diagnostics / fault history (Service menus)",
+     "purpose": "Status screens for each unit (stage, CFM, inducer RPM, suction temp/superheat, EXV position, lockout timer) and Last 10 System Faults.",
+     "steps": [
+      "Enter the Install/Service menu (hold FAN 10 s)",
+      "Open the Service / Status screens for each unit",
+      "Open LAST 10 SYSTEM FAULTS — set the date first so new entries log correctly"
+     ],
+     "exit": "Back out to home",
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0C/61601101901.pdf",
+     "page": 32
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Returns thermostat to factory defaults (also clears the fault list).",
+     "steps": [
+      "In the Install/Service menu open Reset to Factory Defaults",
+      "Hold the ▼ button for 10 seconds"
+     ],
+     "exit": "Control restarts",
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/0C/61601101901.pdf",
+     "page": 56
+    }
+   ]
+  },
+  {
+   "id": "icp-tstat0406-0408",
+   "brand": "icp",
+   "brandName": "ICP",
+   "series": "TSTAT0406 / TSTAT0407 / TSTAT0408 Dual Fuel 4 Heat 2 Cool",
+   "prefixes": [
+    "TSTAT0406",
+    "TSTAT0407",
+    "TSTAT0408"
+   ],
+   "face": [],
+   "look": "Rectangular menu-driven thermostat with a text LCD and SELECT / arrow buttons.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings",
+     "purpose": "Model configuration, accessories, dealer info, fan with heat, humidity options, offsets, differentials, cycles per hour, program settings, lockouts/balance point, service info, down-staging and test mode.",
+     "steps": [
+      "Set the thermostat mode to OFF and go to the main screen",
+      "Press and hold UP and DOWN together for 5 seconds",
+      "INSTALLER SETTINGS appears: highlight an item and press SELECT"
+     ],
+     "exit": "Choose MAIN SCREEN",
+     "warnings": [
+      "A new stat shows Configuration Error until Model Configuration is run"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/02/48201530201_ICP_22940.pdf",
+     "page": 3
+    },
+    {
+     "name": "System test (Test Mode)",
+     "purpose": "Forces each heating and cooling mode for the configured system and shortens/skips the short-cycle timer.",
+     "steps": [
+      "Enter INSTALLER SETTINGS (OFF mode, hold UP+DOWN 5 s)",
+      "Highlight TEST MODE and press SELECT",
+      "Pick the heat or cool mode to run"
+     ],
+     "exit": "Back to INSTALLER SETTINGS > MAIN SCREEN",
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/02/48201530201_ICP_22940.pdf",
+     "page": 3
+    },
+    {
+     "name": "Diagnostics / fault history (Service Information)",
+     "purpose": "Comfort Alert fault status, fault code definitions (flash codes 1–9) and clear fault history; SERVICE NEEDED screen when the L input is active.",
+     "steps": [
+      "Enter INSTALLER SETTINGS",
+      "Select SERVICE INFORMATION > FAULT STATUS or FAULT CODE DEFINITION",
+      "CLEAR FAULT HISTORY to reset"
+     ],
+     "exit": "MAIN SCREEN",
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/02/48201530201_ICP_22940.pdf",
+     "page": 8
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Restore Defaults from the Installer Settings menu.",
+     "steps": [
+      "Enter INSTALLER SETTINGS",
+      "Select RESTORE DEFAULTS"
+     ],
+     "exit": "MAIN SCREEN",
+     "source": "https://www.shareddocs.com/hvac/docs/1011/Public/02/48201530201_ICP_22940.pdf",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "carrier-debonair-33cs",
+   "brand": "carrier",
+   "brandName": "Carrier",
+   "series": "Debonair 33CS Commercial Programmable (33CS250 / 33CS220)",
+   "prefixes": [
+    "33CS25001",
+    "33CS250LA",
+    "33CS22001",
+    "33CS220LA",
+    "33CS250FS",
+    "33CS220FS",
+    "33CS250"
+   ],
+   "face": [],
+   "look": "Commercial programmable thermostat with LCD, Mode, Program, Fan, Set Clock and arrow buttons and a light sensor.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Advanced Setup)",
+     "purpose": "18 Advanced Setup steps incl. heat pump operation (step 3), reversing valve polarity (step 4), electric heat and other options.",
+     "steps": [
+      "Press MODE and PROGRAM at the same time",
+      "Step number shows top right; MODE advances through the steps",
+      "UP/DOWN changes the value"
+     ],
+     "exit": "Press PROGRAM",
+     "warnings": [
+      "Not factory-set for heat pumps: steps 3 and 4 must be set for HP units"
+     ],
+     "source": "https://www.shareddocs.com/hvac/docs/1005/Public/01/33CS-18SI.pdf",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "trane-xl824",
+   "brand": "trane",
+   "brandName": "Trane / American Standard",
+   "series": "XL824 / 824 Smart Control (Wi-Fi, 24 V)",
+   "prefixes": [
+    "TCONT824",
+    "ACONT824"
+   ],
+   "face": [
+    "TRANE",
+    "MENU",
+    "SYSTEM MODE",
+    "FAN MODE",
+    "PERMANENT HOLD",
+    "INDOOR HUMIDITY",
+    "DEALER CONTACT",
+    "COOL TO",
+    "HEAT TO",
+    "HOLDING PERMANENTLY",
+    "SYSTEM STATUS"
+   ],
+   "look": "Rectangular color touch screen control with a Menu/home layout; 24 V conventional wiring plus Wi-Fi and Z-Wave.",
+   "label": "Pull the control off its sub-base; model number is on the back.",
+   "modes": [
+    {
+     "name": "Service menu / Installer settings (Technician Access)",
+     "purpose": "Installation Wizard, installer settings (equipment, accessories, comfort, airflow), test modes, diagnostics, history, system report and restore.",
+     "steps": [
+      "Home > Menu > Service",
+      "Touch Technician Access, then Proceed",
+      "Pick Installation Wizard, Installer Settings, Test Modes, Diagnostics, History or Restore Factory Defaults"
+     ],
+     "exit": "Back to Home",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD72D1-11F-EN_02232024.pdf",
+     "page": 21
+    },
+    {
+     "name": "System test (Test Modes)",
+     "purpose": "Blower 50/100%, cool stage 1/2, compressor heat stage 1/2, indoor heat stage 1–3, compressor + indoor heat, AUX 1/2 contacts.",
+     "steps": [
+      "Service Menu > Test Modes",
+      "Choose the test and the stage",
+      "Stop the test when finished"
+     ],
+     "exit": "Stop, or automatic end after 60 minutes",
+     "warnings": [
+      "Fossil indoor heat: the furnace controls the blower during the test"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD72D1-11F-EN_02232024.pdf",
+     "page": 32
+    },
+    {
+     "name": "Diagnostics / alert history",
+     "purpose": "Current alerts and Alert History (cleared alerts, last 30 days) with causes; History screen of cycle counts and run time per stage; System Report of live data and energized terminals; Save Logs to USB.",
+     "steps": [
+      "Service Menu > Diagnostics for Current Alerts / Alert History (tap an alert for causes)",
+      "Service Menu > History for cycle counts and run times",
+      "Service Menu > System Report for live status"
+     ],
+     "exit": "Back / Home",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD72D1-11F-EN_02232024.pdf",
+     "page": 32
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Deletes all user and installer settings, Wi-Fi and Z-Wave devices; restarts the Installation Wizard.",
+     "steps": [
+      "Home > Menu > Service > Technician Access > Proceed > Restore Factory Defaults"
+     ],
+     "exit": "Installation Wizard starts",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD72D1-11F-EN_02232024.pdf",
+     "page": 33
+    }
+   ],
+   "notes": "American Standard versions start with ACONT instead of TCONT."
+  },
+  {
+   "id": "trane-xl850",
+   "brand": "trane",
+   "brandName": "Trane / American Standard",
+   "series": "ComfortLink II XL850 / 850 Communicating Control",
+   "prefixes": [
+    "TCONT850",
+    "ACONT850"
+   ],
+   "face": [
+    "TRANE",
+    "MENU",
+    "SYSTEM MODE",
+    "FAN MODE",
+    "PERMANENT HOLD",
+    "INDOOR HUMIDITY",
+    "COOL TO",
+    "HEAT TO",
+    "HOLDING PERMANENTLY",
+    "SYSTEM STATUS"
+   ],
+   "look": "Rectangular color touch screen communicating control (ComfortLink II).",
+   "label": "Model number is on the back of the control.",
+   "modes": [
+    {
+     "name": "Service menu / Installer settings (Technician Access)",
+     "purpose": "Installation Wizard, installer settings, test modes, diagnostics, history, logs and restore.",
+     "steps": [
+      "Home > Menu > Service",
+      "Technician Access > Proceed",
+      "Choose the item needed"
+     ],
+     "exit": "Back to Home",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD73D1-9E-EN_08102023.pdf",
+     "page": 7
+    },
+    {
+     "name": "System test (Test Modes)",
+     "purpose": "Non-VS: blower, cool, compressor heat, indoor heat, combined, humidifier/aux. Variable speed: charging mode (cooling), check charge (heating), checkout 0–100% cool/heat (forced defrost from heat), pump-down cooling/heating.",
+     "steps": [
+      "Service Menu > Test Modes",
+      "Pick the test (and stage or speed %)",
+      "Stop when done"
+     ],
+     "exit": "Stop, or automatic end after 60 minutes",
+     "warnings": [
+      "Charging mode is the only approved way to set charge on variable-speed systems: outdoor 55–120°F, indoor 70–80°F",
+      "Pump-down runs the compressor at full speed with valves positioned — follow the outdoor unit Service Facts"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD73D1-9E-EN_08102023.pdf",
+     "page": 19
+    },
+    {
+     "name": "Diagnostics / alert history",
+     "purpose": "Current alerts, alert history, run history and Save Logs.",
+     "steps": [
+      "Service Menu > Diagnostics",
+      "Service Menu > Save Logs (USB drive) if needed"
+     ],
+     "exit": "Back",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD73D1-9E-EN_08102023.pdf",
+     "page": 20
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Restores factory defaults and reruns the Installation Wizard.",
+     "steps": [
+      "Home > Menu > Service > Technician Access > Proceed > Restore Factory Defaults"
+     ],
+     "exit": "Installation Wizard starts",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD73D1-9E-EN_08102023.pdf",
+     "page": 21
+    }
+   ]
+  },
+  {
+   "id": "trane-xl1050",
+   "brand": "trane",
+   "brandName": "Trane / American Standard",
+   "series": "ComfortLink II XL1050 / 1050 Zoning Control",
+   "prefixes": [
+    "TZON1050",
+    "AZON1050"
+   ],
+   "face": [
+    "TRANE",
+    "MENU",
+    "SYSTEM MODE",
+    "FAN MODE",
+    "PRESET"
+   ],
+   "look": "Large rectangular color touch screen communicating zoning control.",
+   "label": "Model number is on the back of the control.",
+   "modes": [
+    {
+     "name": "Service menu / Installer settings (Technician Access)",
+     "purpose": "Installation Wizard, installer settings incl. zoning, test modes, damper test, diagnostics.",
+     "steps": [
+      "Home > Menu > Service",
+      "Technician Access > Proceed"
+     ],
+     "exit": "Back to Home",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD80D1-6F-EN_08102023.pdf",
+     "page": 8
+    },
+    {
+     "name": "System test (Test Modes & Damper Test)",
+     "purpose": "Same equipment tests as XL850 plus Damper Test Mode: all dampers open, then chosen dampers drive while others close.",
+     "steps": [
+      "Service Menu > Test Modes for equipment tests",
+      "Damper Test Mode: select dampers to test; blower runs based on zone sizes",
+      "Press Stop to end"
+     ],
+     "exit": "Stop, or timeout (60 min test modes, 30 min damper test)",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD80D1-6F-EN_08102023.pdf",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "id": "trane-cont24p",
+   "brand": "trane",
+   "brandName": "Trane / American Standard",
+   "series": "Smart Thermostat *CONT24P",
+   "prefixes": [
+    "TCONT24P",
+    "ACONT24P"
+   ],
+   "face": [],
+   "look": "Color touch screen smart thermostat set up on the wall or through the Trane Technician app over Bluetooth.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup",
+     "purpose": "HVAC configuration (outdoor type/stages, indoor type/stages, blower type, SOV), accessories and comfort settings.",
+     "steps": [
+      "On the thermostat: Menu > Service > Technician Access > Installer Setup",
+      "Or use the Trane Technician app over Bluetooth (QR code at Menu > Service > Technician Access > Get Technician App)"
+     ],
+     "exit": "Back to Home",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/CNTR-SVN004A-EN_05292026.pdf",
+     "page": 8
+    },
+    {
+     "name": "System test (Test Modes)",
+     "purpose": "Blower (VS 35/50/75/100%), cool stage 1/2, compressor heat 1/2, indoor heat 1–3, compressor + indoor heat, aux relay.",
+     "steps": [
+      "Open Test Modes (thermostat or Technician app)",
+      "Pick the test and stage"
+     ],
+     "exit": "Stop the test",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/CNTR-SVN004A-EN_05292026.pdf",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "trane-xr724",
+   "brand": "trane",
+   "brandName": "Trane",
+   "series": "XR724 Touchscreen Comfort Control",
+   "prefixes": [
+    "TCONT724"
+   ],
+   "face": [
+    "TRANE",
+    "OUTSIDE",
+    "MENU",
+    "SCHED",
+    "MODE",
+    "FAN"
+   ],
+   "look": "Rectangular touchscreen programmable thermostat with Menu button.",
+   "label": "Model number is on the back of the control.",
+   "modes": [
+    {
+     "name": "Installer settings (Service menu)",
+     "purpose": "Equipment type (ODU/IDU type and stages, fan type, SOV), sensors, aux relay, comfort and airflow settings, lockouts, reminders, test mode and restore defaults.",
+     "steps": [
+      "Press Menu",
+      "Press and hold the Service button for 5 seconds until the service menu shows",
+      "Open Installer Settings"
+     ],
+     "exit": "Done / back to Home",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD82D1-1E-EN_09162021.pdf",
+     "page": 7
+    },
+    {
+     "name": "System test (Test Mode)",
+     "purpose": "Blower, cooling stage 1/2, compressor heat, indoor heat stages and aux relay; each test stays on 30 minutes.",
+     "steps": [
+      "Service menu (hold Service 5 s) > Test Mode",
+      "Pick the test and stage"
+     ],
+     "exit": "Press Done, or 30-minute timeout",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD82D1-1E-EN_09162021.pdf",
+     "page": 8
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Restore HVAC defaults.",
+     "steps": [
+      "Service menu > Restore Defaults > Restore HVAC Defaults"
+     ],
+     "exit": "Done",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/18-HD82D1-1E-EN_09162021.pdf",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "trane-xl624",
+   "brand": "trane",
+   "brandName": "Trane",
+   "series": "XL624 Touchscreen Comfort Control",
+   "prefixes": [
+    "TCONT624"
+   ],
+   "face": [
+    "TRANE",
+    "OUTSIDE",
+    "MENU",
+    "SCHED",
+    "MODE",
+    "FAN"
+   ],
+   "look": "Rectangular touchscreen programmable thermostat with Menu, Next and Select keys.",
+   "label": "Model number is on the back of the control.",
+   "modes": [
+    {
+     "name": "Installer settings",
+     "purpose": "Equipment type, sensors, accessories, comfort settings (stage deltas, dehumidify, HP warm air discharge, stage-up timer).",
+     "steps": [
+      "Press Menu, then Next until Service shows",
+      "Press and hold Select 5 seconds until Installer Settings shows",
+      "Press Select to enter; press Done after each change to save"
+     ],
+     "exit": "Done / Home",
+     "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-HD45D1-7_04012016",
+     "page": 33
+    },
+    {
+     "name": "System test (Test Mode)",
+     "purpose": "Tests operation with no staging waits and no minimum on/off times; countdown shows time left.",
+     "steps": [
+      "Menu > Next to Service > hold Select 5 s",
+      "Press Next until Test Mode, then Select",
+      "Start the test you need"
+     ],
+     "exit": "Press Done, or 30-minute timeout",
+     "warnings": [
+      "Minimum on/off times are disabled during test"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-HD45D1-7_04012016",
+     "page": 35
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Restore Defaults from the Installer Settings list.",
+     "steps": [
+      "Enter Installer Settings (Menu > Service, hold Select 5 s)",
+      "Press Next to Restore Defaults and confirm"
+     ],
+     "exit": "Done",
+     "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-HD45D1-7_04012016",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "id": "trane-xr401-xr402",
+   "brand": "trane",
+   "brandName": "Trane",
+   "series": "XR401 / XR402 Comfort Control",
+   "prefixes": [
+    "TCONT401",
+    "TCONT402"
+   ],
+   "face": [],
+   "look": "Rectangular push-button programmable thermostat with segment LCD and MODE, FAN and arrow keys.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (ISU)",
+     "purpose": "Step-through installer setup of system type, stages, fan, dual fuel and other options.",
+     "steps": [
+      "Set system MODE to OFF",
+      "Set FAN to AUTO",
+      "Press and hold MODE and UP arrow together",
+      "Use UP/DOWN to change each choice"
+     ],
+     "exit": "Press and hold MODE and FAN together; wait at least 5 seconds after saving (step 99 SA) before removing power",
+     "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-HD29D2-4_04012006",
+     "page": 5
+    },
+    {
+     "name": "System test (Manual Test Mode)",
+     "purpose": "Verifies each load output.",
+     "steps": [
+      "Set MODE to OFF and FAN to AUTO",
+      "Press and hold MODE and DOWN arrow together",
+      "Step through the outputs with MODE or FAN"
+     ],
+     "exit": "Times out 1 minute after the last key press",
+     "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-HD29D2-4_04012006",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "trane-link-ux360",
+   "brand": "trane",
+   "brandName": "Trane",
+   "series": "Link UX360 Smart Thermostat (with SC360 System Controller)",
+   "prefixes": [
+    "THUI2360",
+    "TSYS2C60"
+   ],
+   "face": [
+    "HOLDING PERMANENTLY",
+    "HOLD TEMP",
+    "ALLERGY",
+    "SYSTEM IDLE",
+    "MENU"
+   ],
+   "look": "Color touch screen user interface for the Trane Link (CAN bus) communicating system, paired with the SC360 system controller.",
+   "label": "Model number is on the back of the UX360; SC360 has its own label.",
+   "modes": [
+    {
+     "name": "Installer configuration (Technician Access)",
+     "purpose": "Configuration of general system, climate control, SC360 and zoning; dealer code and restores.",
+     "steps": [
+      "Open Technician Access on the UX360",
+      "Go to Configuration (e.g. Climate Control > SC360 System Controller)"
+     ],
+     "exit": "Back / Home",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/CNTR-SVN001A-EN_12142025.pdf",
+     "page": 15
+    },
+    {
+     "name": "System test (Test Modes)",
+     "purpose": "Test blower by CFM, compressor cool/heat by % demand, indoor heat stages, charge mode cooling, check charge heating, pump-down cooling/heating.",
+     "steps": [
+      "Open Test Modes from Technician Access",
+      "Select a test and press Start"
+     ],
+     "exit": "Stop the test",
+     "warnings": [
+      "Use the outdoor unit Service Facts subcooling tables / pressure curves for charging"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/CNTR-SVN001A-EN_12142025.pdf",
+     "page": 19
+    },
+    {
+     "name": "Diagnostics / alert history",
+     "purpose": "Current alerts and alerts cleared in the last 30 days with possible causes.",
+     "steps": [
+      "Menu > System Info > Alerts"
+     ],
+     "exit": "Back",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/CNTR-SVN001A-EN_12142025.pdf",
+     "page": 21
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Full Restore (all user and installer settings) or Partial Restore (HVAC configuration only; keeps zoning, sensors, user settings).",
+     "steps": [
+      "Technician Access > Configuration > General",
+      "Choose Full Restore or Partial Restore"
+     ],
+     "exit": "Reconfigure as needed",
+     "source": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/CNTR-SVN001A-EN_12142025.pdf",
+     "page": 11
+    }
+   ],
+   "notes": "Trane Diagnostics mobile app also connects to Link systems."
+  },
+  {
+   "id": "trane-nexia-tzemt500",
+   "brand": "trane",
+   "brandName": "Trane",
+   "series": "Nexia Home Energy Management Thermostat (TZEMT500)",
+   "prefixes": [
+    "TZEMT500"
+   ],
+   "face": [],
+   "look": "Rectangular thermostat with LCD and a row of buttons under the screen (MENU plus soft keys).",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings",
+     "purpose": "Mechanical/system settings, remote sensors, staging deltas and other hidden installer options.",
+     "steps": [
+      "Press MENU twice to reach the Menu Selection screen",
+      "Press and hold the two middle buttons about 3–4 seconds until Installer Settings shows",
+      "Scroll and Select the setting group"
+     ],
+     "exit": "Press Done until the home screen returns",
+     "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-HD44D1-3_02012012",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "trane-tcont800-900",
+   "brand": "trane",
+   "brandName": "Trane",
+   "series": "TCONT800 / TCONT802 / TCONT803 Touch Screen and TCONT900 Comfort Control",
+   "prefixes": [
+    "TCONT800",
+    "TCONT802",
+    "TCONT803",
+    "TCONT900"
+   ],
+   "face": [],
+   "look": "Touch screen programmable comfort control with three blank keys along the bottom of the screen.",
+   "label": "Model number is on the back of the control.",
+   "modes": [
+    {
+     "name": "Installer setup (ISU)",
+     "purpose": "Installer Setup numbers for system type, fan, stages, changeover, recovery and more.",
+     "steps": [
+      "Press and release the SYSTEM key",
+      "Press and hold the two blank keys on either side of the center blank key about 5 seconds until the screen changes",
+      "Use the arrows to step through ISU numbers and change settings"
+     ],
+     "exit": "Press DONE",
+     "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-HD25D18-3_09012008",
+     "page": 6
+    },
+    {
+     "name": "System test (Installer System Test)",
+     "purpose": "Tests heat, cool, fan and Em heat outputs with compressor minimum off-time bypassed.",
+     "steps": [
+      "Enter Installer Setup",
+      "Press the DOWN arrow to jump to the test selections",
+      "Choose the test to run"
+     ],
+     "exit": "DONE",
+     "warnings": [
+      "Compressor minimum off-time is bypassed — avoid cycling the compressor quickly"
+     ],
+     "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-HD25D18-3_09012008",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "trane-xr302-303",
+   "brand": "trane",
+   "brandName": "Trane",
+   "series": "XR302 / XR303 Touchscreen Thermostat",
+   "prefixes": [
+    "TCONT302",
+    "TCONT303"
+   ],
+   "face": [],
+   "look": "Small touchscreen programmable thermostat.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Installer Configuration menu)",
+     "purpose": "Numbered installer screens; reference number shows top right.",
+     "steps": [
+      "From the home screen press Menu",
+      "Touch and hold the Installer Config key 5 seconds",
+      "Step through the numbered screens and change values"
+     ],
+     "exit": "Done / home",
+     "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-HD48D1-1C-EN_12172020.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "trane-xr202-203",
+   "brand": "trane",
+   "brandName": "Trane",
+   "series": "XR202 / XR203 Programmable Thermostat",
+   "prefixes": [
+    "TCONT202",
+    "TCONT203"
+   ],
+   "face": [],
+   "look": "Push-button programmable thermostat with segment LCD and Menu, Next and Back keys.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Installer Menu)",
+     "purpose": "Every installer option, starting at item 05.",
+     "steps": [
+      "Press and hold the Menu button 8 seconds",
+      "Display shows item 05; use Next / Back to move, arrows to change"
+     ],
+     "exit": "Press Menu / wait to return home",
+     "source": "https://elibrary.tranetechnologies.com/public/trane-history/Literature/Installation/18-HD50D1-1D-EN_12172020.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "lennox-icomfort-s30-e30",
+   "brand": "lennox",
+   "brandName": "Lennox",
+   "series": "iComfort S30 / E30 Smart Thermostat",
+   "prefixes": [
+    "19V30",
+    "20A65",
+    "17H17",
+    "12X99",
+    "S30",
+    "E30"
+   ],
+   "face": [
+    "LENNOX",
+    "INSIDE",
+    "HEAT TO",
+    "COOL TO",
+    "OUTSIDE",
+    "AWAY"
+   ],
+   "look": "Large glass color touch screen (HD display) on a magnetic mount, paired with a Smart Hub mounted near the indoor unit.",
+   "label": "Model/catalog number is on the back of the HD display and on the Smart Hub label.",
+   "modes": [
+    {
+     "name": "Installer setup (Dealer Control Center)",
+     "purpose": "Equipment settings, add/remove 24 V equipment and accessories, reset/re-configure equipment, tests, diagnostics, notifications, installation report and system information.",
+     "steps": [
+      "From home: Menu > Settings > Advanced Settings > View Dealer Control Center",
+      "Touch Proceed",
+      "Pick Equipment, Tests, Diagnostics, Notifications, Installation Report or Information"
+     ],
+     "exit": "Touch Exit to go to the home screen (Dave Lennox icon top left returns to the Dealer Control Center)",
+     "source": "https://www.lennox.com/dA/932561fae6/507686-06c.pdf",
+     "page": 18
+    },
+    {
+     "name": "System test (Tests)",
+     "purpose": "Verify airflow per zone, then automated tests (unattended; report goes to LennoxPros) or manual tests with results beside each item.",
+     "steps": [
+      "Dealer Control Center > Tests",
+      "Check/adjust Verify Airflow Per Zone CFMs and touch Continue",
+      "Select Test Mode: Automated or Manual, then Apply",
+      "Manual: results show next to each item; Continue to the next set, Done when finished"
+     ],
+     "exit": "Left arrow back to the Dealer Control Center",
+     "source": "https://www.lennox.com/dA/932561fae6/507686-06c.pdf",
+     "page": 28
+    },
+    {
+     "name": "Diagnostics / alert history (Diagnostics & Notifications)",
+     "purpose": "Live diagnostics of each communicating component; Notifications lists active and cleared alert codes — codes that need manual clearing are cleared only here.",
+     "steps": [
+      "Dealer Control Center > Diagnostics: start diagnostics and watch each component (Stop pauses)",
+      "Dealer Control Center > Notifications to review active and cleared alert codes"
+     ],
+     "exit": "Left arrow back, then Exit",
+     "source": "https://www.lennox.com/dA/932561fae6/507686-06c.pdf",
+     "page": 3
+    },
+    {
+     "name": "Reset / re-configure equipment",
+     "purpose": "Reset all equipment and reconfigure; restart the thermostat.",
+     "steps": [
+      "Menu > Settings > Advanced Settings > View Dealer Control Center > Equipment > Reset > Re-configure"
+     ],
+     "exit": "System re-commissions",
+     "source": "https://www.lennox.com/dA/362e5e320f/507536-08d.pdf",
+     "page": 19
+    }
+   ],
+   "notes": "Smart Hub push button: hold about 5–6 s to reboot; field test mode on the hub is also entered with its push button (see guide)."
+  },
+  {
+   "id": "lennox-icomfort-m30",
+   "brand": "lennox",
+   "brandName": "Lennox",
+   "series": "iComfort M30 Smart Thermostat (24 V)",
+   "prefixes": [
+    "15Z69",
+    "M30"
+   ],
+   "face": [
+    "LENNOX",
+    "INSIDE",
+    "HEAT-TO",
+    "COOL-TO",
+    "OUTSIDE",
+    "AWAY",
+    "MODE/SCHEDULES"
+   ],
+   "look": "Color touch screen Wi-Fi thermostat for conventional 24 V equipment (4H/2C).",
+   "label": "Catalog number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Advanced settings)",
+     "purpose": "Commissioning at first power-up, then advanced settings: terminal settings (humidify/dehumidify, O/B), balance point, lockouts, staging and more.",
+     "steps": [
+      "At first power-up the installer setup screens run automatically",
+      "Later: Menu > Settings > Advanced Settings"
+     ],
+     "exit": "Back arrow to home",
+     "source": "https://www.lennox.com/dA/ead0eeac58/507739-02d.pdf",
+     "page": 14
+    },
+    {
+     "name": "System test (System Test Mode)",
+     "purpose": "Turns each relay output (G, Y1, Y2, W stages, emergency heat) on and off by hand.",
+     "steps": [
+      "From the installer settings menu select System Test Mode",
+      "Confirm the pop-up (all equipment stops)",
+      "Touch OFF next to an output to switch it ON; touch again to turn it off"
+     ],
+     "exit": "Touch the left arrow (<)",
+     "source": "https://www.lennox.com/dA/ead0eeac58/507739-02d.pdf",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "id": "lennox-s40-e40-m40-l40",
+   "brand": "lennox",
+   "brandName": "Lennox",
+   "series": "S40 / E40 / M40 / L40 Smart Thermostat",
+   "prefixes": [
+    "S40",
+    "E40",
+    "M40",
+    "L40"
+   ],
+   "face": [
+    "LENNOX"
+   ],
+   "look": "Color touch screen smart thermostat (S40/E40 communicating, M40/L40 24 V) set up on the wall or with the Lennox Smart Tech app.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Service Support Center / Dealer Service Center)",
+     "purpose": "Notifications, equipment settings, information, tests, diagnostics, installation report and app connection.",
+     "steps": [
+      "From home: Menu > Settings > Advanced Settings > View Support Service Control Center",
+      "Or scan the QR code and use the Lennox Smart Tech app"
+     ],
+     "exit": "Left arrow back to home",
+     "source": "https://www.lennox.com/dA/af9d13bdad/508808-01b.pdf",
+     "page": 17
+    },
+    {
+     "name": "System test (Tests)",
+     "purpose": "Manual tests of installed hardware with results next to each item.",
+     "steps": [
+      "Service Center > Tests",
+      "Deselect any items you don't want, run the set, Continue to the next set"
+     ],
+     "exit": "Done, then the left arrow",
+     "source": "https://www.lennox.com/dA/af9d13bdad/508808-01b.pdf",
+     "page": 24
+    },
+    {
+     "name": "Diagnostics",
+     "purpose": "Runs indoor and outdoor communicating components and shows their live data.",
+     "steps": [
+      "Service Center > Diagnostics",
+      "Start diagnostics; Stop pauses"
+     ],
+     "exit": "Left arrow back",
+     "source": "https://www.lennox.com/dA/af9d13bdad/508808-01b.pdf",
+     "page": 24
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Factory reset or restart of the thermostat.",
+     "steps": [
+      "Settings > Advanced Settings > View Support Service Control Center > Equipment Settings > Reset",
+      "Choose Factory Reset (or Restart Thermostat)"
+     ],
+     "exit": "Thermostat restarts",
+     "source": "https://www.lennox.com/dA/af9d13bdad/508808-01b.pdf",
+     "page": 37
+    }
+   ],
+   "notes": "Temporary Advanced Diagnostics Access (Remote In) lets a dealer connect remotely; homeowner can cancel the session."
+  },
+  {
+   "id": "lennox-icomfort-wifi",
+   "brand": "lennox",
+   "brandName": "Lennox",
+   "series": "iComfort Wi-Fi Thermostat",
+   "prefixes": [
+    "10F81",
+    "Y0349"
+   ],
+   "face": [
+    "LENNOX"
+   ],
+   "look": "Color touch screen Wi-Fi thermostat with a Lennox logo at the bottom right of the face.",
+   "label": "Catalog number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup / alerts (dealer screens)",
+     "purpose": "Dealer control screens including the Alerts tab with active and cleared alert codes.",
+     "steps": [
+      "Press and hold the Lennox logo at the bottom right of the thermostat for 5 seconds",
+      "Follow the prompts; open the Alerts tab to review active and cleared codes"
+     ],
+     "exit": "Back out to the home screen",
+     "source": "https://www.lennox.com/dA/932561fae6/507686-06c.pdf",
+     "page": 105
+    }
+   ]
+  },
+  {
+   "id": "lennox-comfortsense-5500-7500",
+   "brand": "lennox",
+   "brandName": "Lennox",
+   "series": "ComfortSense 5500 / 7500 Touchscreen Thermostat",
+   "prefixes": [
+    "13H13",
+    "13H14",
+    "17G74",
+    "CS5500",
+    "CS7500"
+   ],
+   "face": [
+    "LENNOX",
+    "INSIDE",
+    "HEAT-TO",
+    "COOL-TO",
+    "OUTSIDE",
+    "AWAY"
+   ],
+   "look": "Touchscreen programmable thermostat with a menu-driven color/mono touch display.",
+   "label": "Catalog number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings",
+     "purpose": "System setup, residual cool, deadband, smooth set recovery, contact info, stage differential, temperature offset, compressor protect, reminders, reset, energy-saving default and system test.",
+     "steps": [
+      "Touch Menu on the home screen",
+      "Touch and hold Settings until the installer settings notice appears",
+      "Touch Confirm"
+     ],
+     "exit": "Touch < until home",
+     "source": "https://www.lennox.com/dA/e9b74c315e/507501-02a.pdf",
+     "page": 10
+    },
+    {
+     "name": "System test (System Test Mode)",
+     "purpose": "Switches each output (fan, cooling, heating, emergency heat stages) on and off.",
+     "steps": [
+      "Installer settings > System Test Mode",
+      "Confirm that equipment will stop",
+      "Touch OFF beside an output to turn it ON; touch again to turn off"
+     ],
+     "exit": "Touch the left arrow (<)",
+     "source": "https://www.lennox.com/dA/a5cead9787/507504-02b.pdf",
+     "page": 33
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Reset Settings erases all programming and installer settings.",
+     "steps": [
+      "Installer settings > Reset Settings",
+      "Read the message and confirm"
+     ],
+     "exit": "Thermostat restarts at setup",
+     "warnings": [
+      "Erases installer settings too — last resort"
+     ],
+     "source": "https://www.lennox.com/dA/e9b74c315e/507501-02a.pdf",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "allied-comfort-sync-a3",
+   "brand": "allied",
+   "brandName": "Armstrong Air / AirEase / Ducane",
+   "series": "Comfort Sync A3 Ultra Smart Thermostat",
+   "prefixes": [
+    "A3HDDISPLAY",
+    "A3SMARTHUB"
+   ],
+   "face": [
+    "COMFORT SYNC",
+    "INSIDE",
+    "HEAT-TO",
+    "COOL-TO",
+    "OUTSIDE",
+    "AWAY"
+   ],
+   "look": "Glass color touch screen HD display with a separate Smart Hub near the indoor unit (Allied's version of the Lennox S30 platform).",
+   "label": "Model is on the back of the HD display and on the Smart Hub.",
+   "modes": [
+    {
+     "name": "Installer setup (Dealer Control Center)",
+     "purpose": "Equipment parameters (heat pump, AC, air handler, furnace, zoning), utilities, tests, diagnostics, notifications and information.",
+     "steps": [
+      "Menu > Settings > Advanced Settings > View Dealer Control Center",
+      "Or use the Comfort Sync dealer mobile app (remote-in)"
+     ],
+     "exit": "Exit to home",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_THERMOSTAT_COMFORTSYNC-A3_INSTALLATIONMANUALpdf",
+     "page": 48
+    },
+    {
+     "name": "System test (Tests)",
+     "purpose": "Verify airflow per zone, then manual or automatic test of each component with results shown.",
+     "steps": [
+      "Dealer Control Center > Tests",
+      "Check airflow per zone, Continue",
+      "Choose manual or automatic test; Continue through each set, Done when finished"
+     ],
+     "exit": "Left arrow back to the Dealer Control Center",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_THERMOSTAT_COMFORTSYNC-A3_INSTALLATIONMANUALpdf",
+     "page": 45
+    },
+    {
+     "name": "Diagnostics / alert history",
+     "purpose": "Notifications list alerts; codes needing manual clearing are cleared only in the Dealer Control Center.",
+     "steps": [
+      "Dealer Control Center > Notifications"
+     ],
+     "exit": "Back",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_THERMOSTAT_COMFORTSYNC-A3_INSTALLATIONMANUALpdf",
+     "page": 5
+    },
+    {
+     "name": "Reset to factory settings (Utilities)",
+     "purpose": "Restart Smart Hub, re-configure system, reset HVAC equipment, factory reset thermostat or Smart Hub.",
+     "steps": [
+      "In the Dealer Control Center open the Utilities options",
+      "Pick Restart Smart Hub, Re-configure System, Reset HVAC Equipment, Factory Reset Thermostat or Factory Reset Smart Hub"
+     ],
+     "exit": "System restarts / re-commissions",
+     "source": "https://s7d9.scene7.com/is/content/AlliedAir/FLAGSHIP_THERMOSTAT_COMFORTSYNC-A3_INSTALLATIONMANUALpdf",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "id": "daikin-one-plus-touch",
+   "brand": "daikin",
+   "brandName": "Daikin",
+   "series": "Daikin One+ / Daikin One Touch Smart Thermostat",
+   "prefixes": [
+    "DTSTONE",
+    "DTSTONEADA",
+    "DTSTTOU"
+   ],
+   "face": [
+    "DAIKIN"
+   ],
+   "look": "Color touch screen smart thermostat (One+ is larger, One Touch smaller) with a settings icon at the top left of the home screen.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Begin set-up / Dealer Edit)",
+     "purpose": "Five-step installer wizard: equipment setup, accessories, personalization, system optimization; returns to advanced installer screens after commissioning.",
+     "steps": [
+      "First power-up: pick language, equipment type (Unitary default) and tap Begin set-up",
+      "Later: tap the settings icon at the top left of the main screen",
+      "Scroll to the bottom and select Dealer Edit",
+      "Select Continue and enter the 4-digit PIN (shown in the reference guide)"
+     ],
+     "exit": "Complete set-up",
+     "source": "https://daikinac.com/docs/default-source/daikin-one-/pm-one-st1.pdf",
+     "page": 58
+    },
+    {
+     "name": "System test (System Optimization > System Test)",
+     "purpose": "Required commissioning test for inverter outdoor units; checks settings and function and clears E11.",
+     "steps": [
+      "Dealer Edit > System Optimization > System Test",
+      "Enter line set length, line sizes and weighed-in charge if prompted",
+      "Verify service valves are open, tap Run Test",
+      "Wait 10–15 minutes until 'test running' clears and E11 clears on the outdoor display"
+     ],
+     "exit": "Ends automatically",
+     "source": "https://daikinac.com/docs/default-source/daikin-one-/pm-one-st1.pdf",
+     "page": 49
+    },
+    {
+     "name": "Charge mode",
+     "purpose": "Runs the system at full capacity about one hour to verify/top off charge.",
+     "steps": [
+      "System Optimization > Charge Mode > Run Test",
+      "Charge per the equipment installation manual while monitoring"
+     ],
+     "exit": "Select Stop, or ends after about 1 hour",
+     "warnings": [
+      "Follow the equipment installation manual for charging"
+     ],
+     "source": "https://daikinac.com/docs/default-source/daikin-one-/pm-one-st1.pdf",
+     "page": 50
+    },
+    {
+     "name": "Diagnostics / fault history (Error History & Status)",
+     "purpose": "Recent equipment and system errors with code, equipment, description and timestamp; Status shows live equipment data.",
+     "steps": [
+      "Dealer Edit > System Optimization > Error History",
+      "System Optimization > Status for operating data"
+     ],
+     "exit": "Back",
+     "source": "https://daikinac.com/docs/default-source/daikin-one-/pm-one-st1.pdf",
+     "page": 52
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Factory reset link on the setup screen.",
+     "steps": [
+      "On the setup welcome screen open Setup Options",
+      "Select factory reset"
+     ],
+     "exit": "Setup restarts",
+     "source": "https://daikinac.com/docs/default-source/daikin-one-/pm-one-st1.pdf",
+     "page": 30
+    }
+   ],
+   "notes": "Temperature calibration: System Optimization > Calibration (stat must be OFF, ±7°F)."
+  },
+  {
+   "id": "rheem-econet-smart-thermostat",
+   "brand": "rheem",
+   "brandName": "Rheem / Ruud",
+   "series": "EcoNet Smart Thermostat",
+   "prefixes": [
+    "RETST800SYS",
+    "UETST800SYS",
+    "RUETST800SYS",
+    "RETST700SYS",
+    "ETST700SYS"
+   ],
+   "face": [
+    "MENU",
+    "COOLING TO"
+   ],
+   "look": "Color touch screen thermostat with a Menu icon at the bottom left and a motion sensor that wakes the screen.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (contractor settings)",
+     "purpose": "Equipment settings for furnace, AC/HP, air handler and thermostat (offsets, airflow, lockouts, LED orientation, float switch action…).",
+     "steps": [
+      "Tap Menu (bottom left) > Settings",
+      "Tap and hold Installer",
+      "Pick Furnace, AC/HP, Air Handler or Thermostat"
+     ],
+     "exit": "BACK to the home screen",
+     "warnings": [
+      "For a qualified HVAC contractor only"
+     ],
+     "source": "https://media.rheem.com/media/uploads/iat/sites/36/2023/02/RHM5429.1_Rheem_UserGuide_NA-r3-Combined.pdf",
+     "page": 28
+    },
+    {
+     "name": "Diagnostics / alarm history (Service)",
+     "purpose": "Current alarms, history of the last eight alerts/alarms with time, service alerts, contractor contact and equipment info.",
+     "steps": [
+      "Tap Menu > Service",
+      "Open Current or History"
+     ],
+     "exit": "BACK",
+     "source": "https://media.rheem.com/media/uploads/iat/sites/36/2023/02/RHM5429.1_Rheem_UserGuide_NA-r3-Combined.pdf",
+     "page": 19
+    },
+    {
+     "name": "Humidifier test",
+     "purpose": "Forces the humidifier on to check it.",
+     "steps": [
+      "Raise the humidify set point to TEST",
+      "Select Humidify during Heat/Fan, then turn on continuous fan"
+     ],
+     "exit": "Set the humidify set point back",
+     "source": "https://media.rheem.com/media/uploads/iat/sites/36/2023/02/RHM5429.1_Rheem_UserGuide_NA-r3-Combined.pdf",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "id": "bosch-bcc100-bcc110",
+   "brand": "bosch",
+   "brandName": "Bosch",
+   "series": "Bosch Connected Control BCC100 / BCC110",
+   "prefixes": [
+    "BCC100",
+    "BCC110"
+   ],
+   "face": [],
+   "look": "Touch screen Wi-Fi thermostat with Up/Down keys on screen.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Advanced Settings > Installer Access)",
+     "purpose": "Installer-only settings and action codes: ST stage temp, EHK electric heat kit, HC humidity calibration, HSD humidity hysteresis, SC sensor calibration, IS initial setup.",
+     "steps": [
+      "Main Menu > Advanced Settings > Installer Access",
+      "Enter professional access code 1886",
+      "Enter the action code for the job (e.g. IS to rerun initial setup)"
+     ],
+     "exit": "Back to home",
+     "codes": [
+      {
+       "n": "1886",
+       "what": "Professional access code"
+      },
+      {
+       "n": "IS",
+       "what": "Rerun initial setup"
+      },
+      {
+       "n": "ST",
+       "what": "Stage temperature"
+      },
+      {
+       "n": "EHK",
+       "what": "Electric heat kit settings"
+      },
+      {
+       "n": "HC",
+       "what": "Humidity calibration"
+      },
+      {
+       "n": "HSD",
+       "what": "Humidity hysteresis"
+      },
+      {
+       "n": "SC",
+       "what": "Temperature sensor calibration"
+      }
+     ],
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/controls/bcc100-110_advanced_settings_guide_en_10.2025.pdf",
+     "page": 23
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Returns the thermostat to initial factory settings.",
+     "steps": [
+      "Menu > Advanced Settings > Factory Reset",
+      "Select Yes to confirm"
+     ],
+     "exit": "Initial setup restarts",
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/installation-manuals/controls/bcc100-110_advanced_settings_guide_en_10.2025.pdf",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "id": "bosch-bcc50",
+   "brand": "bosch",
+   "brandName": "Bosch",
+   "series": "Bosch Connected Control BCC50",
+   "prefixes": [
+    "BCC50"
+   ],
+   "face": [],
+   "look": "Round-cornered touch screen Wi-Fi thermostat with a scroll wheel for values.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Advanced Settings)",
+     "purpose": "Heating & cooling timing (fan delays, min run, anti short cycle, deadbands), Installer Access settings and device log.",
+     "steps": [
+      "Click Advanced Settings",
+      "Enter the Professional Access Code 1886",
+      "Open Heating & Cooling or Installer Access; use the scroll wheel to change values"
+     ],
+     "exit": "Back to home",
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/service/technical_guides/bcc50_user_guide.pdf",
+     "page": 17
+    },
+    {
+     "name": "Diagnostics (Device Log)",
+     "purpose": "Log of set point changes, holds and other events.",
+     "steps": [
+      "Advanced Settings > Log"
+     ],
+     "exit": "Back",
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/service/technical_guides/bcc50_user_guide.pdf",
+     "page": 20
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Restores the device to factory settings.",
+     "steps": [
+      "Advanced Settings (code 1886) > Factory Reset",
+      "Confirm"
+     ],
+     "exit": "Setup restarts",
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/service/technical_guides/bcc50_user_guide.pdf",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "id": "bosch-communicating-tstbt4h2cp",
+   "brand": "bosch",
+   "brandName": "Bosch",
+   "series": "Bosch Communicating Thermostat TSTBT4H2CP (T-400)",
+   "prefixes": [
+    "TSTBT4H2CP",
+    "TSTBT4H2CPMA",
+    "TSTBT4H2CPHMA"
+   ],
+   "face": [],
+   "look": "Rectangular push-button thermostat with MENU, NEXT, ENTER and a blank CANCEL button.",
+   "label": "Model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (Tech Setup menu)",
+     "purpose": "Equipment type and installer options (some set automatically by the equipment or zoning panel).",
+     "steps": [
+      "Press and hold ENTER for 4 seconds until the first feature shows",
+      "NEXT cycles options for a feature; up/down changes the value",
+      "MENU goes to the next menu item"
+     ],
+     "exit": "ENTER saves and exits; the blank (CANCEL) button exits without saving the last change",
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-controls-accessories/disc-201307231711380_iom_t-400_t-stat_0613_6720220387_us.pdf",
+     "page": 11
+    },
+    {
+     "name": "Diagnostics / fault codes",
+     "purpose": "Service messages and fault codes sent from Bosch/Florida Heat Pump equipment over the communicating terminal.",
+     "steps": [
+      "See Displaying Equipment Service Messages and Fault Codes in the manual"
+     ],
+     "exit": "Home",
+     "source": "https://www.bosch-homecomfort.com/us/media/country_pool/documents/discontinued-products/discontinued-controls-accessories/disc-201307231711380_iom_t-400_t-stat_0613_6720220387_us.pdf",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "id": "goodman-ctk04-comfortnet",
+   "brand": "goodman",
+   "brandName": "Goodman / Amana",
+   "series": "ComfortNet CTK04 Communicating Thermostat",
+   "prefixes": [
+    "CTK04",
+    "CTK04AE"
+   ],
+   "face": [
+    "HOME",
+    "FAN",
+    "SYSTEM",
+    "MENU",
+    "INDOOR",
+    "OUTDOOR",
+    "STATUS",
+    "SET TO"
+   ],
+   "look": "Color touch screen with HOME, FAN, SYSTEM and MENU tabs across the top and INDOOR/OUTDOOR/STATUS readouts (Honeywell-built ComfortNet control).",
+   "label": "Date code (installer password) and model are printed on the back of the thermostat; the date code also shows under MENU > EQUIPMENT STATUS.",
+   "modes": [
+    {
+     "name": "Installer options (ISU)",
+     "purpose": "Create Setup, View/Edit Current Setup (numbered ISU functions), Installer Test, Data Logs, Wireless Device Manager and Advanced Options.",
+     "steps": [
+      "Press MENU and scroll down to INSTALLER OPTIONS",
+      "Enter the date code (password) printed on the back of the thermostat or shown under MENU > EQUIPMENT STATUS",
+      "Choose CREATE SETUP or VIEW/EDIT CURRENT SETUP"
+     ],
+     "exit": "Press DONE / HOME",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-CHTSTAT03-4A.pdf",
+     "page": 12
+    },
+    {
+     "name": "System test (Installer Test)",
+     "purpose": "Quick check of heat, cool, fan and thermostat operation; minimum off timers are ignored.",
+     "steps": [
+      "MENU > INSTALLER OPTIONS (enter date code)",
+      "Press INSTALLER TEST and pick the system to test"
+     ],
+     "exit": "DONE",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-CHTSTAT03-4A.pdf",
+     "page": 12
+    },
+    {
+     "name": "Diagnostics / fault history",
+     "purpose": "Equipment fault history (clearable) plus Alerts Log and User Interactions Log.",
+     "steps": [
+      "MENU > INSTALLER OPTIONS > DATA LOGS > ALERTS LOG",
+      "Installer options also include Diagnostics: equipment fault history with a clear option"
+     ],
+     "exit": "DONE",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-CHTSTAT03-4A.pdf",
+     "page": 21
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Restore factory defaults (or load setup from USB).",
+     "steps": [
+      "MENU > INSTALLER OPTIONS > ADVANCED OPTIONS",
+      "Choose restore factory defaults"
+     ],
+     "exit": "Thermostat restarts",
+     "source": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-CHTSTAT03-4A.pdf",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "york-hx3",
+   "brand": "york",
+   "brandName": "York / Coleman / Luxaire",
+   "series": "Hx 3 Touch Screen Thermostat",
+   "prefixes": [
+    "S1THXU430W"
+   ],
+   "face": [
+    "SETTINGS",
+    "COOL TO"
+   ],
+   "look": "Color touch screen thermostat showing room temperature, set point with COOL TO / HEAT TO and a Settings icon.",
+   "label": "Model S1-THXU430W is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Settings / Advanced settings",
+     "purpose": "Settings screen with Comfort, General (Advanced Settings, PIN, time/date), System (Status, Log, Filter, Software), Service, Schedule and Away icons.",
+     "steps": [
+      "On the home screen tap the Settings icon",
+      "Tap General > Advanced Settings for installer-level settings",
+      "Tap System > Status or Log for operating status and event log"
+     ],
+     "exit": "Swipe back to the home screen",
+     "source": "https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/I_IMGNgHoDTVlY~He3I8Iw/content",
+     "page": 11
+    },
+    {
+     "name": "Dealer remote access",
+     "purpose": "Homeowner grants the dealer access in the Hx app so the dealer can view the system and diagnose issues; system logs can be emailed to the dealer.",
+     "steps": [
+      "In the Hx Thermostat app: Settings > Dealer > grant access",
+      "System info > System logs to email logs"
+     ],
+     "exit": "Revoke access in the app when done",
+     "source": "https://docs.johnsoncontrols.com/ductedsystems/api/khub/documents/I_IMGNgHoDTVlY~He3I8Iw/content",
+     "page": 35
+    }
+   ],
+   "notes": "Only the user manual was found on the manufacturer's site; installer setup details are not in it."
+  }
+ ]
+}

@@ -105,7 +105,7 @@ GOOD = re.compile(r"(shareddocs\.com|hvacpartners\.com|carrier\.com|bryant\.com|
 KINDS = {"install","service","service_facts","product_data","owner","wiring","parts"}
 clean = lambda x: re.sub(r"[\s\-/.]+", "", str(x).upper())
 # Manufacturers' own folders on shared storage hosts (allowed by path, never the whole host)
-ALLOW_PATH = re.compile(r"^https://(assets|downloads)\.ctfassets\.net/(sj902orc9wh4|a3qyhfznts9y)/|^https://s3-us-west-2\.amazonaws\.com/catsy\.782/|^https://s3\.amazonaws\.com/AWSProd/sites/raypakcom/|^https://cdn\.shopify\.com/s/files/1/0658/1341/|^https://storage\.googleapis\.com/support-kms-prod/")
+ALLOW_PATH = re.compile(r"^https://(assets|downloads)\.ctfassets\.net/(sj902orc9wh4|a3qyhfznts9y)/|^https://s3-us-west-2\.amazonaws\.com/catsy\.782/|^https://s3\.amazonaws\.com/AWSProd/sites/raypakcom/|^https://cdn\.shopify\.com/s/files/1/0658/1341/|^https://storage\.googleapis\.com/support-kms-prod/|^https://support\.google\.com/googlenest/")
 lib, seen, rejected = [], set(), 0
 for path in sorted(glob.glob(os.path.join(ROOT, "data", "manuals_*.json"))):
     try:
@@ -393,3 +393,11 @@ try:
     _ml = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_ml)
     _ml.run(ROOT, GOOD, ALLOW_PATH, BAD_HOSTS)
 except Exception as e: print("PROBLEM: lineset", e)
+
+# ---- thermostat identification + installer/test modes: data/tstat_*.json -> app/tools/tstat.json ----
+try:
+    import importlib.util as _ilu
+    _sp = _ilu.spec_from_file_location('merge_tstat', os.path.join(ROOT, 'scripts', 'merge_tstat.py'))
+    _mt = _ilu.module_from_spec(_sp); _sp.loader.exec_module(_mt)
+    _mt.run(ROOT)
+except Exception as e: print("PROBLEM: tstat", e)

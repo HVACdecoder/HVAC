@@ -1,0 +1,3673 @@
+{
+ "thermostats": [
+  {
+   "id": "braeburn-premier-speedbar",
+   "brand": "braeburn",
+   "brandName": "Braeburn",
+   "series": "Premier / BlueLink SpeedBar (5020, 5220, 7300, 7305, 7500)",
+   "prefixes": [
+    "5020",
+    "5220",
+    "7300",
+    "7305",
+    "7500"
+   ],
+   "face": [
+    "RETURN",
+    "INSTRUCTIONS",
+    "HOLD",
+    "PROG",
+    "DAY/TIME",
+    "SYSTEM",
+    "FAN"
+   ],
+   "look": "White thermostat with a wide display and a curved up/down SpeedBar on the right; door over RETURN/INSTRUCTIONS keys.",
+   "label": "Model number on the back of the thermostat / label in the sub-base area.",
+   "modes": [
+    {
+     "name": "Installer settings",
+     "purpose": "Res/Comm profile, programming mode, system type, O/B, dual fuel, compressor delay, recovery, sensors.",
+     "steps": [
+      "Press and hold RETURN and INSTRUCTIONS together for 3 seconds",
+      "Release; the first installer setting shows",
+      "Change with the up/down part of the SpeedBar",
+      "NEXT (HOLD) / BACK (PROG) move between settings"
+     ],
+     "exit": "Press RETURN",
+     "codes": [
+      {
+       "n": "1",
+       "what": "Residential or Commercial profile"
+      },
+      {
+       "n": "2",
+       "what": "Programming mode: 7 PROG, 52 PROG, NO PROG"
+      },
+      {
+       "n": "4",
+       "what": "Temperature scale F/C"
+      },
+      {
+       "n": "5",
+       "what": "Auto changeover on/off"
+      },
+      {
+       "n": "6",
+       "what": "System type (11CONV, 22CONV, 1HD hydronic, HP heat pump …)"
+      },
+      {
+       "n": "12",
+       "what": "Reversing valve O or B"
+      },
+      {
+       "n": "13",
+       "what": "Fossil fuel (dual fuel) backup"
+      },
+      {
+       "n": "14",
+       "what": "Compressor power outage delay"
+      },
+      {
+       "n": "17",
+       "what": "Residual cooling fan"
+      },
+      {
+       "n": "19",
+       "what": "Adaptive recovery"
+      },
+      {
+       "n": "20",
+       "what": "Indoor remote sensor"
+      }
+     ],
+     "source": "https://braeburnonline.com/wp-content/uploads/2020/01/5020-Installer-WEB.pdf",
+     "page": 10
+    },
+    {
+     "name": "System testing",
+     "purpose": "Step-by-step heat/cool/fan check from normal operation.",
+     "steps": [
+      "Use SYSTEM to pick Heat, raise the setpoint above room and confirm heat",
+      "SYSTEM to Off, let heat shut down",
+      "SYSTEM to Cool, lower setpoint below room and confirm cooling"
+     ],
+     "exit": "Return to normal settings",
+     "warnings": [
+      "Compressor short-cycle protection delays cooling/heat-pump starts; the front reset button bypasses it but resets user settings (installer settings are kept)",
+      "Don't test Cool below 50 °F outdoor"
+     ],
+     "source": "https://braeburnonline.com/wp-content/uploads/2019/08/Braeburn-7300-7305-Installer-Guide.pdf",
+     "page": 15
+    },
+    {
+     "name": "Installer settings (7500 wireless)",
+     "purpose": "Same menu on the 7500.",
+     "steps": [
+      "Press and hold RETURN and INSTRUCTIONS together for 3 seconds",
+      "Release; the first installer setting shows"
+     ],
+     "exit": "Press RETURN",
+     "source": "https://braeburnonline.com/wp-content/uploads/2018/12/7500-Installer.pdf",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "braeburn-6425-touch",
+   "brand": "braeburn",
+   "brandName": "Braeburn",
+   "series": "Premier touchscreen 6425",
+   "prefixes": [
+    "6425"
+   ],
+   "face": [
+    "SYSTEM",
+    "CONFIG",
+    "FAN",
+    "PROG",
+    "HOLD",
+    "DAY/TIME"
+   ],
+   "look": "Touchscreen thermostat with TouchPads and a SpeedBar.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings",
+     "purpose": "Up to 3H/2C conventional or 4H/2C heat pump, humidity, sensors.",
+     "steps": [
+      "Touch and hold SYSTEM and CONFIG for 3 seconds",
+      "Release; the first installer setting shows",
+      "Change with the SpeedBar; NEXT / BACK move"
+     ],
+     "exit": "Touch RETURN",
+     "source": "https://braeburnonline.com/wp-content/uploads/2020/05/6425-Installer-Guide.pdf",
+     "page": 10
+    },
+    {
+     "name": "System testing",
+     "purpose": "Heat/cool check.",
+     "steps": [
+      "Use SYSTEM for Heat, raise setpoint; then Off; then Cool, lower setpoint"
+     ],
+     "exit": "Normal",
+     "warnings": [
+      "Compressor short-cycle protection delays cooling/heat-pump starts; the front reset button bypasses it but resets user settings (installer settings are kept)",
+      "Don't test Cool below 50 °F outdoor"
+     ],
+     "source": "https://braeburnonline.com/wp-content/uploads/2020/05/6425-Installer-Guide.pdf",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "id": "braeburn-builder-economy",
+   "brand": "braeburn",
+   "brandName": "Braeburn",
+   "series": "Builder / Economy (1030, 1230, 2030, 2230, 4030, 4235)",
+   "prefixes": [
+    "1030",
+    "1230",
+    "2030",
+    "2230",
+    "4030",
+    "4235"
+   ],
+   "face": [
+    "MENU"
+   ],
+   "look": "Small white digital thermostat with up/down buttons and a MENU button; slide switches on some models.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings menu",
+     "purpose": "F/C, stage differentials, compressor short cycle, setpoint limits, installer lock.",
+     "steps": [
+      "Press and hold MENU for 5 seconds",
+      "Release when the first installer setting shows",
+      "Use ▲ / ▼ to change; MENU moves to the next setting",
+      "If 0000 IL shows, enter the 4-digit installer lock code first"
+     ],
+     "exit": "Exits automatically after the last setting",
+     "codes": [
+      {
+       "n": "1",
+       "what": "Temperature scale F/C"
+      },
+      {
+       "n": "2",
+       "what": "1st stage differential"
+      },
+      {
+       "n": "3",
+       "what": "2nd stage differential (1230)"
+      },
+      {
+       "n": "4",
+       "what": "Compressor short cycle delay"
+      },
+      {
+       "n": "5",
+       "what": "Heat setpoint limit"
+      },
+      {
+       "n": "7",
+       "what": "Cool setpoint limit"
+      },
+      {
+       "n": "9",
+       "what": "Installer lock"
+      },
+      {
+       "n": "10",
+       "what": "Installer lock code"
+      },
+      {
+       "n": "11",
+       "what": "Installer clear (factory reset)"
+      }
+     ],
+     "source": "https://braeburnonline.com/wp-content/uploads/2022/12/1030-1230-Installer.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "braeburn-st920wf",
+   "brand": "braeburn",
+   "brandName": "Braeburn",
+   "series": "Wi-Fi ST920WF / ST921WF",
+   "prefixes": [
+    "ST920WF",
+    "ST921WF"
+   ],
+   "face": [
+    "MODE",
+    "FAN"
+   ],
+   "look": "Square smart thermostat with MODE and FAN keys and +/- buttons.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer menu",
+     "purpose": "Equipment configuration after initial setup (O/B, * terminal Y2 or W2, etc.).",
+     "steps": [
+      "Press MODE and FAN together for 5 seconds (unlock first if the lock icon shows: + and - for 3 s)",
+      "Use the arrows to change the option",
+      "FAN confirms, MODE backs out"
+     ],
+     "exit": "MODE back out",
+     "source": "https://braeburnonline.com/wp-content/uploads/2024/10/ST920WF-ST921WF-Manual.pdf",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "braeburn-st880zb",
+   "brand": "braeburn",
+   "brandName": "Braeburn",
+   "series": "Zigbee ST880ZB (connected home)",
+   "prefixes": [
+    "ST880ZB"
+   ],
+   "face": [
+    "MODE"
+   ],
+   "look": "Connected-home Zigbee thermostat with MODE button and label area on the display.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Configuration mode",
+     "purpose": "Installer configuration (CLOCK blinks first).",
+     "steps": [
+      "Press MODE for 3 seconds",
+      "Display clears and CLOCK blinks in the label area; step through settings"
+     ],
+     "exit": "Exits after 20 seconds of no activity",
+     "source": "https://braeburnonline.com/wp-content/uploads/2024/07/Install_-_ST880ZB.pdf",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "id": "honeywell-t6-pro",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "T6 Pro",
+   "prefixes": [
+    "TH6320U2",
+    "TH6220U2",
+    "TH6210U2"
+   ],
+   "face": [
+    "MODE MENU FAN"
+   ],
+   "look": "Square white programmable thermostat with a black segment display and a row of five round buttons (- , three blank, +) along the bottom; mounts on the UWP wall plate.",
+   "label": "Pull the thermostat straight off the UWP wall plate; model number is on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (ISU)",
+     "purpose": "Set schedule type, system type, stages, O/B, fan control, lockouts, cycle rates and filters.",
+     "steps": [
+      "Press and hold CENTER and + together for about 3 seconds to open the advanced menu",
+      "Press Select to enter ISU",
+      "Press Select to step through the setup numbers; use + / - to change a value",
+      "Press Select to confirm a change, or Back to discard it"
+     ],
+     "exit": "Press Home to save and return to the home screen",
+     "codes": [
+      {
+       "n": "120",
+       "what": "Schedule: 0 non-programmable, 2 = 5-2, 3 = 5-1-1, 4 = 7-day"
+      },
+      {
+       "n": "200",
+       "what": "Heating system type: 1 conventional forced air, 2 heat pump, 3 radiant, 5 cool only"
+      },
+      {
+       "n": "205",
+       "what": "Heating equipment type (std/high-eff gas, oil, electric, fan coil, air-to-air or geo HP, hot water radiant, steam)"
+      },
+      {
+       "n": "218",
+       "what": "Reversing valve: 0 = O (energized in cool), 1 = B (energized in heat)"
+      },
+      {
+       "n": "220",
+       "what": "Cool / compressor stages (0-2)"
+      },
+      {
+       "n": "221",
+       "what": "Heat stages / backup heat stages"
+      },
+      {
+       "n": "230",
+       "what": "Fan in heat: 1 equipment controls fan, 2 thermostat controls fan"
+      },
+      {
+       "n": "255",
+       "what": "Backup heat source (heat pump): 1 electric, 2 gas/oil"
+      },
+      {
+       "n": "300",
+       "what": "Changeover: 0 manual, 1 automatic"
+      },
+      {
+       "n": "303",
+       "what": "Auto changeover differential 0-5 °F"
+      },
+      {
+       "n": "355",
+       "what": "Compressor lockout / balance point (needs wired outdoor sensor)"
+      },
+      {
+       "n": "356",
+       "what": "Outdoor lockout of backup heat"
+      },
+      {
+       "n": "365",
+       "what": "Compressor cycle rate stage 1 (370 = heat stage 1 CPH)"
+      },
+      {
+       "n": "387",
+       "what": "Compressor protection 0-5 min"
+      },
+      {
+       "n": "430",
+       "what": "Minimum cool setpoint (431 = maximum heat setpoint)"
+      },
+      {
+       "n": "435",
+       "what": "Keypad lockout (meaning changed on series 7 and later)"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/33-00181EFS.pdf",
+     "page": 8
+    },
+    {
+     "name": "System test",
+     "purpose": "Run heat, cool, fan and em heat stages directly from the thermostat.",
+     "steps": [
+      "Press and hold CENTER and + for about 3 seconds to open the advanced menu",
+      "Press + to scroll to TEST, then press Select",
+      "Pick Heat, Cool, Fan or Em Heat (or Ver for firmware version) and press Select",
+      "Press + to bring stages on one at a time, - to turn them off"
+     ],
+     "exit": "Press Home",
+     "warnings": [
+      "Compressor off-delay protection is bypassed during the test; don't short-cycle the compressor"
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/33-00181EFS.pdf",
+     "page": 11
+    }
+   ],
+   "notes": "Series number (date code) affects ISU 435 behaviour; TH6210U has only 1 compressor stage."
+  },
+  {
+   "id": "honeywell-t4-pro",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "T4 Pro",
+   "prefixes": [
+    "TH4110U2",
+    "TH4210U2"
+   ],
+   "face": [
+    "MODE MENU FAN"
+   ],
+   "look": "Square white thermostat, segment display, five round buttons along the bottom edge; UWP wall plate.",
+   "label": "Pull the thermostat off the UWP wall plate; model number is on the back.",
+   "modes": [
+    {
+     "name": "Installer setup (ISU)",
+     "purpose": "Set schedule type, system type, O/B, stages, fan control and changeover.",
+     "steps": [
+      "Press and hold CENTER and + together for about 3 seconds to open the advanced menu",
+      "Press Select to enter ISU",
+      "Press Select to step through the setup numbers; use + / - to change a value",
+      "Press Select to confirm a change, or Back to discard it"
+     ],
+     "exit": "Press Home to save and return to the home screen",
+     "codes": [
+      {
+       "n": "120",
+       "what": "Schedule: 0 non-programmable, 2 = 5-2, 3 = 5-1-1, 4 = 7-day"
+      },
+      {
+       "n": "200",
+       "what": "Heating system type: 1 conventional, 2 heat pump, 3 radiant, 5 cool only"
+      },
+      {
+       "n": "205",
+       "what": "Heating equipment type"
+      },
+      {
+       "n": "218",
+       "what": "Reversing valve: 0 = O, 1 = B"
+      },
+      {
+       "n": "220",
+       "what": "Cool / compressor stages (0 or 1)"
+      },
+      {
+       "n": "221",
+       "what": "Heat stages / backup heat stages"
+      },
+      {
+       "n": "230",
+       "what": "Fan in heat: 1 equipment, 2 thermostat (electric or fan coil only)"
+      },
+      {
+       "n": "300",
+       "what": "Changeover: 0 manual, 1 automatic"
+      },
+      {
+       "n": "303",
+       "what": "Auto changeover differential"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/33-00187EFS.pdf",
+     "page": 6
+    },
+    {
+     "name": "System test",
+     "purpose": "Turn heat, cool, fan and em heat (TH4210U) on from the thermostat.",
+     "steps": [
+      "Press and hold CENTER and + for about 3 seconds to open the advanced menu",
+      "Press + to scroll to TEST, then press Select",
+      "Pick Heat, Cool, Fan or Em Heat (or Ver for firmware version) and press Select",
+      "Press + to bring stages on one at a time, - to turn them off"
+     ],
+     "exit": "Press Home",
+     "warnings": [
+      "Compressor off-delay protection is bypassed during the test; don't short-cycle the compressor"
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/33-00187EFS.pdf",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "id": "honeywell-t3-pro",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "T3 Pro",
+   "prefixes": [
+    "TH3110U2",
+    "TH3210U2"
+   ],
+   "face": [],
+   "look": "Small square white thermostat with segment display and buttons under the screen; UWP wall plate.",
+   "label": "Pull the thermostat off the UWP wall plate; model number is on the back.",
+   "modes": [
+    {
+     "name": "Installer setup (ISU)",
+     "purpose": "Set system type, equipment type, O/B, stages, changeover and cycle rates.",
+     "steps": [
+      "From the home screen press and hold Menu for about 5 seconds",
+      "Press Edit (-) to change the value shown",
+      "Press Next (+) to save and move to the next setup number",
+      "Press Done when finished"
+     ],
+     "exit": "Press Done; the thermostat saves and returns home",
+     "codes": [
+      {
+       "n": "125",
+       "what": "Temperature scale F/C"
+      },
+      {
+       "n": "200",
+       "what": "Heating system type"
+      },
+      {
+       "n": "205",
+       "what": "Heating equipment type"
+      },
+      {
+       "n": "218",
+       "what": "Reversing valve O/B"
+      },
+      {
+       "n": "220",
+       "what": "Cool / compressor stages"
+      },
+      {
+       "n": "221",
+       "what": "Heat / backup heat stages"
+      },
+      {
+       "n": "230",
+       "what": "Fan control in heat"
+      },
+      {
+       "n": "300",
+       "what": "System changeover manual/auto"
+      },
+      {
+       "n": "340",
+       "what": "Backup heat droop"
+      },
+      {
+       "n": "387",
+       "what": "Compressor protection"
+      },
+      {
+       "n": "430",
+       "what": "Minimum cool setpoint"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10014/33-00520EFS.pdf",
+     "page": 6
+    }
+   ],
+   "notes": "Setup runs automatically the first time the thermostat is powered."
+  },
+  {
+   "id": "honeywell-t1-pro",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "T1 Pro",
+   "prefixes": [
+    "TH1010D2",
+    "TH1110D2"
+   ],
+   "face": [],
+   "look": "Basic non-programmable square thermostat with segment display and buttons below; UWP plate.",
+   "label": "Pull the thermostat off the UWP wall plate; model number is on the back.",
+   "modes": [
+    {
+     "name": "Installer setup (ISU)",
+     "purpose": "Set system type, equipment, O/B, stages, fan and setpoint limits.",
+     "steps": [
+      "Press and hold Menu (center button) for about 3 seconds",
+      "Press Edit to change the value of the setup shown",
+      "Press Next to move to the next setup number",
+      "Press Done to save and return"
+     ],
+     "exit": "Press Done, or page past the last option to auto-save",
+     "codes": [
+      {
+       "n": "125",
+       "what": "Temperature scale F/C"
+      },
+      {
+       "n": "200",
+       "what": "Heating system type (1 conventional, 2 heat pump, 3 radiant, 5 cool only)"
+      },
+      {
+       "n": "205",
+       "what": "Heating equipment type"
+      },
+      {
+       "n": "218",
+       "what": "Reversing valve: 0 = O, 1 = B"
+      },
+      {
+       "n": "220",
+       "what": "Cool / compressor stages"
+      },
+      {
+       "n": "221",
+       "what": "Heat stages"
+      },
+      {
+       "n": "230",
+       "what": "Fan control in heat"
+      },
+      {
+       "n": "430",
+       "what": "Minimum cool setpoint"
+      },
+      {
+       "n": "431",
+       "what": "Maximum heat setpoint"
+      },
+      {
+       "n": "1400",
+       "what": "Backlight on demand / continuous (needs C)"
+      },
+      {
+       "n": "1420",
+       "what": "Temperature display offset ±3 °F"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10015/33-00189EFS.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "honeywell-t2-pro-evap",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "T2 Pro (evaporative cooler)",
+   "prefixes": [
+    "THECC11060MX"
+   ],
+   "face": [
+    "PRE-WET",
+    "PUMP ONLY",
+    "MODE MENU FAN"
+   ],
+   "look": "Square white T-series style thermostat for swamp coolers; screen shows Pre-Wet and Pump Only indicators.",
+   "label": "Pull the thermostat off its wall plate; model number is on the back.",
+   "modes": [
+    {
+     "name": "System test (manual mode)",
+     "purpose": "Check water pump and high/low motor speeds of the evaporative cooler.",
+     "steps": [
+      "Wait 5 minutes after power-up",
+      "Press Mode until Manual flashes, then Select",
+      "Pump Only flashes: press Select and check the pump runs",
+      "Press Fan to step through High Cool, Low Cool, High Vent, Low Vent and verify pump/motor each time"
+     ],
+     "exit": "Press Mode until OFF flashes, then Select",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10003/33-00404ES.pdf",
+     "page": 5
+    },
+    {
+     "name": "Installer setup (ISU)",
+     "purpose": "Schedule, scale, setpoint limits, backlight, clock and offset.",
+     "steps": [
+      "Press and hold CENTER and + together for about 3 seconds to open the advanced menu",
+      "Press Select to enter ISU",
+      "Press Select to step through the setup numbers; use + / - to change a value",
+      "Press Select to confirm a change, or Back to discard it"
+     ],
+     "exit": "Press Home",
+     "codes": [
+      {
+       "n": "120",
+       "what": "Schedule options 0-4"
+      },
+      {
+       "n": "125",
+       "what": "F/C"
+      },
+      {
+       "n": "430",
+       "what": "Minimum cool setpoint"
+      },
+      {
+       "n": "431",
+       "what": "Maximum cool setpoint"
+      },
+      {
+       "n": "1400",
+       "what": "Continuous backlight"
+      },
+      {
+       "n": "1420",
+       "what": "Display offset"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10003/33-00404ES.pdf",
+     "page": 5
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Restores defaults; recommended after replacing the cooler so it re-learns (auto-calibration).",
+     "steps": [
+      "Press and hold CENTER and + for about 3 seconds",
+      "Press + twice to Reset Defaults and press Select"
+     ],
+     "exit": "Thermostat restarts with defaults",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10003/33-00404ES.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "honeywell-t6-pro-smart",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "T6 Pro Smart / Wi-Fi / Z-Wave",
+   "prefixes": [
+    "TH6320WF2",
+    "TH6220WF2",
+    "TH6320ZW"
+   ],
+   "face": [
+    "MODE MENU FAN"
+   ],
+   "look": "Square black-faced touch-key thermostat (T6 Pro body) with white characters; UWP wall plate.",
+   "label": "Pull the thermostat off the UWP wall plate; model number is on the back.",
+   "modes": [
+    {
+     "name": "Installer setup (ISU)",
+     "purpose": "System type, stages, O/B, fan, lockouts, IAQ/ventilation and filter reminders.",
+     "steps": [
+      "Press and hold Menu for 5 seconds to open the advanced menu",
+      "Scroll to Device Setup and touch Select",
+      "Use the arrows to move through ISU numbers; touch Edit, change with the arrows, then Done",
+      "Scroll to Finish at the end of the list and Select to save"
+     ],
+     "exit": "Finish screen > Select, or Back",
+     "codes": [
+      {
+       "n": "200",
+       "what": "Heating system type"
+      },
+      {
+       "n": "218",
+       "what": "Reversing valve O/B"
+      },
+      {
+       "n": "220",
+       "what": "Cool stages"
+      },
+      {
+       "n": "221",
+       "what": "Heat / Aux/E heat stages"
+      },
+      {
+       "n": "230",
+       "what": "Fan control in heat"
+      },
+      {
+       "n": "255",
+       "what": "Aux heat type"
+      },
+      {
+       "n": "260",
+       "what": "Fossil fuel kit control"
+      },
+      {
+       "n": "300",
+       "what": "Auto changeover"
+      },
+      {
+       "n": "355",
+       "what": "Balance point"
+      },
+      {
+       "n": "356",
+       "what": "Aux heat outdoor lockout"
+      },
+      {
+       "n": "387",
+       "what": "Compressor protection"
+      },
+      {
+       "n": "1000",
+       "what": "Ventilation type"
+      },
+      {
+       "n": "1005",
+       "what": "Ventilation method (ASHRAE etc.)"
+      },
+      {
+       "n": "1420",
+       "what": "Temperature offset"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10018/33-00392EFS.pdf",
+     "page": 10
+    },
+    {
+     "name": "System test",
+     "purpose": "Run each heat/cool stage and the fan.",
+     "steps": [
+      "Press and hold Menu for 5 seconds",
+      "Scroll to SYSTEM TEST and Select",
+      "Pick the test type and Select",
+      "Use the arrows to bring each stage on/off"
+     ],
+     "exit": "Done / Back",
+     "warnings": [
+      "Compressor off-delay protection is bypassed during the test; don't short-cycle the compressor"
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10018/33-00392EFS.pdf",
+     "page": 18
+    },
+    {
+     "name": "Equipment status",
+     "purpose": "See what the thermostat is currently calling for.",
+     "steps": [
+      "Touch Menu",
+      "Scroll to EQMT STATUS and Select",
+      "Scroll through the equipment statuses"
+     ],
+     "exit": "Back",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10018/33-00392EFS.pdf",
+     "page": 18
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "All reset options, including factory reset.",
+     "steps": [
+      "Press and hold Menu for 5 seconds",
+      "Scroll to Reset and choose the reset type"
+     ],
+     "exit": "Thermostat restarts",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10018/33-00392EFS.pdf",
+     "page": 10
+    }
+   ],
+   "notes": "Can also be configured from the Resideo Technician app (Pro) during setup."
+  },
+  {
+   "id": "honeywell-t10-pro",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "T10 / T10+ Pro Smart",
+   "prefixes": [
+    "THX321WF",
+    "THX321WFS",
+    "THM1004R",
+    "YTHM1004R"
+   ],
+   "face": [],
+   "look": "Rectangular black color touchscreen thermostat with a menu icon at the bottom of the screen; works with RedLINK 3.0 room sensors.",
+   "label": "Model and date code are under Menu > Thermostat Information (also on the back of the unit).",
+   "modes": [
+    {
+     "name": "Installer options (setup and test)",
+     "purpose": "Installer Setup (system type, IAQ), Installer Test, Devices & Sensors, Thermostat info.",
+     "steps": [
+      "First note the date code: Menu > Thermostat Information (it is the installer passcode)",
+      "Touch the Menu icon and scroll down to Installer Options",
+      "Enter the date code when asked for the passcode",
+      "Choose Installer Setup to change configuration, or Installer Test to run heat/cool/IAQ equipment"
+     ],
+     "exit": "Back out to the home screen",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10017/33-00605EFS.pdf",
+     "page": 12
+    },
+    {
+     "name": "Devices & sensors",
+     "purpose": "Add/remove RedLINK 3.0 sensors, outdoor sensor and view EIM info (T10+).",
+     "steps": [
+      "Menu > Installer Options > Devices & Sensors"
+     ],
+     "exit": "Back",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10017/33-00605EFS.pdf",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "honeywell-t9-smart",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "T9 / T9 Smart",
+   "prefixes": [
+    "RCHT9510WF",
+    "RCHT9610WF"
+   ],
+   "face": [],
+   "look": "Rectangular black touchscreen thermostat with rounded corners, sold with Smart Room Sensors.",
+   "label": "Model and date code are under Menu > Thermostat Information; also on the back.",
+   "modes": [
+    {
+     "name": "Installer setup (configuration)",
+     "purpose": "Change system type and other configuration after install.",
+     "steps": [
+      "Touch the menu icon (three lines at the bottom)",
+      "Scroll down and touch Advanced Setup",
+      "Touch Modify Configuration",
+      "Set each option and touch Next to move on"
+     ],
+     "exit": "Touch Done (upper left) to save",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10015/33-00478.pdf",
+     "page": 20
+    },
+    {
+     "name": "Equipment status",
+     "purpose": "See system mode, heat/cool stages and fan on/off.",
+     "steps": [
+      "Touch Menu and scroll to Equipment Status"
+     ],
+     "exit": "Back",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10015/33-00478.pdf",
+     "page": 6
+    }
+   ],
+   "notes": "Also set up from the Resideo / Honeywell Home app."
+  },
+  {
+   "id": "honeywell-focuspro-5000",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "FocusPRO 5000 (non-programmable)",
+   "prefixes": [
+    "TH5110D1",
+    "TH5220D1",
+    "TH5320U1",
+    "TH5110D",
+    "TH5220D"
+   ],
+   "face": [
+    "FAN",
+    "SYSTEM",
+    "INSIDE",
+    "HEAT SETTING"
+   ],
+   "look": "Wide rectangular white thermostat with a large backlit digital display, SYSTEM and FAN buttons and ▲▼ keys on the right.",
+   "label": "Pull the thermostat off the wallplate; model number is printed on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (function numbers)",
+     "purpose": "System type, O/B, fan, cycle rates, changeover, range stops.",
+     "steps": [
+      "Press and hold ▲ and FAN together until the display changes (function number left, setting right)",
+      "Press ▲ / ▼ to change the setting",
+      "Press NEXT to go to the next function"
+     ],
+     "exit": "Press DONE to save and exit",
+     "codes": [
+      {
+       "n": "1",
+       "what": "System type: 0 1H/1C conv, 1 1H/1C heat pump, 2 heat only, 3 heat only w/ fan, 4 cool only, 5 2H/1C HP, 6 2H/2C conv, 7 2H/1C conv, 8 1H/2C conv, 9 2H/2C HP, 10 3H/2C HP"
+      },
+      {
+       "n": "2",
+       "what": "O/B: 0 energized in cooling, 1 energized in heating"
+      },
+      {
+       "n": "3",
+       "what": "Fan in heat: 0 gas/oil (equipment controls fan), 1 electric (thermostat controls fan)"
+      },
+      {
+       "n": "5",
+       "what": "Stage 1 heat cycle rate (5 gas/oil <90%, 3 hot water/90%+, 1 steam/gravity, 9 electric)"
+      },
+      {
+       "n": "6",
+       "what": "Stage 2 / aux heat cycle rate"
+      },
+      {
+       "n": "8",
+       "what": "Emergency heat cycle rate"
+      },
+      {
+       "n": "9",
+       "what": "Stage 1 compressor cycle rate (3 recommended)"
+      },
+      {
+       "n": "12",
+       "what": "Changeover: 0 manual, 1 auto, 2 auto only"
+      },
+      {
+       "n": "14",
+       "what": "Temperature display F/C"
+      },
+      {
+       "n": "15",
+       "what": "Compressor protection off-time (0-5 min)"
+      },
+      {
+       "n": "27",
+       "what": "Heat range stop (max heat setpoint)"
+      },
+      {
+       "n": "28",
+       "what": "Cool range stop (min cool setpoint)"
+      },
+      {
+       "n": "26",
+       "what": "Aux heat control: 0 comfort, 1 economy"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/69-1922EFS.pdf",
+     "page": 6
+    },
+    {
+     "name": "Installer system test",
+     "purpose": "Energize heat (10), em heat (20), cool (30) and fan (40) stages.",
+     "steps": [
+      "Press and hold ▲ and ▼ together until the display changes",
+      "Press ▲ / ▼ to turn the stage on or off",
+      "Press NEXT to go to the next test (10 heat, 20 em heat, 30 cool, 40 fan)"
+     ],
+     "exit": "Press DONE",
+     "warnings": [
+      "Compressor protection is bypassed during testing; avoid short cycling"
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/69-1922EFS.pdf",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "honeywell-focuspro-6000",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "FocusPRO 6000 (programmable)",
+   "prefixes": [
+    "TH6110D1",
+    "TH6220D1",
+    "TH6320U1",
+    "TH6110D",
+    "TH6220D"
+   ],
+   "face": [
+    "FAN",
+    "SYSTEM",
+    "INSIDE",
+    "HEAT SETTING",
+    "SET CLOCK/DAY/SCHEDULE"
+   ],
+   "look": "Wide rectangular white programmable thermostat with large digital display, SYSTEM/FAN/SCHED/HOLD keys and ▲▼ on the right.",
+   "label": "Pull the thermostat off the wallplate; model number is printed on the back.",
+   "modes": [
+    {
+     "name": "Installer setup (function numbers)",
+     "purpose": "System type, O/B, fan, cycle rates, changeover, AIR, schedule format.",
+     "steps": [
+      "Press and hold ▲ and FAN together until the display changes (function number left, setting right)",
+      "Press ▲ / ▼ to change the setting",
+      "Press NEXT to go to the next function"
+     ],
+     "exit": "Press DONE to save and exit",
+     "codes": [
+      {
+       "n": "1",
+       "what": "System type: 0 1H/1C conv, 1 1H/1C heat pump, 2 heat only, 3 heat only w/ fan, 4 cool only, 5 2H/1C HP, 6 2H/2C conv, 7 2H/1C conv, 8 1H/2C conv, 9 2H/2C HP, 10 3H/2C HP"
+      },
+      {
+       "n": "2",
+       "what": "O/B: 0 energized in cooling, 1 energized in heating"
+      },
+      {
+       "n": "3",
+       "what": "Fan in heat: 0 gas/oil (equipment controls fan), 1 electric (thermostat controls fan)"
+      },
+      {
+       "n": "5",
+       "what": "Stage 1 heat cycle rate (5 gas/oil <90%, 3 hot water/90%+, 1 steam/gravity, 9 electric)"
+      },
+      {
+       "n": "6",
+       "what": "Stage 2 / aux heat cycle rate"
+      },
+      {
+       "n": "8",
+       "what": "Emergency heat cycle rate"
+      },
+      {
+       "n": "9",
+       "what": "Stage 1 compressor cycle rate (3 recommended)"
+      },
+      {
+       "n": "12",
+       "what": "Changeover: 0 manual, 1 auto, 2 auto only"
+      },
+      {
+       "n": "14",
+       "what": "Temperature display F/C"
+      },
+      {
+       "n": "15",
+       "what": "Compressor protection off-time (0-5 min)"
+      },
+      {
+       "n": "27",
+       "what": "Heat range stop (max heat setpoint)"
+      },
+      {
+       "n": "28",
+       "what": "Cool range stop (min cool setpoint)"
+      },
+      {
+       "n": "13",
+       "what": "Adaptive Intelligent Recovery on/off"
+      },
+      {
+       "n": "16",
+       "what": "Schedule format 5/2 or 5/1/1"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/69-1920EFS.pdf",
+     "page": 6
+    },
+    {
+     "name": "Installer system test",
+     "purpose": "Energize heat (10), em heat (20), cool (30) and fan (40) stages.",
+     "steps": [
+      "Press and hold ▲ and ▼ together until the display changes",
+      "Press ▲ / ▼ to turn the stage on or off",
+      "Press NEXT to go to the next test (10 heat, 20 em heat, 30 cool, 40 fan)"
+     ],
+     "exit": "Press DONE",
+     "warnings": [
+      "Compressor protection is bypassed during testing; avoid short cycling"
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/69-1920EFS.pdf",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "honeywell-focuspro-wifi",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "FocusPRO Wi-Fi (TH6320WF1)",
+   "prefixes": [
+    "TH6320WF1"
+   ],
+   "face": [],
+   "look": "FocusPRO-style wide white programmable thermostat with Wi-Fi.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (function numbers)",
+     "purpose": "Same function list as FocusPRO 6000 plus Wi-Fi items.",
+     "steps": [
+      "Press FAN and ▲ together and hold about 3 seconds (keys change to Done, Back, blank, Next)",
+      "Press Next to reach the function number (large number, left)",
+      "Press ▲ / ▼ to change the option (small number, right)"
+     ],
+     "exit": "Press Done",
+     "codes": [
+      {
+       "n": "1",
+       "what": "System type: 0 1H/1C conv, 1 1H/1C heat pump, 2 heat only, 3 heat only w/ fan, 4 cool only, 5 2H/1C HP, 6 2H/2C conv, 7 2H/1C conv, 8 1H/2C conv, 9 2H/2C HP, 10 3H/2C HP"
+      },
+      {
+       "n": "2",
+       "what": "O/B: 0 energized in cooling, 1 energized in heating"
+      },
+      {
+       "n": "3",
+       "what": "Fan in heat: 0 gas/oil (equipment controls fan), 1 electric (thermostat controls fan)"
+      },
+      {
+       "n": "5",
+       "what": "Stage 1 heat cycle rate (5 gas/oil <90%, 3 hot water/90%+, 1 steam/gravity, 9 electric)"
+      },
+      {
+       "n": "6",
+       "what": "Stage 2 / aux heat cycle rate"
+      },
+      {
+       "n": "8",
+       "what": "Emergency heat cycle rate"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10010/69-2738EFS.pdf",
+     "page": 6
+    },
+    {
+     "name": "Installer system test",
+     "purpose": "Energize heat (10), em heat (20), cool (30) and fan (40) stages.",
+     "steps": [
+      "Press and hold ▲ and ▼ together until the display changes",
+      "Press ▲ / ▼ to turn the stage on or off",
+      "Press NEXT to go to the next test (10 heat, 20 em heat, 30 cool, 40 fan)"
+     ],
+     "exit": "Press DONE",
+     "warnings": [
+      "Compressor protection is bypassed during testing; avoid short cycling"
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10010/69-2738EFS.pdf",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "honeywell-focuspro-wireless",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "FocusPRO Wireless (RedLINK)",
+   "prefixes": [
+    "TH5320R",
+    "TH6320R",
+    "YTH5320R",
+    "YTH6320R"
+   ],
+   "face": [],
+   "look": "FocusPRO-style wide white battery-powered thermostat that talks to an EIM by RedLINK.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (function numbers)",
+     "purpose": "Zone number, system type, O/B, fan and other functions.",
+     "steps": [
+      "Press and hold FAN and ▲ until the display changes (about 3 seconds)",
+      "Press ▲ / ▼ to change the setting",
+      "Press NEXT for the next function, Back to go back"
+     ],
+     "exit": "Press Done",
+     "codes": [
+      {
+       "n": "0",
+       "what": "Zone number (0 = not zoned)"
+      },
+      {
+       "n": "1",
+       "what": "System type: 0 1H/1C conv, 1 1H/1C heat pump, 2 heat only, 3 heat only w/ fan, 4 cool only, 5 2H/1C HP, 6 2H/2C conv, 7 2H/1C conv, 8 1H/2C conv, 9 2H/2C HP, 10 3H/2C HP"
+      },
+      {
+       "n": "2",
+       "what": "O/B: 0 energized in cooling, 1 energized in heating"
+      },
+      {
+       "n": "3",
+       "what": "Fan in heat: 0 gas/oil (equipment controls fan), 1 electric (thermostat controls fan)"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10004/69-2092EFS.pdf",
+     "page": 3
+    }
+   ],
+   "notes": "E-codes 33/34/38/53 relate to sensors and RedLINK signal (see guide p.3)."
+  },
+  {
+   "id": "honeywell-focuspro-n100",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "FocusPRO N100 (non-programmable)",
+   "prefixes": [
+    "TH1110U4",
+    "TH1210U4",
+    "TH1320U4"
+   ],
+   "face": [
+    "MODE",
+    "FAN"
+   ],
+   "look": "Newer FocusPRO: wide white thermostat with a large display, MODE and FAN keys and arrow buttons.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (ISU)",
+     "purpose": "4-digit ISU list: system and equipment type, O/B, stages, changeover, lockouts, cycle rates, setpoint limits.",
+     "steps": [
+      "Press and hold the bottom-left button and the Up arrow for 5 seconds",
+      "ISU number shows on the left, setting on the right: use the arrows to change it",
+      "Press NEXT for the next ISU"
+     ],
+     "exit": "Press SAVE",
+     "codes": [
+      {
+       "n": "1050",
+       "what": "Temperature scale F/C"
+      },
+      {
+       "n": "2000",
+       "what": "Heating system type: 1 conv forced air, 2 heat pump, 3 radiant, 5 cool only"
+      },
+      {
+       "n": "2010",
+       "what": "Heating equipment type"
+      },
+      {
+       "n": "2060",
+       "what": "Reversing valve O/B"
+      },
+      {
+       "n": "2070",
+       "what": "Compressor stages"
+      },
+      {
+       "n": "2071",
+       "what": "Heat / backup heat stages"
+      },
+      {
+       "n": "2110",
+       "what": "Fan control in heat"
+      },
+      {
+       "n": "2180",
+       "what": "Backup heat source (heat pump)"
+      },
+      {
+       "n": "3000",
+       "what": "System changeover manual/auto"
+      },
+      {
+       "n": "3090",
+       "what": "Backup heat droop"
+      },
+      {
+       "n": "3121",
+       "what": "Outdoor lockout of backup heat"
+      },
+      {
+       "n": "3140",
+       "what": "Compressor cycle rate stage 1"
+      },
+      {
+       "n": "3240",
+       "what": "Compressor protection"
+      },
+      {
+       "n": "4101",
+       "what": "Minimum cool setpoint"
+      },
+      {
+       "n": "4102",
+       "what": "Maximum heat setpoint"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10007/33-00692EFS.pdf",
+     "page": 9
+    },
+    {
+     "name": "Installer test",
+     "purpose": "Heat, cool, em heat and fan test.",
+     "steps": [
+      "Finish installer setup; the thermostat goes straight into installer test",
+      "Press ▲ to call the mode shown (press again for stage 2)",
+      "Press NEXT to move to the next test (Heat, Cool, Em Heat, Fan)"
+     ],
+     "exit": "Press EXIT / let it time out",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10007/33-00692EFS.pdf",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "id": "honeywell-focuspro-p200-s200",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "FocusPRO P200 / S200 (Wi-Fi)",
+   "prefixes": [
+    "TH2110U4",
+    "TH2210U4",
+    "TH2320U4",
+    "TH2110WF4",
+    "TH2320WF4",
+    "TH2320WF"
+   ],
+   "face": [
+    "MODE",
+    "FAN"
+   ],
+   "look": "Newer FocusPRO: wide white programmable thermostat with large display; S200 adds Wi-Fi.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer menu (ISU, TEST, INFO, RSET, REV)",
+     "purpose": "Setup, test, reset (schedule, Wi-Fi, factory) and firmware version.",
+     "steps": [
+      "Press and hold the bottom-left button and the Up arrow for 5 seconds (INSTALLER MENU)",
+      "Use the arrows to pick ISU, TEST, INFO, RSET or REV and press SELECT",
+      "In ISU: arrows change the setting, NEXT goes to the next ISU"
+     ],
+     "exit": "Press SAVE & EXIT (ISU) or EXIT",
+     "codes": [
+      {
+       "n": "1040",
+       "what": "Scheduling options"
+      },
+      {
+       "n": "2000",
+       "what": "Heating system type"
+      },
+      {
+       "n": "2010",
+       "what": "Heating equipment type"
+      },
+      {
+       "n": "2060",
+       "what": "Reversing valve O/B"
+      },
+      {
+       "n": "2070",
+       "what": "Compressor stages"
+      },
+      {
+       "n": "2071",
+       "what": "Heat / backup heat stages"
+      },
+      {
+       "n": "2110",
+       "what": "Fan control in heat"
+      },
+      {
+       "n": "3000",
+       "what": "System changeover"
+      },
+      {
+       "n": "3120",
+       "what": "Compressor lockout / balance point"
+      },
+      {
+       "n": "3121",
+       "what": "Backup heat outdoor lockout"
+      },
+      {
+       "n": "3240",
+       "what": "Compressor protection"
+      },
+      {
+       "n": "4090",
+       "what": "Adaptive Intelligent Recovery"
+      },
+      {
+       "n": "4110",
+       "what": "Keypad lockout"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10007/33-00680EFS.pdf",
+     "page": 12
+    },
+    {
+     "name": "Installer test",
+     "purpose": "Heat, cool, em heat, fan test.",
+     "steps": [
+      "Open the INSTALLER MENU (bottom-left + Up arrow, 5 s)",
+      "Scroll to TEST and press SELECT",
+      "Press ▲ to call the displayed mode (again for stage 2)",
+      "NEXT moves to the next mode"
+     ],
+     "exit": "Press EXIT",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10007/33-00680EFS.pdf",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "id": "honeywell-pro-th3000-th4000",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "PRO 3000 / PRO 4000",
+   "prefixes": [
+    "TH3110D1",
+    "TH3210D1",
+    "TH4110D1",
+    "TH4210D1",
+    "TH3110D",
+    "TH3210D",
+    "TH4110D",
+    "TH4210D"
+   ],
+   "face": [
+    "HONEYWELL",
+    "SET",
+    "HOLD",
+    "RUN",
+    "FAN AUTO ON",
+    "SYSTEM COOL OFF HEAT"
+   ],
+   "look": "Compact white digital thermostat with ▲▼ buttons and a slide SYSTEM switch.",
+   "label": "Pull the thermostat off the wallplate; model number is on the back.",
+   "modes": [
+    {
+     "name": "Installer setup (function numbers)",
+     "purpose": "System type, cycle rates, AIR, F/C, compressor protection.",
+     "steps": [
+      "Press and hold ▲ and ▼ until the display changes",
+      "Press ▼ to change the setting",
+      "Press ▲ to go to the next function"
+     ],
+     "exit": "Press and hold ▲ and ▼ to save and exit",
+     "codes": [
+      {
+       "n": "1",
+       "what": "System type: 0 gas/oil/electric with A/C, 1 heat pump"
+      },
+      {
+       "n": "5",
+       "what": "Heating cycle rate"
+      },
+      {
+       "n": "6",
+       "what": "Aux heat cycle rate (TH3210D/TH4210D)"
+      },
+      {
+       "n": "8",
+       "what": "Em heat cycle rate"
+      },
+      {
+       "n": "9",
+       "what": "Compressor cycle rate"
+      },
+      {
+       "n": "13",
+       "what": "Adaptive Intelligent Recovery (PRO 4000)"
+      },
+      {
+       "n": "14",
+       "what": "F/C"
+      },
+      {
+       "n": "15",
+       "what": "Compressor protection off-time"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/69-1928EFS.pdf",
+     "page": 5
+    },
+    {
+     "name": "Installer system test",
+     "purpose": "Step heat, em heat and cool stages using the SYSTEM switch.",
+     "steps": [
+      "Set the SYSTEM switch to Heat",
+      "Press ▼ to turn stages on, keep pressing until they turn off",
+      "Repeat with the switch on Em Heat (xx210D) and Cool"
+     ],
+     "exit": "Press and hold ▲ and ▼",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/69-1928EFS.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "honeywell-pro-th1000-th2000-dh",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "PRO 1000 / PRO 2000 (TH1000DH/DV, TH2000DH/DV, TH1000E1)",
+   "prefixes": [
+    "TH1100DH",
+    "TH1110DH",
+    "TH1210DH",
+    "TH2110DH",
+    "TH2210DH",
+    "TH1100DV",
+    "TH1110DV",
+    "TH1210DV",
+    "TH2110DV",
+    "TH2210DV",
+    "TH1110E"
+   ],
+   "face": [
+    "HONEYWELL"
+   ],
+   "look": "Small horizontal (DH) or vertical (DV) white digital thermostat with ▲▼ keys and slide switches for system and fan.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (function numbers)",
+     "purpose": "System type, cycle rates, early start, compressor protection, clock, lower range, restore program.",
+     "steps": [
+      "Press and hold ▲ and ▼ together until the display changes",
+      "Change settings with the arrows as shown in the guide"
+     ],
+     "exit": "Press and hold ▲ and ▼ to save (auto-saves after 60 s idle)",
+     "codes": [
+      {
+       "n": "5",
+       "what": "Heating cycle rate"
+      },
+      {
+       "n": "9",
+       "what": "Compressor cycle rate"
+      },
+      {
+       "n": "13",
+       "what": "Early start (TH2110DH)"
+      },
+      {
+       "n": "14",
+       "what": "F/C"
+      },
+      {
+       "n": "15",
+       "what": "Compressor protection"
+      },
+      {
+       "n": "25",
+       "what": "Lower temperature range"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10014/69-2609EFS.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "honeywell-th7000",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "TH7000 touchscreen",
+   "prefixes": [
+    "TH7220U",
+    "TH7220"
+   ],
+   "face": [
+    "HONEYWELL",
+    "SYSTEM & FAN",
+    "SCHEDULE",
+    "CLOCK & MORE"
+   ],
+   "look": "White touchscreen programmable thermostat; home screen keys System & Fan, Schedule, Clock & More.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (4-digit functions)",
+     "purpose": "Schedule format, system type, fan, O/B, cycle rates, reminders, range stops.",
+     "steps": [
+      "Touch System & Fan",
+      "Press and hold SYSTEM and DONE until the display changes",
+      "▲/▼ change the setting; NEXT advances to the next function"
+     ],
+     "exit": "Press DONE to save and exit",
+     "codes": [
+      {
+       "n": "0160",
+       "what": "Schedule format"
+      },
+      {
+       "n": "0170",
+       "what": "System type"
+      },
+      {
+       "n": "0180",
+       "what": "Fan control in heat"
+      },
+      {
+       "n": "0190",
+       "what": "Changeover valve O/B"
+      },
+      {
+       "n": "0200",
+       "what": "Auxiliary heat type"
+      },
+      {
+       "n": "0300",
+       "what": "Manual/auto changeover"
+      },
+      {
+       "n": "0350",
+       "what": "Heat pump compressor outdoor lockout"
+      },
+      {
+       "n": "0580",
+       "what": "Compressor protection"
+      },
+      {
+       "n": "0710",
+       "what": "Reset to factory"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10005/69-2668ES.pdf",
+     "page": 6
+    },
+    {
+     "name": "Installer system test",
+     "purpose": "Run heat/cool/fan stages.",
+     "steps": [
+      "Enter installer setup",
+      "Press Go Back repeatedly until Test appears"
+     ],
+     "exit": "Press Done",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10005/69-2668ES.pdf",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "id": "honeywell-visionpro-8000",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "VisionPRO 8000 / TH8000 touchscreen",
+   "prefixes": [
+    "TH8110U",
+    "TH8320U",
+    "TH8321U",
+    "TH8320ZW",
+    "TH8320WF"
+   ],
+   "face": [
+    "HONEYWELL",
+    "SYSTEM",
+    "FAN",
+    "SCHED",
+    "HOLD",
+    "INSIDE"
+   ],
+   "look": "Large rectangular touchscreen with blue backlight, Honeywell logo on the face; SYSTEM, FAN, SCHED, HOLD touch keys.",
+   "label": "Pull the thermostat off the wallplate; model number on the back.",
+   "modes": [
+    {
+     "name": "Installer setup (4-digit functions)",
+     "purpose": "Date, schedule, system type, O/B, aux heat, cycle rates, lockouts, reset.",
+     "steps": [
+      "Press SYSTEM",
+      "Press and hold the two blank buttons in the bottom row (either side of the center blank key, between DONE and CANCEL) for about 5 seconds",
+      "Use the arrows next to the 4-digit number to pick a function, and the arrows next to the setting to change it"
+     ],
+     "exit": "Press DONE to save and exit",
+     "codes": [
+      {
+       "n": "0160",
+       "what": "Schedule format (4 = 7-day, 0 = non-programmable)"
+      },
+      {
+       "n": "0170",
+       "what": "System type (1 = 1H/1C conv, 2 = 1H/1C heat pump, … multistage / heat pump options)"
+      },
+      {
+       "n": "0180",
+       "what": "Fan in heat: 0 equipment controls fan, 1 thermostat controls fan"
+      },
+      {
+       "n": "0190",
+       "what": "O/B: 0 energized in cooling, 1 energized in heating"
+      },
+      {
+       "n": "0200",
+       "what": "Aux heat type: 0 electric, 1 fossil fuel"
+      },
+      {
+       "n": "0210",
+       "what": "External fossil fuel kit controls backup heat (1) or thermostat does (0)"
+      },
+      {
+       "n": "0220",
+       "what": "1st stage compressor cycle rate"
+      },
+      {
+       "n": "0240",
+       "what": "1st stage heat cycle rate"
+      },
+      {
+       "n": "0300",
+       "what": "Manual / auto changeover"
+      },
+      {
+       "n": "0310",
+       "what": "Auto changeover deadband"
+      },
+      {
+       "n": "0580",
+       "what": "Compressor protection off-time"
+      },
+      {
+       "n": "0600",
+       "what": "Heat range stop (max heat)"
+      },
+      {
+       "n": "0610",
+       "what": "Cool range stop (min cool)"
+      },
+      {
+       "n": "0700",
+       "what": "Temperature display offset"
+      },
+      {
+       "n": "0710",
+       "what": "Reset installer options and schedule to factory (1)"
+      }
+     ],
+     "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2693.pdf",
+     "page": 6
+    },
+    {
+     "name": "Installer system test",
+     "purpose": "Cool (test 1), heat, em heat and fan tests.",
+     "steps": [
+      "Enter installer setup (above)",
+      "Press ▼ next to the function number repeatedly until TEST appears",
+      "Use the arrows to choose the test and change the system status (stages on/off)"
+     ],
+     "exit": "Press DONE",
+     "warnings": [
+      "Compressor protection is bypassed during the test"
+     ],
+     "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/69-0000s/69-2693.pdf",
+     "page": 10
+    }
+   ],
+   "notes": "TH8320WF (Wi-Fi) and TH8320ZW (Z-Wave) use the same two-blank-key entry."
+  },
+  {
+   "id": "honeywell-visionpro-redlink-wifi",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "VisionPRO with RedLINK / VisionPRO 8000 Smart Wi-Fi",
+   "prefixes": [
+    "TH8110R",
+    "TH8320R",
+    "TH8321R",
+    "YTH8321R",
+    "TH8321WF",
+    "YTH8321WF"
+   ],
+   "face": [
+    "HOME FAN SYSTEM MENU",
+    "INDOOR",
+    "OUTDOOR",
+    "STATUS"
+   ],
+   "look": "Black-framed color touchscreen VisionPRO with Menu key; alert light and microSD slot (RedLINK models).",
+   "label": "Model and date code are printed on the back; also Menu > Dealer Information.",
+   "modes": [
+    {
+     "name": "Installer options (setup and test)",
+     "purpose": "Change installer setup, run installer test, add/remove RedLINK accessories.",
+     "steps": [
+      "Find the password: Menu > Dealer Information, scroll to the Date Code",
+      "Touch Menu > Installer Options",
+      "Enter the date code as the password and touch Done",
+      "Pick Installer Setup or Installer Test"
+     ],
+     "exit": "Done / Home",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10004/69-2760.pdf",
+     "page": 8
+    },
+    {
+     "name": "Installer options (Wi-Fi model)",
+     "purpose": "Same menu on TH8321WF Smart.",
+     "steps": [
+      "Touch Menu > Installer Options",
+      "Enter the date code password and touch Done"
+     ],
+     "exit": "Done",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10014/33-00065EFS.pdf",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "id": "honeywell-visionpro-iaq",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "VisionPRO IAQ",
+   "prefixes": [
+    "THM5421C",
+    "YTH9421C",
+    "TH9421C"
+   ],
+   "face": [
+    "SYSTEM",
+    "FAN",
+    "SCHED",
+    "HOLD",
+    "INSIDE"
+   ],
+   "look": "VisionPRO-style touchscreen used with an EIM for humidity, ventilation and dehumidification control.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (4-digit functions)",
+     "purpose": "Zone number, system type, stages, O/B, backup heat, IAQ options.",
+     "steps": [
+      "Press SYSTEM",
+      "Press and hold the two blank buttons in the bottom row (either side of the center blank key, between DONE and CANCEL) for about 5 seconds",
+      "Use the arrows next to the 4-digit number to pick a function, and the arrows next to the setting to change it"
+     ],
+     "exit": "Press DONE to save and exit",
+     "codes": [
+      {
+       "n": "0110",
+       "what": "Zone number (0 = not zoned)"
+      },
+      {
+       "n": "0160",
+       "what": "Schedule format"
+      },
+      {
+       "n": "0172",
+       "what": "System type: 1 conventional, 2 heat pump, 3 heat only, E auto discover"
+      },
+      {
+       "n": "0173",
+       "what": "Heat pump type: 0 air-to-air, 1 geothermal"
+      },
+      {
+       "n": "0174",
+       "what": "Cooling / compressor stages"
+      },
+      {
+       "n": "0176",
+       "what": "Heat / aux stages"
+      },
+      {
+       "n": "0180",
+       "what": "Fan control in heat"
+      },
+      {
+       "n": "0190",
+       "what": "O/B changeover valve"
+      },
+      {
+       "n": "0200",
+       "what": "Backup heat type"
+      },
+      {
+       "n": "0210",
+       "what": "External fossil fuel kit"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10005/69-1816EFS.pdf",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "honeywell-prestige",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "Prestige / Prestige IAQ / Prestige HD (THX9000)",
+   "prefixes": [
+    "THX9321R",
+    "THX9421R",
+    "YTHX9421R",
+    "THX9321",
+    "THX9421",
+    "THX9000"
+   ],
+   "face": [
+    "HOME FAN SYSTEM MENU",
+    "INDOOR",
+    "OUTDOOR",
+    "STATUS",
+    "SET TO"
+   ],
+   "look": "Large high-definition color touchscreen with MENU key; uses EIM and RedLINK wireless accessories.",
+   "label": "Date code and model are printed on the back of the wallplate/thermostat; also Menu > Equipment Status.",
+   "modes": [
+    {
+     "name": "Installer options (setup)",
+     "purpose": "All installer setup, wireless device manager, alerts and S1/S2 inputs.",
+     "steps": [
+      "Press MENU",
+      "Scroll down and press INSTALLER OPTIONS",
+      "Enter the security code: the thermostat date code (on the back, or MENU > EQUIPMENT STATUS)"
+     ],
+     "exit": "Done / Home",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10003/69-2057EFS.pdf",
+     "page": 8
+    },
+    {
+     "name": "Installer test (with Delta T)",
+     "purpose": "Run heat/cool stages; with EIM sensors shows Delta T during the test.",
+     "steps": [
+      "MENU > INSTALLER OPTIONS > enter date code",
+      "Press INSTALLER TEST"
+     ],
+     "exit": "Done",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10003/69-2057EFS.pdf",
+     "page": 8
+    },
+    {
+     "name": "Equipment status / interaction log",
+     "purpose": "Live equipment status, date code; log of setting changes.",
+     "steps": [
+      "Press MENU > EQUIPMENT STATUS"
+     ],
+     "exit": "Back",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10005/69-2490.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "honeywell-round-smart",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "Round / Smart Round Wi-Fi",
+   "prefixes": [
+    "TH8732WFH",
+    "TH8732WF"
+   ],
+   "face": [],
+   "look": "Round thermostat with a ring and weather button; Wi-Fi.",
+   "label": "Date code and model: Main Menu > Device Details.",
+   "modes": [
+    {
+     "name": "Contractor set up",
+     "purpose": "Installer configuration of system type and options.",
+     "steps": [
+      "Press and hold the Weather button for 5 seconds (Main Menu)",
+      "Highlight Device Details and note the 4-digit date code (password)",
+      "Go to Contractor and press OK; enter the password digit by digit",
+      "Highlight Set Up and press OK; change each setting and save with Yes"
+     ],
+     "exit": "Highlight Yes and press OK to save",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10004/33-00390EFS.pdf",
+     "page": 12
+    },
+    {
+     "name": "System test",
+     "purpose": "Run heat, cool and fan tests.",
+     "steps": [
+      "From the Contractor menu highlight System Test and press OK",
+      "Pick the category and test and press OK"
+     ],
+     "exit": "Press OK to return to the Contractor menu",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10004/33-00390EFS.pdf",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "id": "honeywell-wifi-9000",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "Wi-Fi 9000 color touchscreen (TH9320WF)",
+   "prefixes": [
+    "TH9320WF"
+   ],
+   "face": [
+    "HOME FAN SYSTEM MENU",
+    "INDOOR",
+    "STATUS"
+   ],
+   "look": "Large color touchscreen with customizable background color; Menu on screen.",
+   "label": "Model on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Advanced preferences (installer settings)",
+     "purpose": "Change system and preference settings after install.",
+     "steps": [
+      "Touch MENU",
+      "Select Preferences > Advanced Preferences",
+      "Change settings and touch Next for each screen"
+     ],
+     "exit": "Press Done to save",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10004/69-2815EFS.pdf",
+     "page": 9
+    },
+    {
+     "name": "Equipment status",
+     "purpose": "See equipment currently running.",
+     "steps": [
+      "Touch MENU > Equipment Status"
+     ],
+     "exit": "Back",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/69-2814EFS.pdf",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "honeywell-rth6350-rth6450-rthl3550",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "RTH6350 / RTH6450 / RTHL3550 / RET93E / RET95E",
+   "prefixes": [
+    "RTH6350",
+    "RTH6450",
+    "RTHL3550",
+    "RET93E",
+    "RET95E"
+   ],
+   "face": [],
+   "look": "Retail programmable thermostat with a large digital display, SYSTEM/FAN buttons and ▲▼ keys.",
+   "label": "Model number on the back of the thermostat (pull off the wallplate).",
+   "modes": [
+    {
+     "name": "Installer setup (functions)",
+     "purpose": "System type, O/B, fan control, cycle rates, changeover.",
+     "steps": [
+      "Press and hold ▲ and FAN until the screen changes (about 5 seconds)",
+      "Press ▲ / ▼ to change the setting",
+      "Press Next for the next function"
+     ],
+     "exit": "Press Done",
+     "codes": [
+      {
+       "n": "1",
+       "what": "System type: 0 heat/cool, 1 heat pump no aux, 2 heat only, 3 heat only w/ fan, 4 cool only, 5 heat pump with aux, 6-8 multistage"
+      },
+      {
+       "n": "2",
+       "what": "Heat pump changeover valve: 0 = O (cool), 1 = B (heat)"
+      },
+      {
+       "n": "3",
+       "what": "Heating fan control: 0 gas/oil, 1 electric"
+      },
+      {
+       "n": "5",
+       "what": "Heating cycle rate"
+      },
+      {
+       "n": "12",
+       "what": "Manual / auto changeover"
+      },
+      {
+       "n": "13",
+       "what": "Smart Response (recovery) on/off"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10014/69-2416ES.pdf",
+     "page": 15
+    },
+    {
+     "name": "Installer setup (RTHL3550)",
+     "purpose": "Same function list on RTHL3550.",
+     "steps": [
+      "Press and hold ▲ and FAN until the screen changes (about 5 seconds)",
+      "▲ / ▼ change, Next advances"
+     ],
+     "exit": "Press Done",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10010/69-2584ES.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "honeywell-rth2510-rth2410",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "RTH2510 / RTH2410 / RTH2300 / RTH221 (basic programmable)",
+   "prefixes": [
+    "RTH2510",
+    "RTH2410",
+    "RTHL2510",
+    "RTHL2410",
+    "RTH2300",
+    "RTH221"
+   ],
+   "face": [],
+   "look": "Small white programmable thermostat with a digital display and a row of buttons below it.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (functions)",
+     "purpose": "Temperature display, system type, cycle rates and other functions.",
+     "steps": [
+      "Press and hold ▲ and ▼ together about 3 seconds until the function number shows",
+      "Press ▲ or ▼ to change the option",
+      "Press ▲ and ▼ together for 1 second to go to the next function"
+     ],
+     "exit": "At the last function press ▲ and ▼ to save, or press Run; auto-saves after 60 s idle",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10010/69-2421ES.pdf",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "id": "honeywell-rth7400-rth7500",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "RTH7400 / RTH7500 / RTH7560 (current style)",
+   "prefixes": [
+    "RTH7400",
+    "RTH7500",
+    "RTH7560"
+   ],
+   "face": [],
+   "look": "Square T-series style retail thermostat with segment display and round buttons along the bottom.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "System setup (ISU)",
+     "purpose": "Schedule, system type, equipment type, O/B, stages, fan, changeover.",
+     "steps": [
+      "Press and hold Menu and + for about 5 seconds (advanced menu)",
+      "Press Select to enter System Setup (ISU)",
+      "Select steps through setup numbers; + / - change values"
+     ],
+     "exit": "Press Home",
+     "codes": [
+      {
+       "n": "120",
+       "what": "Scheduling options"
+      },
+      {
+       "n": "125",
+       "what": "F/C"
+      },
+      {
+       "n": "200",
+       "what": "Heating system type: 1 forced air, 2 heat pump, 3 radiant (boiler), 5 cool only"
+      },
+      {
+       "n": "205",
+       "what": "Heating equipment type"
+      },
+      {
+       "n": "218",
+       "what": "Reversing valve O/B"
+      },
+      {
+       "n": "220",
+       "what": "Cool / compressor stages"
+      },
+      {
+       "n": "221",
+       "what": "Heat stages"
+      },
+      {
+       "n": "230",
+       "what": "Fan control in heat"
+      },
+      {
+       "n": "300",
+       "what": "System changeover"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10003/33-00202EF.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "honeywell-rth8500-rcht8600",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "RTH8500 touchscreen / RCHT8600 Z-Wave",
+   "prefixes": [
+    "RTH8500",
+    "RTH8500D",
+    "RCHT8600"
+   ],
+   "face": [],
+   "look": "Square touchscreen with MENU on screen, T-series style ISU numbers.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "System setup (ISU)",
+     "purpose": "Schedule, system type, O/B, stages, fan, changeover, filters.",
+     "steps": [
+      "Press and hold MENU for 5 seconds",
+      "Touch the arrows to scroll through the numbered options and change them"
+     ],
+     "exit": "Touch Done / Home",
+     "codes": [
+      {
+       "n": "120",
+       "what": "Scheduling options"
+      },
+      {
+       "n": "125",
+       "what": "F/C"
+      },
+      {
+       "n": "200",
+       "what": "Heating system type: 1 forced air, 2 heat pump, 3 radiant (boiler), 5 cool only"
+      },
+      {
+       "n": "205",
+       "what": "Heating equipment type"
+      },
+      {
+       "n": "218",
+       "what": "Reversing valve O/B"
+      },
+      {
+       "n": "220",
+       "what": "Cool / compressor stages"
+      },
+      {
+       "n": "221",
+       "what": "Heat stages"
+      },
+      {
+       "n": "230",
+       "what": "Fan control in heat"
+      },
+      {
+       "n": "300",
+       "what": "System changeover"
+      },
+      {
+       "n": "425",
+       "what": "Smart Response"
+      },
+      {
+       "n": "702",
+       "what": "Number of air filters"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10003/33-00406.pdf",
+     "page": 9
+    },
+    {
+     "name": "System setup (Z-Wave RCHT8600)",
+     "purpose": "Same ISU list on the Z-Wave model.",
+     "steps": [
+      "Press and hold MENU for 5 seconds",
+      "Touch the arrows to scroll"
+     ],
+     "exit": "Done",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10014/33-00450ES.pdf",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "id": "honeywell-rth8580wf-ret97",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "RTH8580WF / RET97B5D Wi-Fi touchscreen",
+   "prefixes": [
+    "RTH8580WF",
+    "RTH8500WF",
+    "RET97B5D"
+   ],
+   "face": [],
+   "look": "Rectangular touchscreen (VisionPRO-like) with SYSTEM and FAN keys; Wi-Fi.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "System setup (4-digit functions)",
+     "purpose": "Date, schedule, system type (0170), O/B, cycle rates.",
+     "steps": [
+      "Press SYSTEM (blank keys appear along the bottom)",
+      "Press and hold the center blank key about 5 seconds until the screen changes",
+      "Arrows beside the 4-digit number pick the function; arrows beside the setting change it"
+     ],
+     "exit": "Press DONE",
+     "codes": [
+      {
+       "n": "0170",
+       "what": "System type (heat pump setting changes defaults)"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10010/69-2805ES.pdf",
+     "page": 53
+    }
+   ]
+  },
+  {
+   "id": "honeywell-rth6580wf",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "RTH6500WF / RTH6580WF Wi-Fi",
+   "prefixes": [
+    "RTH6500WF",
+    "RTH6580WF"
+   ],
+   "face": [],
+   "look": "Wide retail programmable thermostat (FocusPRO-like body) with Wi-Fi.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "System setup (functions)",
+     "purpose": "System type, O/B, fan, cycle rates, changeover, Smart Response.",
+     "steps": [
+      "Press FAN and ▲ together and hold about 3 seconds (keys become Done, Back, blank, Next)",
+      "Press Next to reach the function number (left)",
+      "Press ▲ / ▼ to change the option (right)"
+     ],
+     "exit": "Press Done",
+     "codes": [
+      {
+       "n": "1",
+       "what": "System type: 0 heat/cool, 1 heat pump no aux, 2 heat only, 3 heat only w/ fan, 4 cool only, 5 heat pump with aux, 6-8 multistage"
+      },
+      {
+       "n": "2",
+       "what": "Heat pump changeover valve: 0 = O (cool), 1 = B (heat)"
+      },
+      {
+       "n": "3",
+       "what": "Heating fan control: 0 gas/oil, 1 electric"
+      },
+      {
+       "n": "5",
+       "what": "Heating cycle rate"
+      },
+      {
+       "n": "12",
+       "what": "Manual / auto changeover"
+      },
+      {
+       "n": "13",
+       "what": "Smart Response (recovery) on/off"
+      }
+     ],
+     "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/33-00000s/33-00130EF.pdf",
+     "page": 20
+    }
+   ]
+  },
+  {
+   "id": "honeywell-rth9585-rth9590",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "Wi-Fi Smart Color RTH9580 / RTH9585 / RTH9590",
+   "prefixes": [
+    "RTH9580WF",
+    "RTH9585WF",
+    "RTH9590WF"
+   ],
+   "face": [
+    "HOME FAN MODE SETTINGS"
+   ],
+   "look": "Large color touchscreen with MENU on screen; RTH9590 has voice control.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "System setup",
+     "purpose": "Modify the initial system setup (system type, stages, etc.).",
+     "steps": [
+      "From the home screen touch Menu > System Setup",
+      "Change options and touch Next on each screen"
+     ],
+     "exit": "Done",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/33-00019EFS.pdf"
+    },
+    {
+     "name": "Advanced preferences",
+     "purpose": "Installer-type preferences (ranges, recovery, etc.).",
+     "steps": [
+      "Touch Menu > Preferences > Advanced Preferences",
+      "Touch Next through each screen"
+     ],
+     "exit": "Done",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10011/33-00019EFS.pdf"
+    },
+    {
+     "name": "Equipment status",
+     "purpose": "See which equipment is running.",
+     "steps": [
+      "Touch Menu > Equipment Status"
+     ],
+     "exit": "Back",
+     "source": "https://customer.resideo.com/resources/Techlit/TechLitDocuments/33-00000s/33-00524ES.pdf"
+    }
+   ]
+  },
+  {
+   "id": "honeywell-lyric-t5",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "Lyric T5 / T5 / T5+",
+   "prefixes": [
+    "RCHT8610WF",
+    "RCHT8612WF",
+    "RTH8800WF"
+   ],
+   "face": [],
+   "look": "Square black touchscreen with Mode, Menu and Fan along the bottom of the screen.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Equipment setup (manual setup)",
+     "purpose": "Schedule type, system type (120, 200, 205 …) set during first setup.",
+     "steps": [
+      "At first power-up touch START SETUP",
+      "Choose manual setup (No to using the app)",
+      "Step through the options and touch the arrow to Finish Setup"
+     ],
+     "exit": "Finish Setup",
+     "codes": [
+      {
+       "n": "120",
+       "what": "Schedule type"
+      },
+      {
+       "n": "200",
+       "what": "System type"
+      },
+      {
+       "n": "205",
+       "what": "Equipment type"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10015/33-00363EFS.pdf",
+     "page": 18
+    }
+   ],
+   "notes": "Setup can also be done in the Resideo / Honeywell Home app."
+  },
+  {
+   "id": "honeywell-x-series-retail",
+   "brand": "honeywell",
+   "brandName": "Honeywell Home",
+   "series": "X1N / X2P / X2S",
+   "prefixes": [
+    "X1N",
+    "X2P",
+    "X2S"
+   ],
+   "face": [],
+   "look": "Newer retail thermostat with display, bottom-left key and up/down arrows (FocusPRO N100 style).",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup (ISU)",
+     "purpose": "4-digit ISU list (system type, equipment, O/B, stages, fan).",
+     "steps": [
+      "Press and hold the bottom-left button and the Up arrow for 5 seconds",
+      "ISU number left, setting right: arrows change it",
+      "NEXT advances"
+     ],
+     "exit": "Press SAVE / finish",
+     "codes": [
+      {
+       "n": "1050",
+       "what": "Temperature scale F/C"
+      },
+      {
+       "n": "2000",
+       "what": "Heating system type: 1 forced air, 2 heat pump, 3 radiant/boiler, 5 cool only"
+      },
+      {
+       "n": "2010",
+       "what": "Heating equipment type"
+      },
+      {
+       "n": "2060",
+       "what": "Reversing valve O/B"
+      },
+      {
+       "n": "2070",
+       "what": "Compressor stages"
+      },
+      {
+       "n": "2071",
+       "what": "Heat / backup heat stages"
+      },
+      {
+       "n": "2110",
+       "what": "Fan control in heat"
+      },
+      {
+       "n": "3000",
+       "what": "System changeover manual/auto"
+      },
+      {
+       "n": "3240",
+       "what": "Compressor protection"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10007/33-00687EFS.pdf",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "honeywell-chronotherm-iv",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "Chronotherm IV Deluxe (T8600/T8601/T8602/T8611/T8624)",
+   "prefixes": [
+    "T8600D",
+    "T8601D",
+    "T8602C",
+    "T8602D",
+    "T8611G",
+    "T8611M",
+    "T8624D",
+    "T8602",
+    "T8611",
+    "T8624"
+   ],
+   "face": [
+    "WAKE LEAVE RETURN SLEEP",
+    "RUN PROGRAM",
+    "SET CURRENT DAY/TIME",
+    "SET PROGRAM",
+    "TEMPORARY SETTING"
+   ],
+   "look": "Classic programmable with keys Wake, Leave, Return, Sleep, Run Program, Set Current Day/Time.",
+   "label": "Model number on the back of the thermostat / subbase label.",
+   "modes": [
+    {
+     "name": "Installer setup (numbers)",
+     "purpose": "Fan in heat, system key, F/C, outdoor display, min off time, range stops.",
+     "steps": [
+      "Press and hold the information (i) key together with ▲ and ▼ until the first number shows (all segments light ~3 s first)",
+      "Press Time ▲ to go to the next setup number (Time ▼ goes back)",
+      "Use ▲ / ▼ to change the setting"
+     ],
+     "exit": "Press Run Program",
+     "warnings": [
+      "Heat pump and electric heat must be set to 1 in setup number 2 so the fan runs with heat"
+     ],
+     "codes": [
+      {
+       "n": "2",
+       "what": "Fan with heat (1 for heat pump / electric)"
+      },
+      {
+       "n": "12",
+       "what": "System key setting"
+      },
+      {
+       "n": "14",
+       "what": "F/C display"
+      },
+      {
+       "n": "24",
+       "what": "Outdoor temperature display (1 = on)"
+      },
+      {
+       "n": "33",
+       "what": "Minimum compressor off time"
+      },
+      {
+       "n": "34",
+       "what": "Setpoint range stop"
+      },
+      {
+       "n": "35",
+       "what": "Setpoint range stop"
+      },
+      {
+       "n": "37",
+       "what": "Display configuration"
+      }
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10012/69-1507.pdf",
+     "page": 5
+    },
+    {
+     "name": "Installer system test",
+     "purpose": "Tests 10-19 heating, then cooling/fan tests.",
+     "steps": [
+      "Press and hold ▲ and ▼ together until 10 appears (all segments show first)",
+      "Change test numbers/status as in the guide's test table"
+     ],
+     "exit": "Press Run Program",
+     "warnings": [
+      "Minimum compressor off-time is bypassed during the test"
+     ],
+     "source": "https://digitalassets.resideo.com/damroot/Original/10012/69-1507.pdf",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "id": "honeywell-econnect",
+   "brand": "honeywell",
+   "brandName": "Honeywell",
+   "series": "EConnect wireless line-voltage (TL9160AR)",
+   "prefixes": [
+    "TL9160AR",
+    "YTL9160AR"
+   ],
+   "face": [],
+   "look": "Wireless programmable thermostat paired to EIM relays in baseboard heaters.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer setup menu",
+     "purpose": "Link EIMs and set installer functions.",
+     "steps": [
+      "From the home screen press and hold the right center button for 5 seconds",
+      "Use the arrows to move, OK to select / save"
+     ],
+     "exit": "Press Exit (unsaved changes are lost)",
+     "source": "https://digitalassets.resideo.com/damroot/Original/10014/69-2474EFS.pdf",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "lux-tx500-tx9100",
+   "brand": "lux",
+   "brandName": "LUX",
+   "series": "TX500U / TX9100U / TX9100E",
+   "prefixes": [
+    "TX500U",
+    "TX500E",
+    "TX500",
+    "TX9100U",
+    "TX9100E"
+   ],
+   "face": [
+    "HOLD",
+    "NEXT",
+    "EMER"
+   ],
+   "look": "White programmable with slide System Mode switch, UP/DOWN, NEXT, HOLD and EMER buttons.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Setup menu",
+     "purpose": "Clock format, F/C, programmable/manual, periods, early recovery and other items.",
+     "steps": [
+      "Move the System Mode switch to OFF",
+      "Hold EMER for about 5 seconds until the screen changes (item #1)",
+      "Press NEXT to go to the next item; UP/DOWN change the option"
+     ],
+     "exit": "Move the System Mode switch out of OFF",
+     "codes": [
+      {
+       "n": "01",
+       "what": "Clock format 12/24 h"
+      },
+      {
+       "n": "02",
+       "what": "Temperature scale F/C"
+      },
+      {
+       "n": "03",
+       "what": "Programmable or manual"
+      },
+      {
+       "n": "04",
+       "what": "4 or 2 periods per day"
+      },
+      {
+       "n": "05",
+       "what": "Early recovery on/off"
+      }
+     ],
+     "source": "https://cdn.shopify.com/s/files/1/0658/1341/3974/files/TX9100Ua_ENG_Manual.pdf?v=1762118254",
+     "page": 18
+    },
+    {
+     "name": "Setup menu (TX500U)",
+     "purpose": "Same menu on TX500U.",
+     "steps": [
+      "System switch OFF",
+      "Hold EMER ~5 s"
+     ],
+     "exit": "System switch out of OFF",
+     "source": "https://cdn.shopify.com/s/files/1/0658/1341/3974/files/TX500Ua_ENG_Manual.pdf?v=1762117405",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "id": "lux-p711-p721",
+   "brand": "lux",
+   "brandName": "LUX",
+   "series": "P711 / P711V / P721",
+   "prefixes": [
+    "P711",
+    "P711V",
+    "P721"
+   ],
+   "face": [
+    "HOLD",
+    "NEXT",
+    "SET"
+   ],
+   "look": "White programmable with slide System switch and SET, NEXT, HOLD buttons.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Setup menu",
+     "purpose": "F/C, programming style (5/2, 7-day, manual), periods and more.",
+     "steps": [
+      "Move the System Mode switch to OFF",
+      "Hold SET about 5 seconds until the screen changes (item #01)",
+      "NEXT advances; UP/DOWN change"
+     ],
+     "exit": "Move the System switch out of OFF",
+     "codes": [
+      {
+       "n": "01",
+       "what": "Temperature scale: 1 F, 2 C"
+      },
+      {
+       "n": "02",
+       "what": "Programming style: 1 = 5/2, 2 = 7-day, 3 = manual"
+      },
+      {
+       "n": "03",
+       "what": "Periods: 1 = 4, 2 = 2"
+      }
+     ],
+     "source": "https://cdn.shopify.com/s/files/1/0658/1341/3974/files/P711_ENG_WebManual.pdf?v=1753223814",
+     "page": 18
+    }
+   ]
+  },
+  {
+   "id": "lux-p521-p621-p722-tx1500",
+   "brand": "lux",
+   "brandName": "LUX",
+   "series": "P521U / P621U / P722U / TX1500U",
+   "prefixes": [
+    "P521U",
+    "P621U",
+    "P722U",
+    "P721UT",
+    "TX1500U",
+    "TX1500E",
+    "TX1500"
+   ],
+   "face": [
+    "HOLD",
+    "NEXT"
+   ],
+   "look": "White programmable with slide System switch and a Set/Run slide switch.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Temperature swing setting (installer option)",
+     "purpose": "Set the swing (cycle differential) 1-9 = 0.25-2.25 °F.",
+     "steps": [
+      "System switch OFF and Set slide switch at RUN",
+      "Press and hold HOLD for at least 5 seconds (SET and SWING show)",
+      "UP/DOWN change the value"
+     ],
+     "exit": "Timeout / return switches to normal",
+     "source": "https://cdn.shopify.com/s/files/1/0658/1341/3974/files/P621U_NL_ENG_WebManual1.pdf?v=1753223108",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "id": "lux-tx9600ts",
+   "brand": "lux",
+   "brandName": "LUX",
+   "series": "TX9600TS touchscreen",
+   "prefixes": [
+    "TX9600TS",
+    "TX9000TS"
+   ],
+   "face": [
+    "HOLD",
+    "COPY",
+    "EMER"
+   ],
+   "look": "Touchscreen programmable with on-screen HOLD, COPY and EMER keys and a HEAT/OFF/COOL switch.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Hardware setup (DIP switches)",
+     "purpose": "System type and display options are set by DIP switches 1-7 on the circuit board.",
+     "steps": [
+      "Remove the thermostat body and set DIP switches #1-#7 per the guide's table",
+      "If batteries were already in, move the HEAT/OFF/COOL switch to make it accept the new settings"
+     ],
+     "exit": "Reassemble",
+     "source": "https://cdn.shopify.com/s/files/1/0658/1341/3974/files/TX9600TSa_ENG_Manual.pdf?v=1762118439",
+     "page": 18
+    }
+   ]
+  },
+  {
+   "id": "lux-p2000f",
+   "brand": "lux",
+   "brandName": "LUX",
+   "series": "P2000F floor heat",
+   "prefixes": [
+    "P2000F"
+   ],
+   "face": [
+    "SET",
+    "OK/INFO"
+   ],
+   "look": "Floor-heating thermostat with SET, UP/DOWN and OK/INFO buttons.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings menu",
+     "purpose": "Configure how the heating output and floor sensor work.",
+     "steps": [
+      "Put the thermostat into STANDBY",
+      "Hold SET and UP together at least 5 seconds"
+     ],
+     "exit": "Timeout / per guide",
+     "source": "https://cdn.shopify.com/s/files/1/0658/1341/3974/files/P2000F_ENG_Manual.pdf?v=1761967848",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "id": "venstar-colortouch",
+   "brand": "venstar",
+   "brandName": "Venstar",
+   "series": "ColorTouch (T7800, T7850, T7900)",
+   "prefixes": [
+    "T7800",
+    "T7850",
+    "T7900"
+   ],
+   "face": [],
+   "look": "Large color touchscreen with customizable background; Main Menu with Settings and Information buttons.",
+   "label": "Model number on the back of the thermostat; Information > My Thermostat shows settings.",
+   "modes": [
+    {
+     "name": "Installation settings",
+     "purpose": "Heat/cool and aux stages, timers and deadbands, heat pump/aux lockouts, dual fuel, sensors.",
+     "steps": [
+      "Touch Main Menu > Settings",
+      "Open Installation Settings"
+     ],
+     "exit": "Back / Home",
+     "source": "https://files.venstar.com/thermostats/colortouch/documents/T7900_OM_Install_FINAL.pdf",
+     "page": 42
+    },
+    {
+     "name": "My Thermostat (status)",
+     "purpose": "DIP switch settings, equipment status, runtimes.",
+     "steps": [
+      "Main Menu > Information > My Thermostat"
+     ],
+     "exit": "Back",
+     "source": "https://files.venstar.com/thermostats/colortouch/documents/T7900_OM_Install_FINAL.pdf",
+     "page": 41
+    }
+   ],
+   "notes": "Heat pump / conventional is chosen by DIP switch; available stages depend on it."
+  },
+  {
+   "id": "venstar-voyager-explorer",
+   "brand": "venstar",
+   "brandName": "Venstar",
+   "series": "Voyager / Explorer (T3700-T4900)",
+   "prefixes": [
+    "T3700",
+    "T3800",
+    "T3900",
+    "T4700",
+    "T4800",
+    "T4900",
+    "T4900SCH"
+   ],
+   "face": [
+    "MODE",
+    "FAN",
+    "WARMER",
+    "COOLER",
+    "SETUP"
+   ],
+   "look": "Thermostat with a large backlit display (red = heat, green = cool) and setup buttons behind a door.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Technician setup (versions, jumpers, equipment test)",
+     "purpose": "View firmware and jumper settings, dry contact state, and test equipment outputs.",
+     "steps": [
+      "Press and hold SETUP for 10 seconds until all icons appear",
+      "Press MODE to step through versions, jumper settings, then output tests",
+      "WARMER = on, COOLER = off for each output"
+     ],
+     "exit": "Press SETUP (auto-exits after 10 min)",
+     "source": "https://files.venstar.com/thermostats/voyager/documents/T4900_manual_v2.pdf",
+     "page": 21
+    },
+    {
+     "name": "Advanced / installer setup",
+     "purpose": "Setpoint limits, timers and deadbands, fan operation.",
+     "steps": [
+      "Press SETUP, then MODE",
+      "WARMER / COOLER change the value, MODE advances"
+     ],
+     "exit": "Press SETUP",
+     "source": "https://files.venstar.com/thermostats/voyager/documents/T4900_manual_v2.pdf",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "id": "venstar-explorer-mini",
+   "brand": "venstar",
+   "brandName": "Venstar",
+   "series": "Explorer Mini (T2000, T2050, T2100, T2150)",
+   "prefixes": [
+    "T2000",
+    "T2050",
+    "T2100",
+    "T2150"
+   ],
+   "face": [
+    "MODE",
+    "FAN",
+    "WARMER",
+    "COOLER"
+   ],
+   "look": "Compact square Wi-Fi thermostat with MODE, FAN, WARMER and COOLER buttons.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Setup screens (installer setup)",
+     "purpose": "Clock, backlight, cycles per hour (14), compressor min off (15), heat/cool gap (16), deadbands (17-20).",
+     "steps": [
+      "Press MODE and at the same time FAN for 5 seconds",
+      "Release when Setup shows",
+      "WARMER / COOLER change, MODE advances"
+     ],
+     "exit": "Press MODE and FAN together",
+     "codes": [
+      {
+       "n": "14",
+       "what": "Cycles per hour limit"
+      },
+      {
+       "n": "15",
+       "what": "Compressor minimum off minutes 0-5"
+      },
+      {
+       "n": "16",
+       "what": "Minimum heat/cool setpoint difference"
+      },
+      {
+       "n": "17",
+       "what": "1st stage deadband"
+      },
+      {
+       "n": "18",
+       "what": "2nd stage deadband"
+      }
+     ],
+     "source": "https://files.venstar.com/thermostats/explorermini/documents/T2000_manual.pdf",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "id": "venstar-slimline",
+   "brand": "venstar",
+   "brandName": "Venstar",
+   "series": "Slimline (T1700-T2900, T2900SCH)",
+   "prefixes": [
+    "T1700",
+    "T1800",
+    "T1900",
+    "T2700",
+    "T2800",
+    "T2900",
+    "T2900SCH"
+   ],
+   "face": [
+    "MODE",
+    "FAN"
+   ],
+   "look": "Slim white commercial/residential thermostat with MODE, FAN and UP/DOWN buttons.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Calibration / service display",
+     "purpose": "All-icons check and sensor calibration (thermostat, remote, humidity).",
+     "steps": [
+      "Press and hold MODE; while holding, press and hold FAN for 5 seconds (all icons appear)",
+      "Press UP and DOWN together twice to calibrate the thermostat sensor; MODE steps to remote and humidity sensors"
+     ],
+     "exit": "Timeout / MODE",
+     "source": "https://files.venstar.com/thermostats/slimline/documents/T2900ManualInstallRev1.pdf",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "id": "white-rodgers-80-series-1f85u-1f83",
+   "brand": "white-rodgers",
+   "brandName": "White-Rodgers",
+   "series": "80 Series (1F85U, 1F83C, 1F83H, 1F85U-42)",
+   "prefixes": [
+    "1F85U22NP",
+    "1F85U22PR",
+    "1F85U42NP",
+    "1F85U42PR",
+    "1F83C11NP",
+    "1F83C11PR",
+    "1F83H21NP",
+    "1F83H21PR",
+    "1F85U",
+    "1F83C",
+    "1F83H"
+   ],
+   "face": [
+    "MENU",
+    "SYSTEM",
+    "FAN",
+    "HOLD/RUN",
+    "AWAY"
+   ],
+   "look": "White rectangular digital thermostat with large display and buttons for Menu, System, Fan and Hold/Run plus ▲▼.",
+   "label": "Model number (1F8x-xxx) is on the back of the thermostat / inside the subbase area.",
+   "modes": [
+    {
+     "name": "Installer menu",
+     "purpose": "Outdoor/indoor equipment, O/B, cycle rates, compressor lockout, humidity, limits.",
+     "steps": [
+      "From the home screen press and hold Menu for 8 seconds (item 05 or 30 shows)",
+      "Next / Back move through items",
+      "▲ / ▼ change the setting"
+     ],
+     "exit": "Press Hold/Run or let it time out",
+     "codes": [
+      {
+       "n": "05",
+       "what": "Outdoor equipment: AC0/AC1/AC2 or HP1/HP2"
+      },
+      {
+       "n": "10",
+       "what": "Indoor equipment: GA1/GA2 gas, EL1/EL2 electric, FAN only"
+      },
+      {
+       "n": "15",
+       "what": "Dedicated emergency heat on W/E (W2 becomes 1st aux)"
+      },
+      {
+       "n": "20",
+       "what": "O, B or 3-wire zone valve selection"
+      },
+      {
+       "n": "25",
+       "what": "Circulation fan minutes"
+      },
+      {
+       "n": "30",
+       "what": "Heat cycle rate SLO / MEd / FAS"
+      },
+      {
+       "n": "32",
+       "what": "Aux heat cycle rate"
+      },
+      {
+       "n": "35",
+       "what": "Cool cycle rate"
+      },
+      {
+       "n": "50",
+       "what": "Compressor lockout (5-minute delay) on/off"
+      },
+      {
+       "n": "54",
+       "what": "Humidification on/off (42 models)"
+      },
+      {
+       "n": "57",
+       "what": "Dehumidification on/off (42 models)"
+      },
+      {
+       "n": "65",
+       "what": "Maximum heat limit"
+      },
+      {
+       "n": "66",
+       "what": "Minimum cool limit"
+      }
+     ],
+     "source": "https://media.copeland.com/52b5b983-3f04-4105-93d8-b16d00196222/Programmable%20Thermostats%20-%201F85U-42PR.pdf",
+     "page": 3
+    },
+    {
+     "name": "Equipment test (by setpoint)",
+     "purpose": "Manual check of fan, heat and cool after configuring.",
+     "steps": [
+      "Press Fan to On: blower should run; back to Auto: blower stops",
+      "System to Heat, raise setpoint 1° above room: heat comes on (3° above for aux on heat pumps)",
+      "System to Cool, lower setpoint 1° below room: cooling comes on (up to 5-min delay if compressor lockout is on)"
+     ],
+     "exit": "Return setpoints/mode to normal",
+     "source": "https://media.copeland.com/52b5b983-3f04-4105-93d8-b16d00196222/Programmable%20Thermostats%20-%201F85U-42PR.pdf",
+     "page": 5
+    }
+   ],
+   "notes": "User menu (press Menu ½ second) has only non-system items; installer menu needs the 8-second hold."
+  },
+  {
+   "id": "white-rodgers-70-series-1f75",
+   "brand": "white-rodgers",
+   "brandName": "White-Rodgers",
+   "series": "70 Series (1F75C, 1F75H, 1F75P)",
+   "prefixes": [
+    "1F75C11NP",
+    "1F75C11PR",
+    "1F75H21NP",
+    "1F75H21PR",
+    "1F75P21NP",
+    "1F75P21PR",
+    "1F75C",
+    "1F75H",
+    "1F75P"
+   ],
+   "face": [],
+   "look": "Basic white digital thermostat with slide System and Fan switches and ▲▼ temperature buttons.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer menu",
+     "purpose": "Cycle rates, compressor lockout, dual fuel (H models), heat/cool limits.",
+     "steps": [
+      "Set the System switch to OFF",
+      "Press and hold ▲ and ▼ together for 3 seconds (item 30 shows)",
+      "Press ▲ and ▼ together to step to the next item",
+      "Press ▲ or ▼ to change the setting"
+     ],
+     "exit": "Move the System switch out of OFF / wait for timeout",
+     "codes": [
+      {
+       "n": "30",
+       "what": "Heat cycle rate SLO / MEd / FAS"
+      },
+      {
+       "n": "32",
+       "what": "Aux cycle rate (heat pump models)"
+      },
+      {
+       "n": "35",
+       "what": "Cool cycle rate"
+      },
+      {
+       "n": "50",
+       "what": "Compressor lockout 5-minute delay on/off"
+      },
+      {
+       "n": "60",
+       "what": "Dual fuel logic (on = gas aux heat)"
+      },
+      {
+       "n": "65",
+       "what": "Maximum heat limit"
+      },
+      {
+       "n": "66",
+       "what": "Minimum cool limit"
+      }
+     ],
+     "source": "https://media.copeland.com/8a9b3455-f543-4bbb-9554-b16d00196551/Non-Programmable%20Thermostats%20-%201F83H-21NP.pdf",
+     "page": 3
+    },
+    {
+     "name": "Equipment test (by setpoint)",
+     "purpose": "Manual check of fan, heat and cool after configuring.",
+     "steps": [
+      "Press Fan to On: blower should run; back to Auto: blower stops",
+      "System to Heat, raise setpoint 1° above room: heat comes on (3° above for aux on heat pumps)",
+      "System to Cool, lower setpoint 1° below room: cooling comes on (up to 5-min delay if compressor lockout is on)"
+     ],
+     "exit": "Return setpoints/mode to normal",
+     "source": "https://media.copeland.com/8a9b3455-f543-4bbb-9554-b16d00196551/Non-Programmable%20Thermostats%20-%201F83H-21NP.pdf",
+     "page": 4
+    }
+   ],
+   "notes": "O/B is a slide switch and W2/E a clip jumper on the back of 1F75H heat pump models."
+  },
+  {
+   "id": "white-rodgers-blue-1f95-1f86-1f89",
+   "brand": "white-rodgers",
+   "brandName": "White-Rodgers",
+   "series": "Blue series (1F95-0671/0680, 1F95EZ, 1F85/1F83 Blue 4\", 1F86, 1F89)",
+   "prefixes": [
+    "1F950671",
+    "1F950680",
+    "1F95EZ0671",
+    "1F830422",
+    "1F850422",
+    "1F850477",
+    "1F860244",
+    "1F86344",
+    "1F89211",
+    "1F86EZ",
+    "1F89EZ",
+    "1F95EZ"
+   ],
+   "face": [
+    "CALL FOR SERVICE",
+    "HEAT PUMP",
+    "AUTO SCHED",
+    "COOL SAVINGS",
+    "HOLD",
+    "RUN"
+   ],
+   "look": "White thermostat with a large blue-backlit display; Menu, System, Fan buttons and ▲▼.",
+   "label": "Model number (1F9x-xxxx) is on the thermostat back.",
+   "modes": [
+    {
+     "name": "Installer / configuration menu",
+     "purpose": "System type, fan control, cool savings, recovery, cycle rates, compressor lockout, system modes.",
+     "steps": [
+      "Put the thermostat in Heat, Cool or Auto (normal operation)",
+      "Press and hold Menu for at least 5 seconds (item 1 shows)",
+      "Press Menu to advance to the next item",
+      "▲ / ▼ change the option"
+     ],
+     "exit": "Let it time out / press Run",
+     "codes": [
+      {
+       "n": "1",
+       "what": "System: MS2 multistage, HP1 / HP2 heat pump, SS1 single stage"
+      },
+      {
+       "n": "2",
+       "what": "Fan: GAS (furnace controls blower) or ELE (thermostat controls blower)"
+      },
+      {
+       "n": "3",
+       "what": "Cool Savings value 0-6 (1F95-0671)"
+      },
+      {
+       "n": "4",
+       "what": "Energy Management Recovery on/off"
+      },
+      {
+       "n": "8",
+       "what": "Compressor lockout on/off (item number varies by model)"
+      }
+     ],
+     "source": "https://media.copeland.com/551c3617-07f9-428d-b8c5-b16b0103b39e/0037-6979-Instructions-1F95-0671.pdf",
+     "page": 6
+    },
+    {
+     "name": "Installer menu (1F95EZ Easy Reader)",
+     "purpose": "Same style menu on 1F95EZ.",
+     "steps": [
+      "With Heat or A/C selected, press and hold Menu at least 5 seconds",
+      "Menu advances, ▲ / ▼ change"
+     ],
+     "exit": "Timeout",
+     "source": "https://media.copeland.com/949d7ef5-215b-4755-81d6-b16b0103b388/0037-6986%20-%201F95EZ-0671%20Instructions.pdf",
+     "page": 5
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Reset programming, clock and configuration (Blue 4\").",
+     "steps": [
+      "Press ▲, ▼ and FAN at the same time",
+      "Display blanks, then all segments show"
+     ],
+     "exit": "Re-check the installer configuration afterwards",
+     "source": "https://media.copeland.com/1cf44254-c5f3-4fdc-94d7-b16d001d795d/0037-7136-Instructions-1F83-0422.pdf",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "id": "white-rodgers-blue-touch-1f95-12xx",
+   "brand": "white-rodgers",
+   "brandName": "White-Rodgers",
+   "series": "Blue touchscreen (1F95-1277/1280/1291, 1F97-1277)",
+   "prefixes": [
+    "1F951277",
+    "1F951280",
+    "1F951291",
+    "1F951222",
+    "1F951231",
+    "1F951289",
+    "1F971277"
+   ],
+   "face": [
+    "INSTALLER CONFIG",
+    "AUTO SCHEDULE",
+    "CALL FOR SERVICE",
+    "HEAT PUMP",
+    "OUTDOOR REMOTE",
+    "HOLD AT"
+   ],
+   "look": "Large blue-backlit touchscreen with touch keys including Menu and Installer Config.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer configuration menu",
+     "purpose": "System type, fan, O/B, schedule type, periods, modes, cycle rates, humidity (1291).",
+     "steps": [
+      "Touch Menu",
+      "Touch and hold Installer Config for 5 seconds (screen reference #1 shows top right)",
+      "Arrow keys move between items; ▲ / ▼ change the option"
+     ],
+     "exit": "Touch Done / Run Schedule",
+     "codes": [
+      {
+       "n": "1",
+       "what": "System: MS2 multistage, HP1 / HP2 heat pump, SS1 single stage"
+      },
+      {
+       "n": "2",
+       "what": "Fan: GAS (furnace controls blower) or ELE (thermostat controls blower)"
+      },
+      {
+       "n": "3",
+       "what": "Reversing valve O or B (heat pump only) — on touch models"
+      },
+      {
+       "n": "4",
+       "what": "Programs per week (7, 5+1+1, non-programmable)"
+      },
+      {
+       "n": "5",
+       "what": "Programs per day (4 or 2)"
+      }
+     ],
+     "source": "https://media.copeland.com/1dce2aa5-d36b-4e29-9751-b16d00445b74/0037-7313.pdf",
+     "page": 6
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Default the programming, clock and configuration menu.",
+     "steps": [
+      "Press ▲, ▼ and SYSTEM keys at the same time",
+      "Display blanks, then shows all segments"
+     ],
+     "exit": "Reconfigure menu items 1 and 3 for heat pumps",
+     "source": "https://media.copeland.com/1dce2aa5-d36b-4e29-9751-b16d00445b74/0037-7313.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "white-rodgers-1f90",
+   "brand": "white-rodgers",
+   "brandName": "White-Rodgers",
+   "series": "1F90 digital programmable",
+   "prefixes": [
+    "1F9060",
+    "1F90"
+   ],
+   "face": [
+    "PROGRAM RUN",
+    "TIME FWD",
+    "TIME BACK"
+   ],
+   "look": "Older programmable with red (warmer) and blue (cooler) buttons and Time Fwd / Time Back keys.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Configuration menu",
+     "purpose": "Program style (5+2 / 5+1+1) and operating options.",
+     "steps": [
+      "Press PROGRAM RUN",
+      "Press TIME FWD and TIME BACK at the same time",
+      "Red / blue buttons change the setting"
+     ],
+     "exit": "Press PROGRAM RUN",
+     "source": "https://media.copeland.com/f8a2b5b8-48bd-4d81-96d8-b16d001e7de6/0037-5886-Instructions-90%20Series%20PREMIUM%201F90%201F97-3XX.pdf",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "white-rodgers-unp310",
+   "brand": "white-rodgers",
+   "brandName": "White-Rodgers",
+   "series": "UNP310 universal",
+   "prefixes": [
+    "UNP310"
+   ],
+   "face": [
+    "MENU",
+    "SYSTEM",
+    "AWAY",
+    "FAN"
+   ],
+   "look": "White universal replacement thermostat with Menu, System, Away and Fan buttons.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer menu",
+     "purpose": "Set items 05, 10, 15 to match equipment; cycle rates, lockout, limits.",
+     "steps": [
+      "Press and hold Menu for 8 seconds",
+      "Next / Back move, ▲ / ▼ change"
+     ],
+     "exit": "Timeout / Hold-Run",
+     "codes": [
+      {
+       "n": "05",
+       "what": "Outdoor equipment: AC0/AC1/AC2 or HP1/HP2"
+      },
+      {
+       "n": "10",
+       "what": "Indoor equipment: GA1/GA2 gas, EL1/EL2 electric, FAN only"
+      },
+      {
+       "n": "20",
+       "what": "O, B or 3-wire zone valve selection"
+      },
+      {
+       "n": "30",
+       "what": "Heat cycle rate SLO / MEd / FAS"
+      },
+      {
+       "n": "32",
+       "what": "Aux heat cycle rate"
+      },
+      {
+       "n": "35",
+       "what": "Cool cycle rate"
+      },
+      {
+       "n": "50",
+       "what": "Compressor lockout (5-minute delay) on/off"
+      },
+      {
+       "n": "65",
+       "what": "Maximum heat limit"
+      },
+      {
+       "n": "66",
+       "what": "Minimum cool limit"
+      }
+     ],
+     "source": "https://media.copeland.com/6e107676-2f59-46b9-9cfe-b16d001dcc8a/UNP310-InstallGuide.pdf",
+     "page": 18
+    }
+   ]
+  },
+  {
+   "id": "sensi-smart-st55",
+   "brand": "sensi",
+   "brandName": "Sensi",
+   "series": "Sensi Smart / Sensi Wi-Fi (ST55, 1F86U-42WF, 1F87U-42WF)",
+   "prefixes": [
+    "ST55",
+    "ST55U",
+    "1F87U42WF",
+    "1F86U42WF"
+   ],
+   "face": [],
+   "look": "Square white/black Sensi thermostat with a segment display, up/down keys and a three-dot menu key.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Configuration (installer) menu",
+     "purpose": "Outdoor equipment (AC1/AC2/HP1/HP2), indoor equipment (GA1/GA2/EL1/EL2/Fan), O/B/6, accessories, F/C.",
+     "steps": [
+      "Press and hold the three dots for 8 seconds",
+      "Up/down arrows change the option",
+      "Tap the three dots to confirm and go to the next step"
+     ],
+     "exit": "Press and hold the three dots for 4 seconds",
+     "codes": [
+      {
+       "n": "Outdoor",
+       "what": "AC1 / AC2 / HP1 / HP2 / None"
+      },
+      {
+       "n": "Indoor",
+       "what": "GA1 / GA2 / EL1 / EL2 / Fan"
+      },
+      {
+       "n": "Reversing valve",
+       "what": "O / B / 6 (3-wire zone) / None"
+      }
+     ],
+     "source": "https://media.copeland.com/7bece634-0b10-40ff-be7e-b2f900d176e8/sensi-lite-smart-thermostat-pro-install-guide.pdf",
+     "page": 10
+    },
+    {
+     "name": "Contractor mode (app)",
+     "purpose": "Link the install to a Sensi Partner account.",
+     "steps": [
+      "In the Sensi app sign in",
+      "Press and hold the Sensi logo at the top for 5 seconds",
+      "Enable Contractor Mode and enter the registered partner phone number"
+     ],
+     "exit": "App",
+     "source": "https://media.copeland.com/7bece634-0b10-40ff-be7e-b2f900d176e8/sensi-lite-smart-thermostat-pro-install-guide.pdf",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "id": "sensi-touch-st75",
+   "brand": "sensi",
+   "brandName": "Sensi",
+   "series": "Sensi Touch (ST75, 1F95U-42WF)",
+   "prefixes": [
+    "ST75",
+    "ST75U",
+    "1F95U42WF"
+   ],
+   "face": [
+    "MENU",
+    "FAN",
+    "MODE"
+   ],
+   "look": "Color touchscreen Sensi thermostat with Menu, Mode and Fan on screen.",
+   "label": "Model number on the back; also Menu > About Thermostat.",
+   "modes": [
+    {
+     "name": "Advanced setup (HVAC equipment)",
+     "purpose": "Outdoor/indoor equipment, O/B, humidifier/dehumidifier, circulating fan.",
+     "steps": [
+      "Press Menu on the thermostat",
+      "Select Advanced Setup > HVAC Equipment > Set Up HVAC Equipment",
+      "Set Outdoor Setup, Indoor Setup and Reversing Valve"
+     ],
+     "exit": "Back / Home",
+     "codes": [
+      {
+       "n": "Outdoor Setup",
+       "what": "AC1/AC2/HP1/HP2/None (default AC2)"
+      },
+      {
+       "n": "Indoor Setup",
+       "what": "GA1/GA2/EL1/EL2/Fan (default EL2)"
+      },
+      {
+       "n": "Reversing Valve",
+       "what": "O/B/6/None"
+      }
+     ],
+     "source": "https://media.copeland.com/703b3dc4-a84c-43ff-a56f-b16d002d70c3/%28for%20redirection%29%200037-7682-Pro%20Installation-Sensi%20Touch.pdf",
+     "page": 9
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Model number and reset.",
+     "steps": [
+      "Menu > About Thermostat > Reset"
+     ],
+     "exit": "Thermostat restarts",
+     "source": "https://media.copeland.com/703b3dc4-a84c-43ff-a56f-b16d002d70c3/%28for%20redirection%29%200037-7682-Pro%20Installation-Sensi%20Touch.pdf",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "id": "sensi-touch-2-st76",
+   "brand": "sensi",
+   "brandName": "Sensi",
+   "series": "Sensi Touch 2 (ST76, 1F96U-42WF)",
+   "prefixes": [
+    "ST76",
+    "ST76U",
+    "1F96U42WF"
+   ],
+   "face": [
+    "MENU"
+   ],
+   "look": "Color touchscreen Sensi; Menu in the top left corner.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "HVAC configuration (app)",
+     "purpose": "Equipment configuration is done in the Sensi app during setup; guide lists menu items.",
+     "steps": [
+      "Install the Sensi app and follow setup",
+      "Check Outdoor Equipment, Indoor Equipment and Reversing Valve against the guide's table"
+     ],
+     "exit": "App",
+     "source": "https://media.copeland.com/9513ee0c-03a2-4bef-9b4c-b15000312ccd/sensi-touch-2-smart-thermostat-installation-instructions-en-8574398.pdf",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "id": "sensi-lite-st25",
+   "brand": "sensi",
+   "brandName": "Sensi",
+   "series": "Sensi Lite (ST25, 1F76U-22WFB)",
+   "prefixes": [
+    "ST25",
+    "1F76U22WFB"
+   ],
+   "face": [],
+   "look": "Small Sensi thermostat with segment display and Mode button.",
+   "label": "Model number on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "HVAC configuration (app)",
+     "purpose": "Outdoor (AC/HP), indoor (GA/FN/EL), O/B/2H/2C/6 set in the Sensi app.",
+     "steps": [
+      "Install the Sensi app; to start Wi-Fi setup press and hold Mode for 4 seconds",
+      "Set equipment in the app's HVAC configuration"
+     ],
+     "exit": "App",
+     "source": "https://media.copeland.com/8778ef3f-a339-4e44-b954-b16b010c870b/R-5664%20-%20Sensi%20Lite%20-%20Install%20Guide.pdf",
+     "page": 8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,5055 @@
+{
+ "thermostats": [
+  {
+   "id": "ecobee-smart-thermostat-premium",
+   "brand": "ecobee",
+   "brandName": "ecobee",
+   "series": "Smart Thermostat Premium",
+   "prefixes": [
+    "EBSTATE6"
+   ],
+   "face": [
+    "ECOBEE"
+   ],
+   "look": "Rounded-square glass-front touchscreen with a zinc-alloy frame; built-in air-quality and radar sensors.",
+   "label": "Pull the thermostat straight off its backplate; the model number is printed on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (Installation Settings)",
+     "purpose": "Equipment configuration, accessories, thresholds (lockouts, staging, min run/off times) and installer code.",
+     "steps": [
+      "Tap MENU (three lines, lower left of home screen)",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Choose Equipment (system type, accessories) or Thresholds (lockouts, staging, timing)",
+      "If asked for a code and the installer code is on, enter 3262"
+     ],
+     "exit": "Tap Back / Home",
+     "warnings": [
+      "Manual staging overrides ecobee's automatic staging — set values from the equipment manual"
+     ],
+     "codes": [
+      {
+       "n": "Compressor Min Outdoor Temp",
+       "what": "Compressor locked out below this outdoor temp (AC default 35°F)"
+      },
+      {
+       "n": "Aux Heat Max Outdoor Temp",
+       "what": "Aux heat locked out above this outdoor temp (default 50°F)"
+      },
+      {
+       "n": "Compressor Min Cycle Off Time",
+       "what": "Minimum compressor off time between cycles (default 300 s)"
+      },
+      {
+       "n": "Heat / Compressor Min On Time",
+       "what": "Minimum run time once a call starts (default 5 min)"
+      },
+      {
+       "n": "Heat/Cool Min Delta",
+       "what": "Smallest gap between heat and cool setpoints in Auto (default 5°F)"
+      },
+      {
+       "n": "Configure Staging",
+       "what": "Automatic (default) or Manual — manual unlocks differentials, dissipation times, stage-2 deltas/runtimes"
+      },
+      {
+       "n": "Temperature Correction",
+       "what": "Offset the displayed temperature"
+      },
+      {
+       "n": "AC Overcool Max",
+       "what": "Let AC overcool to pull humidity (default disabled)"
+      },
+      {
+       "n": "Installer Code",
+       "what": "Locks Installation Settings; code 3262 opens them (default disabled)"
+      }
+     ],
+     "source": "https://downloads.ctfassets.net/a3qyhfznts9y/55gpc6jhRTJ7KjXDjxDRzu/ad17b04461596be3b00b9c65d6e3a895/ecobee_Premium_install-setup-user_manual_v1.pdf",
+     "page": 52
+    },
+    {
+     "name": "Re-check wiring / re-run equipment setup",
+     "purpose": "See which terminals the thermostat detected and re-run guided equipment setup.",
+     "steps": [
+      "Tap MENU > Settings > Equipment > Wiring to see detected wires",
+      "If wrong, tap Back and choose Re-configure Equipment, then follow the guided setup"
+     ],
+     "exit": "Finish the guided setup",
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/38mOpxuQED3OOIUvYbLshZ/cc711d0d2844dfa61cc8e58e49a9bc4c/Enhanced_setup-user_manual_2023_v1.pdf",
+     "page": 7
+    },
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Manually energize heat, cool, fan and accessory outputs to prove wiring and equipment.",
+     "steps": [
+      "Tap MENU",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Tap Test Equipment",
+      "Pick heating or cooling (or fan/accessory) and turn each stage on/off"
+     ],
+     "exit": "Back out of the Test Equipment menu — outputs turn off",
+     "warnings": [
+      "On ecobee, compressor protection and minimum run times are not enforced while testing"
+     ],
+     "source": "https://www.bpa.gov/-/media/Aep/energy-efficiency/residential/residential-ptcs-essentials/ecobee-3-4-5.pdf",
+     "page": 1
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Reset registration, preferences/schedule, equipment settings, or everything.",
+     "steps": [
+      "Tap MENU > Settings > Reset",
+      "Choose Reset Registration, Reset Preferences, (Reset Equipment Settings where shown) or Reset All",
+      "Tap Yes to confirm"
+     ],
+     "exit": "Thermostat reboots; Reset All restarts the setup wizard",
+     "warnings": [
+      "Reset All erases equipment setup and registration — note the settings first"
+     ],
+     "source": "https://www.concordpacific.com/wp-content/uploads/2021/11/Ecobee3-Thermostat-User-Guide-2-compacted.pdf",
+     "page": 14
+    }
+   ],
+   "notes": "Installer settings can also be changed from the ecobee app/web portal; some (fan control in heat mode) only on the thermostat."
+  },
+  {
+   "id": "ecobee-smart-thermostat-enhanced",
+   "brand": "ecobee",
+   "brandName": "ecobee",
+   "series": "Smart Thermostat Enhanced",
+   "prefixes": [
+    "EBSTATE6L",
+    "EBSTATE5"
+   ],
+   "face": [
+    "ECOBEE"
+   ],
+   "look": "Rounded-square black glass touchscreen with a large set temperature; ecobee logo shows at start-up.",
+   "label": "Pull the thermostat straight off its backplate; the model number is printed on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (Installation Settings)",
+     "purpose": "Equipment configuration, accessories, thresholds (lockouts, staging, min run/off times) and installer code.",
+     "steps": [
+      "Tap MENU (three lines, lower left of home screen)",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Choose Equipment (system type, accessories) or Thresholds (lockouts, staging, timing)",
+      "If asked for a code and the installer code is on, enter 3262"
+     ],
+     "exit": "Tap Back / Home",
+     "warnings": [
+      "Manual staging overrides ecobee's automatic staging — set values from the equipment manual"
+     ],
+     "codes": [
+      {
+       "n": "Compressor Min Outdoor Temp",
+       "what": "Compressor locked out below this outdoor temp (AC default 35°F)"
+      },
+      {
+       "n": "Aux Heat Max Outdoor Temp",
+       "what": "Aux heat locked out above this outdoor temp (default 50°F)"
+      },
+      {
+       "n": "Compressor Min Cycle Off Time",
+       "what": "Minimum compressor off time between cycles (default 300 s)"
+      },
+      {
+       "n": "Heat / Compressor Min On Time",
+       "what": "Minimum run time once a call starts (default 5 min)"
+      },
+      {
+       "n": "Heat/Cool Min Delta",
+       "what": "Smallest gap between heat and cool setpoints in Auto (default 5°F)"
+      },
+      {
+       "n": "Configure Staging",
+       "what": "Automatic (default) or Manual — manual unlocks differentials, dissipation times, stage-2 deltas/runtimes"
+      },
+      {
+       "n": "Temperature Correction",
+       "what": "Offset the displayed temperature"
+      },
+      {
+       "n": "AC Overcool Max",
+       "what": "Let AC overcool to pull humidity (default disabled)"
+      },
+      {
+       "n": "Installer Code",
+       "what": "Locks Installation Settings; code 3262 opens them (default disabled)"
+      }
+     ],
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/38mOpxuQED3OOIUvYbLshZ/cc711d0d2844dfa61cc8e58e49a9bc4c/Enhanced_setup-user_manual_2023_v1.pdf",
+     "page": 18
+    },
+    {
+     "name": "Re-check wiring / re-run equipment setup",
+     "purpose": "See which terminals the thermostat detected and re-run guided equipment setup.",
+     "steps": [
+      "Tap MENU > Settings > Equipment > Wiring to see detected wires",
+      "If wrong, tap Back and choose Re-configure Equipment, then follow the guided setup"
+     ],
+     "exit": "Finish the guided setup",
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/38mOpxuQED3OOIUvYbLshZ/cc711d0d2844dfa61cc8e58e49a9bc4c/Enhanced_setup-user_manual_2023_v1.pdf",
+     "page": 7
+    },
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Manually energize heat, cool, fan and accessory outputs to prove wiring and equipment.",
+     "steps": [
+      "Tap MENU",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Tap Test Equipment",
+      "Pick heating or cooling (or fan/accessory) and turn each stage on/off"
+     ],
+     "exit": "Back out of the Test Equipment menu — outputs turn off",
+     "warnings": [
+      "On ecobee, compressor protection and minimum run times are not enforced while testing"
+     ],
+     "source": "https://www.bpa.gov/-/media/Aep/energy-efficiency/residential/residential-ptcs-essentials/ecobee-3-4-5.pdf",
+     "page": 1
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Reset registration, preferences/schedule, equipment settings, or everything.",
+     "steps": [
+      "Tap MENU > Settings > Reset",
+      "Choose Reset Registration, Reset Preferences, (Reset Equipment Settings where shown) or Reset All",
+      "Tap Yes to confirm"
+     ],
+     "exit": "Thermostat reboots; Reset All restarts the setup wizard",
+     "warnings": [
+      "Reset All erases equipment setup and registration — note the settings first"
+     ],
+     "source": "https://www.concordpacific.com/wp-content/uploads/2021/11/Ecobee3-Thermostat-User-Guide-2-compacted.pdf",
+     "page": 14
+    }
+   ],
+   "notes": "Includes SmartSensor support; Power Extender Kit (PEK) if no C wire."
+  },
+  {
+   "id": "ecobee-smart-thermostat-essential",
+   "brand": "ecobee",
+   "brandName": "ecobee",
+   "series": "Smart Thermostat Essential",
+   "prefixes": [
+    "EBSTATE2"
+   ],
+   "face": [
+    "ECOBEE"
+   ],
+   "look": "Compact black touchscreen thermostat.",
+   "label": "Pull the thermostat straight off its backplate; the model number is printed on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (Installation Settings)",
+     "purpose": "Equipment configuration, accessories, thresholds (lockouts, staging, min run/off times) and installer code.",
+     "steps": [
+      "Tap MENU (three lines, lower left of home screen)",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Choose Equipment (system type, accessories) or Thresholds (lockouts, staging, timing)",
+      "If asked for a code and the installer code is on, enter 3262"
+     ],
+     "exit": "Tap Back / Home",
+     "warnings": [
+      "Manual staging overrides ecobee's automatic staging — set values from the equipment manual"
+     ],
+     "codes": [
+      {
+       "n": "Compressor Min Outdoor Temp",
+       "what": "Compressor locked out below this outdoor temp (AC default 35°F)"
+      },
+      {
+       "n": "Aux Heat Max Outdoor Temp",
+       "what": "Aux heat locked out above this outdoor temp (default 50°F)"
+      },
+      {
+       "n": "Compressor Min Cycle Off Time",
+       "what": "Minimum compressor off time between cycles (default 300 s)"
+      },
+      {
+       "n": "Heat / Compressor Min On Time",
+       "what": "Minimum run time once a call starts (default 5 min)"
+      },
+      {
+       "n": "Heat/Cool Min Delta",
+       "what": "Smallest gap between heat and cool setpoints in Auto (default 5°F)"
+      },
+      {
+       "n": "Configure Staging",
+       "what": "Automatic (default) or Manual — manual unlocks differentials, dissipation times, stage-2 deltas/runtimes"
+      },
+      {
+       "n": "Temperature Correction",
+       "what": "Offset the displayed temperature"
+      },
+      {
+       "n": "AC Overcool Max",
+       "what": "Let AC overcool to pull humidity (default disabled)"
+      },
+      {
+       "n": "Installer Code",
+       "what": "Locks Installation Settings; code 3262 opens them (default disabled)"
+      }
+     ],
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/6AZVoxbq96qnpLxtLJ5oTo/304526352808c0354bdba164fe22c710/Attis_Retail_Wiring_Guide_ISED_Cert-2024Oct11__3_.pdf",
+     "page": 1
+    },
+    {
+     "name": "Re-check wiring / re-run equipment setup",
+     "purpose": "See which terminals the thermostat detected and re-run guided equipment setup.",
+     "steps": [
+      "Tap MENU > Settings > Equipment > Wiring to see detected wires",
+      "If wrong, tap Back and choose Re-configure Equipment, then follow the guided setup"
+     ],
+     "exit": "Finish the guided setup",
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/38mOpxuQED3OOIUvYbLshZ/cc711d0d2844dfa61cc8e58e49a9bc4c/Enhanced_setup-user_manual_2023_v1.pdf",
+     "page": 7
+    },
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Manually energize heat, cool, fan and accessory outputs to prove wiring and equipment.",
+     "steps": [
+      "Tap MENU",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Tap Test Equipment",
+      "Pick heating or cooling (or fan/accessory) and turn each stage on/off"
+     ],
+     "exit": "Back out of the Test Equipment menu — outputs turn off",
+     "warnings": [
+      "On ecobee, compressor protection and minimum run times are not enforced while testing"
+     ],
+     "source": "https://www.bpa.gov/-/media/Aep/energy-efficiency/residential/residential-ptcs-essentials/ecobee-3-4-5.pdf",
+     "page": 1
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Reset registration, preferences/schedule, equipment settings, or everything.",
+     "steps": [
+      "Tap MENU > Settings > Reset",
+      "Choose Reset Registration, Reset Preferences, (Reset Equipment Settings where shown) or Reset All",
+      "Tap Yes to confirm"
+     ],
+     "exit": "Thermostat reboots; Reset All restarts the setup wizard",
+     "warnings": [
+      "Reset All erases equipment setup and registration — note the settings first"
+     ],
+     "source": "https://www.concordpacific.com/wp-content/uploads/2021/11/Ecobee3-Thermostat-User-Guide-2-compacted.pdf",
+     "page": 14
+    }
+   ],
+   "notes": "Threshold defaults and installer code 3262 from ecobee's Essential wiring guide."
+  },
+  {
+   "id": "ecobee-smart-thermostat-lite",
+   "brand": "ecobee",
+   "brandName": "ecobee",
+   "series": "Smart Thermostat Lite",
+   "prefixes": [
+    "EBSTATEL",
+    "EBSTATELT"
+   ],
+   "face": [
+    "ECOBEE"
+   ],
+   "look": "Compact black touchscreen thermostat (contractor Lite model).",
+   "label": "Pull the thermostat straight off its backplate; the model number is printed on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (Installation Settings)",
+     "purpose": "Equipment configuration, accessories, thresholds (lockouts, staging, min run/off times) and installer code.",
+     "steps": [
+      "Tap MENU (three lines, lower left of home screen)",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Choose Equipment (system type, accessories) or Thresholds (lockouts, staging, timing)",
+      "If asked for a code and the installer code is on, enter 3262"
+     ],
+     "exit": "Tap Back / Home",
+     "warnings": [
+      "Manual staging overrides ecobee's automatic staging — set values from the equipment manual"
+     ],
+     "codes": [
+      {
+       "n": "Compressor Min Outdoor Temp",
+       "what": "Compressor locked out below this outdoor temp (AC default 35°F)"
+      },
+      {
+       "n": "Aux Heat Max Outdoor Temp",
+       "what": "Aux heat locked out above this outdoor temp (default 50°F)"
+      },
+      {
+       "n": "Compressor Min Cycle Off Time",
+       "what": "Minimum compressor off time between cycles (default 300 s)"
+      },
+      {
+       "n": "Heat / Compressor Min On Time",
+       "what": "Minimum run time once a call starts (default 5 min)"
+      },
+      {
+       "n": "Heat/Cool Min Delta",
+       "what": "Smallest gap between heat and cool setpoints in Auto (default 5°F)"
+      },
+      {
+       "n": "Configure Staging",
+       "what": "Automatic (default) or Manual — manual unlocks differentials, dissipation times, stage-2 deltas/runtimes"
+      },
+      {
+       "n": "Temperature Correction",
+       "what": "Offset the displayed temperature"
+      },
+      {
+       "n": "AC Overcool Max",
+       "what": "Let AC overcool to pull humidity (default disabled)"
+      },
+      {
+       "n": "Installer Code",
+       "what": "Locks Installation Settings; code 3262 opens them (default disabled)"
+      }
+     ],
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/2XQvz5RBMPCclPz0dC3F2q/ceeff247b6caf6c02b8b924b9fe6f625/465-00456_Rev_C_Attis_Pro_Wiring_Guide_20240725.pdf",
+     "page": 1
+    },
+    {
+     "name": "Re-check wiring / re-run equipment setup",
+     "purpose": "See which terminals the thermostat detected and re-run guided equipment setup.",
+     "steps": [
+      "Tap MENU > Settings > Equipment > Wiring to see detected wires",
+      "If wrong, tap Back and choose Re-configure Equipment, then follow the guided setup"
+     ],
+     "exit": "Finish the guided setup",
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/38mOpxuQED3OOIUvYbLshZ/cc711d0d2844dfa61cc8e58e49a9bc4c/Enhanced_setup-user_manual_2023_v1.pdf",
+     "page": 7
+    },
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Manually energize heat, cool, fan and accessory outputs to prove wiring and equipment.",
+     "steps": [
+      "Tap MENU",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Tap Test Equipment",
+      "Pick heating or cooling (or fan/accessory) and turn each stage on/off"
+     ],
+     "exit": "Back out of the Test Equipment menu — outputs turn off",
+     "warnings": [
+      "On ecobee, compressor protection and minimum run times are not enforced while testing"
+     ],
+     "source": "https://www.bpa.gov/-/media/Aep/energy-efficiency/residential/residential-ptcs-essentials/ecobee-3-4-5.pdf",
+     "page": 1
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Reset registration, preferences/schedule, equipment settings, or everything.",
+     "steps": [
+      "Tap MENU > Settings > Reset",
+      "Choose Reset Registration, Reset Preferences, (Reset Equipment Settings where shown) or Reset All",
+      "Tap Yes to confirm"
+     ],
+     "exit": "Thermostat reboots; Reset All restarts the setup wizard",
+     "warnings": [
+      "Reset All erases equipment setup and registration — note the settings first"
+     ],
+     "source": "https://www.concordpacific.com/wp-content/uploads/2021/11/Ecobee3-Thermostat-User-Guide-2-compacted.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "ecobee-smartthermostat-voice",
+   "brand": "ecobee",
+   "brandName": "ecobee",
+   "series": "SmartThermostat with voice control (ecobee5)",
+   "prefixes": [
+    "EBSTATE5",
+    "EBSTATE5C",
+    "EBSTATE5P"
+   ],
+   "face": [
+    "ECOBEE"
+   ],
+   "look": "Black glass touchscreen with a light bar across the top for Alexa.",
+   "label": "Pull the thermostat straight off its backplate; the model number is printed on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (Installation Settings)",
+     "purpose": "Equipment configuration, accessories, thresholds (lockouts, staging, min run/off times) and installer code.",
+     "steps": [
+      "Tap MENU (three lines, lower left of home screen)",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Choose Equipment (system type, accessories) or Thresholds (lockouts, staging, timing)",
+      "If asked for a code and the installer code is on, enter 3262"
+     ],
+     "exit": "Tap Back / Home",
+     "warnings": [
+      "Manual staging overrides ecobee's automatic staging — set values from the equipment manual"
+     ],
+     "codes": [
+      {
+       "n": "Compressor Min Outdoor Temp",
+       "what": "Compressor locked out below this outdoor temp (AC default 35°F)"
+      },
+      {
+       "n": "Aux Heat Max Outdoor Temp",
+       "what": "Aux heat locked out above this outdoor temp (default 50°F)"
+      },
+      {
+       "n": "Compressor Min Cycle Off Time",
+       "what": "Minimum compressor off time between cycles (default 300 s)"
+      },
+      {
+       "n": "Heat / Compressor Min On Time",
+       "what": "Minimum run time once a call starts (default 5 min)"
+      },
+      {
+       "n": "Heat/Cool Min Delta",
+       "what": "Smallest gap between heat and cool setpoints in Auto (default 5°F)"
+      },
+      {
+       "n": "Configure Staging",
+       "what": "Automatic (default) or Manual — manual unlocks differentials, dissipation times, stage-2 deltas/runtimes"
+      },
+      {
+       "n": "Temperature Correction",
+       "what": "Offset the displayed temperature"
+      },
+      {
+       "n": "AC Overcool Max",
+       "what": "Let AC overcool to pull humidity (default disabled)"
+      },
+      {
+       "n": "Installer Code",
+       "what": "Locks Installation Settings; code 3262 opens them (default disabled)"
+      }
+     ],
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/6AZVoxbq96qnpLxtLJ5oTo/304526352808c0354bdba164fe22c710/Attis_Retail_Wiring_Guide_ISED_Cert-2024Oct11__3_.pdf",
+     "page": 1
+    },
+    {
+     "name": "Re-check wiring / re-run equipment setup",
+     "purpose": "See which terminals the thermostat detected and re-run guided equipment setup.",
+     "steps": [
+      "Tap MENU > Settings > Equipment > Wiring to see detected wires",
+      "If wrong, tap Back and choose Re-configure Equipment, then follow the guided setup"
+     ],
+     "exit": "Finish the guided setup",
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/38mOpxuQED3OOIUvYbLshZ/cc711d0d2844dfa61cc8e58e49a9bc4c/Enhanced_setup-user_manual_2023_v1.pdf",
+     "page": 7
+    },
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Manually energize heat, cool, fan and accessory outputs to prove wiring and equipment.",
+     "steps": [
+      "Tap MENU",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Tap Test Equipment",
+      "Pick heating or cooling (or fan/accessory) and turn each stage on/off"
+     ],
+     "exit": "Back out of the Test Equipment menu — outputs turn off",
+     "warnings": [
+      "On ecobee, compressor protection and minimum run times are not enforced while testing"
+     ],
+     "source": "https://www.bpa.gov/-/media/Aep/energy-efficiency/residential/residential-ptcs-essentials/ecobee-3-4-5.pdf",
+     "page": 1
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Reset registration, preferences/schedule, equipment settings, or everything.",
+     "steps": [
+      "Tap MENU > Settings > Reset",
+      "Choose Reset Registration, Reset Preferences, (Reset Equipment Settings where shown) or Reset All",
+      "Tap Yes to confirm"
+     ],
+     "exit": "Thermostat reboots; Reset All restarts the setup wizard",
+     "warnings": [
+      "Reset All erases equipment setup and registration — note the settings first"
+     ],
+     "source": "https://www.concordpacific.com/wp-content/uploads/2021/11/Ecobee3-Thermostat-User-Guide-2-compacted.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "ecobee-ecobee4",
+   "brand": "ecobee",
+   "brandName": "ecobee",
+   "series": "ecobee4",
+   "prefixes": [
+    "EBSTATE4",
+    "EBSTATE401"
+   ],
+   "face": [
+    "ECOBEE"
+   ],
+   "look": "Black rounded-square touchscreen with a speaker grille/light bar on top (built-in Alexa).",
+   "label": "Pull the thermostat straight off its backplate; the model number is printed on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (Installation Settings)",
+     "purpose": "Equipment configuration, accessories, thresholds (lockouts, staging, min run/off times) and installer code.",
+     "steps": [
+      "Tap MENU (three lines, lower left of home screen)",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Choose Equipment (system type, accessories) or Thresholds (lockouts, staging, timing)",
+      "If asked for a code and the installer code is on, enter 3262"
+     ],
+     "exit": "Tap Back / Home",
+     "warnings": [
+      "Manual staging overrides ecobee's automatic staging — set values from the equipment manual"
+     ],
+     "codes": [
+      {
+       "n": "Compressor Min Outdoor Temp",
+       "what": "Compressor locked out below this outdoor temp (AC default 35°F)"
+      },
+      {
+       "n": "Aux Heat Max Outdoor Temp",
+       "what": "Aux heat locked out above this outdoor temp (default 50°F)"
+      },
+      {
+       "n": "Compressor Min Cycle Off Time",
+       "what": "Minimum compressor off time between cycles (default 300 s)"
+      },
+      {
+       "n": "Heat / Compressor Min On Time",
+       "what": "Minimum run time once a call starts (default 5 min)"
+      },
+      {
+       "n": "Heat/Cool Min Delta",
+       "what": "Smallest gap between heat and cool setpoints in Auto (default 5°F)"
+      },
+      {
+       "n": "Configure Staging",
+       "what": "Automatic (default) or Manual — manual unlocks differentials, dissipation times, stage-2 deltas/runtimes"
+      },
+      {
+       "n": "Temperature Correction",
+       "what": "Offset the displayed temperature"
+      },
+      {
+       "n": "AC Overcool Max",
+       "what": "Let AC overcool to pull humidity (default disabled)"
+      },
+      {
+       "n": "Installer Code",
+       "what": "Locks Installation Settings; code 3262 opens them (default disabled)"
+      }
+     ],
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/6AZVoxbq96qnpLxtLJ5oTo/304526352808c0354bdba164fe22c710/Attis_Retail_Wiring_Guide_ISED_Cert-2024Oct11__3_.pdf",
+     "page": 1
+    },
+    {
+     "name": "Re-check wiring / re-run equipment setup",
+     "purpose": "See which terminals the thermostat detected and re-run guided equipment setup.",
+     "steps": [
+      "Tap MENU > Settings > Equipment > Wiring to see detected wires",
+      "If wrong, tap Back and choose Re-configure Equipment, then follow the guided setup"
+     ],
+     "exit": "Finish the guided setup",
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/38mOpxuQED3OOIUvYbLshZ/cc711d0d2844dfa61cc8e58e49a9bc4c/Enhanced_setup-user_manual_2023_v1.pdf",
+     "page": 7
+    },
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Manually energize heat, cool, fan and accessory outputs to prove wiring and equipment.",
+     "steps": [
+      "Tap MENU",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Tap Test Equipment",
+      "Pick heating or cooling (or fan/accessory) and turn each stage on/off"
+     ],
+     "exit": "Back out of the Test Equipment menu — outputs turn off",
+     "warnings": [
+      "On ecobee, compressor protection and minimum run times are not enforced while testing"
+     ],
+     "source": "https://www.bpa.gov/-/media/Aep/energy-efficiency/residential/residential-ptcs-essentials/ecobee-3-4-5.pdf",
+     "page": 1
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Reset registration, preferences/schedule, equipment settings, or everything.",
+     "steps": [
+      "Tap MENU > Settings > Reset",
+      "Choose Reset Registration, Reset Preferences, (Reset Equipment Settings where shown) or Reset All",
+      "Tap Yes to confirm"
+     ],
+     "exit": "Thermostat reboots; Reset All restarts the setup wizard",
+     "warnings": [
+      "Reset All erases equipment setup and registration — note the settings first"
+     ],
+     "source": "https://www.concordpacific.com/wp-content/uploads/2021/11/Ecobee3-Thermostat-User-Guide-2-compacted.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "ecobee-ecobee3-lite",
+   "brand": "ecobee",
+   "brandName": "ecobee",
+   "series": "ecobee3 lite",
+   "prefixes": [
+    "EBSTATE3LT",
+    "EBSTAT3LT01"
+   ],
+   "face": [
+    "ECOBEE"
+   ],
+   "look": "Rounded-square black glass touchscreen with a large set temperature; ecobee logo shows at start-up.",
+   "label": "Pull the thermostat straight off its backplate; the model number is printed on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (Installation Settings)",
+     "purpose": "Equipment configuration, accessories, thresholds (lockouts, staging, min run/off times) and installer code.",
+     "steps": [
+      "Tap MENU (three lines, lower left of home screen)",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Choose Equipment (system type, accessories) or Thresholds (lockouts, staging, timing)",
+      "If asked for a code and the installer code is on, enter 3262"
+     ],
+     "exit": "Tap Back / Home",
+     "warnings": [
+      "Manual staging overrides ecobee's automatic staging — set values from the equipment manual"
+     ],
+     "codes": [
+      {
+       "n": "Compressor Min Outdoor Temp",
+       "what": "Compressor locked out below this outdoor temp (AC default 35°F)"
+      },
+      {
+       "n": "Aux Heat Max Outdoor Temp",
+       "what": "Aux heat locked out above this outdoor temp (default 50°F)"
+      },
+      {
+       "n": "Compressor Min Cycle Off Time",
+       "what": "Minimum compressor off time between cycles (default 300 s)"
+      },
+      {
+       "n": "Heat / Compressor Min On Time",
+       "what": "Minimum run time once a call starts (default 5 min)"
+      },
+      {
+       "n": "Heat/Cool Min Delta",
+       "what": "Smallest gap between heat and cool setpoints in Auto (default 5°F)"
+      },
+      {
+       "n": "Configure Staging",
+       "what": "Automatic (default) or Manual — manual unlocks differentials, dissipation times, stage-2 deltas/runtimes"
+      },
+      {
+       "n": "Temperature Correction",
+       "what": "Offset the displayed temperature"
+      },
+      {
+       "n": "AC Overcool Max",
+       "what": "Let AC overcool to pull humidity (default disabled)"
+      },
+      {
+       "n": "Installer Code",
+       "what": "Locks Installation Settings; code 3262 opens them (default disabled)"
+      }
+     ],
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/6AZVoxbq96qnpLxtLJ5oTo/304526352808c0354bdba164fe22c710/Attis_Retail_Wiring_Guide_ISED_Cert-2024Oct11__3_.pdf",
+     "page": 1
+    },
+    {
+     "name": "Re-check wiring / re-run equipment setup",
+     "purpose": "See which terminals the thermostat detected and re-run guided equipment setup.",
+     "steps": [
+      "Tap MENU > Settings > Equipment > Wiring to see detected wires",
+      "If wrong, tap Back and choose Re-configure Equipment, then follow the guided setup"
+     ],
+     "exit": "Finish the guided setup",
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/38mOpxuQED3OOIUvYbLshZ/cc711d0d2844dfa61cc8e58e49a9bc4c/Enhanced_setup-user_manual_2023_v1.pdf",
+     "page": 7
+    },
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Manually energize heat, cool, fan and accessory outputs to prove wiring and equipment.",
+     "steps": [
+      "Tap MENU",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Tap Test Equipment",
+      "Pick heating or cooling (or fan/accessory) and turn each stage on/off"
+     ],
+     "exit": "Back out of the Test Equipment menu — outputs turn off",
+     "warnings": [
+      "On ecobee, compressor protection and minimum run times are not enforced while testing"
+     ],
+     "source": "https://www.bpa.gov/-/media/Aep/energy-efficiency/residential/residential-ptcs-essentials/ecobee-3-4-5.pdf",
+     "page": 1
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Reset registration, preferences/schedule, equipment settings, or everything.",
+     "steps": [
+      "Tap MENU > Settings > Reset",
+      "Choose Reset Registration, Reset Preferences, (Reset Equipment Settings where shown) or Reset All",
+      "Tap Yes to confirm"
+     ],
+     "exit": "Thermostat reboots; Reset All restarts the setup wizard",
+     "warnings": [
+      "Reset All erases equipment setup and registration — note the settings first"
+     ],
+     "source": "https://www.concordpacific.com/wp-content/uploads/2021/11/Ecobee3-Thermostat-User-Guide-2-compacted.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "ecobee-ecobee3",
+   "brand": "ecobee",
+   "brandName": "ecobee",
+   "series": "ecobee3",
+   "prefixes": [
+    "EBSTATE3"
+   ],
+   "face": [
+    "ECOBEE"
+   ],
+   "look": "Rounded-square black glass touchscreen with a large set temperature; ecobee logo shows at start-up.",
+   "label": "Pull the thermostat straight off its backplate; the model number is printed on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (Installation Settings)",
+     "purpose": "Equipment configuration, accessories, thresholds (lockouts, staging, min run/off times) and installer code.",
+     "steps": [
+      "Tap MENU (three lines, lower left of home screen)",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Choose Equipment (system type, accessories) or Thresholds (lockouts, staging, timing)",
+      "If asked for a code and the installer code is on, enter 3262"
+     ],
+     "exit": "Tap Back / Home",
+     "warnings": [
+      "Manual staging overrides ecobee's automatic staging — set values from the equipment manual"
+     ],
+     "codes": [
+      {
+       "n": "Compressor Min Outdoor Temp",
+       "what": "Compressor locked out below this outdoor temp (AC default 35°F)"
+      },
+      {
+       "n": "Aux Heat Max Outdoor Temp",
+       "what": "Aux heat locked out above this outdoor temp (default 50°F)"
+      },
+      {
+       "n": "Compressor Min Cycle Off Time",
+       "what": "Minimum compressor off time between cycles (default 300 s)"
+      },
+      {
+       "n": "Heat / Compressor Min On Time",
+       "what": "Minimum run time once a call starts (default 5 min)"
+      },
+      {
+       "n": "Heat/Cool Min Delta",
+       "what": "Smallest gap between heat and cool setpoints in Auto (default 5°F)"
+      },
+      {
+       "n": "Configure Staging",
+       "what": "Automatic (default) or Manual — manual unlocks differentials, dissipation times, stage-2 deltas/runtimes"
+      },
+      {
+       "n": "Temperature Correction",
+       "what": "Offset the displayed temperature"
+      },
+      {
+       "n": "AC Overcool Max",
+       "what": "Let AC overcool to pull humidity (default disabled)"
+      },
+      {
+       "n": "Installer Code",
+       "what": "Locks Installation Settings; code 3262 opens them (default disabled)"
+      }
+     ],
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/6AZVoxbq96qnpLxtLJ5oTo/304526352808c0354bdba164fe22c710/Attis_Retail_Wiring_Guide_ISED_Cert-2024Oct11__3_.pdf",
+     "page": 1
+    },
+    {
+     "name": "Re-check wiring / re-run equipment setup",
+     "purpose": "See which terminals the thermostat detected and re-run guided equipment setup.",
+     "steps": [
+      "Tap MENU > Settings > Equipment > Wiring to see detected wires",
+      "If wrong, tap Back and choose Re-configure Equipment, then follow the guided setup"
+     ],
+     "exit": "Finish the guided setup",
+     "source": "https://assets.ctfassets.net/a3qyhfznts9y/38mOpxuQED3OOIUvYbLshZ/cc711d0d2844dfa61cc8e58e49a9bc4c/Enhanced_setup-user_manual_2023_v1.pdf",
+     "page": 7
+    },
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Manually energize heat, cool, fan and accessory outputs to prove wiring and equipment.",
+     "steps": [
+      "Tap MENU",
+      "Tap Settings",
+      "Tap Installation Settings",
+      "Tap Test Equipment",
+      "Pick heating or cooling (or fan/accessory) and turn each stage on/off"
+     ],
+     "exit": "Back out of the Test Equipment menu — outputs turn off",
+     "warnings": [
+      "On ecobee, compressor protection and minimum run times are not enforced while testing"
+     ],
+     "source": "https://www.bpa.gov/-/media/Aep/energy-efficiency/residential/residential-ptcs-essentials/ecobee-3-4-5.pdf",
+     "page": 1
+    },
+    {
+     "name": "Reset to factory settings",
+     "purpose": "Reset registration, preferences/schedule, equipment settings, or everything.",
+     "steps": [
+      "Tap MENU > Settings > Reset",
+      "Choose Reset Registration, Reset Preferences, (Reset Equipment Settings where shown) or Reset All",
+      "Tap Yes to confirm"
+     ],
+     "exit": "Thermostat reboots; Reset All restarts the setup wizard",
+     "warnings": [
+      "Reset All erases equipment setup and registration — note the settings first"
+     ],
+     "source": "https://www.concordpacific.com/wp-content/uploads/2021/11/Ecobee3-Thermostat-User-Guide-2-compacted.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "ecobee-smart-si",
+   "brand": "ecobee",
+   "brandName": "ecobee",
+   "series": "Smart Si",
+   "prefixes": [
+    "EBSMARTSI",
+    "EBSTATSI"
+   ],
+   "face": [
+    "ECOBEE"
+   ],
+   "look": "Rectangular thermostat with a small colour LCD and physical arrow, OK, MENU and BACK buttons.",
+   "label": "Pull the thermostat straight off its backplate; the model number is printed on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (Installation Settings)",
+     "purpose": "Configure equipment (heat pump/furnace/boiler/accessories), thresholds and the installer code.",
+     "steps": [
+      "From the Home screen press MENU",
+      "Select Settings ▶ Installation Settings",
+      "Select Equipment or Thresholds",
+      "Use the arrows and OK to change values; BACK returns"
+     ],
+     "exit": "Press BACK until the Home screen shows",
+     "codes": [
+      {
+       "n": "Installer Code",
+       "what": "Optional lock on Installation Settings; factory code is 3262"
+      },
+      {
+       "n": "Min Cycle Off Time",
+       "what": "Compressor minimum off time (240–900 s)"
+      },
+      {
+       "n": "Min Outdoor Temp",
+       "what": "Compressor lockout on low outdoor temperature"
+      },
+      {
+       "n": "Temp Correction",
+       "what": "Displayed temperature offset, ±10°F"
+      }
+     ],
+     "source": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Ecobee-EB-SMARTSI-01-Install-Instructions.pdf",
+     "page": 29
+    },
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Turn each connected output on/off to check wiring and equipment.",
+     "steps": [
+      "From the Home screen press MENU",
+      "Select Settings ▶ Installation Settings",
+      "Select Test Equipment, then OK",
+      "Turn each component on and off"
+     ],
+     "exit": "Leave the menu — equipment turns off",
+     "warnings": [
+      "Compressor protection and minimum run-time are not enforced in this mode"
+     ],
+     "source": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Ecobee-EB-SMARTSI-01-Install-Instructions.pdf",
+     "page": 35
+    },
+    {
+     "name": "Reset HVAC equipment settings / Reset All",
+     "purpose": "Return equipment settings (or everything, incl. registration) to factory defaults.",
+     "steps": [
+      "From the Home screen press MENU",
+      "Select Settings ▶ Reset",
+      "Select HVAC Equipment Settings (or Reset All Settings)",
+      "Select Yes"
+     ],
+     "exit": "Automatic",
+     "source": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Ecobee-EB-SMARTSI-01-Install-Instructions.pdf",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "id": "ecobee-ems-si",
+   "brand": "ecobee",
+   "brandName": "ecobee",
+   "series": "EMS Si",
+   "prefixes": [
+    "EBEMSSI"
+   ],
+   "face": [
+    "ECOBEE"
+   ],
+   "look": "Commercial version of the Smart Si: small colour LCD with arrow, OK, MENU and BACK buttons.",
+   "label": "Pull the thermostat straight off its backplate; the model number is printed on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "Installer settings (Installation Settings)",
+     "purpose": "Configure equipment (heat pump/furnace/boiler/accessories), thresholds and the installer code.",
+     "steps": [
+      "From the Home screen press MENU",
+      "Select Settings ▶ Installation Settings",
+      "Select Equipment or Thresholds",
+      "Use the arrows and OK to change values; BACK returns"
+     ],
+     "exit": "Press BACK until the Home screen shows",
+     "codes": [
+      {
+       "n": "Installer Code",
+       "what": "Optional lock on Installation Settings; factory code is 3262"
+      },
+      {
+       "n": "Min Cycle Off Time",
+       "what": "Compressor minimum off time (240–900 s)"
+      },
+      {
+       "n": "Min Outdoor Temp",
+       "what": "Compressor lockout on low outdoor temperature"
+      },
+      {
+       "n": "Temp Correction",
+       "what": "Displayed temperature offset, ±10°F"
+      }
+     ],
+     "source": "https://wdi.rfwel.com/cdn/techdocs/EB-EMSSI-01.pdf",
+     "page": 34
+    },
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Turn each connected output on/off to check wiring and equipment.",
+     "steps": [
+      "From the Home screen press MENU",
+      "Select Settings ▶ Installation Settings",
+      "Select Test Equipment, then OK",
+      "Turn each component on and off"
+     ],
+     "exit": "Leave the menu — equipment turns off",
+     "warnings": [
+      "Compressor protection and minimum run-time are not enforced in this mode"
+     ],
+     "source": "https://wdi.rfwel.com/cdn/techdocs/EB-EMSSI-01.pdf",
+     "page": 34
+    },
+    {
+     "name": "Reset HVAC equipment settings / Reset All",
+     "purpose": "Return equipment settings (or everything, incl. registration) to factory defaults.",
+     "steps": [
+      "From the Home screen press MENU",
+      "Select Settings ▶ Reset",
+      "Select HVAC Equipment Settings (or Reset All Settings)",
+      "Select Yes"
+     ],
+     "exit": "Automatic",
+     "source": "https://wdi.rfwel.com/cdn/techdocs/EB-EMSSI-01.pdf",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "id": "ecobee-ems",
+   "brand": "ecobee",
+   "brandName": "ecobee",
+   "series": "EMS / Smart (original touchscreen with equipment interface)",
+   "prefixes": [
+    "EBEMS",
+    "EBSTAT"
+   ],
+   "face": [
+    "ECOBEE"
+   ],
+   "look": "Early ecobee touchscreen wall unit wired to a separate Equipment Interface module near the equipment.",
+   "label": "Model is on the back of the touchscreen unit and on the Equipment Interface module.",
+   "modes": [
+    {
+     "name": "Installer settings (Installation Settings)",
+     "purpose": "Equipment, thresholds, sensors, contractor info, installer code.",
+     "steps": [
+      "From the Home screen press More",
+      "Press Settings and select Installation Settings"
+     ],
+     "exit": "Press Done / Home",
+     "codes": [
+      {
+       "n": "Installer Code",
+       "what": "Enable/disable 3262 as the code for Installation Settings"
+      }
+     ],
+     "source": "https://s3.amazonaws.com/s3.supplyhouse.com/manuals/1329899641491/71493_PROD_FILE.pdf",
+     "page": 13
+    },
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Manually turn equipment outputs on the Equipment Interface on/off; also shows remote-sensor readings.",
+     "steps": [
+      "Open Installation Settings",
+      "Select Test Equipment",
+      "Turn each output on/off"
+     ],
+     "exit": "Select Done — equipment turns off",
+     "warnings": [
+      "Compressor protection and minimum run-times are not enforced in this mode"
+     ],
+     "source": "https://s3.amazonaws.com/s3.supplyhouse.com/manuals/1329899641491/71493_PROD_FILE.pdf",
+     "page": 16
+    },
+    {
+     "name": "Reset Installation Settings / Reset All",
+     "purpose": "Return installation settings (or everything) to factory default.",
+     "steps": [
+      "Open Installation Settings",
+      "Select Reset Installation Settings or Reset All Setting"
+     ],
+     "exit": "Automatic",
+     "source": "https://s3.amazonaws.com/s3.supplyhouse.com/manuals/1329899641491/71493_PROD_FILE.pdf",
+     "page": 16
+    }
+   ]
+  },
+  {
+   "id": "google-nest-learning-3rd-gen",
+   "brand": "google-nest",
+   "brandName": "Google Nest",
+   "series": "Nest Learning Thermostat 3rd gen",
+   "prefixes": [
+    "T3007ES",
+    "T3008US",
+    "T3017US",
+    "T3019US",
+    "T3021US",
+    "T3032US",
+    "T3010GB",
+    "T3018GB",
+    "T3028GB"
+   ],
+   "face": [],
+   "look": "Round stainless-steel ring around a large round colour display (shows big set temperature or Farsight clock); no buttons.",
+   "label": "Pull the display straight off the base; model number (e.g. T3007ES) is on the back of the display.",
+   "modes": [
+    {
+     "name": "Pro Setup (installer configuration)",
+     "purpose": "Set wire Type / Source / Delivery / Fan for each connector, dual fuel, humidifier, etc.; enter Pro ID (extended warranty).",
+     "steps": [
+      "Press the ring to open the Quick View menu",
+      "Go to SETTINGS > EQUIPMENT > CONTINUE > CONTINUE > PRO SETUP",
+      "Enter your Nest Pro ID",
+      "Turn the ring to a yellow connector, press to open it, set each blue-outlined field",
+      "Select DONE when all yellow connectors are reviewed"
+     ],
+     "exit": "Select DONE",
+     "codes": [
+      {
+       "n": "Fan",
+       "what": "Don't activate (default, furnace runs blower) / Activate (thermostat calls G with W1)"
+      },
+      {
+       "n": "Source",
+       "what": "Gas, Electric, Oil, Propane, Geothermal"
+      },
+      {
+       "n": "Delivery",
+       "what": "Forced air, In-floor radiant, Radiators, Electric baseboard"
+      }
+     ],
+     "source": "https://services.google.com/fh/files/helpcenter/nest_learning_thermostat_3rd_gen_pro_install_guide_q4_24.pdf",
+     "page": 23
+    },
+    {
+     "name": "System test (Equipment test)",
+     "purpose": "Run heating, cooling or fan from the thermostat and confirm the system responds.",
+     "steps": [
+      "Press the ring to open the Quick View menu, choose Settings",
+      "Go to Equipment (shows detected wires), select Continue",
+      "Select Test, then Heating, Cooling or Fan",
+      "Check the equipment; choose Continue Testing if it is slow"
+     ],
+     "exit": "Select Done",
+     "warnings": [
+      "In very hot or cold weather the thermostat may block a mode to protect the equipment"
+     ],
+     "source": "https://support.google.com/googlenest/answer/9225726?hl=en"
+    },
+    {
+     "name": "Reset / restart",
+     "purpose": "Restart, or clear Schedule, Home/Away, Network or All Settings (factory reset).",
+     "steps": [
+      "Before resetting, note the wiring under Settings > Equipment",
+      "Press the ring > Settings > Reset",
+      "Choose Restart, Schedule, Home/Away (Auto-Away), Network or All Settings"
+     ],
+     "exit": "Thermostat restarts; All Settings reruns setup",
+     "warnings": [
+      "Remove the thermostat from the customer's account before All Settings"
+     ],
+     "source": "https://support.google.com/googlehome/answer/9247296?hl=en"
+    },
+    {
+     "name": "Equipment status / Technical Info",
+     "purpose": "Shows wire detection and power readings (VIN/VOC etc.) used to troubleshoot power problems.",
+     "steps": [
+      "Press the ring > Settings",
+      "Scroll to Technical Info and open the Power / wiring screens"
+     ],
+     "exit": "Press Back / turn ring to Done",
+     "warnings": [
+      "Divide the VOC and VIN readings by 1.414 to get RMS volts"
+     ],
+     "source": "https://services.google.com/fh/files/helpcenter/nest_learning_thermostat_3rd_gen_pro_install_guide_q4_24.pdf",
+     "page": 17
+    }
+   ],
+   "notes": "Pro Setup also appears on first setup if you answer PRO. System test in setup needs Wi-Fi; without it, test by changing setpoints."
+  },
+  {
+   "id": "google-nest-thermostat-e",
+   "brand": "google-nest",
+   "brandName": "Google Nest",
+   "series": "Nest Thermostat E",
+   "prefixes": [
+    "T4000ES",
+    "T4001ES"
+   ],
+   "face": [],
+   "look": "Round thermostat with a white polycarbonate ring and frosted display that looks pale/white when idle.",
+   "label": "Pull the display straight off the base; model number (e.g. T3007ES) is on the back of the display.",
+   "modes": [
+    {
+     "name": "Pro Setup (installer configuration)",
+     "purpose": "Set wire Type / Source / Delivery / Fan for each connector, dual fuel, humidifier, etc.; enter Pro ID (extended warranty).",
+     "steps": [
+      "Press the ring to open the Quick View menu",
+      "Go to SETTINGS > PRO SETUP",
+      "Enter your Nest Pro ID",
+      "Turn the ring to a yellow connector, press to open it, set each blue-outlined field",
+      "Select DONE when all yellow connectors are reviewed"
+     ],
+     "exit": "Select DONE",
+     "codes": [
+      {
+       "n": "Fan",
+       "what": "Don't activate (default, furnace runs blower) / Activate (thermostat calls G with W1)"
+      },
+      {
+       "n": "Source",
+       "what": "Gas, Electric, Oil, Propane, Geothermal"
+      },
+      {
+       "n": "Delivery",
+       "what": "Forced air, In-floor radiant, Radiators, Electric baseboard"
+      }
+     ],
+     "source": "https://services.google.com/fh/files/helpcenter/nte_pro_install_guide_2017.pdf",
+     "page": 14
+    },
+    {
+     "name": "System test (Equipment test)",
+     "purpose": "Run heating, cooling or fan from the thermostat and confirm the system responds.",
+     "steps": [
+      "Press the ring to open the Quick View menu, choose Settings",
+      "Go to Equipment (shows detected wires), select Continue",
+      "Select Test, then Heating, Cooling or Fan",
+      "Check the equipment; choose Continue Testing if it is slow"
+     ],
+     "exit": "Select Done",
+     "warnings": [
+      "In very hot or cold weather the thermostat may block a mode to protect the equipment"
+     ],
+     "source": "https://support.google.com/googlenest/answer/9225726?hl=en"
+    },
+    {
+     "name": "Reset / restart",
+     "purpose": "Restart, or clear Schedule, Home/Away, Network or All Settings (factory reset).",
+     "steps": [
+      "Before resetting, note the wiring under Settings > Equipment",
+      "Press the ring > Settings > Reset",
+      "Choose Restart, Schedule, Home/Away (Auto-Away), Network or All Settings"
+     ],
+     "exit": "Thermostat restarts; All Settings reruns setup",
+     "warnings": [
+      "Remove the thermostat from the customer's account before All Settings"
+     ],
+     "source": "https://support.google.com/googlehome/answer/9247296?hl=en"
+    }
+   ]
+  },
+  {
+   "id": "google-nest-learning-1st-2nd-gen",
+   "brand": "google-nest",
+   "brandName": "Google Nest",
+   "series": "Nest Learning Thermostat 1st / 2nd gen",
+   "prefixes": [
+    "T100577",
+    "T10057",
+    "T200577",
+    "T20057"
+   ],
+   "face": [],
+   "look": "Round stainless-steel ring with a smaller round display than the 3rd gen; thicker profile.",
+   "label": "Pull the display straight off the base; model number (e.g. T3007ES) is on the back of the display.",
+   "modes": [
+    {
+     "name": "Equipment settings",
+     "purpose": "Review detected wires and equipment type.",
+     "steps": [
+      "Press the ring to open the menu",
+      "Choose Settings > Equipment"
+     ],
+     "exit": "Select Done",
+     "source": "https://support.google.com/googlehome/answer/9247296?hl=en"
+    },
+    {
+     "name": "System test (Equipment test)",
+     "purpose": "Run heating, cooling or fan from the thermostat and confirm the system responds.",
+     "steps": [
+      "Press the ring to open the Quick View menu, choose Settings",
+      "Go to Equipment (shows detected wires), select Continue",
+      "Select Test, then Heating, Cooling or Fan",
+      "Check the equipment; choose Continue Testing if it is slow"
+     ],
+     "exit": "Select Done",
+     "warnings": [
+      "In very hot or cold weather the thermostat may block a mode to protect the equipment"
+     ],
+     "source": "https://support.google.com/googlenest/answer/9225726?hl=en"
+    },
+    {
+     "name": "Reset / restart",
+     "purpose": "Restart, or clear Schedule, Home/Away, Network or All Settings (factory reset).",
+     "steps": [
+      "Before resetting, note the wiring under Settings > Equipment",
+      "Press the ring > Settings > Reset",
+      "Choose Restart, Schedule, Home/Away (Auto-Away), Network or All Settings"
+     ],
+     "exit": "Thermostat restarts; All Settings reruns setup",
+     "warnings": [
+      "Remove the thermostat from the customer's account before All Settings"
+     ],
+     "source": "https://support.google.com/googlehome/answer/9247296?hl=en"
+    }
+   ],
+   "notes": "Google's test and reset articles give the 3rd-gen-and-earlier steps; 1st/2nd gen menus are similar but not separately documented."
+  },
+  {
+   "id": "google-nest-learning-4th-gen",
+   "brand": "google-nest",
+   "brandName": "Google Nest",
+   "series": "Nest Learning Thermostat 4th gen",
+   "prefixes": [
+    "GA05177US",
+    "GA05552US",
+    "GA12466US"
+   ],
+   "face": [],
+   "look": "Round thermostat with a large domed edge-to-edge display and metal ring; slim, no visible bezel.",
+   "label": "Pull the display off the base; model and QR code are on the back of the display.",
+   "modes": [
+    {
+     "name": "Pro Setup (Google Home app)",
+     "purpose": "Full installer configuration (staging, heat pump balance/aux lockout, humidifier, ventilation, droop, compressor times) and Pro ID.",
+     "steps": [
+      "Install the display, open the Google Home app on your phone",
+      "Add device and scan the thermostat QR code",
+      "Choose the Pro Setup option and enter your Nest Pro ID",
+      "Answer the configuration screens for the equipment"
+     ],
+     "exit": "Finish in the app; homeowner later adds it with 'Already Installed'",
+     "warnings": [
+      "Some advanced settings can only be set during Pro Setup — changing them later needs a factory reset"
+     ],
+     "source": "https://services.google.com/fh/files/helpcenter/nlt4proinstallguide.pdf",
+     "page": 28
+    },
+    {
+     "name": "System test",
+     "purpose": "Engage each equipment stage from the thermostat.",
+     "steps": [
+      "Press the ring > Settings > Equipment > System Test",
+      "Pick the equipment to run and verify operation"
+     ],
+     "exit": "Back out of System Test",
+     "warnings": [
+      "Needs Wi-Fi; without it test by raising/lowering the setpoint (2.5-min minimum off time)"
+     ],
+     "source": "https://services.google.com/fh/files/helpcenter/nlt4proinstallguide.pdf",
+     "page": 81
+    },
+    {
+     "name": "Factory reset / restart",
+     "purpose": "Restart, or factory reset to redo wiring or Pro Setup options.",
+     "steps": [
+      "Press the ring to bring up the menu",
+      "Select Settings",
+      "Select Restart or Factory Reset and confirm"
+     ],
+     "exit": "Thermostat restarts; after factory reset it must be set up again",
+     "source": "https://services.google.com/fh/files/helpcenter/nlt4proinstallguide.pdf",
+     "page": 85
+    }
+   ]
+  },
+  {
+   "id": "google-nest-thermostat-2020",
+   "brand": "google-nest",
+   "brandName": "Google Nest",
+   "series": "Nest Thermostat (2020)",
+   "prefixes": [
+    "G4CVZ",
+    "GA01334",
+    "GA02081US",
+    "GA02082US",
+    "GA02083US",
+    "GA02180US"
+   ],
+   "face": [],
+   "look": "Round mirrored-glass face with no ring; touch-sensitive strip on the right side; plastic body in snow/sand/fog/charcoal colours.",
+   "label": "Pull the thermostat off its base; model and QR code are on the back.",
+   "modes": [
+    {
+     "name": "Pro Setup (Google Home app)",
+     "purpose": "Installer configuration and Pro ID; works without Wi-Fi.",
+     "steps": [
+      "Open the Google Home app, add device, scan the thermostat QR code",
+      "Choose Pro Setup and enter your Nest Pro ID",
+      "Answer the equipment screens"
+     ],
+     "exit": "Finish in the app",
+     "source": "https://services.google.com/fh/files/helpcenter/nest_thermostat_pro_install_guide_q4_26.pdf",
+     "page": 26
+    },
+    {
+     "name": "System test",
+     "purpose": "Activate each piece of connected equipment.",
+     "steps": [
+      "Tap the side of the thermostat to open the menu",
+      "Go to Settings > Equipment > System Test",
+      "Run each function and verify"
+     ],
+     "exit": "Back out of System Test",
+     "warnings": [
+      "Needs Wi-Fi to fully test and report errors"
+     ],
+     "source": "https://services.google.com/fh/files/helpcenter/nest_thermostat_pro_install_guide_q4_26.pdf",
+     "page": 28
+    },
+    {
+     "name": "Advanced settings",
+     "purpose": "Compressor run times, droop, maintenance band (after Wi-Fi is connected).",
+     "steps": [
+      "Google Home app > thermostat > Settings > Equipment / advanced options"
+     ],
+     "exit": "Leave the settings page",
+     "source": "https://services.google.com/fh/files/helpcenter/nest_thermostat_pro_install_guide_q4_26.pdf",
+     "page": 25
+    },
+    {
+     "name": "Factory reset / restart",
+     "purpose": "Restart or restore defaults.",
+     "steps": [
+      "Tap the side of the thermostat to open the menu",
+      "Select Settings",
+      "Select Restart or Factory Reset and confirm"
+     ],
+     "exit": "Must be set up again after reset",
+     "source": "https://services.google.com/fh/files/helpcenter/nest_thermostat_pro_install_guide_q4_26.pdf",
+     "page": 57
+    }
+   ]
+  },
+  {
+   "id": "mitsubishi-mhk2-kumo-touch",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "kumo touch MHK2 RedLINK wireless controller",
+   "prefixes": [
+    "MHK2"
+   ],
+   "face": [],
+   "look": "White square touchscreen thermostat-style controller (Honeywell RedLINK) with a Menu button; pairs to a wireless receiver at the indoor unit.",
+   "label": "Slide the controller off its wall plate/stand; model number on the back.",
+   "modes": [
+    {
+     "name": "Installer setup (ISU) / Device Setup",
+     "purpose": "Controller options: central controller, °F/°C, system type, auto changeover, deadband, schedules, lockouts.",
+     "steps": [
+      "Press and hold Menu for 5 seconds (Advanced Menu)",
+      "Scroll to Device Setup and select",
+      "Arrows step through ISU numbers; Edit to change, Done to save",
+      "Scroll to FINISH SETUP to save"
+     ],
+     "exit": "FINISH SETUP screen at the end of the list",
+     "codes": [
+      {
+       "n": "134",
+       "what": "Central controller present: not installed / installed"
+      },
+      {
+       "n": "139",
+       "what": "°F / °C"
+      },
+      {
+       "n": "142",
+       "what": "System type: heat pump or cool only"
+      },
+      {
+       "n": "144",
+       "what": "Auto changeover: manual, ACO, or single setpoint"
+      },
+      {
+       "n": "145",
+       "what": "Auto changeover deadband 3–8°F"
+      },
+      {
+       "n": "146",
+       "what": "Drying mode on/off"
+      },
+      {
+       "n": "150",
+       "what": "Schedule owner: MHK2, kumo cloud, or none"
+      },
+      {
+       "n": "161–164",
+       "what": "Lockouts: system on, system off, mode, fan speed"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/MHK2_Installation_Manual_2025_Update.pdf",
+     "page": 13
+    },
+    {
+     "name": "Function codes (indoor unit settings)",
+     "purpose": "Indoor unit function codes 1–28 (furnace/balance point, auto restart, etc.) read from the unit.",
+     "steps": [
+      "Press and hold Menu 5 s",
+      "Select Function Codes",
+      "Pick a code and change its value"
+     ],
+     "exit": "Back out of the Advanced Menu",
+     "warnings": [
+      "Can take up to 40 s to load and 30 s to exit"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/MHK2_Installation_Manual_2025_Update.pdf",
+     "page": 11
+    },
+    {
+     "name": "System test",
+     "purpose": "Test wireless communication, heat and cool operation.",
+     "steps": [
+      "Press and hold Menu 5 s",
+      "Go to SYSTEM TEST and select",
+      "Pick the test type",
+      "For Heat/Cool test use the arrows to start equipment; the clock shows run time"
+     ],
+     "exit": "Back out / Home",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/MHK2_Installation_Manual_2025_Update.pdf",
+     "page": 16
+    },
+    {
+     "name": "Alert history",
+     "purpose": "Last 25 alerts/error codes.",
+     "steps": [
+      "Press and hold Menu 5 s",
+      "Select Alert History"
+     ],
+     "exit": "Home",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/MHK2_Installation_Manual_2025_Update.pdf",
+     "page": 10
+    },
+    {
+     "name": "Reset (incl. factory reset)",
+     "purpose": "All reset options; the only place to factory reset.",
+     "steps": [
+      "Press and hold Menu 5 s",
+      "Select Reset and choose the reset"
+     ],
+     "exit": "Automatic",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/MHK2_Installation_Manual_2025_Update.pdf",
+     "page": 10
+    }
+   ],
+   "notes": "Error code list (RedLINK and unit codes) is in the installation manual p.18–19."
+  },
+  {
+   "id": "mitsubishi-mhk1",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "MHK1 wireless (RedLINK) remote controller kit",
+   "prefixes": [
+    "MHK1",
+    "MRCH1",
+    "MIFH1"
+   ],
+   "face": [],
+   "look": "Rectangular backlit LCD with buttons (FAN, arrows, NEXT/DONE); wireless to a receiver at the indoor unit.",
+   "label": "Model on the back of the controller / on the receiver.",
+   "modes": [
+    {
+     "name": "Installer setup",
+     "purpose": "Setup functions 101–199 (auto restart, voltage, filter, fan speed, vanes, lockouts, schedule, resets).",
+     "steps": [
+      "Press and hold FAN and ▲ together until the display changes ('WAIT' up to 40 s)",
+      "▲/▼ change the setting",
+      "NEXT goes to the next function"
+     ],
+     "exit": "Press DONE to save and exit",
+     "codes": [
+      {
+       "n": "101",
+       "what": "Auto restart after power outage"
+      },
+      {
+       "n": "104",
+       "what": "Power voltage 230/208 V"
+      },
+      {
+       "n": "107",
+       "what": "Filter duration 100 h / 2500 h / off"
+      },
+      {
+       "n": "108",
+       "what": "Auto fan: quiet/standard/high ceiling"
+      },
+      {
+       "n": "128",
+       "what": "Display system error on/off"
+      },
+      {
+       "n": "198",
+       "what": "Reset schedule"
+      },
+      {
+       "n": "199",
+       "what": "Reset installer setup"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/Mr_Slim_Series_MHK1_Central_Remote_Controller_Install_12-10.pdf",
+     "page": 5
+    },
+    {
+     "name": "Installer test",
+     "purpose": "Wireless signal test, cool/heat test, software/config data.",
+     "steps": [
+      "Press and hold ▲ and ▼ together about 3 s",
+      "▲/▼ set the status (e.g. test 50: 1 cool, 2 heat)",
+      "NEXT moves to the next test"
+     ],
+     "exit": "Press DONE",
+     "codes": [
+      {
+       "n": "02",
+       "what": "Wireless test: signal strength 5–10 (5+ recommended)"
+      },
+      {
+       "n": "50",
+       "what": "Cool/Heat test: 0 off, 1 cool, 2 heat"
+      },
+      {
+       "n": "70–97",
+       "what": "Software / configuration data"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/Mr_Slim_Series_MHK1_Central_Remote_Controller_Install_12-10.pdf",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "id": "mitsubishi-par-40maau",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAR-40MAAU Deluxe MA wired remote",
+   "prefixes": [
+    "PAR40MAAU",
+    "PAR40MAA"
+   ],
+   "face": [],
+   "look": "Slim white wired controller with a dot-matrix backlit LCD, four function buttons (F1–F4) under the screen, plus MENU, RETURN, SELECT/HOLD and ON/OFF.",
+   "label": "Model name is on the back of the controller (remove the upper case from the back plate).",
+   "modes": [
+    {
+     "name": "Service menu (maintenance password)",
+     "purpose": "Gateway to Test run, maintenance info, function settings, Check (error history, smooth maintenance, request code) and Diagnosis.",
+     "steps": [
+      "Press the MENU button on the Main display and select Service",
+      "Enter the 4-digit maintenance password (factory 9999): F1/F2 move, F3/F4 change, then SELECT"
+     ],
+     "exit": "Press MENU or RETURN; screens time out back to Main",
+     "warnings": [
+      "Forgot password: hold F1 for 10 s on the maintenance password screen to reset it to 9999"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/IM_WT09034X01_PAR-40MAAU_ML.pdf",
+     "page": 21
+    },
+    {
+     "name": "Test run",
+     "purpose": "Run the indoor/outdoor unit in test mode (and drain pump test on units that support it).",
+     "steps": [
+      "Press the MENU button and select Service",
+      "Enter maintenance password",
+      "Select Test run > Test run (or Drain pump test run)"
+     ],
+     "exit": "Press ON/OFF to cancel",
+     "warnings": [
+      "Follow the indoor unit installation manual's test-run section for what to check and error handling"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/IM_WT09034X01_PAR-40MAAU_ML.pdf",
+     "page": 16
+    },
+    {
+     "name": "Function setting (indoor unit settings)",
+     "purpose": "Change indoor unit mode-number settings (auto restart, sensor, voltage, filter sign, fan speed, vanes…).",
+     "steps": [
+      "Press the MENU button > Service (password) > Settings > Function setting",
+      "M/P-series: set refrigerant address and unit no., SELECT to read current settings",
+      "F1/F2 pick the mode no., F3/F4 change the setting no.",
+      "SELECT to send to the indoor unit",
+      "CITY MULTI: set M-NET address, function no. and value; use Conf to read the current value"
+     ],
+     "exit": "RETURN to the Service menu",
+     "warnings": [
+      "Write down any changed settings"
+     ],
+     "codes": [
+      {
+       "n": "Mode 01",
+       "what": "Auto restart after power failure: 1 off, 2 on"
+      },
+      {
+       "n": "Mode 02",
+       "what": "Room temp sensing: 1 average of units, 2 indoor unit thermistor, 3 remote controller sensor"
+      },
+      {
+       "n": "Mode 03",
+       "what": "LOSSNAY connection: 1 none, 2 without OA intake, 3 with OA intake"
+      },
+      {
+       "n": "Mode 04",
+       "what": "Power voltage setting"
+      },
+      {
+       "n": "Mode 05",
+       "what": "Auto energy-saving mode: 1 enable, 2 disable"
+      },
+      {
+       "n": "Mode 07",
+       "what": "Filter sign: 1 100 h, 2 2500 h, 3 not displayed"
+      },
+      {
+       "n": "Mode 08",
+       "what": "Fan speed / ceiling height: 1 silent, 2 standard, 3 high ceiling"
+      },
+      {
+       "n": "Mode 09",
+       "what": "Outlets: 1 four-way, 2 three-way, 3 two-way"
+      },
+      {
+       "n": "Mode 10",
+       "what": "High-efficiency filter: 1 no, 2 yes"
+      },
+      {
+       "n": "Mode 11",
+       "what": "Vane setting: 1 no vanes, 2 vane setting 1, 3 vane setting 2"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/IM_WT09034X01_PAR-40MAAU_ML.pdf",
+     "page": 23
+    },
+    {
+     "name": "Error history / Check menu",
+     "purpose": "View up to 16 stored errors (M/P-series also: preliminary error history, Smooth maintenance, Request code).",
+     "steps": [
+      "Press the MENU button > Service (password) > Check",
+      "Select Error history and press SELECT",
+      "F4 (Delete) then F4 (OK) clears it"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/IM_WT09034X01_PAR-40MAAU_ML.pdf",
+     "page": 26
+    },
+    {
+     "name": "Self check (Diagnosis)",
+     "purpose": "Read the error code history of a chosen unit address.",
+     "steps": [
+      "Press the MENU button > Service (password) > Diagnosis > Self check",
+      "Enter the refrigerant address (M/P) or M-NET address (CITY MULTI), press SELECT",
+      "Error code, unit no. and attribute are shown ('-' = none); F4 Reset clears"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/IM_WT09034X01_PAR-40MAAU_ML.pdf",
+     "page": 26
+    }
+   ],
+   "notes": "Administrator password (clock, schedule, lock settings) is 0000 from the factory; maintenance password is 9999."
+  },
+  {
+   "id": "mitsubishi-par-41maau",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAR-41MAAU Deluxe MA wired remote",
+   "prefixes": [
+    "PAR41MAAU",
+    "PAR41MAA"
+   ],
+   "face": [],
+   "look": "White wired controller with backlit dot-matrix LCD, F1–F4 buttons under the screen, MENU/RETURN/SELECT-HOLD and ON/OFF.",
+   "label": "Model name is on the back of the controller (remove the upper case from the back plate).",
+   "modes": [
+    {
+     "name": "Service menu (maintenance password)",
+     "purpose": "Gateway to Test run, maintenance info, function settings, Check (error history, smooth maintenance, request code) and Diagnosis.",
+     "steps": [
+      "Press the MENU button on the Main display and select Service",
+      "Enter the 4-digit maintenance password (factory 9999): F1/F2 move, F3/F4 change, then SELECT"
+     ],
+     "exit": "Press MENU or RETURN; screens time out back to Main",
+     "warnings": [
+      "Forgot password: hold F1 for 10 s on the maintenance password screen to reset it to 9999"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_PAR-41MAAU_INSTALL.pdf",
+     "page": 21
+    },
+    {
+     "name": "Test run",
+     "purpose": "Run the indoor/outdoor unit in test mode (and drain pump test on units that support it).",
+     "steps": [
+      "Press the MENU button and select Service",
+      "Enter maintenance password",
+      "Select Test run > Test run (or Drain pump test run)"
+     ],
+     "exit": "Press ON/OFF to cancel",
+     "warnings": [
+      "Follow the indoor unit installation manual's test-run section for what to check and error handling"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_PAR-41MAAU_INSTALL.pdf",
+     "page": 16
+    },
+    {
+     "name": "Function setting (indoor unit settings)",
+     "purpose": "Change indoor unit mode-number settings (auto restart, sensor, voltage, filter sign, fan speed, vanes…).",
+     "steps": [
+      "Press the MENU button > Service (password) > Settings > Function setting",
+      "M/P-series: set refrigerant address and unit no., SELECT to read current settings",
+      "F1/F2 pick the mode no., F3/F4 change the setting no.",
+      "SELECT to send to the indoor unit",
+      "CITY MULTI: set M-NET address, function no. and value; use Conf to read the current value"
+     ],
+     "exit": "RETURN to the Service menu",
+     "warnings": [
+      "Write down any changed settings"
+     ],
+     "codes": [
+      {
+       "n": "Mode 01",
+       "what": "Auto restart after power failure: 1 off, 2 on"
+      },
+      {
+       "n": "Mode 02",
+       "what": "Room temp sensing: 1 average of units, 2 indoor unit thermistor, 3 remote controller sensor"
+      },
+      {
+       "n": "Mode 03",
+       "what": "LOSSNAY connection: 1 none, 2 without OA intake, 3 with OA intake"
+      },
+      {
+       "n": "Mode 04",
+       "what": "Power voltage setting"
+      },
+      {
+       "n": "Mode 05",
+       "what": "Auto energy-saving mode: 1 enable, 2 disable"
+      },
+      {
+       "n": "Mode 07",
+       "what": "Filter sign: 1 100 h, 2 2500 h, 3 not displayed"
+      },
+      {
+       "n": "Mode 08",
+       "what": "Fan speed / ceiling height: 1 silent, 2 standard, 3 high ceiling"
+      },
+      {
+       "n": "Mode 09",
+       "what": "Outlets: 1 four-way, 2 three-way, 3 two-way"
+      },
+      {
+       "n": "Mode 10",
+       "what": "High-efficiency filter: 1 no, 2 yes"
+      },
+      {
+       "n": "Mode 11",
+       "what": "Vane setting: 1 no vanes, 2 vane setting 1, 3 vane setting 2"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_PAR-41MAAU_INSTALL.pdf",
+     "page": 24
+    },
+    {
+     "name": "Error history / Check menu",
+     "purpose": "View up to 16 stored errors (M/P-series also: preliminary error history, Smooth maintenance, Request code).",
+     "steps": [
+      "Press the MENU button > Service (password) > Check",
+      "Select Error history and press SELECT",
+      "F4 (Delete) then F4 (OK) clears it"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_PAR-41MAAU_INSTALL.pdf",
+     "page": 27
+    },
+    {
+     "name": "Self check (Diagnosis)",
+     "purpose": "Read the error code history of a chosen unit address.",
+     "steps": [
+      "Press the MENU button > Service (password) > Diagnosis > Self check",
+      "Enter the refrigerant address (M/P) or M-NET address (CITY MULTI), press SELECT",
+      "Error code, unit no. and attribute are shown ('-' = none); F4 Reset clears"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_PAR-41MAAU_INSTALL.pdf",
+     "page": 28
+    }
+   ],
+   "notes": "Administrator password (clock, schedule, lock settings) is 0000 from the factory; maintenance password is 9999."
+  },
+  {
+   "id": "mitsubishi-par-42maaub",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAR-42MAAUB Deluxe MA wired remote",
+   "prefixes": [
+    "PAR42MAAUB",
+    "PAR42MAA"
+   ],
+   "face": [],
+   "look": "Wired MA controller with backlit dot-matrix LCD and F1–F4 buttons; adds an RC alarm test.",
+   "label": "Model name is on the back of the controller (remove the upper case from the back plate).",
+   "modes": [
+    {
+     "name": "Service menu (maintenance password)",
+     "purpose": "Gateway to Test run, maintenance info, function settings, Check (error history, smooth maintenance, request code) and Diagnosis.",
+     "steps": [
+      "Press the MENU button on the Main display and select Service",
+      "Enter the 4-digit maintenance password (factory 9999): F1/F2 move, F3/F4 change, then SELECT"
+     ],
+     "exit": "Press MENU or RETURN; screens time out back to Main",
+     "warnings": [
+      "Forgot password: hold F1 for 10 s on the maintenance password screen to reset it to 9999"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/PAR-42MAAUB_Installation%20Manual.pdf",
+     "page": 22
+    },
+    {
+     "name": "Test run",
+     "purpose": "Run the indoor/outdoor unit in test mode (and drain pump test on units that support it).",
+     "steps": [
+      "Press the MENU button and select Service",
+      "Enter maintenance password",
+      "Select Test run > Test run (or Drain pump test run)"
+     ],
+     "exit": "Press ON/OFF to cancel",
+     "warnings": [
+      "Follow the indoor unit installation manual's test-run section for what to check and error handling"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/PAR-42MAAUB_Installation%20Manual.pdf",
+     "page": 16
+    },
+    {
+     "name": "Function setting (indoor unit settings)",
+     "purpose": "Change indoor unit mode-number settings (auto restart, sensor, voltage, filter sign, fan speed, vanes…).",
+     "steps": [
+      "Press the MENU button > Service (password) > Settings > Function setting",
+      "M/P-series: set refrigerant address and unit no., SELECT to read current settings",
+      "F1/F2 pick the mode no., F3/F4 change the setting no.",
+      "SELECT to send to the indoor unit",
+      "CITY MULTI: set M-NET address, function no. and value; use Conf to read the current value"
+     ],
+     "exit": "RETURN to the Service menu",
+     "warnings": [
+      "Write down any changed settings"
+     ],
+     "codes": [
+      {
+       "n": "Mode 01",
+       "what": "Auto restart after power failure: 1 off, 2 on"
+      },
+      {
+       "n": "Mode 02",
+       "what": "Room temp sensing: 1 average of units, 2 indoor unit thermistor, 3 remote controller sensor"
+      },
+      {
+       "n": "Mode 03",
+       "what": "LOSSNAY connection: 1 none, 2 without OA intake, 3 with OA intake"
+      },
+      {
+       "n": "Mode 04",
+       "what": "Power voltage setting"
+      },
+      {
+       "n": "Mode 05",
+       "what": "Auto energy-saving mode: 1 enable, 2 disable"
+      },
+      {
+       "n": "Mode 07",
+       "what": "Filter sign: 1 100 h, 2 2500 h, 3 not displayed"
+      },
+      {
+       "n": "Mode 08",
+       "what": "Fan speed / ceiling height: 1 silent, 2 standard, 3 high ceiling"
+      },
+      {
+       "n": "Mode 09",
+       "what": "Outlets: 1 four-way, 2 three-way, 3 two-way"
+      },
+      {
+       "n": "Mode 10",
+       "what": "High-efficiency filter: 1 no, 2 yes"
+      },
+      {
+       "n": "Mode 11",
+       "what": "Vane setting: 1 no vanes, 2 vane setting 1, 3 vane setting 2"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/PAR-42MAAUB_Installation%20Manual.pdf",
+     "page": 25
+    },
+    {
+     "name": "Error history / Check menu",
+     "purpose": "View up to 16 stored errors (M/P-series also: preliminary error history, Smooth maintenance, Request code).",
+     "steps": [
+      "Press the MENU button > Service (password) > Check",
+      "Select Error history and press SELECT",
+      "F4 (Delete) then F4 (OK) clears it"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/PAR-42MAAUB_Installation%20Manual.pdf",
+     "page": 28
+    },
+    {
+     "name": "Self check (Diagnosis)",
+     "purpose": "Read the error code history of a chosen unit address.",
+     "steps": [
+      "Press the MENU button > Service (password) > Diagnosis > Self check",
+      "Enter the refrigerant address (M/P) or M-NET address (CITY MULTI), press SELECT",
+      "Error code, unit no. and attribute are shown ('-' = none); F4 Reset clears"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/PAR-42MAAUB_Installation%20Manual.pdf",
+     "page": 29
+    },
+    {
+     "name": "RC alarm test",
+     "purpose": "Check the controller's alarm buzzer and LED blink.",
+     "steps": [
+      "MENU > Service > Test run > RC alarm test",
+      "F4 sounds the alarm, F3 stops it"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10007/PAR-42MAAUB_Installation%20Manual.pdf",
+     "page": 16
+    }
+   ],
+   "notes": "Administrator password (clock, schedule, lock settings) is 0000 from the factory; maintenance password is 9999."
+  },
+  {
+   "id": "mitsubishi-par-ct01mau",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAR-CT01MAU Touch MA controller",
+   "prefixes": [
+    "PARCT01MAU",
+    "PARCT01"
+   ],
+   "face": [],
+   "look": "Square white full-colour touchscreen MA controller (Bluetooth MELRemo capable).",
+   "label": "Model name is on the back of the controller (remove the upper case from the back plate).",
+   "modes": [
+    {
+     "name": "Service menu (maintenance password)",
+     "purpose": "Gateway to Test run, maintenance info, function settings, Check (error history, smooth maintenance, request code) and Diagnosis.",
+     "steps": [
+      "Touch the Setting (menu) button on the Main display and select Service",
+      "Enter the 4-digit maintenance password (factory 9999): F1/F2 move, F3/F4 change, then SELECT"
+     ],
+     "exit": "Press MENU or RETURN; screens time out back to Main",
+     "warnings": [
+      "Forgot password: hold F1 for 10 s on the maintenance password screen to reset it to 9999"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/WT08632X01_IM_PAR-CT01MAU-SB_MEUSA.pdf",
+     "page": 22
+    },
+    {
+     "name": "Test run",
+     "purpose": "Run the indoor/outdoor unit in test mode (and drain pump test on units that support it).",
+     "steps": [
+      "Touch the Setting (menu) button and select Service",
+      "Enter maintenance password",
+      "Select Test run > Test run (or Drain pump test run)"
+     ],
+     "exit": "Press ON/OFF to cancel",
+     "warnings": [
+      "Follow the indoor unit installation manual's test-run section for what to check and error handling"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/WT08632X01_IM_PAR-CT01MAU-SB_MEUSA.pdf",
+     "page": 17
+    },
+    {
+     "name": "Function setting (indoor unit settings)",
+     "purpose": "Change indoor unit mode-number settings (auto restart, sensor, voltage, filter sign, fan speed, vanes…).",
+     "steps": [
+      "Touch the Setting (menu) button > Service (password) > Settings > Function setting",
+      "M/P-series: set refrigerant address and unit no., SELECT to read current settings",
+      "F1/F2 pick the mode no., F3/F4 change the setting no.",
+      "SELECT to send to the indoor unit",
+      "CITY MULTI: set M-NET address, function no. and value; use Conf to read the current value"
+     ],
+     "exit": "RETURN to the Service menu",
+     "warnings": [
+      "Write down any changed settings"
+     ],
+     "codes": [
+      {
+       "n": "Mode 01",
+       "what": "Auto restart after power failure: 1 off, 2 on"
+      },
+      {
+       "n": "Mode 02",
+       "what": "Room temp sensing: 1 average of units, 2 indoor unit thermistor, 3 remote controller sensor"
+      },
+      {
+       "n": "Mode 03",
+       "what": "LOSSNAY connection: 1 none, 2 without OA intake, 3 with OA intake"
+      },
+      {
+       "n": "Mode 04",
+       "what": "Power voltage setting"
+      },
+      {
+       "n": "Mode 05",
+       "what": "Auto energy-saving mode: 1 enable, 2 disable"
+      },
+      {
+       "n": "Mode 07",
+       "what": "Filter sign: 1 100 h, 2 2500 h, 3 not displayed"
+      },
+      {
+       "n": "Mode 08",
+       "what": "Fan speed / ceiling height: 1 silent, 2 standard, 3 high ceiling"
+      },
+      {
+       "n": "Mode 09",
+       "what": "Outlets: 1 four-way, 2 three-way, 3 two-way"
+      },
+      {
+       "n": "Mode 10",
+       "what": "High-efficiency filter: 1 no, 2 yes"
+      },
+      {
+       "n": "Mode 11",
+       "what": "Vane setting: 1 no vanes, 2 vane setting 1, 3 vane setting 2"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/WT08632X01_IM_PAR-CT01MAU-SB_MEUSA.pdf",
+     "page": 24
+    },
+    {
+     "name": "Error history / Check menu",
+     "purpose": "View up to 16 stored errors (M/P-series also: preliminary error history, Smooth maintenance, Request code).",
+     "steps": [
+      "Touch the Setting (menu) button > Service (password) > Check",
+      "Select Error history and press SELECT",
+      "F4 (Delete) then F4 (OK) clears it"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/WT08632X01_IM_PAR-CT01MAU-SB_MEUSA.pdf",
+     "page": 27
+    },
+    {
+     "name": "Self check (Diagnosis)",
+     "purpose": "Read the error code history of a chosen unit address.",
+     "steps": [
+      "Touch the Setting (menu) button > Service (password) > Diagnosis > Self check",
+      "Enter the refrigerant address (M/P) or M-NET address (CITY MULTI), press SELECT",
+      "Error code, unit no. and attribute are shown ('-' = none); F4 Reset clears"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/WT08632X01_IM_PAR-CT01MAU-SB_MEUSA.pdf",
+     "page": 27
+    }
+   ],
+   "notes": "Administrator password (clock, schedule, lock settings) is 0000 from the factory; maintenance password is 9999."
+  },
+  {
+   "id": "mitsubishi-par-31maa",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAR-31MAA MA wired remote",
+   "prefixes": [
+    "PAR31MAA",
+    "PAR31MAAJ"
+   ],
+   "face": [],
+   "look": "White wired controller with backlit dot-matrix LCD, F1–F4 buttons under the screen, MENU, RETURN, SELECT and ON/OFF.",
+   "label": "Model name on the back of the controller.",
+   "modes": [
+    {
+     "name": "Service menu (maintenance password)",
+     "purpose": "Gateway to Test run, maintenance info, function settings, Check (error history, smooth maintenance, request code) and Diagnosis.",
+     "steps": [
+      "Press the MENU button on the Main display and select Service",
+      "Enter the 4-digit maintenance password (factory 9999): F1/F2 move, F3/F4 change, then SELECT"
+     ],
+     "exit": "Press MENU or RETURN; screens time out back to Main",
+     "warnings": [
+      "Forgot password: hold F1 and F2 together for 3 s on the maintenance password screen to reset it to 9999"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-31MAA_INSTALL_WT06695X01_2013-04.pdf",
+     "page": 13
+    },
+    {
+     "name": "Test run",
+     "purpose": "Run the indoor/outdoor unit in test mode (and drain pump test on units that support it).",
+     "steps": [
+      "Press the MENU button and select Service",
+      "Enter maintenance password",
+      "Select Test run > Test run (or Drain pump test run)"
+     ],
+     "exit": "Press ON/OFF to cancel",
+     "warnings": [
+      "Follow the indoor unit installation manual's test-run section for what to check and error handling"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-31MAA_INSTALL_WT06695X01_2013-04.pdf",
+     "page": 10
+    },
+    {
+     "name": "Function setting (indoor unit settings)",
+     "purpose": "Change indoor unit mode-number settings (auto restart, sensor, voltage, filter sign, fan speed, vanes…).",
+     "steps": [
+      "Press the MENU button > Service (password) > Settings > Function setting",
+      "M/P-series: set refrigerant address and unit no., SELECT to read current settings",
+      "F1/F2 pick the mode no., F3/F4 change the setting no.",
+      "SELECT to send to the indoor unit",
+      "CITY MULTI: set M-NET address, function no. and value; use Conf to read the current value"
+     ],
+     "exit": "RETURN to the Service menu",
+     "warnings": [
+      "Write down any changed settings"
+     ],
+     "codes": [
+      {
+       "n": "Mode 01",
+       "what": "Auto restart after power failure: 1 off, 2 on"
+      },
+      {
+       "n": "Mode 02",
+       "what": "Room temp sensing: 1 average of units, 2 indoor unit thermistor, 3 remote controller sensor"
+      },
+      {
+       "n": "Mode 03",
+       "what": "LOSSNAY connection: 1 none, 2 without OA intake, 3 with OA intake"
+      },
+      {
+       "n": "Mode 04",
+       "what": "Power voltage setting"
+      },
+      {
+       "n": "Mode 05",
+       "what": "Auto energy-saving mode: 1 enable, 2 disable"
+      },
+      {
+       "n": "Mode 07",
+       "what": "Filter sign: 1 100 h, 2 2500 h, 3 not displayed"
+      },
+      {
+       "n": "Mode 08",
+       "what": "Fan speed / ceiling height: 1 silent, 2 standard, 3 high ceiling"
+      },
+      {
+       "n": "Mode 09",
+       "what": "Outlets: 1 four-way, 2 three-way, 3 two-way"
+      },
+      {
+       "n": "Mode 10",
+       "what": "High-efficiency filter: 1 no, 2 yes"
+      },
+      {
+       "n": "Mode 11",
+       "what": "Vane setting: 1 no vanes, 2 vane setting 1, 3 vane setting 2"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-31MAA_INSTALL_WT06695X01_2013-04.pdf",
+     "page": 13
+    },
+    {
+     "name": "Error history / Check menu",
+     "purpose": "View up to 16 stored errors (M/P-series also: preliminary error history, Smooth maintenance, Request code).",
+     "steps": [
+      "Press the MENU button > Service (password) > Check",
+      "Select Error history and press SELECT",
+      "F4 (Delete) then F4 (OK) clears it"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-31MAA_INSTALL_WT06695X01_2013-04.pdf",
+     "page": 13
+    },
+    {
+     "name": "Self check (Diagnosis)",
+     "purpose": "Read the error code history of a chosen unit address.",
+     "steps": [
+      "Press the MENU button > Service (password) > Diagnosis > Self check",
+      "Enter the refrigerant address (M/P) or M-NET address (CITY MULTI), press SELECT",
+      "Error code, unit no. and attribute are shown ('-' = none); F4 Reset clears"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-31MAA_INSTALL_WT06695X01_2013-04.pdf",
+     "page": 13
+    }
+   ],
+   "notes": "Service menu layout is identical for City Multi and Mr. Slim, except Function setting (Mr. Slim) vs Lossnay (City Multi)."
+  },
+  {
+   "id": "mitsubishi-par-32maa",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAR-32MAA MA wired remote",
+   "prefixes": [
+    "PAR32MAA",
+    "PAR32MAAJ"
+   ],
+   "face": [],
+   "look": "White wired controller with backlit dot-matrix LCD, F1–F4 buttons under the screen, MENU, RETURN, SELECT and ON/OFF.",
+   "label": "Model name on the back of the controller.",
+   "modes": [
+    {
+     "name": "Service menu (maintenance password)",
+     "purpose": "Gateway to Test run, maintenance info, function settings, Check (error history, smooth maintenance, request code) and Diagnosis.",
+     "steps": [
+      "Press the MENU button on the Main display and select Service",
+      "Enter the 4-digit maintenance password (factory 9999): F1/F2 move, F3/F4 change, then SELECT"
+     ],
+     "exit": "Press MENU or RETURN; screens time out back to Main",
+     "warnings": [
+      "Forgot password: hold F1 and F2 together for 3 s on the maintenance password screen to reset it to 9999"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-32MAA_INSTALL_WT07894X01-en_2016-09.pdf",
+     "page": 14
+    },
+    {
+     "name": "Test run",
+     "purpose": "Run the indoor/outdoor unit in test mode (and drain pump test on units that support it).",
+     "steps": [
+      "Press the MENU button and select Service",
+      "Enter maintenance password",
+      "Select Test run > Test run (or Drain pump test run)"
+     ],
+     "exit": "Press ON/OFF to cancel",
+     "warnings": [
+      "Follow the indoor unit installation manual's test-run section for what to check and error handling"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-32MAA_INSTALL_WT07894X01-en_2016-09.pdf",
+     "page": 11
+    },
+    {
+     "name": "Function setting (indoor unit settings)",
+     "purpose": "Change indoor unit mode-number settings (auto restart, sensor, voltage, filter sign, fan speed, vanes…).",
+     "steps": [
+      "Press the MENU button > Service (password) > Settings > Function setting",
+      "M/P-series: set refrigerant address and unit no., SELECT to read current settings",
+      "F1/F2 pick the mode no., F3/F4 change the setting no.",
+      "SELECT to send to the indoor unit",
+      "CITY MULTI: set M-NET address, function no. and value; use Conf to read the current value"
+     ],
+     "exit": "RETURN to the Service menu",
+     "warnings": [
+      "Write down any changed settings"
+     ],
+     "codes": [
+      {
+       "n": "Mode 01",
+       "what": "Auto restart after power failure: 1 off, 2 on"
+      },
+      {
+       "n": "Mode 02",
+       "what": "Room temp sensing: 1 average of units, 2 indoor unit thermistor, 3 remote controller sensor"
+      },
+      {
+       "n": "Mode 03",
+       "what": "LOSSNAY connection: 1 none, 2 without OA intake, 3 with OA intake"
+      },
+      {
+       "n": "Mode 04",
+       "what": "Power voltage setting"
+      },
+      {
+       "n": "Mode 05",
+       "what": "Auto energy-saving mode: 1 enable, 2 disable"
+      },
+      {
+       "n": "Mode 07",
+       "what": "Filter sign: 1 100 h, 2 2500 h, 3 not displayed"
+      },
+      {
+       "n": "Mode 08",
+       "what": "Fan speed / ceiling height: 1 silent, 2 standard, 3 high ceiling"
+      },
+      {
+       "n": "Mode 09",
+       "what": "Outlets: 1 four-way, 2 three-way, 3 two-way"
+      },
+      {
+       "n": "Mode 10",
+       "what": "High-efficiency filter: 1 no, 2 yes"
+      },
+      {
+       "n": "Mode 11",
+       "what": "Vane setting: 1 no vanes, 2 vane setting 1, 3 vane setting 2"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-32MAA_INSTALL_WT07894X01-en_2016-09.pdf",
+     "page": 14
+    },
+    {
+     "name": "Error history / Check menu",
+     "purpose": "View up to 16 stored errors (M/P-series also: preliminary error history, Smooth maintenance, Request code).",
+     "steps": [
+      "Press the MENU button > Service (password) > Check",
+      "Select Error history and press SELECT",
+      "F4 (Delete) then F4 (OK) clears it"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-32MAA_INSTALL_WT07894X01-en_2016-09.pdf",
+     "page": 14
+    },
+    {
+     "name": "Self check (Diagnosis)",
+     "purpose": "Read the error code history of a chosen unit address.",
+     "steps": [
+      "Press the MENU button > Service (password) > Diagnosis > Self check",
+      "Enter the refrigerant address (M/P) or M-NET address (CITY MULTI), press SELECT",
+      "Error code, unit no. and attribute are shown ('-' = none); F4 Reset clears"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-32MAA_INSTALL_WT07894X01-en_2016-09.pdf",
+     "page": 14
+    }
+   ],
+   "notes": "Service menu layout is identical for City Multi and Mr. Slim, except Function setting (Mr. Slim) vs Lossnay (City Multi)."
+  },
+  {
+   "id": "mitsubishi-par-33maa",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAR-33MAA MA wired remote",
+   "prefixes": [
+    "PAR33MAA",
+    "PAR33MAAJ"
+   ],
+   "face": [],
+   "look": "White wired controller with backlit dot-matrix LCD, F1–F4 buttons under the screen, MENU, RETURN, SELECT and ON/OFF.",
+   "label": "Model name on the back of the controller.",
+   "modes": [
+    {
+     "name": "Service menu (maintenance password)",
+     "purpose": "Gateway to Test run, maintenance info, function settings, Check (error history, smooth maintenance, request code) and Diagnosis.",
+     "steps": [
+      "Press the MENU button on the Main display and select Service",
+      "Enter the 4-digit maintenance password (factory 9999): F1/F2 move, F3/F4 change, then SELECT"
+     ],
+     "exit": "Press MENU or RETURN; screens time out back to Main",
+     "warnings": [
+      "Forgot password: hold F1 and F2 together for 3 s on the maintenance password screen to reset it to 9999"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/IM_WT08394X01_PAR-33MAA_GB.pdf",
+     "page": 15
+    },
+    {
+     "name": "Test run",
+     "purpose": "Run the indoor/outdoor unit in test mode (and drain pump test on units that support it).",
+     "steps": [
+      "Press the MENU button and select Service",
+      "Enter maintenance password",
+      "Select Test run > Test run (or Drain pump test run)"
+     ],
+     "exit": "Press ON/OFF to cancel",
+     "warnings": [
+      "Follow the indoor unit installation manual's test-run section for what to check and error handling"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/IM_WT08394X01_PAR-33MAA_GB.pdf",
+     "page": 11
+    },
+    {
+     "name": "Function setting (indoor unit settings)",
+     "purpose": "Change indoor unit mode-number settings (auto restart, sensor, voltage, filter sign, fan speed, vanes…).",
+     "steps": [
+      "Press the MENU button > Service (password) > Settings > Function setting",
+      "M/P-series: set refrigerant address and unit no., SELECT to read current settings",
+      "F1/F2 pick the mode no., F3/F4 change the setting no.",
+      "SELECT to send to the indoor unit",
+      "CITY MULTI: set M-NET address, function no. and value; use Conf to read the current value"
+     ],
+     "exit": "RETURN to the Service menu",
+     "warnings": [
+      "Write down any changed settings"
+     ],
+     "codes": [
+      {
+       "n": "Mode 01",
+       "what": "Auto restart after power failure: 1 off, 2 on"
+      },
+      {
+       "n": "Mode 02",
+       "what": "Room temp sensing: 1 average of units, 2 indoor unit thermistor, 3 remote controller sensor"
+      },
+      {
+       "n": "Mode 03",
+       "what": "LOSSNAY connection: 1 none, 2 without OA intake, 3 with OA intake"
+      },
+      {
+       "n": "Mode 04",
+       "what": "Power voltage setting"
+      },
+      {
+       "n": "Mode 05",
+       "what": "Auto energy-saving mode: 1 enable, 2 disable"
+      },
+      {
+       "n": "Mode 07",
+       "what": "Filter sign: 1 100 h, 2 2500 h, 3 not displayed"
+      },
+      {
+       "n": "Mode 08",
+       "what": "Fan speed / ceiling height: 1 silent, 2 standard, 3 high ceiling"
+      },
+      {
+       "n": "Mode 09",
+       "what": "Outlets: 1 four-way, 2 three-way, 3 two-way"
+      },
+      {
+       "n": "Mode 10",
+       "what": "High-efficiency filter: 1 no, 2 yes"
+      },
+      {
+       "n": "Mode 11",
+       "what": "Vane setting: 1 no vanes, 2 vane setting 1, 3 vane setting 2"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/IM_WT08394X01_PAR-33MAA_GB.pdf",
+     "page": 15
+    },
+    {
+     "name": "Error history / Check menu",
+     "purpose": "View up to 16 stored errors (M/P-series also: preliminary error history, Smooth maintenance, Request code).",
+     "steps": [
+      "Press the MENU button > Service (password) > Check",
+      "Select Error history and press SELECT",
+      "F4 (Delete) then F4 (OK) clears it"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/IM_WT08394X01_PAR-33MAA_GB.pdf",
+     "page": 15
+    },
+    {
+     "name": "Self check (Diagnosis)",
+     "purpose": "Read the error code history of a chosen unit address.",
+     "steps": [
+      "Press the MENU button > Service (password) > Diagnosis > Self check",
+      "Enter the refrigerant address (M/P) or M-NET address (CITY MULTI), press SELECT",
+      "Error code, unit no. and attribute are shown ('-' = none); F4 Reset clears"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10005/IM_WT08394X01_PAR-33MAA_GB.pdf",
+     "page": 15
+    }
+   ],
+   "notes": "Service menu layout is identical for City Multi and Mr. Slim, except Function setting (Mr. Slim) vs Lossnay (City Multi)."
+  },
+  {
+   "id": "mitsubishi-par-30maau",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAR-30MAAU MA wired remote (CITY MULTI)",
+   "prefixes": [
+    "PAR30MAAU",
+    "PAR30MAA",
+    "PAR30MAOA"
+   ],
+   "face": [],
+   "look": "White wired controller with backlit dot-matrix LCD and F1–F4 buttons (first generation of the MENU/F-button style).",
+   "label": "Model on the back of the controller.",
+   "modes": [
+    {
+     "name": "Service menu (maintenance password)",
+     "purpose": "Gateway to Test run, maintenance info, function settings, Check (error history, smooth maintenance, request code) and Diagnosis.",
+     "steps": [
+      "Press the MENU button on the Main display and select Service",
+      "Enter the 4-digit maintenance password: F1/F2 move, F3/F4 change, then SELECT"
+     ],
+     "exit": "Press MENU or RETURN; screens time out back to Main",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-30MAAU_OPERATION_WT06009X01_2010-10.pdf",
+     "page": 11
+    },
+    {
+     "name": "Test run",
+     "purpose": "Run the indoor/outdoor unit in test mode (and drain pump test on units that support it).",
+     "steps": [
+      "Press the MENU button and select Service",
+      "Enter maintenance password",
+      "Select Test run > Test run (or Drain pump test run)"
+     ],
+     "exit": "Press ON/OFF to cancel",
+     "warnings": [
+      "Follow the indoor unit installation manual's test-run section for what to check and error handling"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-30MAAU_OPERATION_WT06009X01_2010-10.pdf",
+     "page": 11
+    },
+    {
+     "name": "Function setting (indoor unit settings)",
+     "purpose": "Change indoor unit mode-number settings (auto restart, sensor, voltage, filter sign, fan speed, vanes…).",
+     "steps": [
+      "Press the MENU button > Service (password) > Settings > Function setting",
+      "M/P-series: set refrigerant address and unit no., SELECT to read current settings",
+      "F1/F2 pick the mode no., F3/F4 change the setting no.",
+      "SELECT to send to the indoor unit",
+      "CITY MULTI: set M-NET address, function no. and value; use Conf to read the current value"
+     ],
+     "exit": "RETURN to the Service menu",
+     "warnings": [
+      "Write down any changed settings"
+     ],
+     "codes": [
+      {
+       "n": "Mode 01",
+       "what": "Auto restart after power failure: 1 off, 2 on"
+      },
+      {
+       "n": "Mode 02",
+       "what": "Room temp sensing: 1 average of units, 2 indoor unit thermistor, 3 remote controller sensor"
+      },
+      {
+       "n": "Mode 03",
+       "what": "LOSSNAY connection: 1 none, 2 without OA intake, 3 with OA intake"
+      },
+      {
+       "n": "Mode 04",
+       "what": "Power voltage setting"
+      },
+      {
+       "n": "Mode 05",
+       "what": "Auto energy-saving mode: 1 enable, 2 disable"
+      },
+      {
+       "n": "Mode 07",
+       "what": "Filter sign: 1 100 h, 2 2500 h, 3 not displayed"
+      },
+      {
+       "n": "Mode 08",
+       "what": "Fan speed / ceiling height: 1 silent, 2 standard, 3 high ceiling"
+      },
+      {
+       "n": "Mode 09",
+       "what": "Outlets: 1 four-way, 2 three-way, 3 two-way"
+      },
+      {
+       "n": "Mode 10",
+       "what": "High-efficiency filter: 1 no, 2 yes"
+      },
+      {
+       "n": "Mode 11",
+       "what": "Vane setting: 1 no vanes, 2 vane setting 1, 3 vane setting 2"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-30MAAU_OPERATION_WT06009X01_2010-10.pdf",
+     "page": 11
+    },
+    {
+     "name": "Error history / Check menu",
+     "purpose": "View up to 16 stored errors (M/P-series also: preliminary error history, Smooth maintenance, Request code).",
+     "steps": [
+      "Press the MENU button > Service (password) > Check",
+      "Select Error history and press SELECT",
+      "F4 (Delete) then F4 (OK) clears it"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-30MAAU_OPERATION_WT06009X01_2010-10.pdf",
+     "page": 11
+    },
+    {
+     "name": "Self check (Diagnosis)",
+     "purpose": "Read the error code history of a chosen unit address.",
+     "steps": [
+      "Press the MENU button > Service (password) > Diagnosis > Self check",
+      "Enter the refrigerant address (M/P) or M-NET address (CITY MULTI), press SELECT",
+      "Error code, unit no. and attribute are shown ('-' = none); F4 Reset clears"
+     ],
+     "exit": "RETURN",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAR-30MAAU_OPERATION_WT06009X01_2010-10.pdf",
+     "page": 11
+    }
+   ],
+   "notes": "Operation manual lists the Service menu items; detailed steps and the default maintenance password are in the separate installation/initial setting manual."
+  },
+  {
+   "id": "mitsubishi-par-21maau",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAR-21MAAU Deluxe MA wired remote (older)",
+   "prefixes": [
+    "PAR21MAAU",
+    "PAR21MAA"
+   ],
+   "face": [],
+   "look": "Large grey/white wired controller with segment LCD and colour-coded buttons behind a flip door: FILTER (red), TEST (green), CHECK, MENU, MODE, TIMER, CLOCK.",
+   "label": "Model on the back of the controller.",
+   "modes": [
+    {
+     "name": "Test run",
+     "purpose": "Start indoor/outdoor test run from the remote.",
+     "steps": [
+      "Stop the unit",
+      "Press TEST twice within 3 seconds — 'TEST RUN' shows"
+     ],
+     "exit": "Press ON/OFF",
+     "warnings": [
+      "See the indoor unit installation manual's test-run section if a fault appears"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/PAR-21MAAU_IM_WT06052X01_GB_w1.pdf",
+     "page": 1
+    },
+    {
+     "name": "Self check (error history)",
+     "purpose": "Show the stored error code for a unit address.",
+     "steps": [
+      "Press CHECK twice within 3 seconds",
+      "Use TEMP ▲/▼ to set the address / refrigerant address",
+      "After ~3 s the address stops flashing and the error code shows"
+     ],
+     "exit": "Return to the normal display when finished",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/PAR-21MAAU_IM_WT06052X01_GB_w1.pdf",
+     "page": 1
+    },
+    {
+     "name": "Indoor unit function setting (e.g. 208/230 V)",
+     "purpose": "Change indoor unit mode numbers from the remote.",
+     "steps": [
+      "With the unit off, hold FILTER (red) + TEST (green) for 2 s",
+      "Set refrigerant address 00 with CLOCK ▲/▼, press CLOCK ON/OFF, set unit no. 00",
+      "Press MODE, then TEMP ▲/▼ to pick the mode no. (04 = voltage)",
+      "Press MENU, then TEMP ▲/▼ for the setting no. (1 = 230 V, 2 = 208 V)",
+      "Press MODE to register"
+     ],
+     "exit": "Hold FILTER + TEST 2 s to return to normal",
+     "codes": [
+      {
+       "n": "Mode 01",
+       "what": "Auto restart after power failure: 1 off, 2 on"
+      },
+      {
+       "n": "Mode 02",
+       "what": "Room temp sensing: 1 average of units, 2 indoor unit thermistor, 3 remote controller sensor"
+      },
+      {
+       "n": "Mode 03",
+       "what": "LOSSNAY connection: 1 none, 2 without OA intake, 3 with OA intake"
+      },
+      {
+       "n": "Mode 04",
+       "what": "Power voltage setting"
+      },
+      {
+       "n": "Mode 05",
+       "what": "Auto energy-saving mode: 1 enable, 2 disable"
+      },
+      {
+       "n": "Mode 07",
+       "what": "Filter sign: 1 100 h, 2 2500 h, 3 not displayed"
+      },
+      {
+       "n": "Mode 08",
+       "what": "Fan speed / ceiling height: 1 silent, 2 standard, 3 high ceiling"
+      },
+      {
+       "n": "Mode 09",
+       "what": "Outlets: 1 four-way, 2 three-way, 3 two-way"
+      },
+      {
+       "n": "Mode 10",
+       "what": "High-efficiency filter: 1 no, 2 yes"
+      },
+      {
+       "n": "Mode 11",
+       "what": "Vane setting: 1 no vanes, 2 vane setting 1, 3 vane setting 2"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/PAR-21MA_Quick_Reference.pdf",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "id": "mitsubishi-pac-yt53crau",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAC-YT53CRAU Simple MA remote",
+   "prefixes": [
+    "PACYT53CRAU",
+    "PACYT53"
+   ],
+   "face": [
+    "MITSUBISHI ELECTRIC"
+   ],
+   "look": "Small white wired remote with segment LCD and buttons: TEMP ▲/▼, ON/OFF, FAN, MODE, VANE.",
+   "label": "Model on the back of the remote.",
+   "modes": [
+    {
+     "name": "Test run",
+     "purpose": "Run the unit in test mode; shows indoor pipe temp and remaining test time (2 h max).",
+     "steps": [
+      "Press ON/OFF and TEMP ▲ together for 2 s or more"
+     ],
+     "exit": "Press ON/OFF (auto stop after 2 h)",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAC-YT53CRAU_INSTALL_WT06429X01_2012-03.pdf",
+     "page": 13
+    },
+    {
+     "name": "Function selection (M/P-series)",
+     "purpose": "Indoor unit mode-number settings.",
+     "steps": [
+      "Turn the remote off",
+      "Hold FAN and TEMP ▼ together 2 s — FUNCTION blinks",
+      "Set refrigerant address, then unit address; press ON/OFF to register",
+      "Pick mode no. and setting no. with the arrows; register"
+     ],
+     "exit": "Hold FAN and TEMP ▼ together again",
+     "codes": [
+      {
+       "n": "Mode 01",
+       "what": "Auto restart after power failure: 1 off, 2 on"
+      },
+      {
+       "n": "Mode 02",
+       "what": "Room temp sensing: 1 average of units, 2 indoor unit thermistor, 3 remote controller sensor"
+      },
+      {
+       "n": "Mode 03",
+       "what": "LOSSNAY connection: 1 none, 2 without OA intake, 3 with OA intake"
+      },
+      {
+       "n": "Mode 04",
+       "what": "Power voltage setting"
+      },
+      {
+       "n": "Mode 05",
+       "what": "Auto energy-saving mode: 1 enable, 2 disable"
+      },
+      {
+       "n": "Mode 07",
+       "what": "Filter sign: 1 100 h, 2 2500 h, 3 not displayed"
+      },
+      {
+       "n": "Mode 08",
+       "what": "Fan speed / ceiling height: 1 silent, 2 standard, 3 high ceiling"
+      },
+      {
+       "n": "Mode 09",
+       "what": "Outlets: 1 four-way, 2 three-way, 3 two-way"
+      },
+      {
+       "n": "Mode 10",
+       "what": "High-efficiency filter: 1 no, 2 yes"
+      },
+      {
+       "n": "Mode 11",
+       "what": "Vane setting: 1 no vanes, 2 vane setting 1, 3 vane setting 2"
+      }
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAC-YT53CRAU_INSTALL_WT06429X01_2012-03.pdf",
+     "page": 17
+    },
+    {
+     "name": "Function selection (CITY MULTI)",
+     "purpose": "Read/write indoor function setting numbers 000–255.",
+     "steps": [
+      "Press ON/OFF to stop",
+      "Hold MODE and FAN 2 s to read current settings",
+      "Arrows set the indoor address; MODE then arrows set function no.; MODE then arrows set value",
+      "Press ON/OFF to send"
+     ],
+     "exit": "Return to normal display",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/M_PAC-YT53CRAU_INSTALL_WT06429X01_2012-03.pdf",
+     "page": 20
+    }
+   ]
+  },
+  {
+   "id": "mitsubishi-pac-sdw01rc",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAC-SDW01RC-1 Simple Ductless Wired controller",
+   "prefixes": [
+    "PACSDW01RC1",
+    "PACSDW01RC"
+   ],
+   "face": [],
+   "look": "Round-cornered wired controller with a colour screen and a push/turn dial.",
+   "label": "Model on the back of the controller.",
+   "modes": [
+    {
+     "name": "Installer menu (Function codes / ISU)",
+     "purpose": "Indoor unit function codes 1–28 and controller ISU options.",
+     "steps": [
+      "Press the dial to open the menu, scroll right to Settings, press",
+      "Scroll to Installer",
+      "Choose Function Codes (indoor unit) or ISU (controller)",
+      "Pick the item and set the value"
+     ],
+     "exit": "Back out of the menu",
+     "warnings": [
+      "Function code changes stay in the indoor unit; ISU changes are lost if the controller is replaced"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_PAC-SDW01RC-1_Install.pdf",
+     "page": 4
+    },
+    {
+     "name": "Test mode",
+     "purpose": "Run the unit in cooling or heating to test performance.",
+     "steps": [
+      "Dial > Settings > Installer > Test Mode",
+      "Choose cool or heat"
+     ],
+     "exit": "Leave Test Mode",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_PAC-SDW01RC-1_Install.pdf",
+     "page": 4
+    },
+    {
+     "name": "Error codes history",
+     "purpose": "Error history reported by the indoor unit.",
+     "steps": [
+      "Dial > Settings > Installer > Error Codes"
+     ],
+     "exit": "Back",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_PAC-SDW01RC-1_Install.pdf",
+     "page": 4
+    },
+    {
+     "name": "Factory reset",
+     "purpose": "Return the controller to factory state.",
+     "steps": [
+      "Dial > Settings > Installer > Factory Reset"
+     ],
+     "exit": "Automatic",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_PAC-SDW01RC-1_Install.pdf",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "id": "mitsubishi-par-u01medu",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "PAR-U01MEDU Smart ME controller (CITY MULTI)",
+   "prefixes": [
+    "PARU01MEDU",
+    "PARU01MEDUJ",
+    "PARU01MEDUK"
+   ],
+   "face": [],
+   "look": "Sleek white touch-panel ME controller with a coloured LED indicator bar.",
+   "label": "Model on the back of the controller.",
+   "modes": [
+    {
+     "name": "Service menu",
+     "purpose": "Group setup, Lossnay interlock, sensor offsets, IC (indoor) function settings, Reset RC.",
+     "steps": [
+      "From HOME touch MENU, go to the MENU (Service) screen",
+      "Enter the Service password (factory 9999; User password 0000)"
+     ],
+     "exit": "Return to HOME",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/PAR-U01MEDU_Install_Manual_WT06684X03_2015-11-30.pdf",
+     "page": 16
+    },
+    {
+     "name": "Error history / Self check",
+     "purpose": "Up to 16 errors; self check by unit address.",
+     "steps": [
+      "MENU (Service) > Error",
+      "Choose Error history or Self check",
+      "Reset button deletes the history"
+     ],
+     "exit": "HOME",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/PAR-U01MEDU_Install_Manual_WT06684X03_2015-11-30.pdf",
+     "page": 17
+    },
+    {
+     "name": "Test run",
+     "purpose": "Test the air conditioning units; shows indoor liquid pipe temp; ends after 2 h.",
+     "steps": [
+      "MENU (Service) > Test run",
+      "Start the test run"
+     ],
+     "exit": "Stop test run (auto end 2 h)",
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10004/PAR-U01MEDU_Install_Manual_WT06684X03_2015-11-30.pdf",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "id": "mitsubishi-m-series-wall-wireless",
+   "brand": "mitsubishi-electric",
+   "brandName": "Mitsubishi Electric",
+   "series": "M-Series wall-mount (MSZ/MSY) with wireless remote",
+   "prefixes": [
+    "MSZGL",
+    "MSYGL",
+    "MSZFH",
+    "MSZFS",
+    "MSZHM",
+    "MSZGS",
+    "MSYGS"
+   ],
+   "face": [
+    "MITSUBISHI ELECTRIC"
+   ],
+   "look": "White wall-mounted indoor unit with the Mitsubishi Electric logo and an OPERATION INDICATOR lamp; hand-held wireless remote.",
+   "label": "Rating plate on the side of the indoor unit.",
+   "modes": [
+    {
+     "name": "Test run (emergency operation switch)",
+     "purpose": "30-minute service test run with fan on high and temperature control off, then emergency cool/heat at 75°F.",
+     "steps": [
+      "Press the emergency operation switch on the indoor unit (right side, or behind the front panel)",
+      "Press once for cool; press again for heat (MSZ)",
+      "OPERATION INDICATOR lights; first 30 min is test run"
+     ],
+     "exit": "Press the switch again until it stops, or send any remote signal",
+     "warnings": [
+      "Do not press the emergency switch during normal operation"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-MSY-GL06-24NA_SERVICE_OBH732D.pdf",
+     "page": 22
+    },
+    {
+     "name": "Failure mode recall (self-diagnosis via remote)",
+     "purpose": "Recall the last stored fault even after the LED code has cleared.",
+     "steps": [
+      "Power on",
+      "Hold OPERATION SELECT + TEMP (TOO COOL) on the remote and press RESET",
+      "Release RESET first, keep holding the other two 3 s more until all LCD segments show",
+      "Point the remote at the unit and press OFF/ON",
+      "Upper OPERATION INDICATOR blinks (0.5 s) = fault; steady 3 s before blinking = outdoor fault",
+      "Count blinks (2+ cycles) and look up in the service manual table"
+     ],
+     "exit": "Press RESET on the remote or cycle power (must be released or the unit won't run normally)",
+     "warnings": [
+      "To clear the stored fault: recall it, then press the emergency operation switch"
+     ],
+     "source": "https://docs.mylinkdrive.com/DAMRoot/Original/10006/M_MSZ-MSY-GL06-24NA_SERVICE_OBH732D.pdf",
+     "page": 24
+    }
+   ],
+   "notes": "Same recall procedure appears in MSZ-FH, MSZ-FS, MSZ-HM and MSZ-GS service manuals."
+  },
+  {
+   "id": "fujitsu-uty-rnruz",
+   "brand": "fujitsu",
+   "brandName": "Fujitsu",
+   "series": "UTY-RNRUZ / UTY-RNRYZ touch wired remote controller",
+   "prefixes": [
+    "UTYRNRUZ",
+    "UTYRNRUZ2",
+    "UTYRNRUZ3",
+    "UTYRNRUZ4",
+    "UTYRNRUZ5",
+    "UTYRNRUZ6",
+    "UTYRNRYZ"
+   ],
+   "face": [],
+   "look": "White wired remote with a colour touch screen and a power button; 'Monitor mode' home screen with Menu/Status buttons.",
+   "label": "Model name on the back of the remote (remove the front case from the rear case).",
+   "modes": [
+    {
+     "name": "Maintenance menu (installer)",
+     "purpose": "Error history, setting status list, filter reset, version, test run, RC address, IU address check, function setting, sensor values, installer password, initialization.",
+     "steps": [
+      "On the Monitor mode screen touch Menu",
+      "Page through the Main Menu (3 pages) and touch Maintenance",
+      "Page through the 3 Maintenance pages"
+     ],
+     "exit": "Touch Back",
+     "source": "https://gotductless.com/cdn/shop/files/Fujitsu_UTY-RNRUZ6_Installation_Manual.pdf",
+     "page": 9
+    },
+    {
+     "name": "Test run",
+     "purpose": "Run a test after setup; ends automatically after about 60 minutes.",
+     "steps": [
+      "Menu > Maintenance > Test Run",
+      "Touch OK to start"
+     ],
+     "exit": "Auto end ~60 min. To stop early: from Monitor mode, press the power button so the status goes Occupied → Unoccupied",
+     "source": "https://gotductless.com/cdn/shop/files/Fujitsu_UTY-RNRUZ6_Installation_Manual.pdf",
+     "page": 10
+    },
+    {
+     "name": "Function setting (indoor unit)",
+     "purpose": "Indoor unit function numbers / setting numbers per the indoor unit installation manual.",
+     "steps": [
+      "Menu > Maintenance > Function Setting",
+      "Address: pick the indoor unit (or All), OK",
+      "Function No.: set with ▲/▼, OK",
+      "Setting No.: set with ▲/▼, OK"
+     ],
+     "exit": "Touch Back",
+     "warnings": [
+      "Wrong settings can make the indoor unit malfunction"
+     ],
+     "source": "https://gotductless.com/cdn/shop/files/Fujitsu_UTY-RNRUZ6_Installation_Manual.pdf",
+     "page": 11
+    },
+    {
+     "name": "Error history / error information",
+     "purpose": "Up to 32 stored errors; live error info from Status.",
+     "steps": [
+      "Menu > Maintenance > Error History",
+      "For a live fault: Monitor mode > Status > Error Information"
+     ],
+     "exit": "Back",
+     "source": "https://gotductless.com/cdn/shop/files/Fujitsu_UTY-RNRUZ6_Installation_Manual.pdf",
+     "page": 9
+    },
+    {
+     "name": "Initialization (factory reset)",
+     "purpose": "Reset the remote to factory settings (do this when relocating it).",
+     "steps": [
+      "Menu > Maintenance > Initialization",
+      "Enter the installer password (default 0000)",
+      "Touch OK — remote restarts"
+     ],
+     "exit": "Automatic restart",
+     "source": "https://gotductless.com/cdn/shop/files/Fujitsu_UTY-RNRUZ6_Installation_Manual.pdf",
+     "page": 11
+    }
+   ],
+   "notes": "Installer password default is 0000 (change under Maintenance > Installer Password Change)."
+  },
+  {
+   "id": "fujitsu-uty-rvru",
+   "brand": "fujitsu",
+   "brandName": "Fujitsu",
+   "series": "UTY-RVRU touch wired remote controller (Bluetooth)",
+   "prefixes": [
+    "UTYRVRU",
+    "UTYRVRUZ"
+   ],
+   "face": [],
+   "look": "White wired controller with a touch screen; swipe between operation screens and an 'Other Setting' screen.",
+   "label": "Model name on the back of the controller.",
+   "modes": [
+    {
+     "name": "Initial Setting (installer)",
+     "purpose": "RC address, IU display number, primary unit, passwords, function setting, deadband, setpoint range, room temp correction, RC sensor.",
+     "steps": [
+      "Swipe to the Other Setting screen",
+      "Tap SETTINGS > Initial Setting",
+      "Enter the installer password when asked (default 0000)"
+     ],
+     "exit": "Tap ← to go back",
+     "source": "https://gotductless.com/cdn/shop/files/UTY-RVRU_Install_Manual.pdf",
+     "page": 5
+    },
+    {
+     "name": "Function setting (indoor unit)",
+     "purpose": "Indoor unit function numbers/settings.",
+     "steps": [
+      "SETTINGS > Initial Setting > Function Setting",
+      "Pick address, function no. and setting no."
+     ],
+     "exit": "Tap ←",
+     "source": "https://gotductless.com/cdn/shop/files/UTY-RVRU_Install_Manual.pdf",
+     "page": 10
+    },
+    {
+     "name": "Service menu: test run, error history, monitor",
+     "purpose": "Status, setting list, refrigerant monitor, initialization, filter reset, test run, error history, IU address check.",
+     "steps": [
+      "Tap SETTINGS > Service",
+      "Test run field: tap Test Now",
+      "Error History / Refrigerator Monitor in their fields"
+     ],
+     "exit": "Tap ←",
+     "source": "https://gotductless.com/cdn/shop/files/UTY-RVRU_Install_Manual.pdf",
+     "page": 13
+    },
+    {
+     "name": "Error codes",
+     "purpose": "Show current error; top two digits are the error code.",
+     "steps": [
+      "Tap the error icon on the main screen — Error Information screen opens"
+     ],
+     "exit": "Tap ←",
+     "source": "https://gotductless.com/cdn/shop/files/UTY-RVRU_Install_Manual.pdf",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "id": "fujitsu-wall-wireless-remote",
+   "brand": "fujitsu",
+   "brandName": "Fujitsu",
+   "series": "Halcyon wall-mount with wireless remote (ASUG/ASU…LZAS type remote)",
+   "prefixes": [
+    "ASUG09LZAS",
+    "ASUG12LZAS",
+    "ASUG15LZAS",
+    "ASUGLZAS"
+   ],
+   "face": [],
+   "look": "White wall-mounted indoor unit with OPERATION (green), TIMER (orange) and ECONOMY (green) lamps; hand-held wireless remote with POWERFUL, MIN. HEAT and TEST RUN buttons.",
+   "label": "Rating label on the side of the indoor unit.",
+   "modes": [
+    {
+     "name": "Function setting (via wireless remote)",
+     "purpose": "Filter sign, auto restart, sensor switching, custom code, temperature correction, fan energy-save, etc.",
+     "steps": [
+      "Hold POWERFUL + TEMP ∧ and press RESET",
+      "Press MIN. HEAT, then TEMP ∧/∨ to pick the function no. (MIN. HEAT switches digits)",
+      "Press POWERFUL, then TEMP ∧/∨ for the setting value",
+      "Press MODE (beep), then START/STOP (beep) to store",
+      "Press RESET to leave, then cycle power to the unit"
+     ],
+     "exit": "RESET; disconnect and reconnect power (wait 30 s) so the change takes effect",
+     "codes": [
+      {
+       "n": "11",
+       "what": "Filter sign: 00 400 h, 01 1000 h, 02 200 h, 03 none (default)"
+      },
+      {
+       "n": "40",
+       "what": "Auto restart: 00 enable (default), 01 disable"
+      },
+      {
+       "n": "42",
+       "what": "Room sensor: 00 indoor unit (default), 01 both (wired remote sensor)"
+      },
+      {
+       "n": "44",
+       "what": "Remote custom code A–D"
+      },
+      {
+       "n": "30 / 31",
+       "what": "Room temperature correction cooling / heating"
+      },
+      {
+       "n": "49",
+       "what": "Indoor fan energy-save when outdoor stopped"
+      }
+     ],
+     "source": "https://docs.fujitsugeneral.com/assets/ASUG09LZAS_Installation%20Manual_05-08-2021.pdf",
+     "page": 8
+    },
+    {
+     "name": "Test run",
+     "purpose": "Forced test operation.",
+     "steps": [
+      "Wait 1 minute after power-up",
+      "Remote: press START/STOP, then press TEST RUN with a pen tip",
+      "Or at the unit: hold the indoor unit button more than 10 s"
+     ],
+     "exit": "Press START/STOP on the remote (OPERATION and TIMER lamps flash slowly during test)",
+     "warnings": [
+      "Don't leave it in test run for long"
+     ],
+     "source": "https://docs.fujitsugeneral.com/assets/ASUG09LZAS_Installation%20Manual_05-08-2021.pdf",
+     "page": 10
+    },
+    {
+     "name": "Error codes (lamp blink)",
+     "purpose": "Read fault from OPERATION/TIMER/ECONOMY lamp blink counts.",
+     "steps": [
+      "While running, count OPERATION and TIMER lamp blinks",
+      "Match the pair to the error table (e.g. 1/1 = 11 serial communication)"
+     ],
+     "exit": "n/a",
+     "source": "https://docs.fujitsugeneral.com/assets/ASUG09LZAS_Installation%20Manual_05-08-2021.pdf",
+     "page": 11
+    }
+   ],
+   "notes": "Older Fujitsu remotes may use different button combinations — check the indoor unit manual."
+  },
+  {
+   "id": "lg-premtb100-standard3",
+   "brand": "lg",
+   "brandName": "LG",
+   "series": "Standard III wired remote (PREMTB100 / PREMTBB10)",
+   "prefixes": [
+    "PREMTB100",
+    "PREMTBB10",
+    "PREMTB001"
+   ],
+   "face": [],
+   "look": "Square wired remote with a colour LCD, < > ∧ ∨ arrow keys and OK/back buttons.",
+   "label": "Model label on the back of the remote.",
+   "modes": [
+    {
+     "name": "Installer setting",
+     "purpose": "Test run, central control address, ESP, thermistor, ceiling height, static pressure, master/slave, dry contact, zoning, emergency heater.",
+     "steps": [
+      "Press the menu/settings button to open the menu",
+      "Use < / > to pick the setting category",
+      "Hold ∧ (up) for 3 seconds to get the installer password screen",
+      "Enter the password and press OK",
+      "Password = remote's software version digits (Menu > Setting > Service > RMC Version Information; e.g. SW 1.00.1 → 1001)"
+     ],
+     "exit": "Back / returns to main screen after inactivity",
+     "warnings": [
+      "Installer settings must be made by a licensed installer — wrong values can damage equipment"
+     ],
+     "codes": [
+      {
+       "n": "Test run setting",
+       "what": "Cooling or heating test run"
+      },
+      {
+       "n": "Central control address",
+       "what": "00–FF"
+      },
+      {
+       "n": "ESP setting",
+       "what": "Fan airflow per speed"
+      },
+      {
+       "n": "Temperature sensor setting",
+       "what": "Remote, indoor unit or 2TH"
+      },
+      {
+       "n": "Static pressure setting",
+       "what": "Ducted units only"
+      },
+      {
+       "n": "Emergency heater setting",
+       "what": "Use of emergency heat"
+      }
+     ],
+     "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=UWgloD4LQukCOSx96pdg",
+     "page": 74
+    },
+    {
+     "name": "Test run",
+     "purpose": "Cooling or heating test run after installation.",
+     "steps": [
+      "Enter Installer setting (see above)",
+      "Select Test run setting and press OK",
+      "Choose cooling or heating test run"
+     ],
+     "exit": "Changing mode, setpoint, fan, vane or pressing start/stop ends the test",
+     "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=UWgloD4LQukCOSx96pdg",
+     "page": 77
+    },
+    {
+     "name": "Service setting / error history",
+     "purpose": "Model info, remote software version and the last 20 indoor unit errors.",
+     "steps": [
+      "Menu > Setting (< / > to select) > OK",
+      "Select Service and press OK",
+      "Choose Error History (up to 20, newest first) or RMC Version Information"
+     ],
+     "exit": "Back",
+     "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=UWgloD4LQukCOSx96pdg",
+     "page": 70
+    }
+   ]
+  },
+  {
+   "id": "lg-premtbb11-standard3",
+   "brand": "lg",
+   "brandName": "LG",
+   "series": "Standard III wired remote (PREMTB101 / PREMTBB11)",
+   "prefixes": [
+    "PREMTB101",
+    "PREMTBB11",
+    "PREMTTB101"
+   ],
+   "face": [],
+   "look": "Square wired remote with a colour LCD, arrow keys and OK/back buttons.",
+   "label": "Model label on the back of the remote.",
+   "modes": [
+    {
+     "name": "Installer setting",
+     "purpose": "Test run, central control address, ESP, thermistor, ceiling height, static pressure, master/slave, dry contact, zoning, emergency heater.",
+     "steps": [
+      "Press the menu/settings button to open the menu",
+      "Use < / > to pick the setting category",
+      "Hold ∧ (up) for 3 seconds to get the installer password screen",
+      "Enter the password and press OK",
+      "Password = remote's software version digits (Menu > Setting > Service > RMC Version Information; e.g. SW 1.00.1 → 1001)"
+     ],
+     "exit": "Back / returns to main screen after inactivity",
+     "warnings": [
+      "Installer settings must be made by a licensed installer — wrong values can damage equipment"
+     ],
+     "codes": [
+      {
+       "n": "Test run setting",
+       "what": "Cooling or heating test run"
+      },
+      {
+       "n": "Central control address",
+       "what": "00–FF"
+      },
+      {
+       "n": "ESP setting",
+       "what": "Fan airflow per speed"
+      },
+      {
+       "n": "Temperature sensor setting",
+       "what": "Remote, indoor unit or 2TH"
+      },
+      {
+       "n": "Static pressure setting",
+       "what": "Ducted units only"
+      },
+      {
+       "n": "Emergency heater setting",
+       "what": "Use of emergency heat"
+      }
+     ],
+     "source": "https://media.us.lg.com/asset/a6f87b8e-72b8-49d8-9699-d47c26b6c3b6/IM_WIRED-REMOTE-CONTROLLER-PREMTTB101-PREMTBB11_10_",
+     "page": 72
+    },
+    {
+     "name": "Test run",
+     "purpose": "Cooling or heating test run after installation.",
+     "steps": [
+      "Enter Installer setting (see above)",
+      "Select Test run setting and press OK",
+      "Choose cooling or heating test run"
+     ],
+     "exit": "Changing mode, setpoint, fan, vane or pressing start/stop ends the test",
+     "source": "https://media.us.lg.com/asset/a6f87b8e-72b8-49d8-9699-d47c26b6c3b6/IM_WIRED-REMOTE-CONTROLLER-PREMTTB101-PREMTBB11_10_",
+     "page": 72
+    },
+    {
+     "name": "Service setting / error history",
+     "purpose": "Model info, remote software version and the last 20 indoor unit errors.",
+     "steps": [
+      "Menu > Setting (< / > to select) > OK",
+      "Select Service and press OK",
+      "Choose Error History (up to 20, newest first) or RMC Version Information"
+     ],
+     "exit": "Back",
+     "source": "https://media.us.lg.com/asset/a6f87b8e-72b8-49d8-9699-d47c26b6c3b6/IM_WIRED-REMOTE-CONTROLLER-PREMTTB101-PREMTBB11_10_",
+     "page": 68
+    }
+   ],
+   "notes": "Force restart: hold On/Off + Back for 5 s."
+  },
+  {
+   "id": "lg-premta200",
+   "brand": "lg",
+   "brandName": "LG",
+   "series": "Deluxe wired remote PREMTA200 (touch)",
+   "prefixes": [
+    "PREMTA200"
+   ],
+   "face": [],
+   "look": "Large wired touchscreen remote with colour display.",
+   "label": "Model label on the back of the remote.",
+   "modes": [
+    {
+     "name": "Installer setting",
+     "purpose": "Installation settings incl. test run, addresses, ESP, sensors; searchable by code number.",
+     "steps": [
+      "Tap the menu and select Installer setting",
+      "Enter the password = software version digits (Menu > Service contents > SW version; e.g. 1.000 → 1000)",
+      "Tap the magnifier to search by name or installer code number"
+     ],
+     "exit": "Back / Home",
+     "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MWZjXYhFU90dP6mEde1wg",
+     "page": 26
+    },
+    {
+     "name": "Test run",
+     "purpose": "Cool or heat test run.",
+     "steps": [
+      "Installer setting > Test Run",
+      "Choose Cool test run or Heat test run"
+     ],
+     "exit": "Stop from the test screen or change operation",
+     "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=MWZjXYhFU90dP6mEde1wg",
+     "page": 27
+    }
+   ]
+  },
+  {
+   "id": "lg-premta201",
+   "brand": "lg",
+   "brandName": "LG",
+   "series": "Deluxe wired remote PREMTA201 (touch)",
+   "prefixes": [
+    "PREMTA201"
+   ],
+   "face": [],
+   "look": "Large wired touchscreen remote with colour display.",
+   "label": "Model label on the back of the remote.",
+   "modes": [
+    {
+     "name": "Installer setting",
+     "purpose": "Installation settings incl. test run, addresses, ESP, sensors; searchable by code number.",
+     "steps": [
+      "Tap the menu and select Installer setting",
+      "Enter the password = software version digits (Menu > Service contents > SW version; e.g. 1.000 → 1000)",
+      "Tap the magnifier to search by name or installer code number"
+     ],
+     "exit": "Back / Home",
+     "source": "https://media.us.lg.com/m/39d264245ff13213/original/IM_Deluxe-Wired-Remote-Control-PREMTA201-MFL71781803_06_24-pdf.pdf",
+     "page": 37
+    },
+    {
+     "name": "Test run",
+     "purpose": "Cool or heat test run.",
+     "steps": [
+      "Installer setting > Test Run",
+      "Choose Cool test run or Heat test run"
+     ],
+     "exit": "Stop from the test screen or change operation",
+     "source": "https://media.us.lg.com/m/39d264245ff13213/original/IM_Deluxe-Wired-Remote-Control-PREMTA201-MFL71781803_06_24-pdf.pdf",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "id": "lg-pqrcvsl0-wide",
+   "brand": "lg",
+   "brandName": "LG",
+   "series": "New Wide wired remote PQRCVSL0",
+   "prefixes": [
+    "PQRCVSL0",
+    "PQRCVSL0QW"
+   ],
+   "face": [],
+   "look": "Wide white wired remote with segment LCD and round buttons under a flip cover.",
+   "label": "Model label on the back.",
+   "modes": [
+    {
+     "name": "Installer setting (code table)",
+     "purpose": "Function codes 01–25: test run, address, ESP, thermistor, ceiling height, static pressure, master, dry contact, °F/°C, zoning, accessories.",
+     "steps": [
+      "Hold the function-setting (gear) button for 3 seconds — a short press opens user setup instead",
+      "Function code shows at the bottom of the LCD",
+      "Change the code and value with the arrow buttons; confirm with set"
+     ],
+     "exit": "Press cancel / wait for timeout",
+     "codes": [
+      {
+       "n": "01",
+       "what": "Test run (01 = set)"
+      },
+      {
+       "n": "02",
+       "what": "Central control address 00–FF"
+      },
+      {
+       "n": "03",
+       "what": "ESP step/value"
+      },
+      {
+       "n": "04",
+       "what": "Thermistor: 01 remote, 02 indoor, 03 2TH"
+      },
+      {
+       "n": "05",
+       "what": "Ceiling height"
+      },
+      {
+       "n": "06",
+       "what": "Static pressure"
+      },
+      {
+       "n": "07",
+       "what": "Master/slave"
+      },
+      {
+       "n": "09",
+       "what": "Dry contact auto on/off"
+      },
+      {
+       "n": "10",
+       "what": "Release 3-minute delay"
+      },
+      {
+       "n": "12",
+       "what": "°C/°F"
+      }
+     ],
+     "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=KRISM000017739.pdf",
+     "page": 5
+    },
+    {
+     "name": "Test run",
+     "purpose": "Installer test run (code 01).",
+     "steps": [
+      "Enter installer setting (gear 3 s)",
+      "Select code 01 and set value 01"
+     ],
+     "exit": "Any operation key ends test",
+     "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=KRISM000017739.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "lg-premtc00u-simple",
+   "brand": "lg",
+   "brandName": "LG",
+   "series": "Simple wired remote PREMTC00U / PREMTC000",
+   "prefixes": [
+    "PREMTC00U",
+    "PREMTC000"
+   ],
+   "face": [],
+   "look": "Small white wired remote with segment LCD and buttons: ▲/▼ TEMP, FAN SPEED, OPER MODE, power.",
+   "label": "Model label on the back.",
+   "modes": [
+    {
+     "name": "Installer setting (code table)",
+     "purpose": "Test run, address, ESP, sensor, ceiling height, static pressure, master/slave, dry contact, °F/°C and more.",
+     "steps": [
+      "Hold TEMP ▲ and OPER MODE together for 3 seconds",
+      "Code shows on the LCD; press OPER MODE to pick the code",
+      "▲/▼ change the value",
+      "Press the power (ON/OFF) button to set"
+     ],
+     "exit": "Hold TEMP ▲ + OPER MODE 3 s again",
+     "codes": [
+      {
+       "n": "1",
+       "what": "Test run: 01 cool test, 02 heat test"
+      },
+      {
+       "n": "2",
+       "what": "Central control address 00–FF"
+      },
+      {
+       "n": "3",
+       "what": "ESP per fan speed"
+      },
+      {
+       "n": "4",
+       "what": "Temp sensor: 01 remote (default), 02 return, 03 2TH"
+      },
+      {
+       "n": "5",
+       "what": "Ceiling height"
+      },
+      {
+       "n": "6",
+       "what": "Static pressure"
+      },
+      {
+       "n": "8",
+       "what": "Override master/slave"
+      },
+      {
+       "n": "12",
+       "what": "°C/°F"
+      },
+      {
+       "n": "30",
+       "what": "Display remote SW version"
+      }
+     ],
+     "source": "https://gscs-b2c.lge.com/open/downloadFile?fileId=ORYTVQog5c4LAOcftN5yg",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "id": "samsung-mwr-sh12un",
+   "brand": "samsung",
+   "brandName": "Samsung",
+   "series": "MWR-SH12UN Simple Touch controller",
+   "prefixes": [
+    "MWRSH12UN",
+    "MWRSH12"
+   ],
+   "face": [],
+   "look": "Small square white wired controller with touch keys (+ / −, Mode, Fan, OK, Cancel) under a segment display.",
+   "label": "Model on the back of the controller.",
+   "modes": [
+    {
+     "name": "Installation/service mode",
+     "purpose": "Remote settings (cool/heat, main/sub, °F/°C, sensor), indoor unit address/option codes, software version.",
+     "steps": [
+      "Hold the hidden button (top-right corner of the display) for more than 3 seconds and release",
+      "Use + / − to select No. 3 and press OK",
+      "+ / − pick main menu, Mode enters sub-menu; + / − pick sub-menu, Mode enters data",
+      "+ / − change data; Fan changes page; OK saves"
+     ],
+     "exit": "Hold Cancel more than 3 s to leave without saving",
+     "codes": [
+      {
+       "n": "1-1-03",
+       "what": "Main/Sub wired remote"
+      },
+      {
+       "n": "1-1-04",
+       "what": "Temperature unit °C/°F"
+      },
+      {
+       "n": "1-2-01",
+       "what": "Temp sensor: indoor unit / wired remote"
+      },
+      {
+       "n": "1-5",
+       "what": "Room temperature compensation"
+      },
+      {
+       "n": "2-2",
+       "what": "Software version"
+      },
+      {
+       "n": "4-2",
+       "what": "Main address setting/check"
+      },
+      {
+       "n": "4-4 / 4-5",
+       "what": "Indoor unit basic / install option codes"
+      }
+     ],
+     "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Controls/Local+Control/Installation+Manuals/MWR-SH12UN/MWR-SH12UN_Inst+Manual_DB68-12998A-00_20240613_ENGLISH.pdf",
+     "page": 15
+    },
+    {
+     "name": "Re-initialize communication",
+     "purpose": "Re-search connected indoor units after changes.",
+     "steps": [
+      "Hold the hidden top-right corner more than 7 seconds"
+     ],
+     "exit": "Automatic",
+     "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Controls/Local+Control/Installation+Manuals/MWR-SH12UN/MWR-SH12UN_Inst+Manual_DB68-12998A-00_20240613_ENGLISH.pdf",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "samsung-mwr-sh11un",
+   "brand": "samsung",
+   "brandName": "Samsung",
+   "series": "MWR-SH11UN / SH10N Simple Touch controller",
+   "prefixes": [
+    "MWRSH11UN",
+    "MWRSH10N"
+   ],
+   "face": [],
+   "look": "Small square white wired controller with touch keys under a segment display.",
+   "label": "Model on the back of the controller.",
+   "modes": [
+    {
+     "name": "Installation/service mode",
+     "purpose": "Remote settings (cool/heat, main/sub, °F/°C, sensor), indoor unit address/option codes, software version.",
+     "steps": [
+      "Hold the hidden button (top-right corner of the display) for more than 3 seconds and release",
+      "Use + / − to select No. 3 and press OK",
+      "+ / − pick main menu, Mode enters sub-menu; + / − pick sub-menu, Mode enters data",
+      "+ / − change data; Fan changes page; OK saves"
+     ],
+     "exit": "Hold Cancel more than 3 s to leave without saving",
+     "codes": [
+      {
+       "n": "1-1-03",
+       "what": "Main/Sub wired remote"
+      },
+      {
+       "n": "1-1-04",
+       "what": "Temperature unit °C/°F"
+      },
+      {
+       "n": "1-2-01",
+       "what": "Temp sensor: indoor unit / wired remote"
+      },
+      {
+       "n": "1-5",
+       "what": "Room temperature compensation"
+      },
+      {
+       "n": "2-2",
+       "what": "Software version"
+      },
+      {
+       "n": "4-2",
+       "what": "Main address setting/check"
+      },
+      {
+       "n": "4-4 / 4-5",
+       "what": "Indoor unit basic / install option codes"
+      }
+     ],
+     "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Controls/Local+Control/Installation+Manuals/MWR-SH11UN/MWR-SH11UN_Installation+Manual_DB68-08199A-01_ENGLISH_11092020.pdf",
+     "page": 15
+    },
+    {
+     "name": "Re-initialize communication",
+     "purpose": "Re-search connected indoor units after changes.",
+     "steps": [
+      "Hold the hidden top-right corner more than 7 seconds"
+     ],
+     "exit": "Automatic",
+     "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Controls/Local+Control/Installation+Manuals/MWR-SH11UN/MWR-SH11UN_Installation+Manual_DB68-08199A-01_ENGLISH_11092020.pdf",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "id": "samsung-mwr-sh00n",
+   "brand": "samsung",
+   "brandName": "Samsung",
+   "series": "MWR-SH00N Simplified wired controller",
+   "prefixes": [
+    "MWRSH00N",
+    "MWRSH00"
+   ],
+   "face": [],
+   "look": "Compact wired remote with segment LCD and push buttons (Mode, Set, Timer, Fan Speed, Air Swing, ▲/▼).",
+   "label": "Model on the back.",
+   "modes": [
+    {
+     "name": "Installation/service mode",
+     "purpose": "Additional remote/indoor unit settings.",
+     "steps": [
+      "Hold Mode + Set together more than 3 seconds",
+      "▲/▼ select main menu, Timer enters sub-menu; ▲/▼ select sub-menu, Timer enters data",
+      "▲/▼ change, Timer moves on, Set saves"
+     ],
+     "exit": "Press Air Swing to exit",
+     "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Controls/Local+Control/Installation+Manuals/MWR-SH00N/MWR-SH00N_Installation+Manual_DB68-04148A-02_ENGLISH_09262020.pdf",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "id": "samsung-mwr-wg00-wg01",
+   "brand": "samsung",
+   "brandName": "Samsung",
+   "series": "MWR-WG00UN / MWR-WG01UN Advanced wired controller (LCD)",
+   "prefixes": [
+    "MWRWG00UN",
+    "MWRWG00JN",
+    "MWRWG01UN"
+   ],
+   "face": [],
+   "look": "White wired controller with a colour LCD and touch arrow keys, OK and back.",
+   "label": "Model on the back.",
+   "modes": [
+    {
+     "name": "Installation/service mode",
+     "purpose": "Additional installer functions for the controller and indoor units.",
+     "steps": [
+      "Hold the ∧ and ∨ buttons together more than 3 seconds",
+      "Enter password 0202 and press OK",
+      "Pick the menu; ∧/∨ change, > next item, OK saves"
+     ],
+     "exit": "Press back (↩) to go to Home",
+     "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Controls/Local+Control/Installation+Manuals/MWR-WG01UN/MWR-WG01UN_Inst+Manual_DB68-08840A-03_240708-D01_ENGLISH.pdf",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "id": "samsung-mwr-wh02",
+   "brand": "samsung",
+   "brandName": "Samsung",
+   "series": "MWR-WH02 Standard wired controller",
+   "prefixes": [
+    "MWRWH02",
+    "MWRWH00"
+   ],
+   "face": [],
+   "look": "Rectangular wired remote with segment LCD and labelled push buttons (Filter Reset, Temp, Mode, Fan…).",
+   "label": "Model on the back.",
+   "modes": [
+    {
+     "name": "Service mode",
+     "purpose": "Indoor option code, addresses, cycle data, temp compensation, filter time, software version, auto ESP.",
+     "steps": [
+      "Hold Filter Reset and Temp together for 3 seconds",
+      "Select the menu number"
+     ],
+     "exit": "Leave service mode per display",
+     "codes": [
+      {
+       "n": "1",
+       "what": "Indoor unit option code check/set"
+      },
+      {
+       "n": "2",
+       "what": "Main/group address check/set"
+      },
+      {
+       "n": "3",
+       "what": "Indoor unit cycle data"
+      },
+      {
+       "n": "4",
+       "what": "Remote temperature compensation"
+      },
+      {
+       "n": "14",
+       "what": "Connected indoor unit quantity"
+      },
+      {
+       "n": "16",
+       "what": "Remote software version"
+      },
+      {
+       "n": "21",
+       "what": "Start automatic ESP operation"
+      }
+     ],
+     "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Controls/Local+Control/Installation+Manuals/MWR-WH02/MWR-WH02_Install+Manual_9G_DB98-33322A-05_ENGLISH_11092020.pdf",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "id": "samsung-mwr-we13",
+   "brand": "samsung",
+   "brandName": "Samsung",
+   "series": "MWR-WE13U / MWR-WE13N Premium wired controller",
+   "prefixes": [
+    "MWRWE13U",
+    "MWRWE13N",
+    "MWRWE10N",
+    "MWRWE10"
+   ],
+   "face": [],
+   "look": "Wide white wired controller with a large LCD and push buttons (Mode, Fan, ▲/▼, Set, Delete, Esc…).",
+   "label": "Model on the back.",
+   "modes": [
+    {
+     "name": "Installation/service mode",
+     "purpose": "Additional installer functions (main/sub menu + data bits).",
+     "steps": [
+      "Hold Delete and Set together for more than 3 seconds — main menu shows",
+      "▲/▼ pick the main menu number, confirm to enter sub-menu",
+      "▲/▼ set data; Set saves and returns to the sub-menu"
+     ],
+     "exit": "Press ESC to return to normal mode (ESC while editing leaves without saving)",
+     "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Controls/Local+Control/Installation+Manuals/MWR-WE13U/MWR-WE13U_Install+Manual_DB68-08217A-01_ENGLISH_09292020.pdf",
+     "page": 17
+    },
+    {
+     "name": "Re-initialize communication (MWR-WE10N)",
+     "purpose": "Re-search indoor units/ERVs after changing quantity or addresses.",
+     "steps": [
+      "Hold Esc and Delete together for more than 5 seconds"
+     ],
+     "exit": "Automatic",
+     "source": "https://samsung-files.s3.us-east-1.amazonaws.com/Tech_Files/Controls/Local+Control/Installation+Manuals/MWR-WE10N/MWR-WE10N_Installation+Manual_DB68-03716A-06_ENGLISH_09252020.pdf",
+     "page": 14
+    }
+   ],
+   "notes": "Installation/service mode entry verified from the WE13U manual; WE10N uses the same menu layout (not separately verified)."
+  },
+  {
+   "id": "daikin-brc1e73-navigation",
+   "brand": "daikin",
+   "brandName": "Daikin",
+   "series": "BRC1E73 Navigation wired remote controller",
+   "prefixes": [
+    "BRC1E73",
+    "BRC1E72",
+    "BRC1E71",
+    "BRC1NRV71",
+    "BRC1NRV72"
+   ],
+   "face": [],
+   "look": "White wired remote with backlit dot-matrix LCD, Menu/OK, Cancel, four arrow keys and On/Off with green lamp.",
+   "label": "Model on the back of the remote.",
+   "modes": [
+    {
+     "name": "Service settings menu",
+     "purpose": "Test operation, maintenance contact, field settings, error history, unit status, forced fan, main/sub.",
+     "steps": [
+      "With the backlight on, hold Cancel for 4 seconds or more"
+     ],
+     "exit": "Press Cancel to go back",
+     "source": "https://daikinac.com/docs/default-source/navigation-remote-controller/im-3p243521-7l-installation-ma.pdf",
+     "page": 12
+    },
+    {
+     "name": "Field settings",
+     "purpose": "Indoor unit mode / first code / second code settings.",
+     "steps": [
+      "Hold Cancel 4 s > Field Settings > Menu/OK",
+      "Select Mode No. with ∧/∨ (and unit no. for per-unit modes 20–25)",
+      "Select the SECOND CODE NO. for each FIRST CODE NO.",
+      "Menu/OK > Yes to save",
+      "Press Cancel twice when done"
+     ],
+     "exit": "Cancel twice; 'Checking the connection' then basic screen",
+     "codes": [
+      {
+       "n": "10(20)-2",
+       "what": "Thermistor priority: 01 return+RC, 02 return only, 03 RC only"
+      },
+      {
+       "n": "12(22)-2",
+       "what": "Thermo on/off deadband 2°F / 1°F"
+      },
+      {
+       "n": "1c-10…13",
+       "what": "Remote controller thermostat offsets (auto/cool/heat)"
+      },
+      {
+       "n": "1c-3",
+       "what": "Access permission level 2 / 3"
+      }
+     ],
+     "source": "https://daikinac.com/docs/default-source/navigation-remote-controller/im-3p243521-7l-installation-ma.pdf",
+     "page": 14
+    },
+    {
+     "name": "Test operation",
+     "purpose": "Forced cooling test run (auto end 30 min).",
+     "steps": [
+      "Set the mode to Cool",
+      "Hold Cancel 4 s > Test Operation > Menu/OK ('Test Operation' shows)",
+      "Press On/Off within 10 s to start",
+      "Run at least 10 minutes and check airflow direction"
+     ],
+     "exit": "Hold Cancel 4 s > Test Operation > Menu/OK (or auto end 30 min)",
+     "warnings": [
+      "Power the outdoor unit at least 6 hours before test operation (crankcase heat)"
+     ],
+     "source": "https://daikinac.com/docs/default-source/navigation-remote-controller/im-3p243521-7l-installation-ma.pdf",
+     "page": 17
+    },
+    {
+     "name": "Error history",
+     "purpose": "Remote controller error history.",
+     "steps": [
+      "Hold Cancel 4 s > Error History > Menu/OK",
+      "Select RC Error History"
+     ],
+     "exit": "Cancel",
+     "source": "https://daikinac.com/docs/default-source/navigation-remote-controller/im-3p243521-7l-installation-ma.pdf",
+     "page": 20
+    }
+   ]
+  },
+  {
+   "id": "daikin-brc1h-madoka",
+   "brand": "daikin",
+   "brandName": "Daikin",
+   "series": "Madoka BRC1H wired remote controller",
+   "prefixes": [
+    "BRC1H71W",
+    "BRC1H71S",
+    "BRC1H71K",
+    "BRC1H"
+   ],
+   "face": [
+    "DAIKIN"
+   ],
+   "look": "Round-faced square remote with a small round display, − / ○ / + buttons under it and a blue/red/green status ring.",
+   "label": "Model on the back.",
+   "modes": [
+    {
+     "name": "Information screen",
+     "purpose": "Time, remote/system status and current error code.",
+     "steps": [
+      "On the home screen hold ○ (select) for 5 seconds"
+     ],
+     "exit": "Idle ~10 s returns home",
+     "source": "https://daikinac.com/docs/default-source/madoka-remote-controller/im-brc1h71w_en.pdf",
+     "page": 14
+    },
+    {
+     "name": "Installer menu / field settings",
+     "purpose": "Installer menu incl. field settings (mode no. / unit no. / codes).",
+     "steps": [
+      "Open the Information screen (hold ○ 5 s)",
+      "Press ○ then + then − (in that order) and hold them 10 s",
+      "Navigate to Field Setting, pick Mode No. and Unit No., set codes"
+     ],
+     "exit": "Select return or wait ~10 s",
+     "warnings": [
+      "Field setting from the remote is blocked while Bluetooth is connected — disconnect or use the app"
+     ],
+     "source": "https://daikinac.com/docs/default-source/madoka-remote-controller/im-brc1h71w_en.pdf",
+     "page": 26
+    },
+    {
+     "name": "Test operation (Madoka Assistant app)",
+     "purpose": "Start/stop test operation, filter auto-clean test, error code reset.",
+     "steps": [
+      "Connect with the Madoka Assistant app in installer mode",
+      "Manual setting mode > Service menu > Test operation",
+      "Tap Start; tap End when done"
+     ],
+     "exit": "Tap End",
+     "source": "https://daikinac.com/docs/default-source/madoka-remote-controller/om-brc1h71w_app_installer_en.pdf",
+     "page": 123
+    }
+   ]
+  },
+  {
+   "id": "daikin-brc7-wireless",
+   "brand": "daikin",
+   "brandName": "Daikin",
+   "series": "BRC7 wireless remote controller (SkyAir/VRV ceiling units)",
+   "prefixes": [
+    "BRC7E818",
+    "BRC7E",
+    "BRC7"
+   ],
+   "face": [],
+   "look": "Hand-held wireless remote with LCD and buttons incl. INSPECTION/TEST, MODE, FAN, UP/DOWN, RESERVE, CANCEL.",
+   "label": "Model on the back of the remote.",
+   "modes": [
+    {
+     "name": "Field set mode",
+     "purpose": "Indoor unit field settings (mode / first code / second code) and remote address.",
+     "steps": [
+      "In normal mode hold TEST for at least 4 seconds — FIELD SET MODE",
+      "MODE selects the Mode No.",
+      "UP selects FIRST CODE NO., DOWN selects SECOND CODE NO.",
+      "Press RESERVE to store"
+     ],
+     "exit": "Press TEST to return to normal",
+     "codes": [
+      {
+       "n": "10-0",
+       "what": "Filter contamination: 01 light, 02 heavy"
+      },
+      {
+       "n": "10-3",
+       "what": "Filter sign: 01 display, 02 don't display"
+      },
+      {
+       "n": "12-1",
+       "what": "External ON/OFF input: forced off / on-off (VRV)"
+      },
+      {
+       "n": "12-2",
+       "what": "Thermostat differential 2°F / 1°F (VRV)"
+      }
+     ],
+     "source": "https://daikinac.com/docs/default-source/wireless-remote-controller/im-brc7e818-installation-instr.pdf",
+     "page": 5
+    },
+    {
+     "name": "Test operation",
+     "purpose": "Test run per the indoor unit manual.",
+     "steps": [
+      "Press TEST twice to run in TEST OPERATION"
+     ],
+     "exit": "Press TEST to return to normal operation",
+     "source": "https://daikinac.com/docs/default-source/wireless-remote-controller/im-brc7e818-installation-instr.pdf",
+     "page": 6
+    },
+    {
+     "name": "Read malfunction code (inspection)",
+     "purpose": "Find the stored fault code by beeps.",
+     "steps": [
+      "Press INSPECTION/TEST to select inspection mode",
+      "UP/DOWN change unit no. until the indoor unit beeps",
+      "MODE, then UP/DOWN change the left digit until 2 beeps",
+      "MODE, then UP/DOWN change the right digit until 1 long beep — that code is the fault"
+     ],
+     "exit": "Return to normal display (see operation manual)",
+     "source": "https://daikinac.com/docs/default-source/wireless-remote-controller/om-brc7e818-operation-manual.pdf",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "id": "daikin-arc452-wall-remote",
+   "brand": "daikin",
+   "brandName": "Daikin",
+   "series": "Wall-mount wireless remote ARC452 (LV series FTXS/FDXS)",
+   "prefixes": [
+    "FTXS09LVJU",
+    "FTXS12LVJU",
+    "FTXS15LVJU",
+    "FTXS18LVJU",
+    "FTXS24LVJU",
+    "FTXSLVJU",
+    "ARC452"
+   ],
+   "face": [],
+   "look": "White wall unit; hand-held ARC452 remote with TIMER CANCEL, TEMP ▲/▼ and MODE buttons.",
+   "label": "Rating plate on the indoor unit side; remote model inside the battery cover.",
+   "modes": [
+    {
+     "name": "Service check (error code via remote)",
+     "purpose": "Step through codes until the long beep marks the stored error.",
+     "steps": [
+      "Hold TIMER CANCEL 5 seconds — '00' shows",
+      "Press TIMER CANCEL repeatedly until a long beep — displayed code is the error",
+      "Method 2: press TEMP ▲, TEMP ▼ and MODE together, change left digit with TEMP until 2 beeps/long beep, MODE, then right digit"
+     ],
+     "exit": "Hold TIMER CANCEL 5 s (or 60 s idle)",
+     "source": "https://daikinac.com/docs/default-source/lv-series-wall-mount/sm-fd(t)xs09-36lvju-rk(x)s09-36lvju.pdf",
+     "page": 101
+    },
+    {
+     "name": "Trial operation",
+     "purpose": "30-minute trial run.",
+     "steps": [
+      "Press ON/OFF to start",
+      "Press both TEMP buttons and MODE together",
+      "Press MODE twice — 'T' shows",
+      "Press MODE to select the operation mode"
+     ],
+     "exit": "Auto after ~30 min, or press ON/OFF",
+     "source": "https://daikinac.com/docs/default-source/lv-series-wall-mount/sm-fd(t)xs09-36lvju-rk(x)s09-36lvju.pdf",
+     "page": 396
+    }
+   ]
+  },
+  {
+   "id": "daikin-arc466-wall-remote",
+   "brand": "daikin",
+   "brandName": "Daikin",
+   "series": "Wall-mount wireless remote ARC466 (19 Series FTX/FVXS)",
+   "prefixes": [
+    "FTX09NMVJU",
+    "FTX12NMVJU",
+    "FTXNMVJU",
+    "FVXS",
+    "ARC466"
+   ],
+   "face": [],
+   "look": "White wall unit; hand-held ARC466 remote.",
+   "label": "Rating plate on the indoor unit side.",
+   "modes": [
+    {
+     "name": "Trial operation",
+     "purpose": "30-minute trial run.",
+     "steps": [
+      "Press TEMP ▲, TEMP ▼ and MODE at the same time",
+      "TEMP to select 'T', MODE to confirm",
+      "MODE to select the operation mode",
+      "Press ON/OFF to start"
+     ],
+     "exit": "Auto after ~30 min, or press ON/OFF",
+     "source": "https://daikinac.com/docs/default-source/19-series-wall-mount/sm-ftx-fvxs-fdmq_rxl-sius091601ed.pdf",
+     "page": 219
+    },
+    {
+     "name": "Service check (error code via remote)",
+     "purpose": "Find the stored error by beeps.",
+     "steps": [
+      "Hold TIMER CANCEL 5 seconds — '00' shows",
+      "Step through codes until a long beep"
+     ],
+     "exit": "Hold TIMER CANCEL 5 s",
+     "source": "https://daikinac.com/docs/default-source/19-series-wall-mount/sm-ftx-fvxs-fdmq_rxl-sius091601ed.pdf",
+     "page": 124
+    }
+   ]
+  },
+  {
+   "id": "gree-xk46",
+   "brand": "gree",
+   "brandName": "Gree",
+   "series": "XK46 wired controller",
+   "prefixes": [
+    "XK46"
+   ],
+   "face": [],
+   "look": "Rectangular white wired controller with segment LCD and push buttons (FUNCTION, MODE, FAN, TIMER, ▲/▼, ENTER/CANCEL, ON/OFF).",
+   "label": "Model label on the back.",
+   "modes": [
+    {
+     "name": "Parameter view (commissioning)",
+     "purpose": "View indoor unit project numbers and locate faulted units, unit count, temperatures (C00–C20).",
+     "steps": [
+      "Hold FUNCTION 5 s — 'C00' and CHECK icon",
+      "▲/▼ select the parameter code",
+      "MODE enters a code (e.g. C01 project numbers/errors)"
+     ],
+     "exit": "ENTER/CANCEL to back out; ON/OFF returns home",
+     "source": "https://www.greecomfort.com/assets/documents/controllers/xk46-wired-controller/xk46-owner-s-manual.pdf",
+     "page": 20
+    },
+    {
+     "name": "Parameter setting",
+     "purpose": "Wired controller / system parameters (P-codes): master unit, IR receiver, addresses, group quantity, sensors.",
+     "steps": [
+      "Hold FUNCTION 5 s ('C00'), then hold FUNCTION another 5 s — 'P00'",
+      "▲/▼ pick the P-code, MODE to edit (value blinks)",
+      "▲/▼ change, ENTER/CANCEL to confirm"
+     ],
+     "exit": "ENTER/CANCEL repeatedly",
+     "codes": [
+      {
+       "n": "P10",
+       "what": "Set this indoor unit as master: 00 no change, 01 set master"
+      },
+      {
+       "n": "P11",
+       "what": "Wired controller IR receiver: 00 off, 01 on"
+      }
+     ],
+     "source": "https://www.greecomfort.com/assets/documents/controllers/xk46-wired-controller/xk46-owner-s-manual.pdf",
+     "page": 25
+    }
+   ],
+   "notes": "Error code tables for outdoor and indoor units are in the owner's manual ch. 5."
+  },
+  {
+   "id": "gree-xk79",
+   "brand": "gree",
+   "brandName": "Gree",
+   "series": "XK79 wired controller",
+   "prefixes": [
+    "XK79"
+   ],
+   "face": [],
+   "look": "White wired controller with segment LCD and push buttons.",
+   "label": "Model label on the back.",
+   "modes": [
+    {
+     "name": "Parameter view (commissioning)",
+     "purpose": "View indoor unit project numbers and locate faulted units, unit count, temperatures (C00–C20).",
+     "steps": [
+      "Hold FUNCTION 5 s — 'C00' and CHECK icon",
+      "▲/▼ select the parameter code",
+      "MODE enters a code (e.g. C01 project numbers/errors)"
+     ],
+     "exit": "ENTER/CANCEL to back out; ON/OFF returns home",
+     "source": "https://www.greecomfort.com/assets/documents/controllers/xk79-wired-controller/xk79-owner-s-manual.pdf",
+     "page": 32
+    },
+    {
+     "name": "Parameter setting",
+     "purpose": "Wired controller / system parameters (P-codes): master unit, IR receiver, addresses, group quantity, sensors.",
+     "steps": [
+      "Hold FUNCTION 5 s ('C00'), then hold FUNCTION another 5 s — 'P00'",
+      "▲/▼ pick the P-code, MODE to edit (value blinks)",
+      "▲/▼ change, ENTER/CANCEL to confirm"
+     ],
+     "exit": "ENTER/CANCEL repeatedly",
+     "codes": [
+      {
+       "n": "P10",
+       "what": "Set this indoor unit as master: 00 no change, 01 set master"
+      },
+      {
+       "n": "P11",
+       "what": "Wired controller IR receiver: 00 off, 01 on"
+      }
+     ],
+     "source": "https://www.greecomfort.com/assets/documents/controllers/xk79-wired-controller/xk79-owner-s-manual.pdf",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "id": "gree-xe70",
+   "brand": "gree",
+   "brandName": "Gree",
+   "series": "XE70 touch wired controller",
+   "prefixes": [
+    "XE70",
+    "XE7033H"
+   ],
+   "face": [],
+   "look": "Square wired controller with full LCD and Menu/OK plus arrow keys.",
+   "label": "Model label on the back.",
+   "modes": [
+    {
+     "name": "Engineering debugging: parameter view",
+     "purpose": "Project (address) view, locate units, parameter view.",
+     "steps": [
+      "From the home page press Menu/OK",
+      "Select View > Project View",
+      "Choose IDU Project No. View / Parameter View"
+     ],
+     "exit": "Back",
+     "source": "https://www.greecomfort.com/assets/documents/controllers/xe70-wired-controller/xe70-owner-s-manual.pdf",
+     "page": 23
+    },
+    {
+     "name": "Engineering debugging: project set",
+     "purpose": "Installer parameter settings.",
+     "steps": [
+      "Home > Menu/OK > Set > Project Set",
+      "Select and change the parameter"
+     ],
+     "exit": "Back",
+     "source": "https://www.greecomfort.com/assets/documents/controllers/xe70-wired-controller/xe70-owner-s-manual.pdf",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "id": "gree-xe71",
+   "brand": "gree",
+   "brandName": "Gree",
+   "series": "XE71 wired controller",
+   "prefixes": [
+    "XE71"
+   ],
+   "face": [],
+   "look": "White wired controller with segment LCD and buttons (Function, Timer, Mode, ▲/▼, On/Off).",
+   "label": "Model label on the back.",
+   "modes": [
+    {
+     "name": "Commissioning status",
+     "purpose": "Room sensor selection and other commissioning options.",
+     "steps": [
+      "With the unit OFF, hold Function + Timer 5 s",
+      "Leave '00' in the temperature area, press Mode",
+      "▲/▼ select the option in the timer area (01 return air sensor, 02 wired controller sensor …)"
+     ],
+     "exit": "Press On/Off to quit (unsaved) or wait 20 s",
+     "source": "https://www.greecomfort.com/assets/documents/controllers/xe71-wired-controller/xe71-owner-s-manual.pdf",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "mrcool-18seer-ducted-thermostat",
+   "brand": "mrcool",
+   "brandName": "MRCOOL",
+   "series": "18 SEER unitary ducted split wired thermostat",
+   "prefixes": [
+    "MRCOOL18SEER"
+   ],
+   "face": [],
+   "look": "Rectangular wired thermostat with LCD and Set, ▲/▼, Enter/Hold, Mode buttons.",
+   "label": "Label on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "DEMAND (equipment status / parameters)",
+     "purpose": "Live data: compressor runtime, EEV opening, outdoor and coil temps, discharge temp, preset/running frequency, IPM temp.",
+     "steps": [
+      "Press Set",
+      "▲/▼ to DEMAND, press Enter/Hold",
+      "▲/▼ step through parameters 01–10"
+     ],
+     "exit": "Press Enter/Hold",
+     "codes": [
+      {
+       "n": "01",
+       "what": "Compressor runtime (hold Mode 5 s to clear)"
+      },
+      {
+       "n": "02",
+       "what": "EEV opening"
+      },
+      {
+       "n": "03",
+       "what": "Outdoor ambient temp"
+      },
+      {
+       "n": "07",
+       "what": "Outdoor discharge temp"
+      },
+      {
+       "n": "09",
+       "what": "Running frequency"
+      },
+      {
+       "n": "10",
+       "what": "IPM temperature"
+      }
+     ],
+     "source": "https://mrcool.com/wp-content/dox_repo/ARX/mrcool-18seer-thermostat-manual.pdf",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "id": "tekmar-552",
+   "brand": "tekmar",
+   "brandName": "tekmar",
+   "series": "tekmarNet thermostat 552 (one-stage heat)",
+   "prefixes": [
+    "552"
+   ],
+   "face": [],
+   "look": "Rectangular white tekmar touchscreen thermostat with a Home button; room temperature large on the display.",
+   "label": "Pull the thermostat off its base; model number and DIP switches are on the back.",
+   "modes": [
+    {
+     "name": "Installer access (Toolbox > Access Level)",
+     "purpose": "Unlock installer-only settings (times out to User after 24 h).",
+     "steps": [
+      "Set the Lock DIP switch on the back of the thermostat to Unlock (and the tekmarNet system control to unlocked)",
+      "Hold the Home button 3 s to open the programming menus",
+      "NEXT to the Toolbox menu, ENTER",
+      "Set Access Level to INST (Installer)"
+     ],
+     "exit": "Press Home twice or wait 30 s; re-lock the switch after commissioning",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42957-source/639219222160000000/552-dl-02.pdf",
+     "page": 11
+    },
+    {
+     "name": "Programming menus",
+     "purpose": "Installer setup items in each menu.",
+     "steps": [
+      "Hold Home 3 s",
+      "NEXT / BACK choose the menu, ENTER opens it",
+      "▲/▼ adjust; NEXT ITEM / BACK ITEM move"
+     ],
+     "exit": "Press Home twice",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42957-source/639219222160000000/552-dl-02.pdf",
+     "page": 13
+    },
+    {
+     "name": "User test (relay test)",
+     "purpose": "Step through each relay output to prove wiring.",
+     "steps": [
+      "Toolbox menu > USER TEST",
+      "Touch ▲ to start (step 1 = W1 on)",
+      "NEXT ITEM advances; Hold pauses up to 5 min"
+     ],
+     "exit": "Touch Cancel",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42957-source/639219222160000000/552-dl-02.pdf",
+     "page": 26
+    },
+    {
+     "name": "Load factory defaults",
+     "purpose": "Reset all settings.",
+     "steps": [
+      "Toolbox menu (installer access) > LOAD FACTORY DEFAULTS",
+      "Touch Enter"
+     ],
+     "exit": "Automatic",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42957-source/639219222160000000/552-dl-02.pdf",
+     "page": 26
+    },
+    {
+     "name": "Error history",
+     "purpose": "Last 5 errors in 30 days.",
+     "steps": [
+      "Toolbox menu > ERROR HISTORY 1–5",
+      "Touch Enter to clear"
+     ],
+     "exit": "Home",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42957-source/639219222160000000/552-dl-02.pdf",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "id": "tekmar-553",
+   "brand": "tekmar",
+   "brandName": "tekmar",
+   "series": "tekmarNet thermostat 553 (heat/cool)",
+   "prefixes": [
+    "553"
+   ],
+   "face": [],
+   "look": "Rectangular white tekmar touchscreen thermostat with a Home button; room temperature large on the display.",
+   "label": "Pull the thermostat off its base; model number and DIP switches are on the back.",
+   "modes": [
+    {
+     "name": "Installer access (Toolbox > Access Level)",
+     "purpose": "Unlock installer-only settings (times out to User after 24 h).",
+     "steps": [
+      "Set the Lock DIP switch on the back of the thermostat to Unlock (and the tekmarNet system control to unlocked)",
+      "Hold the Home button 3 s to open the programming menus",
+      "NEXT to the Toolbox menu, ENTER",
+      "Set Access Level to INST (Installer)"
+     ],
+     "exit": "Press Home twice or wait 30 s; re-lock the switch after commissioning",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42966-source/639219222240000000/553-dl-02.pdf",
+     "page": 9
+    },
+    {
+     "name": "Programming menus",
+     "purpose": "Installer setup items in each menu.",
+     "steps": [
+      "Hold Home 3 s",
+      "NEXT / BACK choose the menu, ENTER opens it",
+      "▲/▼ adjust; NEXT ITEM / BACK ITEM move"
+     ],
+     "exit": "Press Home twice",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42966-source/639219222240000000/553-dl-02.pdf",
+     "page": 11
+    },
+    {
+     "name": "User test (relay test)",
+     "purpose": "Step through each relay output to prove wiring.",
+     "steps": [
+      "Toolbox menu > USER TEST",
+      "Touch ▲ to start (step 1 = W1 on)",
+      "NEXT ITEM advances; Hold pauses up to 5 min"
+     ],
+     "exit": "Touch Cancel",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42966-source/639219222240000000/553-dl-02.pdf",
+     "page": 8
+    },
+    {
+     "name": "Load factory defaults",
+     "purpose": "Reset all settings.",
+     "steps": [
+      "Toolbox menu (installer access) > LOAD FACTORY DEFAULTS",
+      "Touch Enter"
+     ],
+     "exit": "Automatic",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42966-source/639219222240000000/553-dl-02.pdf",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "id": "tekmar-554",
+   "brand": "tekmar",
+   "brandName": "tekmar",
+   "series": "tekmarNet thermostat 554",
+   "prefixes": [
+    "554"
+   ],
+   "face": [],
+   "look": "Rectangular white tekmar touchscreen thermostat with a Home button; room temperature large on the display.",
+   "label": "Pull the thermostat off its base; model number and DIP switches are on the back.",
+   "modes": [
+    {
+     "name": "Installer access (Toolbox > Access Level)",
+     "purpose": "Unlock installer-only settings (times out to User after 24 h).",
+     "steps": [
+      "Set the Lock DIP switch on the back of the thermostat to Unlock (and the tekmarNet system control to unlocked)",
+      "Hold the Home button 3 s to open the programming menus",
+      "NEXT to the Toolbox menu, ENTER",
+      "Set Access Level to INST (Installer)"
+     ],
+     "exit": "Press Home twice or wait 30 s; re-lock the switch after commissioning",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42971-source/639219222210000000/554-dl-01.pdf",
+     "page": 9
+    },
+    {
+     "name": "Programming menus",
+     "purpose": "Installer setup items in each menu.",
+     "steps": [
+      "Hold Home 3 s",
+      "NEXT / BACK choose the menu, ENTER opens it",
+      "▲/▼ adjust; NEXT ITEM / BACK ITEM move"
+     ],
+     "exit": "Press Home twice",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42971-source/639219222210000000/554-dl-01.pdf",
+     "page": 11
+    },
+    {
+     "name": "Load factory defaults",
+     "purpose": "Reset all settings.",
+     "steps": [
+      "Toolbox menu (installer access) > LOAD FACTORY DEFAULTS",
+      "Touch Enter"
+     ],
+     "exit": "Automatic",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42971-source/639219222210000000/554-dl-01.pdf",
+     "page": 25
+    },
+    {
+     "name": "Error history",
+     "purpose": "Last 5 errors in 30 days.",
+     "steps": [
+      "Toolbox menu > ERROR HISTORY 1–5",
+      "Touch Enter to clear"
+     ],
+     "exit": "Home",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42971-source/639219222210000000/554-dl-01.pdf",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "id": "tekmar-557",
+   "brand": "tekmar",
+   "brandName": "tekmar",
+   "series": "tekmarNet thermostat 557 (heat pump)",
+   "prefixes": [
+    "557"
+   ],
+   "face": [],
+   "look": "Rectangular white tekmar touchscreen thermostat with a Home button; room temperature large on the display.",
+   "label": "Pull the thermostat off its base; model number and DIP switches are on the back.",
+   "modes": [
+    {
+     "name": "Installer access (Toolbox > Access Level)",
+     "purpose": "Unlock installer-only settings (times out to User after 24 h).",
+     "steps": [
+      "Set the Lock DIP switch on the back of the thermostat to Unlock (and the tekmarNet system control to unlocked)",
+      "Hold the Home button 3 s to open the programming menus",
+      "NEXT to the Toolbox menu, ENTER",
+      "Set Access Level to INST (Installer)"
+     ],
+     "exit": "Press Home twice or wait 30 s; re-lock the switch after commissioning",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42980-source/639219228170000000/557-dl-04.pdf",
+     "page": 8
+    },
+    {
+     "name": "Programming menus",
+     "purpose": "Installer setup items in each menu.",
+     "steps": [
+      "Hold Home 3 s",
+      "NEXT / BACK choose the menu, ENTER opens it",
+      "▲/▼ adjust; NEXT ITEM / BACK ITEM move"
+     ],
+     "exit": "Press Home twice",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42980-source/639219228170000000/557-dl-04.pdf",
+     "page": 10
+    },
+    {
+     "name": "User test (relay test)",
+     "purpose": "Step through each relay output to prove wiring.",
+     "steps": [
+      "Toolbox menu > USER TEST",
+      "Touch ▲ to start (step 1 = W1 on)",
+      "NEXT ITEM advances; Hold pauses up to 5 min"
+     ],
+     "exit": "Touch Cancel",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42980-source/639219228170000000/557-dl-04.pdf",
+     "page": 7
+    },
+    {
+     "name": "Load factory defaults",
+     "purpose": "Reset all settings.",
+     "steps": [
+      "Toolbox menu (installer access) > LOAD FACTORY DEFAULTS",
+      "Touch Enter"
+     ],
+     "exit": "Automatic",
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/42980-source/639219228170000000/557-dl-04.pdf",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "id": "tekmar-560",
+   "brand": "tekmar",
+   "brandName": "tekmar",
+   "series": "tekmar 560 Wi-Fi touchscreen thermostat",
+   "prefixes": [
+    "560"
+   ],
+   "face": [],
+   "look": "White touchscreen Wi-Fi thermostat; home screen shows time and temperature, swipe for weather/floor temp.",
+   "label": "Pull the thermostat off its base; model number and DIP switches are on the back.",
+   "modes": [
+    {
+     "name": "Installer settings (Setup menu / Toolbox)",
+     "purpose": "Setup sub-menus (Toolbox, Temp, Sensors, Alerts, Relays…), access level, relay status, software version, load defaults.",
+     "steps": [
+      "From the home screen tap Settings (menu)",
+      "Tap SETUP",
+      "Tap TOOLBOX and set ACCESS LEVEL to Installer",
+      "Other Setup sub-menus unlock"
+     ],
+     "exit": "Press back to return to the main Settings menu",
+     "codes": [
+      {
+       "n": "ERROR",
+       "what": "Shows current error messages"
+      },
+      {
+       "n": "STATUS",
+       "what": "WWSD/CWSD and each relay state"
+      },
+      {
+       "n": "LOAD DEFAULTS",
+       "what": "Return everything to factory defaults"
+      }
+     ],
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/316799-source/639225180540000000/iom-t-560-2145.pdf",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "id": "tekmar-561",
+   "brand": "tekmar",
+   "brandName": "tekmar",
+   "series": "tekmar 561 Wi-Fi touchscreen thermostat",
+   "prefixes": [
+    "561"
+   ],
+   "face": [],
+   "look": "White touchscreen Wi-Fi thermostat; home screen shows time and temperature, swipe for weather/floor temp.",
+   "label": "Pull the thermostat off its base; model number and DIP switches are on the back.",
+   "modes": [
+    {
+     "name": "Installer settings (Setup menu / Toolbox)",
+     "purpose": "Setup sub-menus (Toolbox, Temp, Sensors, Alerts, Relays…), access level, relay status, software version, load defaults.",
+     "steps": [
+      "From the home screen tap Settings (menu)",
+      "Tap SETUP",
+      "Tap TOOLBOX and set ACCESS LEVEL to Installer",
+      "Other Setup sub-menus unlock"
+     ],
+     "exit": "Press back to return to the main Settings menu",
+     "codes": [
+      {
+       "n": "ERROR",
+       "what": "Shows current error messages"
+      },
+      {
+       "n": "STATUS",
+       "what": "WWSD/CWSD and each relay state"
+      },
+      {
+       "n": "LOAD DEFAULTS",
+       "what": "Return everything to factory defaults"
+      }
+     ],
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/488444-source/639226644150000000/iom-t-561-2215.pdf",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "id": "tekmar-563",
+   "brand": "tekmar",
+   "brandName": "tekmar",
+   "series": "tekmar 563 Wi-Fi touchscreen thermostat",
+   "prefixes": [
+    "563"
+   ],
+   "face": [],
+   "look": "White touchscreen Wi-Fi thermostat; home screen shows time and temperature, swipe for weather/floor temp.",
+   "label": "Pull the thermostat off its base; model number and DIP switches are on the back.",
+   "modes": [
+    {
+     "name": "Installer settings (Setup menu / Toolbox)",
+     "purpose": "Setup sub-menus (Toolbox, Temp, Sensors, Alerts, Relays…), access level, relay status, software version, load defaults.",
+     "steps": [
+      "From the home screen tap Settings (menu)",
+      "Tap SETUP",
+      "Tap TOOLBOX and set ACCESS LEVEL to Installer",
+      "Other Setup sub-menus unlock"
+     ],
+     "exit": "Press back to return to the main Settings menu",
+     "codes": [
+      {
+       "n": "ERROR",
+       "what": "Shows current error messages"
+      },
+      {
+       "n": "STATUS",
+       "what": "WWSD/CWSD and each relay state"
+      },
+      {
+       "n": "LOAD DEFAULTS",
+       "what": "Return everything to factory defaults"
+      }
+     ],
+     "source": "https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/647522-source/639239970240000000/iom-t-563-2408.pdf",
+     "page": 21
+    }
+   ]
+  },
+  {
+   "id": "taco-sr-zvc-next-gen",
+   "brand": "taco",
+   "brandName": "Taco",
+   "series": "Switching relays SR501–SR506 / zone valve controls ZVC403–ZVC406 (-5 next generation)",
+   "prefixes": [
+    "SR501",
+    "SR502",
+    "SR503",
+    "SR504",
+    "SR506",
+    "ZVC403",
+    "ZVC404",
+    "ZVC405",
+    "ZVC406"
+   ],
+   "face": [],
+   "look": "Wall-mounted zone control panel with a row of zone terminals and LEDs and a DIP switch bank (no display).",
+   "label": "Model on the label inside the cover.",
+   "modes": [
+    {
+     "name": "Installer options (DIP switches)",
+     "purpose": "Master/expansion, priority, primary pump, post purge, pump exercise, low limit.",
+     "steps": [
+      "Power off, open the cover",
+      "Set the DIP switches",
+      "Restore power"
+     ],
+     "exit": "Close the cover",
+     "codes": [
+      {
+       "n": "DIP 1",
+       "what": "MASTER / EXPANSION (daisy-chained panels)"
+      },
+      {
+       "n": "DIP 2",
+       "what": "Zone 1 priority on/off"
+      },
+      {
+       "n": "DIP 3",
+       "what": "Primary pump: off = all zones except priority, on = any zone"
+      },
+      {
+       "n": "DIP 4",
+       "what": "Post purge 2 min (master only)"
+      },
+      {
+       "n": "DIP 5",
+       "what": "Pump exercise 30 s every 2 weeks"
+      },
+      {
+       "n": "DIP 6",
+       "what": "Low limit (ZC) on/off"
+      }
+     ],
+     "source": "https://www.tacocomfort.com/documents/FileLibrary/Next-Generation-Switching-Relay_IOM_102-571.pdf",
+     "page": 4
+    },
+    {
+     "name": "Advanced settings (Taco Control app)",
+     "purpose": "Adjust priority, purge, exercise timing, reset mode and view DIP configuration.",
+     "steps": [
+      "Install the Taco Control app",
+      "Connect to the control (Bluetooth, name on the label)",
+      "Open the settings pages"
+     ],
+     "exit": "Close the app",
+     "source": "https://www.tacocomfort.com/documents/FileLibrary/Taco-Control-Mobile-App_IOM_102-584.pdf",
+     "page": 1
+    }
+   ],
+   "notes": "These are zoning controls wired to thermostats; -4 series have DIP switches only."
+  },
+  {
+   "id": "navien-d10-thermostat",
+   "brand": "navien",
+   "brandName": "Navien",
+   "series": "D10 Wi-Fi thermostat (NRH510-TMB)",
+   "prefixes": [
+    "NRH510TMB",
+    "NRH510",
+    "D10"
+   ],
+   "face": [],
+   "look": "Black touchscreen Wi-Fi thermostat with a power button on top.",
+   "label": "Model on the back of the thermostat.",
+   "modes": [
+    {
+     "name": "System configuration code (installer)",
+     "purpose": "Set the 2-digit HVAC system type code.",
+     "steps": [
+      "Hold the power button on top for more than 10 seconds",
+      "Enter the 2-digit configuration code"
+     ],
+     "exit": "Confirm the code",
+     "codes": [
+      {
+       "n": "0",
+       "what": "No HVAC type (default)"
+      },
+      {
+       "n": "1 / 2",
+       "what": "Cool only, 1 / 2 stage"
+      },
+      {
+       "n": "3 / 5 / 7",
+       "what": "Heat only, 1 / 2 / 3 stage"
+      },
+      {
+       "n": "9–17",
+       "what": "Heat + cool combinations"
+      },
+      {
+       "n": "30–40",
+       "what": "Heat pump (O), 1–2 stage, with 0–2 aux"
+      },
+      {
+       "n": "51–57",
+       "what": "Dual fuel"
+      }
+     ],
+     "source": "https://www.navieninc.com/downloads/d10-wi-fi-thermostat-system-configuration-code-guide-en/download",
+     "page": 1
+    },
+    {
+     "name": "Settings menu",
+     "purpose": "Network, preferences, schedule override behaviour.",
+     "steps": [
+      "On the home screen swipe left/right and tap the settings icon"
+     ],
+     "exit": "Back",
+     "source": "https://www.navieninc.com/downloads/d10-wi-fi-thermostat-installation-operation-manual-en/download",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "id": "cielo-smart-thermostat",
+   "brand": "cielo",
+   "brandName": "Cielo",
+   "series": "Cielo Smart Thermostat (24 V)",
+   "prefixes": [],
+   "face": [],
+   "look": "Touchscreen 24 V smart thermostat.",
+   "label": "Back of the thermostat.",
+   "modes": [
+    {
+     "name": "System test (Test Equipment)",
+     "purpose": "Briefly run fan, heat, cool or aux stages.",
+     "steps": [
+      "Tap the Menu icon > HVAC Settings > Test Equipment",
+      "Select the function to test",
+      "App: Settings > HVAC Settings > Test Equipment > Yes > pick function > Test"
+     ],
+     "exit": "Test ends automatically",
+     "source": "https://support.cielowigle.com/hc/en-us/articles/23308727890967-How-do-I-test-my-HVAC-system-with-Cielo-Smart-Thermostat"
+    }
+   ]
+  },
+  {
+   "id": "cielo-breez-plus",
+   "brand": "cielo",
+   "brandName": "Cielo",
+   "series": "Cielo Breez Plus smart AC controller (mini-split IR controller)",
+   "prefixes": [
+    "BREEZPLUS"
+   ],
+   "face": [],
+   "look": "Small wall-mounted IR controller with display and four buttons (Power, Temp ▼, Temp ▲, Menu).",
+   "label": "Back of the device.",
+   "modes": [
+    {
+     "name": "Wi-Fi reset / enable",
+     "purpose": "Put the controller back in pairing mode.",
+     "steps": [
+      "Enable Wi-Fi: hold Temp ▲ 6 s",
+      "Reset Wi-Fi: hold Temp ▲ + Power 6 s"
+     ],
+     "exit": "Wi-Fi icon blinks = AP mode, re-register in the app",
+     "source": "https://support.cielowigle.com/hc/en-us/article_attachments/22939936012951",
+     "page": 16
+    }
+   ]
+  }
+ ]
+}

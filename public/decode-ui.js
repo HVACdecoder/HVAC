@@ -3824,6 +3824,16 @@ function brandSelectValue() {
   const o = ds.brandName && brandOptions().find(x => x.id === ds.brand && x.name === ds.brandName) || familyOption(ds.brand);
   return o ? o.value : '';
 }
+// Thermostat panel (app/thermostat.js): opened by the Thermostat button, stays open across tabs for this visit
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#dec-tstat'); if (!b) return;
+  const host = document.getElementById('tstat-host'); if (!host) return;
+  const open = host.hidden;
+  host.hidden = !open; b.setAttribute('aria-expanded', String(open));
+  try { sessionStorage.setItem('ts.open', open ? '1' : ''); } catch (err) {}
+  if (open && !host.firstChild && window.HVACTstat) HVACTstat.render(host);
+  if (open) host.scrollIntoView({ block: 'start', behavior: 'smooth' });
+});
 window.renderDecode = function (view) {
   view.innerHTML = `<h2>Decode a unit</h2>
   <p class="meta">Photograph the rating plate, pick a photo you already took, or type the model and serial number.</p>
@@ -3832,6 +3842,8 @@ window.renderDecode = function (view) {
     <label class="dec-scanbtn"><input type="file" id="dec-file" accept="image/*" capture="environment" hidden>Take photo</label>
     <label class="dec-scanbtn dec-alt"><input type="file" id="dec-file2" accept="image/*" hidden>Choose saved photo</label>
   </div>
+  <button type="button" class="dec-scanbtn dec-alt dec-tsbtn" id="dec-tstat" aria-expanded="false">Thermostat</button>
+  <div id="tstat-host" hidden></div>
   <div id="dec-scan"></div>
   <div id="dec-share"></div>
   <div class="dec-form">
@@ -3841,6 +3853,7 @@ window.renderDecode = function (view) {
     <div class="dec-btns"><button class="chip" id="dec-clear">Clear</button><button class="chip" id="dec-colors">Colors</button><button class="chip dec-rep" id="dec-report" hidden>Report read error</button></div>
   </div>
   <div id="dec-res" aria-live="polite"></div>`;
+  try { if (sessionStorage.getItem('ts.open') && window.HVACTstat) { const h = document.getElementById('tstat-host'); h.hidden = false; document.getElementById('dec-tstat').setAttribute('aria-expanded', 'true'); HVACTstat.render(h); } } catch (err) {}
   loadLib().then(() => {
     const sel = document.getElementById('dec-brand');
     if (sel && sel.options.length === 1) fillBrandSelect(sel);

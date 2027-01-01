@@ -36,6 +36,13 @@ a{color:var(--blue2)}
 .parts-src ul{margin:4px 0 8px;padding-inline-start:20px}.parts-src li{margin:4px 0}.parts-src h4{margin:12px 0 4px}
 .xr ul{margin:6px 0 0;padding-inline-start:18px}.xr li{margin:3px 0}
 .br-list{list-style:none;padding:0;margin:6px 0}.br-list li{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.br-list .star{font-size:22px;line-height:1;background:none;border:0;color:#e0a000;padding:2px 4px;min-width:36px;min-height:36px}
+.dec-tsbtn{margin-top:8px;width:100%}
+.ts-panel{margin:10px 0 14px;padding:12px;border:1px solid var(--line,#ccd);border-radius:12px}
+.ts-panel input#ts-q{width:100%;margin:6px 0 8px}
+.ts-card h3{margin-top:6px}.ts-card h4{margin:14px 0 6px}
+.ts-mode{border:1px solid var(--line,#ccd);border-radius:10px;padding:8px 10px;margin:8px 0}
+.ts-mode summary{cursor:pointer}
+.ts-codes{width:100%;border-collapse:collapse;margin:6px 0}.ts-codes td{border-top:1px solid var(--line,#ccd);padding:4px 6px;vertical-align:top}.ts-codes td:first-child{font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -478,6 +485,7 @@ function findManuals(text,kind,brand,type){
 }
 window.findManuals=(model)=>M?findManuals(model,null).filter(m=>m.p.some(p=>cleanM(model).startsWith(p))):[];
 window.manualsLoaded=()=>M!==null;
+window.thermostatManuals=()=>M?M.filter(m=>m.t==='thermostat'):[];
 window.manLink=manLink;
 const sev=s=>s?`<span class="sev sev-${esc(s)}">${esc(s)}</span>`:'';
 const codeRow=r=>`<button class="row" data-rec="${esc(r.key)}"><span class="big">${esc(r.c.code)}</span><span><span class="t">${esc(r.c.title)}</span>${sev(r.c.severity)}<br><span class="s">${esc(r.b.name)} · ${esc(r.e.name)}</span></span></button>`;
@@ -678,6 +686,7 @@ window.HVAC_REPORT=window.HVAC_REPORT||{url:'https://script.google.com/macros/s/
 <script src="camera.js"></script>
 <script src="learn.js"></script>
 <script src="sections.js"></script>
+<script src="thermostat.js"></script>
 <script src="ocr/ppocr.js"></script>
 <script src="decode-ui.js"></script>
 <script src="offline.js"></script>
