@@ -124,7 +124,7 @@ function warmReader(second) {
   if ((navigator.deviceMemory && navigator.deviceMemory < 2) || (c && c.saveData)) return;
   const idle = f => self.requestIdleCallback ? requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 1500);
   if (!warmed) { warmed = true; loadLib(); }
-  getWorker().then(() => { if (second) idle(() => warmSecond()); }).catch(() => { warmed = false; });
+  getWorker().then(() => { if (second) idle(() => warmSecond()); idle(() => { if (self.HVACPPOCR && HVACPPOCR.warm && !self.__hvacNoPP) HVACPPOCR.warm().catch(() => {}); }); }).catch(() => { warmed = false; });
 }
 setTimeout(() => { self.requestIdleCallback ? requestIdleCallback(() => warmReader(false), { timeout: 8000 }) : warmReader(false); }, 2500);
 // Only used when the reader failed: throw it away (after any job it is running) so the next scan starts clean.
@@ -512,6 +512,8 @@ function tailDateAgrees(raw, v) {
 function untail(k, v) {
   if (k === 'serial') { const m = MONTH_TAIL.exec(v); if (m && (m[1].match(/\d/g) || []).length >= 4) return m[1]; }
   if (k === 'model') { const m = RINNAI_GLUE.exec(v); if (m && fitsRule('model', m[1], 'rinnai') > 0) return m[1]; }
+  // the next label word read onto the end of the model ("…NUMERO" from a bilingual MODEL NUMBER / NUMÉRO DE SÉRIE line)
+  if (k === 'model') { const m = /^([A-Z0-9]{5,}?)(NUMERO|NUMBER|NUM|SERIE|SERIAL|SERIALNO|SERNO|SERIALNUMBER|MODELE|NO)$/.exec(v); if (m && /\d/.test(m[1]) && fieldsFit('model', m[1], '') > 0 && !(fieldsFit('model', v, '') > fieldsFit('model', m[1], ''))) return m[1]; }
   return v;
 }
 // Mitsubishi Electric plates print the MODEL line ("MSZ-AB12NA", made-up) and the service reference beside it — the same
@@ -906,15 +908,17 @@ function compile(src) {
 const NFA = new Map();
 const nfaOf = src => { let n = NFA.get(src); if (!n) { n = compile(src); NFA.set(src, n); } return n; };
 // cheapest accepted string: { v, cost, subs } or null
+// (what the reader itself saw as each character's runner-up, when PaddleOCR read this value: see ppocr.js altsFor)
+const seenAlts = v => { try { return self.HVACPPOCR && HVACPPOCR.altsFor && !self.__hvacNoSeenAlts ? HVACPPOCR.altsFor(v) : null; } catch (e) { return null; } };
 function cheapest(src, v, maxCost) {
-  const { S, s: st, e: acc, end } = nfaOf(src), N = S.length, L = v.length;
+  const { S, s: st, e: acc, end } = nfaOf(src), N = S.length, L = v.length, seen = seenAlts(v);
   let cost = new Float64Array(N).fill(Infinity); cost[st] = 0;
   const closure = (c) => { const stack = []; for (let k = 0; k < N; k++) if (c[k] < Infinity) stack.push(k); while (stack.length) { const k = stack.pop(); for (const t of S[k].e) if (c[k] < c[t]) { c[t] = c[k]; stack.push(t); } } };
   closure(cost);
   const back = [];
   let best = null;
   for (let i = 0; i < L; i++) {
-    const ch = v[i], alts = CONF_COST[ch] || {}, nx = new Float64Array(N).fill(Infinity), bk = new Int32Array(N).fill(-1), bc = new Array(N);
+    const ch = v[i], alts = seen && seen[i] ? Object.assign({}, CONF_COST[ch] || {}, ...Object.entries(seen[i]).map(([a, c]) => ({ [a]: Math.min(c, (CONF_COST[ch] || {})[a] ?? 9) }))) : (CONF_COST[ch] || {}), nx = new Float64Array(N).fill(Infinity), bk = new Int32Array(N).fill(-1), bc = new Array(N);
     let any = false;
     for (let k = 0; k < N; k++) {
       const c0 = cost[k]; if (c0 > maxCost || !S[k].c) continue;
@@ -972,12 +976,14 @@ function fixConfusions(kind, v, brand, hints, pd) {
   const ok = f => !(base > 0 && f <= base + 0.3);
   let best = { v, sc: base, n: 0 };
   // If the reader saw real zeros as '0' elsewhere in this number, a letter 'O' is a different glyph — more likely 9 or 6 than 0.
-  const alts = i => (v[i] === 'O' && /0/.test(v) ? '960' : (CONF[v[i]] || '')).split('');
+  const seen = seenAlts(v);
+  const alts = i => { const base = (v[i] === 'O' && /0/.test(v) ? '960' : (CONF[v[i]] || '')).split(''); const sa = seen && seen[i] ? Object.keys(seen[i]) : []; return [...sa, ...base.filter(c => !sa.includes(c))]; };
   for (let i = 0; i < v.length; i++) for (const a of alts(i)) {
-    const v1 = v.slice(0, i) + a + v.slice(i + 1), f1 = fitOnly(v1), s1 = f1 + agree(v1) - alts(i).indexOf(a) * 0.01;
+    const sb = (k, c) => seen && seen[k] && seen[k][c] != null ? 0.25 * (1.2 - seen[k][c]) : 0;   // the reader nearly read it this way
+    const v1 = v.slice(0, i) + a + v.slice(i + 1), f1 = fitOnly(v1), s1 = f1 + agree(v1) - alts(i).indexOf(a) * 0.01 + sb(i, a);
     if (ok(f1) && s1 > best.sc + 0.3) best = { v: v1, sc: s1, n: 1 };
-    for (let j = i + 1; j < v.length; j++) { const aj = (v1[j] === 'O' && /0/.test(v) ? '960' : (CONF[v1[j]] || '')).split(''); for (const b of aj) {
-      const v2 = v1.slice(0, j) + b + v1.slice(j + 1), f2 = fitOnly(v2), s2 = f2 + agree(v2) - aj.indexOf(b) * 0.01;
+    for (let j = i + 1; j < v.length; j++) { const aj = [...(seen && seen[j] ? Object.keys(seen[j]) : []), ...(v1[j] === 'O' && /0/.test(v) ? '960' : (CONF[v1[j]] || '')).split('')].filter((c, k, A) => A.indexOf(c) === k); for (const b of aj) {
+      const v2 = v1.slice(0, j) + b + v1.slice(j + 1), f2 = fitOnly(v2), s2 = f2 + agree(v2) - aj.indexOf(b) * 0.01 + sb(i, a) + sb(j, b);
       if (ok(f2) && s2 > best.sc + 0.3 && (best.n !== 1 || s2 > best.sc + 0.5)) best = { v: v2, sc: s2, n: 2 };
     } }
   }
@@ -2119,7 +2125,7 @@ async function scan(file, opts = {}) {
   const prev = opts.rotate && ds.photo ? { q: ds.readQ || 0, model: ds.model, serial: ds.serial, crops: { ...ds.crops }, boxes: ds.warped ? {} : { ...ds.boxes }, rot: ds.photoRot || 0,
     brand: ds.brandSrc === 'plate' ? ds.brand : '', plateDate: ds.plateDate, refrig: ds.refrig, scTarget: ds.scTarget,
     level: { model: ds.unsure && ds.unsure.model || 'ok', serial: ds.unsure && ds.unsure.serial || 'ok' } } : null;
-  ds.file = file; ds.tstat = null; ds.tsText = ''; ds.busy = true; ds.refining = false; ds.alt = {}; ds.ocrText = ''; ds.status = ''; ds.firstLoad = !worker; ds.readAlts = {};
+  ds.file = file; ds.tstat = null; ds.tsText = ''; try { self.HVACPPOCR && HVACPPOCR.clearAlts && HVACPPOCR.clearAlts(); fixMemo.clear(); } catch (e) {} ds.busy = true; ds.refining = false; ds.alt = {}; ds.ocrText = ''; ds.status = ''; ds.firstLoad = !worker; ds.readAlts = {};
   ds.step = 1; ds.pct = 0; ds.overall = 0; ds.loading = !mainReady; ds.sub = null;
   if (!prev) { ds.crops = {}; ds.boxes = {}; ds.photo = null; ds.photoW = 0; ds.plateDate = null; ds.refrig = null; ds.scTarget = null; ds.canvas = null; ds.words = []; ds.trace = null; ds.userFixes = []; try { ds.img = URL.createObjectURL(file); } catch (e) { ds.img = null; } }
   progressFn = (s, p) => { if (my === scanId && ds.busy) showProgress(s, p); };
@@ -2142,9 +2148,26 @@ async function scan(file, opts = {}) {
     // PaddleOCR (app/ocr/ppocr.js) reads the whole photo alongside, in its own worker: a second, stronger reader
     // whose lines count as one more read of each number (see "pp whole photo" below)
     let ppP = Promise.resolve(null);
+    // labels first: once Tesseract has found the MODEL / SERIAL labels, PaddleOCR reads the lines around them before
+    // the rest; when those already agree with Tesseract on both numbers the scan doesn't wait for the rest of the plate
+    let labRes = null, ppFirstRes = null, ppEnough = false;
+    const labP = new Promise(r => { labRes = r; }), ppFirstP = new Promise(r => { ppFirstRes = r; });
+    const ppFirstOpts = self.__hvacNoPPFirst ? {} : {
+      first: async boxes => {
+        const lab = await Promise.race([labP, new Promise(r => setTimeout(() => r(null), 7000))]);
+        if (!lab || !lab.length) { ppFirstRes(null); return null; }
+        const pick = new Set();
+        for (const L of lab) { const h = Math.max(8, L.y1 - L.y0);
+          boxes.forEach((b, i) => { const cy = (b.y0 + b.y1) / 2;
+            if (cy >= L.y0 - h * 0.7 && cy <= L.y1 + h * 4.5 && b.x1 >= L.x0 - h * 2 && b.x0 <= L.x1 + h * 40) pick.add(i); }); }
+        if (!pick.size || pick.size > 40) { ppFirstRes(null); return null; }
+        return [...pick];
+      },
+      onFirst: lines => ppFirstRes(lines)
+    };
     if (self.HVACPPOCR && !self.__hvacNoPP) {
       const tp = performance.now();
-      ppP = HVACPPOCR.read(color, { maxSide: 2048, stop: () => my !== scanId }).then(r => { perf.steps['pp read'] = Math.round(performance.now() - tp); return r; }, e => { perf.ppErr = String(e && e.message || e).slice(0, 120); return null; });
+      ppP = HVACPPOCR.read(color, { maxSide: 2048, stop: () => my !== scanId || ppEnough, ...ppFirstOpts }).then(r => { perf.steps['pp read'] = Math.round(performance.now() - tp); const L = HVACPPOCR.read.last; if (L) perf.pp = { det: Math.round(L.det), cls: Math.round(L.cls), rec: Math.round(L.rec), lines: L.lines, ep: L.ep }; return r; }, e => { perf.ppErr = String(e && e.message || e).slice(0, 120); return null; });
     }
     const w = await T('load reader', wP); live();
     const W = color.width, H = color.height;
@@ -2232,6 +2255,11 @@ async function scan(file, opts = {}) {
       const q = ww.bbox; ww.bbox = { x0: q.x0 * sf, y0: q.y0 * sf, x1: q.x1 * sf, y1: q.y1 * sf };
     }
     const words1 = wordsOf(data), text1 = data.text || '';
+    // (label boxes for PaddleOCR's lines-first read, in the colour photo's pixels; not after a sideways re-read)
+    if (labRes) { const k = color.width / small.width;
+      if (self.__hvacDebugFirst) self.__ppLabsDbg = words1.filter(x => x.bb && (MODEL_LABEL.test(x.t) || SERIAL_LABEL.test(x.t))).map(x => [x.t, Math.round(x.bb.x0 * color.width / small.width), Math.round(x.bb.y0 * color.width / small.width), Math.round((x.bb.y1 - x.bb.y0) * color.width / small.width)]);
+      perf.ppLabs = words1.filter(x => x.bb && (MODEL_LABEL.test(x.t) || SERIAL_LABEL.test(x.t))).length;
+      labRes(perf.steps['1b sideways check'] ? null : words1.filter(x => x.bb && (MODEL_LABEL.test(x.t) || SERIAL_LABEL.test(x.t))).map(x => ({ x0: x.bb.x0 * k, y0: x.bb.y0 * k, x1: x.bb.x1 * k, y1: x.bb.y1 * k }))); }
     ds.ocrText = text1; ds.tsText = text1; ds.tstat = null;
     await loadLib(); live();
     let got = plateRead(data, ds.ocrText);
@@ -2255,7 +2283,25 @@ async function scan(file, opts = {}) {
     // PaddleOCR's read of the whole photo: its lines as words (boxes split by character count), read for labels and
     // values the same way as the first read. All of it counts as one source.
     {
-      const pp = await T('pp wait', ppP); live();
+      let pp = null;
+      // PaddleOCR's lines around the labels, if they came first and say exactly what Tesseract read for both numbers
+      // (each in a known format): enough — the rest of the plate isn't waited for
+      if (!self.__hvacNoPPFirst) {
+        const first = await T('pp first', Promise.race([ppFirstP, ppP.then(() => null)])); live();
+        if (!first) perf.ppFirstWhy = { none: true, labs: (perf.ppLabs || 0) };
+        if (first && first.length) {
+          // the lines beside the labels name a model and a serial, each in a known format by itself
+          const gf = plateRead(ppToData(first), first.map(l => l.t.toUpperCase()).join('\n')), fb = gf.brand || got.brand || '';
+          const m = HVACDecoder.clean(gf.model || ''), sr = HVACDecoder.clean(gf.serial || ''), flat = first.map(l => HVACDecoder.clean(l.t)).join('|');
+          if (self.__hvacDebugFirst) self.__ppFirstDbg = { first: first.map(l => [l.t, Math.round(l.box.x0), Math.round(l.box.y0)]), m, sr, labs: self.__ppLabsDbg };
+          perf.ppFirstWhy = { n: first.length, m: !!m, s: !!sr, fitM: !!m && strongFit('model', m, fb), fitS: !!sr && fieldsFit('serial', sr, fb) > 0 };
+          // (and the brand is already known: a brand printed elsewhere on the plate decides which serial formats apply)
+          if (fb && m.length >= 5 && sr.length >= 6 && strongFit('model', m, fb) && fieldsFit('serial', sr, fb) + dateFit(sr, fb, got.plateDate || gf.plateDate) > 0) {
+            pp = first; ppEnough = true; perf.ppFirst = first.length;
+          }
+        }
+      }
+      if (!pp) pp = await T('pp wait', ppP); live();
       if (pp && pp.length) {
         const ppData = ppToData(pp), ppText = pp.map(l => l.t.toUpperCase()).join('\n');
         ds.tsText = ppText + '\n' + text1;

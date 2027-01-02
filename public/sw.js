@@ -13,7 +13,7 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "ebbe6899d92e";
+const VERSION = "8c29a0ba3954";
 const PRECACHE = [
   ["./", "435210d2c411d0ff", 75212],
   ["./about-tab.js", "c52151b029c5c33f", 14950],
@@ -25,7 +25,7 @@ const PRECACHE = [
   ["./barcode/zxing_reader.wasm", "98354cd653ca45dd", 958792],
   ["./camera.js", "811252094f521cad", 39366],
   ["./data.json", "2a6bcfc48ef3da36", 1817215],
-  ["./decode-ui.js", "d9dc55815a227298", 302124],
+  ["./decode-ui.js", "f5aae693d8c919d5", 307265],
   ["./decoder.js", "c4d55bd37441c2bd", 8185],
   ["./decoders.json", "fd92a53796ffc613", 310817],
   ["./favorites.js", "4a7b413c29538ef6", 6858],
@@ -54,7 +54,7 @@ const PRECACHE = [
   ["./ocr/ort/ort-wasm-simd-threaded.mjs", "30ed0b5cd1182ede", 24738],
   ["./ocr/ort/ort-wasm-simd-threaded.wasm", "4b884c203b0fa48d", 14848852],
   ["./ocr/ort/ort.wasm.min.js", "b8a78c408c40da65", 53796],
-  ["./ocr/ppocr.js", "6af5efcaa73799a9", 14384],
+  ["./ocr/ppocr.js", "1b31c661d69ae7ba", 24908],
   ["./ocr/tesseract-core-lstm.wasm.js", "eef5f8b2f8e20e15", 3896484],
   ["./ocr/tesseract-core-relaxedsimd-lstm.wasm.js", "861a536cf9ef8e63", 3905767],
   ["./ocr/tesseract-core-simd-lstm.wasm.js", "c58b46a4c796c0b8", 3899472],
@@ -304,6 +304,18 @@ self.addEventListener('fetch', event => {
   const key = /\/index\.html$/.test(u.pathname) ? INDEX : bare;
   if (PRE.has(key)) {
     event.respondWith((DATA_RE.test(u.pathname) ? staleWhileRevalidate(key, req, event) : cacheFirst(key, req)).then(r => iso(r, u.pathname)));
+    return;
+  }
+  // Graphics-chip reader files (not in the offline download): cache on first use, in a cache that survives updates
+  if (/\/ocr\/gpu\//.test(u.pathname)) {
+    event.respondWith((async () => {
+      const c = await caches.open('gpu-reader-v1');
+      const hit = await c.match(req.url);
+      if (hit) return iso(hit, u.pathname);
+      const r = await fetch(req);
+      if (r.ok && good(r, bare)) { try { await c.put(req.url, r.clone()); } catch (e) {} }
+      return iso(r, u.pathname);
+    })());
     return;
   }
   // Anything else on the site: network, cache as fallback (never cache bad responses).

@@ -17,10 +17,10 @@ from urllib.parse import urlsplit
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APP = os.path.join(ROOT, 'app')
 SITE_SRC = os.path.join(ROOT, 'site')
-OUT = os.path.join(ROOT, 'dist', 'site')
-ZIP = os.path.join(ROOT, 'dist', 'hvac-site.zip')
+OUT = os.environ.get('HVAC_OUT') or os.path.join(ROOT, 'dist', 'site')
+ZIP = os.environ.get('HVAC_ZIP') or os.path.join(ROOT, 'dist', 'hvac-site.zip')
 
-MAX_FILE = 25 * 1024 * 1024          # Cloudflare Pages: 25 MiB per file
+MAX_FILE = 50 * 1024 * 1024          # GitHub warns above 50 MiB per file (hosting moved from Cloudflare Pages to GitHub Pages)
 MAX_FILES_DRAG = 1000                # dashboard drag-and-drop upload
 MAX_FILES_WRANGLER = 20000
 
@@ -28,6 +28,8 @@ SKIP_NAMES = {'README.md', '.DS_Store', 'Thumbs.db', '_worker.js', '_headers', '
 SKIP_DIRS = {'__pycache__', 'node_modules', '.git', 'test', 'tests'}
 SKIP_RE = re.compile(r'(^test_|_test\.|\.test\.|\.spec\.|\.map$|~$|\.swp$|\.orig$)', re.I)
 NOT_PRECACHED = {'sw.js'}            # the service worker itself is never in its own cache
+# downloaded only on phones that use them (graphics-chip text reader, ~30 MB); sw.js caches them on first use
+LAZY_PREFIX = ('ocr/gpu/',)
 
 # Shared hosting / CDN domains: only the exact hosts from the manuals list are allowed there, never "any subdomain".
 SHARED = {'amazonaws.com', 'oraclecloud.com', 'ocecdn.oraclecloud.com', 'scene7.com', 'globalimageserver.com', 'shareddocs.com',
@@ -79,7 +81,7 @@ def copy_app():
 def write_sw(files):
     entries = []
     for rel in files:
-        if rel in NOT_PRECACHED:
+        if rel in NOT_PRECACHED or rel.startswith(LAZY_PREFIX):
             continue
         p = os.path.join(OUT, rel)
         key = './' if rel == 'index.html' else './' + rel
@@ -206,7 +208,7 @@ def main():
 
     count, total, big = check_limits(OUT)
     if big:
-        sys.exit('Files over the 25 MiB Cloudflare Pages limit: ' + ', '.join(f'{p} ({s/1048576:.1f} MiB)' for p, s in big))
+        sys.exit('Files over the 50 MiB per-file limit: ' + ', '.join(f'{p} ({s/1048576:.1f} MiB)' for p, s in big))
     if count > MAX_FILES_WRANGLER:
         sys.exit(f'{count} files: over the {MAX_FILES_WRANGLER} file limit')
     if count > MAX_FILES_DRAG:

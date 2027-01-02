@@ -222,6 +222,18 @@ self.addEventListener('fetch', event => {
     event.respondWith((DATA_RE.test(u.pathname) ? staleWhileRevalidate(key, req, event) : cacheFirst(key, req)).then(r => iso(r, u.pathname)));
     return;
   }
+  // Graphics-chip reader files (not in the offline download): cache on first use, in a cache that survives updates
+  if (/\/ocr\/gpu\//.test(u.pathname)) {
+    event.respondWith((async () => {
+      const c = await caches.open('gpu-reader-v1');
+      const hit = await c.match(req.url);
+      if (hit) return iso(hit, u.pathname);
+      const r = await fetch(req);
+      if (r.ok && good(r, bare)) { try { await c.put(req.url, r.clone()); } catch (e) {} }
+      return iso(r, u.pathname);
+    })());
+    return;
+  }
   // Anything else on the site: network, cache as fallback (never cache bad responses).
   event.respondWith((async () => {
     try {
