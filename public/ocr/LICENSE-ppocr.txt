@@ -1,8 +1,12 @@
-ocr/models/det.onnx, cls.onnx, rec_ascii.onnx: PaddleOCR PP-OCRv3 text detection, ch_ppocr_mobile_v2.0 line-direction
-classifier and PP-OCRv3 text recognition models (PaddlePaddle authors), Apache License 2.0,
-https://github.com/PaddlePaddle/PaddleOCR. ONNX conversions as distributed by RapidOCR (Apache 2.0).
+ocr/models/det.onnx, cls.onnx: PaddleOCR PP-OCRv3 text detection and ch_ppocr_mobile_v2.0 line-direction classifier
+(PaddlePaddle authors), Apache License 2.0, https://github.com/PaddlePaddle/PaddleOCR. ONNX conversions as distributed by
+RapidOCR (Apache 2.0).
+ocr/models/rec_ascii.onnx: PaddleOCR PP-OCRv6 small text recognition model (PaddlePaddle authors), Apache License 2.0,
+official ONNX export https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx.
 Modified for this app: the recognition model's output layer was cut down to digits, letters, space and - / . : # ( ) & , +
 (keys_ascii.txt).
+
+ocr/gpu/: ONNX Runtime Web 1.31.1 WebGPU build (downloaded only on phones that use it), MIT License, as below.
 
 ocr/ort/: ONNX Runtime Web 1.31.1, Copyright (c) Microsoft Corporation, MIT License,
 https://github.com/microsoft/onnxruntime.

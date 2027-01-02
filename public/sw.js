@@ -13,10 +13,10 @@
  * defaults so the app folder still works when served as-is during development.
  */
 // @@BUILD-START@@
-const VERSION = "8c29a0ba3954";
+const VERSION = "cc57c29a0ebc";
 const PRECACHE = [
   ["./", "435210d2c411d0ff", 75212],
-  ["./about-tab.js", "c52151b029c5c33f", 14950],
+  ["./about-tab.js", "34a20f23be1128fd", 15139],
   ["./apple-touch-icon.png", "ca03c9d6317f2735", 5067],
   ["./barcode.js", "5a16b3f925abad25", 31903],
   ["./barcode/LICENSE-zxing-cpp.txt", "ff2caf147ba5d1ec", 11696],
@@ -44,17 +44,17 @@ const PRECACHE = [
   ["./metrics.js", "4b2a96c8bdcd4009", 5506],
   ["./models.txt", "61debbc9073f8961", 733514],
   ["./names.js", "e30ff6073d27c494", 1575],
-  ["./ocr/LICENSE-ppocr.txt", "226b4a2ff1d2d6b8", 1308],
+  ["./ocr/LICENSE-ppocr.txt", "9d4f22f556035a3d", 1571],
   ["./ocr/LICENSE-tesseract.js.txt", "b40930bbcf80744c", 11357],
   ["./ocr/eng-traineddata.js", "12c77fc6690dea2d", 3937274],
   ["./ocr/models/cls.onnx", "e47acedf663230f8", 585532],
   ["./ocr/models/det.onnx", "3439588c030faea3", 2432880],
   ["./ocr/models/keys_ascii.txt", "a66a59696ace2e49", 145],
-  ["./ocr/models/rec_ascii.onnx", "d5a65ae3d016de68", 8961379],
+  ["./ocr/models/rec_ascii.onnx", "18de289205b57cc1", 12096640],
   ["./ocr/ort/ort-wasm-simd-threaded.mjs", "30ed0b5cd1182ede", 24738],
   ["./ocr/ort/ort-wasm-simd-threaded.wasm", "4b884c203b0fa48d", 14848852],
   ["./ocr/ort/ort.wasm.min.js", "b8a78c408c40da65", 53796],
-  ["./ocr/ppocr.js", "1b31c661d69ae7ba", 24908],
+  ["./ocr/ppocr.js", "64065598dec9f888", 24917],
   ["./ocr/tesseract-core-lstm.wasm.js", "eef5f8b2f8e20e15", 3896484],
   ["./ocr/tesseract-core-relaxedsimd-lstm.wasm.js", "861a536cf9ef8e63", 3905767],
   ["./ocr/tesseract-core-simd-lstm.wasm.js", "c58b46a4c796c0b8", 3899472],
@@ -72,7 +72,7 @@ const PRECACHE = [
   ["./sections.js", "999417d79212f934", 10741],
   ["./testmodes.json", "acc702d2160b0f9b", 391677],
   ["./thermostat.js", "17aa39a38796a782", 19910],
-  ["./tools/about.js", "8d7a0b3e689dca5d", 7102],
+  ["./tools/about.js", "f83f7660e2c69103", 7137],
   ["./tools/calcs.js", "7025dd17ed986ab0", 61895],
   ["./tools/geo-us.json", "eeef93e994f8825f", 1879032],
   ["./tools/lineset-tool.js", "030eeeb143cfea1e", 30117],

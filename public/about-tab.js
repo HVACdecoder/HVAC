@@ -9,6 +9,7 @@
 
   // Update log: general features only (not each fix, rename, data refresh or small tweak). Newest first. Add a line when a new feature ships.
   const UPDATES = [
+    ['Jan 2, 2027', ['Faster, more accurate photo reading: a newer text reader, the lines beside MODEL/SERIAL read first, and the phone\u2019s graphics chip used where it\u2019s faster']],
     ['Jan 1, 2027', ['New look: tabs at the bottom, a slimmer header and smoother screens; a quick setup the first time the app opens (appearance, location, photo sharing)',
       'Blower & airflow settings, gas pressures (with LP kits) and flame sensor / igniter / limit readings after a plate scan',
       'Save all manuals for a scanned unit for offline use in one tap']],

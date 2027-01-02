@@ -1,4 +1,4 @@
-/* PP-OCR (PaddleOCR v3 detection + recognition, Apache-2.0) run offline with onnxruntime-web (MIT).
+/* PP-OCR (PaddleOCR v3 detection + v6 small recognition, Apache-2.0) run offline with onnxruntime-web (MIT).
    window.HVACPPOCR.ready()                 -> Promise (loads ort + both models once; files are same-origin, precached)
    window.HVACPPOCR.read(canvas, opts)      -> Promise<[{t, s, box:{x0,y0,x1,y1}, quad:[[x,y]x4], angle}]>  lines, top to bottom
    window.HVACPPOCR.warm()                  -> loads everything and runs a tiny read so the first real scan starts fast;

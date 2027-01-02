@@ -36,7 +36,7 @@
 <h3>Updates</h3>
 <p>New codes, formats and manual links arrive with site updates. When one is ready the app shows “Update available” with a <b>Reload</b> button. New features are listed under <b>What's new</b> in Settings.</p>
 <h3>Open-source software</h3>
-<p>Text recognition: Tesseract.js and the Tesseract English model (Apache License 2.0); PaddleOCR PP-OCRv3 models (Apache License 2.0) run with ONNX Runtime Web (MIT). Barcode reading: zxing-cpp / zxing-wasm (Apache License 2.0 / MIT). PDF viewer: PDF.js by Mozilla (Apache License 2.0). HEIC photo conversion: heic-to / libheif (LGPL-3.0).</p>
+<p>Text recognition: Tesseract.js and the Tesseract English model (Apache License 2.0); PaddleOCR PP-OCRv3 detection and PP-OCRv6 recognition models (Apache License 2.0) run with ONNX Runtime Web (MIT). Barcode reading: zxing-cpp / zxing-wasm (Apache License 2.0 / MIT). PDF viewer: PDF.js by Mozilla (Apache License 2.0). HEIC photo conversion: heic-to / libheif (LGPL-3.0).</p>
 <p class="meta" id="ab-built"></p></div>`;
     // counts from the loaded libraries
     Promise.all([
