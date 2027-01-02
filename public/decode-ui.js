@@ -1349,7 +1349,7 @@ function pickFromSpot(kind, rs, bb, more, closeUp) {
   const loopFixed = rs.some(r => r.holeFix && (() => { const v = valuesIn(r.text, kind, spotBrand(kind), ds.plateDate)[0]; return v && HVACDecoder.clean(v.raw) === ch.v; })());
   // ('ok' also needs a format the library is sure of — not only a loose one such as "a letter and 10 digits" — and,
   // for a number of digits only, a known brand: with no brand, a digit misread still fits some brand's format)
-  const level = ch.fit > 0 && exact >= 3 && !ch.swaps && !loopFixed && near * 2 <= exact && strongFit(kind, ch.v, spotBrand(kind)) && !(/^\d+$/.test(ch.v) && !spotBrand(kind)) ? 'ok' : ch.fit > 0 && ch.swaps < 3 && (exact >= 1 || ch.support >= 2) ? 'check' : 'guess';
+  const level = ch.fit > 0 && exact >= 3 && !ch.swaps && !ch.fitFallback && !loopFixed && near * 2 <= exact && strongFit(kind, ch.v, spotBrand(kind)) && !(/^\d+$/.test(ch.v) && !spotBrand(kind)) ? 'ok' : ch.fit > 0 && ch.swaps < 3 && (exact >= 1 || ch.support >= 2) ? 'check' : 'guess';
   const box0 = closeUp ? null : valueBox([rs.flatMap(r => r.words), ds.words || []], ch.v);
   const box = box0 && goodBox(box0, ds.canvas.width, ds.canvas.height) ? box0 : bb;
   return { v: ch.v, alts: ch.alts, box, crop: closeUp || cropURL(ds.canvas, box), texts, fixedFrom: ch.fixedFrom, level, exact, swaps: ch.swaps, fit: ch.fit, reads };
@@ -2026,13 +2026,28 @@ function chooseValue(kind, reads, brand, pd, avoid) {
       if (vc.fit >= best.fit && (kind !== 'serial' || dateFit(voted, brand, pd) >= dateFit(best.v, brand, pd))) { list.unshift(vc); best = vc; }
     }
   }
+  // The winner fits none of the plate brand's formats (so it would only be offered, the field left blank) while another
+  // number read exactly as it stands fits one of that brand's formats the library is reasonably sure of: a different
+  // number printed near the label (a listing or part number, a label word glued on) out-voted the real one. The number
+  // that fits is taken instead — never "sure" (fitFallback: see the scan's "how sure" step).
+  let fitFallback = false;
+  if (brand && !(best.fit > 0)) {
+    // (not when the winner was read the same way by three or more different reads: the scan fills such a number in as
+    // a format the library doesn't know yet)
+    // (nor when the scan fills the winner in anyway: a model read by two different reads with strong backing, or one that
+    // starts with a known model stem)
+    const bSrc = new Set(rs.filter(r => r.v === best.v).map(r => r.src)).size;
+    const fb = bSrc < 3 && !(kind === 'model' && ((bSrc >= 2 && best.support >= 4) || knownStem(best.v) >= 7)) &&
+      list.filter(c => c !== best && c.fit > 0 && c.exact >= 1 && !c.from && strongFit(kind, c.v, brand)).sort((a, b) => b.sc - a.sc)[0];
+    if (fb) { list.splice(list.indexOf(fb), 1); list.unshift(fb); best = fb; fitFallback = true; }
+  }
   // alternatives: other values worth offering — when the winner fits a known format, only others that also fit
   const alts = [];
   for (const c of list) if (c.v !== best.v && !alts.includes(c.v) && alts.length < 4 && (!best.fit || c.fit)) alts.push(c.v);
   const exactRead = rs.some(r => r.v === best.v);
   // the most-backed raw read, for the "corrected from …" note
   const rawTop = !exactRead ? (best.sup.slice().sort((a, b) => (b.w || 1) - (a.w || 1))[0] || {}).v || best.from : null;
-  return { v: best.v, alts, fixedFrom: exactRead ? null : rawTop, fit: best.fit, support: best.support, swaps: exactRead ? 0 : editDist(best.v, rawTop || best.v), ...(best.lenSplit ? { lenSplit: true } : {}) };
+  return { v: best.v, alts, fixedFrom: exactRead ? null : rawTop, fit: best.fit, support: best.support, swaps: exactRead ? 0 : editDist(best.v, rawTop || best.v), ...(best.lenSplit ? { lenSplit: true } : {}), ...(fitFallback ? { fitFallback: true } : {}) };
 }
 
 // The printed date: dates read more than once and from the date area itself count most; one that agrees with the
@@ -2868,6 +2883,8 @@ async function scan(file, opts = {}) {
         if (c.swaps >= 2) sure = false;
         // a serial chosen over a one-character-shorter or -longer read by its usual length: never more than "check"
         if (c.lenSplit) sure = false;
+        // a number taken over a winner that fits no format (chooseValue's fitFallback): never more than "check"
+        if (c.fitFallback) sure = false;
         // filled in but marked: it fits a format and more than one read backs it (for a model, one clean read of a
         // well-known format is enough). Anything thinner is only offered, so a wrong number never sits in the field.
         const vb = valueBox([all2, extraW, words1], c.v), tall = vb ? vb.y1 - vb.y0 : 0;
@@ -2879,6 +2896,9 @@ async function scan(file, opts = {}) {
         // is sure of (their confidence is often low on monospace / typewriter print even when every letter is right)
         const closeSizes = new Set(reads[k].filter(r => r.v === c.v && r.th && /close read$/.test(r.src)).map(r => r.th)).size;
         if (closeSizes >= 2 && !c.swaps && strong) backed = true;
+        // the fitFallback number: one exact read in a format of the plate's brand the library is sure of is enough to
+        // fill it in as "check" (the number that out-voted it fits nothing and would only have been offered)
+        if (c.fitFallback && strong && !c.swaps && (c.support || 0) >= 1.2) backed = true;
         // a model whose format ends in a 3-digit series printed apart ("GS6-40-BCT 300", made-up): reads that stopped
         // before the series back the full value too (the cut-short form only fits a 'low' format) — 'check' at most
         if (!backed && k === 'model' && strong && seriesCut(c.v, br) && n + agreeing(k, c.v.slice(0, -3)) >= 2) { backed = true; sure = false; }

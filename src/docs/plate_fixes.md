@@ -1449,3 +1449,53 @@ fields blank), a serial whose first letter M is read as N, and a `PROE50 T2 RH C
 Time to the first result (bench.py, 4× CPU throttle, 5 photos × 2 rounds): median 12.7 s → 12.4 s. Tests:
 `node scripts/test_decoders.js` (826), `test_calcs.js` (124), `test_recalls.js` (7488), `test_model_cross.js`,
 `test_barcode_classify.js` (44), every `site/test_*.py` UI suite, prtest `ui.py`–`ui4.py`.
+
+## 28. Nightly run 2027-01-02: a number that fits the brand's formats over one that fits none
+
+**Why.** Re-reading the Carrier-family job photos with the current build (PaddleOCR PP-OCRv6 small, labels-first reading)
+showed two plates where the field was left blank although the right number had been read, exactly, at least once:
+- an ICP furnace whose serial line sits beside another all-digit number: PaddleOCR read that number beside the SERIAL
+  label, and its four close re-reads repeated it, so it out-voted the one read of the real serial (plant letter + year +
+  week + 5 digits, a format the library knows). The winner fits no format, so it was only offered and the field stayed empty;
+- a Payne 96% furnace (`PG96VAT…`, made-up tail) whose MODEL line was read with the label word glued on (`NUMBAR…`),
+  and whose plain read fitted no format either: the library's Payne rule only knew the PG80/PG95 `ESAA` style.
+
+**What changed.**
+- `chooseValue` (`app/decode-ui.js`), `fitFallback`: when the plate's brand is known and the winning value fits none of
+  its formats, a value that was read exactly as it stands (not a look-alike fix) and fits a format of that brand the library
+  is reasonably sure of (not only a `low` one) is taken instead. Not when the winner was read the same way by three or more
+  different reads, nor (for models) when two different reads with strong backing saw it or it starts with a known model
+  stem — the scan fills those in anyway. The value is never *sure*; one exact read weighing 1.2 or more (a PaddleOCR read
+  beside its label) is enough for *check*. Point mode never marks such a value *sure* either.
+- `data/decode_carrier_icp.json` → `app/decoders.json`: new model rule `payne-pg-furnace-vs` for the Payne variable-speed
+  furnaces (`PG` + 2-digit AFUE + `V`/`X` + two series letters + cooling size + input + width, e.g. made-up `PG96VAT36060B`).
+
+**Method.** The rule can only act on a field the published build leaves blank (its winner fits nothing), but it can
+also change when the scan decides it has read enough, so whole sets were read with both builds:
+- all 48 Carrier-family job photos (Carrier, Bryant, Payne, ICP), read fresh with the published build first — the stored
+  reads from 12-27/28 were stale (models 21/45 right then, 33/47 now);
+- the 84 job photos of every other brand whose stored reads had a blank field;
+- the 3 Carrier-family HEIC photos plus the 5 real2 HEIC photos with a blank field in stored reads and 3 controls;
+- the 5 Carrier-family photos at 510 px;
+- a fresh synthetic set (seeds 20270120 ×2/family + 20270121 tilted ×1/family, 45).
+
+**Results** (right / readable fields; "ws" = wrong but shown as sure; published → this build):
+| set | model | serial |
+|---|---|---|
+| owner job photos, Carrier family (48) | 33/47 → 34/47 (ws 4 → 4) | 41/47 → 42/47 (ws 0 → 0) |
+| owner job photos, other brands with a blank field in stored reads (84) | 55/84 → 55/84 (ws 2 → 2) | 56/82 → 56/82 (ws 2 → 2) |
+| real2 HEIC (11) | 8/10 → 8/10 (ws 0 → 0) | 7/10 → 7/10 (ws 0 → 0) |
+| 510 px set, Carrier family (5) | 0/4 → 0/4 | 0/4 → 0/4 |
+| synthetic (45, fresh seed) | 43/45 → 43/45 (ws 0 → 0) | 40/45 → 40/45 (ws 0 → 0) |
+
+Two fields went from blank to right (*check*): the ICP serial and the Payne model. Every other photo came out identical,
+value and *sure* / *check*. The four Carrier-family wrong-but-sure models are a labelling convention: the reader gives
+the full PRODUCT number where the job label uses the MODEL line.
+
+Still open on these plates: PaddleOCR's four close re-reads of a line repeat its whole-photo read, so one misread there
+(`58PA?` with U for V, `395C?V` with R for A) collects five votes against the other reader's one; a UPG/York-built
+furnace sold as ICP (`FC8S…`) whose serial loses its 3-letter prefix; faded dot-matrix Carrier coil labels.
+
+Time to the first result (bench.py, 4× CPU throttle, 5 photos × 2 rounds): median 25.8 s → 26.2 s. Tests:
+`node scripts/test_decoders.js` (828), `test_calcs.js` (124), `test_recalls.js` (7488), `test_model_cross.js`,
+`test_barcode_classify.js`, every `site/test_*.py` UI suite, prtest `ui.py`–`ui4.py`.

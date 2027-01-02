@@ -1500,6 +1500,83 @@
      ]
     },
     {
+     "id": "payne-pg-furnace-vs",
+     "label": "Payne variable-speed gas furnace PG96VAT / PG95XAT / PG96VTA",
+     "type": "Gas furnace",
+     "re": "^PG(?<afue>9[2-8])(?<motor>[VX])(?<line>[AT])(?<stages>[AT])(?<cool>24|36|42|48|60|66)(?<input>040|060|080|100|120)(?<width>[A-D])",
+     "decode": {
+      "afue": {
+       "label": "AFUE class",
+       "kind": "number",
+       "unit": "%"
+      },
+      "motor": {
+       "label": "Blower motor",
+       "map": {
+        "V": "Variable-speed ECM",
+        "X": "Constant-torque ECM (multi-speed)"
+       }
+      },
+      "stages": {
+       "label": "Heating stages",
+       "map": {
+        "T": "Two stage",
+        "A": "See product data"
+       }
+      },
+      "cool": {
+       "label": "Cooling airflow size",
+       "map": {
+        "24": "2 ton",
+        "36": "3 ton",
+        "42": "3.5 ton",
+        "48": "4 ton",
+        "60": "5 ton",
+        "66": "5.5 ton"
+       }
+      },
+      "input": {
+       "label": "Heating input",
+       "kind": "kbtu"
+      },
+      "width": {
+       "label": "Cabinet width",
+       "map": {
+        "A": "14.2 in.",
+        "B": "17.5 in.",
+        "C": "21 in.",
+        "D": "24.5 in."
+       }
+      }
+     },
+     "confidence": "medium",
+     "cat": "hvac",
+     "source": "Carrier-family (Payne) variable-speed furnace nomenclature: PG, 2-digit AFUE, V/X blower, series letters, cooling size, heating input, width; checked against owner plate photos (values not stored)",
+     "tests": [
+      {
+       "in": "PG96VAT36060B",
+       "fields": {
+        "AFUE class": "96 %",
+        "Blower motor": "Variable-speed ECM",
+        "Heating stages": "Two stage",
+        "Cooling airflow size": "3 ton",
+        "Heating input": "60,000 BTU/h",
+        "Cabinet width": "17.5 in."
+       }
+      },
+      {
+       "in": "PG95XAT48080C",
+       "fields": {
+        "AFUE class": "95 %",
+        "Blower motor": "Constant-torque ECM (multi-speed)",
+        "Cooling airflow size": "4 ton",
+        "Heating input": "80,000 BTU/h",
+        "Cabinet width": "21 in."
+       }
+      }
+     ]
+    },
+    {
      "id": "payne-pg8-furnace",
      "label": "Payne 80% gas furnace PG8MAA / PG8JAA",
      "type": "Gas furnace",
